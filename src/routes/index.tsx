@@ -1,6 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState, useEffect } from "react";
 import DATA_RAW from "@/data/explorer.json";
+import { loadPages, type CustomPage } from "@/lib/pages-store";
 
 type Boundaries = { [grade: string]: number | null };
 type SubjectData = {
