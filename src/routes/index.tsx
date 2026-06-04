@@ -79,6 +79,9 @@ function Explorer() {
   const [board, setBoard] = useState("");
   const [subject, setSubject] = useState("");
   const [tier, setTier] = useState("");
+  const [customPages, setCustomPages] = useState<CustomPage[]>([]);
+
+  useEffect(() => setCustomPages(loadPages()), []);
 
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
