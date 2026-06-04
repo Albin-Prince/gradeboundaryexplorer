@@ -146,9 +146,33 @@ function Explorer() {
           <Select value={tier} onChange={setTier} options={tiers} disabled={!subject} />
         </Field>
 
+        {customPages.length > 0 && (
+          <div className="mt-6 border-t border-[#4a5568] pt-4">
+            <div className="mb-2 text-xs uppercase tracking-widest text-[#a0aec0]">Pages</div>
+            <ul className="space-y-1">
+              {customPages.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    to="/p/$slug"
+                    params={{ slug: p.slug }}
+                    className="block rounded px-2 py-1 text-sm text-white hover:bg-[#2d3748]"
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <div className="mt-auto pt-6 text-xs leading-relaxed text-[#718096]">
           Data sourced from official AQA grade boundary publications (2019, 2022–2025).
           For reference only — always verify against AQA.
+          <div className="mt-3">
+            <Link to="/admin" className="text-[#a0aec0] hover:text-white">
+              Admin →
+            </Link>
+          </div>
         </div>
       </aside>
 
