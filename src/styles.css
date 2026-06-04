@@ -133,6 +133,17 @@
 }
 
 @layer base {
+  :root {
+    --primary: #3182ce;
+    --primary-dark: #2c5282;
+    --bg: #f7fafc;
+    --sidebar-bg: #1a202c;
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+  }
+
   * {
     border-color: var(--color-border);
   }
