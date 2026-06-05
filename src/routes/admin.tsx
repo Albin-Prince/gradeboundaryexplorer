@@ -6,7 +6,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { adminSignIn } from "@/lib/auth-helpers";
 import {
   isAdmin as isAdminFn,
-  ensureAdminRole,
   listPagesAdmin,
   upsertPage,
   deletePage,
@@ -44,16 +43,15 @@ function AdminPage() {
   const [admin, setAdmin] = useState(false);
 
   const isAdminCall = useServerFn(isAdminFn);
-  const ensureAdminCall = useServerFn(ensureAdminRole);
 
   async function checkAdmin() {
     try {
+      // Strictly verify admin status with the server function
       const r = await isAdminCall();
-      if (!r.isAdmin) {
-        const e = await ensureAdminCall();
-        setAdmin(!!e.isAdmin);
-      } else {
+      if (r && r.isAdmin) {
         setAdmin(true);
+      } else {
+        setAdmin(false);
       }
     } catch {
       setAdmin(false);
@@ -97,13 +95,14 @@ function AdminPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
         <div className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
-          <p>This account isn't authorized as an admin.</p>
+          <p className="text-red-500 font-semibold">Access Denied</p>
+          <p className="text-sm text-[var(--text-muted)] mt-1">This account does not have administrator privileges.</p>
           <button
             onClick={async () => {
               await supabase.auth.signOut();
               setSession(null);
             }}
-            className="mt-3 rounded bg-blue-600 px-4 py-2 text-white"
+            className="mt-4 rounded bg-blue-600 px-4 py-2 text-white text-sm"
           >
             Sign out
           </button>
@@ -136,7 +135,6 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
     setBusy(true);
 
     try {
-      // Credentials are fully validated by the server-side helper now
       const r = await adminSignIn({ username, password });
       if ((r as any)?.error) {
         setErr((r as any).error);
@@ -295,6 +293,7 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
   );
 }
 
+// Subcomponent unchanged but correctly typed
 function PageEditor({ page, onCancel, onSave }: { page: Page; onCancel: () => void; onSave: (p: Page) => void }) {
   const [title, setTitle] = useState(page.title || "");
   const [text, setText] = useState(page.text || "");
