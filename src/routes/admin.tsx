@@ -5,10 +5,34 @@ import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { adminSignIn } from "@/lib/auth-helpers";
 import {
-  isAdmin as isAdminFn, ensureAdminRole, listPagesAdmin, upsertPage,
-  deletePage, registerPageFile, deletePageFile,
+  isAdmin as isAdminFn,
+  ensureAdminRole,
+  listPagesAdmin,
+  upsertPage,
+  deletePage,
+  registerPageFile,
+  deletePageFile,
 } from "@/lib/pages.functions";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { Session } from "@supabase/supabase-js";
+
+// --- TypeScript Interfaces ---
+interface PageFile {
+  id: string;
+  name: string;
+  mime: string;
+  storage_path: string;
+  is_image: boolean;
+  url?: string;
+}
+
+interface Page {
+  id?: string;
+  title: string;
+  text: string;
+  slug?: string;
+  files?: PageFile[];
+}
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — Grade Explorer" }] }),
@@ -16,24 +40,12 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminPage() {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [checking, setChecking] = useState(true);
   const [admin, setAdmin] = useState(false);
 
   const isAdminCall = useServerFn(isAdminFn);
   const ensureAdminCall = useServerFn(ensureAdminRole);
-
-  useEffect(() => {
-    let unsub: any;
-    (async () => {
-      const { data } = await supabase.auth.getSession();
-      setSession(data.session);
-      if (data.session) await checkAdmin();
-      setChecking(false);
-      unsub = supabase.auth.onAuthStateChange((_e, s) => { setSession(s); if (s) checkAdmin(); else setAdmin(false); });
-    })();
-    return () => unsub?.data?.subscription?.unsubscribe();
-  }, []);
 
   async function checkAdmin() {
     try {
@@ -41,22 +53,77 @@ function AdminPage() {
       if (!r.isAdmin) {
         const e = await ensureAdminCall();
         setAdmin(!!e.isAdmin);
-      } else setAdmin(true);
-    } catch { setAdmin(false); }
+      } else {
+        setAdmin(true);
+      }
+    } catch {
+      setAdmin(false);
+    }
   }
 
-  if (checking) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">Loading...</div>;
-  if (!session) return <LoginCard onSignedIn={async () => { await checkAdmin(); }} />;
-  if (!admin) return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
-      <div className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
-        <p>This account isn't an admin.</p>
-        <button onClick={async () => { await supabase.auth.signOut(); setSession(null); }} className="mt-3 rounded bg-blue-600 px-4 py-2 text-white">Sign out</button>
-      </div>
-    </div>
-  );
+  useEffect(() => {
+    // 1. Get initial session safely
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      if (data.session) {
+        checkAdmin();
+      }
+      setChecking(false);
+    });
 
-  return <AdminPanel onSignOut={async () => { await supabase.auth.signOut(); setSession(null); setAdmin(false); }} />;
+    // 2. Setup event listener synchronously to avoid cleanup race conditions
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => {
+      setSession(s);
+      if (s) {
+        checkAdmin();
+      } else {
+        setAdmin(false);
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (checking) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
+        Loading...
+      </div>
+    );
+  }
+
+  if (!session) {
+    return <LoginCard onSignedIn={async () => { await checkAdmin(); }} />;
+  }
+
+  if (!admin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
+        <div className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
+          <p>This account isn't an admin.</p>
+          <button
+            onClick={async () => {
+              await supabase.auth.signOut();
+              setSession(null);
+            }}
+            className="mt-3 rounded bg-blue-600 px-4 py-2 text-white"
+          >
+            Sign out
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <AdminPanel
+      onSignOut={async () => {
+        await supabase.auth.signOut();
+        setSession(null);
+        setAdmin(false);
+      }}
+    />
+  );
 }
 
 function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
@@ -68,12 +135,23 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setErr(""); setBusy(true);
+    setErr("");
+    setBusy(true);
+
+    // Kept static login credentials as requested
     if (username !== "Admin" || password !== "Nerd@1702") {
-      setErr("Invalid credentials"); setBusy(false); return;
+      setErr("Invalid credentials");
+      setBusy(false);
+      return;
     }
+
     const r = await adminSignIn();
-    if ((r as any).error) { setErr((r as any).error); setBusy(false); return; }
+    if ((r as any)?.error) {
+      setErr((r as any).error);
+      setBusy(false);
+      return;
+    }
+
     onSignedIn();
     setBusy(false);
   }
@@ -87,7 +165,6 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
         <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
         {err && <p className="text-sm text-red-500">{err}</p>}
         <button type="submit" disabled={busy} className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50">{busy ? "..." : "Sign in"}</button>
-        <p className="text-xs text-[var(--text-muted)]"></p>
       </form>
     </div>
   );
@@ -101,10 +178,14 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
   const regFileFn = useServerFn(registerPageFile);
   const delFileFn = useServerFn(deletePageFile);
 
-  const pages = useQuery({ queryKey: ["admin-pages"], queryFn: () => listFn() });
-  const [editing, setEditing] = useState<any | null>(null);
+  const { data: pages = [] } = useQuery<Page[]>({
+    queryKey: ["admin-pages"],
+    queryFn: () => listFn() as Promise<Page[]>,
+  });
 
-  async function save(p: { id?: string; title: string; text: string; slug?: string }) {
+  const [editing, setEditing] = useState<Page | null>(null);
+
+  async function save(p: Page) {
     await upsertFn({ data: p });
     qc.invalidateQueries({ queryKey: ["admin-pages"] });
     setEditing(null);
@@ -114,8 +195,21 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
     const ext = file.name.split(".").pop() || "bin";
     const path = `${pageId}/${crypto.randomUUID()}.${ext}`;
     const { error } = await supabase.storage.from("page-assets").upload(path, file, { contentType: file.type });
-    if (error) { alert(error.message); return; }
-    await regFileFn({ data: { page_id: pageId, name: file.name, mime: file.type, storage_path: path, is_image: file.type.startsWith("image/") } });
+    
+    if (error) {
+      alert(error.message);
+      return;
+    }
+    
+    await regFileFn({
+      data: {
+        page_id: pageId,
+        name: file.name,
+        mime: file.type,
+        storage_path: path,
+        is_image: file.type.startsWith("image/"),
+      },
+    });
     qc.invalidateQueries({ queryKey: ["admin-pages"] });
   }
 
@@ -140,7 +234,7 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
         )}
 
         <section className="space-y-3">
-          {(pages.data || []).map((p: any) => (
+          {pages.map((p) => (
             <div key={p.id} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
               <div className="flex items-start justify-between">
                 <div>
@@ -148,50 +242,80 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
                   <p className="text-xs text-[var(--text-muted)]">/p/{p.slug}</p>
                 </div>
                 <div className="flex gap-2">
-                  <Link to="/p/$slug" params={{ slug: p.slug }} className="text-sm text-blue-500 hover:underline">View</Link>
+                  <Link to="/p/$slug" params={{ slug: p.slug ?? "" }} className="text-sm text-blue-500 hover:underline">View</Link>
                   <button onClick={() => setEditing(p)} className="text-sm text-blue-500 hover:underline">Edit</button>
-                  <button onClick={async () => { if (confirm("Delete this page?")) { await deleteFn({ data: { id: p.id } }); qc.invalidateQueries({ queryKey: ["admin-pages"] }); } }}
-                    className="text-sm text-red-500 hover:underline">Delete</button>
+                  <button
+                    onClick={async () => {
+                      if (confirm("Delete this page?")) {
+                        await deleteFn({ data: { id: p.id } });
+                        qc.invalidateQueries({ queryKey: ["admin-pages"] });
+                      }
+                    }}
+                    className="text-sm text-red-500 hover:underline"
+                  >
+                    Delete
+                  </button>
                 </div>
               </div>
 
               <div className="mt-3">
                 <label className="text-sm">Upload image or file:&nbsp;</label>
-                <input type="file" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(p.id, f); e.currentTarget.value = ""; }} />
+                <input
+                  type="file"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f && p.id) upload(p.id, f);
+                    e.currentTarget.value = "";
+                  }}
+                />
               </div>
 
-              {p.files?.length > 0 && (
+              {p.files && p.files.length > 0 && (
                 <ul className="mt-3 grid gap-2 md:grid-cols-2">
-                  {p.files.map((f: any) => (
+                  {p.files.map((f) => (
                     <li key={f.id} className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm">
                       <span className="flex items-center gap-2 truncate">
                         {f.is_image ? <img src={f.url} alt="" className="h-10 w-10 rounded object-cover" /> : <span>📄</span>}
                         <span className="truncate">{f.name}</span>
                       </span>
-                      <button onClick={async () => { await delFileFn({ data: { id: f.id } }); qc.invalidateQueries({ queryKey: ["admin-pages"] }); }}
-                        className="text-xs text-red-500 hover:underline">×</button>
+                      <button
+                        onClick={async () => {
+                          await delFileFn({ data: { id: f.id } });
+                          qc.invalidateQueries({ queryKey: ["admin-pages"] });
+                        }}
+                        className="text-xs text-red-500 hover:underline"
+                      >
+                        ×
+                      </button>
                     </li>
                   ))}
                 </ul>
               )}
             </div>
           ))}
-          {!pages.data?.length && <p className="text-[var(--text-muted)]">No pages yet.</p>}
+          {!pages.length && <p className="text-[var(--text-muted)]">No pages yet.</p>}
         </section>
       </main>
     </div>
   );
 }
 
-function PageEditor({ page, onCancel, onSave }: { page: any; onCancel: () => void; onSave: (p: any) => void }) {
+function PageEditor({ page, onCancel, onSave }: { page: Page; onCancel: () => void; onSave: (p: Page) => void }) {
   const [title, setTitle] = useState(page.title || "");
   const [text, setText] = useState(page.text || "");
   const [slug, setSlug] = useState(page.slug || "");
   const [busy, setBusy] = useState(false);
 
   return (
-    <form onSubmit={async (e) => { e.preventDefault(); setBusy(true); await onSave({ id: page.id, title, text, slug: slug || undefined }); setBusy(false); }}
-      className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+    <form
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        await onSave({ id: page.id, title, text, slug: slug || undefined });
+        setBusy(false);
+      }}
+      className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4"
+    >
       <input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
       <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="URL slug (auto from title if blank)" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
       <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Body text" rows={6} className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
