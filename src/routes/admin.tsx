@@ -1,317 +1,204 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { supabase } from "@/integrations/supabase/client";
+import { adminSignIn } from "@/lib/auth-helpers";
 import {
-  loadPages,
-  upsertPage,
-  deletePage,
-  slugify,
-  fileToDataUrl,
-  isAdmin,
-  setAdmin,
-  type CustomPage,
-} from "@/lib/pages-store";
+  isAdmin as isAdminFn, ensureAdminRole, listPagesAdmin, upsertPage,
+  deletePage, registerPageFile, deletePageFile,
+} from "@/lib/pages.functions";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin" }] }),
+  head: () => ({ meta: [{ title: "Admin — Grade Explorer" }] }),
   component: AdminPage,
 });
 
 function AdminPage() {
-  const [authed, setAuthed] = useState(false);
-  const [u, setU] = useState("");
-  const [p, setP] = useState("");
-  const [err, setErr] = useState("");
+  const [session, setSession] = useState<any>(null);
+  const [checking, setChecking] = useState(true);
+  const [admin, setAdmin] = useState(false);
 
-  useEffect(() => setAuthed(isAdmin()), []);
+  const isAdminCall = useServerFn(isAdminFn);
+  const ensureAdminCall = useServerFn(ensureAdminRole);
 
-  if (!authed) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-6">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (u === "Admin" && p === "Admin@123") {
-              setAdmin(true);
-              setAuthed(true);
-            } else setErr("Invalid credentials");
-          }}
-          className="w-full max-w-sm space-y-4 rounded-xl border bg-white p-6 shadow"
-        >
-          <h1 className="text-2xl font-bold">Admin Login</h1>
-          <input
-            className="w-full rounded border p-2"
-            placeholder="Username"
-            value={u}
-            onChange={(e) => setU(e.target.value)}
-          />
-          <input
-            className="w-full rounded border p-2"
-            type="password"
-            placeholder="Password"
-            value={p}
-            onChange={(e) => setP(e.target.value)}
-          />
-          {err && <p className="text-sm text-red-600">{err}</p>}
-          <button className="w-full rounded bg-blue-600 p-2 font-medium text-white hover:bg-blue-700">
-            Sign in
-          </button>
-          <Link to="/" className="block text-center text-sm text-blue-600 hover:underline">
-            ← Back to site
-          </Link>
-        </form>
-      </div>
-    );
+  useEffect(() => {
+    let unsub: any;
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      setSession(data.session);
+      if (data.session) await checkAdmin();
+      setChecking(false);
+      unsub = supabase.auth.onAuthStateChange((_e, s) => { setSession(s); if (s) checkAdmin(); else setAdmin(false); });
+    })();
+    return () => unsub?.data?.subscription?.unsubscribe();
+  }, []);
+
+  async function checkAdmin() {
+    try {
+      const r = await isAdminCall();
+      if (!r.isAdmin) {
+        const e = await ensureAdminCall();
+        setAdmin(!!e.isAdmin);
+      } else setAdmin(true);
+    } catch { setAdmin(false); }
   }
 
-  return <AdminPanel onLogout={() => { setAdmin(false); setAuthed(false); }} />;
+  if (checking) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">Loading...</div>;
+  if (!session) return <LoginCard onSignedIn={async () => { await checkAdmin(); }} />;
+  if (!admin) return (
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
+      <div className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
+        <p>This account isn't an admin.</p>
+        <button onClick={async () => { await supabase.auth.signOut(); setSession(null); }} className="mt-3 rounded bg-blue-600 px-4 py-2 text-white">Sign out</button>
+      </div>
+    </div>
+  );
+
+  return <AdminPanel onSignOut={async () => { await supabase.auth.signOut(); setSession(null); setAdmin(false); }} />;
 }
 
-function AdminPanel({ onLogout }: { onLogout: () => void }) {
-  const [pages, setPages] = useState<CustomPage[]>([]);
-  const [editing, setEditing] = useState<CustomPage | null>(null);
+function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
   const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  useEffect(() => setPages(loadPages()), []);
-
-  const refresh = () => setPages(loadPages());
-
-  const newPage = () =>
-    setEditing({
-      slug: "",
-      title: "",
-      text: "",
-      images: [],
-      files: [],
-      createdAt: Date.now(),
-    });
-
-  if (editing) {
-    return (
-      <PageEditor
-        initial={editing}
-        onCancel={() => setEditing(null)}
-        onSave={(p) => {
-          upsertPage(p);
-          setEditing(null);
-          refresh();
-        }}
-      />
-    );
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setErr(""); setBusy(true);
+    if (username !== "Admin" || password !== "Admin@123") {
+      setErr("Invalid credentials"); setBusy(false); return;
+    }
+    const r = await adminSignIn();
+    if ((r as any).error) { setErr((r as any).error); setBusy(false); return; }
+    onSignedIn();
+    setBusy(false);
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] p-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold">Admin Panel</h1>
-          <div className="flex gap-2">
-            <Link to="/" className="rounded border bg-white px-3 py-2 text-sm hover:bg-gray-50">
-              View Site
-            </Link>
-            <button
-              onClick={onLogout}
-              className="rounded border bg-white px-3 py-2 text-sm hover:bg-gray-50"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-
-        <button
-          onClick={newPage}
-          className="mb-6 rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
-        >
-          + Add New Page
-        </button>
-
-        <div className="space-y-3">
-          {pages.length === 0 && (
-            <div className="rounded border bg-white p-8 text-center text-gray-500">
-              No pages yet. Click "Add New Page" to create one.
-            </div>
-          )}
-          {pages.map((p) => (
-            <div
-              key={p.slug}
-              className="flex items-center justify-between rounded-lg border bg-white p-4 shadow-sm"
-            >
-              <div>
-                <h3 className="font-semibold">{p.title}</h3>
-                <p className="text-sm text-gray-500">
-                  /p/{p.slug} · {p.images.length} image(s) · {p.files.length} file(s)
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => navigate({ to: "/p/$slug", params: { slug: p.slug } })}
-                  className="rounded border px-3 py-1.5 text-sm hover:bg-gray-50"
-                >
-                  View
-                </button>
-                <button
-                  onClick={() => setEditing(p)}
-                  className="rounded border px-3 py-1.5 text-sm hover:bg-gray-50"
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => {
-                    if (confirm(`Delete "${p.title}"?`)) {
-                      deletePage(p.slug);
-                      refresh();
-                    }
-                  }}
-                  className="rounded border border-red-300 px-3 py-1.5 text-sm text-red-600 hover:bg-red-50"
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-6 text-[var(--text-main)]">
+      <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8 shadow">
+        <button type="button" onClick={() => navigate({ to: "/" })} className="text-sm text-[var(--text-muted)] hover:underline">← Back</button>
+        <h1 className="text-2xl font-bold">Admin sign in</h1>
+        <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+        {err && <p className="text-sm text-red-500">{err}</p>}
+        <button type="submit" disabled={busy} className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50">{busy ? "..." : "Sign in"}</button>
+        <p className="text-xs text-[var(--text-muted)]">Use Admin / Admin@123</p>
+      </form>
     </div>
   );
 }
 
-function PageEditor({
-  initial,
-  onCancel,
-  onSave,
-}: {
-  initial: CustomPage;
-  onCancel: () => void;
-  onSave: (p: CustomPage) => void;
-}) {
-  const [title, setTitle] = useState(initial.title);
-  const [slug, setSlug] = useState(initial.slug);
-  const [text, setText] = useState(initial.text);
-  const [images, setImages] = useState(initial.images);
-  const [files, setFiles] = useState(initial.files);
-  const isNew = !initial.slug;
+function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
+  const qc = useQueryClient();
+  const listFn = useServerFn(listPagesAdmin);
+  const upsertFn = useServerFn(upsertPage);
+  const deleteFn = useServerFn(deletePage);
+  const regFileFn = useServerFn(registerPageFile);
+  const delFileFn = useServerFn(deletePageFile);
 
-  const handleImages = async (list: FileList | null) => {
-    if (!list) return;
-    const added = await Promise.all(
-      Array.from(list).map(async (f) => ({
-        name: f.name,
-        dataUrl: await fileToDataUrl(f),
-      })),
-    );
-    setImages([...images, ...added]);
-  };
+  const pages = useQuery({ queryKey: ["admin-pages"], queryFn: () => listFn() });
+  const [editing, setEditing] = useState<any | null>(null);
 
-  const handleFiles = async (list: FileList | null) => {
-    if (!list) return;
-    const added = await Promise.all(
-      Array.from(list).map(async (f) => ({
-        name: f.name,
-        type: f.type || "application/octet-stream",
-        dataUrl: await fileToDataUrl(f),
-      })),
-    );
-    setFiles([...files, ...added]);
-  };
+  async function save(p: { id?: string; title: string; text: string; slug?: string }) {
+    await upsertFn({ data: p });
+    qc.invalidateQueries({ queryKey: ["admin-pages"] });
+    setEditing(null);
+  }
 
-  const submit = () => {
-    if (!title.trim()) return alert("Title required");
-    const finalSlug = isNew ? slugify(slug || title) : initial.slug;
-    onSave({ ...initial, slug: finalSlug, title: title.trim(), text, images, files });
-  };
+  async function upload(pageId: string, file: File) {
+    const ext = file.name.split(".").pop() || "bin";
+    const path = `${pageId}/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from("page-assets").upload(path, file, { contentType: file.type });
+    if (error) { alert(error.message); return; }
+    await regFileFn({ data: { page_id: pageId, name: file.name, mime: file.type, storage_path: path, is_image: file.type.startsWith("image/") } });
+    qc.invalidateQueries({ queryKey: ["admin-pages"] });
+  }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] p-6">
-      <div className="mx-auto max-w-3xl space-y-4">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold">{isNew ? "New Page" : `Edit: ${initial.title}`}</h1>
-          <button onClick={onCancel} className="rounded border bg-white px-3 py-2 text-sm">
-            Cancel
-          </button>
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
+      <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
+        <div className="flex items-center gap-4">
+          <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">← Explorer</Link>
+          <h1 className="text-xl font-bold">🛠 Admin</h1>
         </div>
+        <div className="flex items-center gap-3">
+          <button onClick={onSignOut} className="text-sm text-[var(--text-muted)] hover:underline">Sign out</button>
+          <ThemeToggle />
+        </div>
+      </header>
 
-        <div className="space-y-4 rounded-xl border bg-white p-6 shadow-sm">
-          <div>
-            <label className="mb-1 block text-sm font-medium">Title</label>
-            <input
-              className="w-full rounded border p-2"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </div>
+      <main className="mx-auto max-w-5xl space-y-6 p-6">
+        <button onClick={() => setEditing({ title: "", text: "" })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
 
-          {isNew && (
-            <div>
-              <label className="mb-1 block text-sm font-medium">
-                URL slug (optional, auto from title)
-              </label>
-              <input
-                className="w-full rounded border p-2"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                placeholder="my-page"
-              />
-            </div>
-          )}
+        {editing && (
+          <PageEditor page={editing} onCancel={() => setEditing(null)} onSave={save} />
+        )}
 
-          <div>
-            <label className="mb-1 block text-sm font-medium">Content</label>
-            <textarea
-              className="min-h-[200px] w-full rounded border p-2"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Write your page content here..."
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium">Photos</label>
-            <input type="file" accept="image/*" multiple onChange={(e) => handleImages(e.target.files)} />
-            <div className="mt-2 flex flex-wrap gap-2">
-              {images.map((img, i) => (
-                <div key={i} className="relative">
-                  <img src={img.dataUrl} alt={img.name} className="h-20 w-20 rounded object-cover" />
-                  <button
-                    onClick={() => setImages(images.filter((_, j) => j !== i))}
-                    className="absolute -right-2 -top-2 h-5 w-5 rounded-full bg-red-600 text-xs text-white"
-                  >
-                    ×
-                  </button>
+        <section className="space-y-3">
+          {(pages.data || []).map((p: any) => (
+            <div key={p.id} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h2 className="text-lg font-semibold">{p.title}</h2>
+                  <p className="text-xs text-[var(--text-muted)]">/p/{p.slug}</p>
                 </div>
-              ))}
+                <div className="flex gap-2">
+                  <Link to="/p/$slug" params={{ slug: p.slug }} className="text-sm text-blue-500 hover:underline">View</Link>
+                  <button onClick={() => setEditing(p)} className="text-sm text-blue-500 hover:underline">Edit</button>
+                  <button onClick={async () => { if (confirm("Delete this page?")) { await deleteFn({ data: { id: p.id } }); qc.invalidateQueries({ queryKey: ["admin-pages"] }); } }}
+                    className="text-sm text-red-500 hover:underline">Delete</button>
+                </div>
+              </div>
+
+              <div className="mt-3">
+                <label className="text-sm">Upload image or file:&nbsp;</label>
+                <input type="file" onChange={(e) => { const f = e.target.files?.[0]; if (f) upload(p.id, f); e.currentTarget.value = ""; }} />
+              </div>
+
+              {p.files?.length > 0 && (
+                <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                  {p.files.map((f: any) => (
+                    <li key={f.id} className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm">
+                      <span className="flex items-center gap-2 truncate">
+                        {f.is_image ? <img src={f.url} alt="" className="h-10 w-10 rounded object-cover" /> : <span>📄</span>}
+                        <span className="truncate">{f.name}</span>
+                      </span>
+                      <button onClick={async () => { await delFileFn({ data: { id: f.id } }); qc.invalidateQueries({ queryKey: ["admin-pages"] }); }}
+                        className="text-xs text-red-500 hover:underline">×</button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-          </div>
-
-          <div>
-            <label className="mb-1 block text-sm font-medium">
-              Downloadable Files
-            </label>
-            <input type="file" multiple onChange={(e) => handleFiles(e.target.files)} />
-            <ul className="mt-2 space-y-1">
-              {files.map((f, i) => (
-                <li key={i} className="flex items-center justify-between rounded bg-gray-50 px-3 py-1.5 text-sm">
-                  <span>📎 {f.name}</span>
-                  <button
-                    onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                    className="text-red-600 hover:underline"
-                  >
-                    Remove
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-1 text-xs text-gray-500">
-              Note: files are stored in your browser (localStorage). Keep total size small.
-            </p>
-          </div>
-
-          <button
-            onClick={submit}
-            className="w-full rounded bg-blue-600 p-2 font-medium text-white hover:bg-blue-700"
-          >
-            Save Page
-          </button>
-        </div>
-      </div>
+          ))}
+          {!pages.data?.length && <p className="text-[var(--text-muted)]">No pages yet.</p>}
+        </section>
+      </main>
     </div>
+  );
+}
+
+function PageEditor({ page, onCancel, onSave }: { page: any; onCancel: () => void; onSave: (p: any) => void }) {
+  const [title, setTitle] = useState(page.title || "");
+  const [text, setText] = useState(page.text || "");
+  const [slug, setSlug] = useState(page.slug || "");
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <form onSubmit={async (e) => { e.preventDefault(); setBusy(true); await onSave({ id: page.id, title, text, slug: slug || undefined }); setBusy(false); }}
+      className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+      <input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+      <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="URL slug (auto from title if blank)" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+      <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder="Body text" rows={6} className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+      <div className="flex gap-2">
+        <button type="submit" disabled={busy} className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50">Save</button>
+        <button type="button" onClick={onCancel} className="rounded border border-[var(--border)] px-4 py-2">Cancel</button>
+      </div>
+    </form>
   );
 }
