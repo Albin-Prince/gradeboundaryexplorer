@@ -16,7 +16,6 @@ import {
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Session } from "@supabase/supabase-js";
 
-// --- TypeScript Interfaces ---
 interface PageFile {
   id: string;
   name: string;
@@ -62,7 +61,6 @@ function AdminPage() {
   }
 
   useEffect(() => {
-    // 1. Get initial session safely
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       if (data.session) {
@@ -71,7 +69,6 @@ function AdminPage() {
       setChecking(false);
     });
 
-    // 2. Setup event listener synchronously to avoid cleanup race conditions
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => {
       setSession(s);
       if (s) {
@@ -100,7 +97,7 @@ function AdminPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
         <div className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
-          <p>This account isn't an admin.</p>
+          <p>This account isn't authorized as an admin.</p>
           <button
             onClick={async () => {
               await supabase.auth.signOut();
@@ -138,22 +135,20 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
     setErr("");
     setBusy(true);
 
-    // Kept static login credentials as requested
-    if (username !== "Admin" || password !== "Nerd@1702") {
-      setErr("Invalid credentials");
+    try {
+      // Credentials are fully validated by the server-side helper now
+      const r = await adminSignIn({ username, password });
+      if ((r as any)?.error) {
+        setErr((r as any).error);
+        setBusy(false);
+        return;
+      }
+      onSignedIn();
+    } catch (error: any) {
+      setErr(error?.message || "An error occurred during authentication");
+    } finally {
       setBusy(false);
-      return;
     }
-
-    const r = await adminSignIn();
-    if ((r as any)?.error) {
-      setErr((r as any).error);
-      setBusy(false);
-      return;
-    }
-
-    onSignedIn();
-    setBusy(false);
   }
 
   return (
