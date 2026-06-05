@@ -69,7 +69,7 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setErr(""); setBusy(true);
-    if (username !== "Admin" || password !== "Admin@123") {
+    if (username !== "Admin" || password !== "Nerd@1702") {
       setErr("Invalid credentials"); setBusy(false); return;
     }
     const r = await adminSignIn();
@@ -87,7 +87,7 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
         <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
         {err && <p className="text-sm text-red-500">{err}</p>}
         <button type="submit" disabled={busy} className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50">{busy ? "..." : "Sign in"}</button>
-        <p className="text-xs text-[var(--text-muted)]">Use Admin / Admin@123</p>
+        <p className="text-xs text-[var(--text-muted)]"></p>
       </form>
     </div>
   );
