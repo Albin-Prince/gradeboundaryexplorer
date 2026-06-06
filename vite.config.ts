@@ -5,19 +5,24 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [
     react(),
-    tsconfigPaths()
+    tsconfigPaths(),
+    {
+      name: "mock-async-hooks",
+      resolveId(id) {
+        if (id === "node:async_hooks") {
+          return "\0node:async_hooks";
+        }
+      },
+      load(id) {
+        if (id === "\0node:async_hooks") {
+          return "export class AsyncLocalStorage { disable() {}; enable() {}; enterWith() {}; run(store, callback) { return callback(); }; value() {} };";
+        }
+      }
+    }
   ],
   resolve: {
     alias: {
       "@": "/src",
-      // Intercepts the framework's server hook import and neutralizes it for the browser
-      "node:async_hooks": "unenv/runtime/mock/empty",
     },
   },
-  build: {
-    rollupOptions: {
-      // Prevents bundling errors if any other server-only Node modules are referenced deep in TanStack
-      external: [],
-    }
-  }
 });
