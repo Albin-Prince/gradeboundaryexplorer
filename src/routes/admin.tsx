@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
-import { adminSignIn } from "@/lib/auth-helpers";
+
 import {
   isAdmin as isAdminFn,
   listPagesAdmin,
@@ -124,7 +124,7 @@ function AdminPage() {
 
 function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
   const navigate = useNavigate();
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -133,17 +133,16 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
     e.preventDefault();
     setErr("");
     setBusy(true);
-
     try {
-      const r = await adminSignIn({ username, password });
-      if ((r as any)?.error) {
-        setErr((r as any).error);
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setErr("Invalid email or password.");
         setBusy(false);
         return;
       }
       onSignedIn();
-    } catch (error: any) {
-      setErr(error?.message || "An error occurred during authentication");
+    } catch {
+      setErr("Sign in failed. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -154,8 +153,9 @@ function LoginCard({ onSignedIn }: { onSignedIn: () => void }) {
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8 shadow">
         <button type="button" onClick={() => navigate({ to: "/" })} className="text-sm text-[var(--text-muted)] hover:underline">← Back</button>
         <h1 className="text-2xl font-bold">Admin sign in</h1>
-        <input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="Username" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
-        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+        <p className="text-xs text-[var(--text-muted)]">Sign in with your administrator account. Admin role is granted via the database, not by signing up here.</p>
+        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
         {err && <p className="text-sm text-red-500">{err}</p>}
         <button type="submit" disabled={busy} className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50">{busy ? "..." : "Sign in"}</button>
       </form>
@@ -240,6 +240,7 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
                   <button
                     onClick={async () => {
                       if (confirm("Delete this page?")) {
+                        if (!p.id) return;
                         await deleteFn({ data: { id: p.id } });
                         qc.invalidateQueries({ queryKey: ["admin-pages"] });
                       }
