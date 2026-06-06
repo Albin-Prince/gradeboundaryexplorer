@@ -5,24 +5,21 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [
     react(),
-    tsconfigPaths(),
-    {
-      name: "mock-async-hooks",
-      resolveId(id) {
-        if (id === "node:async_hooks") {
-          return "\0node:async_hooks";
-        }
-      },
-      load(id) {
-        if (id === "\0node:async_hooks") {
-          return "export class AsyncLocalStorage { disable() {}; enable() {}; enterWith() {}; run(store, callback) { return callback(); }; value() {} };";
-        }
-      }
-    }
+    tsconfigPaths()
   ],
   resolve: {
     alias: {
       "@": "/src",
     },
   },
+  // This text-replaces the broken import object globally during compilation
+  define: {
+    "AsyncLocalStorage": "class { disable() {}; enable() {}; enterWith() {}; run(s, cb) { return cb(); }; value() {} }"
+  },
+  build: {
+    rollupOptions: {
+      // Tells Rollup to stop freaking out about this module entirely
+      external: ["node:async_hooks"],
+    }
+  }
 });
