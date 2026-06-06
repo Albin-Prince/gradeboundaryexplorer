@@ -1,110 +1,207 @@
 import { createServerFn } from "@tanstack/react-start";
-import { supabase } from "@/integrations/supabase/client";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Core internal helper to strictly verify admin status with Supabase
-async function verifyAdminSession() {
-  const { data: { session } } = await supabase.auth.getSession();
-  if (!session) {
-    throw new Error("Unauthorized: No active session found.");
-  }
+// Generic, non-revealing error messages keep DB/RLS/schema details out of the browser.
+const ERR_GENERIC = "Operation failed. Please try again.";
+const ERR_NOT_FOUND = "Not found";
+const ERR_UNAUTHORIZED = "Unauthorized";
 
-  // Query the user_roles table to see if this user actually has the admin role assigned
-  const { data: hasRole, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", session.user.id)
-    .eq("role", "admin")
-    .maybeSingle();
-
-  if (error || !hasRole) {
-    throw new Error("Unauthorized: This account does not have administrator privileges.");
-  }
-
-  return session;
+function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80) || "page";
 }
 
-// 1. Check if user is an admin (Used by the frontend UI gate)
-export const isAdmin = createServerFn("GET", async () => {
-  try {
-    await verifyAdminSession();
-    return { isAdmin: true };
-  } catch {
-    return { isAdmin: false };
-  }
-});
-
-// 2. Fallback check - Stripped of auto-promotion exploits
-export const ensureAdminRole = createServerFn("POST", async () => {
-  try {
-    await verifyAdminSession();
-    return { isAdmin: true };
-  } catch {
-    return { isAdmin: false };
-  }
-});
-
-// 3. Secure List Pages Function
-export const listPagesAdmin = createServerFn("GET", async () => {
-  await verifyAdminSession();
-
+async function assertAdmin(supabase: any, userId: string) {
   const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("role", "admin")
+    .maybeSingle();
+  if (error) {
+    console.error("[pages] role check failed", error);
+    throw new Error(ERR_GENERIC);
+  }
+  if (!data) throw new Error(ERR_UNAUTHORIZED);
+}
+
+async function attachUrls(supabase: any, files: any[]) {
+  if (!files || files.length === 0) return files || [];
+  return Promise.all(
+    files.map(async (f: any) => {
+      const { data } = await supabase.storage
+        .from("page-assets")
+        .createSignedUrl(f.storage_path, 60 * 60);
+      return { ...f, url: data?.signedUrl };
+    }),
+  );
+}
+
+// ---------- Admin-facing ----------
+
+export const isAdmin = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    try {
+      await assertAdmin(context.supabase, context.userId);
+      return { isAdmin: true };
+    } catch {
+      return { isAdmin: false };
+    }
+  });
+
+export const listPagesAdmin = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data, error } = await context.supabase
+      .from("pages")
+      .select(`*, files:page_files(*)`)
+      .order("created_at", { ascending: false });
+    if (error) {
+      console.error("[pages] list failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    const pages = data || [];
+    for (const p of pages) {
+      p.files = await attachUrls(context.supabase, p.files || []);
+    }
+    return pages;
+  });
+
+export const upsertPage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id?: string; title: string; text?: string; slug?: string }) =>
+    z
+      .object({
+        id: z.string().uuid().optional(),
+        title: z.string().min(1).max(200),
+        text: z.string().max(20000).optional().default(""),
+        slug: z
+          .string()
+          .min(1)
+          .max(80)
+          .regex(/^[a-z0-9-]+$/)
+          .optional(),
+      })
+      .parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const row: any = {
+      title: data.title,
+      text: data.text ?? "",
+      slug: data.slug || slugify(data.title),
+      created_by: context.userId,
+    };
+    if (data.id) row.id = data.id;
+    const { data: saved, error } = await context.supabase
+      .from("pages")
+      .upsert(row)
+      .select()
+      .single();
+    if (error) {
+      console.error("[pages] upsert failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return saved;
+  });
+
+export const deletePage = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string }) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("pages").delete().eq("id", data.id);
+    if (error) {
+      console.error("[pages] delete failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return { success: true };
+  });
+
+export const registerPageFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: {
+    page_id: string;
+    name: string;
+    mime: string;
+    storage_path: string;
+    is_image: boolean;
+  }) =>
+    z
+      .object({
+        page_id: z.string().uuid(),
+        name: z.string().min(1).max(255),
+        mime: z.string().min(1).max(100),
+        storage_path: z.string().min(1).max(500),
+        is_image: z.boolean(),
+      })
+      .parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data: row, error } = await context.supabase
+      .from("page_files")
+      .insert(data)
+      .select()
+      .single();
+    if (error) {
+      console.error("[pages] register file failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return row;
+  });
+
+export const deletePageFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { id: string }) => z.object({ id: z.string().uuid() }).parse(input))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("page_files").delete().eq("id", data.id);
+    if (error) {
+      console.error("[pages] delete file failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return { success: true };
+  });
+
+// ---------- Public-facing (uses admin client for signed URLs; RLS already allows public read) ----------
+
+export const listPagesPublic = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
     .from("pages")
-    .select(`*, files:page_files(*)`);
-  
-  if (error) throw error;
+    .select("id, slug, title")
+    .order("created_at", { ascending: false });
+  if (error) {
+    console.error("[pages] public list failed", error);
+    throw new Error(ERR_GENERIC);
+  }
   return data || [];
 });
 
-// 4. Secure Upsert Page Function
-export const upsertPage = createServerFn("POST", async (payload: { data: any }) => {
-  await verifyAdminSession();
-
-  const { data, error } = await supabase
-    .from("pages")
-    .upsert(payload.data)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
-});
-
-// 5. Secure Delete Page Function
-export const deletePage = createServerFn("POST", async (payload: { data: { id: string } }) => {
-  await verifyAdminSession();
-
-  const { error } = await supabase
-    .from("pages")
-    .delete()
-    .eq("id", payload.data.id);
-
-  if (error) throw error;
-  return { success: true };
-});
-
-// 6. Secure Register File Function
-export const registerPageFile = createServerFn("POST", async (payload: { data: any }) => {
-  await verifyAdminSession();
-
-  const { data, error } = await supabase
-    .from("page_files")
-    .insert(payload.data)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data;
-});
-
-// 7. Secure Delete File Function
-export const deletePageFile = createServerFn("POST", async (payload: { data: { id: string } }) => {
-  await verifyAdminSession();
-
-  const { error } = await supabase
-    .from("page_files")
-    .delete()
-    .eq("id", payload.data.id);
-
-  if (error) throw error;
-  return { success: true };
-});
+export const getPagePublic = createServerFn({ method: "POST" })
+  .inputValidator((input: { slug: string }) =>
+    z.object({ slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/) }).parse(input),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: page, error } = await supabaseAdmin
+      .from("pages")
+      .select(`id, slug, title, text, files:page_files(id, name, mime, storage_path, is_image)`)
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (error) {
+      console.error("[pages] public get failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    if (!page) throw new Error(ERR_NOT_FOUND);
+    page.files = await attachUrls(supabaseAdmin, page.files || []);
+    return page;
+  });
