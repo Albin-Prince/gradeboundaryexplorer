@@ -17,4 +17,11 @@ export default defineConfig({
       "@": "/src",
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: "./src/start.ts", // TanStack Start's build execution entry point
+      },
+    },
+  },
 });
