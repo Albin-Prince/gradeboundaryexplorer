@@ -123,7 +123,9 @@ function Explorer() {
 
         <div className="mt-auto pt-6 text-xs leading-relaxed text-[var(--sidebar-muted)]">
           Data sourced from official AQA grade boundary publications (2019, 2022–2025). For reference only.
-          <div className="mt-3"><Link to="/admin" className="hover:text-[var(--sidebar-fg)]">Admin →</Link></div>
+          {isAdminOrOwner && (
+            <div className="mt-3"><Link to="/admin" className="hover:text-[var(--sidebar-fg)]">Admin →</Link></div>
+          )}
         </div>
       </aside>
 
