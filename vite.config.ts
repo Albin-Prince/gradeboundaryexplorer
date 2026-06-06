@@ -12,13 +12,13 @@ export default defineConfig({
       "@": "/src",
     },
   },
-  // This text-replaces the broken import object globally during compilation
+  // Replaces the variable token globally with a safe object literal string string structure
   define: {
-    "AsyncLocalStorage": "class { disable() {}; enable() {}; enterWith() {}; run(s, cb) { return cb(); }; value() {} }"
+    "AsyncLocalStorage": "Object"
   },
   build: {
     rollupOptions: {
-      // Tells Rollup to stop freaking out about this module entirely
+      // Directs Rollup to completely drop external lookup bindings for node modules
       external: ["node:async_hooks"],
     }
   }
