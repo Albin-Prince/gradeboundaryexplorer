@@ -240,6 +240,7 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
                   <button
                     onClick={async () => {
                       if (confirm("Delete this page?")) {
+                        if (!p.id) return;
                         await deleteFn({ data: { id: p.id } });
                         qc.invalidateQueries({ queryKey: ["admin-pages"] });
                       }
