@@ -27,8 +27,12 @@ function Explorer() {
   const [showPct, setShowPct] = useState(false);
   const [session, setSession] = useState<any>(null);
 
+  const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
+
   const listPages = useServerFn(listPagesPublic);
   const pagesQ = useQuery({ queryKey: ["pages"], queryFn: () => listPages() });
+  const checkAdmin = useServerFn(isAdmin);
+  const checkOwner = useServerFn(isOwner);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
