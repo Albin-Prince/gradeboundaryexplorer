@@ -12,6 +12,7 @@ import {
   registerPageFile,
   deletePageFile,
 } from "@/lib/pages.functions";
+import { isOwner as isOwnerFn, listUsersWithRoles, grantAdmin, revokeAdmin } from "@/lib/admin-users.functions";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Session } from "@supabase/supabase-js";
 
@@ -220,6 +221,8 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 p-6">
+        <OwnerUsersSection />
+
         <button onClick={() => setEditing({ title: "", text: "" })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
 
         {editing && (
