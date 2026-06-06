@@ -3,7 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DATA, GRADE_COLORS, GCSE_GRADES, A_GRADES, predict } from "@/lib/grade-utils";
-import { listPagesPublic } from "@/lib/pages.functions";
+import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
+import { isOwner } from "@/lib/admin-users.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -26,14 +27,32 @@ function Explorer() {
   const [showPct, setShowPct] = useState(false);
   const [session, setSession] = useState<any>(null);
 
+  const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
+
   const listPages = useServerFn(listPagesPublic);
   const pagesQ = useQuery({ queryKey: ["pages"], queryFn: () => listPages() });
+  const checkAdmin = useServerFn(isAdmin);
+  const checkOwner = useServerFn(isOwner);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (!session) { setIsAdminOrOwner(false); return; }
+    let cancelled = false;
+    (async () => {
+      try {
+        const [a, o] = await Promise.all([checkAdmin(), checkOwner()]);
+        if (!cancelled) setIsAdminOrOwner(a.isAdmin || o.isOwner);
+      } catch {
+        if (!cancelled) setIsAdminOrOwner(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [session]);
 
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
@@ -104,7 +123,9 @@ function Explorer() {
 
         <div className="mt-auto pt-6 text-xs leading-relaxed text-[var(--sidebar-muted)]">
           Data sourced from official AQA grade boundary publications (2019, 2022–2025). For reference only.
-          <div className="mt-3"><Link to="/admin" className="hover:text-[var(--sidebar-fg)]">Admin →</Link></div>
+          {isAdminOrOwner && (
+            <div className="mt-3"><Link to="/admin" className="hover:text-[var(--sidebar-fg)]">Admin →</Link></div>
+          )}
         </div>
       </aside>
 
