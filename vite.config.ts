@@ -1,9 +1,18 @@
-import { defineConfig } from '@tanstack/start/config'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { lovableTanStackConfig } from "@lovable.dev/vite-tanstack-config";
 
+// https://vitejs.dev/config/
 export default defineConfig({
-  start: {
-    server: {
-      preset: 'netlify'
-    }
-  }
-})
+  plugins: [
+    react(),
+    tsconfigPaths(),
+    lovableTanStackConfig()
+  ],
+  resolve: {
+    alias: {
+      "@": "/src",
+    },
+  },
+});
