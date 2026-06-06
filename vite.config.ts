@@ -12,13 +12,13 @@ export default defineConfig({
       "@": "/src",
     },
   },
-  // Replaces the variable token globally with a safe object literal string string structure
-  define: {
-    "AsyncLocalStorage": "Object"
+  // This explicitly forces Vite to drop the server bundling environment steps
+  ssr: {
+    noExternal: true,
   },
   build: {
+    ssr: false, // Forces a strict static client build
     rollupOptions: {
-      // Directs Rollup to completely drop external lookup bindings for node modules
       external: ["node:async_hooks"],
     }
   }
