@@ -10,7 +10,7 @@ export const listPinned = createServerFn({ method: "GET" })
       .from("pinned_subjects")
       .select("*")
       .order("created_at", { ascending: true });
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return data || [];
   });
 
@@ -33,7 +33,7 @@ export const addPinned = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: userId })
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return row;
   });
 
@@ -43,7 +43,7 @@ export const removePinned = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const { supabase } = context;
     const { error } = await supabase.from("pinned_subjects").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return { ok: true };
   });
 
@@ -55,7 +55,7 @@ export const listMocks = createServerFn({ method: "GET" })
       .from("mock_scores")
       .select("*")
       .order("mock_date", { ascending: true });
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return data || [];
   });
 
@@ -88,7 +88,7 @@ export const addMock = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: userId })
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return row;
   });
 
@@ -98,6 +98,6 @@ export const deleteMock = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const { supabase } = context;
     const { error } = await supabase.from("mock_scores").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
+    if (error) console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again.");
     return { ok: true };
   });
