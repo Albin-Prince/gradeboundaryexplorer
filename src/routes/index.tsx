@@ -40,6 +40,20 @@ function Explorer() {
     return () => data.subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (!session) { setIsAdminOrOwner(false); return; }
+    let cancelled = false;
+    (async () => {
+      try {
+        const [a, o] = await Promise.all([checkAdmin(), checkOwner()]);
+        if (!cancelled) setIsAdminOrOwner(a.isAdmin || o.isOwner);
+      } catch {
+        if (!cancelled) setIsAdminOrOwner(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [session]);
+
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
   const subjects = qual && board ? Object.keys(DATA[qual][board]) : [];
