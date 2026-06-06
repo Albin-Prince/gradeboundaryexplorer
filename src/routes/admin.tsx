@@ -324,3 +324,103 @@ function PageEditor({ page, onCancel, onSave }: { page: Page; onCancel: () => vo
     </form>
   );
 }
+
+function OwnerUsersSection() {
+  const qc = useQueryClient();
+  const isOwnerCall = useServerFn(isOwnerFn);
+  const listUsersCall = useServerFn(listUsersWithRoles);
+  const grantCall = useServerFn(grantAdmin);
+  const revokeCall = useServerFn(revokeAdmin);
+
+  const ownerQ = useQuery({ queryKey: ["is-owner"], queryFn: () => isOwnerCall() });
+  const enabled = !!ownerQ.data?.isOwner;
+  const usersQ = useQuery({
+    queryKey: ["all-users"],
+    queryFn: () => listUsersCall(),
+    enabled,
+  });
+
+  if (!enabled) return null;
+
+  return (
+    <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="text-lg font-semibold">👑 Owner — Users & roles</h2>
+        <button
+          onClick={() => qc.invalidateQueries({ queryKey: ["all-users"] })}
+          className="text-sm text-[var(--text-muted)] hover:underline"
+        >
+          Refresh
+        </button>
+      </div>
+      {usersQ.isLoading && <p className="text-sm text-[var(--text-muted)]">Loading users…</p>}
+      {usersQ.error && <p className="text-sm text-red-500">Could not load users.</p>}
+      {usersQ.data && (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-[var(--text-muted)]">
+              <tr>
+                <th className="py-2 pr-3">Email</th>
+                <th className="py-2 pr-3">Joined</th>
+                <th className="py-2 pr-3">Role</th>
+                <th className="py-2 pr-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {usersQ.data.map((u: any) => (
+                <tr key={u.id} className="border-t border-[var(--border)]">
+                  <td className="py-2 pr-3">
+                    {u.email}
+                    {u.is_owner && <span className="ml-2 rounded bg-yellow-500/20 px-1.5 py-0.5 text-xs text-yellow-600">owner</span>}
+                  </td>
+                  <td className="py-2 pr-3 text-[var(--text-muted)]">{new Date(u.created_at).toLocaleDateString()}</td>
+                  <td className="py-2 pr-3">
+                    {u.is_admin ? (
+                      <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-xs text-blue-600">admin</span>
+                    ) : (
+                      <span className="text-[var(--text-muted)]">student</span>
+                    )}
+                  </td>
+                  <td className="py-2 pr-3 text-right">
+                    {u.is_owner ? (
+                      <span className="text-xs text-[var(--text-muted)]">—</span>
+                    ) : u.is_admin ? (
+                      <button
+                        onClick={async () => {
+                          if (!confirm(`Remove admin from ${u.email}?`)) return;
+                          try {
+                            await revokeCall({ data: { userId: u.id } });
+                            qc.invalidateQueries({ queryKey: ["all-users"] });
+                          } catch (e: any) {
+                            alert(e?.message || "Failed");
+                          }
+                        }}
+                        className="text-xs text-red-500 hover:underline"
+                      >
+                        Revoke admin
+                      </button>
+                    ) : (
+                      <button
+                        onClick={async () => {
+                          try {
+                            await grantCall({ data: { userId: u.id } });
+                            qc.invalidateQueries({ queryKey: ["all-users"] });
+                          } catch (e: any) {
+                            alert(e?.message || "Failed");
+                          }
+                        }}
+                        className="text-xs text-blue-500 hover:underline"
+                      >
+                        Make admin
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
