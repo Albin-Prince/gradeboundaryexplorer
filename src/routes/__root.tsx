@@ -4,14 +4,18 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { UserMenu } from "@/components/UserMenu";
+import { AppSidebar } from "@/components/AppSidebar";
+import { SiteFooter } from "@/components/SiteFooter";
+import { VisitTracker } from "@/components/VisitTracker";
 
 function NotFoundComponent() {
   return (
@@ -120,12 +124,29 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [collapsed, setCollapsed] = useState(false);
+
+  // Chromeless pages (own layout): admin + auth
+  const chromeless = pathname === "/auth" || pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
+      <VisitTracker />
       <UserMenu />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {chromeless ? (
+        <Outlet />
+      ) : (
+        <div className="flex min-h-screen w-full bg-[var(--bg)] text-[var(--text-main)]">
+          <AppSidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
+          <div className="flex min-h-screen flex-1 flex-col">
+            <main className="flex-1">
+              <Outlet />
+            </main>
+            <SiteFooter />
+          </div>
+        </div>
+      )}
     </QueryClientProvider>
   );
 }
