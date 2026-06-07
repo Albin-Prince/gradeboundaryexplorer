@@ -230,9 +230,10 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 p-6">
+        <DashboardStats />
         <OwnerUsersSection />
 
-        <button onClick={() => setEditing({ title: "", text: "" })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
+        <button onClick={() => setEditing({ title: "", text: "", placement: "footer", footer_column: "Resources", sort_order: 0 })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
 
         {editing && (
           <PageEditor page={editing} onCancel={() => setEditing(null)} onSave={save} />
