@@ -437,3 +437,90 @@ function OwnerUsersSection() {
     </section>
   );
 }
+
+function DashboardStats() {
+  const online = useOnlineCount();
+  const statsFn = useServerFn(getDashboardStats);
+  const statsQ = useQuery({ queryKey: ["dash-stats"], queryFn: () => statsFn(), refetchInterval: 60_000 });
+  const s = statsQ.data;
+
+  return (
+    <section className="grid gap-4 md:grid-cols-3">
+      <StatCard label="Online now" value={String(online)} hint="Live presence" />
+      <StatCard label="Total sign-ups" value={s ? String(s.totalSignups) : "…"} hint={s ? `+${s.signupsLast7} in last 7 days` : ""} />
+      <StatCard label="Visits (30d)" value={s ? String(s.totalVisits30d) : "…"} hint="See chart below" />
+      <div className="md:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+        <h3 className="mb-3 text-sm font-semibold text-[var(--text-muted)]">Visits — last 30 days</h3>
+        <div className="h-56 w-full">
+          {s && (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={s.visitsPerDay} margin={{ left: 0, right: 12, top: 8, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
+                <YAxis tick={{ fontSize: 10 }} stroke="var(--text-muted)" allowDecimals={false} />
+                <Tooltip />
+                <Line type="monotone" dataKey="count" stroke="#3b82f6" strokeWidth={2} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+      <div className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{label}</div>
+      <div className="mt-1 text-3xl font-bold">{value}</div>
+      {hint && <div className="mt-1 text-xs text-[var(--text-muted)]">{hint}</div>}
+    </div>
+  );
+}
+
+function PlacementControls({ page }: { page: Page }) {
+  const qc = useQueryClient();
+  const reorderFn = useServerFn(reorderPages);
+  const [placement, setPlacement] = useState<"sidebar" | "footer">(page.placement ?? "footer");
+  const [col, setCol] = useState<string>(page.footer_column ?? "Resources");
+  const [order, setOrder] = useState<number>(page.sort_order ?? 0);
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    if (!page.id) return;
+    setBusy(true);
+    try {
+      await reorderFn({ data: { items: [{ id: page.id, placement, footer_column: placement === "footer" ? col : null, sort_order: order }] } });
+      qc.invalidateQueries({ queryKey: ["admin-pages"] });
+      qc.invalidateQueries({ queryKey: ["pages-nav"] });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-dashed border-[var(--border)] p-3">
+      <div>
+        <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Placement</label>
+        <select value={placement} onChange={(e) => setPlacement(e.target.value as any)} className="rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm">
+          <option value="sidebar">Sidebar</option>
+          <option value="footer">Footer</option>
+        </select>
+      </div>
+      {placement === "footer" && (
+        <div>
+          <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Footer column</label>
+          <select value={col} onChange={(e) => setCol(e.target.value)} className="rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm">
+            {FOOTER_COLUMNS.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+      )}
+      <div>
+        <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Order</label>
+        <input type="number" min={0} value={order} onChange={(e) => setOrder(Number(e.target.value))} className="w-20 rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm" />
+      </div>
+      <button onClick={save} disabled={busy} className="rounded bg-blue-600 px-3 py-2 text-xs text-white disabled:opacity-50">{busy ? "Saving…" : "Save placement"}</button>
+    </div>
+  );
+}
