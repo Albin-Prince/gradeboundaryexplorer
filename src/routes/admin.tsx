@@ -242,12 +242,12 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
         <section className="space-y-3">
           {pages.map((p) => (
             <div key={p.id} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
-              <div className="flex items-start justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <h2 className="text-lg font-semibold">{p.title}</h2>
                   <p className="text-xs text-[var(--text-muted)]">/p/{p.slug}</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex shrink-0 gap-2">
                   <Link to="/p/$slug" params={{ slug: p.slug ?? "" }} className="text-sm text-blue-500 hover:underline">View</Link>
                   <button onClick={() => setEditing(p)} className="text-sm text-blue-500 hover:underline">Edit</button>
                   <button
@@ -264,6 +264,9 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
                   </button>
                 </div>
               </div>
+
+              <PlacementControls page={p} />
+
 
               <div className="mt-3">
                 <label className="text-sm">Upload image or file:&nbsp;</label>
