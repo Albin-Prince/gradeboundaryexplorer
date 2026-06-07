@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 import {
   isAdmin as isAdminFn,
@@ -11,8 +12,11 @@ import {
   deletePage,
   registerPageFile,
   deletePageFile,
+  reorderPages,
 } from "@/lib/pages.functions";
 import { isOwner as isOwnerFn, listUsersWithRoles, grantAdmin, revokeAdmin } from "@/lib/admin-users.functions";
+import { getDashboardStats } from "@/lib/analytics.functions";
+import { useOnlineCount } from "@/hooks/usePresence";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Session } from "@supabase/supabase-js";
 
@@ -31,7 +35,12 @@ interface Page {
   text: string;
   slug?: string;
   files?: PageFile[];
+  placement?: "sidebar" | "footer";
+  footer_column?: string | null;
+  sort_order?: number;
 }
+
+const FOOTER_COLUMNS = ["Resources", "Dashboard", "Company", "Subjects"] as const;
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — Grade Explorer" }] }),
@@ -221,9 +230,10 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 p-6">
+        <DashboardStats />
         <OwnerUsersSection />
 
-        <button onClick={() => setEditing({ title: "", text: "" })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
+        <button onClick={() => setEditing({ title: "", text: "", placement: "footer", footer_column: "Resources", sort_order: 0 })} className="rounded bg-blue-600 px-4 py-2 text-white">+ New page</button>
 
         {editing && (
           <PageEditor page={editing} onCancel={() => setEditing(null)} onSave={save} />
@@ -232,12 +242,12 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
         <section className="space-y-3">
           {pages.map((p) => (
             <div key={p.id} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
-              <div className="flex items-start justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
                   <h2 className="text-lg font-semibold">{p.title}</h2>
                   <p className="text-xs text-[var(--text-muted)]">/p/{p.slug}</p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex shrink-0 gap-2">
                   <Link to="/p/$slug" params={{ slug: p.slug ?? "" }} className="text-sm text-blue-500 hover:underline">View</Link>
                   <button onClick={() => setEditing(p)} className="text-sm text-blue-500 hover:underline">Edit</button>
                   <button
@@ -254,6 +264,9 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
                   </button>
                 </div>
               </div>
+
+              <PlacementControls page={p} />
+
 
               <div className="mt-3">
                 <label className="text-sm">Upload image or file:&nbsp;</label>
@@ -422,5 +435,92 @@ function OwnerUsersSection() {
         </div>
       )}
     </section>
+  );
+}
+
+function DashboardStats() {
+  const online = useOnlineCount();
+  const statsFn = useServerFn(getDashboardStats);
+  const statsQ = useQuery({ queryKey: ["dash-stats"], queryFn: () => statsFn(), refetchInterval: 60_000 });
+  const s = statsQ.data;
+
+  return (
+    <section className="grid gap-4 md:grid-cols-3">
+      <StatCard label="Online now" value={String(online)} hint="Live presence" />
+      <StatCard label="Total sign-ups" value={s ? String(s.totalSignups) : "…"} hint={s ? `+${s.signupsLast7} in last 7 days` : ""} />
+      <StatCard label="Visits (30d)" value={s ? String(s.totalVisits30d) : "…"} hint="See chart below" />
+      <div className="md:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+        <h3 className="mb-3 text-sm font-semibold text-[var(--text-muted)]">Visits — last 30 days</h3>
+        <div className="h-56 w-full">
+          {s && (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={s.visitsPerDay} margin={{ left: 0, right: 12, top: 8, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                <XAxis dataKey="date" tick={{ fontSize: 10 }} stroke="var(--text-muted)" />
+                <YAxis tick={{ fontSize: 10 }} stroke="var(--text-muted)" allowDecimals={false} />
+                <Tooltip />
+                <Line type="monotone" dataKey="count" stroke="#3b82f6" strokeWidth={2} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
+  return (
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+      <div className="text-xs uppercase tracking-widest text-[var(--text-muted)]">{label}</div>
+      <div className="mt-1 text-3xl font-bold">{value}</div>
+      {hint && <div className="mt-1 text-xs text-[var(--text-muted)]">{hint}</div>}
+    </div>
+  );
+}
+
+function PlacementControls({ page }: { page: Page }) {
+  const qc = useQueryClient();
+  const reorderFn = useServerFn(reorderPages);
+  const [placement, setPlacement] = useState<"sidebar" | "footer">(page.placement ?? "footer");
+  const [col, setCol] = useState<string>(page.footer_column ?? "Resources");
+  const [order, setOrder] = useState<number>(page.sort_order ?? 0);
+  const [busy, setBusy] = useState(false);
+
+  async function save() {
+    if (!page.id) return;
+    setBusy(true);
+    try {
+      await reorderFn({ data: { items: [{ id: page.id, placement, footer_column: placement === "footer" ? col : null, sort_order: order }] } });
+      qc.invalidateQueries({ queryKey: ["admin-pages"] });
+      qc.invalidateQueries({ queryKey: ["pages-nav"] });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-3 flex flex-wrap items-end gap-3 rounded-md border border-dashed border-[var(--border)] p-3">
+      <div>
+        <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Placement</label>
+        <select value={placement} onChange={(e) => setPlacement(e.target.value as any)} className="rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm">
+          <option value="sidebar">Sidebar</option>
+          <option value="footer">Footer</option>
+        </select>
+      </div>
+      {placement === "footer" && (
+        <div>
+          <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Footer column</label>
+          <select value={col} onChange={(e) => setCol(e.target.value)} className="rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm">
+            {FOOTER_COLUMNS.map((c) => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+      )}
+      <div>
+        <label className="block text-[10px] uppercase tracking-widest text-[var(--text-muted)]">Order</label>
+        <input type="number" min={0} value={order} onChange={(e) => setOrder(Number(e.target.value))} className="w-20 rounded border border-[var(--border)] bg-[var(--card-alt-bg)] p-2 text-sm" />
+      </div>
+      <button onClick={save} disabled={busy} className="rounded bg-blue-600 px-3 py-2 text-xs text-white disabled:opacity-50">{busy ? "Saving…" : "Save placement"}</button>
+    </div>
   );
 }

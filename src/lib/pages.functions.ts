@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Generic, non-revealing error messages keep DB/RLS/schema details out of the browser.
 const ERR_GENERIC = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
 const ERR_UNAUTHORIZED = "Unauthorized";
@@ -62,7 +61,9 @@ export const listPagesAdmin = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("pages")
       .select(`*, files:page_files(*)`)
-      .order("created_at", { ascending: false });
+      .order("placement", { ascending: true })
+      .order("footer_column", { ascending: true, nullsFirst: true })
+      .order("sort_order", { ascending: true });
     if (error) {
       console.error("[pages] list failed", error);
       throw new Error(ERR_GENERIC);
@@ -74,20 +75,29 @@ export const listPagesAdmin = createServerFn({ method: "GET" })
     return pages;
   });
 
+const PlacementSchema = z.enum(["sidebar", "footer"]);
+const FooterColumnSchema = z.enum(["Resources", "Dashboard", "Company", "Subjects"]).nullable().optional();
+
 export const upsertPage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id?: string; title: string; text?: string; slug?: string }) =>
+  .inputValidator((input: {
+    id?: string;
+    title: string;
+    text?: string;
+    slug?: string;
+    placement?: "sidebar" | "footer";
+    footer_column?: string | null;
+    sort_order?: number;
+  }) =>
     z
       .object({
         id: z.string().uuid().optional(),
         title: z.string().min(1).max(200),
         text: z.string().max(20000).optional().default(""),
-        slug: z
-          .string()
-          .min(1)
-          .max(80)
-          .regex(/^[a-z0-9-]+$/)
-          .optional(),
+        slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).optional(),
+        placement: PlacementSchema.optional(),
+        footer_column: FooterColumnSchema,
+        sort_order: z.number().int().min(0).max(10000).optional(),
       })
       .parse(input),
   )
@@ -98,6 +108,9 @@ export const upsertPage = createServerFn({ method: "POST" })
       text: data.text ?? "",
       slug: data.slug || slugify(data.title),
       created_by: context.userId,
+      placement: data.placement ?? "footer",
+      footer_column: data.placement === "footer" ? (data.footer_column ?? "Resources") : null,
+      sort_order: data.sort_order ?? 0,
     };
     if (data.id) row.id = data.id;
     const { data: saved, error } = await context.supabase
@@ -110,6 +123,44 @@ export const upsertPage = createServerFn({ method: "POST" })
       throw new Error(ERR_GENERIC);
     }
     return saved;
+  });
+
+export const reorderPages = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: {
+    items: Array<{ id: string; placement: "sidebar" | "footer"; footer_column: string | null; sort_order: number }>;
+  }) =>
+    z
+      .object({
+        items: z.array(
+          z.object({
+            id: z.string().uuid(),
+            placement: PlacementSchema,
+            footer_column: z.string().max(50).nullable(),
+            sort_order: z.number().int().min(0).max(10000),
+          }),
+        ).max(500),
+      })
+      .parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    // Run updates sequentially via supabase client (no transaction needed: each is idempotent)
+    for (const it of data.items) {
+      const { error } = await context.supabase
+        .from("pages")
+        .update({
+          placement: it.placement,
+          footer_column: it.placement === "footer" ? it.footer_column : null,
+          sort_order: it.sort_order,
+        })
+        .eq("id", it.id);
+      if (error) {
+        console.error("[pages] reorder failed", error);
+        throw new Error(ERR_GENERIC);
+      }
+    }
+    return { ok: true };
   });
 
 export const deletePage = createServerFn({ method: "POST" })
@@ -171,13 +222,14 @@ export const deletePageFile = createServerFn({ method: "POST" })
     return { success: true };
   });
 
-// ---------- Public-facing (uses admin client for signed URLs; RLS already allows public read) ----------
+// ---------- Public-facing ----------
 
 export const listPagesPublic = createServerFn({ method: "GET" }).handler(async () => {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await supabaseAdmin
     .from("pages")
-    .select("id, slug, title")
+    .select("id, slug, title, placement, footer_column, sort_order")
+    .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
   if (error) {
     console.error("[pages] public list failed", error);

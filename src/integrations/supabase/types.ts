@@ -118,12 +118,36 @@ export type Database = {
           },
         ]
       }
+      page_visits: {
+        Row: {
+          created_at: string
+          id: string
+          path: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          path: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          path?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       pages: {
         Row: {
           created_at: string
           created_by: string | null
+          footer_column: string | null
           id: string
+          placement: string
           slug: string
+          sort_order: number
           text: string
           title: string
           updated_at: string
@@ -131,8 +155,11 @@ export type Database = {
         Insert: {
           created_at?: string
           created_by?: string | null
+          footer_column?: string | null
           id?: string
+          placement?: string
           slug: string
+          sort_order?: number
           text?: string
           title: string
           updated_at?: string
@@ -140,8 +167,11 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
+          footer_column?: string | null
           id?: string
+          placement?: string
           slug?: string
+          sort_order?: number
           text?: string
           title?: string
           updated_at?: string
