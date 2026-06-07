@@ -35,7 +35,12 @@ interface Page {
   text: string;
   slug?: string;
   files?: PageFile[];
+  placement?: "sidebar" | "footer";
+  footer_column?: string | null;
+  sort_order?: number;
 }
+
+const FOOTER_COLUMNS = ["Resources", "Dashboard", "Company", "Subjects"] as const;
 
 export const Route = createFileRoute("/admin")({
   head: () => ({ meta: [{ title: "Admin — Grade Explorer" }] }),
