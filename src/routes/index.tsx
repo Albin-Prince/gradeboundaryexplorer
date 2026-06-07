@@ -1,11 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { DATA, GRADE_COLORS, GCSE_GRADES, A_GRADES, predict } from "@/lib/grade-utils";
-import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
-import { isOwner } from "@/lib/admin-users.functions";
-import { supabase } from "@/integrations/supabase/client";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
@@ -25,34 +20,6 @@ function Explorer() {
   const [tier, setTier] = useState("");
   const [paper, setPaper] = useState("Overall");
   const [showPct, setShowPct] = useState(false);
-  const [session, setSession] = useState<any>(null);
-
-  const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
-
-  const listPages = useServerFn(listPagesPublic);
-  const pagesQ = useQuery({ queryKey: ["pages"], queryFn: () => listPages() });
-  const checkAdmin = useServerFn(isAdmin);
-  const checkOwner = useServerFn(isOwner);
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    if (!session) { setIsAdminOrOwner(false); return; }
-    let cancelled = false;
-    (async () => {
-      try {
-        const [a, o] = await Promise.all([checkAdmin(), checkOwner()]);
-        if (!cancelled) setIsAdminOrOwner(a.isAdmin || o.isOwner);
-      } catch {
-        if (!cancelled) setIsAdminOrOwner(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [session]);
 
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
@@ -77,148 +44,120 @@ function Explorer() {
     return `${Math.round((v / maxMark) * 100)}%`;
   };
 
-  // Note: paper-level data not in dataset yet; only "Overall" has real numbers.
   const papers = ["Overall", "Paper 1", "Paper 2", "Paper 3"];
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[var(--bg)] text-[var(--text-main)]">
-      <aside className="z-10 flex w-[320px] flex-col bg-[var(--sidebar-bg)] p-6 text-[var(--sidebar-fg)] shadow">
-        <div className="mb-4 flex items-center justify-between border-b-2 border-[var(--sidebar-border)] pb-2.5">
-          <h2 className="text-2xl font-semibold">UK Boundaries</h2>
-          <ThemeToggle />
+    <div className="mx-auto max-w-6xl p-6">
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold">📊 Grade Boundary Explorer</h1>
+          <p className="mt-1 text-sm text-[var(--text-muted)]">
+            Pick a qualification, board, subject and tier to see historical boundaries and a 2026 prediction.
+          </p>
         </div>
+        <ThemeToggle />
+      </header>
 
-        <div className="mb-4 flex flex-wrap gap-2 text-xs">
-          <Link to="/predictor" className="rounded-md bg-[var(--sidebar-hover)] px-3 py-1.5 hover:opacity-80">🔮 Predictor</Link>
-          {session
-            ? <Link to="/mocks" className="rounded-md bg-[var(--sidebar-hover)] px-3 py-1.5 hover:opacity-80">📈 My Mocks</Link>
-            : <Link to="/auth" className="rounded-md bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700">Sign in</Link>}
-        </div>
-
+      <section className="mb-6 grid gap-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow md:grid-cols-3 lg:grid-cols-5">
         <Field label="Qualification"><Select value={qual} onChange={setQual} options={quals} /></Field>
         <Field label="Exam Board"><Select value={board} onChange={setBoard} options={boards} disabled={!qual} /></Field>
         <Field label="Subject"><Select value={subject} onChange={setSubject} options={subjects} disabled={!board} /></Field>
-        <Field label="Tier / Option"><Select value={tier} onChange={setTier} options={tiers} disabled={!subject} /></Field>
-        <Field label="Paper">
-          <Select value={paper} onChange={setPaper} options={papers} disabled={!showing} />
-        </Field>
-
-        <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm text-[var(--sidebar-fg)]">
+        <Field label="Tier"><Select value={tier} onChange={setTier} options={tiers} disabled={!subject} /></Field>
+        <Field label="Paper"><Select value={paper} onChange={setPaper} options={papers} disabled={!showing} /></Field>
+        <label className="col-span-full mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
           <input type="checkbox" checked={showPct} onChange={(e) => setShowPct(e.target.checked)} />
           Show as % of max mark
         </label>
+      </section>
 
-        {pagesQ.data && pagesQ.data.length > 0 && (
-          <div className="mt-6 border-t border-[var(--sidebar-border)] pt-4">
-            <div className="mb-2 text-xs uppercase tracking-widest text-[var(--sidebar-muted)]">Pages</div>
-            <ul className="space-y-1">
-              {pagesQ.data.map((p: any) => (
-                <li key={p.slug}>
-                  <Link to="/p/$slug" params={{ slug: p.slug }} className="block rounded px-2 py-1 text-sm hover:bg-[var(--sidebar-hover)]">{p.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <div className="mt-auto pt-6 text-xs leading-relaxed text-[var(--sidebar-muted)]">
-          Data sourced from official AQA grade boundary publications (2019, 2022–2025). For reference only.
-          {isAdminOrOwner && (
-            <div className="mt-3"><Link to="/admin" className="hover:text-[var(--sidebar-fg)]">Admin →</Link></div>
-          )}
+      {!showing ? (
+        <div className="mt-20 text-center text-[var(--text-muted)]">
+          <h2 className="text-2xl font-semibold text-[var(--text-main)]">Select options above to begin</h2>
         </div>
-      </aside>
+      ) : (
+        <>
+          <h2 className="mb-4 text-2xl font-bold">
+            {subject} <span className="font-normal text-[var(--text-muted)]">({board} {tier})</span>
+          </h2>
+          <p className="mb-6 text-sm text-[var(--text-muted)]">
+            View: <strong>{paper}</strong>
+            {paper !== "Overall" && <span className="ml-2 text-amber-500">— per-paper data not yet imported, showing overall</span>}
+          </p>
 
-      <main className="relative flex-grow overflow-y-auto p-10">
-        {!showing ? (
-          <div className="mt-24 text-center text-[var(--text-muted)]">
-            <h1 className="mb-2 text-5xl">📊</h1>
-            <h2 className="text-2xl font-semibold text-[var(--text-main)]">Grade Boundary Explorer</h2>
-            <p className="mt-2">Select options on the left to begin.</p>
-          </div>
-        ) : (
-          <>
-            <h1 className="mb-2 text-3xl font-bold">{subject} <span className="font-normal text-[var(--text-muted)]">({board} {tier})</span></h1>
-            <p className="mb-6 text-sm text-[var(--text-muted)]">
-              View: <strong>{paper}</strong>
-              {paper !== "Overall" && <span className="ml-2 text-amber-500">— per-paper data not yet imported, showing overall</span>}
-            </p>
-
-            {pred && (
-              <Card>
-                <h3 className="mt-0 mb-2 text-lg font-semibold">🔮 2026 Boundary Prediction</h3>
-                <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}>
-                  {gradeOrder.map((g) => (
-                    <div key={g} className="rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-center">
-                      <div className="mb-1 inline-block rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: GRADE_COLORS[g] || "#718096" }}>{g}</div>
-                      <div className="text-xl font-bold">{fmt(pred[g])}</div>
-                    </div>
-                  ))}
-                </div>
-              </Card>
-            )}
-
+          {pred && (
             <Card>
-              <h3 className="mt-0 mb-2 text-lg font-semibold">Historical Marks</h3>
-              <p className="mb-3 text-sm text-[var(--text-muted)]">Max mark: <strong>{maxMark}</strong></p>
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse">
-                  <thead>
-                    <tr>
-                      <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]">Year</th>
-                      {gradeOrder.map((g) => (
-                        <th key={g} className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]">{g}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {sortedYears.map((yr) => {
-                      const marks = yearsData![String(yr)];
-                      return (
-                        <tr key={yr}>
-                          <td className="border-b border-[var(--border)] p-3 font-semibold">{yr}</td>
-                          {gradeOrder.map((g) => (
-                            <td key={g} className="border-b border-[var(--border)] p-3 text-sm">{marks && marks[g] != null ? fmt(marks[g]) : "—"}</td>
-                          ))}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+              <h3 className="mt-0 mb-2 text-lg font-semibold">🔮 2026 Boundary Prediction</h3>
+              <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}>
+                {gradeOrder.map((g) => (
+                  <div key={g} className="rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-center">
+                    <div className="mb-1 inline-block rounded-full px-3 py-1 text-sm font-bold text-white" style={{ background: GRADE_COLORS[g] || "#718096" }}>{g}</div>
+                    <div className="text-xl font-bold">{fmt(pred[g])}</div>
+                  </div>
+                ))}
               </div>
             </Card>
+          )}
 
-            {pred && (
-              <Card>
-                <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
-                <div className="flex h-[250px] items-end justify-around border-b-2 border-[var(--border)] pt-5">
-                  {gradeOrder.map((g) => {
-                    const v = pred[g];
-                    const h = v != null ? Math.min(100, (v / maxMark) * 100) : 0;
+          <Card>
+            <h3 className="mt-0 mb-2 text-lg font-semibold">Historical Marks</h3>
+            <p className="mb-3 text-sm text-[var(--text-muted)]">Max mark: <strong>{maxMark}</strong></p>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse">
+                <thead>
+                  <tr>
+                    <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]">Year</th>
+                    {gradeOrder.map((g) => (
+                      <th key={g} className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]">{g}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sortedYears.map((yr) => {
+                    const marks = yearsData![String(yr)];
                     return (
-                      <div key={g} className="flex max-w-[60px] flex-1 flex-col items-center">
-                        <div className="flex h-full w-full items-end justify-center">
-                          <div className="w-[70%] rounded-t transition-all duration-700" style={{ height: `${h}%`, background: GRADE_COLORS[g] || "#ccc", minHeight: "2px" }} />
-                        </div>
-                        <div className="mt-2 text-sm font-bold">{g}</div>
-                      </div>
+                      <tr key={yr}>
+                        <td className="border-b border-[var(--border)] p-3 font-semibold">{yr}</td>
+                        {gradeOrder.map((g) => (
+                          <td key={g} className="border-b border-[var(--border)] p-3 text-sm">{marks && marks[g] != null ? fmt(marks[g]) : "—"}</td>
+                        ))}
+                      </tr>
                     );
                   })}
-                </div>
-                <p className="mt-2 text-center text-xs text-[var(--text-muted)]">Height relative to Max Mark ({maxMark})</p>
-              </Card>
-            )}
-          </>
-        )}
-      </main>
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          {pred && (
+            <Card>
+              <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
+              <div className="flex h-[250px] items-end justify-around border-b-2 border-[var(--border)] pt-5">
+                {gradeOrder.map((g) => {
+                  const v = pred[g];
+                  const h = v != null ? Math.min(100, (v / maxMark) * 100) : 0;
+                  return (
+                    <div key={g} className="flex max-w-[60px] flex-1 flex-col items-center">
+                      <div className="flex h-full w-full items-end justify-center">
+                        <div className="w-[70%] rounded-t transition-all duration-700" style={{ height: `${h}%`, background: GRADE_COLORS[g] || "#ccc", minHeight: "2px" }} />
+                      </div>
+                      <div className="mt-2 text-sm font-bold">{g}</div>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="mt-2 text-center text-xs text-[var(--text-muted)]">Height relative to Max Mark ({maxMark})</p>
+            </Card>
+          )}
+        </>
+      )}
     </div>
   );
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="mb-4">
-      <label className="mb-2 block text-xs uppercase tracking-widest text-[var(--sidebar-muted)]">{label}</label>
+    <div>
+      <label className="mb-2 block text-xs uppercase tracking-widest text-[var(--text-muted)]">{label}</label>
       {children}
     </div>
   );
@@ -227,7 +166,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Select({ value, onChange, options, disabled }: { value: string; onChange: (v: string) => void; options: string[]; disabled?: boolean }) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled}
-      className="w-full cursor-pointer rounded-md border border-[var(--sidebar-border)] bg-[var(--sidebar-hover)] p-3 text-base text-[var(--sidebar-fg)] outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50">
+      className="w-full cursor-pointer rounded-md border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50">
       <option value="">Select...</option>
       {options.map((o) => <option key={o} value={o}>{o}</option>)}
     </select>
