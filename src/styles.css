@@ -108,3 +108,16 @@
   body { background-color: var(--bg); color: var(--text-main); }
   html, body { color-scheme: light dark; }
 }
+
+/* ... everything else stays exactly the same above ... */
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--bg); color: var(--text-main); }
+  html, body { color-scheme: light dark; }
+}
+
+/* Add this right here to hide the badge */
+#lovable-badge {
+  display: none !important;
+}
