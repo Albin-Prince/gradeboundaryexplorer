@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 
 import {
   isAdmin as isAdminFn,
@@ -11,8 +12,11 @@ import {
   deletePage,
   registerPageFile,
   deletePageFile,
+  reorderPages,
 } from "@/lib/pages.functions";
 import { isOwner as isOwnerFn, listUsersWithRoles, grantAdmin, revokeAdmin } from "@/lib/admin-users.functions";
+import { getDashboardStats } from "@/lib/analytics.functions";
+import { useOnlineCount } from "@/hooks/usePresence";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Session } from "@supabase/supabase-js";
 
