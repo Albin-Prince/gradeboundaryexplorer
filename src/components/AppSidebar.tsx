@@ -18,11 +18,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
 import { isOwner } from "@/lib/admin-users.functions";
 
-const NAV_PRIMARY = [
+type NavItem = { label: string; to: string; icon: typeof BarChart3; authOnly?: boolean };
+const NAV_PRIMARY: NavItem[] = [
   { label: "Explorer", to: "/", icon: BarChart3 },
   { label: "Predictor", to: "/predictor", icon: Sparkles },
   { label: "My Mocks", to: "/mocks", icon: LineChart, authOnly: true },
-] as const;
+];
 
 export function AppSidebar({
   collapsed,
