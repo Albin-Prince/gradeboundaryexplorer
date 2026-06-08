@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileText,
+  BookOpen,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
@@ -22,6 +23,7 @@ type NavItem = { label: string; to: string; icon: typeof BarChart3; authOnly?: b
 const NAV_PRIMARY: NavItem[] = [
   { label: "Explorer", to: "/", icon: BarChart3 },
   { label: "Predictor", to: "/predictor", icon: Sparkles },
+  { label: "Courses", to: "/courses", icon: BookOpen },
   { label: "My Mocks", to: "/mocks", icon: LineChart, authOnly: true },
 ];
 

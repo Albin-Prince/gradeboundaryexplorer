@@ -29,6 +29,80 @@ export type Database = {
         }
         Relationships: []
       }
+      course_sections: {
+        Row: {
+          course_id: string
+          created_at: string
+          id: string
+          kind: string
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          course_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_sections_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          exam_board: string
+          id: string
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          exam_board?: string
+          id?: string
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          exam_board?: string
+          id?: string
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       mock_scores: {
         Row: {
           board: string
@@ -76,6 +150,54 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      note_nodes: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          parent_id: string | null
+          section_id: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          section_id: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          parent_id?: string | null
+          section_id?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "note_nodes_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "note_nodes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "note_nodes_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "course_sections"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       page_files: {
         Row: {
@@ -177,6 +299,140 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      paper_buttons: {
+        Row: {
+          created_at: string
+          id: string
+          label: string
+          row_id: string
+          sort_order: number
+          storage_path: string | null
+          url: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          label: string
+          row_id: string
+          sort_order?: number
+          storage_path?: string | null
+          url?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          label?: string
+          row_id?: string
+          sort_order?: number
+          storage_path?: string | null
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_buttons_row_id_fkey"
+            columns: ["row_id"]
+            isOneToOne: false
+            referencedRelation: "paper_rows"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paper_groups: {
+        Row: {
+          created_at: string
+          id: string
+          section_id: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          section_id: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          section_id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_groups_section_id_fkey"
+            columns: ["section_id"]
+            isOneToOne: false
+            referencedRelation: "course_sections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paper_rows: {
+        Row: {
+          created_at: string
+          id: string
+          sort_order: number
+          subgroup_id: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          sort_order?: number
+          subgroup_id: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          sort_order?: number
+          subgroup_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_rows_subgroup_id_fkey"
+            columns: ["subgroup_id"]
+            isOneToOne: false
+            referencedRelation: "paper_subgroups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      paper_subgroups: {
+        Row: {
+          created_at: string
+          group_id: string
+          id: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          group_id: string
+          id?: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "paper_subgroups_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "paper_groups"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pinned_subjects: {
         Row: {

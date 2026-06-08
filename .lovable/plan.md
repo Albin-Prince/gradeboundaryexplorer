@@ -1,68 +1,80 @@
-# Grade Boundary Explorer — Major Upgrade
+# Courses Feature
 
-## 1. Enable Lovable Cloud
-Turn on Cloud so admin updates sync across devices and students can log in.
+A new **Courses** entry in the sidebar. Admin builds the entire library; everyone can browse.
 
-## 2. Database schema (migration)
-- `profiles` — id (FK auth.users), email, display_name
-- `user_roles` + `app_role` enum (`admin`, `student`) + `has_role()` security definer
-- `pages` — id, slug (unique), title, text, created_by, created_at, updated_at
-- `page_files` — id, page_id, name, mime, storage_path, is_image, sort
-- `pinned_subjects` — id, user_id, qual, board, subject, tier (unique per user)
-- `mock_scores` — id, user_id, qual, board, subject, tier, mock_label, mock_color, date, marks (jsonb: `{overall: 80, paper1: 40, paper2: 40}`), max_marks (jsonb)
-- Storage bucket `page-assets` (public) for admin photos/files
-- RLS: pages readable by all, writable by admins; mock_scores + pinned_subjects owner-only; profiles owner-read
+## What admins can build
 
-## 3. Parse paper-by-paper data
-Re-run a Python script over `/dev-server/csv-source/*.csv` to extract the per-paper sections at the bottom of each CSV. Output `src/data/explorer.json` extended so each subject/tier has `papers: { "Paper 1": { max_mark, years: {...} }, "Paper 2": {...} }` alongside the existing overall.
+```
+Courses
+└── Subject  (title + exam board, e.g. "GCSE Maths — AQA")
+    └── Section  (admin adds as many as they want: "Past Papers", "Notes", "Videos"…)
+        ├── kind = papers   → editable groups of buttons (links or uploaded files)
+        └── kind = notes    → hierarchical tree (Unit › Topic › Section › Subsection) with rich-text + images
+```
 
-## 4. Auth
-- `/auth` route — email+password sign-up / sign-in via Lovable Cloud
-- Root `onAuthStateChange` listener invalidates router on sign-in/out
-- `_authenticated/` layout (client-only gate, `ssr:false`) for student pages
-- Promote first admin: hard-code `Admin / Admin@123` → on first sign-in seed a row in `user_roles` with `admin`. Existing `/admin` login screen stays as a shortcut that signs into Cloud with that account.
+## Papers section (matches image 1)
 
-## 5. Admin (cloud-backed)
-Rewrite `/admin`:
-- Sign in with the admin account → checks `has_role(user, 'admin')`
-- CRUD `pages` table via server functions (`pages.functions.ts`)
-- Upload images/files to `page-assets` bucket; store metadata in `page_files`
-- Public `/p/$slug` reads from DB so every visitor sees latest content
+```
+[Title: AQA GCSE Maths Past Papers June 2024]
+  [Subheading: Foundation]
+    Paper 1: Non-Calc — [Past Paper] [Mark Scheme] [Sit Online]   ← each button editable: name + (URL or uploaded file)
+    Paper 2: Calculator — …
+  [Subheading: Higher]
+    …
+```
 
-## 6. Mock Grade Predictor (`/predictor`)
-- Pick board/subject/tier → enter raw mark → bar chart showing what grade that mark earned each year 2019–2025 plus the predicted 2026 grade
-- Uses existing `gradeForMark` logic against `explorer.json`
+Admin can add/remove/reorder groups, subheadings, rows, and buttons. Each button stores either a URL or a file from the `page-assets` bucket. Visitors click → opens in new tab.
 
-## 7. Subject explorer enhancements (existing `/`)
-- New "Paper" selector after Tier: Overall / Paper 1 / Paper 2 / etc.
-- Checkbox row "Show % of max mark" — toggles raw marks vs percentages in the historical table
+## Notes section (matches image 2)
 
-## 8. Student mock tracker (`/_authenticated/mocks`)
-- Pin subjects (writes `pinned_subjects`)
-- Add mock score form: pick pinned subject + paper, choose mock label (Mock 1 / Mock 2 / ...) + color, enter marks (overall, paper 1, paper 2…)
-- Progress line chart per subject: x = date, y = % of max, one colored line per mock label
-- Comparison vs grade boundaries shown alongside
+Left tree of nodes (Unit › Topic › Section › Subsection), right panel renders the selected node's rich-text content (TipTap with headings, paragraphs, lists, images). Images upload to `page-assets`.
 
-## 9. Dark mode
-Add a theme toggle in the sidebar header. CSS variables in `src/styles.css` already drive theming — add a `[data-theme="dark"]` block + a `ThemeToggle` component that flips `document.documentElement.dataset.theme` and persists to `localStorage`.
+## Routes
 
-## 10. Charts
-Use Recharts (already in project) for the predictor bar chart and mock progress line chart so they render reliably.
+- `/courses` — grid of subjects
+- `/courses/$subject` — list of sections
+- `/courses/$subject/$section` — papers view OR notes view
+- `/admin/courses` — full CRUD: subjects, sections, papers tree, notes tree, rich-text editor
 
----
+Sidebar gets a new **Courses** link (icon: BookOpen) above Pages.
 
-## Technical notes
-- Server fns under `src/lib/*.functions.ts`; admin client `client.server` only inside `.handler()` via `await import()`.
-- `attachSupabaseAuth` middleware (verify it's wired in `src/start.ts`).
-- Migrations create tables + GRANTs + RLS in same file.
-- Storage bucket created via `supabase--storage_create_bucket`.
-- Existing `src/lib/pages-store.ts` removed; replaced by server-fn calls. Old localStorage pages won't migrate (one-time loss — admin re-enters them).
+## Technical
 
----
+### Schema (one migration)
 
-## Out of scope for this round
-- Password reset flow (can add later)
-- Sharing mocks between students
-- Editing existing mock entries (delete + re-add for v1)
+```
+courses(id, slug, title, exam_board, sort_order, timestamps)
+course_sections(id, course_id, title, kind enum['papers','notes'], sort_order)
 
-Shall I proceed?
+paper_groups(id, section_id, title, sort_order)
+paper_subgroups(id, group_id, title, sort_order)        -- "Foundation" / "Higher"
+paper_rows(id, subgroup_id, title, sort_order)          -- "Paper 1: Non-Calc"
+paper_buttons(id, row_id, label, url, storage_path, sort_order)  -- one of url/storage_path
+
+note_nodes(id, section_id, parent_id, title, content html, sort_order)
+```
+
+RLS: public SELECT on all course tables; admin-only write via `has_role(auth.uid(),'admin')`. GRANTs for anon (read) + authenticated + service_role.
+
+### Server fns (`src/lib/courses.functions.ts`)
+
+Public: `listCourses`, `getCourse(slug)`, `getSection(courseSlug, sectionSlug)` returning the full nested tree with signed URLs for uploaded files.
+
+Admin: `upsertCourse`, `deleteCourse`, `upsertSection`, `deleteSection`, `upsertPaperGroup/Subgroup/Row/Button` + deletes, `upsertNoteNode` + delete, `reorderCourses/Sections/...`.
+
+### Components
+
+- `src/components/courses/PapersView.tsx` — read-only render
+- `src/components/courses/NotesView.tsx` — tree + content pane
+- `src/components/courses/admin/CoursesAdmin.tsx` — CRUD UI with TipTap editor
+- Routes: `src/routes/courses.tsx` (layout), `courses.index.tsx`, `courses.$slug.tsx`, `courses.$slug.$section.tsx`, `admin.courses.tsx`
+
+### Deps
+
+Add `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-image`, `@tiptap/extension-link`.
+
+## What I will NOT touch
+
+- Existing Pages system, Explorer, Predictor, Mocks, Admin dashboard analytics — all untouched. Courses is additive.
+
+Ready to build on your go-ahead.

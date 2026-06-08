@@ -1,0 +1,386 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+const ERR = "Operation failed. Please try again.";
+const ERR_NOT_FOUND = "Not found";
+
+function slugify(s: string) {
+  return (
+    s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) ||
+    "item"
+  );
+}
+
+async function assertAdmin(supabase: any, userId: string) {
+  const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .eq("role", "admin")
+    .maybeSingle();
+  if (error) throw new Error(ERR);
+  if (!data) throw new Error("Unauthorized");
+}
+
+async function signButton(supabase: any, b: any) {
+  if (!b.storage_path) return b;
+  const { data } = await supabase.storage
+    .from("page-assets")
+    .createSignedUrl(b.storage_path, 60 * 60);
+  return { ...b, signed_url: data?.signedUrl };
+}
+
+// ---------- PUBLIC ----------
+
+export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async () => {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("courses")
+    .select("id, slug, title, exam_board, sort_order")
+    .order("sort_order", { ascending: true })
+    .order("title", { ascending: true });
+  if (error) throw new Error(ERR);
+  return data || [];
+});
+
+export const getCoursePublic = createServerFn({ method: "POST" })
+  .inputValidator((i: { slug: string }) =>
+    z.object({ slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/) }).parse(i),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: c, error } = await supabaseAdmin
+      .from("courses")
+      .select("id, slug, title, exam_board, sections:course_sections(id, slug, title, kind, sort_order)")
+      .eq("slug", data.slug)
+      .maybeSingle();
+    if (error) throw new Error(ERR);
+    if (!c) throw new Error(ERR_NOT_FOUND);
+    (c as any).sections = ((c as any).sections || []).sort(
+      (a: any, b: any) => a.sort_order - b.sort_order,
+    );
+    return c;
+  });
+
+export const getSectionPublic = createServerFn({ method: "POST" })
+  .inputValidator((i: { courseSlug: string; sectionSlug: string }) =>
+    z
+      .object({
+        courseSlug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/),
+        sectionSlug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/),
+      })
+      .parse(i),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: course, error: ec } = await supabaseAdmin
+      .from("courses")
+      .select("id, slug, title, exam_board")
+      .eq("slug", data.courseSlug)
+      .maybeSingle();
+    if (ec) throw new Error(ERR);
+    if (!course) throw new Error(ERR_NOT_FOUND);
+
+    const { data: section, error: es } = await supabaseAdmin
+      .from("course_sections")
+      .select("id, slug, title, kind")
+      .eq("course_id", course.id)
+      .eq("slug", data.sectionSlug)
+      .maybeSingle();
+    if (es) throw new Error(ERR);
+    if (!section) throw new Error(ERR_NOT_FOUND);
+
+    if (section.kind === "papers") {
+      const { data: groups } = await supabaseAdmin
+        .from("paper_groups")
+        .select(
+          "id, title, sort_order, subgroups:paper_subgroups(id, title, sort_order, rows:paper_rows(id, title, sort_order, buttons:paper_buttons(id, label, url, storage_path, sort_order)))",
+        )
+        .eq("section_id", section.id)
+        .order("sort_order", { ascending: true });
+      const sorted = (groups || []).map((g: any) => ({
+        ...g,
+        subgroups: (g.subgroups || [])
+          .sort((a: any, b: any) => a.sort_order - b.sort_order)
+          .map((s: any) => ({
+            ...s,
+            rows: (s.rows || [])
+              .sort((a: any, b: any) => a.sort_order - b.sort_order)
+              .map((r: any) => ({
+                ...r,
+                buttons: (r.buttons || []).sort((a: any, b: any) => a.sort_order - b.sort_order),
+              })),
+          })),
+      }));
+      // Sign all upload buttons
+      for (const g of sorted)
+        for (const s of g.subgroups)
+          for (const r of s.rows)
+            r.buttons = await Promise.all(r.buttons.map((b: any) => signButton(supabaseAdmin, b)));
+      return { course, section, groups: sorted };
+    } else {
+      const { data: nodes } = await supabaseAdmin
+        .from("note_nodes")
+        .select("id, parent_id, title, content, sort_order")
+        .eq("section_id", section.id)
+        .order("sort_order", { ascending: true });
+      return { course, section, nodes: nodes || [] };
+    }
+  });
+
+// ---------- ADMIN ----------
+
+export const upsertCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: {
+    id?: string;
+    title: string;
+    exam_board?: string;
+    slug?: string;
+    sort_order?: number;
+  }) =>
+    z
+      .object({
+        id: z.string().uuid().optional(),
+        title: z.string().min(1).max(200),
+        exam_board: z.string().max(100).optional().default(""),
+        slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).optional(),
+        sort_order: z.number().int().min(0).max(10000).optional(),
+      })
+      .parse(i),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const row: any = {
+      title: data.title,
+      exam_board: data.exam_board ?? "",
+      slug: data.slug || slugify(data.title),
+      created_by: context.userId,
+      sort_order: data.sort_order ?? 0,
+    };
+    if (data.id) row.id = data.id;
+    const { data: saved, error } = await context.supabase.from("courses").upsert(row).select().single();
+    if (error) throw new Error(ERR);
+    return saved;
+  });
+
+export const deleteCourse = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("courses").delete().eq("id", data.id);
+    if (error) throw new Error(ERR);
+    return { ok: true };
+  });
+
+export const upsertSection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: {
+    id?: string;
+    course_id: string;
+    title: string;
+    kind: "papers" | "notes";
+    slug?: string;
+    sort_order?: number;
+  }) =>
+    z
+      .object({
+        id: z.string().uuid().optional(),
+        course_id: z.string().uuid(),
+        title: z.string().min(1).max(200),
+        kind: z.enum(["papers", "notes"]),
+        slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).optional(),
+        sort_order: z.number().int().min(0).max(10000).optional(),
+      })
+      .parse(i),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const row: any = {
+      course_id: data.course_id,
+      title: data.title,
+      kind: data.kind,
+      slug: data.slug || slugify(data.title),
+      sort_order: data.sort_order ?? 0,
+    };
+    if (data.id) row.id = data.id;
+    const { data: saved, error } = await context.supabase
+      .from("course_sections")
+      .upsert(row)
+      .select()
+      .single();
+    if (error) throw new Error(ERR);
+    return saved;
+  });
+
+export const deleteSection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("course_sections").delete().eq("id", data.id);
+    if (error) throw new Error(ERR);
+    return { ok: true };
+  });
+
+// Paper hierarchy upserts/deletes — generic
+function makeUpsert<T extends string>(table: T, fields: (keyof any)[]) {
+  return createServerFn({ method: "POST" })
+    .middleware([requireSupabaseAuth])
+    .inputValidator((i: any) => i)
+    .handler(async ({ context, data }: any) => {
+      await assertAdmin(context.supabase, context.userId);
+      const { data: saved, error } = await context.supabase
+        .from(table)
+        .upsert(data)
+        .select()
+        .single();
+      if (error) throw new Error(ERR);
+      return saved;
+    });
+}
+
+function makeDelete<T extends string>(table: T) {
+  return createServerFn({ method: "POST" })
+    .middleware([requireSupabaseAuth])
+    .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+    .handler(async ({ context, data }: any) => {
+      await assertAdmin(context.supabase, context.userId);
+      const { error } = await context.supabase.from(table).delete().eq("id", data.id);
+      if (error) throw new Error(ERR);
+      return { ok: true };
+    });
+}
+
+export const upsertPaperGroup = makeUpsert("paper_groups", []);
+export const deletePaperGroup = makeDelete("paper_groups");
+export const upsertPaperSubgroup = makeUpsert("paper_subgroups", []);
+export const deletePaperSubgroup = makeDelete("paper_subgroups");
+export const upsertPaperRow = makeUpsert("paper_rows", []);
+export const deletePaperRow = makeDelete("paper_rows");
+export const upsertPaperButton = makeUpsert("paper_buttons", []);
+export const deletePaperButton = makeDelete("paper_buttons");
+
+export const upsertNoteNode = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: {
+    id?: string;
+    section_id: string;
+    parent_id?: string | null;
+    title: string;
+    content?: string;
+    sort_order?: number;
+  }) =>
+    z
+      .object({
+        id: z.string().uuid().optional(),
+        section_id: z.string().uuid(),
+        parent_id: z.string().uuid().nullable().optional(),
+        title: z.string().min(1).max(200),
+        content: z.string().max(200000).optional().default(""),
+        sort_order: z.number().int().min(0).max(10000).optional(),
+      })
+      .parse(i),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const row: any = {
+      section_id: data.section_id,
+      parent_id: data.parent_id ?? null,
+      title: data.title,
+      content: data.content ?? "",
+      sort_order: data.sort_order ?? 0,
+    };
+    if (data.id) row.id = data.id;
+    const { data: saved, error } = await context.supabase
+      .from("note_nodes")
+      .upsert(row)
+      .select()
+      .single();
+    if (error) throw new Error(ERR);
+    return saved;
+  });
+
+export const deleteNoteNode = makeDelete("note_nodes");
+
+// Admin lists everything for a course
+export const getCourseAdmin = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data: c, error } = await context.supabase
+      .from("courses")
+      .select("id, slug, title, exam_board, sort_order, sections:course_sections(id, slug, title, kind, sort_order)")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (error || !c) throw new Error(ERR);
+    (c as any).sections = ((c as any).sections || []).sort(
+      (a: any, b: any) => a.sort_order - b.sort_order,
+    );
+    return c;
+  });
+
+export const getSectionAdmin = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data: section, error } = await context.supabase
+      .from("course_sections")
+      .select("id, slug, title, kind, course_id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (error || !section) throw new Error(ERR);
+
+    if (section.kind === "papers") {
+      const { data: groups } = await context.supabase
+        .from("paper_groups")
+        .select(
+          "id, title, sort_order, subgroups:paper_subgroups(id, title, sort_order, rows:paper_rows(id, title, sort_order, buttons:paper_buttons(id, label, url, storage_path, sort_order)))",
+        )
+        .eq("section_id", section.id)
+        .order("sort_order", { ascending: true });
+      const sorted = (groups || []).map((g: any) => ({
+        ...g,
+        subgroups: (g.subgroups || [])
+          .sort((a: any, b: any) => a.sort_order - b.sort_order)
+          .map((s: any) => ({
+            ...s,
+            rows: (s.rows || [])
+              .sort((a: any, b: any) => a.sort_order - b.sort_order)
+              .map((r: any) => ({
+                ...r,
+                buttons: (r.buttons || []).sort((a: any, b: any) => a.sort_order - b.sort_order),
+              })),
+          })),
+      }));
+      for (const g of sorted)
+        for (const s of g.subgroups)
+          for (const r of s.rows)
+            r.buttons = await Promise.all(r.buttons.map((b: any) => signButton(context.supabase, b)));
+      return { section, groups: sorted };
+    } else {
+      const { data: nodes } = await context.supabase
+        .from("note_nodes")
+        .select("id, parent_id, title, content, sort_order")
+        .eq("section_id", section.id)
+        .order("sort_order", { ascending: true });
+      return { section, nodes: nodes || [] };
+    }
+  });
+
+export const signFilePath = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { path: string }) =>
+    z.object({ path: z.string().min(1).max(500) }).parse(i),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { data: signed } = await context.supabase.storage
+      .from("page-assets")
+      .createSignedUrl(data.path, 60 * 60);
+    return { url: signed?.signedUrl };
+  });
