@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Circle, CheckCircle2 } from "lucide-react";
 
 type Node = { id: string; parent_id: string | null; title: string; content: string; sort_order: number };
@@ -39,6 +39,33 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
     tree.forEach((n) => (e[n.id] = true));
     return e;
   });
+
+  useEffect(() => {
+    const currentActive = selected ? nodes.find((n) => n.id === selected.id) : null;
+    if (currentActive) {
+      setSelected(currentActive);
+    } else if (firstLeaf) {
+      setSelected(firstLeaf);
+    } else {
+      setSelected(null);
+    }
+  }, [firstLeaf, selected?.id, nodes]);
+
+  useEffect(() => {
+    if (tree.length > 0) {
+      setExpanded((e) => {
+        const next = { ...e };
+        let changed = false;
+        tree.forEach((n) => {
+          if (next[n.id] === undefined) {
+            next[n.id] = true;
+            changed = true;
+          }
+        });
+        return changed ? next : e;
+      });
+    }
+  }, [tree]);
 
   if (nodes.length === 0)
     return <p className="text-sm text-[var(--text-muted)]">No notes yet.</p>;

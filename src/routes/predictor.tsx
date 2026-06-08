@@ -35,12 +35,24 @@ function Predictor() {
     const years = Object.keys(yearsData).map(Number).sort((a, b) => a - b);
     const rows = years.map((y) => {
       const g = gradeForMark(Number(mark), yearsData[String(y)], qual);
-      return { year: String(y), grade: g, value: Math.max(1, gradesFor(qual).length - gradesFor(qual).indexOf(g)), color: GRADE_COLORS[g] || "#6b7280" };
+      const idx = gradesFor(qual).indexOf(g);
+      return {
+        year: String(y),
+        grade: g,
+        value: idx === -1 ? 0 : gradesFor(qual).length - idx,
+        color: GRADE_COLORS[g] || "#6b7280",
+      };
     });
     const pred = predict(yearsData);
     if (pred) {
       const g = gradeForMark(Number(mark), pred, qual);
-      rows.push({ year: "2026*", grade: g, value: Math.max(1, gradesFor(qual).length - gradesFor(qual).indexOf(g)), color: GRADE_COLORS[g] || "#6b7280" });
+      const idx = gradesFor(qual).indexOf(g);
+      rows.push({
+        year: "2026*",
+        grade: g,
+        value: idx === -1 ? 0 : gradesFor(qual).length - idx,
+        color: GRADE_COLORS[g] || "#6b7280",
+      });
     }
     return rows;
   }, [yearsData, mark, qual]);

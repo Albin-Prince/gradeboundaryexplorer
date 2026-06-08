@@ -323,7 +323,15 @@ function PageEditor({ page, onCancel, onSave }: { page: Page; onCancel: () => vo
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
-        await onSave({ id: page.id, title, text, slug: slug || undefined });
+        await onSave({
+          id: page.id,
+          title,
+          text,
+          slug: slug || undefined,
+          placement: page.placement,
+          footer_column: page.footer_column,
+          sort_order: page.sort_order,
+        });
         setBusy(false);
       }}
       className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4"
