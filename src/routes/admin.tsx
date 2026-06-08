@@ -222,6 +222,7 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
         <div className="flex items-center gap-4">
           <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">← Explorer</Link>
           <h1 className="text-xl font-bold">🛠 Admin</h1>
+          <Link to="/admin/courses" className="rounded bg-blue-600/10 px-3 py-1 text-sm font-medium text-blue-500 hover:bg-blue-600/20">📚 Courses</Link>
         </div>
         <div className="flex items-center gap-3">
           <button onClick={onSignOut} className="text-sm text-[var(--text-muted)] hover:underline">Sign out</button>
