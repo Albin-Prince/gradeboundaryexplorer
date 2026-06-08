@@ -1,6 +1,9 @@
 {
   "name": "gradeboundaryexplorer",
   "compatibility_date": "2026-06-08",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "main": "dist/server/server.js",
   "assets": {
     "directory": "dist/client",
