@@ -4,21 +4,36 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 const ERR_GENERIC = "Operation failed. Please try again.";
 
-// Public: record a page visit (path only; user_id optional)
+// Public: record a page visit. user_id is derived server-side from the
+// authenticated session if a bearer token is attached; never trusted from the client body.
 export const recordVisit = createServerFn({ method: "POST" })
-  .inputValidator((input: { path: string; userId?: string | null }) =>
+  .inputValidator((input: { path: string }) =>
     z
       .object({
         path: z.string().min(1).max(500),
-        userId: z.string().uuid().nullable().optional(),
       })
       .parse(input),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    let userId: string | null = null;
+    try {
+      const { getRequest } = await import("@tanstack/react-start/server");
+      const req = getRequest();
+      const authHeader = req?.headers?.get("authorization");
+      if (authHeader?.startsWith("Bearer ")) {
+        const token = authHeader.slice("Bearer ".length);
+        const { data: claimsRes } = await supabaseAdmin.auth.getClaims(token);
+        userId = (claimsRes?.claims?.sub as string | undefined) ?? null;
+      }
+    } catch {
+      userId = null;
+    }
+
     const { error } = await supabaseAdmin
       .from("page_visits")
-      .insert({ path: data.path, user_id: data.userId ?? null });
+      .insert({ path: data.path, user_id: userId });
     if (error) {
       // Fail silently — visit logging should never break the app
       console.error("[analytics] record visit failed", error);
