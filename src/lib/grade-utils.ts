@@ -61,14 +61,9 @@ export function predict(yearsObj: { [year: string]: Boundaries }): Boundaries | 
       const sumY = points.reduce((a, b) => a + b.y, 0);
       const sumXY = points.reduce((a, b) => a + b.x * b.y, 0);
       const sumXX = points.reduce((a, b) => a + b.x * b.x, 0);
-      const denominator = n * sumXX - sumX * sumX;
-      if (denominator !== 0) {
-        const slope = (n * sumXY - sumX * sumY) / denominator;
-        const intercept = (sumY - slope * sumX) / n;
-        result[g] = Math.round(slope * 2026 + intercept);
-      } else {
-        result[g] = null;
-      }
+      const slope = (n * sumXY - sumX * sumY) / (n * sumXX - sumX * sumX);
+      const intercept = (sumY - slope * sumX) / n;
+      result[g] = Math.round(slope * 2026 + intercept);
     } else {
       result[g] = null;
     }

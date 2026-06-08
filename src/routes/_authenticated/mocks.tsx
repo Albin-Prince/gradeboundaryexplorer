@@ -117,12 +117,6 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
     setColor(COLOR_PALETTE[mockCount % COLOR_PALETTE.length]);
   }, [mockCount]);
 
-  useEffect(() => {
-    if (pinned.length > 0 && pinIdx >= pinned.length) {
-      setPinIdx(0);
-    }
-  }, [pinned, pinIdx]);
-
   const pin = pinned[pinIdx];
   const subjData = pin ? DATA[pin.qual]?.[pin.board]?.[pin.subject] : null;
   const maxMark = pin && subjData ? subjData.max_mark[pin.tier] : 0;
