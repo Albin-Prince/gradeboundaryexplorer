@@ -42,7 +42,7 @@ interface Page {
 
 const FOOTER_COLUMNS = ["Resources", "Dashboard", "Company", "Subjects"] as const;
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/admin/")({
   head: () => ({ meta: [{ title: "Admin — Grade Explorer" }] }),
   component: AdminPage,
 });
