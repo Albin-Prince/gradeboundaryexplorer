@@ -233,7 +233,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   const delRow = useServerFn(deletePaperRow);
   const upBtn = useServerFn(upsertPaperButton);
   const delBtn = useServerFn(deletePaperButton);
-  const signFn = useServerFn(signFilePath);
+  
 
   const q = useQuery({ queryKey: ["admin-section", sectionId], queryFn: () => getFn({ data: { id: sectionId } }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
