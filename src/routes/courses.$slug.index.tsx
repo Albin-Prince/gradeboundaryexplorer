@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
 
-export const Route = createFileRoute("/courses/$slug")({
+export const Route = createFileRoute("/courses/$slug/")({
   head: () => ({ meta: [{ title: "Course — Grade Explorer" }] }),
   component: CoursePage,
 });
