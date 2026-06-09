@@ -340,24 +340,30 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: 
   );
 }
 
-function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn, signFn }: any) {
+function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(btn.label);
   const [url, setUrl] = useState(btn.url || "");
   const [uploading, setUploading] = useState(false);
 
   async function save() {
-    await upBtn({ data: { id: btn.id, row_id: rowId, label, url: url || null, storage_path: btn.storage_path || null, sort_order: btn.sort_order } });
+    if (!label.trim()) { alert("Label is required"); return; }
+    await upBtn({ data: { id: btn.id, row_id: rowId, label: label.trim(), url: url.trim() || null, storage_path: btn.storage_path || null, sort_order: btn.sort_order } });
     setEditing(false);
     onChange();
   }
   async function upload(file: File) {
+    const safeLabel = (label.trim() || btn.label || "").trim();
+    if (!safeLabel) { alert("Add a label before uploading a file."); return; }
+    if (file.size > 25 * 1024 * 1024) { alert("File must be under 25 MB"); return; }
     setUploading(true);
     try {
       const path = `courses/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
       const { error } = await supabase.storage.from("page-assets").upload(path, file);
-      if (error) { alert(error.message); return; }
-      await upBtn({ data: { id: btn.id, row_id: rowId, label, url: null, storage_path: path, sort_order: btn.sort_order } });
+      if (error) { alert("Upload failed: " + error.message); return; }
+      // Uploading a file clears the URL (a button is either a link or a file, not both)
+      await upBtn({ data: { id: btn.id, row_id: rowId, label: safeLabel, url: null, storage_path: path, sort_order: btn.sort_order } });
+      setUrl("");
       onChange();
     } finally { setUploading(false); }
   }
