@@ -21,6 +21,7 @@ import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as AdminCoursesRouteImport } from './routes/admin.courses'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedMocksRouteImport } from './routes/_authenticated/mocks'
+import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
 import { Route as CoursesSlugSectionRouteImport } from './routes/courses.$slug.$section'
 
 const PredictorRoute = PredictorRouteImport.update({
@@ -82,6 +83,11 @@ const AuthenticatedMocksRoute = AuthenticatedMocksRouteImport.update({
   path: '/mocks',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CoursesSlugIndexRoute = CoursesSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CoursesSlugRoute,
+} as any)
 const CoursesSlugSectionRoute = CoursesSlugSectionRouteImport.update({
   id: '/$section',
   path: '/$section',
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/$slug/': typeof CoursesSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -109,11 +116,11 @@ export interface FileRoutesByTo {
   '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
-  '/courses/$slug': typeof CoursesSlugRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/$slug': typeof CoursesSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -130,6 +137,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/$slug/': typeof CoursesSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -146,6 +154,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/courses/'
     | '/courses/$slug/$section'
+    | '/courses/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -154,11 +163,11 @@ export interface FileRouteTypes {
     | '/mocks'
     | '/profile'
     | '/admin/courses'
-    | '/courses/$slug'
     | '/p/$slug'
     | '/admin'
     | '/courses'
     | '/courses/$slug/$section'
+    | '/courses/$slug'
   id:
     | '__root__'
     | '/'
@@ -174,6 +183,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/courses/'
     | '/courses/$slug/$section'
+    | '/courses/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -273,6 +283,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedMocksRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/courses/$slug/': {
+      id: '/courses/$slug/'
+      path: '/'
+      fullPath: '/courses/$slug/'
+      preLoaderRoute: typeof CoursesSlugIndexRouteImport
+      parentRoute: typeof CoursesSlugRoute
+    }
     '/courses/$slug/$section': {
       id: '/courses/$slug/$section'
       path: '/$section'
@@ -298,10 +315,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface CoursesSlugRouteChildren {
   CoursesSlugSectionRoute: typeof CoursesSlugSectionRoute
+  CoursesSlugIndexRoute: typeof CoursesSlugIndexRoute
 }
 
 const CoursesSlugRouteChildren: CoursesSlugRouteChildren = {
   CoursesSlugSectionRoute: CoursesSlugSectionRoute,
+  CoursesSlugIndexRoute: CoursesSlugIndexRoute,
 }
 
 const CoursesSlugRouteWithChildren = CoursesSlugRoute._addFileChildren(
