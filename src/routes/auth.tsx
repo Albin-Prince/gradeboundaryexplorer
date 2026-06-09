@@ -28,6 +28,8 @@ function AuthPage() {
           options: { data: { display_name: name || email.split("@")[0] }, emailRedirectTo: window.location.origin },
         });
         if (error) throw error;
+        navigate({ to: "/terms" });
+        return;
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
