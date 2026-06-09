@@ -225,27 +225,16 @@ export const deleteSection = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-// Paper hierarchy upserts/deletes — generic
-function makeUpsert<T extends string>(table: T, fields: (keyof any)[]) {
-  return createServerFn({ method: "POST" })
-    .middleware([requireSupabaseAuth])
-    .inputValidator((i: any) => i)
-    .handler(async ({ context, data }: any) => {
-      await assertAdmin(context.supabase, context.userId);
-      const { data: saved, error } = await context.supabase
-        .from(table)
-        .upsert(data)
-        .select()
-        .single();
-      if (error) throw new Error(ERR);
-      return saved;
-    });
-}
+// Paper hierarchy — per-table validated upserts/deletes
+
+const uuid = z.string().uuid();
+const order = z.number().int().min(0).max(100000).optional();
+const titleStr = z.string().min(1).max(300);
 
 function makeDelete<T extends string>(table: T) {
   return createServerFn({ method: "POST" })
     .middleware([requireSupabaseAuth])
-    .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+    .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
     .handler(async ({ context, data }: any) => {
       await assertAdmin(context.supabase, context.userId);
       const { error } = await context.supabase.from(table).delete().eq("id", data.id);
@@ -254,14 +243,71 @@ function makeDelete<T extends string>(table: T) {
     });
 }
 
-export const upsertPaperGroup = makeUpsert("paper_groups", []);
+async function adminUpsert(context: any, table: string, row: any) {
+  await assertAdmin(context.supabase, context.userId);
+  const { data: saved, error } = await context.supabase
+    .from(table)
+    .upsert(row)
+    .select()
+    .single();
+  if (error) throw new Error(ERR);
+  return saved;
+}
+
+export const upsertPaperGroup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: any) =>
+    z.object({
+      id: uuid.optional(),
+      section_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }).parse(i),
+  )
+  .handler(({ context, data }) => adminUpsert(context, "paper_groups", data));
 export const deletePaperGroup = makeDelete("paper_groups");
-export const upsertPaperSubgroup = makeUpsert("paper_subgroups", []);
+
+export const upsertPaperSubgroup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: any) =>
+    z.object({
+      id: uuid.optional(),
+      group_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }).parse(i),
+  )
+  .handler(({ context, data }) => adminUpsert(context, "paper_subgroups", data));
 export const deletePaperSubgroup = makeDelete("paper_subgroups");
-export const upsertPaperRow = makeUpsert("paper_rows", []);
+
+export const upsertPaperRow = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: any) =>
+    z.object({
+      id: uuid.optional(),
+      subgroup_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }).parse(i),
+  )
+  .handler(({ context, data }) => adminUpsert(context, "paper_rows", data));
 export const deletePaperRow = makeDelete("paper_rows");
-export const upsertPaperButton = makeUpsert("paper_buttons", []);
+
+export const upsertPaperButton = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: any) =>
+    z.object({
+      id: uuid.optional(),
+      row_id: uuid,
+      label: z.string().min(1).max(100),
+      url: z.string().url().max(2000).nullable().optional(),
+      storage_path: z.string().max(500).nullable().optional(),
+      sort_order: order,
+    }).parse(i),
+  )
+  .handler(({ context, data }) => adminUpsert(context, "paper_buttons", data));
 export const deletePaperButton = makeDelete("paper_buttons");
+
 
 export const upsertNoteNode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
