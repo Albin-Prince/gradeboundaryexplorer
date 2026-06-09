@@ -15,6 +15,9 @@ export function RichTextEditor({
   editable?: boolean;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
+  // Track the HTML we last emitted so the external-sync effect can ignore
+  // echoes of our own onUpdate (which would reset the caret on every keystroke).
+  const lastEmittedRef = useRef<string>(value || "");
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -24,7 +27,11 @@ export function RichTextEditor({
     content: value || "",
     editable,
     immediatelyRender: false,
-    onUpdate: ({ editor }) => onChange?.(editor.getHTML()),
+    onUpdate: ({ editor }) => {
+      const html = editor.getHTML();
+      lastEmittedRef.current = html;
+      onChange?.(html);
+    },
     editorProps: {
       attributes: {
         class:
@@ -34,12 +41,18 @@ export function RichTextEditor({
   });
 
   useEffect(() => {
-    if (editor && value !== editor.getHTML()) editor.commands.setContent(value || "", { emitUpdate: false } as any);
+    if (!editor) return;
+    const incoming = value || "";
+    if (incoming === lastEmittedRef.current) return;
+    if (incoming === editor.getHTML()) return;
+    lastEmittedRef.current = incoming;
+    editor.commands.setContent(incoming, { emitUpdate: false } as any);
   }, [value, editor]);
 
   if (!editor) return <div className="rounded border border-[var(--border)] p-3 text-sm text-[var(--text-muted)]">Loading editor…</div>;
 
   async function uploadImage(file: File) {
+    if (file.size > 25 * 1024 * 1024) { alert("Image must be under 25 MB"); return; }
     const path = `notes/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
     const { error } = await supabase.storage.from("page-assets").upload(path, file, {
       cacheControl: "3600",

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,7 +25,6 @@ import {
   deletePaperButton,
   upsertNoteNode,
   deleteNoteNode,
-  signFilePath,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
 
@@ -234,7 +233,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   const delRow = useServerFn(deletePaperRow);
   const upBtn = useServerFn(upsertPaperButton);
   const delBtn = useServerFn(deletePaperButton);
-  const signFn = useServerFn(signFilePath);
+  
 
   const q = useQuery({ queryKey: ["admin-section", sectionId], queryFn: () => getFn({ data: { id: sectionId } }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
@@ -283,8 +282,8 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
                       delRow={delRow}
                       upBtn={upBtn}
                       delBtn={delBtn}
-                      signFn={signFn}
                     />
+
                   ))}
                   <button
                     onClick={async () => {
@@ -315,7 +314,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   );
 }
 
-function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn, signFn }: any) {
+function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: any) {
   return (
     <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
       <div className="flex items-center gap-2">
@@ -325,7 +324,7 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn, si
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 pl-3">
         {row.buttons.map((b: any) => (
-          <ButtonEditor key={b.id} btn={b} rowId={row.id} onChange={onChange} upBtn={upBtn} delBtn={delBtn} signFn={signFn} />
+          <ButtonEditor key={b.id} btn={b} rowId={row.id} onChange={onChange} upBtn={upBtn} delBtn={delBtn} />
         ))}
         <button
           onClick={async () => {
@@ -341,24 +340,30 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn, si
   );
 }
 
-function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn, signFn }: any) {
+function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(btn.label);
   const [url, setUrl] = useState(btn.url || "");
   const [uploading, setUploading] = useState(false);
 
   async function save() {
-    await upBtn({ data: { id: btn.id, row_id: rowId, label, url: url || null, storage_path: btn.storage_path || null, sort_order: btn.sort_order } });
+    if (!label.trim()) { alert("Label is required"); return; }
+    await upBtn({ data: { id: btn.id, row_id: rowId, label: label.trim(), url: url.trim() || null, storage_path: btn.storage_path || null, sort_order: btn.sort_order } });
     setEditing(false);
     onChange();
   }
   async function upload(file: File) {
+    const safeLabel = (label.trim() || btn.label || "").trim();
+    if (!safeLabel) { alert("Add a label before uploading a file."); return; }
+    if (file.size > 25 * 1024 * 1024) { alert("File must be under 25 MB"); return; }
     setUploading(true);
     try {
       const path = `courses/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
       const { error } = await supabase.storage.from("page-assets").upload(path, file);
-      if (error) { alert(error.message); return; }
-      await upBtn({ data: { id: btn.id, row_id: rowId, label, url: null, storage_path: path, sort_order: btn.sort_order } });
+      if (error) { alert("Upload failed: " + error.message); return; }
+      // Uploading a file clears the URL (a button is either a link or a file, not both)
+      await upBtn({ data: { id: btn.id, row_id: rowId, label: safeLabel, url: null, storage_path: path, sort_order: btn.sort_order } });
+      setUrl("");
       onChange();
     } finally { setUploading(false); }
   }
@@ -469,23 +474,40 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const [title, setTitle] = useState(node.title);
   const [content, setContent] = useState(node.content || "");
   const [saving, setSaving] = useState(false);
-  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
 
   async function save() {
     setSaving(true);
+    setStatus("saving");
     try {
       await upFn({ data: { id: node.id, section_id: sectionId, parent_id: node.parent_id, title, content, sort_order: node.sort_order } });
-      setSavedAt(Date.now());
+      setStatus("saved");
       onSave();
+    } catch {
+      setStatus("dirty");
     } finally { setSaving(false); }
   }
+
+  // Mark dirty when title/content change after initial mount, then debounce-save.
+  const initial = useRef(true);
+  useEffect(() => {
+    if (initial.current) { initial.current = false; return; }
+    setStatus("dirty");
+    const t = setTimeout(() => { save(); }, 1500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, content]);
 
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         <input className={`${inp} text-base font-semibold`} value={title} onChange={(e) => setTitle(e.target.value)} />
         <button onClick={save} disabled={saving} className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">{saving ? "Saving…" : "Save"}</button>
-        {savedAt && <span className="text-xs text-green-500">Saved</span>}
+        <span className="text-xs text-[var(--text-muted)]">
+          {status === "saved" && <span className="text-green-500">Saved</span>}
+          {status === "saving" && "Saving…"}
+          {status === "dirty" && "Unsaved changes"}
+        </span>
       </div>
       <RichTextEditor value={content} onChange={setContent} />
     </div>
