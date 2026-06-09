@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { getPagePublic, listPagesPublic } from "@/lib/pages.functions";
@@ -19,12 +19,13 @@ function PageView() {
   const page = useQuery({ queryKey: ["page", slug], queryFn: () => getFn({ data: { slug } }) });
   const all = useQuery({ queryKey: ["pages"], queryFn: () => listFn() });
 
-  // Terms acceptance state (only for terms-and-privacy page)
   const isTermsPage = slug === "terms-and-privacy";
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [saving, setSaving] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
+  // If visiting terms page and already accepted, let them see the content normally
   useEffect(() => {
     if (isTermsPage && localStorage.getItem(TERMS_KEY)) {
       setAccepted(true);
@@ -39,9 +40,11 @@ function PageView() {
   }
 
   function handleAccept() {
-    if (!scrolledToBottom) return;
+    if (!scrolledToBottom || saving) return;
+    setSaving(true);
     localStorage.setItem(TERMS_KEY, new Date().toISOString());
     setAccepted(true);
+    setSaving(false);
   }
 
   if (page.isLoading) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">Loading...</div>;
@@ -78,27 +81,33 @@ function PageView() {
 
         {isTermsPage && !accepted ? (
           <>
+            {/* Scrollable terms content */}
             <div
               ref={contentRef}
               onScroll={handleScroll}
               className="max-h-[55vh] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-6 whitespace-pre-wrap"
-              style={{ scrollBehavior: "smooth" }}
             >
               {p.text}
             </div>
 
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-4">
+            {/* Acceptance prompt */}
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-5">
               {!scrolledToBottom && (
-                <p className="mb-2 text-sm text-amber-500">
+                <p className="mb-3 text-sm text-amber-500">
                   ↓ Scroll to the bottom of the terms to enable acceptance
+                </p>
+              )}
+              {scrolledToBottom && (
+                <p className="mb-3 text-sm text-[var(--text-muted)]">
+                  You've read the terms. Click below to accept and continue.
                 </p>
               )}
               <button
                 onClick={handleAccept}
-                disabled={!scrolledToBottom}
+                disabled={!scrolledToBottom || saving}
                 className="w-full rounded-md bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                I have read and accept the Terms & Conditions
+                {saving ? "Saving..." : "I have read and accept the Terms & Conditions"}
               </button>
             </div>
           </>
@@ -108,7 +117,7 @@ function PageView() {
             {isTermsPage && accepted && (
               <div className="rounded-lg border border-green-500 bg-green-50 p-4 text-center text-sm text-green-700 dark:bg-green-950 dark:text-green-300">
                 ✅ You have accepted the Terms & Conditions.{" "}
-                <Link to="/mocks" className="font-semibold underline">Go to mocks →</Link>
+                <Link to="/mocks" className="font-semibold underline">Continue to the site →</Link>
               </div>
             )}
           </>
