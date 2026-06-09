@@ -474,23 +474,40 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const [title, setTitle] = useState(node.title);
   const [content, setContent] = useState(node.content || "");
   const [saving, setSaving] = useState(false);
-  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
 
   async function save() {
     setSaving(true);
+    setStatus("saving");
     try {
       await upFn({ data: { id: node.id, section_id: sectionId, parent_id: node.parent_id, title, content, sort_order: node.sort_order } });
-      setSavedAt(Date.now());
+      setStatus("saved");
       onSave();
+    } catch {
+      setStatus("dirty");
     } finally { setSaving(false); }
   }
+
+  // Mark dirty when title/content change after initial mount, then debounce-save.
+  const initial = useRef(true);
+  useEffect(() => {
+    if (initial.current) { initial.current = false; return; }
+    setStatus("dirty");
+    const t = setTimeout(() => { save(); }, 1500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [title, content]);
 
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
         <input className={`${inp} text-base font-semibold`} value={title} onChange={(e) => setTitle(e.target.value)} />
         <button onClick={save} disabled={saving} className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">{saving ? "Saving…" : "Save"}</button>
-        {savedAt && <span className="text-xs text-green-500">Saved</span>}
+        <span className="text-xs text-[var(--text-muted)]">
+          {status === "saved" && <span className="text-green-500">Saved</span>}
+          {status === "saving" && "Saving…"}
+          {status === "dirty" && "Unsaved changes"}
+        </span>
       </div>
       <RichTextEditor value={content} onChange={setContent} />
     </div>
