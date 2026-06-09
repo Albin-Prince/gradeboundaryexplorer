@@ -282,8 +282,8 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
                       delRow={delRow}
                       upBtn={upBtn}
                       delBtn={delBtn}
-                      signFn={signFn}
                     />
+
                   ))}
                   <button
                     onClick={async () => {
