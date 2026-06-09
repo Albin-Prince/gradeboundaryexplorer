@@ -25,7 +25,6 @@ import {
   deletePaperButton,
   upsertNoteNode,
   deleteNoteNode,
-  signFilePath,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
 
