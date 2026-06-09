@@ -314,7 +314,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   );
 }
 
-function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn, signFn }: any) {
+function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: any) {
   return (
     <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
       <div className="flex items-center gap-2">
@@ -324,7 +324,7 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn, si
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-2 pl-3">
         {row.buttons.map((b: any) => (
-          <ButtonEditor key={b.id} btn={b} rowId={row.id} onChange={onChange} upBtn={upBtn} delBtn={delBtn} signFn={signFn} />
+          <ButtonEditor key={b.id} btn={b} rowId={row.id} onChange={onChange} upBtn={upBtn} delBtn={delBtn} />
         ))}
         <button
           onClick={async () => {
