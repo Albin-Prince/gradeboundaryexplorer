@@ -186,7 +186,15 @@ export const autoGrantAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const email = context.claims?.email as string | undefined;
+    // Look up email from auth.users — JWT claims may not include it
+    const { data: userData, error: userErr } = await supabaseAdmin.auth.admin.getUserById(
+      context.userId,
+    );
+    if (userErr || !userData?.user?.email) {
+      console.error("[admin-users] autoGrantAdmin user lookup failed", userErr);
+      return { ok: false };
+    }
+    const email = userData.user.email;
     if (email !== "albinprinceashok@gmail.com") return { ok: false };
     const { error } = await supabaseAdmin
       .from("user_roles")
