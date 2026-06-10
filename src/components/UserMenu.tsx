@@ -47,12 +47,6 @@ export function UserMenu() {
           </span>
           <span className="hidden max-w-[160px] truncate sm:inline">{email}</span>
         </button>
-        <button
-          onClick={signOut}
-          className="rounded-full bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700"
-        >
-          Sign out
-        </button>
       </div>
 
       {open && (
