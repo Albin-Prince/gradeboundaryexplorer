@@ -546,8 +546,18 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         </span>
       </div>
       
-      {/* Target rich-text-content styles to force layout rules */}
-      <div className="rich-text-content">
+      {/* 👇 BULLETPROOF FIX: We look for any internal h1, h2, h3, or paragraphs inside this container 
+        and bypass Preflight using direct inline child selectors. 
+      */}
+      <div className="
+        [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:block
+        [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:block
+        [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:block
+        [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:block
+        [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4
+        [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4
+        [&_li]:mb-1
+      ">
         <RichTextEditor value={content} onChange={setContent} />
       </div>
     </div>
