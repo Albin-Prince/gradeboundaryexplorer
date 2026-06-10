@@ -11,7 +11,10 @@ export function PapersView({ groups }: { groups: any[] }) {
               <h3 className="text-lg font-semibold text-[var(--text-main)]">{s.title}</h3>
               <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
                 {s.rows.map((r: any) => (
-                  <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                  <div
+                    key={r.id}
+                    className="flex flex-wrap items-center justify-between gap-3 py-3"
+                  >
                     <span className="text-sm text-[var(--text-main)]">{r.title}</span>
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                       {r.buttons.map((b: any, i: number) => (
@@ -30,7 +33,9 @@ export function PapersView({ groups }: { groups: any[] }) {
                     </div>
                   </div>
                 ))}
-                {s.rows.length === 0 && <p className="py-3 text-sm text-[var(--text-muted)]">No papers.</p>}
+                {s.rows.length === 0 && (
+                  <p className="py-3 text-sm text-[var(--text-muted)]">No papers.</p>
+                )}
               </div>
             </div>
           ))}

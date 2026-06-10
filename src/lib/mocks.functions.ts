@@ -10,7 +10,10 @@ export const listPinned = createServerFn({ method: "GET" })
       .from("pinned_subjects")
       .select("*")
       .order("created_at", { ascending: true });
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return data || [];
   });
 
@@ -33,7 +36,10 @@ export const addPinned = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: userId })
       .select()
       .single();
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return row;
   });
 
@@ -43,7 +49,10 @@ export const removePinned = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const { supabase } = context;
     const { error } = await supabase.from("pinned_subjects").delete().eq("id", data.id);
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return { ok: true };
   });
 
@@ -55,31 +64,42 @@ export const listMocks = createServerFn({ method: "GET" })
       .from("mock_scores")
       .select("*")
       .order("mock_date", { ascending: true });
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return data || [];
   });
 
 export const addMock = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
-    qual: string; board: string; subject: string; tier: string;
-    mock_label: string; mock_color: string; mock_date: string;
-    marks: Record<string, number>; max_marks: Record<string, number>; notes?: string;
-  }) =>
-    z
-      .object({
-        qual: z.string().min(1).max(50),
-        board: z.string().min(1).max(50),
-        subject: z.string().min(1).max(200),
-        tier: z.string().min(1).max(50),
-        mock_label: z.string().min(1).max(50),
-        mock_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
-        mock_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-        marks: z.record(z.string(), z.number().min(0).max(1000)),
-        max_marks: z.record(z.string(), z.number().min(1).max(1000)),
-        notes: z.string().max(500).optional(),
-      })
-      .parse(input),
+  .inputValidator(
+    (input: {
+      qual: string;
+      board: string;
+      subject: string;
+      tier: string;
+      mock_label: string;
+      mock_color: string;
+      mock_date: string;
+      marks: Record<string, number>;
+      max_marks: Record<string, number>;
+      notes?: string;
+    }) =>
+      z
+        .object({
+          qual: z.string().min(1).max(50),
+          board: z.string().min(1).max(50),
+          subject: z.string().min(1).max(200),
+          tier: z.string().min(1).max(50),
+          mock_label: z.string().min(1).max(50),
+          mock_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+          mock_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+          marks: z.record(z.string(), z.number().min(0).max(1000)),
+          max_marks: z.record(z.string(), z.number().min(1).max(1000)),
+          notes: z.string().max(500).optional(),
+        })
+        .parse(input),
   )
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;
@@ -88,7 +108,10 @@ export const addMock = createServerFn({ method: "POST" })
       .insert({ ...data, user_id: userId })
       .select()
       .single();
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return row;
   });
 
@@ -98,6 +121,9 @@ export const deleteMock = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     const { supabase } = context;
     const { error } = await supabase.from("mock_scores").delete().eq("id", data.id);
-    if (error) { console.error("[mocks] op failed", error); throw new Error("Operation failed. Please try again."); }
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
     return { ok: true };
   });

@@ -3,8 +3,24 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DATA, gradeForMark } from "@/lib/grade-utils";
-import { listPinned, addPinned, removePinned, listMocks, addMock, deleteMock } from "@/lib/mocks.functions";
-import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
+import {
+  listPinned,
+  addPinned,
+  removePinned,
+  listMocks,
+  addMock,
+  deleteMock,
+} from "@/lib/mocks.functions";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  Legend,
+} from "recharts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/_authenticated/mocks")({
@@ -12,7 +28,16 @@ export const Route = createFileRoute("/_authenticated/mocks")({
   component: MocksPage,
 });
 
-const COLOR_PALETTE = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
+const COLOR_PALETTE = [
+  "#3b82f6",
+  "#ef4444",
+  "#10b981",
+  "#f59e0b",
+  "#8b5cf6",
+  "#ec4899",
+  "#14b8a6",
+  "#f97316",
+];
 
 function MocksPage() {
   const qc = useQueryClient();
@@ -27,8 +52,10 @@ function MocksPage() {
   const mocks = useQuery({ queryKey: ["mocks"], queryFn: () => mocksFn() });
 
   // Pin form
-  const [qual, setQual] = useState(""); const [board, setBoard] = useState("");
-  const [subject, setSubject] = useState(""); const [tier, setTier] = useState("");
+  const [qual, setQual] = useState("");
+  const [board, setBoard] = useState("");
+  const [subject, setSubject] = useState("");
+  const [tier, setTier] = useState("");
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
   const subjects = qual && board ? Object.keys(DATA[qual][board]) : [];
@@ -39,7 +66,8 @@ function MocksPage() {
     const t = tier || (tiers.length === 1 ? tiers[0] : "");
     if (!qual || !board || !subject || !t) return;
     await addPinFn({ data: { qual, board, subject, tier: t } });
-    setSubject(""); setTier("");
+    setSubject("");
+    setTier("");
     qc.invalidateQueries({ queryKey: ["pinned"] });
   }
 
@@ -47,11 +75,15 @@ function MocksPage() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
       <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
         <div className="flex items-center gap-4">
-          <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">← Explorer</Link>
+          <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">
+            ← Explorer
+          </Link>
           <h1 className="text-xl font-bold">My Mocks</h1>
         </div>
         <div className="flex items-center gap-3">
-          <Link to="/predictor" className="text-sm text-blue-500 hover:underline">Predictor</Link>
+          <Link to="/predictor" className="text-sm text-blue-500 hover:underline">
+            Predictor
+          </Link>
           <ThemeToggle />
         </div>
       </header>
@@ -60,11 +92,52 @@ function MocksPage() {
         <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
           <h2 className="mb-3 text-lg font-semibold">Pin a subject</h2>
           <div className="grid gap-3 md:grid-cols-5">
-            <Sel label="Qualification" value={qual} onChange={(v) => { setQual(v); setBoard(""); setSubject(""); setTier(""); }} options={quals} />
-            <Sel label="Board" value={board} onChange={(v) => { setBoard(v); setSubject(""); setTier(""); }} options={boards} disabled={!qual} />
-            <Sel label="Subject" value={subject} onChange={(v) => { setSubject(v); setTier(""); }} options={subjects} disabled={!board} />
-            <Sel label="Tier" value={tier} onChange={setTier} options={tiers} disabled={!subjData || tiers.length <= 1} />
-            <button onClick={pin} disabled={!subject} className="self-end rounded-md bg-blue-600 p-3 text-white disabled:opacity-50">Pin subject</button>
+            <Sel
+              label="Qualification"
+              value={qual}
+              onChange={(v) => {
+                setQual(v);
+                setBoard("");
+                setSubject("");
+                setTier("");
+              }}
+              options={quals}
+            />
+            <Sel
+              label="Board"
+              value={board}
+              onChange={(v) => {
+                setBoard(v);
+                setSubject("");
+                setTier("");
+              }}
+              options={boards}
+              disabled={!qual}
+            />
+            <Sel
+              label="Subject"
+              value={subject}
+              onChange={(v) => {
+                setSubject(v);
+                setTier("");
+              }}
+              options={subjects}
+              disabled={!board}
+            />
+            <Sel
+              label="Tier"
+              value={tier}
+              onChange={setTier}
+              options={tiers}
+              disabled={!subjData || tiers.length <= 1}
+            />
+            <button
+              onClick={pin}
+              disabled={!subject}
+              className="self-end rounded-md bg-blue-600 p-3 text-white disabled:opacity-50"
+            >
+              Pin subject
+            </button>
           </div>
 
           <div className="mt-4">
@@ -72,28 +145,62 @@ function MocksPage() {
             {pinned.data?.length ? (
               <ul className="space-y-1">
                 {pinned.data.map((p: any) => (
-                  <li key={p.id} className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm">
-                    <span>{p.subject} · {p.board} · {p.qual} · {p.tier}</span>
-                    <button onClick={async () => { await rmPinFn({ data: { id: p.id } }); qc.invalidateQueries({ queryKey: ["pinned"] }); }}
-                      className="text-xs text-red-500 hover:underline">Remove</button>
+                  <li
+                    key={p.id}
+                    className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm"
+                  >
+                    <span>
+                      {p.subject} · {p.board} · {p.qual} · {p.tier}
+                    </span>
+                    <button
+                      onClick={async () => {
+                        await rmPinFn({ data: { id: p.id } });
+                        qc.invalidateQueries({ queryKey: ["pinned"] });
+                      }}
+                      className="text-xs text-red-500 hover:underline"
+                    >
+                      Remove
+                    </button>
                   </li>
                 ))}
               </ul>
-            ) : <p className="text-sm text-[var(--text-muted)]">No pinned subjects yet.</p>}
+            ) : (
+              <p className="text-sm text-[var(--text-muted)]">No pinned subjects yet.</p>
+            )}
           </div>
         </section>
 
-        <AddMockForm pinned={pinned.data || []} onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
-          addMockFn={addMockFn} mockCount={mocks.data?.length || 0} />
+        <AddMockForm
+          pinned={pinned.data || []}
+          onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
+          addMockFn={addMockFn}
+          mockCount={mocks.data?.length || 0}
+        />
 
-        <MockProgress mocks={mocks.data || []} pinned={pinned.data || []}
-          onDelete={async (id) => { await rmMockFn({ data: { id } }); qc.invalidateQueries({ queryKey: ["mocks"] }); }} />
+        <MockProgress
+          mocks={mocks.data || []}
+          pinned={pinned.data || []}
+          onDelete={async (id) => {
+            await rmMockFn({ data: { id } });
+            qc.invalidateQueries({ queryKey: ["mocks"] });
+          }}
+        />
       </main>
     </div>
   );
 }
 
-function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[]; onAdded: () => void; addMockFn: any; mockCount: number }) {
+function AddMockForm({
+  pinned,
+  onAdded,
+  addMockFn,
+  mockCount,
+}: {
+  pinned: any[];
+  onAdded: () => void;
+  addMockFn: any;
+  mockCount: number;
+}) {
   const [pinIdx, setPinIdx] = useState(0);
   const [label, setLabel] = useState("");
   const [color, setColor] = useState(COLOR_PALETTE[0]);
@@ -116,7 +223,8 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!pin || overall === "") return;
-    setBusy(true); setErr("");
+    setBusy(true);
+    setErr("");
     try {
       const marks: Record<string, number> = { overall: Number(overall) };
       const max_marks: Record<string, number> = { overall: maxMark };
@@ -124,21 +232,34 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
       if (p2 !== "") marks.paper2 = Number(p2);
       await addMockFn({
         data: {
-          qual: pin.qual, board: pin.board, subject: pin.subject, tier: pin.tier,
-          mock_label: label, mock_color: color, mock_date: date, marks, max_marks,
+          qual: pin.qual,
+          board: pin.board,
+          subject: pin.subject,
+          tier: pin.tier,
+          mock_label: label,
+          mock_color: color,
+          mock_date: date,
+          marks,
+          max_marks,
         },
       });
-      setOverall(""); setP1(""); setP2("");
+      setOverall("");
+      setP1("");
+      setP2("");
       onAdded();
-    } catch (e: any) { setErr(e.message || "Failed"); }
-    finally { setBusy(false); }
+    } catch (e: any) {
+      setErr(e.message || "Failed");
+    } finally {
+      setBusy(false);
+    }
   }
 
-  if (!pinned.length) return (
-    <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
-      <p className="text-sm text-[var(--text-muted)]">Pin a subject above to log mocks.</p>
-    </section>
-  );
+  if (!pinned.length)
+    return (
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
+        <p className="text-sm text-[var(--text-muted)]">Pin a subject above to log mocks.</p>
+      </section>
+    );
 
   return (
     <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
@@ -146,35 +267,83 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
       <form onSubmit={submit} className="grid gap-3 md:grid-cols-3">
         <div>
           <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Subject</label>
-          <select value={pinIdx} onChange={(e) => setPinIdx(Number(e.target.value))} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3">
-            {pinned.map((p, i) => <option key={p.id} value={i}>{p.subject} ({p.tier})</option>)}
+          <select
+            value={pinIdx}
+            onChange={(e) => setPinIdx(Number(e.target.value))}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          >
+            {pinned.map((p, i) => (
+              <option key={p.id} value={i}>
+                {p.subject} ({p.tier})
+              </option>
+            ))}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Mock label</label>
-          <input value={label} onChange={(e) => setLabel(e.target.value)} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+            Mock label
+          </label>
+          <input
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
         </div>
         <div>
           <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Date</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
         </div>
         <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Overall mark / {maxMark}</label>
-          <input type="number" min={0} max={maxMark} required value={overall} onChange={(e) => setOverall(e.target.value === "" ? "" : Number(e.target.value))} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+            Overall mark / {maxMark}
+          </label>
+          <input
+            type="number"
+            min={0}
+            max={maxMark}
+            required
+            value={overall}
+            onChange={(e) => setOverall(e.target.value === "" ? "" : Number(e.target.value))}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
         </div>
         <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Paper 1 (optional)</label>
-          <input type="number" min={0} value={p1} onChange={(e) => setP1(e.target.value === "" ? "" : Number(e.target.value))} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+            Paper 1 (optional)
+          </label>
+          <input
+            type="number"
+            min={0}
+            value={p1}
+            onChange={(e) => setP1(e.target.value === "" ? "" : Number(e.target.value))}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
         </div>
         <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Paper 2 (optional)</label>
-          <input type="number" min={0} value={p2} onChange={(e) => setP2(e.target.value === "" ? "" : Number(e.target.value))} className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+            Paper 2 (optional)
+          </label>
+          <input
+            type="number"
+            min={0}
+            value={p2}
+            onChange={(e) => setP2(e.target.value === "" ? "" : Number(e.target.value))}
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
         </div>
         <div>
           <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Color</label>
           <div className="flex flex-wrap gap-2">
             {COLOR_PALETTE.map((c) => (
-              <button key={c} type="button" onClick={() => setColor(c)}
+              <button
+                key={c}
+                type="button"
+                onClick={() => setColor(c)}
                 className="h-8 w-8 rounded-full border-2"
                 style={{ background: c, borderColor: color === c ? "#000" : "transparent" }}
               />
@@ -183,7 +352,11 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
         </div>
         <div className="md:col-span-2 flex items-end">
           {err && <p className="mr-3 text-sm text-red-500">{err}</p>}
-          <button type="submit" disabled={busy} className="rounded-md bg-blue-600 px-6 py-3 text-white disabled:opacity-50">
+          <button
+            type="submit"
+            disabled={busy}
+            className="rounded-md bg-blue-600 px-6 py-3 text-white disabled:opacity-50"
+          >
             {busy ? "..." : "Save mock"}
           </button>
         </div>
@@ -192,7 +365,15 @@ function AddMockForm({ pinned, onAdded, addMockFn, mockCount }: { pinned: any[];
   );
 }
 
-function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]; onDelete: (id: string) => void }) {
+function MockProgress({
+  mocks,
+  pinned,
+  onDelete,
+}: {
+  mocks: any[];
+  pinned: any[];
+  onDelete: (id: string) => void;
+}) {
   // Group by subject+tier+board+qual
   const groups = useMemo(() => {
     const g: Record<string, any[]> = {};
@@ -203,11 +384,12 @@ function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]
     return g;
   }, [mocks]);
 
-  if (!mocks.length) return (
-    <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
-      <p className="text-sm text-[var(--text-muted)]">No mocks logged yet.</p>
-    </section>
-  );
+  if (!mocks.length)
+    return (
+      <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
+        <p className="text-sm text-[var(--text-muted)]">No mocks logged yet.</p>
+      </section>
+    );
 
   return (
     <>
@@ -225,14 +407,32 @@ function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]
         // current-year grade for latest
         const latest = sorted[sorted.length - 1];
         const latestYear = Math.max(...Object.keys(subjData?.years[tier] || {}).map(Number));
-        const latestGrade = subjData ? gradeForMark(latest.marks.overall, subjData.years[tier][String(latestYear)], qual) : "?";
+        const latestGrade = subjData
+          ? gradeForMark(latest.marks.overall, subjData.years[tier][String(latestYear)], qual)
+          : "?";
 
         return (
-          <section key={key} className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
+          <section
+            key={key}
+            className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6"
+          >
             <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-lg font-semibold">{subject} <span className="text-sm font-normal text-[var(--text-muted)]">{board} · {tier}</span></h2>
+              <h2 className="text-lg font-semibold">
+                {subject}{" "}
+                <span className="text-sm font-normal text-[var(--text-muted)]">
+                  {board} · {tier}
+                </span>
+              </h2>
               <div className="text-sm">
-                Latest: <strong>{latest.marks.overall}/{latest.max_marks.overall}</strong> → grade <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">{latestGrade}</span> ({latestYear})
+                Latest:{" "}
+                <strong>
+                  {latest.marks.overall}/{latest.max_marks.overall}
+                </strong>{" "}
+                → grade{" "}
+                <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">
+                  {latestGrade}
+                </span>{" "}
+                ({latestYear})
               </div>
             </div>
 
@@ -242,12 +442,32 @@ function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                   <XAxis dataKey="date" stroke="var(--text-muted)" />
                   <YAxis domain={[0, 100]} unit="%" stroke="var(--text-muted)" />
-                  <Tooltip contentStyle={{ background: "var(--card-bg)", border: "1px solid var(--border)" }} />
+                  <Tooltip
+                    contentStyle={{
+                      background: "var(--card-bg)",
+                      border: "1px solid var(--border)",
+                    }}
+                  />
                   <Legend />
-                  <Line type="monotone" dataKey="percent" name="% of max" stroke="#3b82f6" strokeWidth={2}
+                  <Line
+                    type="monotone"
+                    dataKey="percent"
+                    name="% of max"
+                    stroke="#3b82f6"
+                    strokeWidth={2}
                     dot={(props: any) => {
                       const { cx, cy, index } = props;
-                      return <circle key={index} cx={cx} cy={cy} r={6} fill={chartData[index]?.color || "#3b82f6"} stroke="#fff" strokeWidth={2} />;
+                      return (
+                        <circle
+                          key={index}
+                          cx={cx}
+                          cy={cy}
+                          r={6}
+                          fill={chartData[index]?.color || "#3b82f6"}
+                          stroke="#fff"
+                          strokeWidth={2}
+                        />
+                      );
                     }}
                   />
                 </LineChart>
@@ -256,14 +476,30 @@ function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]
 
             <ul className="mt-4 grid gap-2 md:grid-cols-2">
               {sorted.map((m) => (
-                <li key={m.id} className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm">
+                <li
+                  key={m.id}
+                  className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm"
+                >
                   <span className="flex items-center gap-2">
-                    <span className="inline-block h-3 w-3 rounded-full" style={{ background: m.mock_color }} />
-                    <strong>{m.mock_label}</strong> · {m.mock_date} · {m.marks.overall}/{m.max_marks.overall}
-                    {m.marks.paper1 != null && <span className="text-[var(--text-muted)]"> · P1: {m.marks.paper1}</span>}
-                    {m.marks.paper2 != null && <span className="text-[var(--text-muted)]"> · P2: {m.marks.paper2}</span>}
+                    <span
+                      className="inline-block h-3 w-3 rounded-full"
+                      style={{ background: m.mock_color }}
+                    />
+                    <strong>{m.mock_label}</strong> · {m.mock_date} · {m.marks.overall}/
+                    {m.max_marks.overall}
+                    {m.marks.paper1 != null && (
+                      <span className="text-[var(--text-muted)]"> · P1: {m.marks.paper1}</span>
+                    )}
+                    {m.marks.paper2 != null && (
+                      <span className="text-[var(--text-muted)]"> · P2: {m.marks.paper2}</span>
+                    )}
                   </span>
-                  <button onClick={() => onDelete(m.id)} className="text-xs text-red-500 hover:underline">Delete</button>
+                  <button
+                    onClick={() => onDelete(m.id)}
+                    className="text-xs text-red-500 hover:underline"
+                  >
+                    Delete
+                  </button>
                 </li>
               ))}
             </ul>
@@ -274,16 +510,36 @@ function MockProgress({ mocks, pinned, onDelete }: { mocks: any[]; pinned: any[]
   );
 }
 
-function Sel({ label, value, onChange, options, disabled }: {
-  label: string; value: string; onChange: (v: string) => void; options: string[]; disabled?: boolean;
+function Sel({
+  label,
+  value,
+  onChange,
+  options,
+  disabled,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  options: string[];
+  disabled?: boolean;
 }) {
   return (
     <div>
-      <label className="mb-1 block text-xs uppercase tracking-widest text-[var(--text-muted)]">{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled}
-        className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3 text-[var(--text-main)] disabled:opacity-50">
+      <label className="mb-1 block text-xs uppercase tracking-widest text-[var(--text-muted)]">
+        {label}
+      </label>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        disabled={disabled}
+        className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3 text-[var(--text-main)] disabled:opacity-50"
+      >
         <option value="">Select...</option>
-        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+        {options.map((o) => (
+          <option key={o} value={o}>
+            {o}
+          </option>
+        ))}
       </select>
     </div>
   );

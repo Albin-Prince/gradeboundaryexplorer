@@ -7,12 +7,14 @@ const ERR_NOT_FOUND = "Not found";
 const ERR_UNAUTHORIZED = "Unauthorized";
 
 function slugify(input: string): string {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80) || "page";
+  return (
+    input
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 80) || "page"
+  );
 }
 
 async function assertAdmin(supabase: any, userId: string) {
@@ -76,30 +78,39 @@ export const listPagesAdmin = createServerFn({ method: "GET" })
   });
 
 const PlacementSchema = z.enum(["sidebar", "footer"]);
-const FooterColumnSchema = z.enum(["Resources", "Dashboard", "Company", "Subjects"]).nullable().optional();
+const FooterColumnSchema = z
+  .enum(["Resources", "Dashboard", "Company", "Subjects"])
+  .nullable()
+  .optional();
 
 export const upsertPage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
-    id?: string;
-    title: string;
-    text?: string;
-    slug?: string;
-    placement?: "sidebar" | "footer";
-    footer_column?: string | null;
-    sort_order?: number;
-  }) =>
-    z
-      .object({
-        id: z.string().uuid().optional(),
-        title: z.string().min(1).max(200),
-        text: z.string().max(20000).optional().default(""),
-        slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).optional(),
-        placement: PlacementSchema.optional(),
-        footer_column: FooterColumnSchema,
-        sort_order: z.number().int().min(0).max(10000).optional(),
-      })
-      .parse(input),
+  .inputValidator(
+    (input: {
+      id?: string;
+      title: string;
+      text?: string;
+      slug?: string;
+      placement?: "sidebar" | "footer";
+      footer_column?: string | null;
+      sort_order?: number;
+    }) =>
+      z
+        .object({
+          id: z.string().uuid().optional(),
+          title: z.string().min(1).max(200),
+          text: z.string().max(20000).optional().default(""),
+          slug: z
+            .string()
+            .min(1)
+            .max(80)
+            .regex(/^[a-z0-9-]+$/)
+            .optional(),
+          placement: PlacementSchema.optional(),
+          footer_column: FooterColumnSchema,
+          sort_order: z.number().int().min(0).max(10000).optional(),
+        })
+        .parse(input),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -127,21 +138,29 @@ export const upsertPage = createServerFn({ method: "POST" })
 
 export const reorderPages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
-    items: Array<{ id: string; placement: "sidebar" | "footer"; footer_column: string | null; sort_order: number }>;
-  }) =>
-    z
-      .object({
-        items: z.array(
-          z.object({
-            id: z.string().uuid(),
-            placement: PlacementSchema,
-            footer_column: z.string().max(50).nullable(),
-            sort_order: z.number().int().min(0).max(10000),
-          }),
-        ).max(500),
-      })
-      .parse(input),
+  .inputValidator(
+    (input: {
+      items: Array<{
+        id: string;
+        placement: "sidebar" | "footer";
+        footer_column: string | null;
+        sort_order: number;
+      }>;
+    }) =>
+      z
+        .object({
+          items: z
+            .array(
+              z.object({
+                id: z.string().uuid(),
+                placement: PlacementSchema,
+                footer_column: z.string().max(50).nullable(),
+                sort_order: z.number().int().min(0).max(10000),
+              }),
+            )
+            .max(500),
+        })
+        .parse(input),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -178,22 +197,23 @@ export const deletePage = createServerFn({ method: "POST" })
 
 export const registerPageFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: {
-    page_id: string;
-    name: string;
-    mime: string;
-    storage_path: string;
-    is_image: boolean;
-  }) =>
-    z
-      .object({
-        page_id: z.string().uuid(),
-        name: z.string().min(1).max(255),
-        mime: z.string().min(1).max(100),
-        storage_path: z.string().min(1).max(500),
-        is_image: z.boolean(),
-      })
-      .parse(input),
+  .inputValidator(
+    (input: {
+      page_id: string;
+      name: string;
+      mime: string;
+      storage_path: string;
+      is_image: boolean;
+    }) =>
+      z
+        .object({
+          page_id: z.string().uuid(),
+          name: z.string().min(1).max(255),
+          mime: z.string().min(1).max(100),
+          storage_path: z.string().min(1).max(500),
+          is_image: z.boolean(),
+        })
+        .parse(input),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -240,7 +260,15 @@ export const listPagesPublic = createServerFn({ method: "GET" }).handler(async (
 
 export const getPagePublic = createServerFn({ method: "POST" })
   .inputValidator((input: { slug: string }) =>
-    z.object({ slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/) }).parse(input),
+    z
+      .object({
+        slug: z
+          .string()
+          .min(1)
+          .max(80)
+          .regex(/^[a-z0-9-]+$/),
+      })
+      .parse(input),
   )
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

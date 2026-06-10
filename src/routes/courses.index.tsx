@@ -24,7 +24,9 @@ function CoursesIndex() {
 
       {q.isLoading && <p className="text-sm text-[var(--text-muted)]">Loading…</p>}
       {q.data && q.data.length === 0 && (
-        <p className="text-sm text-[var(--text-muted)]">No courses yet. Admins can add them from the admin dashboard.</p>
+        <p className="text-sm text-[var(--text-muted)]">
+          No courses yet. Admins can add them from the admin dashboard.
+        </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,9 +41,13 @@ function CoursesIndex() {
               <BookOpen className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <div className="truncate text-base font-semibold text-[var(--text-main)]">{c.title}</div>
+              <div className="truncate text-base font-semibold text-[var(--text-main)]">
+                {c.title}
+              </div>
               {c.exam_board && (
-                <div className="mt-0.5 truncate text-xs text-[var(--text-muted)]">{c.exam_board}</div>
+                <div className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+                  {c.exam_board}
+                </div>
               )}
             </div>
           </Link>

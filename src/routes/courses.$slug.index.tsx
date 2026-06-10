@@ -22,7 +22,9 @@ function CoursePage() {
     return (
       <div className="p-6">
         <h1 className="text-xl font-bold">Course not found</h1>
-        <Link to="/courses" className="text-blue-500 hover:underline">← All courses</Link>
+        <Link to="/courses" className="text-blue-500 hover:underline">
+          ← All courses
+        </Link>
       </div>
     );
 
@@ -30,7 +32,9 @@ function CoursePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="text-sm text-[var(--text-muted)]">
-        <Link to="/courses" className="hover:underline">Courses</Link>
+        <Link to="/courses" className="hover:underline">
+          Courses
+        </Link>
         <span className="mx-2">/</span>
         <span>{c.title}</span>
       </div>
@@ -51,7 +55,11 @@ function CoursePage() {
               className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-colors hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
             >
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-600/10 text-blue-500">
-                {s.kind === "papers" ? <FileText className="h-5 w-5" /> : <NotebookPen className="h-5 w-5" />}
+                {s.kind === "papers" ? (
+                  <FileText className="h-5 w-5" />
+                ) : (
+                  <NotebookPen className="h-5 w-5" />
+                )}
               </span>
               <div>
                 <div className="text-base font-semibold">{s.title}</div>

@@ -23,7 +23,9 @@ function SectionPage() {
     return (
       <div className="p-6">
         <h1 className="text-xl font-bold">Section not found</h1>
-        <Link to="/courses" className="text-blue-500 hover:underline">← All courses</Link>
+        <Link to="/courses" className="text-blue-500 hover:underline">
+          ← All courses
+        </Link>
       </div>
     );
 
@@ -31,9 +33,13 @@ function SectionPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div className="text-sm text-[var(--text-muted)]">
-        <Link to="/courses" className="hover:underline">Courses</Link>
+        <Link to="/courses" className="hover:underline">
+          Courses
+        </Link>
         <span className="mx-2">/</span>
-        <Link to="/courses/$slug" params={{ slug: course.slug }} className="hover:underline">{course.title}</Link>
+        <Link to="/courses/$slug" params={{ slug: course.slug }} className="hover:underline">
+          {course.title}
+        </Link>
         <span className="mx-2">/</span>
         <span>{sec.title}</span>
       </div>

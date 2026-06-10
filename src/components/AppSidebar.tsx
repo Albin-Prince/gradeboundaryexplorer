@@ -20,7 +20,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
 import { isOwner } from "@/lib/admin-users.functions";
 
-type NavItem = { label: string; to: string; icon: React.ComponentType<{ className?: string }>; authOnly?: boolean };
+type NavItem = {
+  label: string;
+  to: string;
+  icon: React.ComponentType<{ className?: string }>;
+  authOnly?: boolean;
+};
 const NAV_PRIMARY: NavItem[] = [
   { label: "Home", to: "/", icon: Home },
   { label: "Explorer", to: "/explorer", icon: BarChart3 },
@@ -29,13 +34,7 @@ const NAV_PRIMARY: NavItem[] = [
   { label: "My Mocks", to: "/mocks", icon: LineChart, authOnly: true },
 ];
 
-export function AppSidebar({
-  collapsed,
-  onToggle,
-}: {
-  collapsed: boolean;
-  onToggle: () => void;
-}) {
+export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [session, setSession] = useState<any>(null);
   const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
@@ -53,7 +52,10 @@ export function AppSidebar({
   }, []);
 
   useEffect(() => {
-    if (!session) { setIsAdminOrOwner(false); return; }
+    if (!session) {
+      setIsAdminOrOwner(false);
+      return;
+    }
     let cancelled = false;
     (async () => {
       try {
@@ -63,7 +65,9 @@ export function AppSidebar({
         if (!cancelled) setIsAdminOrOwner(false);
       }
     })();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
 
   const sidebarPages = (pagesQ.data || [])
@@ -86,8 +90,12 @@ export function AppSidebar({
         {collapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
       </button>
 
-      <div className={`flex items-center gap-2 px-4 py-4 ${collapsed ? "justify-center px-2" : ""}`}>
-        <span className="grid h-8 w-8 place-items-center rounded-md bg-blue-600 text-sm font-bold text-white">G</span>
+      <div
+        className={`flex items-center gap-2 px-4 py-4 ${collapsed ? "justify-center px-2" : ""}`}
+      >
+        <span className="grid h-8 w-8 place-items-center rounded-md bg-blue-600 text-sm font-bold text-white">
+          G
+        </span>
         {!collapsed && <span className="text-sm font-semibold">Grade Explorer</span>}
       </div>
 
@@ -176,7 +184,9 @@ export function AppSidebar({
               {!collapsed && <span>Profile</span>}
             </Link>
             <button
-              onClick={async () => { await supabase.auth.signOut(); }}
+              onClick={async () => {
+                await supabase.auth.signOut();
+              }}
               className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-500 hover:bg-[var(--sidebar-hover)] ${
                 collapsed ? "justify-center" : ""
               }`}

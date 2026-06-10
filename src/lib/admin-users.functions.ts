@@ -57,7 +57,18 @@ export const listUsersWithRoles = createServerFn({ method: "GET" })
       throw new Error(ERR_GENERIC);
     }
 
-    const adminSet = new Set((roles || []).filter((r: any) => r.role === "admin").map((r: any) => r.user_id));
+    const { data: profiles, error: profilesErr } = await supabaseAdmin
+      .from("profiles")
+      .select("id, suspended_until");
+    if (profilesErr) {
+      console.error("[admin-users] profiles fetch failed", profilesErr);
+      throw new Error(ERR_GENERIC);
+    }
+    const suspensionMap = new Map((profiles || []).map((p: any) => [p.id, p.suspended_until]));
+
+    const adminSet = new Set(
+      (roles || []).filter((r: any) => r.role === "admin").map((r: any) => r.user_id),
+    );
     const ownerSet = new Set((owners || []).map((o: any) => o.user_id));
     return usersData.users.map((u) => ({
       id: u.id,
@@ -65,12 +76,15 @@ export const listUsersWithRoles = createServerFn({ method: "GET" })
       created_at: u.created_at,
       is_admin: adminSet.has(u.id),
       is_owner: ownerSet.has(u.id),
+      suspended_until: suspensionMap.get(u.id) || null,
     }));
   });
 
 export const grantAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) => z.object({ userId: z.string().uuid() }).parse(input))
+  .inputValidator((input: { userId: string }) =>
+    z.object({ userId: z.string().uuid() }).parse(input),
+  )
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -84,9 +98,95 @@ export const grantAdmin = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const suspendUser = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { userId: string; durationHours: number }) =>
+    z
+      .object({ userId: z.string().uuid(), durationHours: z.number().min(1).max(87600) })
+      .parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertOwner(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const suspendedUntil = new Date(Date.now() + data.durationHours * 3600000).toISOString();
+    const { error } = await supabaseAdmin
+      .from("profiles")
+      .update({ suspended_until: suspendedUntil })
+      .eq("id", data.userId);
+    if (error) {
+      console.error("[admin-users] suspendUser failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return { ok: true, suspendedUntil };
+  });
+
+export const unsuspendUser = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { userId: string }) =>
+    z.object({ userId: z.string().uuid() }).parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertOwner(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin
+      .from("profiles")
+      .update({ suspended_until: null })
+      .eq("id", data.userId);
+    if (error) {
+      console.error("[admin-users] unsuspendUser failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return { ok: true };
+  });
+
+export const deleteUser = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((input: { userId: string }) =>
+    z.object({ userId: z.string().uuid() }).parse(input),
+  )
+  .handler(async ({ context, data }) => {
+    await assertOwner(context.supabase, context.userId);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.auth.admin.deleteUser(data.userId);
+    if (error) {
+      console.error("[admin-users] deleteUser failed", error);
+      throw new Error(ERR_GENERIC);
+    }
+    return { ok: true };
+  });
+
+export const checkSuspended = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin
+      .from("profiles")
+      .select("suspended_until")
+      .eq("id", context.userId)
+      .maybeSingle();
+    if (error) {
+      console.error("[admin-users] checkSuspended failed", error);
+      return { suspended: false };
+    }
+    if (data?.suspended_until) {
+      const until = new Date(data.suspended_until);
+      if (until > new Date()) {
+        return { suspended: true, suspendedUntil: data.suspended_until };
+      }
+      // Past suspension — auto-clear it
+      await supabaseAdmin
+        .from("profiles")
+        .update({ suspended_until: null })
+        .eq("id", context.userId);
+    }
+    return { suspended: false };
+  });
+
 export const revokeAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) => z.object({ userId: z.string().uuid() }).parse(input))
+  .inputValidator((input: { userId: string }) =>
+    z.object({ userId: z.string().uuid() }).parse(input),
+  )
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

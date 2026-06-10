@@ -1,7 +1,13 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Circle, CheckCircle2 } from "lucide-react";
 
-type Node = { id: string; parent_id: string | null; title: string; content: string; sort_order: number };
+type Node = {
+  id: string;
+  parent_id: string | null;
+  title: string;
+  content: string;
+  sort_order: number;
+};
 
 function buildTree(nodes: Node[]) {
   const map = new Map<string, any>();
@@ -40,8 +46,7 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
     return e;
   });
 
-  if (nodes.length === 0)
-    return <p className="text-sm text-[var(--text-muted)]">No notes yet.</p>;
+  if (nodes.length === 0) return <p className="text-sm text-[var(--text-muted)]">No notes yet.</p>;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[320px_1fr]">

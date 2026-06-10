@@ -6,9 +6,10 @@ export function useOnlineCount() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    const clientId = (typeof crypto !== "undefined" && "randomUUID" in crypto)
-      ? crypto.randomUUID()
-      : Math.random().toString(36).slice(2);
+    const clientId =
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : Math.random().toString(36).slice(2);
 
     const channel = supabase.channel("presence:online", {
       config: { presence: { key: clientId } },

@@ -73,7 +73,9 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     try {
       const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      signupsLast7 = (data?.users || []).filter((u) => u.created_at && u.created_at >= since).length;
+      signupsLast7 = (data?.users || []).filter(
+        (u) => u.created_at && u.created_at >= since,
+      ).length;
     } catch (e) {
       console.error("[analytics] signups week failed", e);
     }

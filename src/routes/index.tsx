@@ -6,17 +6,41 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Grade Explorer — Exam revision tools for GCSE & A-Level" },
-      { name: "description", content: "Grade boundaries, past papers, mock tracking, and predicted grades for UK students." },
+      {
+        name: "description",
+        content:
+          "Grade boundaries, past papers, mock tracking, and predicted grades for UK students.",
+      },
     ],
   }),
   component: HomePage,
 });
 
 const FEATURES = [
-  { icon: BarChart3, title: "Grade Explorer", desc: "Browse historical grade boundaries for GCSE and A-Level across all major exam boards.", to: "/explorer" },
-  { icon: Sparkles, title: "Mock Predictor", desc: "Enter your mock mark and see what grade it would have achieved in any year.", to: "/predictor" },
-  { icon: BookOpen, title: "Courses & Past Papers", desc: "Revision notes, past papers, and mark schemes organised by subject.", to: "/courses" },
-  { icon: LineChart, title: "My Mocks", desc: "Track your mock exam scores over time and spot your progress.", to: "/mocks" },
+  {
+    icon: BarChart3,
+    title: "Grade Explorer",
+    desc: "Browse historical grade boundaries for GCSE and A-Level across all major exam boards.",
+    to: "/explorer",
+  },
+  {
+    icon: Sparkles,
+    title: "Mock Predictor",
+    desc: "Enter your mock mark and see what grade it would have achieved in any year.",
+    to: "/predictor",
+  },
+  {
+    icon: BookOpen,
+    title: "Courses & Past Papers",
+    desc: "Revision notes, past papers, and mark schemes organised by subject.",
+    to: "/courses",
+  },
+  {
+    icon: LineChart,
+    title: "My Mocks",
+    desc: "Track your mock exam scores over time and spot your progress.",
+    to: "/mocks",
+  },
 ];
 
 function HomePage() {
@@ -26,7 +50,9 @@ function HomePage() {
       <header className="border-b border-[var(--border)] bg-[var(--card-bg)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-600 text-sm font-bold text-white">G</span>
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-600 text-sm font-bold text-white">
+              G
+            </span>
             <span className="text-lg font-bold">Grade Explorer</span>
           </div>
           <ThemeToggle />
@@ -40,7 +66,8 @@ function HomePage() {
             Ace your exams with confidence
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
-            Grade boundaries, past papers, mock tracking, and predicted grades — everything you need to know where you stand and what to aim for.
+            Grade boundaries, past papers, mock tracking, and predicted grades — everything you need
+            to know where you stand and what to aim for.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
