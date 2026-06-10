@@ -1,19 +1,119 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { DATA, GRADE_COLORS, GCSE_GRADES, A_GRADES, predict } from "@/lib/grade-utils";
+import { BarChart3, Sparkles, BookOpen, LineChart, TrendingUp } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "UK Grade Boundary Explorer" },
+      { title: "Grade Explorer — Exam revision tools for GCSE & A-Level" },
       { name: "description", content: "Explore UK exam grade boundaries with historical data, 2026 predictions, paper-by-paper breakdown, and a mock grade predictor." },
     ],
   }),
-  component: Explorer,
+  component: HomePage,
 });
 
-function Explorer() {
+const FEATURES = [
+  { icon: BarChart3, title: "Grade Explorer", desc: "Browse historical grade boundaries for GCSE and A-Level across all major exam boards.", to: "#explorer" },
+  { icon: Sparkles, title: "Mock Predictor", desc: "Enter your mock mark and see what grade it would have achieved in any year.", to: "/predictor" },
+  { icon: BookOpen, title: "Courses & Past Papers", desc: "Revision notes, past papers, and mark schemes organised by subject.", to: "/courses" },
+  { icon: LineChart, title: "My Mocks", desc: "Track your mock exam scores over time and spot your progress.", to: "/mocks" },
+];
+
+function HomePage() {
+  const [showExplorer, setShowExplorer] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
+      {/* Hero */}
+      <header className="border-b border-[var(--border)] bg-[var(--card-bg)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-3">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-blue-600 text-sm font-bold text-white">G</span>
+            <span className="text-lg font-bold">Grade Explorer</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link to="/auth" className="text-sm text-blue-600 hover:underline">Sign in</Link>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-12">
+        {/* Hero section */}
+        <section className="mb-16 text-center">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Ace your exams with confidence
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-[var(--text-muted)]">
+            Grade boundaries, past papers, mock tracking, and predicted grades — 
+            everything you need to know where you stand and what to aim for.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#explorer"
+              className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+            >
+              Explore grade boundaries
+            </a>
+            <Link
+              to="/predictor"
+              className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-6 py-3 font-semibold text-[var(--text-main)] hover:bg-[var(--card-alt-bg)]"
+            >
+              Try the predictor
+            </Link>
+          </div>
+        </section>
+
+        {/* Feature cards */}
+        <section className="mb-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {FEATURES.map((f) => {
+            const Icon = f.icon;
+            const isAnchor = f.to.startsWith("#");
+            return (
+              <Link
+                key={f.title}
+                to={isAnchor ? "/" : f.to as any}
+                hash={isAnchor ? f.to.slice(1) as any : undefined}
+                className="group rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
+              >
+                <div className="mb-3 grid h-10 w-10 place-items-center rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold">{f.title}</h3>
+                <p className="mt-1 text-sm text-[var(--text-muted)]">{f.desc}</p>
+              </Link>
+            );
+          })}
+        </section>
+
+        {/* Explorer section (anchor target) */}
+        <section id="explorer" className="scroll-mt-4">
+          <div className="mb-6 flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold">Grade Boundary Explorer</h2>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Pick a qualification, board, subject and tier to see historical boundaries and a 2026 prediction.
+              </p>
+            </div>
+            <ThemeToggle />
+          </div>
+          <ExplorerSection />
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-[var(--border)] bg-[var(--card-bg)] py-8 text-center text-sm text-[var(--text-muted)]">
+        <p>Grade Explorer — Free revision tools for UK students.</p>
+      </footer>
+    </div>
+  );
+}
+
+/* ─── Explorer (existing functionality, extracted as a component) ─── */
+
+function ExplorerSection() {
   const [qual, setQual] = useState("");
   const [board, setBoard] = useState("");
   const [subject, setSubject] = useState("");
@@ -47,17 +147,7 @@ function Explorer() {
   const papers = ["Overall", "Paper 1", "Paper 2", "Paper 3"];
 
   return (
-    <div className="mx-auto max-w-6xl p-6">
-      <header className="mb-6 flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Grade Boundary Explorer</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Pick a qualification, board, subject and tier to see historical boundaries and a 2026 prediction.
-          </p>
-        </div>
-        <ThemeToggle />
-      </header>
-
+    <div>
       <section className="mb-6 grid gap-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow md:grid-cols-3 lg:grid-cols-5">
         <Field label="Qualification"><Select value={qual} onChange={setQual} options={quals} /></Field>
         <Field label="Exam Board"><Select value={board} onChange={setBoard} options={boards} disabled={!qual} /></Field>
@@ -71,7 +161,8 @@ function Explorer() {
       </section>
 
       {!showing ? (
-        <div className="mt-20 text-center text-[var(--text-muted)]">
+        <div className="flex flex-col items-center justify-center gap-4 py-20 text-[var(--text-muted)]">
+          <TrendingUp className="h-12 w-12" />
           <h2 className="text-2xl font-semibold text-[var(--text-main)]">Select options above to begin</h2>
         </div>
       ) : (
@@ -132,7 +223,6 @@ function Explorer() {
             <Card>
               <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
               <div className="relative h-[280px] border-b-2 border-[var(--border)]">
-                {/* Chart area */}
                 <div className="absolute inset-0 flex items-end justify-around pb-7">
                   {gradeOrder.map((g) => {
                     const v = pred[g];

@@ -1,8 +1,7 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { supabase } from "@/integrations/supabase/client";
 import { DATA, gradeForMark } from "@/lib/grade-utils";
 import { listPinned, addPinned, removePinned, listMocks, addMock, deleteMock } from "@/lib/mocks.functions";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from "recharts";
@@ -16,7 +15,6 @@ export const Route = createFileRoute("/_authenticated/mocks")({
 const COLOR_PALETTE = ["#3b82f6", "#ef4444", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899", "#14b8a6", "#f97316"];
 
 function MocksPage() {
-  const navigate = useNavigate();
   const qc = useQueryClient();
   const pinnedFn = useServerFn(listPinned);
   const mocksFn = useServerFn(listMocks);
@@ -45,11 +43,6 @@ function MocksPage() {
     qc.invalidateQueries({ queryKey: ["pinned"] });
   }
 
-  async function signOut() {
-    await supabase.auth.signOut();
-    navigate({ to: "/" });
-  }
-
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
       <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
@@ -59,7 +52,6 @@ function MocksPage() {
         </div>
         <div className="flex items-center gap-3">
           <Link to="/predictor" className="text-sm text-blue-500 hover:underline">Predictor</Link>
-          <button onClick={signOut} className="text-sm text-[var(--text-muted)] hover:underline">Sign out</button>
           <ThemeToggle />
         </div>
       </header>
