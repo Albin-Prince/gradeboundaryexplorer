@@ -131,16 +131,23 @@ function Explorer() {
           {pred && (
             <Card>
               <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
-              <div className="flex h-[250px] items-end justify-around border-b-2 border-[var(--border)] pt-5">
+              <div className="flex h-[280px] items-stretch justify-around gap-1 border-b-2 border-[var(--border)]">
                 {gradeOrder.map((g) => {
                   const v = pred[g];
-                  const h = v != null ? Math.min(100, (v / maxMark) * 100) : 0;
+                  const pct = v != null && maxMark > 0 ? (v / maxMark) * 100 : 0;
+                  const capped = Math.min(100, Math.max(1, pct));
                   return (
-                    <div key={g} className="flex max-w-[60px] flex-1 flex-col items-center">
-                      <div className="flex h-full w-full items-end justify-center">
-                        <div className="w-[70%] rounded-t transition-all duration-700" style={{ height: `${h}%`, background: GRADE_COLORS[g] || "#ccc", minHeight: "2px" }} />
-                      </div>
+                    <div key={g} className="flex flex-1 flex-col items-center" style={{ maxWidth: "60px" }}>
+                      {/* Spacer pushes the bar up from the bottom */}
+                      <div className="flex-1" />
+                      {/* The bar */}
+                      <div
+                        className="w-[70%] rounded-t transition-all duration-700"
+                        style={{ height: `${capped}%`, background: GRADE_COLORS[g] || "#6b7280", minHeight: "4px" }}
+                      />
+                      {/* Grade label below the bar */}
                       <div className="mt-2 text-sm font-bold">{g}</div>
+                      <div className="text-xs text-[var(--text-muted)]">{fmt(v)}</div>
                     </div>
                   );
                 })}
