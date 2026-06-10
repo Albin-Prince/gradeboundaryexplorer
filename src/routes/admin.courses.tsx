@@ -482,7 +482,6 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const timeoutRef = useRef<any>(null);
   const initial = useRef(true);
 
-  // Keep an instantaneous record of values for the unmount flush hook
   const latestValues = useRef({ id: node.id, section_id: sectionId, parent_id: node.parent_id, title, content, sort_order: node.sort_order, status });
   
   useEffect(() => {
@@ -502,7 +501,6 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     } finally { setSaving(false); }
   }
 
-  // Auto-Save Debouncer
   useEffect(() => {
     if (initial.current) { initial.current = false; return; }
     setStatus("dirty");
@@ -517,7 +515,6 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     };
   }, [title, content]);
 
-  // Flush Unsaved Data Immediately on Unmount (avoids losing data when selecting another node)
   useEffect(() => {
     return () => {
       if (latestValues.current.status === "dirty") {
@@ -548,7 +545,11 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
           {status === "dirty" && "Unsaved changes"}
         </span>
       </div>
-      <RichTextEditor value={content} onChange={setContent} />
+      
+      {/* Target rich-text-content styles to force layout rules */}
+      <div className="rich-text-content">
+        <RichTextEditor value={content} onChange={setContent} />
+      </div>
     </div>
   );
 }
