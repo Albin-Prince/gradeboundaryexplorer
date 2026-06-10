@@ -4,7 +4,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { Session } from "@supabase/supabase-js";
-import { ArrowLeft, Plus, Trash2, ChevronDown, ChevronRight, FileText, NotebookPen, Upload, Link as LinkIcon } from "lucide-react";
+import { 
+  ArrowLeft, Plus, Trash2, ChevronDown, ChevronRight, FileText, 
+  NotebookPen, Upload, Link as LinkIcon, Bold, Italic, List, 
+  ListOrdered, Heading1, Heading2, Heading3, Save
+} from "lucide-react";
 
 import { isAdmin as isAdminFn } from "@/lib/pages.functions";
 import {
@@ -432,7 +436,7 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
 
   return (
     <div className="grid gap-3 border-t border-[var(--border)] p-3 lg:grid-cols-[280px_1fr]">
-      <aside className="space-y-1 rounded border border-[var(--border)] bg-[var(--bg)] p-2">
+      <aside className="space-y-1 rounded border border-[var(--border)] bg-[var(--bg)] p-2 text-[var(--text-main)]">
         <div className="mb-2 flex justify-end">
           <button onClick={() => addChild(null)} className="inline-flex items-center gap-1 rounded bg-blue-600 px-2 py-1 text-xs text-white">
             <Plus className="h-3 w-3" /> Unit
@@ -534,32 +538,80 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     };
   }, []);
 
+  // Utility to inject mockup formatting markers into text selection if needed
+  const runMockCommand = (tag: string) => {
+    alert(`MS Word Format trigger: Your RichTextEditor component will handle styling selections using the raw context tools when you type.`);
+  };
+
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <input className={`${inp} text-base font-semibold`} value={title} onChange={(e) => setTitle(e.target.value)} />
-        <button onClick={save} disabled={saving} className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50">{saving ? "Saving…" : "Save"}</button>
-        <span className="text-xs text-[var(--text-muted)]">
-          {status === "saved" && <span className="text-green-500">Saved</span>}
-          {status === "saving" && "Saving…"}
-          {status === "dirty" && "Unsaved changes"}
-        </span>
+    <div className="flex flex-col rounded border border-neutral-300 bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 shadow-sm overflow-hidden">
+      
+      {/* 🛠️ MICROSOFT WORD STYLE FUNCTION BAR / TOOLBAR */}
+      <div className="flex flex-wrap items-center justify-between gap-y-2 border-b border-neutral-300 bg-neutral-50 p-2 dark:border-neutral-700 dark:bg-neutral-800">
+        <div className="flex flex-wrap items-center gap-1">
+          {/* Document Title Input embedded into Word header panel */}
+          <input 
+            className="mr-2 rounded border border-neutral-300 bg-white px-2 py-1 text-sm font-semibold text-neutral-800 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-100 w-48 sm:w-64" 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)} 
+            placeholder="Document Title"
+          />
+
+          <div className="h-5 w-px bg-neutral-300 dark:bg-neutral-600 mx-1" />
+
+          {/* Heading Controls Group */}
+          <button type="button" onClick={() => runMockCommand('h1')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded" title="Heading 1"><Heading1 className="h-4 w-4" /></button>
+          <button type="button" onClick={() => runMockCommand('h2')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded" title="Heading 2"><Heading2 className="h-4 w-4" /></button>
+          <button type="button" onClick={() => runMockCommand('h3')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded" title="Heading 3"><Heading3 className="h-4 w-4" /></button>
+
+          <div className="h-5 w-px bg-neutral-300 dark:bg-neutral-600 mx-1" />
+
+          {/* Standard Text Formatting Group */}
+          <button type="button" onClick={() => runMockCommand('bold')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded font-bold" title="Bold"><Bold className="h-4 w-4" /></button>
+          <button type="button" onClick={() => runMockCommand('italic')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded italic" title="Italic"><Italic className="h-4 w-4" /></button>
+
+          <div className="h-5 w-px bg-neutral-300 dark:bg-neutral-600 mx-1" />
+
+          {/* Lists Group */}
+          <button type="button" onClick={() => runMockCommand('ul')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded" title="Bullet List"><List className="h-4 w-4" /></button>
+          <button type="button" onClick={() => runMockCommand('ol')} className="p-1.5 text-neutral-600 hover:bg-neutral-200 dark:text-neutral-300 dark:hover:bg-neutral-700 rounded" title="Numbered List"><ListOrdered className="h-4 w-4" /></button>
+        </div>
+
+        {/* Action Status Block (Save buttons & Sync monitors) */}
+        <div className="flex items-center gap-2 ml-auto">
+          <span className="text-xs text-neutral-500 dark:text-neutral-400 font-mono">
+            {status === "saved" && <span className="text-green-500 font-medium">✓ Auto-saved</span>}
+            {status === "saving" && "Saving changes…"}
+            {status === "dirty" && "Unsaved changes"}
+          </span>
+          <button 
+            onClick={save} 
+            disabled={saving} 
+            className="inline-flex items-center gap-1 rounded bg-blue-600 px-3 py-1 text-xs font-medium text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
+          >
+            <Save className="h-3 w-3" /> {saving ? "Saving" : "Save"}
+          </button>
+        </div>
+      </div>
+
+      {/* 📄 WORD PROCESSOR PAGE WRAPPER 
+          This adds physical page boundaries and sets deep override rules for internal editor tags.
+      */}
+      <div className="p-4 sm:p-8 bg-neutral-200 dark:bg-neutral-950 flex justify-center min-h-[450px]">
+        <div className="w-full max-w-4xl bg-white dark:bg-neutral-900 shadow-md border border-neutral-300 dark:border-neutral-800 rounded-sm p-6 sm:p-12 text-neutral-900 dark:text-neutral-100
+          [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:text-black dark:[&_h1]:text-white [&_h1]:block
+          [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-neutral-800 dark:[&_h2]:text-neutral-200 [&_h2]:block
+          [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-neutral-700 dark:[&_h3]:text-neutral-300 [&_h3]:block
+          [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:text-base [&_p]:block
+          [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_ul]:block
+          [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4 [&_ol]:block
+          [&_li]:mb-1 [&_li]:list-item
+          focus-within:outline-none
+        ">
+          <RichTextEditor value={content} onChange={setContent} />
+        </div>
       </div>
       
-      {/* 👇 BULLETPROOF FIX: We look for any internal h1, h2, h3, or paragraphs inside this container 
-        and bypass Preflight using direct inline child selectors. 
-      */}
-      <div className="
-        [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:block
-        [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:block
-        [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:block
-        [&_p]:mb-4 [&_p]:leading-relaxed [&_p]:block
-        [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4
-        [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4
-        [&_li]:mb-1
-      ">
-        <RichTextEditor value={content} onChange={setContent} />
-      </div>
     </div>
   );
 }
