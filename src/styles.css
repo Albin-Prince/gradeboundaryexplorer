@@ -121,3 +121,33 @@
 #lovable-badge {
   display: none !important;
 }
+
+/* Restores typography spacing and sizing inside your editor/views */
+.rich-text-content h1 {
+  font-size: 1.875rem !important; /* text-3xl */
+  font-weight: 700 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.rich-text-content h2 {
+  font-size: 1.5rem !important; /* text-2xl */
+  font-weight: 600 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text-content p {
+  margin-bottom: 1.25rem !important; /* Fixes the compressed line spacing */
+  line-height: 1.625 !important;
+}
+
+.rich-text-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.25rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.rich-text-content li {
+  margin-bottom: 0.25rem !important;
+}
