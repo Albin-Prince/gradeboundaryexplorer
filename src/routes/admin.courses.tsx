@@ -45,6 +45,7 @@ function CoursesAdmin() {
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, []);
+
   useEffect(() => {
     (async () => {
       try {
@@ -233,7 +234,6 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   const delRow = useServerFn(deletePaperRow);
   const upBtn = useServerFn(upsertPaperButton);
   const delBtn = useServerFn(deletePaperButton);
-  
 
   const q = useQuery({ queryKey: ["admin-section", sectionId], queryFn: () => getFn({ data: { id: sectionId } }) });
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
@@ -283,7 +283,6 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
                       upBtn={upBtn}
                       delBtn={delBtn}
                     />
-
                   ))}
                   <button
                     onClick={async () => {
@@ -346,6 +345,11 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
   const [url, setUrl] = useState(btn.url || "");
   const [uploading, setUploading] = useState(false);
 
+  useEffect(() => {
+    setLabel(btn.label);
+    setUrl(btn.url || "");
+  }, [btn, editing]);
+
   async function save() {
     if (!label.trim()) { alert("Label is required"); return; }
     await upBtn({ data: { id: btn.id, row_id: rowId, label: label.trim(), url: url.trim() || null, storage_path: btn.storage_path || null, sort_order: btn.sort_order } });
@@ -361,7 +365,6 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
       const path = `courses/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
       const { error } = await supabase.storage.from("page-assets").upload(path, file);
       if (error) { alert("Upload failed: " + error.message); return; }
-      // Uploading a file clears the URL (a button is either a link or a file, not both)
       await upBtn({ data: { id: btn.id, row_id: rowId, label: safeLabel, url: null, storage_path: path, sort_order: btn.sort_order } });
       setUrl("");
       onChange();
@@ -476,7 +479,18 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
 
+  const timeoutRef = useRef<any>(null);
+  const initial = useRef(true);
+
+  // Keep an instantaneous record of values for the unmount flush hook
+  const latestValues = useRef({ id: node.id, section_id: sectionId, parent_id: node.parent_id, title, content, sort_order: node.sort_order, status });
+  
+  useEffect(() => {
+    latestValues.current = { id: node.id, section_id: sectionId, parent_id: node.parent_id, title, content, sort_order: node.sort_order, status };
+  }, [node, sectionId, title, content, status]);
+
   async function save() {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
     setSaving(true);
     setStatus("saving");
     try {
@@ -488,15 +502,40 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     } finally { setSaving(false); }
   }
 
-  // Mark dirty when title/content change after initial mount, then debounce-save.
-  const initial = useRef(true);
+  // Auto-Save Debouncer
   useEffect(() => {
     if (initial.current) { initial.current = false; return; }
     setStatus("dirty");
-    const t = setTimeout(() => { save(); }, 1500);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    
+    timeoutRef.current = setTimeout(() => {
+      save();
+    }, 1500);
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, [title, content]);
+
+  // Flush Unsaved Data Immediately on Unmount (avoids losing data when selecting another node)
+  useEffect(() => {
+    return () => {
+      if (latestValues.current.status === "dirty") {
+        upFn({
+          data: {
+            id: latestValues.current.id,
+            section_id: latestValues.current.section_id,
+            parent_id: latestValues.current.parent_id,
+            title: latestValues.current.title,
+            content: latestValues.current.content,
+            sort_order: latestValues.current.sort_order,
+          }
+        }).then(() => {
+          onSave();
+        }).catch(() => {});
+      }
+    };
+  }, []);
 
   return (
     <div className="space-y-2">
