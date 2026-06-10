@@ -9,7 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as PredictorRouteImport } from './routes/predictor'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -30,9 +30,9 @@ const PredictorRoute = PredictorRouteImport.update({
   path: '/predictor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
+const ExplorerRoute = ExplorerRouteImport.update({
+  id: '/explorer',
+  path: '/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesRoute = CoursesRouteImport.update({
@@ -105,7 +105,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
   '/predictor': typeof PredictorRoute
-  '/terms': typeof TermsRoute
+  '/explorer': typeof ExplorerRoute
   '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -120,7 +120,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/predictor': typeof PredictorRoute
-  '/terms': typeof TermsRoute
+  '/explorer': typeof ExplorerRoute
   '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -137,7 +137,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
   '/predictor': typeof PredictorRoute
-  '/terms': typeof TermsRoute
+  '/explorer': typeof ExplorerRoute
   '/_authenticated/mocks': typeof AuthenticatedMocksRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -155,7 +155,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/courses'
     | '/predictor'
-    | '/terms'
+    | '/explorer'
     | '/mocks'
     | '/profile'
     | '/admin/courses'
@@ -170,7 +170,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/predictor'
-    | '/terms'
+    | '/explorer'
     | '/mocks'
     | '/profile'
     | '/admin/courses'
@@ -186,7 +186,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/courses'
     | '/predictor'
-    | '/terms'
+    | '/explorer'
     | '/_authenticated/mocks'
     | '/_authenticated/profile'
     | '/admin/courses'
@@ -204,7 +204,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CoursesRoute: typeof CoursesRouteWithChildren
   PredictorRoute: typeof PredictorRoute
-  TermsRoute: typeof TermsRoute
+  ExplorerRoute: typeof ExplorerRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
   PSlugRoute: typeof PSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -219,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PredictorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explorer': {
+      id: '/explorer'
+      path: '/explorer'
+      fullPath: '/explorer'
+      preLoaderRoute: typeof ExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/courses': {
       id: '/courses'
       path: '/courses'
@@ -231,13 +238,6 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -366,7 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CoursesRoute: CoursesRouteWithChildren,
   PredictorRoute: PredictorRoute,
-  TermsRoute: TermsRoute,
+  ExplorerRoute: ExplorerRoute,
   AdminCoursesRoute: AdminCoursesRoute,
   PSlugRoute: PSlugRoute,
   AdminIndexRoute: AdminIndexRoute,

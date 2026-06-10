@@ -21,7 +21,8 @@ import { isOwner } from "@/lib/admin-users.functions";
 
 type NavItem = { label: string; to: string; icon: typeof BarChart3; authOnly?: boolean };
 const NAV_PRIMARY: NavItem[] = [
-  { label: "Explorer", to: "/", icon: BarChart3 },
+  { label: "Home", to: "/", icon: BarChart3 },
+  { label: "Explorer", to: "/explorer", icon: BarChart3 },
   { label: "Predictor", to: "/predictor", icon: Sparkles },
   { label: "Courses", to: "/courses", icon: BookOpen },
   { label: "My Mocks", to: "/mocks", icon: LineChart, authOnly: true },
