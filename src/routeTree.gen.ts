@@ -9,8 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as PredictorRouteImport } from './routes/predictor'
+import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
@@ -104,8 +104,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
-  '/predictor': typeof PredictorRoute
   '/explorer': typeof ExplorerRoute
+  '/predictor': typeof PredictorRoute
   '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -119,8 +119,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
-  '/predictor': typeof PredictorRoute
   '/explorer': typeof ExplorerRoute
+  '/predictor': typeof PredictorRoute
   '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -136,8 +136,8 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
-  '/predictor': typeof PredictorRoute
   '/explorer': typeof ExplorerRoute
+  '/predictor': typeof PredictorRoute
   '/_authenticated/mocks': typeof AuthenticatedMocksRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/admin/courses': typeof AdminCoursesRoute
@@ -154,8 +154,8 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/courses'
-    | '/predictor'
     | '/explorer'
+    | '/predictor'
     | '/mocks'
     | '/profile'
     | '/admin/courses'
@@ -169,8 +169,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
-    | '/predictor'
     | '/explorer'
+    | '/predictor'
     | '/mocks'
     | '/profile'
     | '/admin/courses'
@@ -185,8 +185,8 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/courses'
-    | '/predictor'
     | '/explorer'
+    | '/predictor'
     | '/_authenticated/mocks'
     | '/_authenticated/profile'
     | '/admin/courses'
@@ -203,8 +203,8 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CoursesRoute: typeof CoursesRouteWithChildren
-  PredictorRoute: typeof PredictorRoute
   ExplorerRoute: typeof ExplorerRoute
+  PredictorRoute: typeof PredictorRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
   PSlugRoute: typeof PSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -365,8 +365,8 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CoursesRoute: CoursesRouteWithChildren,
-  PredictorRoute: PredictorRoute,
   ExplorerRoute: ExplorerRoute,
+  PredictorRoute: PredictorRoute,
   AdminCoursesRoute: AdminCoursesRoute,
   PSlugRoute: PSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -374,3 +374,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

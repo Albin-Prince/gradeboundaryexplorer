@@ -35,7 +35,7 @@ export function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          "prose prose-invert max-w-none focus:outline-none min-h-[200px] px-3 py-2 text-[var(--text-main)]",
+          "prose prose-invert max-w-none focus:outline-none min-h-[200px] px-3 py-2 text-[var(--text-main)] rich-text-content",
       },
     },
   });

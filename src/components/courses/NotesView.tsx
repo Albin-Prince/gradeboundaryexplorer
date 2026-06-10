@@ -69,7 +69,7 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
             <h2 className="mb-4 text-2xl font-bold text-[var(--text-main)]">{selected.title}</h2>
             {selected.content?.trim() ? (
               <div
-                className="prose prose-invert max-w-none text-[var(--text-main)]"
+                className="prose prose-invert max-w-none text-[var(--text-main)] rich-text-content"
                 dangerouslySetInnerHTML={{ __html: selected.content }}
               />
             ) : (
