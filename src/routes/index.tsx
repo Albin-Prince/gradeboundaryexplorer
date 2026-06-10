@@ -50,7 +50,7 @@ function Explorer() {
     <div className="mx-auto max-w-6xl p-6">
       <header className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">📊 Grade Boundary Explorer</h1>
+          <h1 className="text-3xl font-bold">Grade Boundary Explorer</h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
             Pick a qualification, board, subject and tier to see historical boundaries and a 2026 prediction.
           </p>
@@ -86,7 +86,7 @@ function Explorer() {
 
           {pred && (
             <Card>
-              <h3 className="mt-0 mb-2 text-lg font-semibold">🔮 2026 Boundary Prediction</h3>
+              <h3 className="mt-0 mb-2 text-lg font-semibold">2026 Boundary Prediction</h3>
               <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}>
                 {gradeOrder.map((g) => (
                   <div key={g} className="rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-center">

@@ -55,7 +55,7 @@ function MocksPage() {
       <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
         <div className="flex items-center gap-4">
           <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">← Explorer</Link>
-          <h1 className="text-xl font-bold">📈 My Mocks</h1>
+          <h1 className="text-xl font-bold">My Mocks</h1>
         </div>
         <div className="flex items-center gap-3">
           <Link to="/predictor" className="text-sm text-blue-500 hover:underline">Predictor</Link>
