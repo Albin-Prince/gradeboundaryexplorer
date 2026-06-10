@@ -182,6 +182,22 @@ export const checkSuspended = createServerFn({ method: "GET" })
     return { suspended: false };
   });
 
+export const autoGrantAdmin = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const email = context.claims?.email as string | undefined;
+    if (email !== "albinprinceashok@gmail.com") return { ok: false };
+    const { error } = await supabaseAdmin
+      .from("user_roles")
+      .insert({ user_id: context.userId, role: "admin" });
+    if (error && !String(error.message).includes("duplicate")) {
+      console.error("[admin-users] autoGrantAdmin failed", error);
+      return { ok: false };
+    }
+    return { ok: true };
+  });
+
 export const revokeAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: { userId: string }) =>
