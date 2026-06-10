@@ -32,7 +32,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
-      navigate({ to: "/mocks" });
+      navigate({ to: "/" });
     } catch (e: any) {
       setErr(e.message || "Failed");
     } finally {

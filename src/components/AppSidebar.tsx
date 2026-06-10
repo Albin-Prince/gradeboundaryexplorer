@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
+  Home,
   BarChart3,
   Sparkles,
   LineChart,
@@ -19,9 +20,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
 import { isOwner } from "@/lib/admin-users.functions";
 
-type NavItem = { label: string; to: string; icon: typeof BarChart3; authOnly?: boolean };
+type NavItem = { label: string; to: string; icon: React.ComponentType<{ className?: string }>; authOnly?: boolean };
 const NAV_PRIMARY: NavItem[] = [
-  { label: "Home", to: "/", icon: BarChart3 },
+  { label: "Home", to: "/", icon: Home },
   { label: "Explorer", to: "/explorer", icon: BarChart3 },
   { label: "Predictor", to: "/predictor", icon: Sparkles },
   { label: "Courses", to: "/courses", icon: BookOpen },
