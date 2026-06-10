@@ -131,26 +131,25 @@ function Explorer() {
           {pred && (
             <Card>
               <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
-              <div className="flex h-[280px] items-stretch justify-around gap-1 border-b-2 border-[var(--border)]">
-                {gradeOrder.map((g) => {
-                  const v = pred[g];
-                  const pct = v != null && maxMark > 0 ? (v / maxMark) * 100 : 0;
-                  const capped = Math.min(100, Math.max(1, pct));
-                  return (
-                    <div key={g} className="flex flex-1 flex-col items-center" style={{ maxWidth: "60px" }}>
-                      {/* Spacer pushes the bar up from the bottom */}
-                      <div className="flex-1" />
-                      {/* The bar */}
-                      <div
-                        className="w-[70%] rounded-t transition-all duration-700"
-                        style={{ height: `${capped}%`, background: GRADE_COLORS[g] || "#6b7280", minHeight: "4px" }}
-                      />
-                      {/* Grade label below the bar */}
-                      <div className="mt-2 text-sm font-bold">{g}</div>
-                      <div className="text-xs text-[var(--text-muted)]">{fmt(v)}</div>
-                    </div>
-                  );
-                })}
+              <div className="relative h-[280px] border-b-2 border-[var(--border)]">
+                {/* Chart area */}
+                <div className="absolute inset-0 flex items-end justify-around pb-7">
+                  {gradeOrder.map((g) => {
+                    const v = pred[g];
+                    const pct = v != null && maxMark > 0 ? Math.round((v / maxMark) * 220) : 0;
+                    const barH = Math.max(4, Math.min(220, pct));
+                    return (
+                      <div key={g} className="flex flex-col items-center" style={{ width: "60px" }}>
+                        <div className="text-xs font-semibold text-[var(--text-muted)]">{fmt(v)}</div>
+                        <div
+                          className="mt-1 w-[70%] rounded-t transition-all duration-700"
+                          style={{ height: `${barH}px`, background: GRADE_COLORS[g] || "#6b7280" }}
+                        />
+                        <div className="mt-1 text-sm font-bold">{g}</div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
               <p className="mt-2 text-center text-xs text-[var(--text-muted)]">Height relative to Max Mark ({maxMark})</p>
             </Card>
