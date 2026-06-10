@@ -69,7 +69,7 @@ function AuthPage() {
     }
   }
 
-  async function signInWithOAuth(provider: "google" | "apple" | "azure" | "replit") {
+  async function signInWithOAuth(provider: "google" | "apple" | "azure") {
     setErr("");
     setLoading(true);
     try {
@@ -131,15 +131,6 @@ function AuthPage() {
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M3 3h8v8H3zm0 10h8v8H3zm10-10h8v8h-8zm0 10h8v8h-8z"/></svg>
             Sign in with Microsoft
-          </button>
-          <button
-            type="button"
-            onClick={() => signInWithOAuth("replit")}
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0070E0] p-3 text-sm font-medium text-white hover:bg-[#0056b3] disabled:opacity-60"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor"><path d="M4.803 1.727h14.41c1.76 0 3.19 1.43 3.19 3.19v14.41c0 1.76-1.43 3.19-3.19 3.19H4.803c-1.76 0-3.19-1.43-3.19-3.19V4.917c0-1.76 1.43-3.19 3.19-3.19z"/><path fill="#fff" d="M12.403 5.87h4.19v8.79c0 3.35-4.19 3.35-4.19 0V5.87z"/><path fill="#fff" d="M7.403 8.79v2.92h4.79v-2.92H7.403z"/><circle fill="#fff" cx="9.803" cy="7.87" r="1.2"/></svg>
-            Sign in with Replit
           </button>
         </div>
 
