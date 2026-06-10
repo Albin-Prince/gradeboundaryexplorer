@@ -38,3 +38,13 @@ externalPort = 80
 deploymentTarget = "autoscale"
 run = ["node", ".output/server/index.mjs"]
 build = ["npm", "run", "build"]
+
+[userenv]
+
+[userenv.shared]
+SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
+VITE_SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
+SUPABASE_PROJECT_ID = "qvaeuzcnhlxelyfqxmqf"
+VITE_SUPABASE_PROJECT_ID = "qvaeuzcnhlxelyfqxmqf"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
+VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
