@@ -1,0 +1,191 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.55 0.18 255);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+
+  /* App-specific tokens (light) */
+  --bg: #f7fafc;
+  --sidebar-bg: #1a202c;
+  --sidebar-fg: #ffffff;
+  --sidebar-muted: #a0aec0;
+  --sidebar-border: #4a5568;
+  --sidebar-hover: #2d3748;
+  --card-bg: #ffffff;
+  --card-alt-bg: #f8fafc;
+  --text-main: #2d3748;
+  --text-muted: #718096;
+  --border: #e2e8f0;
+  --table-head-bg: #edf2f7;
+  --primary-dark: #2c5282;
+}
+
+.dark {
+  --background: oklch(0.18 0.025 265);
+  --foreground: oklch(0.96 0.005 247);
+  --card: oklch(0.23 0.03 265);
+  --card-foreground: oklch(0.96 0.005 247);
+  --popover: oklch(0.23 0.03 265);
+  --popover-foreground: oklch(0.96 0.005 247);
+  --primary: oklch(0.7 0.18 255);
+  --primary-foreground: oklch(0.15 0.03 265);
+  --secondary: oklch(0.28 0.04 260);
+  --secondary-foreground: oklch(0.96 0.005 247);
+  --muted: oklch(0.28 0.04 260);
+  --muted-foreground: oklch(0.7 0.04 256);
+  --accent: oklch(0.28 0.04 260);
+  --accent-foreground: oklch(0.96 0.005 247);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.55 0.027 264);
+
+  --bg: #0f172a;
+  --sidebar-bg: #0b1220;
+  --sidebar-fg: #e2e8f0;
+  --sidebar-muted: #64748b;
+  --sidebar-border: #1e293b;
+  --sidebar-hover: #1e293b;
+  --card-bg: #1e293b;
+  --card-alt-bg: #0f172a;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --table-head-bg: #0f172a;
+  --primary-dark: #60a5fa;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--bg); color: var(--text-main); }
+  html, body { color-scheme: light dark; }
+}
+
+/* ... everything else stays exactly the same above ... */
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--bg); color: var(--text-main); }
+  html, body { color-scheme: light dark; }
+}
+
+/* Add this right here to hide the badge */
+#lovable-badge {
+  display: none !important;
+}
+
+/* Restores typography spacing and sizing inside your editor/views */
+.rich-text-content h1 {
+  font-size: 1.875rem !important; /* text-3xl */
+  font-weight: 700 !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.rich-text-content h2 {
+  font-size: 1.5rem !important; /* text-2xl */
+  font-weight: 600 !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text-content h3 {
+  font-size: 1.25rem !important; /* text-xl */
+  font-weight: 600 !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.375rem !important;
+}
+
+.rich-text-content p {
+  margin-bottom: 1.25rem !important; /* Fixes the compressed line spacing */
+  line-height: 1.625 !important;
+}
+
+.rich-text-content ul {
+  list-style-type: disc !important;
+  padding-left: 1.25rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.rich-text-content ol {
+  list-style-type: decimal !important;
+  padding-left: 1.25rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.rich-text-content li {
+  margin-bottom: 0.25rem !important;
+}
+
+.rich-text-content strong, .rich-text-content b {
+  font-weight: 700 !important;
+}
+
+.rich-text-content em, .rich-text-content i {
+  font-style: italic !important;
+}
+
+.rich-text-content a {
+  color: #3b82f6 !important; /* text-blue-500 */
+  text-decoration: underline !important;
+}
+
+.rich-text-content a:hover {
+  color: #2563eb !important; /* text-blue-600 */
+}
+
+.rich-text-content img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.5rem !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
