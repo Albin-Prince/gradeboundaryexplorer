@@ -19,6 +19,28 @@ function createSupabaseClient() {
     throw new Error(message);
   }
 
+  // Stale session detection: if the stored session was for a different Supabase project, clear it.
+  if (typeof window !== "undefined") {
+    try {
+      const raw = localStorage.getItem("supabase.auth.token");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const storedUrl = parsed?.currentSession?.user?.aud;
+        const currentUrl = new URL(SUPABASE_URL).hostname;
+        // The aud field should match the project URL's hostname
+        if (storedUrl && storedUrl !== "authenticated" && !storedUrl.includes(currentUrl)) {
+          console.warn("[Supabase] Stale session detected for different project. Clearing auth tokens.");
+          localStorage.removeItem("supabase.auth.token");
+          // Also clear any other Supabase-related storage
+          const keys = Object.keys(localStorage).filter((k) => k.startsWith("supabase."));
+          for (const k of keys) localStorage.removeItem(k);
+        }
+      }
+    } catch {
+      // Ignore parse errors
+    }
+  }
+
   return createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     auth: {
       storage: typeof window !== "undefined" ? localStorage : undefined,

@@ -9,7 +9,13 @@ export function UserMenu() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+    }).catch((e) => {
+      console.error("[UserMenu] session error", e);
+      // Stale token — clear and let user re-login
+      supabase.auth.signOut().then(() => window.location.reload());
+    });
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     return () => data.subscription.unsubscribe();
   }, []);

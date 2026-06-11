@@ -20,23 +20,31 @@ function ProfilePage() {
 
   useEffect(() => {
     (async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) {
+      try {
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) {
+          setLoading(false);
+          return;
+        }
+        setEmail(user.email ?? "");
+        setOriginalEmail(user.email ?? "");
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("display_name")
+          .eq("id", user.id)
+          .maybeSingle();
+        setDisplayName(profile?.display_name ?? "");
+        setOriginalName(profile?.display_name ?? "");
+      } catch (e) {
+        console.error("[profile] auth error", e);
+        // Stale token — sign out and reload
+        await supabase.auth.signOut();
+        window.location.reload();
+      } finally {
         setLoading(false);
-        return;
       }
-      setEmail(user.email ?? "");
-      setOriginalEmail(user.email ?? "");
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("display_name")
-        .eq("id", user.id)
-        .maybeSingle();
-      setDisplayName(profile?.display_name ?? "");
-      setOriginalName(profile?.display_name ?? "");
-      setLoading(false);
     })();
   }, []);
 
