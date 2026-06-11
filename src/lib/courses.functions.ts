@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { supabase } from "@/integrations/supabase/client";
 
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -16,8 +17,8 @@ function slugify(s: string) {
   );
 }
 
-async function assertAdmin(supabase: any, userId: string) {
-  const { data, error } = await supabase
+async function assertAdmin(supabaseClient: any, userId: string) {
+  const { data, error } = await supabaseClient
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
@@ -27,9 +28,9 @@ async function assertAdmin(supabase: any, userId: string) {
   if (!data) throw new Error("Unauthorized");
 }
 
-async function signButton(supabase: any, b: any) {
+async function signButton(supabaseClient: any, b: any) {
   if (!b.storage_path) return b;
-  const { data } = await supabase.storage
+  const { data } = await supabaseClient.storage
     .from("page-assets")
     .createSignedUrl(b.storage_path, 60 * 60);
   return { ...b, signed_url: data?.signedUrl };
@@ -38,8 +39,7 @@ async function signButton(supabase: any, b: any) {
 // ---------- PUBLIC ----------
 
 export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("courses")
     .select("id, slug, title, exam_board, sort_order")
     .order("sort_order", { ascending: true })
@@ -61,8 +61,7 @@ export const getCoursePublic = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: c, error } = await supabaseAdmin
+    const { data: c, error } = await supabase
       .from("courses")
       .select(
         "id, slug, title, exam_board, sections:course_sections(id, slug, title, kind, sort_order)",
@@ -95,8 +94,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: course, error: ec } = await supabaseAdmin
+    const { data: course, error: ec } = await supabase
       .from("courses")
       .select("id, slug, title, exam_board")
       .eq("slug", data.courseSlug)
@@ -104,7 +102,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     if (ec) throw new Error(ERR);
     if (!course) throw new Error(ERR_NOT_FOUND);
 
-    const { data: section, error: es } = await supabaseAdmin
+    const { data: section, error: es } = await supabase
       .from("course_sections")
       .select("id, slug, title, kind")
       .eq("course_id", course.id)
@@ -114,7 +112,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     if (!section) throw new Error(ERR_NOT_FOUND);
 
     if (section.kind === "papers") {
-      const { data: groups } = await supabaseAdmin
+      const { data: groups } = await supabase
         .from("paper_groups")
         .select(
           "id, title, sort_order, subgroups:paper_subgroups(id, title, sort_order, rows:paper_rows(id, title, sort_order, buttons:paper_buttons(id, label, url, storage_path, sort_order)))",
@@ -139,10 +137,10 @@ export const getSectionPublic = createServerFn({ method: "POST" })
       for (const g of sorted)
         for (const s of g.subgroups)
           for (const r of s.rows)
-            r.buttons = await Promise.all(r.buttons.map((b: any) => signButton(supabaseAdmin, b)));
+            r.buttons = await Promise.all(r.buttons.map((b: any) => signButton(supabase, b)));
       return { course, section, groups: sorted };
     } else {
-      const { data: nodes } = await supabaseAdmin
+      const { data: nodes } = await supabase
         .from("note_nodes")
         .select("id, parent_id, title, content, sort_order")
         .eq("section_id", section.id)

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { supabase } from "@/integrations/supabase/client";
 
 const ERR_GENERIC = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -245,8 +246,7 @@ export const deletePageFile = createServerFn({ method: "POST" })
 // ---------- Public-facing ----------
 
 export const listPagesPublic = createServerFn({ method: "GET" }).handler(async () => {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data, error } = await supabaseAdmin
+  const { data, error } = await supabase
     .from("pages")
     .select("id, slug, title, placement, footer_column, sort_order")
     .order("sort_order", { ascending: true })
@@ -271,8 +271,7 @@ export const getPagePublic = createServerFn({ method: "POST" })
       .parse(input),
   )
   .handler(async ({ data }) => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: page, error } = await supabaseAdmin
+    const { data: page, error } = await supabase
       .from("pages")
       .select(`id, slug, title, text, files:page_files(id, name, mime, storage_path, is_image)`)
       .eq("slug", data.slug)
@@ -282,6 +281,6 @@ export const getPagePublic = createServerFn({ method: "POST" })
       throw new Error(ERR_GENERIC);
     }
     if (!page) throw new Error(ERR_NOT_FOUND);
-    page.files = await attachUrls(supabaseAdmin, page.files || []);
+    page.files = await attachUrls(supabase, page.files || []);
     return page;
   });
