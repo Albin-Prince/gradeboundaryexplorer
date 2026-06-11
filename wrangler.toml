@@ -2,6 +2,9 @@
 name = "gradeboundaryexplorer"
 compatibility_date = "2026-06-11"
 
+# Add this line right here so Cloudflare accepts the configuration file:
+pages_build_output_dir = "dist"
+
 [vars]
 VITE_SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
 VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
