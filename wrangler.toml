@@ -8,6 +8,6 @@ pages_build_output_dir = "dist"
 VITE_SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
 VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
 
-# For the Server-side (TanStack Start Server Functions)
+# For the Server-side (TanStack Start SSR functions)
 SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
-SUPABASE_ANON_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
+SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
