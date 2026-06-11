@@ -912,6 +912,8 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         title,
         content,
         sort_order: node.sort_order,
+        source_url: null,
+        source_type: null,
       },
     });
     onSave();

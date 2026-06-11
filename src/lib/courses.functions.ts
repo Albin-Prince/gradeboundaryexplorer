@@ -352,6 +352,8 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
       title: string;
       content?: string;
       sort_order?: number;
+      source_url?: string | null;
+      source_type?: string | null;
     }) =>
       z
         .object({
@@ -361,6 +363,8 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
           title: z.string().min(1).max(200),
           content: z.string().max(200000).optional().default(""),
           sort_order: z.number().int().min(0).max(10000).optional(),
+          source_url: z.string().max(500).nullable().optional(),
+          source_type: z.string().max(50).nullable().optional(),
         })
         .parse(i),
   )
@@ -374,6 +378,8 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
       sort_order: data.sort_order ?? 0,
     };
     if (data.id) row.id = data.id;
+    if (data.source_url !== undefined) row.source_url = data.source_url;
+    if (data.source_type !== undefined) row.source_type = data.source_type;
     const { data: saved, error } = await context.supabase
       .from("note_nodes")
       .upsert(row)
