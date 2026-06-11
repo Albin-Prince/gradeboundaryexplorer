@@ -142,7 +142,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order, source_url, source_type")
+        .select("id, parent_id, title, content, sort_order")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
       return { course, section, nodes: nodes || [] };
@@ -562,7 +562,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await context.supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order, source_url, source_type")
+        .select("id, parent_id, title, content, sort_order")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
       return { section, nodes: nodes || [] };
