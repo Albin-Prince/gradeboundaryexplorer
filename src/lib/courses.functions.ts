@@ -142,7 +142,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order")
+        .select("id, parent_id, title, content, sort_order, source_url, source_type")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
       return { course, section, nodes: nodes || [] };
@@ -385,6 +385,113 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
 
 export const deleteNoteNode = makeDelete("note_nodes");
 
+// Sync Google Doc content into a note node
+export const syncGoogleDoc = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string; source_url: string }) =>
+    z.object({ id: z.string().uuid(), source_url: z.string().url().startsWith("https://docs.google.com/document/") }).parse(i),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+
+    // Extract doc ID from various Google Doc URL formats
+    const docId = extractGoogleDocId(data.source_url);
+    if (!docId) throw new Error("Could not extract Google Doc ID from URL.");
+
+    // Fetch as HTML export
+    const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=html`;
+    const response = await fetch(exportUrl, {
+      redirect: "follow",
+    });
+    if (!response.ok) {
+      throw new Error(`Failed to fetch Google Doc: ${response.status} ${response.statusText}`);
+    }
+    const html = await response.text();
+
+    // Clean the HTML
+    const cleaned = cleanGoogleDocHtml(html);
+
+    // Update the node
+    const { data: updated, error } = await context.supabase
+      .from("note_nodes")
+      .update({ source_url: data.source_url, source_type: "google_doc", content: cleaned })
+      .eq("id", data.id)
+      .select()
+      .single();
+    if (error) throw new Error(ERR);
+    return updated;
+  });
+
+function extractGoogleDocId(url: string): string | null {
+  // Handles:
+  // https://docs.google.com/document/d/DOC_ID/edit
+  // https://docs.google.com/document/d/DOC_ID/edit?usp=sharing
+  // https://docs.google.com/document/d/DOC_ID/preview
+  // https://docs.google.com/document/d/DOC_ID/view
+  const match = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : null;
+}
+
+function cleanGoogleDocHtml(raw: string): string {
+  // Remove Google Doc head, meta tags, and script/style tags
+  let html = raw;
+
+  // Remove <head> content entirely
+  html = html.replace(/<head>.*?<\/head>/s, "");
+
+  // Remove script tags
+  html = html.replace(/<script[^>]*>.*?<\/script>/gs, "");
+
+  // Remove style tags
+  html = html.replace(/<style[^>]*>.*?<\/style>/gs, "");
+
+  // Remove conditional comments for IE
+  html = html.replace(/<!--\[if.*?\[endif\]-->/gs, "");
+
+  // Remove class="cN" (Google Doc internal numbering classes)
+  html = html.replace(/\s*class="c\d+"/g, "");
+
+  // Remove id attributes that are Google Doc internal (start with id. or h.)
+  html = html.replace(/\s*id="id\.[^"]*"/g, "");
+  html = html.replace(/\s*id="h\.[^"]*"/g, "");
+
+  // Remove inline styles on <p> that are Google Doc font styling (font-family, font-size, color)
+  // Keep useful ones like text-align, font-weight
+  html = html.replace(/style="[^"]*"/g, (match) => {
+    const clean = match
+      .replace(/font-family:[^;]*;?/g, "")
+      .replace(/font-size:[^;]*;?/g, "")
+      .replace(/color:[^;]*;?/g, "")
+      .replace(/background-color:[^;]*;?/g, "")
+      .replace(/line-height:[^;]*;?/g, "")
+      .replace(/margin[^:]*:[^;]*;?/g, "")
+      .replace(/padding[^:]*:[^;]*;?/g, "")
+      .replace(/white-space:[^;]*;?/g, "")
+      .replace(/word-wrap:[^;]*;?/g, "")
+      .replace(/;\s*;/g, ";")
+      .replace(/style="\s*"/g, "");
+    return clean;
+  });
+
+  // Remove empty style attributes
+  html = html.replace(/\s*style="\s*"/g, "");
+
+  // Remove empty class attributes
+  html = html.replace(/\s*class="\s*"/g, "");
+
+  // Unwrap <body> to just its content
+  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/);
+  if (bodyMatch) html = bodyMatch[1].trim();
+
+  // Remove <hr> that Google Docs adds at top
+  html = html.replace(/<hr[^>]*>/g, "");
+
+  // Trim extra whitespace
+  html = html.replace(/\n\s*\n/g, "\n");
+
+  return html;
+}
+
 // Admin lists everything for a course
 export const getCourseAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -449,7 +556,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await context.supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order")
+        .select("id, parent_id, title, content, sort_order, source_url, source_type")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
       return { section, nodes: nodes || [] };

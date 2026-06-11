@@ -346,6 +346,8 @@ CREATE TABLE public.note_nodes (
   title text NOT NULL,
   content text NOT NULL DEFAULT '',
   sort_order int NOT NULL DEFAULT 0,
+  source_url TEXT,
+  source_type TEXT,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );

@@ -153,6 +153,8 @@ export type Database = {
           parent_id: string | null;
           section_id: string;
           sort_order: number;
+          source_type: string | null;
+          source_url: string | null;
           title: string;
           updated_at: string;
         };
@@ -163,6 +165,8 @@ export type Database = {
           parent_id?: string | null;
           section_id: string;
           sort_order?: number;
+          source_type?: string | null;
+          source_url?: string | null;
           title: string;
           updated_at?: string;
         };
@@ -173,6 +177,8 @@ export type Database = {
           parent_id?: string | null;
           section_id?: string;
           sort_order?: number;
+          source_type?: string | null;
+          source_url?: string | null;
           title?: string;
           updated_at?: string;
         };

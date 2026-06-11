@@ -35,6 +35,7 @@ import {
   deletePaperButton,
   upsertNoteNode,
   deleteNoteNode,
+  syncGoogleDoc,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
 
@@ -849,6 +850,9 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const [content, setContent] = useState(node.content || "");
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
+  const [docUrl, setDocUrl] = useState(node.source_url || "");
+  const [syncing, setSyncing] = useState(false);
+  const syncFn = useServerFn(syncGoogleDoc);
 
   async function save() {
     setSaving(true);
@@ -871,6 +875,46 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handleSync() {
+    if (!docUrl.trim()) {
+      alert("Please paste a Google Doc URL first.");
+      return;
+    }
+    if (!docUrl.includes("docs.google.com/document/")) {
+      alert("URL must be a Google Docs document link.");
+      return;
+    }
+    setSyncing(true);
+    try {
+      const result = await syncFn({
+        data: { id: node.id, source_url: docUrl.trim() },
+      });
+      setContent(result.content || "");
+      setStatus("saved");
+      onSave();
+      alert("Synced successfully!");
+    } catch (e: any) {
+      alert("Sync failed: " + (e?.message || "Unknown error"));
+    } finally {
+      setSyncing(false);
+    }
+  }
+
+  async function clearDoc() {
+    setDocUrl("");
+    await upFn({
+      data: {
+        id: node.id,
+        section_id: sectionId,
+        parent_id: node.parent_id,
+        title,
+        content,
+        sort_order: node.sort_order,
+      },
+    });
+    onSave();
   }
 
   // Mark dirty when title/content change after initial mount, then debounce-save.
@@ -909,6 +953,39 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
           {status === "dirty" && "Unsaved changes"}
         </span>
       </div>
+
+      {/* Google Doc sync */}
+      <div className="flex items-center gap-2 rounded border border-dashed border-green-500 bg-green-500/5 p-2">
+        <LinkIcon className="h-4 w-4 text-green-500" />
+        <input
+          className={`${inp} flex-1 text-xs`}
+          placeholder="https://docs.google.com/document/d/.../edit"
+          value={docUrl}
+          onChange={(e) => setDocUrl(e.target.value)}
+        />
+        <button
+          onClick={handleSync}
+          disabled={syncing}
+          className="rounded bg-green-600 px-2 py-1 text-xs font-medium text-white disabled:opacity-50"
+        >
+          {syncing ? "Syncing…" : "Sync"}
+        </button>
+        {node.source_url && (
+          <button
+            onClick={clearDoc}
+            className="text-xs text-red-500 hover:underline"
+            title="Unlink Google Doc"
+          >
+            Unlink
+          </button>
+        )}
+      </div>
+      {node.source_url && (
+        <p className="text-xs text-[var(--text-muted)]">
+          Linked to: <span className="text-green-500">{node.source_url}</span>
+        </p>
+      )}
+
       <RichTextEditor value={content} onChange={setContent} />
     </div>
   );

@@ -189,3 +189,35 @@
   margin-top: 0.75rem !important;
   margin-bottom: 0.75rem !important;
 }
+
+/* Google Docs table support */
+.rich-text-content table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 1rem 0 !important;
+  font-size: 0.875rem !important;
+}
+.rich-text-content td,
+.rich-text-content th {
+  border: 1px solid var(--border) !important;
+  padding: 0.5rem 0.75rem !important;
+  text-align: left !important;
+  vertical-align: top !important;
+}
+.rich-text-content th {
+  background-color: var(--card-bg) !important;
+  font-weight: 600 !important;
+}
+.rich-text-content tr:nth-child(even) {
+  background-color: var(--card-bg) !important;
+}
+.rich-text-content blockquote {
+  border-left: 3px solid var(--border) !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  font-style: italic !important;
+  color: var(--muted-foreground) !important;
+}
+.rich-text-content span[style*="text-decoration: line-through"] {
+  text-decoration: line-through !important;
+}
