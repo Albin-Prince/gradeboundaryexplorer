@@ -461,14 +461,11 @@ function cleanGoogleDocHtml(raw: string): string {
   html = html.replace(/\s*id="id\.[^"]*"/g, "");
   html = html.replace(/\s*id="h\.[^"]*"/g, "");
 
-  // Remove inline styles on <p> that are Google Doc font styling (font-family, font-size, color)
-  // Keep useful ones like text-align, font-weight
+  // Remove inline styles that break layout (margins, padding, line-height, white-space, word-wrap).
+  // PRESERVE font-family, font-size, color, background-color, text-align, font-weight so the
+  // user's Google Doc formatting (highlights, colours, font sizes) is kept intact.
   html = html.replace(/style="[^"]*"/g, (match) => {
     const clean = match
-      .replace(/font-family:[^;]*;?/g, "")
-      .replace(/font-size:[^;]*;?/g, "")
-      .replace(/color:[^;]*;?/g, "")
-      .replace(/background-color:[^;]*;?/g, "")
       .replace(/line-height:[^;]*;?/g, "")
       .replace(/margin[^:]*:[^;]*;?/g, "")
       .replace(/padding[^:]*:[^;]*;?/g, "")
