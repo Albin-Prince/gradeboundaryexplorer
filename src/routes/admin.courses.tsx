@@ -746,9 +746,14 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
   }
   async function removeNode(id: string) {
     if (!confirm("Delete this and all its children?")) return;
-    await delFn({ data: { id } });
-    if (selectedId === id) setSelectedId(null);
-    refresh();
+    try {
+      await delFn({ data: { id } });
+      if (selectedId === id) setSelectedId(null);
+      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+    } catch (e: any) {
+      alert("Delete failed: " + (e?.message || "Unknown error"));
+    }
   }
 
   return (

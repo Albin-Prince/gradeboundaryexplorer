@@ -133,15 +133,15 @@
 .rich-text-content h2 {
   font-size: 1.5rem !important; /* text-2xl */
   font-weight: 600 !important;
-  margin-top: 1.25rem !important;
-  margin-bottom: 0.5rem !important;
+  margin-top: 5rem !important;
+  margin-bottom: 1.5rem !important;
 }
 
 .rich-text-content h3 {
   font-size: 1.25rem !important; /* text-xl */
   font-weight: 600 !important;
-  margin-top: 1rem !important;
-  margin-bottom: 0.375rem !important;
+  margin-top: 4rem !important;
+  margin-bottom: 1rem !important;
 }
 
 .rich-text-content p {
