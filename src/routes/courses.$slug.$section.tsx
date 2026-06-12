@@ -16,6 +16,7 @@ function SectionPage() {
   const q = useQuery({
     queryKey: ["section", slug, section],
     queryFn: () => fn({ data: { courseSlug: slug, sectionSlug: section } }),
+    retry: false,
   });
 
   if (q.isLoading) return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;

@@ -16,7 +16,7 @@ function PageView() {
   const { slug } = Route.useParams();
   const getFn = useServerFn(getPagePublic);
   const listFn = useServerFn(listPagesPublic);
-  const page = useQuery({ queryKey: ["page", slug], queryFn: () => getFn({ data: { slug } }) });
+  const page = useQuery({ queryKey: ["page", slug], queryFn: () => getFn({ data: { slug } }), retry: false });
   const all = useQuery({ queryKey: ["pages"], queryFn: () => listFn() });
 
   const isTermsPage = slug === "terms-and-privacy";

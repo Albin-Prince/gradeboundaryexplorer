@@ -11,7 +11,7 @@ export const Route = createFileRoute("/courses/")({
 
 function CoursesIndex() {
   const fn = useServerFn(listCoursesPublic);
-  const q = useQuery({ queryKey: ["courses-public"], queryFn: () => fn() });
+  const q = useQuery({ queryKey: ["courses-public"], queryFn: () => fn(), retry: false });
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
