@@ -122,102 +122,88 @@
   display: none !important;
 }
 
-/* Restores typography spacing and sizing inside your editor/views */
+/* Base typography inside rich-text-content.
+   NOTE: We use very light defaults and NO !important so Google Doc inline
+   styles (font-size, color, background-color, line-height, margin) win. */
 .rich-text-content h1 {
-  font-size: 1.875rem !important; /* text-3xl */
-  font-weight: 700 !important;
-  margin-top: 1.5rem !important;
-  margin-bottom: 0.75rem !important;
+  font-weight: 700;
 }
 
 .rich-text-content h2 {
-  font-size: 1.5rem !important; /* text-2xl */
-  font-weight: 600 !important;
-  margin-top: 5rem !important;
-  margin-bottom: 1.5rem !important;
+  font-weight: 600;
 }
 
 .rich-text-content h3 {
-  font-size: 1.25rem !important; /* text-xl */
-  font-weight: 600 !important;
-  margin-top: 4rem !important;
-  margin-bottom: 1rem !important;
+  font-weight: 600;
 }
 
+/* Ensure empty paragraphs from Google Docs (with &nbsp;) are visible */
 .rich-text-content p {
-  margin-bottom: 1.25rem !important; /* Fixes the compressed line spacing */
-  line-height: 1.625 !important;
+  min-height: 1em;
 }
 
 .rich-text-content ul {
-  list-style-type: disc !important;
-  padding-left: 1.25rem !important;
-  margin-bottom: 1rem !important;
+  list-style-type: disc;
+  padding-left: 1.25rem;
 }
 
 .rich-text-content ol {
-  list-style-type: decimal !important;
-  padding-left: 1.25rem !important;
-  margin-bottom: 1rem !important;
+  list-style-type: decimal;
+  padding-left: 1.25rem;
 }
 
 .rich-text-content li {
-  margin-bottom: 0.25rem !important;
+  margin-bottom: 0.25rem;
 }
 
 .rich-text-content strong, .rich-text-content b {
-  font-weight: 700 !important;
+  font-weight: 700;
 }
 
 .rich-text-content em, .rich-text-content i {
-  font-style: italic !important;
+  font-style: italic;
 }
 
 .rich-text-content a {
-  color: #3b82f6 !important; /* text-blue-500 */
-  text-decoration: underline !important;
+  color: #3b82f6;
+  text-decoration: underline;
 }
 
 .rich-text-content a:hover {
-  color: #2563eb !important; /* text-blue-600 */
+  color: #2563eb;
 }
 
 .rich-text-content img {
-  max-width: 100% !important;
-  height: auto !important;
-  border-radius: 0.5rem !important;
-  margin-top: 0.75rem !important;
-  margin-bottom: 0.75rem !important;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
 }
 
 /* Google Docs table support */
 .rich-text-content table {
-  width: 100% !important;
-  border-collapse: collapse !important;
-  margin: 1rem 0 !important;
-  font-size: 0.875rem !important;
+  width: 100%;
+  border-collapse: collapse;
 }
 .rich-text-content td,
 .rich-text-content th {
-  border: 1px solid var(--border) !important;
-  padding: 0.5rem 0.75rem !important;
-  text-align: left !important;
-  vertical-align: top !important;
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
 }
 .rich-text-content th {
-  background-color: var(--card-bg) !important;
-  font-weight: 600 !important;
+  background-color: var(--card-bg);
+  font-weight: 600;
 }
 .rich-text-content tr:nth-child(even) {
-  background-color: var(--card-bg) !important;
+  background-color: var(--card-bg);
 }
 .rich-text-content blockquote {
-  border-left: 3px solid var(--border) !important;
-  padding-left: 1rem !important;
-  margin: 1rem 0 !important;
-  font-style: italic !important;
-  color: var(--muted-foreground) !important;
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--muted-foreground);
 }
 .rich-text-content span[style*="text-decoration: line-through"] {
-  text-decoration: line-through !important;
+  text-decoration: line-through;
 }
