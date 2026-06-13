@@ -1,12 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -283,93 +276,84 @@ function CoursesAdminInner() {
 
 const inp = "w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm";
 
-function PromptDialog({
-  open,
-  title,
-  placeholder,
-  onConfirm,
-  onCancel,
-}: {
-  open: boolean;
-  title: string;
-  placeholder?: string;
-  onConfirm: (value: string) => void;
-  onCancel: () => void;
-}) {
-  const [value, setValue] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (open) {
-      setValue("");
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [open]);
-
-  return (
-    <Dialog open={open} onOpenChange={(o) => !o && onCancel()}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader>
-          <DialogTitle>{title}</DialogTitle>
-        </DialogHeader>
-        <input
-          ref={inputRef}
-          className={inp}
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={placeholder}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && value.trim()) onConfirm(value.trim());
-            if (e.key === "Escape") onCancel();
-          }}
-        />
-        <DialogFooter>
-          <button
-            onClick={onCancel}
-            className="rounded border border-[var(--border)] px-3 py-1.5 text-sm"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={() => value.trim() && onConfirm(value.trim())}
-            disabled={!value.trim()}
-            className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-          >
-            OK
-          </button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 function usePromptDialog() {
   const [state, setState] = useState<{
     title: string;
     placeholder?: string;
     resolve: (v: string | null) => void;
   } | null>(null);
+  const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const showPrompt = useCallback(
     (title: string, placeholder?: string): Promise<string | null> =>
-      new Promise((resolve) => setState({ title, placeholder, resolve })),
+      new Promise((resolve) => {
+        setValue("");
+        setState({ title, placeholder, resolve });
+      }),
     [],
   );
 
+  useEffect(() => {
+    if (state) {
+      setTimeout(() => inputRef.current?.focus(), 30);
+    }
+  }, [state]);
+
+  function confirm() {
+    if (!value.trim() || !state) return;
+    const v = value.trim();
+    const res = state.resolve;
+    setState(null);
+    setValue("");
+    res(v);
+  }
+
+  function cancel() {
+    if (!state) return;
+    const res = state.resolve;
+    setState(null);
+    setValue("");
+    res(null);
+  }
+
   const promptDialog = state ? (
-    <PromptDialog
-      open
-      title={state.title}
-      placeholder={state.placeholder}
-      onConfirm={(v) => {
-        state.resolve(v);
-        setState(null);
-      }}
-      onCancel={() => {
-        state.resolve(null);
-        setState(null);
-      }}
-    />
+    <div
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) cancel(); }}
+    >
+      <div className="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 shadow-xl">
+        <p className="mb-3 text-sm font-semibold text-[var(--text-main)]">{state.title}</p>
+        <input
+          ref={inputRef}
+          className={inp}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder={state.placeholder}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") confirm();
+            if (e.key === "Escape") cancel();
+          }}
+        />
+        <div className="mt-3 flex justify-end gap-2">
+          <button
+            type="button"
+            onMouseDown={(e) => { e.preventDefault(); cancel(); }}
+            className="rounded border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text-main)]"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onMouseDown={(e) => { e.preventDefault(); confirm(); }}
+            disabled={!value.trim()}
+            className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
   ) : null;
 
   return { showPrompt, promptDialog };
