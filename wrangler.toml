@@ -7,7 +7,9 @@ pages_build_output_dir = "dist"
 # For the Client-side (Vite)
 VITE_SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
 VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
+VITE_SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2YWV1emNuaGx4ZWx5ZnF4bXFmIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDg3Mjk1NCwiZXhwIjoyMDk2NDQ4OTU0fQ.7UBFr_6gDBCDGiqgOkg6f0ejC7swT-mhRbSF8JrCrL8"
 
 # For the Server-side (TanStack Start SSR functions)
 SUPABASE_URL = "https://qvaeuzcnhlxelyfqxmqf.supabase.co"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
+SUPABASE_SERVICE_ROLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF2YWV1emNuaGx4ZWx5ZnF4bXFmIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MDg3Mjk1NCwiZXhwIjoyMDk2NDQ4OTU0fQ.7UBFr_6gDBCDGiqgOkg6f0ejC7swT-mhRbSF8JrCrL8"
