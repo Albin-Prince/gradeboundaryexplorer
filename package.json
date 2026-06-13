@@ -3,6 +3,9 @@
   "private": true,
   "sideEffects": false,
   "type": "module",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "fsevents"]
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
