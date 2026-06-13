@@ -14,6 +14,14 @@ export default defineConfig({
   },
   nitro: {
     preset: "cloudflare-pages",
+    // SSG: pre-render these routes as flat static HTML at build time.
+    // Dynamic course/section routes are discovered by scripts/prerender-routes.ts —
+    // run `npx tsx scripts/prerender-routes.ts` before a production build to generate
+    // the full route list, then expand the array below with the output.
+    prerender: {
+      crawlLinks: false,
+      routes: ["/", "/explorer", "/predictor", "/courses"],
+    },
   },
   vite: {
     server: {

@@ -38,6 +38,11 @@ import {
   syncGoogleDoc,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
+import {
+  fetchNoteContentFromServer,
+  updateNoteContentOnServer,
+  triggerCloudflarePublish,
+} from "@/lib/gdrive.functions";
 
 export const Route = createFileRoute("/admin/courses")({
   head: () => ({ meta: [{ title: "Courses Admin — Grade Explorer" }] }),
@@ -716,6 +721,7 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
   const getFn = useServerFn(getSectionAdmin);
   const upFn = useServerFn(upsertNoteNode);
   const delFn = useServerFn(deleteNoteNode);
+  const publishFn = useServerFn(triggerCloudflarePublish);
   const q = useQuery({
     queryKey: ["admin-section", sectionId],
     queryFn: () => getFn({ data: { id: sectionId } }),
@@ -725,6 +731,7 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
   const nodes: any[] = (q.data as any)?.nodes || [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = nodes.find((n) => n.id === selectedId) || null;
+  const [publishing, setPublishing] = useState(false);
 
   const tree = buildTree(nodes);
 
@@ -756,6 +763,24 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
     }
   }
 
+  async function handlePublish() {
+    if (
+      !confirm(
+        "Trigger a Cloudflare production build? This publishes all current Google Drive changes to the live site.",
+      )
+    )
+      return;
+    setPublishing(true);
+    try {
+      await publishFn();
+      alert("Build triggered! Changes will be live in a few minutes.");
+    } catch (e: any) {
+      alert("Publish failed: " + (e?.message || "Unknown error"));
+    } finally {
+      setPublishing(false);
+    }
+  }
+
   return (
     <div className="grid gap-3 border-t border-[var(--border)] p-3 lg:grid-cols-[280px_1fr]">
       <aside className="space-y-1 rounded border border-[var(--border)] bg-[var(--bg)] p-2">
@@ -781,6 +806,15 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
         {tree.length === 0 && (
           <p className="px-2 text-xs text-[var(--text-muted)]">No units yet.</p>
         )}
+        <div className="mt-3 border-t border-[var(--border)] pt-3">
+          <button
+            onClick={handlePublish}
+            disabled={publishing}
+            className="w-full rounded bg-orange-600 px-2 py-2 text-xs font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
+          >
+            {publishing ? "Publishing…" : "🚀 Publish Changes to Live Site"}
+          </button>
+        </div>
       </aside>
       <div className="space-y-2">
         {selected ? (
@@ -855,22 +889,46 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const [content, setContent] = useState(node.content || "");
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
+  const [gdriveFileId, setGdriveFileId] = useState(node.gdrive_file_id || "");
+  const [loadingGdrive, setLoadingGdrive] = useState(false);
   const [docUrl, setDocUrl] = useState(node.source_url || "");
   const [syncing, setSyncing] = useState(false);
   const syncFn = useServerFn(syncGoogleDoc);
+  const fetchGdriveFn = useServerFn(fetchNoteContentFromServer);
+  const updateGdriveFn = useServerFn(updateNoteContentOnServer);
+
+  // Fetch content from Google Drive when gdrive_file_id is set on this node
+  useEffect(() => {
+    if (node.gdrive_file_id) {
+      setLoadingGdrive(true);
+      setContent("");
+      fetchGdriveFn({ data: { gdrive_file_id: node.gdrive_file_id } })
+        .then(({ content: c }) => setContent(c || ""))
+        .catch((e: any) =>
+          console.error("[NodeEditor] GDrive fetch failed:", e?.message || e),
+        )
+        .finally(() => setLoadingGdrive(false));
+    }
+  }, [node.id, node.gdrive_file_id]);
 
   async function save() {
     setSaving(true);
     setStatus("saving");
     try {
+      const currentGdriveId = gdriveFileId.trim();
+      if (currentGdriveId) {
+        // Write content to Google Drive — no large body stored in Postgres
+        await updateGdriveFn({ data: { gdrive_file_id: currentGdriveId, content } });
+      }
       await upFn({
         data: {
           id: node.id,
           section_id: sectionId,
           parent_id: node.parent_id,
           title,
-          content,
+          content: currentGdriveId ? "" : content,
           sort_order: node.sort_order,
+          gdrive_file_id: currentGdriveId || null,
         },
       });
       setStatus("saved");
@@ -924,13 +982,14 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
     onSave();
   }
 
-  // Mark dirty when title/content change after initial mount, then debounce-save.
+  // Auto-save only when NOT linked to Google Drive (avoids excessive API calls)
   const initial = useRef(true);
   useEffect(() => {
     if (initial.current) {
       initial.current = false;
       return;
     }
+    if (gdriveFileId.trim()) return;
     setStatus("dirty");
     const t = setTimeout(() => {
       save();
@@ -949,7 +1008,7 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         />
         <button
           onClick={save}
-          disabled={saving}
+          disabled={saving || loadingGdrive}
           className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
         >
           {saving ? "Saving…" : "Save"}
@@ -961,9 +1020,26 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         </span>
       </div>
 
-      {/* Google Doc sync */}
+      {/* Google Drive File ID — content stored in Drive, not Postgres */}
+      <div className="flex items-center gap-2 rounded border border-dashed border-blue-400 bg-blue-400/5 p-2">
+        <span className="shrink-0 text-xs font-semibold text-blue-500">GDrive File ID</span>
+        <input
+          className={`${inp} flex-1 font-mono text-xs`}
+          placeholder="e.g. 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"
+          value={gdriveFileId}
+          onChange={(e) => setGdriveFileId(e.target.value)}
+        />
+        {loadingGdrive && (
+          <span className="shrink-0 text-xs text-blue-500">Loading…</span>
+        )}
+        {gdriveFileId && !loadingGdrive && (
+          <span className="shrink-0 text-xs text-green-500">✓ Linked</span>
+        )}
+      </div>
+
+      {/* Google Doc sync (public URL → Supabase content column) */}
       <div className="flex items-center gap-2 rounded border border-dashed border-green-500 bg-green-500/5 p-2">
-        <LinkIcon className="h-4 w-4 text-green-500" />
+        <LinkIcon className="h-4 w-4 shrink-0 text-green-500" />
         <input
           className={`${inp} flex-1 text-xs`}
           placeholder="https://docs.google.com/document/d/.../edit"
@@ -993,7 +1069,13 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         </p>
       )}
 
-      <RichTextEditor value={content} onChange={setContent} />
+      {loadingGdrive ? (
+        <div className="flex h-32 items-center justify-center rounded border border-[var(--border)] text-sm text-[var(--text-muted)]">
+          Loading content from Google Drive…
+        </div>
+      ) : (
+        <RichTextEditor value={content} onChange={setContent} />
+      )}
     </div>
   );
 }

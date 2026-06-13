@@ -1,0 +1,18 @@
+We are ready to fully implement the lightweight, high-performance architecture for our GCSE and A-Level curriculum revision platform using TanStack Start, Supabase, and Google Drive. 
+
+All environment variables (GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_PRIVATE_KEY, and CLOUDFLARE_DEPLOY_WEBHOOK_URL) have been securely configured in the project environment secrets.
+
+Please execute the following full-stack features sequentially:
+
+1. DATABASE VALIDATION: Review or modify our Supabase configuration in `src/lib/courses.functions.ts`. Verify the database table schema interacts exclusively with lightweight metadata strings: 'id' (UUID), 'spec_code' (Text), 'title' (Text), and 'gdrive_file_id' (Text). Ensure no large markdown or note body content is written to Postgres.
+
+2. GOOGLE DRIVE API SERVER FUNCTIONS: Install the official 'googleapis' npm package. Declare top-level secure server functions using `createServerFn` within our server module scope:
+   - `fetchNoteContentFromServer(gdrive_file_id: string)`: Uses the Google Drive API (`drive.files.get` with `alt: 'media'`) via our service account credentials to return the raw text string.
+   - `updateNoteContentOnServer(gdrive_file_id: string, content: string)`: Uses `drive.files.update()` to overwrite the specified target file ID on Google Drive with the updated editor content.
+
+3. ONLINE DASHBOARD EDITOR & BATCH PUBLISHING: Update our dashboard editor layout. When an admin selects a note to edit, invoke the fetch RPC to populate the text area. When "Save" is clicked, invoke the update RPC to save the text instantly to Google Drive without altering Supabase rows. 
+   - Performance Optimization: To conserve Cloudflare build minutes, DO NOT trigger the deploy webhook automatically on every individual save. Instead, add a prominent button to our dashboard sidebar labeled "Publish Changes to Live Site". When this specific button is clicked, execute a native node fetch request to hit our `process.env.CLOUDFLARE_DEPLOY_WEBHOOK_URL`, triggering a single consolidated Cloudflare production build.
+
+4. STATIC SITE GENERATION (SSG): Configure our TanStack Start framework settings (likely in `app.config.ts`) to use `prerenderRoutes`. Create a build hook crawler that loops through every Supabase row at compile time, fetches the corresponding markdown asset text from Google Drive via our server function, and pre-renders the note routes as flat, static HTML pages.
+
+Ensure all new server functions are top-level module scope declarations to respect framework RPC compilation boundaries.

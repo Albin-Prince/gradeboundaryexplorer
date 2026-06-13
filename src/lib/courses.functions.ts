@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
+import { fetchGDriveContent } from "./gdrive-client";
 
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -142,10 +143,23 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order")
+        .select("id, parent_id, title, content, sort_order, gdrive_file_id")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
-      return { course, section, nodes: nodes || [] };
+      // For nodes linked to Google Drive, fetch live content at render time
+      const enriched = await Promise.all(
+        (nodes || []).map(async (node: any) => {
+          if (node.gdrive_file_id) {
+            try {
+              node.content = await fetchGDriveContent(node.gdrive_file_id);
+            } catch (e) {
+              console.error(`[getSectionPublic] GDrive fetch failed for node ${node.id}:`, e);
+            }
+          }
+          return node;
+        }),
+      );
+      return { course, section, nodes: enriched };
     }
   });
 
@@ -378,6 +392,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
       sort_order?: number;
       source_url?: string | null;
       source_type?: string | null;
+      gdrive_file_id?: string | null;
     }) =>
       z
         .object({
@@ -389,6 +404,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
           sort_order: z.number().int().min(0).max(10000).optional(),
           source_url: z.string().max(500).nullable().optional(),
           source_type: z.string().max(50).nullable().optional(),
+          gdrive_file_id: z.string().max(200).nullable().optional(),
         })
         .parse(i),
   )
@@ -404,6 +420,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
     if (data.id) row.id = data.id;
     if (data.source_url !== undefined) row.source_url = data.source_url;
     if (data.source_type !== undefined) row.source_type = data.source_type;
+    if (data.gdrive_file_id !== undefined) row.gdrive_file_id = data.gdrive_file_id;
     const { data: saved, error } = await context.supabase
       .from("note_nodes")
       .upsert(row)
@@ -579,7 +596,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await context.supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order")
+        .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_url")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
       return { section, nodes: nodes || [] };
