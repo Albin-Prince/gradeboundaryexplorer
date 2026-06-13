@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -322,7 +323,7 @@ function usePromptDialog() {
     res(null);
   }
 
-  const promptDialog = state ? (
+  const dialogContent = state ? (
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60"
       onMouseDown={(e) => { if (e.target === e.currentTarget) cancel(); }}
@@ -360,6 +361,10 @@ function usePromptDialog() {
       </div>
     </div>
   ) : null;
+
+  const promptDialog = typeof document !== "undefined" && dialogContent
+    ? createPortal(dialogContent, document.body)
+    : dialogContent;
 
   return { showPrompt, promptDialog };
 }
@@ -1081,12 +1086,18 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
 
   async function addChild(parentId: string | null) {
     console.log("[addChild] opening prompt");
+    toast.info("+ Unit clicked — opening dialog…", { id: "add-unit-step1", duration: 6000 });
     const title = await showPrompt("Unit title", "e.g. Overview");
     console.log("[addChild] prompt returned:", JSON.stringify(title));
-    if (!title) return;
+    if (!title) {
+      toast.dismiss("add-unit-step1");
+      return;
+    }
+    toast.dismiss("add-unit-step1");
     const siblings = nodes.filter((n) => n.parent_id === parentId);
     try {
       console.log("[addChild] calling upsertNoteNode, sectionId:", sectionId, "title:", title);
+      toast.loading(`Saving "${title}"…`, { id: "add-unit-saving", duration: 15000 });
       const r = await upFn({
         data: {
           section_id: sectionId,
@@ -1097,11 +1108,14 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
         },
       });
       console.log("[addChild] upsert succeeded:", r);
+      toast.dismiss("add-unit-saving");
+      toast.success(`"${title}" added!`);
       setSelectedId((r as any).id);
       refresh();
     } catch (e: any) {
       console.error("[addChild] save failed:", e);
-      toast.error(String(e?.message || e) || "Failed to add unit", { duration: 8000 });
+      toast.dismiss("add-unit-saving");
+      toast.error(`Save failed: ${String(e?.message || e)}`, { duration: 12000 });
     }
   }
   async function removeNode(id: string) {
