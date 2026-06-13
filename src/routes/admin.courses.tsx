@@ -153,7 +153,7 @@ function CoursesAdminInner() {
             <h1 className="text-lg font-bold">Courses</h1>
           </div>
           <button
-            onClick={() => setEditing({ title: "", exam_board: "", sort_order: 0 })}
+            onClick={() => setEditing({ title: "", exam_board: "", qualification: "GCSE", sort_order: 0 })}
             className="inline-flex items-center gap-1 rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           >
             <Plus className="h-4 w-4" /> New course
@@ -167,7 +167,7 @@ function CoursesAdminInner() {
             <h2 className="mb-3 text-sm font-semibold">
               {editing.id ? "Edit course" : "New course"}
             </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-3">
               <input
                 className={inp}
                 placeholder="Title (e.g. GCSE Mathematics)"
@@ -180,6 +180,15 @@ function CoursesAdminInner() {
                 value={editing.exam_board}
                 onChange={(e) => setEditing({ ...editing, exam_board: e.target.value })}
               />
+              <select
+                className={inp}
+                value={editing.qualification ?? "GCSE"}
+                onChange={(e) => setEditing({ ...editing, qualification: e.target.value })}
+              >
+                <option value="GCSE">GCSE</option>
+                <option value="A-Level">A-Level</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
             <div className="mt-3 flex gap-2">
               <button
@@ -216,6 +225,11 @@ function CoursesAdminInner() {
                     <ChevronRight className="h-4 w-4" />
                   )}
                   <span className="font-semibold">{c.title}</span>
+                  {c.qualification && (
+                    <span className="rounded bg-blue-600/10 px-1.5 py-0.5 text-xs font-medium text-blue-500">
+                      {c.qualification}
+                    </span>
+                  )}
                   {c.exam_board && (
                     <span className="text-xs text-[var(--text-muted)]">· {c.exam_board}</span>
                   )}
@@ -234,6 +248,7 @@ function CoursesAdminInner() {
                         id: c.id,
                         title: c.title,
                         exam_board: c.exam_board,
+                        qualification: c.qualification ?? "GCSE",
                         slug: c.slug,
                         sort_order: c.sort_order,
                       })
@@ -270,7 +285,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
     queryKey: ["admin-course", courseId],
     queryFn: () => getFn({ data: { id: courseId } }),
   });
-  const [adding, setAdding] = useState<{ title: string; kind: "papers" | "notes" } | null>(null);
+  const [adding, setAdding] = useState<{ title: string; kind: "papers" | "notes"; classification: string } | null>(null);
   const [openSectionId, setOpenSectionId] = useState<string | null>(null);
   const [sections, setSections] = useState<any[]>([]);
 
@@ -291,6 +306,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
           title: adding.title,
           kind: adding.kind,
           sort_order: sections.length,
+          classification: adding.classification,
         },
       });
       setAdding(null);
@@ -339,7 +355,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
         <h3 className="text-sm font-semibold">Sections (big buttons)</h3>
         {!adding && (
           <button
-            onClick={() => setAdding({ title: "", kind: "papers" })}
+            onClick={() => setAdding({ title: "", kind: "papers", classification: "" })}
             className="inline-flex items-center gap-1 rounded bg-blue-600 px-2 py-1 text-xs font-medium text-white"
           >
             <Plus className="h-3 w-3" /> Add section
@@ -348,33 +364,54 @@ function CourseEditor({ courseId }: { courseId: string }) {
       </div>
 
       {adding && (
-        <div className="mb-3 grid gap-2 rounded border border-blue-500/40 bg-[var(--card-bg)] p-3 sm:grid-cols-[1fr_auto_auto_auto]">
-          <input
-            className={inp}
-            placeholder="Section title (e.g. Past Papers, Notes, Videos)"
-            value={adding.title}
-            onChange={(e) => setAdding({ ...adding, title: e.target.value })}
-          />
-          <select
-            className={inp}
-            value={adding.kind}
-            onChange={(e) => setAdding({ ...adding, kind: e.target.value as any })}
-          >
-            <option value="papers">Papers (button rows)</option>
-            <option value="notes">Notes (tree + text)</option>
-          </select>
-          <button
-            onClick={addSection}
-            className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
-          >
-            Add
-          </button>
-          <button
-            onClick={() => setAdding(null)}
-            className="rounded border border-[var(--border)] px-3 py-1.5 text-sm"
-          >
-            Cancel
-          </button>
+        <div className="mb-3 rounded border border-blue-500/40 bg-[var(--card-bg)] p-3 space-y-2">
+          <div className="grid gap-2 sm:grid-cols-[1fr_auto_auto]">
+            <input
+              className={inp}
+              placeholder="Section title (e.g. Past Papers, Notes, Videos)"
+              value={adding.title}
+              onChange={(e) => setAdding({ ...adding, title: e.target.value })}
+            />
+            <select
+              className={inp}
+              value={adding.kind}
+              onChange={(e) => setAdding({ ...adding, kind: e.target.value as any })}
+            >
+              <option value="papers">Papers (button rows)</option>
+              <option value="notes">Notes (tree + text)</option>
+            </select>
+          </div>
+          <div className="flex items-center gap-2">
+            <label className="text-xs text-[var(--text-muted)] whitespace-nowrap">Classification:</label>
+            <input
+              list="classification-presets"
+              className={inp}
+              placeholder="e.g. Foundation, Higher, Triple (leave blank for none)"
+              value={adding.classification}
+              onChange={(e) => setAdding({ ...adding, classification: e.target.value })}
+            />
+            <datalist id="classification-presets">
+              <option value="Foundation" />
+              <option value="Higher" />
+              <option value="Double Foundation" />
+              <option value="Double Higher" />
+              <option value="Triple" />
+            </datalist>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={addSection}
+              className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
+            >
+              Add
+            </button>
+            <button
+              onClick={() => setAdding(null)}
+              className="rounded border border-[var(--border)] px-3 py-1.5 text-sm"
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       )}
 
@@ -440,6 +477,11 @@ function SortableSectionItem({ section: s, openSectionId, setOpenSectionId, remo
             <NotebookPen className="h-4 w-4 text-green-500" />
           )}
           <span className="text-sm font-medium">{s.title}</span>
+          {s.classification && (
+            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+              {s.classification}
+            </span>
+          )}
           <span className="text-xs text-[var(--text-muted)]">· {s.kind}</span>
         </button>
         <button
@@ -478,6 +520,13 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
   const data: any = q.data;
 
+  const [groups, setGroups] = useState<any[]>([]);
+  const groupSensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+
+  useEffect(() => {
+    if (data?.groups) setGroups(data.groups);
+  }, [data?.groups]);
+
   async function addGroup() {
     const title = prompt("Group title (e.g. AQA GCSE Maths Past Papers June 2024)");
     if (!title) return;
@@ -491,6 +540,26 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
     }
   }
 
+  async function handleGroupDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = groups.findIndex((g) => g.id === active.id);
+    const newIndex = groups.findIndex((g) => g.id === over.id);
+    const reordered = arrayMove(groups, oldIndex, newIndex);
+    setGroups(reordered);
+    try {
+      await Promise.all(
+        reordered.map((g, i) =>
+          upGroup({ data: { id: g.id, section_id: sectionId, title: g.title, sort_order: i } }),
+        ),
+      );
+      refresh();
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to reorder groups");
+      setGroups(data?.groups || []);
+    }
+  }
+
   return (
     <div className="space-y-3 border-t border-[var(--border)] p-3">
       <div className="flex justify-end">
@@ -501,144 +570,182 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
           <Plus className="h-3 w-3" /> Add group
         </button>
       </div>
-      {(data?.groups || []).map((g: any) => (
-        <div key={g.id} className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
-          <div className="flex items-center justify-between gap-2">
-            <input
-              defaultValue={g.title}
-              className={`${inp} font-semibold`}
-              onBlur={async (e) => {
-                if (e.target.value !== g.title) {
+      <DndContext sensors={groupSensors} collisionDetection={closestCenter} onDragEnd={handleGroupDragEnd}>
+        <SortableContext items={groups.map((g) => g.id)} strategy={verticalListSortingStrategy}>
+          {groups.map((g: any) => (
+            <SortablePaperGroupItem
+              key={g.id}
+              g={g}
+              sectionId={sectionId}
+              upGroup={upGroup}
+              delGroup={delGroup}
+              upSub={upSub}
+              delSub={delSub}
+              upRow={upRow}
+              delRow={delRow}
+              upBtn={upBtn}
+              delBtn={delBtn}
+              refresh={refresh}
+            />
+          ))}
+        </SortableContext>
+      </DndContext>
+      {groups.length === 0 && (
+        <p className="text-xs text-[var(--text-muted)]">No groups yet.</p>
+      )}
+    </div>
+  );
+}
+
+function SortablePaperGroupItem({ g, sectionId, upGroup, delGroup, upSub, delSub, upRow, delRow, upBtn, delBtn, refresh }: any) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: g.id });
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.4 : 1,
+    zIndex: isDragging ? 10 : undefined,
+  };
+  return (
+    <div ref={setNodeRef} style={style} className="rounded border border-[var(--border)] bg-[var(--bg)] p-3">
+      <div className="flex items-center justify-between gap-2">
+        <span
+          {...attributes}
+          {...listeners}
+          className="cursor-grab touch-none text-[var(--text-muted)] hover:text-[var(--text-main)] active:cursor-grabbing"
+          title="Drag to reorder"
+        >
+          <GripVertical className="h-4 w-4" />
+        </span>
+        <input
+          defaultValue={g.title}
+          className={`${inp} font-semibold`}
+          onBlur={async (e) => {
+            if (e.target.value !== g.title) {
+              try {
+                await upGroup({
+                  data: {
+                    id: g.id,
+                    section_id: sectionId,
+                    title: e.target.value,
+                    sort_order: g.sort_order,
+                  },
+                });
+                refresh();
+              } catch (e: any) {
+                toast.error(e?.message || "Failed to save group");
+              }
+            }
+          }}
+        />
+        <button
+          onClick={async () => {
+            if (confirm("Delete group?")) {
+              try {
+                await delGroup({ data: { id: g.id } });
+                refresh();
+              } catch (e: any) {
+                toast.error(e?.message || "Failed to delete group");
+              }
+            }
+          }}
+          className="text-xs text-red-500"
+        >
+          <Trash2 className="h-3 w-3" />
+        </button>
+      </div>
+      <div className="mt-3 space-y-3 pl-3">
+        {(g.subgroups || []).map((s: any) => (
+          <div
+            key={s.id}
+            className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-2"
+          >
+            <div className="flex items-center gap-2">
+              <input
+                defaultValue={s.title}
+                className={`${inp} font-medium`}
+                onBlur={async (e) => {
+                  if (e.target.value !== s.title) {
+                    try {
+                      await upSub({
+                        data: {
+                          id: s.id,
+                          group_id: g.id,
+                          title: e.target.value,
+                          sort_order: s.sort_order,
+                        },
+                      });
+                      refresh();
+                    } catch (e: any) {
+                      toast.error(e?.message || "Failed to save subheading");
+                    }
+                  }
+                }}
+              />
+              <button
+                onClick={async () => {
+                  if (confirm("Delete subheading?")) {
+                    try {
+                      await delSub({ data: { id: s.id } });
+                      refresh();
+                    } catch (e: any) {
+                      toast.error(e?.message || "Failed to delete subheading");
+                    }
+                  }
+                }}
+                className="text-xs text-red-500"
+              >
+                <Trash2 className="h-3 w-3" />
+              </button>
+            </div>
+            <div className="mt-2 space-y-2 pl-3">
+              {(s.rows || []).map((r: any) => (
+                <RowEditor
+                  key={r.id}
+                  row={r}
+                  subgroupId={s.id}
+                  onChange={refresh}
+                  upRow={upRow}
+                  delRow={delRow}
+                  upBtn={upBtn}
+                  delBtn={delBtn}
+                />
+              ))}
+              <button
+                onClick={async () => {
+                  const title = prompt("Row title (e.g. Paper 1: Non-Calculator)");
+                  if (!title) return;
                   try {
-                    await upGroup({
-                      data: {
-                        id: g.id,
-                        section_id: sectionId,
-                        title: e.target.value,
-                        sort_order: g.sort_order,
-                      },
+                    await upRow({
+                      data: { subgroup_id: s.id, title, sort_order: s.rows.length },
                     });
                     refresh();
                   } catch (e: any) {
-                    toast.error(e?.message || "Failed to save group");
+                    toast.error(e?.message || "Failed to add row");
                   }
-                }
-              }}
-            />
-            <button
-              onClick={async () => {
-                if (confirm("Delete group?")) {
-                  try {
-                    await delGroup({ data: { id: g.id } });
-                    refresh();
-                  } catch (e: any) {
-                    toast.error(e?.message || "Failed to delete group");
-                  }
-                }
-              }}
-              className="text-xs text-red-500"
-            >
-              <Trash2 className="h-3 w-3" />
-            </button>
-          </div>
-          <div className="mt-3 space-y-3 pl-3">
-            {(g.subgroups || []).map((s: any) => (
-              <div
-                key={s.id}
-                className="rounded border border-[var(--border)] bg-[var(--card-bg)] p-2"
+                }}
+                className="text-xs text-blue-500 hover:underline"
               >
-                <div className="flex items-center gap-2">
-                  <input
-                    defaultValue={s.title}
-                    className={`${inp} font-medium`}
-                    onBlur={async (e) => {
-                      if (e.target.value !== s.title) {
-                        try {
-                          await upSub({
-                            data: {
-                              id: s.id,
-                              group_id: g.id,
-                              title: e.target.value,
-                              sort_order: s.sort_order,
-                            },
-                          });
-                          refresh();
-                        } catch (e: any) {
-                          toast.error(e?.message || "Failed to save subheading");
-                        }
-                      }
-                    }}
-                  />
-                  <button
-                    onClick={async () => {
-                      if (confirm("Delete subheading?")) {
-                        try {
-                          await delSub({ data: { id: s.id } });
-                          refresh();
-                        } catch (e: any) {
-                          toast.error(e?.message || "Failed to delete subheading");
-                        }
-                      }
-                    }}
-                    className="text-xs text-red-500"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </div>
-                <div className="mt-2 space-y-2 pl-3">
-                  {(s.rows || []).map((r: any) => (
-                    <RowEditor
-                      key={r.id}
-                      row={r}
-                      subgroupId={s.id}
-                      onChange={refresh}
-                      upRow={upRow}
-                      delRow={delRow}
-                      upBtn={upBtn}
-                      delBtn={delBtn}
-                    />
-                  ))}
-                  <button
-                    onClick={async () => {
-                      const title = prompt("Row title (e.g. Paper 1: Non-Calculator)");
-                      if (!title) return;
-                      try {
-                        await upRow({
-                          data: { subgroup_id: s.id, title, sort_order: s.rows.length },
-                        });
-                        refresh();
-                      } catch (e: any) {
-                        toast.error(e?.message || "Failed to add row");
-                      }
-                    }}
-                    className="text-xs text-blue-500 hover:underline"
-                  >
-                    + Add row
-                  </button>
-                </div>
-              </div>
-            ))}
-            <button
-              onClick={async () => {
-                const title = prompt("Subheading title (e.g. Foundation)");
-                if (!title) return;
-                try {
-                  await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });
-                  refresh();
-                } catch (e: any) {
-                  toast.error(e?.message || "Failed to add subheading");
-                }
-              }}
-              className="text-xs text-blue-500 hover:underline"
-            >
-              + Add subheading
-            </button>
+                + Add row
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
-      {data?.groups?.length === 0 && (
-        <p className="text-xs text-[var(--text-muted)]">No groups yet.</p>
-      )}
+        ))}
+        <button
+          onClick={async () => {
+            const title = prompt("Subheading title (e.g. Foundation)");
+            if (!title) return;
+            try {
+              await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });
+              refresh();
+            } catch (e: any) {
+              toast.error(e?.message || "Failed to add subheading");
+            }
+          }}
+          className="text-xs text-blue-500 hover:underline"
+        >
+          + Add subheading
+        </button>
+      </div>
     </div>
   );
 }

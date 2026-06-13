@@ -43,7 +43,7 @@ async function signButton(supabaseClient: any, b: any) {
 export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await supabase
     .from("courses")
-    .select("id, slug, title, exam_board, sort_order")
+    .select("id, slug, title, exam_board, qualification, sort_order")
     .order("sort_order", { ascending: true })
     .order("title", { ascending: true });
   if (error) throw new Error(ERR);
@@ -66,7 +66,7 @@ export const getCoursePublic = createServerFn({ method: "POST" })
     const { data: c, error } = await supabase
       .from("courses")
       .select(
-        "id, slug, title, exam_board, sections:course_sections(id, slug, title, kind, sort_order)",
+        "id, slug, title, exam_board, qualification, sections:course_sections(id, slug, title, kind, sort_order, classification)",
       )
       .eq("slug", data.slug)
       .maybeSingle();
@@ -169,12 +169,13 @@ export const getSectionPublic = createServerFn({ method: "POST" })
 export const upsertCourse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
-    (i: { id?: string; title: string; exam_board?: string; slug?: string; sort_order?: number }) =>
+    (i: { id?: string; title: string; exam_board?: string; qualification?: string; slug?: string; sort_order?: number }) =>
       z
         .object({
           id: z.string().uuid().optional(),
           title: z.string().min(1).max(200),
           exam_board: z.string().max(100).optional().default(""),
+          qualification: z.enum(["GCSE", "A-Level", "Other"]).optional().default("GCSE"),
           slug: z
             .string()
             .min(1)
@@ -190,6 +191,7 @@ export const upsertCourse = createServerFn({ method: "POST" })
     const row: any = {
       title: data.title,
       exam_board: data.exam_board ?? "",
+      qualification: data.qualification ?? "GCSE",
       slug: data.slug || slugify(data.title),
       created_by: context.userId,
       sort_order: data.sort_order ?? 0,
@@ -224,6 +226,7 @@ export const upsertSection = createServerFn({ method: "POST" })
       kind: "papers" | "notes";
       slug?: string;
       sort_order?: number;
+      classification?: string;
     }) =>
       z
         .object({
@@ -238,6 +241,7 @@ export const upsertSection = createServerFn({ method: "POST" })
             .regex(/^[a-z0-9-]+$/)
             .optional(),
           sort_order: z.number().int().min(0).max(10000).optional(),
+          classification: z.string().max(100).optional().default(""),
         })
         .parse(i),
   )
@@ -249,6 +253,7 @@ export const upsertSection = createServerFn({ method: "POST" })
       kind: data.kind,
       slug: data.slug || slugify(data.title),
       sort_order: data.sort_order ?? 0,
+      classification: data.classification ?? "",
     };
     if (data.id) row.id = data.id;
     const { data: saved, error } = await supabaseAdmin
@@ -542,7 +547,7 @@ export const getCourseAdmin = createServerFn({ method: "POST" })
     const { data: c, error } = await context.supabase
       .from("courses")
       .select(
-        "id, slug, title, exam_board, sort_order, sections:course_sections(id, slug, title, kind, sort_order)",
+        "id, slug, title, exam_board, qualification, sort_order, sections:course_sections(id, slug, title, kind, sort_order, classification)",
       )
       .eq("id", data.id)
       .maybeSingle();

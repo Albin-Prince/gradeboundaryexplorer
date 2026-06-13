@@ -1,0 +1,2 @@
+ALTER TABLE public.courses ADD COLUMN IF NOT EXISTS qualification TEXT NOT NULL DEFAULT 'GCSE';
+ALTER TABLE public.course_sections ADD COLUMN IF NOT EXISTS classification TEXT NOT NULL DEFAULT '';
