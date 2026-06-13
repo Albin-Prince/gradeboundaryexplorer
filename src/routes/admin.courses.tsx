@@ -628,7 +628,8 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
       await upGroup({
         data: { section_id: sectionId, title, sort_order: data?.groups?.length ?? 0 },
       });
-      refresh();
+      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
       console.error("[addGroup] save failed:", e);
       toast.error(String(e?.message || e) || "Failed to add group", { duration: 8000 });
@@ -1111,7 +1112,8 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
       toast.dismiss("add-unit-saving");
       toast.success(`"${title}" added!`);
       setSelectedId((r as any).id);
-      refresh();
+      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
       console.error("[addChild] save failed:", e);
       toast.dismiss("add-unit-saving");
