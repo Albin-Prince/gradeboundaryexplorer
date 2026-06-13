@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Session } from "@supabase/supabase-js";
 import {
@@ -258,22 +259,30 @@ function CourseEditor({ courseId }: { courseId: string }) {
 
   async function addSection() {
     if (!adding || !adding.title.trim()) return;
-    await upsertSectionFn({
-      data: {
-        course_id: courseId,
-        title: adding.title,
-        kind: adding.kind,
-        sort_order: (q.data as any)?.sections?.length ?? 0,
-      },
-    });
-    setAdding(null);
-    qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    try {
+      await upsertSectionFn({
+        data: {
+          course_id: courseId,
+          title: adding.title,
+          kind: adding.kind,
+          sort_order: (q.data as any)?.sections?.length ?? 0,
+        },
+      });
+      setAdding(null);
+      qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to add section");
+    }
   }
   async function removeSection(id: string) {
     if (!confirm("Delete this section and everything in it?")) return;
-    await deleteSectionFn({ data: { id } });
-    if (openSectionId === id) setOpenSectionId(null);
-    qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    try {
+      await deleteSectionFn({ data: { id } });
+      if (openSectionId === id) setOpenSectionId(null);
+      qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to delete section");
+    }
   }
 
   const c: any = q.data;

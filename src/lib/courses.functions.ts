@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { fetchGDriveContent } from "./gdrive-client";
 
 const ERR = "Operation failed. Please try again.";
@@ -194,7 +195,7 @@ export const upsertCourse = createServerFn({ method: "POST" })
       sort_order: data.sort_order ?? 0,
     };
     if (data.id) row.id = data.id;
-    const { data: saved, error } = await context.supabase
+    const { data: saved, error } = await supabaseAdmin
       .from("courses")
       .upsert(row)
       .select()
@@ -208,7 +209,7 @@ export const deleteCourse = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { error } = await context.supabase.from("courses").delete().eq("id", data.id);
+    const { error } = await supabaseAdmin.from("courses").delete().eq("id", data.id);
     if (error) throw new Error(ERR);
     return { ok: true };
   });
@@ -250,7 +251,7 @@ export const upsertSection = createServerFn({ method: "POST" })
       sort_order: data.sort_order ?? 0,
     };
     if (data.id) row.id = data.id;
-    const { data: saved, error } = await context.supabase
+    const { data: saved, error } = await supabaseAdmin
       .from("course_sections")
       .upsert(row)
       .select()
@@ -264,7 +265,7 @@ export const deleteSection = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { error } = await context.supabase.from("course_sections").delete().eq("id", data.id);
+    const { error } = await supabaseAdmin.from("course_sections").delete().eq("id", data.id);
     if (error) throw new Error(ERR);
     return { ok: true };
   });
@@ -277,7 +278,7 @@ const titleStr = z.string().min(1).max(300);
 
 async function adminUpsert(context: any, table: string, row: any) {
   await assertAdmin(context.supabase, context.userId);
-  const { data: saved, error } = await context.supabase.from(table).upsert(row).select().single();
+  const { data: saved, error } = await supabaseAdmin.from(table).upsert(row).select().single();
   if (error) throw new Error(ERR);
   return saved;
 }
@@ -301,7 +302,7 @@ export const deletePaperGroup = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { error } = await context.supabase.from("paper_groups").delete().eq("id", data.id);
+    const { error } = await supabaseAdmin.from("paper_groups").delete().eq("id", data.id);
     if (error) throw new Error(ERR);
     return { ok: true };
   });
@@ -325,7 +326,7 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
-  const { error } = await context.supabase.from("paper_subgroups").delete().eq("id", data.id);
+  const { error } = await supabaseAdmin.from("paper_subgroups").delete().eq("id", data.id);
   if (error) throw new Error(ERR);
   return { ok: true };
   });
@@ -349,7 +350,7 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
-  const { error } = await context.supabase.from("paper_rows").delete().eq("id", data.id);
+  const { error } = await supabaseAdmin.from("paper_rows").delete().eq("id", data.id);
   if (error) throw new Error(ERR);
   return { ok: true };
   });
@@ -375,7 +376,7 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
-  const { error } = await context.supabase.from("paper_buttons").delete().eq("id", data.id);
+  const { error } = await supabaseAdmin.from("paper_buttons").delete().eq("id", data.id);
   if (error) throw new Error(ERR);
   return { ok: true };
   });
@@ -421,7 +422,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
     if (data.source_url !== undefined) row.source_url = data.source_url;
     if (data.source_type !== undefined) row.source_type = data.source_type;
     if (data.gdrive_file_id !== undefined) row.gdrive_file_id = data.gdrive_file_id;
-    const { data: saved, error } = await context.supabase
+    const { data: saved, error } = await supabaseAdmin
       .from("note_nodes")
       .upsert(row)
       .select()
@@ -435,7 +436,7 @@ export const deleteNoteNode = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { error } = await context.supabase.from("note_nodes").delete().eq("id", data.id);
+    const { error } = await supabaseAdmin.from("note_nodes").delete().eq("id", data.id);
     if (error) throw new Error(ERR);
     return { ok: true };
   });
@@ -467,7 +468,7 @@ export const syncGoogleDoc = createServerFn({ method: "POST" })
     const cleaned = cleanGoogleDocHtml(html);
 
     // Update the node
-    const { data: updated, error } = await context.supabase
+    const { data: updated, error } = await supabaseAdmin
       .from("note_nodes")
       .update({ source_url: data.source_url, source_type: "google_doc", content: cleaned })
       .eq("id", data.id)
