@@ -610,7 +610,10 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
     queryKey: ["admin-section", sectionId],
     queryFn: () => getFn({ data: { id: sectionId } }),
   });
-  const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+  const refresh = async () => {
+    await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+    await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+  };
   const data: any = q.data;
 
   const [groups, setGroups] = useState<any[]>([]);
@@ -1078,7 +1081,10 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
     queryKey: ["admin-section", sectionId],
     queryFn: () => getFn({ data: { id: sectionId } }),
   });
-  const refresh = () => qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+  const refresh = async () => {
+    await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+    await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+  };
 
   const nodes: any[] = (q.data as any)?.nodes || [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
