@@ -544,7 +544,7 @@ export const getCourseAdmin = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { data: c, error } = await context.supabase
+    const { data: c, error } = await supabaseAdmin
       .from("courses")
       .select(
         "id, slug, title, exam_board, qualification, sort_order, sections:course_sections(id, slug, title, kind, sort_order, classification)",
@@ -563,7 +563,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
   .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const { data: section, error } = await context.supabase
+    const { data: section, error } = await supabaseAdmin
       .from("course_sections")
       .select("id, slug, title, kind, course_id")
       .eq("id", data.id)
@@ -571,7 +571,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
     if (error || !section) throw new Error(ERR);
 
     if (section.kind === "papers") {
-      const { data: groups } = await context.supabase
+      const { data: groups } = await supabaseAdmin
         .from("paper_groups")
         .select(
           "id, title, sort_order, subgroups:paper_subgroups(id, title, sort_order, rows:paper_rows(id, title, sort_order, buttons:paper_buttons(id, label, url, storage_path, sort_order)))",
@@ -600,7 +600,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
             );
       return { section, groups: sorted };
     } else {
-      const { data: nodes } = await context.supabase
+      const { data: nodes } = await supabaseAdmin
         .from("note_nodes")
         .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_url")
         .eq("section_id", section.id)

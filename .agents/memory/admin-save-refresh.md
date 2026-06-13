@@ -1,15 +1,16 @@
 ---
 name: Admin save refresh pattern
-description: After successful server-fn upserts in the admin UI, only calling invalidateQueries is not enough to update the tree — refetchQueries must also be called.
+description: Root cause of "flash then disappear" in admin UI, and the correct read/write client pattern for all admin server functions.
 ---
 
-In admin.courses.tsx, after any successful upsert server function call, always do:
+## Root cause
+Tables `note_nodes`, `paper_groups`, `paper_subgroups`, `paper_rows`, `paper_buttons`, `course_sections` had RLS policies that blocked SELECT for user-scoped JWT tokens. Writes went through `supabaseAdmin` (service role, bypasses RLS) so they succeeded. Reads in `getSectionAdmin` used `context.supabase` (user token) so they silently returned empty arrays, causing:
+- Initial load: "No units yet." even if rows exist
+- After save: `setQueryData` briefly showed the new node, but `invalidateQueries` re-fetched with the user-scoped client → empty array → node vanished ("flash")
 
-```js
-await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
-```
+## Fix
+All admin data reads in `getCourseAdmin` and `getSectionAdmin` now use `supabaseAdmin`. The admin check (`assertAdmin`) still uses `context.supabase` to verify the JWT is valid and the user has the admin role. Only after that check passes do we read data with the service-role client.
 
-**Why:** invalidateQueries marks the query stale but refetch is not guaranteed to be immediate for the active component. The removeNode function already used both; addChild and addGroup were missing the refetchQueries call, causing the tree to stay stale after adding items.
+**Why:** `supabaseAdmin` bypasses RLS entirely, so the admin can always read what they've written regardless of how the table's RLS policies are configured.
 
-**How to apply:** Any new save operation in admin.courses.tsx that updates the section tree must use both calls, not just invalidateQueries or the standalone refresh() helper (which only wraps invalidateQueries).
+**How to apply:** Any new admin server function that reads data must use `supabaseAdmin` for the data queries, and `context.supabase` only for the `assertAdmin` call.
