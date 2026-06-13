@@ -15,7 +15,23 @@ import {
   NotebookPen,
   Upload,
   Link as LinkIcon,
+  GripVertical,
 } from "lucide-react";
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  useSortable,
+  arrayMove,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 import { isAdmin as isAdminFn } from "@/lib/pages.functions";
 import {
@@ -256,6 +272,15 @@ function CourseEditor({ courseId }: { courseId: string }) {
   });
   const [adding, setAdding] = useState<{ title: string; kind: "papers" | "notes" } | null>(null);
   const [openSectionId, setOpenSectionId] = useState<string | null>(null);
+  const [sections, setSections] = useState<any[]>([]);
+
+  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+
+  const c: any = q.data;
+
+  useEffect(() => {
+    if (c?.sections) setSections(c.sections);
+  }, [c?.sections]);
 
   async function addSection() {
     if (!adding || !adding.title.trim()) return;
@@ -265,7 +290,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
           course_id: courseId,
           title: adding.title,
           kind: adding.kind,
-          sort_order: (q.data as any)?.sections?.length ?? 0,
+          sort_order: sections.length,
         },
       });
       setAdding(null);
@@ -274,6 +299,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
       toast.error(e?.message || "Failed to add section");
     }
   }
+
   async function removeSection(id: string) {
     if (!confirm("Delete this section and everything in it?")) return;
     try {
@@ -285,7 +311,28 @@ function CourseEditor({ courseId }: { courseId: string }) {
     }
   }
 
-  const c: any = q.data;
+  async function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = sections.findIndex((s) => s.id === active.id);
+    const newIndex = sections.findIndex((s) => s.id === over.id);
+    const reordered = arrayMove(sections, oldIndex, newIndex);
+    setSections(reordered);
+    try {
+      await Promise.all(
+        reordered.map((s, i) =>
+          upsertSectionFn({
+            data: { id: s.id, course_id: courseId, title: s.title, kind: s.kind, slug: s.slug, sort_order: i },
+          }),
+        ),
+      );
+      qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to reorder sections");
+      setSections(c?.sections || []);
+    }
+  }
+
   return (
     <div className="border-t border-[var(--border)] bg-[var(--card-alt-bg)]/40 p-4">
       <div className="mb-3 flex items-center justify-between">
@@ -331,47 +378,84 @@ function CourseEditor({ courseId }: { courseId: string }) {
         </div>
       )}
 
-      <ul className="space-y-2">
-        {(c?.sections || []).map((s: any) => (
-          <li key={s.id} className="rounded border border-[var(--border)] bg-[var(--card-bg)]">
-            <div className="flex items-center justify-between gap-2 p-2">
-              <button
-                onClick={() => setOpenSectionId(openSectionId === s.id ? null : s.id)}
-                className="flex flex-1 items-center gap-2 text-left"
-              >
-                {openSectionId === s.id ? (
-                  <ChevronDown className="h-4 w-4" />
-                ) : (
-                  <ChevronRight className="h-4 w-4" />
-                )}
-                {s.kind === "papers" ? (
-                  <FileText className="h-4 w-4 text-blue-500" />
-                ) : (
-                  <NotebookPen className="h-4 w-4 text-green-500" />
-                )}
-                <span className="text-sm font-medium">{s.title}</span>
-                <span className="text-xs text-[var(--text-muted)]">· {s.kind}</span>
-              </button>
-              <button
-                onClick={() => removeSection(s.id)}
-                className="text-xs text-red-500 hover:underline"
-              >
-                Delete
-              </button>
-            </div>
-            {openSectionId === s.id &&
-              (s.kind === "papers" ? (
-                <PapersEditor sectionId={s.id} />
-              ) : (
-                <NotesEditor sectionId={s.id} />
-              ))}
-          </li>
-        ))}
-        {c?.sections?.length === 0 && (
-          <p className="text-xs text-[var(--text-muted)]">No sections yet.</p>
-        )}
-      </ul>
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <SortableContext items={sections.map((s) => s.id)} strategy={verticalListSortingStrategy}>
+          <ul className="space-y-2">
+            {sections.map((s) => (
+              <SortableSectionItem
+                key={s.id}
+                section={s}
+                openSectionId={openSectionId}
+                setOpenSectionId={setOpenSectionId}
+                removeSection={removeSection}
+              />
+            ))}
+            {sections.length === 0 && (
+              <p className="text-xs text-[var(--text-muted)]">No sections yet.</p>
+            )}
+          </ul>
+        </SortableContext>
+      </DndContext>
     </div>
+  );
+}
+
+function SortableSectionItem({ section: s, openSectionId, setOpenSectionId, removeSection }: any) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id: s.id,
+  });
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.4 : 1,
+    zIndex: isDragging ? 10 : undefined,
+  };
+  return (
+    <li
+      ref={setNodeRef}
+      style={style}
+      className="rounded border border-[var(--border)] bg-[var(--card-bg)]"
+    >
+      <div className="flex items-center justify-between gap-2 p-2">
+        <span
+          {...attributes}
+          {...listeners}
+          className="cursor-grab touch-none text-[var(--text-muted)] hover:text-[var(--text)] active:cursor-grabbing"
+          title="Drag to reorder"
+        >
+          <GripVertical className="h-4 w-4" />
+        </span>
+        <button
+          onClick={() => setOpenSectionId(openSectionId === s.id ? null : s.id)}
+          className="flex flex-1 items-center gap-2 text-left"
+        >
+          {openSectionId === s.id ? (
+            <ChevronDown className="h-4 w-4" />
+          ) : (
+            <ChevronRight className="h-4 w-4" />
+          )}
+          {s.kind === "papers" ? (
+            <FileText className="h-4 w-4 text-blue-500" />
+          ) : (
+            <NotebookPen className="h-4 w-4 text-green-500" />
+          )}
+          <span className="text-sm font-medium">{s.title}</span>
+          <span className="text-xs text-[var(--text-muted)]">· {s.kind}</span>
+        </button>
+        <button
+          onClick={() => removeSection(s.id)}
+          className="text-xs text-red-500 hover:underline"
+        >
+          Delete
+        </button>
+      </div>
+      {openSectionId === s.id &&
+        (s.kind === "papers" ? (
+          <PapersEditor sectionId={s.id} />
+        ) : (
+          <NotesEditor sectionId={s.id} />
+        ))}
+    </li>
   );
 }
 
