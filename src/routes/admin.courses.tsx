@@ -625,11 +625,14 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
     const title = await showPrompt("Group title", "e.g. AQA GCSE Maths Past Papers June 2024");
     if (!title) return;
     try {
-      await upGroup({
+      const newGroup = await upGroup({
         data: { section_id: sectionId, title, sort_order: data?.groups?.length ?? 0 },
       });
-      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+      qc.setQueryData(["admin-section", sectionId], (old: any) => ({
+        ...(old || {}),
+        groups: [...(old?.groups || []), { ...(newGroup as any), subgroups: [] }],
+      }));
+      qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
       console.error("[addGroup] save failed:", e);
       toast.error(String(e?.message || e) || "Failed to add group", { duration: 8000 });
@@ -1111,9 +1114,13 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
       console.log("[addChild] upsert succeeded:", r);
       toast.dismiss("add-unit-saving");
       toast.success(`"${title}" added!`);
-      setSelectedId((r as any).id);
-      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+      const newNode = r as any;
+      qc.setQueryData(["admin-section", sectionId], (old: any) => ({
+        ...(old || {}),
+        nodes: [...(old?.nodes || []), newNode],
+      }));
+      setSelectedId(newNode.id);
+      qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
       console.error("[addChild] save failed:", e);
       toast.dismiss("add-unit-saving");
