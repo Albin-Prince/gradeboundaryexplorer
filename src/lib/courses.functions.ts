@@ -261,18 +261,6 @@ const uuid = z.string().uuid();
 const order = z.number().int().min(0).max(100000).optional();
 const titleStr = z.string().min(1).max(300);
 
-function makeDelete<T extends string>(table: T) {
-  return createServerFn({ method: "POST" })
-    .middleware([requireSupabaseAuth])
-    .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
-    .handler(async ({ context, data }: any) => {
-      await assertAdmin(context.supabase, context.userId);
-      const { error } = await context.supabase.from(table).delete().eq("id", data.id);
-      if (error) throw new Error(ERR);
-      return { ok: true };
-    });
-}
-
 async function adminUpsert(context: any, table: string, row: any) {
   await assertAdmin(context.supabase, context.userId);
   const { data: saved, error } = await context.supabase.from(table).upsert(row).select().single();
@@ -293,7 +281,16 @@ export const upsertPaperGroup = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_groups", data));
-export const deletePaperGroup = makeDelete("paper_groups");
+
+export const deletePaperGroup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("paper_groups").delete().eq("id", data.id);
+    if (error) throw new Error(ERR);
+    return { ok: true };
+  });
 
 export const upsertPaperSubgroup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -308,9 +305,18 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_subgroups", data));
-export const deletePaperSubgroup = makeDelete("paper_subgroups");
 
-export const upsertPaperRow = createServerFn({ method: "POST" })
+  export const deletePaperSubgroup = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .handler(async ({ context, data }) => {
+  await assertAdmin(context.supabase, context.userId);
+  const { error } = await context.supabase.from("paper_subgroups").delete().eq("id", data.id);
+  if (error) throw new Error(ERR);
+  return { ok: true };
+  });
+
+  export const upsertPaperRow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: any) =>
     z
@@ -323,9 +329,18 @@ export const upsertPaperRow = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_rows", data));
-export const deletePaperRow = makeDelete("paper_rows");
 
-export const upsertPaperButton = createServerFn({ method: "POST" })
+  export const deletePaperRow = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .handler(async ({ context, data }) => {
+  await assertAdmin(context.supabase, context.userId);
+  const { error } = await context.supabase.from("paper_rows").delete().eq("id", data.id);
+  if (error) throw new Error(ERR);
+  return { ok: true };
+  });
+
+  export const upsertPaperButton = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: any) =>
     z
@@ -340,7 +355,16 @@ export const upsertPaperButton = createServerFn({ method: "POST" })
       .parse(i),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_buttons", data));
-export const deletePaperButton = makeDelete("paper_buttons");
+
+  export const deletePaperButton = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .handler(async ({ context, data }) => {
+  await assertAdmin(context.supabase, context.userId);
+  const { error } = await context.supabase.from("paper_buttons").delete().eq("id", data.id);
+  if (error) throw new Error(ERR);
+  return { ok: true };
+  });
 
 export const upsertNoteNode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -389,7 +413,15 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
     return saved;
   });
 
-export const deleteNoteNode = makeDelete("note_nodes");
+export const deleteNoteNode = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { error } = await context.supabase.from("note_nodes").delete().eq("id", data.id);
+    if (error) throw new Error(ERR);
+    return { ok: true };
+  });
 
 // Sync Google Doc content into a note node
 export const syncGoogleDoc = createServerFn({ method: "POST" })
