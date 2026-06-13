@@ -1,4 +1,5 @@
-import { google } from "googleapis";
+import { drive } from "@googleapis/drive";
+import { JWT } from "google-auth-library";
 
 export function getGDriveClient() {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
@@ -8,17 +9,17 @@ export function getGDriveClient() {
       "Google service account credentials not configured. Set GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_PRIVATE_KEY.",
     );
   }
-  const auth = new google.auth.JWT({
+  const auth = new JWT({
     email,
     key,
     scopes: ["https://www.googleapis.com/auth/drive"],
   });
-  return google.drive({ version: "v3", auth });
+  return drive({ version: "v3", auth });
 }
 
 export async function fetchGDriveContent(gdriveFileId: string): Promise<string> {
-  const drive = getGDriveClient();
-  const response = await drive.files.get(
+  const client = getGDriveClient();
+  const response = await client.files.get(
     { fileId: gdriveFileId, alt: "media" },
     { responseType: "text" },
   );

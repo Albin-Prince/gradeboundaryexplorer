@@ -23,8 +23,8 @@ export const fetchNoteContentFromServer = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const drive = getGDriveClient();
-    const response = await drive.files.get(
+    const client = getGDriveClient();
+    const response = await client.files.get(
       { fileId: data.gdrive_file_id, alt: "media" },
       { responseType: "text" },
     );
@@ -43,10 +43,10 @@ export const updateNoteContentOnServer = createServerFn({ method: "POST" })
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
-    const drive = getGDriveClient();
+    const client = getGDriveClient();
     const { Readable } = await import("stream");
     const body = Readable.from([Buffer.from(data.content, "utf8")]);
-    await drive.files.update({
+    await client.files.update({
       fileId: data.gdrive_file_id,
       requestBody: {},
       media: {
