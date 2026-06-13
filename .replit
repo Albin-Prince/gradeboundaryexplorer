@@ -1,4 +1,4 @@
-modules = ["web", "nodejs-22"]
+modules = ["nodejs-20", "web"]
 [agent]
 expertMode = true
 stack = "BEST_EFFORT_FALLBACK"
@@ -49,3 +49,4 @@ SUPABASE_PROJECT_ID = "qvaeuzcnhlxelyfqxmqf"
 VITE_SUPABASE_PROJECT_ID = "qvaeuzcnhlxelyfqxmqf"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
 VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_edmMGwqpYR-bYsIxNpqTzA_i48BR7KH"
+GOOGLE_SERVICE_ACCOUNT_EMAIL = "drive-manager@gradeboundaryexplorer.iam.gserviceaccount.com"
