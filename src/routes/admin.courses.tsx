@@ -1,5 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -276,6 +283,98 @@ function CoursesAdminInner() {
 
 const inp = "w-full rounded border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm";
 
+function PromptDialog({
+  open,
+  title,
+  placeholder,
+  onConfirm,
+  onCancel,
+}: {
+  open: boolean;
+  title: string;
+  placeholder?: string;
+  onConfirm: (value: string) => void;
+  onCancel: () => void;
+}) {
+  const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (open) {
+      setValue("");
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
+  }, [open]);
+
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onCancel()}>
+      <DialogContent className="sm:max-w-sm">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
+        <input
+          ref={inputRef}
+          className={inp}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          placeholder={placeholder}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && value.trim()) onConfirm(value.trim());
+            if (e.key === "Escape") onCancel();
+          }}
+        />
+        <DialogFooter>
+          <button
+            onClick={onCancel}
+            className="rounded border border-[var(--border)] px-3 py-1.5 text-sm"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => value.trim() && onConfirm(value.trim())}
+            disabled={!value.trim()}
+            className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+          >
+            OK
+          </button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function usePromptDialog() {
+  const [state, setState] = useState<{
+    title: string;
+    placeholder?: string;
+    resolve: (v: string | null) => void;
+  } | null>(null);
+
+  const showPrompt = useCallback(
+    (title: string, placeholder?: string): Promise<string | null> =>
+      new Promise((resolve) => setState({ title, placeholder, resolve })),
+    [],
+  );
+
+  const promptDialog = state ? (
+    <PromptDialog
+      open
+      title={state.title}
+      placeholder={state.placeholder}
+      onConfirm={(v) => {
+        state.resolve(v);
+        setState(null);
+      }}
+      onCancel={() => {
+        state.resolve(null);
+        setState(null);
+      }}
+    />
+  ) : null;
+
+  return { showPrompt, promptDialog };
+}
+
 function CourseEditor({ courseId }: { courseId: string }) {
   const qc = useQueryClient();
   const getFn = useServerFn(getCourseAdmin);
@@ -522,13 +621,14 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
 
   const [groups, setGroups] = useState<any[]>([]);
   const groupSensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+  const { showPrompt, promptDialog } = usePromptDialog();
 
   useEffect(() => {
     if (data?.groups) setGroups(data.groups);
   }, [data?.groups]);
 
   async function addGroup() {
-    const title = prompt("Group title (e.g. AQA GCSE Maths Past Papers June 2024)");
+    const title = await showPrompt("Group title", "e.g. AQA GCSE Maths Past Papers June 2024");
     if (!title) return;
     try {
       await upGroup({
@@ -562,6 +662,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
 
   return (
     <div className="space-y-3 border-t border-[var(--border)] p-3">
+      {promptDialog}
       <div className="flex justify-end">
         <button
           onClick={addGroup}
@@ -599,6 +700,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
 
 function SortablePaperGroupItem({ g, sectionId, upGroup, delGroup, upSub, delSub, upRow, delRow, upBtn, delBtn, refresh }: any) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: g.id });
+  const { showPrompt, promptDialog } = usePromptDialog();
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -712,7 +814,7 @@ function SortablePaperGroupItem({ g, sectionId, upGroup, delGroup, upSub, delSub
               ))}
               <button
                 onClick={async () => {
-                  const title = prompt("Row title (e.g. Paper 1: Non-Calculator)");
+                  const title = await showPrompt("Row title", "e.g. Paper 1: Non-Calculator");
                   if (!title) return;
                   try {
                     await upRow({
@@ -732,7 +834,7 @@ function SortablePaperGroupItem({ g, sectionId, upGroup, delGroup, upSub, delSub
         ))}
         <button
           onClick={async () => {
-            const title = prompt("Subheading title (e.g. Foundation)");
+            const title = await showPrompt("Subheading title", "e.g. Foundation");
             if (!title) return;
             try {
               await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });
@@ -746,11 +848,13 @@ function SortablePaperGroupItem({ g, sectionId, upGroup, delGroup, upSub, delSub
           + Add subheading
         </button>
       </div>
+      {promptDialog}
     </div>
   );
 }
 
 function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: any) {
+  const { showPrompt, promptDialog } = usePromptDialog();
   return (
     <div className="rounded border border-[var(--border)] bg-[var(--bg)] p-2">
       <div className="flex items-center gap-2">
@@ -804,7 +908,7 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: 
         ))}
         <button
           onClick={async () => {
-            const label = prompt("Button label (e.g. Past Paper)");
+            const label = await showPrompt("Button label", "e.g. Past Paper");
             if (!label) return;
             try {
               await upBtn({ data: { row_id: row.id, label, sort_order: row.buttons.length } });
@@ -818,6 +922,7 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: 
           + Button
         </button>
       </div>
+      {promptDialog}
     </div>
   );
 }
@@ -980,11 +1085,12 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = nodes.find((n) => n.id === selectedId) || null;
   const [publishing, setPublishing] = useState(false);
+  const { showPrompt, promptDialog } = usePromptDialog();
 
   const tree = buildTree(nodes);
 
   async function addChild(parentId: string | null) {
-    const title = prompt("Title");
+    const title = await showPrompt("Unit title", "e.g. Overview");
     if (!title) return;
     const siblings = nodes.filter((n) => n.parent_id === parentId);
     try {
@@ -1035,6 +1141,7 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
 
   return (
     <div className="grid gap-3 border-t border-[var(--border)] p-3 lg:grid-cols-[280px_1fr]">
+      {promptDialog}
       <aside className="space-y-1 rounded border border-[var(--border)] bg-[var(--bg)] p-2">
         <div className="mb-2 flex justify-end">
           <button
