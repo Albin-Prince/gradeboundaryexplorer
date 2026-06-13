@@ -301,11 +301,16 @@ function usePromptDialog() {
   }, [state]);
 
   function confirm() {
-    if (!value.trim() || !state) return;
+    console.log("[PromptDialog] confirm clicked, value:", JSON.stringify(value));
+    if (!value.trim() || !state) {
+      console.log("[PromptDialog] confirm: empty value or no state, ignoring");
+      return;
+    }
     const v = value.trim();
     const res = state.resolve;
     setState(null);
     setValue("");
+    console.log("[PromptDialog] resolving with:", JSON.stringify(v));
     res(v);
   }
 
@@ -338,14 +343,14 @@ function usePromptDialog() {
         <div className="mt-3 flex justify-end gap-2">
           <button
             type="button"
-            onMouseDown={(e) => { e.preventDefault(); cancel(); }}
+            onClick={() => cancel()}
             className="rounded border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--text-main)]"
           >
             Cancel
           </button>
           <button
             type="button"
-            onMouseDown={(e) => { e.preventDefault(); confirm(); }}
+            onClick={() => confirm()}
             disabled={!value.trim()}
             className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
           >
@@ -620,7 +625,8 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
       });
       refresh();
     } catch (e: any) {
-      toast.error(e?.message || "Failed to add group");
+      console.error("[addGroup] save failed:", e);
+      toast.error(String(e?.message || e) || "Failed to add group", { duration: 8000 });
     }
   }
 
@@ -1074,10 +1080,13 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
   const tree = buildTree(nodes);
 
   async function addChild(parentId: string | null) {
+    console.log("[addChild] opening prompt");
     const title = await showPrompt("Unit title", "e.g. Overview");
+    console.log("[addChild] prompt returned:", JSON.stringify(title));
     if (!title) return;
     const siblings = nodes.filter((n) => n.parent_id === parentId);
     try {
+      console.log("[addChild] calling upsertNoteNode, sectionId:", sectionId, "title:", title);
       const r = await upFn({
         data: {
           section_id: sectionId,
@@ -1087,10 +1096,12 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
           sort_order: siblings.length,
         },
       });
+      console.log("[addChild] upsert succeeded:", r);
       setSelectedId((r as any).id);
       refresh();
     } catch (e: any) {
-      toast.error(e?.message || "Failed to add node");
+      console.error("[addChild] save failed:", e);
+      toast.error(String(e?.message || e) || "Failed to add unit", { duration: 8000 });
     }
   }
   async function removeNode(id: string) {
