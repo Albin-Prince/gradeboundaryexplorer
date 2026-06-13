@@ -397,10 +397,14 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
   async function addGroup() {
     const title = prompt("Group title (e.g. AQA GCSE Maths Past Papers June 2024)");
     if (!title) return;
-    await upGroup({
-      data: { section_id: sectionId, title, sort_order: data?.groups?.length ?? 0 },
-    });
-    refresh();
+    try {
+      await upGroup({
+        data: { section_id: sectionId, title, sort_order: data?.groups?.length ?? 0 },
+      });
+      refresh();
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to add group");
+    }
   }
 
   return (
@@ -421,23 +425,31 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
               className={`${inp} font-semibold`}
               onBlur={async (e) => {
                 if (e.target.value !== g.title) {
-                  await upGroup({
-                    data: {
-                      id: g.id,
-                      section_id: sectionId,
-                      title: e.target.value,
-                      sort_order: g.sort_order,
-                    },
-                  });
-                  refresh();
+                  try {
+                    await upGroup({
+                      data: {
+                        id: g.id,
+                        section_id: sectionId,
+                        title: e.target.value,
+                        sort_order: g.sort_order,
+                      },
+                    });
+                    refresh();
+                  } catch (e: any) {
+                    toast.error(e?.message || "Failed to save group");
+                  }
                 }
               }}
             />
             <button
               onClick={async () => {
                 if (confirm("Delete group?")) {
-                  await delGroup({ data: { id: g.id } });
-                  refresh();
+                  try {
+                    await delGroup({ data: { id: g.id } });
+                    refresh();
+                  } catch (e: any) {
+                    toast.error(e?.message || "Failed to delete group");
+                  }
                 }
               }}
               className="text-xs text-red-500"
@@ -457,23 +469,31 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
                     className={`${inp} font-medium`}
                     onBlur={async (e) => {
                       if (e.target.value !== s.title) {
-                        await upSub({
-                          data: {
-                            id: s.id,
-                            group_id: g.id,
-                            title: e.target.value,
-                            sort_order: s.sort_order,
-                          },
-                        });
-                        refresh();
+                        try {
+                          await upSub({
+                            data: {
+                              id: s.id,
+                              group_id: g.id,
+                              title: e.target.value,
+                              sort_order: s.sort_order,
+                            },
+                          });
+                          refresh();
+                        } catch (e: any) {
+                          toast.error(e?.message || "Failed to save subheading");
+                        }
                       }
                     }}
                   />
                   <button
                     onClick={async () => {
                       if (confirm("Delete subheading?")) {
-                        await delSub({ data: { id: s.id } });
-                        refresh();
+                        try {
+                          await delSub({ data: { id: s.id } });
+                          refresh();
+                        } catch (e: any) {
+                          toast.error(e?.message || "Failed to delete subheading");
+                        }
                       }
                     }}
                     className="text-xs text-red-500"
@@ -498,10 +518,14 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
                     onClick={async () => {
                       const title = prompt("Row title (e.g. Paper 1: Non-Calculator)");
                       if (!title) return;
-                      await upRow({
-                        data: { subgroup_id: s.id, title, sort_order: s.rows.length },
-                      });
-                      refresh();
+                      try {
+                        await upRow({
+                          data: { subgroup_id: s.id, title, sort_order: s.rows.length },
+                        });
+                        refresh();
+                      } catch (e: any) {
+                        toast.error(e?.message || "Failed to add row");
+                      }
                     }}
                     className="text-xs text-blue-500 hover:underline"
                   >
@@ -514,8 +538,12 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
               onClick={async () => {
                 const title = prompt("Subheading title (e.g. Foundation)");
                 if (!title) return;
-                await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });
-                refresh();
+                try {
+                  await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });
+                  refresh();
+                } catch (e: any) {
+                  toast.error(e?.message || "Failed to add subheading");
+                }
               }}
               className="text-xs text-blue-500 hover:underline"
             >
@@ -540,23 +568,31 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: 
           className={inp}
           onBlur={async (e) => {
             if (e.target.value !== row.title) {
-              await upRow({
-                data: {
-                  id: row.id,
-                  subgroup_id: subgroupId,
-                  title: e.target.value,
-                  sort_order: row.sort_order,
-                },
-              });
-              onChange();
+              try {
+                await upRow({
+                  data: {
+                    id: row.id,
+                    subgroup_id: subgroupId,
+                    title: e.target.value,
+                    sort_order: row.sort_order,
+                  },
+                });
+                onChange();
+              } catch (e: any) {
+                toast.error(e?.message || "Failed to save row");
+              }
             }
           }}
         />
         <button
           onClick={async () => {
             if (confirm("Delete row?")) {
-              await delRow({ data: { id: row.id } });
-              onChange();
+              try {
+                await delRow({ data: { id: row.id } });
+                onChange();
+              } catch (e: any) {
+                toast.error(e?.message || "Failed to delete row");
+              }
             }
           }}
           className="text-xs text-red-500"
@@ -579,8 +615,12 @@ function RowEditor({ row, subgroupId, onChange, upRow, delRow, upBtn, delBtn }: 
           onClick={async () => {
             const label = prompt("Button label (e.g. Past Paper)");
             if (!label) return;
-            await upBtn({ data: { row_id: row.id, label, sort_order: row.buttons.length } });
-            onChange();
+            try {
+              await upBtn({ data: { row_id: row.id, label, sort_order: row.buttons.length } });
+              onChange();
+            } catch (e: any) {
+              toast.error(e?.message || "Failed to add button");
+            }
           }}
           className="rounded border border-dashed border-blue-500 px-2 py-1 text-xs text-blue-500 hover:bg-blue-500/10"
         >
@@ -599,21 +639,25 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
 
   async function save() {
     if (!label.trim()) {
-      alert("Label is required");
+      toast.error("Label is required");
       return;
     }
-    await upBtn({
-      data: {
-        id: btn.id,
-        row_id: rowId,
-        label: label.trim(),
-        url: url.trim() || null,
-        storage_path: btn.storage_path || null,
-        sort_order: btn.sort_order,
-      },
-    });
-    setEditing(false);
-    onChange();
+    try {
+      await upBtn({
+        data: {
+          id: btn.id,
+          row_id: rowId,
+          label: label.trim(),
+          url: url.trim() || null,
+          storage_path: btn.storage_path || null,
+          sort_order: btn.sort_order,
+        },
+      });
+      setEditing(false);
+      onChange();
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to save button");
+    }
   }
   async function upload(file: File) {
     const safeLabel = (label.trim() || btn.label || "").trim();
@@ -665,8 +709,12 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
         <button
           onClick={async () => {
             if (confirm("Delete button?")) {
-              await delBtn({ data: { id: btn.id } });
-              onChange();
+              try {
+                await delBtn({ data: { id: btn.id } });
+                onChange();
+              } catch (e: any) {
+                toast.error(e?.message || "Failed to delete button");
+              }
             }
           }}
           className="ml-1 text-red-500"
@@ -748,17 +796,21 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
     const title = prompt("Title");
     if (!title) return;
     const siblings = nodes.filter((n) => n.parent_id === parentId);
-    const r = await upFn({
-      data: {
-        section_id: sectionId,
-        parent_id: parentId,
-        title,
-        content: "",
-        sort_order: siblings.length,
-      },
-    });
-    setSelectedId((r as any).id);
-    refresh();
+    try {
+      const r = await upFn({
+        data: {
+          section_id: sectionId,
+          parent_id: parentId,
+          title,
+          content: "",
+          sort_order: siblings.length,
+        },
+      });
+      setSelectedId((r as any).id);
+      refresh();
+    } catch (e: any) {
+      toast.error(e?.message || "Failed to add node");
+    }
   }
   async function removeNode(id: string) {
     if (!confirm("Delete this and all its children?")) return;
@@ -768,7 +820,7 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
       await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
       await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
-      alert("Delete failed: " + (e?.message || "Unknown error"));
+      toast.error("Delete failed: " + (e?.message || "Unknown error"));
     }
   }
 
