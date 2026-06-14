@@ -8,6 +8,15 @@ import { fetchGDriveContent } from "./gdrive-client";
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
 
+/**
+ * Accept either a bare file ID or any Google Drive/Docs URL containing the
+ * ID after /d/ — e.g. https://drive.google.com/file/d/FILE_ID/view
+ */
+function resolveFileId(input: string): string {
+  const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : input.trim();
+}
+
 function slugify(s: string) {
   return (
     s
@@ -410,7 +419,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
           sort_order: z.number().int().min(0).max(10000).optional(),
           source_url: z.string().max(500).nullable().optional(),
           source_type: z.string().max(50).nullable().optional(),
-          gdrive_file_id: z.string().max(200).nullable().optional(),
+          gdrive_file_id: z.string().max(500).nullable().optional(),
         })
         .parse(i),
   )
@@ -426,7 +435,10 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
     if (data.id) row.id = data.id;
     if (data.source_url !== undefined) row.source_url = data.source_url;
     if (data.source_type !== undefined) row.source_type = data.source_type;
-    if (data.gdrive_file_id !== undefined) row.gdrive_file_id = data.gdrive_file_id;
+    // Resolve full Drive URLs to bare file IDs before persisting
+    if (data.gdrive_file_id !== undefined) {
+      row.gdrive_file_id = data.gdrive_file_id ? resolveFileId(data.gdrive_file_id) : null;
+    }
     const { data: saved, error } = await supabaseAdmin
       .from("note_nodes")
       .upsert(row)

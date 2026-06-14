@@ -16,16 +16,29 @@ async function assertAdmin(supabaseClient: any, userId: string) {
   if (!data) throw new Error("Unauthorized");
 }
 
+/**
+ * Accept either a bare file ID or any Google Drive/Docs URL that contains
+ * the ID in the path segment after /d/.
+ *   https://drive.google.com/file/d/FILE_ID/view
+ *   https://docs.google.com/document/d/FILE_ID/edit
+ *   FILE_ID (bare)
+ */
+function resolveFileId(input: string): string {
+  const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : input.trim();
+}
+
 export const fetchNoteContentFromServer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((i: { gdrive_file_id: string }) =>
-    z.object({ gdrive_file_id: z.string().min(1).max(200) }).parse(i),
+    z.object({ gdrive_file_id: z.string().min(1).max(500) }).parse(i),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
+    const fileId = resolveFileId(data.gdrive_file_id);
     const client = getGDriveClient();
     const response = await client.files.get(
-      { fileId: data.gdrive_file_id, alt: "media" },
+      { fileId, alt: "media" },
       { responseType: "text" },
     );
     return { content: (response.data as string) || "" };
@@ -36,22 +49,23 @@ export const updateNoteContentOnServer = createServerFn({ method: "POST" })
   .inputValidator((i: { gdrive_file_id: string; content: string }) =>
     z
       .object({
-        gdrive_file_id: z.string().min(1).max(200),
+        gdrive_file_id: z.string().min(1).max(500),
         content: z.string().max(2000000),
       })
       .parse(i),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
+    const fileId = resolveFileId(data.gdrive_file_id);
     const client = getGDriveClient();
-    const { Readable } = await import("stream");
-    const body = Readable.from([Buffer.from(data.content, "utf8")]);
+    // Pass content as a Buffer — passing a Readable stream causes
+    // "Missing end boundary in multipart body" with the googleapis client.
     await client.files.update({
-      fileId: data.gdrive_file_id,
+      fileId,
       requestBody: {},
       media: {
         mimeType: "text/plain",
-        body,
+        body: Buffer.from(data.content, "utf8"),
       },
     });
     return { ok: true };
