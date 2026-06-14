@@ -1121,12 +1121,9 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
       toast.dismiss("add-unit-saving");
       toast.success(`"${title}" added!`);
       const newNode = r as any;
-      qc.setQueryData(["admin-section", sectionId], (old: any) => ({
-        ...(old || {}),
-        nodes: [...(old?.nodes || []), newNode],
-      }));
+      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
+      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
       setSelectedId(newNode.id);
-      qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
     } catch (e: any) {
       console.error("[addChild] save failed:", e);
       toast.dismiss("add-unit-saving");
