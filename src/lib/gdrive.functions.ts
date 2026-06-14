@@ -58,14 +58,18 @@ export const updateNoteContentOnServer = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const fileId = resolveFileId(data.gdrive_file_id);
     const client = getGDriveClient();
-    // Pass content as a Buffer — passing a Readable stream causes
-    // "Missing end boundary in multipart body" with the googleapis client.
+    // googleapis' multipart uploader calls .pipe() on media.body, so it must
+    // be a proper Readable stream (Buffers and object-mode streams don't work).
+    // PassThrough has .pipe() and is immediately ended with the full content.
+    const { PassThrough } = await import("stream");
+    const bodyStream = new PassThrough();
+    bodyStream.end(Buffer.from(data.content, "utf8"));
     await client.files.update({
       fileId,
       requestBody: {},
       media: {
         mimeType: "text/plain",
-        body: Buffer.from(data.content, "utf8"),
+        body: bodyStream,
       },
     });
     return { ok: true };
