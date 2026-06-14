@@ -1,7 +1,7 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { f as useNavigate, L as Link } from "../_libs/tanstack__react-router.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
-import { R as Route$b, a as autoGrantAdmin } from "./router--_lUVR2x.mjs";
+import { R as Route$b, a as autoGrantAdmin } from "./router-pSt1V9Wm.mjs";
 import "../_libs/sonner.mjs";
 
 import "../_libs/seroval.mjs";
@@ -29,7 +29,7 @@ import "../_libs/tslib.mjs";
 import "../_libs/supabase__functions-js.mjs";
 import "../_libs/tanstack__query-core.mjs";
 import "../_libs/tanstack__react-query.mjs";
-import "./server-CLXwMKL-.mjs";
+import "./server-CFVwFO8f.mjs";
 import "../_libs/h3-v2.mjs";
 import "../_libs/rou3.mjs";
 import "../_libs/srvx.mjs";
@@ -37,7 +37,7 @@ import "../_libs/srvx.mjs";
 
 
 
-import "./auth-middleware-DYct5iWZ.mjs";
+import "./auth-middleware-BBrLbDPb.mjs";
 import "../_libs/lucide-react.mjs";
 import "../_libs/zod.mjs";
 function AuthPage() {

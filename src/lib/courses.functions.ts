@@ -405,7 +405,10 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
       .upsert(row)
       .select()
       .single();
-    if (error) throw new Error(ERR);
+    if (error) {
+      console.error("[upsertNoteNode] Supabase error:", JSON.stringify(error));
+      throw new Error(`Database error: ${error.message} (code: ${error.code})`);
+    }
     return saved;
   });
 

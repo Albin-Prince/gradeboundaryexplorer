@@ -207,203 +207,203 @@ async function getStartManifest(matchedRoutes) {
 const manifest = {
   "0070ad9c0bb7c09cf177e7ba20703bd920735dbacb21838fcdc70d416ab2bb4b": {
     functionName: "upsertCourse_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "0b6de3899a6722d997f108373103c67018c778950603db3dff0b22884416978a": {
     functionName: "isAdmin_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "0cfd95c1c8f2a63822e1c7fe1f9efe1ab3f5bee7eebf2dbf874eaac368d98e2c": {
     functionName: "autoGrantAdmin_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "13a1379cdb7eff6fd374b93f7f318803d7d6f468a1da00519a01383e8ee63d3f": {
     functionName: "upsertPaperButton_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "16b8a63c1f26ecabcad7bd5c57466607fd220a9326f14789fa18ba299fe6b72c": {
     functionName: "triggerCloudflarePublish_createServerFn_handler",
-    importer: () => import("./gdrive.functions-CZ1r7sAj.mjs")
+    importer: () => import("./gdrive.functions-DjXJ1OFK.mjs")
   },
   "1a6fee1f513c794dff14d5546320ee394efa6fe36108dc1f6353ab3546accbfe": {
     functionName: "listMocks_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "221d5d959433573367f741b510f9248696ff8bb7cac1b8f801b775b706953810": {
     functionName: "syncGoogleDoc_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "2305d4cb465c3749547f1d101d7ebc0c5c1596943b9a09ec84948aa2c95d1393": {
     functionName: "upsertSection_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "27b1c4b97bced710da9b28f4772077bff9c0e5b880f1015efb5aeef7cc00ff14": {
     functionName: "recordVisit_createServerFn_handler",
-    importer: () => import("./analytics.functions-D54kViTZ.mjs")
+    importer: () => import("./analytics.functions-DHc3X419.mjs")
   },
   "30a76f3293eba43737e48935fa9c9a42d7b95b57d32225bf752c42adbddc7f79": {
     functionName: "unsuspendUser_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "34f9fa72d0a0565565ddd9ed8ded62e37f2f939b547ffc7e9df573090a91b117": {
     functionName: "deletePageFile_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "37e9f52955488aecb3b31d15d5353ac51576cb55a5ea4b804be2f16203dea37a": {
     functionName: "deletePage_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "38762218c1fe641662300a018072bfec0896ac29c7a009ff20644dceb111b199": {
     functionName: "listCoursesPublic_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "398a5874789098e47ced66f8e6b8370109c861aefb975c8725f6a6aa92e62ea2": {
     functionName: "deleteCourse_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "4bc88f7c37ff70e956680603814de1f3be525c184250bbf0881600a7058a26c7": {
     functionName: "getCourseAdmin_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "4d38b08949c64e014e98042acdcdd1002696894b89be8c4c68f534cb86b48b76": {
     functionName: "deletePaperRow_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "560fed68d040805a8afff8e39a205ae45ef25fb2ee2e6bd5ac8cfa76f75b6464": {
     functionName: "upsertNoteNode_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "5822760b7be200a2fe9133d650d3ced845f0d9aa3cd7374b43aae3dba36b4745": {
     functionName: "getSectionPublic_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "5dc5da09ce242c18c56db3d407a66bb3c1abde401c58b23e7aa12be74cb1f09a": {
     functionName: "getCoursePublic_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "5f8eacaf319e0a873ef759c0a0abb4d3496c0bbcd41265ad34a76b1945cac701": {
     functionName: "getPagePublic_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "6825df580faeca88f7d9ef3e1218c16ef32fd7ee1ff3bd0b96717bcccd44ccfb": {
     functionName: "deleteUser_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "687935a4d2ceced7610235c2ec48e5b6d75ef8318fea0e58b083e01996824181": {
     functionName: "deletePaperButton_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "7548887570cdc2c4a5c07ce3a9f9d0a37a7945a46c18f48eab5a068e0bede529": {
     functionName: "signFilePath_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "7a1c08c3655eaa9455b41f4b0d4ece192f79e40d312a29ad7c49da4d0cb5c5f8": {
     functionName: "listPagesPublic_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "7c7aebea926d11b77e9b30de610c6f7cfd186c824e84f26ff09bf36a015f7df4": {
     functionName: "revokeAdmin_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "918b18affdd913f49ff18486a27fbc897aa36283cba6a3b2b9464bcffb6e42da": {
     functionName: "updateNoteContentOnServer_createServerFn_handler",
-    importer: () => import("./gdrive.functions-CZ1r7sAj.mjs")
+    importer: () => import("./gdrive.functions-DjXJ1OFK.mjs")
   },
   "926f1955b5009cc18127ccc4680b2dba1cbdf251e3f45451c02f443a1b8fc4eb": {
     functionName: "grantAdmin_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "99df5f878776743f568b0ac7d06d86107c411bd20522a945ca76285552c51f54": {
     functionName: "addPinned_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "9b3571acb7c9623fe10b6a5af8e7a2cce1b78a1da96f2a015ffc0986ce3627cc": {
     functionName: "registerPageFile_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "9ba92437d9273de87802862cf37c2060eb9b67cad62643fb6e3c5dca7fe92dd0": {
     functionName: "upsertPaperRow_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "9e4b8af731464492afe075fec73a5064b9b56e58c45b9bc868ee28f37f15d61c": {
     functionName: "upsertPaperSubgroup_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "9fb589bbf98f15fef27588c2bd931775aa7e1bf53f190ffd6f97724cf54eebd5": {
     functionName: "getSectionAdmin_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "a180123ccadc5dc5cfc039de7cf29405da53c8d780ab24a70881e1c735487d48": {
     functionName: "removePinned_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "a7aae503ee371b1d1efaa99939f4e042853270d17e9ae04d4d4c62449cfa7de3": {
     functionName: "deletePaperSubgroup_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "b685abf6abef7ad304dbb69e343cdf73bbd0976a7f8c7444cec8418a54a7a3cc": {
     functionName: "deletePaperGroup_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "b83dd4735af4aad81155fb0667a891f3d73286f4af5eb23806386fa48bd54dcf": {
     functionName: "fetchNoteContentFromServer_createServerFn_handler",
-    importer: () => import("./gdrive.functions-CZ1r7sAj.mjs")
+    importer: () => import("./gdrive.functions-DjXJ1OFK.mjs")
   },
   "c2bbc09bc3354308d3aea42b4724db75b8bcfc01415551c02a9141a4a5ecea01": {
     functionName: "listPinned_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "c5090e03c35157830dbf4b67c75eab1b61c1146addca9903133d91e05fb3430d": {
     functionName: "reorderPages_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "c8bce056c4058e2437e7cff8c66ed47a718b995c993780b7a569a122494bf466": {
     functionName: "listUsersWithRoles_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "cfc3039b2425572c7d87465a571bc113fd957fc412f5ffb61d2f8a6170474733": {
     functionName: "deleteNoteNode_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "d1e38daa57bd29e0ceac30bd688d76f532934ad9d949e285afda64247b1b5a8a": {
     functionName: "checkSuspended_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "d22eafee403ef344986a9e0e31c562cf8fe75135d365c0f3569b680894d72842": {
     functionName: "upsertPage_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   },
   "d31ca9d5f5c82b6b9190e00bd83a399dad181f07817eab7aa8e020166a4a4133": {
     functionName: "deleteMock_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "d4e7b2a01d72ac2584305d9eb478f1022a675a080fa0e8e0940aa98e956aed7e": {
     functionName: "suspendUser_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "db8429c889ceb90e6657086700b3115588d3cdae3b05d07a10058fb5e9111aa3": {
     functionName: "getDashboardStats_createServerFn_handler",
-    importer: () => import("./analytics.functions-D54kViTZ.mjs")
+    importer: () => import("./analytics.functions-DHc3X419.mjs")
   },
   "ebbffab84e1e1bda3b48c244d7995414bfa24ca5b4742d02c871f55204b3d735": {
     functionName: "deleteSection_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "ee80e9cccea306228603e93ccaed1b271e87884066063040fc503c0fb8bec754": {
     functionName: "isOwner_createServerFn_handler",
-    importer: () => import("./admin-users.functions-CCQo-K1X.mjs")
+    importer: () => import("./admin-users.functions-DvpTj5Dd.mjs")
   },
   "eeb5ee8a12fe1bdd9aa8e6128a7cad8bd2d48c58e8988a9319bf893ac042c81c": {
     functionName: "addMock_createServerFn_handler",
-    importer: () => import("./mocks.functions-Dyv8EHck.mjs")
+    importer: () => import("./mocks.functions-BIIyOgpY.mjs")
   },
   "f0d3dba1feb136de7d7f15c5481cdf9f88844b8b82c7fcf989f7cb4ca2710dd7": {
     functionName: "upsertPaperGroup_createServerFn_handler",
-    importer: () => import("./courses.functions-RRsu1zi5.mjs")
+    importer: () => import("./courses.functions-Ya8JiTwm.mjs")
   },
   "f59aa9eab4864278ecb3544c019675763b0fc7e3d367dc25499f39416bae0910": {
     functionName: "listPagesAdmin_createServerFn_handler",
-    importer: () => import("./pages.functions-BixWwB6d.mjs")
+    importer: () => import("./pages.functions-DEWt31jP.mjs")
   }
 };
 async function getServerFnById(id, access) {
@@ -1643,8 +1643,8 @@ var getBaseManifest = getProdBaseManifest;
 var createEarlyHintsForRequest = createEarlyHintsCollector;
 async function loadEntries() {
   const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-    import("./router--_lUVR2x.mjs").then((n) => n.x),
-    import("./start-DRMxFxr3.mjs"),
+    import("./router-pSt1V9Wm.mjs").then((n) => n.x),
+    import("./start-C1QEPhKp.mjs"),
     import("./empty-plugin-adapters-BFgPZ6_d.mjs")
   ]);
   return {

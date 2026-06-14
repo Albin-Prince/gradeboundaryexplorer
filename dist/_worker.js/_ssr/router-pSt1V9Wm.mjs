@@ -5,8 +5,8 @@ import { S as redirect, m as isRedirect } from "../_libs/tanstack__router-core.m
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { T as Toaster } from "../_libs/sonner.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
-import { c as createServerFn, T as TSS_SERVER_FUNCTION, g as getServerFnById } from "./server-CLXwMKL-.mjs";
-import { r as requireSupabaseAuth } from "./auth-middleware-DYct5iWZ.mjs";
+import { c as createServerFn, T as TSS_SERVER_FUNCTION, g as getServerFnById } from "./server-CFVwFO8f.mjs";
+import { r as requireSupabaseAuth } from "./auth-middleware-BBrLbDPb.mjs";
 import { C as ChevronRight, a as ChevronLeft, H as House, b as ChartColumn, S as Sparkles, B as BookOpen, c as ChartLine, d as ShieldCheck, F as FileText, e as CircleUser, L as LogOut, f as LogIn } from "../_libs/lucide-react.mjs";
 import { o as objectType, s as stringType, e as enumType, n as numberType, a as arrayType, b as booleanType } from "../_libs/zod.mjs";
 import "../_libs/react-dom.mjs";
@@ -644,7 +644,7 @@ const Route$c = createFileRoute("/courses")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$c, "component")
 });
-const $$splitComponentImporter$b = () => import("./auth-DClhbL_l.mjs");
+const $$splitComponentImporter$b = () => import("./auth-YrYQvTEM.mjs");
 const Route$b = createFileRoute("/auth")({
   head: () => ({
     meta: [{
@@ -726,7 +726,7 @@ const Route$9 = createFileRoute("/")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$9, "component")
 });
-const $$splitComponentImporter$8 = () => import("./courses.index-DM73VaNV.mjs");
+const $$splitComponentImporter$8 = () => import("./courses.index-B06C0_Mh.mjs");
 const Route$8 = createFileRoute("/courses/")({
   head: () => ({
     meta: [{
@@ -735,7 +735,7 @@ const Route$8 = createFileRoute("/courses/")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$8, "component")
 });
-const $$splitComponentImporter$7 = () => import("./admin.index-D6pnRGON.mjs");
+const $$splitComponentImporter$7 = () => import("./admin.index-DK2x-C6n.mjs");
 const Route$7 = createFileRoute("/admin/")({
   head: () => ({
     meta: [{
@@ -744,7 +744,7 @@ const Route$7 = createFileRoute("/admin/")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$7, "component")
 });
-const $$splitComponentImporter$6 = () => import("./p._slug-BUv677lD.mjs");
+const $$splitComponentImporter$6 = () => import("./p._slug-B9PH2R_6.mjs");
 const Route$6 = createFileRoute("/p/$slug")({
   head: () => ({
     meta: [{
@@ -757,7 +757,7 @@ const $$splitComponentImporter$5 = () => import("./courses._slug-BFsOu0JM.mjs");
 const Route$5 = createFileRoute("/courses/$slug")({
   component: lazyRouteComponent($$splitComponentImporter$5, "component")
 });
-const $$splitComponentImporter$4 = () => import("./admin.courses-CSxwF395.mjs");
+const $$splitComponentImporter$4 = () => import("./admin.courses-xy2UoNBX.mjs");
 const Route$4 = createFileRoute("/admin/courses")({
   head: () => ({
     meta: [{
@@ -775,7 +775,7 @@ const Route$3 = createFileRoute("/_authenticated/profile")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-const $$splitComponentImporter$2 = () => import("./mocks-DrA-wHzk.mjs");
+const $$splitComponentImporter$2 = () => import("./mocks-C0wubXHX.mjs");
 const Route$2 = createFileRoute("/_authenticated/mocks")({
   head: () => ({
     meta: [{
@@ -784,7 +784,7 @@ const Route$2 = createFileRoute("/_authenticated/mocks")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-const $$splitComponentImporter$1 = () => import("./courses._slug.index-NxtXxE2g.mjs");
+const $$splitComponentImporter$1 = () => import("./courses._slug.index-CQVZxA8U.mjs");
 const Route$1 = createFileRoute("/courses/$slug/")({
   head: () => ({
     meta: [{
@@ -793,7 +793,7 @@ const Route$1 = createFileRoute("/courses/$slug/")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-const $$splitComponentImporter = () => import("./courses._slug._section-CM-i5fOY.mjs");
+const $$splitComponentImporter = () => import("./courses._slug._section-Ddtrb56L.mjs");
 const Route = createFileRoute("/courses/$slug/$section")({
   head: () => ({
     meta: [{

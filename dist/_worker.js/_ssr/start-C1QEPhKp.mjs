@@ -1,4 +1,4 @@
-import { a as createMiddleware } from "./server-CLXwMKL-.mjs";
+import { a as createMiddleware } from "./server-CFVwFO8f.mjs";
 import { r as renderErrorPage } from "./index.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
 

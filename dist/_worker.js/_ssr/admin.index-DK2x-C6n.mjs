@@ -1,7 +1,7 @@
 import { r as reactExports, j as jsxRuntimeExports } from "../_libs/react.mjs";
 import { f as useNavigate, L as Link } from "../_libs/tanstack__react-router.mjs";
 import { a as useQueryClient, u as useQuery } from "../_libs/tanstack__react-query.mjs";
-import { u as useServerFn, i as isAdmin, l as listPagesAdmin, b as upsertPage, d as deletePage, r as registerPageFile, c as deletePageFile, g as getDashboardStats, e as isOwner, f as listUsersWithRoles, h as grantAdmin, j as revokeAdmin, s as suspendUser, k as unsuspendUser, m as deleteUser, n as reorderPages } from "./router--_lUVR2x.mjs";
+import { u as useServerFn, i as isAdmin, l as listPagesAdmin, b as upsertPage, d as deletePage, r as registerPageFile, c as deletePageFile, g as getDashboardStats, e as isOwner, f as listUsersWithRoles, h as grantAdmin, j as revokeAdmin, s as suspendUser, k as unsuspendUser, m as deleteUser, n as reorderPages } from "./router-pSt1V9Wm.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
 import { T as ThemeToggle } from "./ThemeToggle-BwG6SoVo.mjs";
 import "../_libs/sonner.mjs";
@@ -18,7 +18,7 @@ import "../_libs/seroval-plugins.mjs";
 import "../_libs/react-dom.mjs";
 import "../_libs/isbot.mjs";
 import "../_libs/tanstack__query-core.mjs";
-import "./server-CLXwMKL-.mjs";
+import "./server-CFVwFO8f.mjs";
 import "../_libs/h3-v2.mjs";
 import "../_libs/unenv.mjs";
 
@@ -30,7 +30,7 @@ import "../_libs/srvx.mjs";
 
 
 
-import "./auth-middleware-DYct5iWZ.mjs";
+import "./auth-middleware-BBrLbDPb.mjs";
 import "../_libs/supabase__supabase-js.mjs";
 import "../_libs/supabase__postgrest-js.mjs";
 import "../_libs/supabase__realtime-js.mjs";

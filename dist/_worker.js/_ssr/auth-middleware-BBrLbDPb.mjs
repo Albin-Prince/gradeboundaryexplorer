@@ -1,5 +1,5 @@
 import process from "node:process";
-import { a as createMiddleware, b as getRequest } from "./server-CLXwMKL-.mjs";
+import { a as createMiddleware, b as getRequest } from "./server-CFVwFO8f.mjs";
 import { c as createClient } from "../_libs/supabase__supabase-js.mjs";
 function getCookieValue(request, name) {
   const cookie = request.headers.get("cookie");

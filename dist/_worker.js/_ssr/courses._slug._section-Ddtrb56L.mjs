@@ -1,8 +1,8 @@
 import { j as jsxRuntimeExports, r as reactExports } from "../_libs/react.mjs";
 import { L as Link } from "../_libs/tanstack__react-router.mjs";
-import { w as Route, u as useServerFn } from "./router--_lUVR2x.mjs";
+import { w as Route, u as useServerFn } from "./router-pSt1V9Wm.mjs";
 import { u as useQuery } from "../_libs/tanstack__react-query.mjs";
-import { r as getSectionPublic } from "./courses.functions-CyqipOcw.mjs";
+import { r as getSectionPublic } from "./courses.functions-CRTmVWeS.mjs";
 import "../_libs/sonner.mjs";
 
 import "../_libs/seroval.mjs";
@@ -31,7 +31,7 @@ import "../_libs/iceberg-js.mjs";
 import "../_libs/supabase__auth-js.mjs";
 import "../_libs/tslib.mjs";
 import "../_libs/supabase__functions-js.mjs";
-import "./server-CLXwMKL-.mjs";
+import "./server-CFVwFO8f.mjs";
 import "../_libs/h3-v2.mjs";
 import "../_libs/rou3.mjs";
 import "../_libs/srvx.mjs";
@@ -39,7 +39,7 @@ import "../_libs/srvx.mjs";
 
 
 
-import "./auth-middleware-DYct5iWZ.mjs";
+import "./auth-middleware-BBrLbDPb.mjs";
 import "../_libs/zod.mjs";
 function PapersView({ groups }) {
   if (!groups || groups.length === 0)

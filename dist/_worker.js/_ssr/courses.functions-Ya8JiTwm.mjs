@@ -1,6 +1,6 @@
-import { c as createServerRpc } from "./createServerRpc-CT_jAgzC.mjs";
-import { c as createServerFn } from "./server-CLXwMKL-.mjs";
-import { r as requireSupabaseAuth } from "./auth-middleware-DYct5iWZ.mjs";
+import { c as createServerRpc } from "./createServerRpc-CJG4wGYs.mjs";
+import { c as createServerFn } from "./server-CFVwFO8f.mjs";
+import { r as requireSupabaseAuth } from "./auth-middleware-BBrLbDPb.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
 import { supabaseAdmin } from "./client.server-D5ro3rAQ.mjs";
 import { f as fetchGDriveContent } from "./gdrive-client-4CWa5pev.mjs";
@@ -539,7 +539,10 @@ const upsertNoteNode = createServerFn({
     data: saved,
     error
   } = await supabaseAdmin.from("note_nodes").upsert(row).select().single();
-  if (error) throw new Error(ERR);
+  if (error) {
+    console.error("[upsertNoteNode] Supabase error:", JSON.stringify(error));
+    throw new Error(`Database error: ${error.message} (code: ${error.code})`);
+  }
   return saved;
 });
 const deleteNoteNode_createServerFn_handler = createServerRpc({

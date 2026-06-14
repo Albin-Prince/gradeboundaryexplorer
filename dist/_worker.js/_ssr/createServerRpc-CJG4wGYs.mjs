@@ -1,4 +1,4 @@
-import { T as TSS_SERVER_FUNCTION } from "./server-CLXwMKL-.mjs";
+import { T as TSS_SERVER_FUNCTION } from "./server-CFVwFO8f.mjs";
 var createServerRpc = (serverFnMeta, splitImportFn) => {
   const url = "/_serverFn/" + serverFnMeta.id;
   return Object.assign(splitImportFn, {

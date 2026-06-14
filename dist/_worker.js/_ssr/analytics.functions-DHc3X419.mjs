@@ -1,6 +1,6 @@
-import { c as createServerRpc } from "./createServerRpc-CT_jAgzC.mjs";
-import { c as createServerFn } from "./server-CLXwMKL-.mjs";
-import { r as requireSupabaseAuth } from "./auth-middleware-DYct5iWZ.mjs";
+import { c as createServerRpc } from "./createServerRpc-CJG4wGYs.mjs";
+import { c as createServerFn } from "./server-CFVwFO8f.mjs";
+import { r as requireSupabaseAuth } from "./auth-middleware-BBrLbDPb.mjs";
 import { s as supabase } from "./client-CO-Vn1ZS.mjs";
 
 import "../_libs/seroval.mjs";
@@ -53,7 +53,7 @@ const recordVisit = createServerFn({
   try {
     const {
       getRequest
-    } = await import("./server-CvVHXoEt.mjs");
+    } = await import("./server-14jPqWil.mjs");
     const req = getRequest();
     const authHeader = req?.headers?.get("authorization");
     if (authHeader?.startsWith("Bearer ")) {
