@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { getGDriveClient } from "./gdrive-client";
+import { getGDriveClient, getGDriveAccessToken } from "./gdrive-client";
 
 const ERR = "Operation failed. Please try again.";
 
@@ -57,21 +57,26 @@ export const updateNoteContentOnServer = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const fileId = resolveFileId(data.gdrive_file_id);
-    const client = getGDriveClient();
-    // googleapis' multipart uploader calls .pipe() on media.body, so it must
-    // be a proper Readable stream (Buffers and object-mode streams don't work).
-    // PassThrough has .pipe() and is immediately ended with the full content.
-    const { PassThrough } = await import("stream");
-    const bodyStream = new PassThrough();
-    bodyStream.end(Buffer.from(data.content, "utf8"));
-    await client.files.update({
-      fileId,
-      requestBody: {},
-      media: {
-        mimeType: "text/plain",
-        body: bodyStream,
+    // Use the Drive REST API directly with fetch instead of the googleapis
+    // client — the googleapis multipart stream uploader is unreliable in this
+    // SSR runtime and produces "Missing end boundary" / "pipe is not a function"
+    // errors regardless of stream type used.
+    const token = await getGDriveAccessToken();
+    const res = await fetch(
+      `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media`,
+      {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "text/plain; charset=utf-8",
+        },
+        body: data.content,
       },
-    });
+    );
+    if (!res.ok) {
+      const msg = await res.text().catch(() => res.statusText);
+      throw new Error(`Drive upload failed (${res.status}): ${msg}`);
+    }
     return { ok: true };
   });
 
