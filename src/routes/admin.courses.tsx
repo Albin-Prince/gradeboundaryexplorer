@@ -1337,8 +1337,9 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         gdrive_file_id: currentGdriveId || null,
       });
       setStatus("saved");
-    } catch {
+    } catch (e: any) {
       setStatus("dirty");
+      toast.error("Save failed: " + (e?.message || "Unknown error"), { duration: 8000 });
     } finally {
       setSaving(false);
     }

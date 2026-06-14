@@ -17,6 +17,7 @@ import { UserMenu } from "@/components/UserMenu";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -147,6 +148,27 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
+
+  // Sync the Supabase access token into a cookie so server functions
+  // (which can't read localStorage) can authenticate the request.
+  useEffect(() => {
+    function writeTokenCookie(token: string | null) {
+      if (token) {
+        document.cookie = `sb-auth-token=${encodeURIComponent(token)}; path=/; SameSite=Lax`;
+      } else {
+        document.cookie = "sb-auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+      }
+    }
+    // Sync immediately from current session
+    supabase.auth.getSession().then(({ data }) => {
+      writeTokenCookie(data.session?.access_token ?? null);
+    });
+    // Keep in sync on every auth change (login, logout, token refresh)
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      writeTokenCookie(session?.access_token ?? null);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   // Chromeless pages (own layout): admin + auth
   const chromeless = pathname === "/auth" || pathname.startsWith("/admin");
