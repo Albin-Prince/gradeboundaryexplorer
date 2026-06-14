@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { fetchGDriveContent } from "./gdrive-client";
+import { fetchGDriveContent, exportGoogleDocAsHtml } from "./gdrive-client";
 
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -149,17 +149,28 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     } else {
       const { data: nodes } = await supabase
         .from("note_nodes")
-        .select("id, parent_id, title, content, sort_order, gdrive_file_id")
+        .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_type, source_url")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
-      // For nodes linked to Google Drive, fetch live content at render time
+      // For nodes linked to Google Drive or Google Docs, fetch live content at render time
       const enriched = await Promise.all(
         (nodes || []).map(async (node: any) => {
-          if (node.gdrive_file_id) {
+          if (node.source_type === "google_doc" && node.source_url) {
+            const docId = extractGoogleDocId(node.source_url);
+            if (docId) {
+              try {
+                const html = await exportGoogleDocAsHtml(docId);
+                node.content = cleanGoogleDocHtml(html);
+              } catch (e: any) {
+                console.error(`[getSectionPublic] GDoc export failed for node ${node.id}:`, e?.message || e);
+                node.content = `<p class="text-red-500">Could not load live Google Doc content. <a href="${node.source_url}" target="_blank" rel="noopener noreferrer">View in Google Docs</a></p>`;
+              }
+            }
+          } else if (node.gdrive_file_id) {
             try {
               node.content = await fetchGDriveContent(node.gdrive_file_id);
-            } catch (e) {
-              console.error(`[getSectionPublic] GDrive fetch failed for node ${node.id}:`, e);
+            } catch (e: any) {
+              console.error(`[getSectionPublic] GDrive fetch failed for node ${node.id}:`, e?.message || e);
             }
           }
           return node;

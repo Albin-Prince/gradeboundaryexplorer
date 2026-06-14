@@ -36,3 +36,12 @@ export async function fetchGDriveContent(gdriveFileId: string): Promise<string> 
   );
   return (response.data as string) || "";
 }
+
+export async function exportGoogleDocAsHtml(docId: string): Promise<string> {
+  const client = getGDriveClient();
+  const response = await client.files.export(
+    { fileId: docId, mimeType: "text/html" },
+    { responseType: "text" },
+  );
+  return (response.data as string) || "";
+}
