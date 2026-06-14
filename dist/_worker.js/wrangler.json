@@ -1,0 +1,9 @@
+{
+  "compatibility_date": "2026-06-11",
+  "name": "gradeboundaryexplorer",
+  "pages_build_output_dir": "..",
+  "vars": {},
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}

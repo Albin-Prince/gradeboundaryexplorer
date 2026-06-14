@@ -8,12 +8,10 @@ const ERR_GENERIC = "Operation failed. Please try again.";
 // Public: record a page visit. user_id is derived server-side from the
 // authenticated session if a bearer token is attached; never trusted from the client body.
 export const recordVisit = createServerFn({ method: "POST" })
-  .inputValidator((input: { path: string }) =>
-    z
-      .object({
-        path: z.string().min(1).max(500),
-      })
-      .parse(input),
+  .validator(
+    z.object({
+      path: z.string().min(1).max(500),
+    }),
   )
   .handler(async ({ data }) => {
     let userId: string | null = null;

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/admin.courses-DmeyzvQm.js",
+    "/assets/admin.index-DkpMykck.js",
+    "/assets/auth-Cmh561iD.js",
+    "/assets/chevron-down-BOHJ8oZt.js",
+    "/assets/courses-CIQkYepF.js",
+    "/assets/courses._slug-Dy7v9kCM.js",
+    "/assets/courses._slug._section-DTt3iGLb.js",
+    "/assets/courses._slug.index-DUpvotw7.js",
+    "/assets/courses.functions-B3LmNfvW.js",
+    "/assets/courses.index-CARrBI5y.js",
+    "/assets/explorer-uzCu5awP.js",
+    "/assets/generateCategoricalChart-CLlpM27c.js",
+    "/assets/grade-utils-ayQzOOT-.js",
+    "/assets/index-BFT6tZI9.js",
+    "/assets/index-C7yKKq-w.js",
+    "/assets/index-D3sgd9eT.js",
+    "/assets/LineChart-DgwBWq8m.js",
+    "/assets/mocks--a8L9Sxu.js",
+    "/assets/notebook-pen-iTn4iBwW.js",
+    "/assets/p._slug-BaLepMTf.js",
+    "/assets/predictor-CODmz6fI.js",
+    "/assets/profile-BBaqUrCb.js",
+    "/assets/route-KRshNhh_.js",
+    "/assets/styles-Cect6_x1.css",
+    "/assets/ThemeToggle-TQPRKrzf.js"
+  ]
+}

@@ -86,32 +86,21 @@ const FooterColumnSchema = z
 
 export const upsertPage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (input: {
-      id?: string;
-      title: string;
-      text?: string;
-      slug?: string;
-      placement?: "sidebar" | "footer";
-      footer_column?: string | null;
-      sort_order?: number;
-    }) =>
-      z
-        .object({
-          id: z.string().uuid().optional(),
-          title: z.string().min(1).max(200),
-          text: z.string().max(20000).optional().default(""),
-          slug: z
-            .string()
-            .min(1)
-            .max(80)
-            .regex(/^[a-z0-9-]+$/)
-            .optional(),
-          placement: PlacementSchema.optional(),
-          footer_column: FooterColumnSchema,
-          sort_order: z.number().int().min(0).max(10000).optional(),
-        })
-        .parse(input),
+  .validator(
+    z.object({
+      id: z.string().uuid().optional(),
+      title: z.string().min(1).max(200),
+      text: z.string().max(20000).optional().default(""),
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/)
+        .optional(),
+      placement: PlacementSchema.optional(),
+      footer_column: FooterColumnSchema,
+      sort_order: z.number().int().min(0).max(10000).optional(),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -139,29 +128,19 @@ export const upsertPage = createServerFn({ method: "POST" })
 
 export const reorderPages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (input: {
-      items: Array<{
-        id: string;
-        placement: "sidebar" | "footer";
-        footer_column: string | null;
-        sort_order: number;
-      }>;
-    }) =>
-      z
-        .object({
-          items: z
-            .array(
-              z.object({
-                id: z.string().uuid(),
-                placement: PlacementSchema,
-                footer_column: z.string().max(50).nullable(),
-                sort_order: z.number().int().min(0).max(10000),
-              }),
-            )
-            .max(500),
-        })
-        .parse(input),
+  .validator(
+    z.object({
+      items: z
+        .array(
+          z.object({
+            id: z.string().uuid(),
+            placement: PlacementSchema,
+            footer_column: z.string().max(50).nullable(),
+            sort_order: z.number().int().min(0).max(10000),
+          }),
+        )
+        .max(500),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -185,7 +164,7 @@ export const reorderPages = createServerFn({ method: "POST" })
 
 export const deletePage = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("pages").delete().eq("id", data.id);
@@ -198,23 +177,14 @@ export const deletePage = createServerFn({ method: "POST" })
 
 export const registerPageFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (input: {
-      page_id: string;
-      name: string;
-      mime: string;
-      storage_path: string;
-      is_image: boolean;
-    }) =>
-      z
-        .object({
-          page_id: z.string().uuid(),
-          name: z.string().min(1).max(255),
-          mime: z.string().min(1).max(100),
-          storage_path: z.string().min(1).max(500),
-          is_image: z.boolean(),
-        })
-        .parse(input),
+  .validator(
+    z.object({
+      page_id: z.string().uuid(),
+      name: z.string().min(1).max(255),
+      mime: z.string().min(1).max(100),
+      storage_path: z.string().min(1).max(500),
+      is_image: z.boolean(),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -232,7 +202,7 @@ export const registerPageFile = createServerFn({ method: "POST" })
 
 export const deletePageFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { id: string }) => z.object({ id: z.string().uuid() }).parse(input))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await context.supabase.from("page_files").delete().eq("id", data.id);
@@ -259,16 +229,14 @@ export const listPagesPublic = createServerFn({ method: "GET" }).handler(async (
 });
 
 export const getPagePublic = createServerFn({ method: "POST" })
-  .inputValidator((input: { slug: string }) =>
-    z
-      .object({
-        slug: z
-          .string()
-          .min(1)
-          .max(80)
-          .regex(/^[a-z0-9-]+$/),
-      })
-      .parse(input),
+  .validator(
+    z.object({
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/),
+    }),
   )
   .handler(async ({ data }) => {
     const { data: page, error } = await supabase

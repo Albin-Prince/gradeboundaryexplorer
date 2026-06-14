@@ -60,16 +60,14 @@ export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async
 });
 
 export const getCoursePublic = createServerFn({ method: "POST" })
-  .inputValidator((i: { slug: string }) =>
-    z
-      .object({
-        slug: z
-          .string()
-          .min(1)
-          .max(80)
-          .regex(/^[a-z0-9-]+$/),
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/),
+    }),
   )
   .handler(async ({ data }) => {
     const { data: c, error } = await supabase
@@ -88,21 +86,19 @@ export const getCoursePublic = createServerFn({ method: "POST" })
   });
 
 export const getSectionPublic = createServerFn({ method: "POST" })
-  .inputValidator((i: { courseSlug: string; sectionSlug: string }) =>
-    z
-      .object({
-        courseSlug: z
-          .string()
-          .min(1)
-          .max(80)
-          .regex(/^[a-z0-9-]+$/),
-        sectionSlug: z
-          .string()
-          .min(1)
-          .max(80)
-          .regex(/^[a-z0-9-]+$/),
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      courseSlug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/),
+      sectionSlug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/),
+    }),
   )
   .handler(async ({ data }) => {
     const { data: course, error: ec } = await supabase
@@ -177,23 +173,20 @@ export const getSectionPublic = createServerFn({ method: "POST" })
 
 export const upsertCourse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (i: { id?: string; title: string; exam_board?: string; qualification?: string; slug?: string; sort_order?: number }) =>
-      z
-        .object({
-          id: z.string().uuid().optional(),
-          title: z.string().min(1).max(200),
-          exam_board: z.string().max(100).optional().default(""),
-          qualification: z.enum(["GCSE", "A-Level", "Other"]).optional().default("GCSE"),
-          slug: z
-            .string()
-            .min(1)
-            .max(80)
-            .regex(/^[a-z0-9-]+$/)
-            .optional(),
-          sort_order: z.number().int().min(0).max(10000).optional(),
-        })
-        .parse(i),
+  .validator(
+    z.object({
+      id: z.string().uuid().optional(),
+      title: z.string().min(1).max(200),
+      exam_board: z.string().max(100).optional().default(""),
+      qualification: z.enum(["GCSE", "A-Level", "Other"]).optional().default("GCSE"),
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/)
+        .optional(),
+      sort_order: z.number().int().min(0).max(10000).optional(),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -217,7 +210,7 @@ export const upsertCourse = createServerFn({ method: "POST" })
 
 export const deleteCourse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await supabaseAdmin.from("courses").delete().eq("id", data.id);
@@ -227,32 +220,21 @@ export const deleteCourse = createServerFn({ method: "POST" })
 
 export const upsertSection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (i: {
-      id?: string;
-      course_id: string;
-      title: string;
-      kind: "papers" | "notes";
-      slug?: string;
-      sort_order?: number;
-      classification?: string;
-    }) =>
-      z
-        .object({
-          id: z.string().uuid().optional(),
-          course_id: z.string().uuid(),
-          title: z.string().min(1).max(200),
-          kind: z.enum(["papers", "notes"]),
-          slug: z
-            .string()
-            .min(1)
-            .max(80)
-            .regex(/^[a-z0-9-]+$/)
-            .optional(),
-          sort_order: z.number().int().min(0).max(10000).optional(),
-          classification: z.string().max(100).optional().default(""),
-        })
-        .parse(i),
+  .validator(
+    z.object({
+      id: z.string().uuid().optional(),
+      course_id: z.string().uuid(),
+      title: z.string().min(1).max(200),
+      kind: z.enum(["papers", "notes"]),
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/)
+        .optional(),
+      sort_order: z.number().int().min(0).max(10000).optional(),
+      classification: z.string().max(100).optional().default(""),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -276,7 +258,7 @@ export const upsertSection = createServerFn({ method: "POST" })
 
 export const deleteSection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await supabaseAdmin.from("course_sections").delete().eq("id", data.id);
@@ -299,21 +281,19 @@ async function adminUpsert(context: any, table: string, row: any) {
 
 export const upsertPaperGroup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: any) =>
-    z
-      .object({
-        id: uuid.optional(),
-        section_id: uuid,
-        title: titleStr,
-        sort_order: order,
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      id: uuid.optional(),
+      section_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_groups", data));
 
 export const deletePaperGroup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .validator(z.object({ id: uuid }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await supabaseAdmin.from("paper_groups").delete().eq("id", data.id);
@@ -323,21 +303,19 @@ export const deletePaperGroup = createServerFn({ method: "POST" })
 
 export const upsertPaperSubgroup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: any) =>
-    z
-      .object({
-        id: uuid.optional(),
-        group_id: uuid,
-        title: titleStr,
-        sort_order: order,
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      id: uuid.optional(),
+      group_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_subgroups", data));
 
   export const deletePaperSubgroup = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .validator(z.object({ id: uuid }))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
   const { error } = await supabaseAdmin.from("paper_subgroups").delete().eq("id", data.id);
@@ -347,21 +325,19 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
 
   export const upsertPaperRow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: any) =>
-    z
-      .object({
-        id: uuid.optional(),
-        subgroup_id: uuid,
-        title: titleStr,
-        sort_order: order,
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      id: uuid.optional(),
+      subgroup_id: uuid,
+      title: titleStr,
+      sort_order: order,
+    }),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_rows", data));
 
   export const deletePaperRow = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .validator(z.object({ id: uuid }))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
   const { error } = await supabaseAdmin.from("paper_rows").delete().eq("id", data.id);
@@ -371,23 +347,21 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
 
   export const upsertPaperButton = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: any) =>
-    z
-      .object({
-        id: uuid.optional(),
-        row_id: uuid,
-        label: z.string().min(1).max(100),
-        url: z.string().url().max(2000).nullable().optional(),
-        storage_path: z.string().max(500).nullable().optional(),
-        sort_order: order,
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      id: uuid.optional(),
+      row_id: uuid,
+      label: z.string().min(1).max(100),
+      url: z.string().url().max(2000).nullable().optional(),
+      storage_path: z.string().max(500).nullable().optional(),
+      sort_order: order,
+    }),
   )
   .handler(({ context, data }) => adminUpsert(context, "paper_buttons", data));
 
   export const deletePaperButton = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .validator(z.object({ id: uuid }))
   .handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);
   const { error } = await supabaseAdmin.from("paper_buttons").delete().eq("id", data.id);
@@ -397,31 +371,18 @@ export const upsertPaperSubgroup = createServerFn({ method: "POST" })
 
 export const upsertNoteNode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (i: {
-      id?: string;
-      section_id: string;
-      parent_id?: string | null;
-      title: string;
-      content?: string;
-      sort_order?: number;
-      source_url?: string | null;
-      source_type?: string | null;
-      gdrive_file_id?: string | null;
-    }) =>
-      z
-        .object({
-          id: z.string().uuid().optional(),
-          section_id: z.string().uuid(),
-          parent_id: z.string().uuid().nullable().optional(),
-          title: z.string().min(1).max(200),
-          content: z.string().max(200000).optional().default(""),
-          sort_order: z.number().int().min(0).max(10000).optional(),
-          source_url: z.string().max(500).nullable().optional(),
-          source_type: z.string().max(50).nullable().optional(),
-          gdrive_file_id: z.string().max(500).nullable().optional(),
-        })
-        .parse(i),
+  .validator(
+    z.object({
+      id: z.string().uuid().optional(),
+      section_id: z.string().uuid(),
+      parent_id: z.string().uuid().nullable().optional(),
+      title: z.string().min(1).max(200),
+      content: z.string().max(200000).optional().default(""),
+      sort_order: z.number().int().min(0).max(10000).optional(),
+      source_url: z.string().max(500).nullable().optional(),
+      source_type: z.string().max(50).nullable().optional(),
+      gdrive_file_id: z.string().max(500).nullable().optional(),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -450,7 +411,7 @@ export const upsertNoteNode = createServerFn({ method: "POST" })
 
 export const deleteNoteNode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: uuid }).parse(i))
+  .validator(z.object({ id: uuid }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { error } = await supabaseAdmin.from("note_nodes").delete().eq("id", data.id);
@@ -461,8 +422,11 @@ export const deleteNoteNode = createServerFn({ method: "POST" })
 // Sync Google Doc content into a note node
 export const syncGoogleDoc = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string; source_url: string }) =>
-    z.object({ id: z.string().uuid(), source_url: z.string().url().startsWith("https://docs.google.com/document/") }).parse(i),
+  .validator(
+    z.object({
+      id: z.string().uuid(),
+      source_url: z.string().url().startsWith("https://docs.google.com/document/"),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
@@ -553,7 +517,7 @@ function cleanGoogleDocHtml(raw: string): string {
 // Admin lists everything for a course
 export const getCourseAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: c, error } = await supabaseAdmin
@@ -572,7 +536,7 @@ export const getCourseAdmin = createServerFn({ method: "POST" })
 
 export const getSectionAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { id: string }) => z.object({ id: z.string().uuid() }).parse(i))
+  .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: section, error } = await supabaseAdmin
@@ -623,7 +587,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
 
 export const signFilePath = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { path: string }) => z.object({ path: z.string().min(1).max(500) }).parse(i))
+  .validator(z.object({ path: z.string().min(1).max(500) }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const { data: signed } = await context.supabase.storage

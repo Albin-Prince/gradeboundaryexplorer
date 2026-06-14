@@ -82,9 +82,7 @@ export const listUsersWithRoles = createServerFn({ method: "GET" })
 
 export const grantAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) =>
-    z.object({ userId: z.string().uuid() }).parse(input),
-  )
+  .validator(z.object({ userId: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -100,10 +98,8 @@ export const grantAdmin = createServerFn({ method: "POST" })
 
 export const suspendUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string; durationHours: number }) =>
-    z
-      .object({ userId: z.string().uuid(), durationHours: z.number().min(1).max(87600) })
-      .parse(input),
+  .validator(
+    z.object({ userId: z.string().uuid(), durationHours: z.number().min(1).max(87600) }),
   )
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
@@ -122,9 +118,7 @@ export const suspendUser = createServerFn({ method: "POST" })
 
 export const unsuspendUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) =>
-    z.object({ userId: z.string().uuid() }).parse(input),
-  )
+  .validator(z.object({ userId: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -141,9 +135,7 @@ export const unsuspendUser = createServerFn({ method: "POST" })
 
 export const deleteUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) =>
-    z.object({ userId: z.string().uuid() }).parse(input),
-  )
+  .validator(z.object({ userId: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -208,9 +200,7 @@ export const autoGrantAdmin = createServerFn({ method: "POST" })
 
 export const revokeAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input: { userId: string }) =>
-    z.object({ userId: z.string().uuid() }).parse(input),
-  )
+  .validator(z.object({ userId: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

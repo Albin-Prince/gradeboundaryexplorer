@@ -30,9 +30,7 @@ function resolveFileId(input: string): string {
 
 export const fetchNoteContentFromServer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { gdrive_file_id: string }) =>
-    z.object({ gdrive_file_id: z.string().min(1).max(500) }).parse(i),
-  )
+  .validator(z.object({ gdrive_file_id: z.string().min(1).max(500) }))
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
     const fileId = resolveFileId(data.gdrive_file_id);
@@ -46,13 +44,11 @@ export const fetchNoteContentFromServer = createServerFn({ method: "POST" })
 
 export const updateNoteContentOnServer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((i: { gdrive_file_id: string; content: string }) =>
-    z
-      .object({
-        gdrive_file_id: z.string().min(1).max(500),
-        content: z.string().max(2000000),
-      })
-      .parse(i),
+  .validator(
+    z.object({
+      gdrive_file_id: z.string().min(1).max(500),
+      content: z.string().max(2000000),
+    }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
