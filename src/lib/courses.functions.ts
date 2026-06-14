@@ -3,7 +3,8 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { fetchGDriveContent, exportGoogleDocAsHtml } from "./gdrive-client";
+import { fetchGDriveContent } from "./gdrive-client";
+import { extractGoogleDocId, cleanGoogleDocHtml } from "./gdoc-utils";
 
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -152,31 +153,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
         .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_type, source_url")
         .eq("section_id", section.id)
         .order("sort_order", { ascending: true });
-      // For nodes linked to Google Drive or Google Docs, fetch live content at render time
-      const enriched = await Promise.all(
-        (nodes || []).map(async (node: any) => {
-          if (node.source_type === "google_doc" && node.source_url) {
-            const docId = extractGoogleDocId(node.source_url);
-            if (docId) {
-              try {
-                const html = await exportGoogleDocAsHtml(docId);
-                node.content = cleanGoogleDocHtml(html);
-              } catch (e: any) {
-                console.error(`[getSectionPublic] GDoc export failed for node ${node.id}:`, e?.message || e);
-                node.content = `<p class="text-red-500">Could not load live Google Doc content. <a href="${node.source_url}" target="_blank" rel="noopener noreferrer">View in Google Docs</a></p>`;
-              }
-            }
-          } else if (node.gdrive_file_id) {
-            try {
-              node.content = await fetchGDriveContent(node.gdrive_file_id);
-            } catch (e: any) {
-              console.error(`[getSectionPublic] GDrive fetch failed for node ${node.id}:`, e?.message || e);
-            }
-          }
-          return node;
-        }),
-      );
-      return { course, section, nodes: enriched };
+      return { course, section, nodes: nodes || [] };
     }
   });
 
@@ -472,61 +449,6 @@ export const syncGoogleDoc = createServerFn({ method: "POST" })
     if (error) throw new Error(ERR);
     return updated;
   });
-
-function extractGoogleDocId(url: string): string | null {
-  // Handles:
-  // https://docs.google.com/document/d/DOC_ID/edit
-  // https://docs.google.com/document/d/DOC_ID/edit?usp=sharing
-  // https://docs.google.com/document/d/DOC_ID/preview
-  // https://docs.google.com/document/d/DOC_ID/view
-  const match = url.match(/\/document\/d\/([a-zA-Z0-9_-]+)/);
-  return match ? match[1] : null;
-}
-
-function cleanGoogleDocHtml(raw: string): string {
-  // Remove Google Doc head, meta tags, and script/style tags
-  let html = raw;
-
-  // Remove <head> content entirely
-  html = html.replace(/<head>.*?<\/head>/s, "");
-
-  // Remove script tags
-  html = html.replace(/<script[^>]*>.*?<\/script>/gs, "");
-
-  // Remove style tags
-  html = html.replace(/<style[^>]*>.*?<\/style>/gs, "");
-
-  // Remove conditional comments for IE
-  html = html.replace(/<!--\[if.*?\[endif\]-->/gs, "");
-
-  // Remove class="cN" (Google Doc internal numbering classes)
-  html = html.replace(/\s*class="c\d+"/g, "");
-
-  // Remove id attributes that are Google Doc internal (start with id. or h.)
-  html = html.replace(/\s*id="id\.[^"]*"/g, "");
-  html = html.replace(/\s*id="h\.[^"]*"/g, "");
-
-  // Keep ALL inline styles from Google Docs intact — the user's formatting
-  // (font-size, color, background-color, line-height, margin, padding, etc.)
-  // is authored in the doc and should be preserved exactly.
-  // Only remove empty style attributes so the HTML stays clean.
-  html = html.replace(/\s*style="\s*"/g, "");
-
-  // Remove empty class attributes
-  html = html.replace(/\s*class="\s*"/g, "");
-
-  // Unwrap <body> to just its content
-  const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/);
-  if (bodyMatch) html = bodyMatch[1].trim();
-
-  // Remove <hr> that Google Docs adds at top
-  html = html.replace(/<hr[^>]*>/g, "");
-
-  // Trim extra whitespace
-  html = html.replace(/\n\s*\n/g, "\n");
-
-  return html;
-}
 
 // Admin lists everything for a course
 export const getCourseAdmin = createServerFn({ method: "POST" })

@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Circle, CheckCircle2 } from "lucide-react";
+import { fetchGDocContent } from "@/lib/gdoc-client";
 
 type Node = {
   id: string;
@@ -7,6 +8,8 @@ type Node = {
   title: string;
   content: string;
   sort_order: number;
+  source_type?: string | null;
+  source_url?: string | null;
 };
 
 function buildTree(nodes: Node[]) {
@@ -25,8 +28,8 @@ function buildTree(nodes: Node[]) {
   return roots;
 }
 
-export function NotesView({ nodes }: { nodes: Node[] }) {
-  const tree = useMemo(() => buildTree(nodes), [nodes]);
+export function NotesView({ nodes: initialNodes }: { nodes: Node[] }) {
+  const tree = useMemo(() => buildTree(initialNodes), [initialNodes]);
   const firstLeaf = useMemo(() => {
     function find(arr: any[]): any | null {
       for (const n of arr) {
@@ -45,8 +48,31 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
     tree.forEach((n) => (e[n.id] = true));
     return e;
   });
+  const [liveContent, setLiveContent] = useState<Record<string, { html: string; error?: string }>>({});
 
-  if (nodes.length === 0) return <p className="text-sm text-[var(--text-muted)]">No notes yet.</p>;
+  // Fetch live Google Doc content client-side for selected note
+  useEffect(() => {
+    if (!selected?.source_url || selected.source_type !== "google_doc") return;
+
+    const url = selected.source_url;
+    const id = selected.id;
+
+    // Use cached content if already fetched
+    if (liveContent[id]) return;
+
+    setLiveContent((prev) => ({ ...prev, [id]: { html: "", error: "" } }));
+
+    fetchGDocContent(url)
+      .then((html) => {
+        setLiveContent((prev) => ({ ...prev, [id]: { html } }));
+      })
+      .catch((e) => {
+        const msg = e instanceof Error ? e.message : "Failed to load Google Doc";
+        setLiveContent((prev) => ({ ...prev, [id]: { html: "", error: msg } }));
+      });
+  }, [selected?.id, selected?.source_url, selected?.source_type, liveContent]);
+
+  if (initialNodes.length === 0) return <p className="text-sm text-[var(--text-muted)]">No notes yet.</p>;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
@@ -67,14 +93,7 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
         {selected ? (
           <>
             <h2 className="mb-4 text-2xl font-bold text-[var(--text-main)]">{selected.title}</h2>
-            {selected.content?.trim() ? (
-              <div
-                className="notes-content rich-text-content max-w-none text-[var(--text-main)]"
-                dangerouslySetInnerHTML={{ __html: selected.content }}
-              />
-            ) : (
-              <p className="text-sm text-[var(--text-muted)]">Select a topic from the left.</p>
-            )}
+            <NoteContent selected={selected} liveContent={liveContent} />
           </>
         ) : (
           <p className="text-sm text-[var(--text-muted)]">Select a topic from the left.</p>
@@ -82,6 +101,55 @@ export function NotesView({ nodes }: { nodes: Node[] }) {
       </article>
     </div>
   );
+}
+
+function NoteContent({ selected, liveContent }: { selected: any; liveContent: Record<string, { html: string; error?: string }> }) {
+  const isGoogleDoc = selected.source_type === "google_doc" && selected.source_url;
+  const cached = liveContent[selected.id];
+
+  if (isGoogleDoc) {
+    if (!cached) {
+      return (
+        <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--border)] border-t-blue-500" />
+          Loading live Google Doc content…
+        </div>
+      );
+    }
+    if (cached.error) {
+      return (
+        <div className="space-y-2">
+          <p className="text-sm text-red-500">Could not load live Google Doc content: {cached.error}</p>
+          <a
+            href={selected.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-blue-500 hover:underline"
+          >
+            View in Google Docs
+          </a>
+        </div>
+      );
+    }
+    return (
+      <div
+        className="notes-content rich-text-content max-w-none text-[var(--text-main)]"
+        dangerouslySetInnerHTML={{ __html: cached.html }}
+      />
+    );
+  }
+
+  // Fallback to database content
+  if (selected.content?.trim()) {
+    return (
+      <div
+        className="notes-content rich-text-content max-w-none text-[var(--text-main)]"
+        dangerouslySetInnerHTML={{ __html: selected.content }}
+      />
+    );
+  }
+
+  return <p className="text-sm text-[var(--text-muted)]">Select a topic from the left.</p>;
 }
 
 function TreeBranch({ node, depth, expanded, setExpanded, selected, setSelected }: any) {
