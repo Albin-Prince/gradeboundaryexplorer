@@ -610,9 +610,8 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
     queryKey: ["admin-section", sectionId],
     queryFn: () => getFn({ data: { id: sectionId } }),
   });
-  const refresh = async () => {
-    await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-    await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
   };
   const data: any = q.data;
 
@@ -1081,9 +1080,8 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
     queryKey: ["admin-section", sectionId],
     queryFn: () => getFn({ data: { id: sectionId } }),
   });
-  const refresh = async () => {
-    await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-    await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
   };
 
   const nodes: any[] = (q.data as any)?.nodes || [];
@@ -1271,6 +1269,7 @@ function NodeRow({ node, depth, selectedId, onSelect, onAdd, onDelete }: any) {
 }
 
 function NodeEditor({ node, sectionId, onSave, upFn }: any) {
+  const qc = useQueryClient();
   const [title, setTitle] = useState(node.title);
   const [content, setContent] = useState(node.content || "");
   const [saving, setSaving] = useState(false);
@@ -1282,6 +1281,19 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
   const syncFn = useServerFn(syncGoogleDoc);
   const fetchGdriveFn = useServerFn(fetchNoteContentFromServer);
   const updateGdriveFn = useServerFn(updateNoteContentOnServer);
+
+  // Patch a single node in the section cache without triggering a refetch.
+  const patchNodeInCache = (patch: Record<string, any>) => {
+    qc.setQueryData(["admin-section", sectionId], (old: any) => {
+      if (!old?.nodes) return old;
+      return {
+        ...old,
+        nodes: old.nodes.map((n: any) =>
+          n.id === node.id ? { ...n, ...patch } : n,
+        ),
+      };
+    });
+  };
 
   // Fetch content from Google Drive when gdrive_file_id is set on this node
   useEffect(() => {
@@ -1317,8 +1329,14 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
           gdrive_file_id: currentGdriveId || null,
         },
       });
+      // Update this node in the cache directly so the tree title stays in
+      // sync and the editor stays mounted — no refetch needed here.
+      patchNodeInCache({
+        title,
+        content: currentGdriveId ? "" : content,
+        gdrive_file_id: currentGdriveId || null,
+      });
       setStatus("saved");
-      onSave();
     } catch {
       setStatus("dirty");
     } finally {
@@ -1340,9 +1358,10 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
       const result = await syncFn({
         data: { id: node.id, source_url: docUrl.trim() },
       });
-      setContent(result.content || "");
+      const synced = result.content || "";
+      setContent(synced);
+      patchNodeInCache({ source_url: docUrl.trim(), content: synced });
       setStatus("saved");
-      onSave();
       alert("Synced successfully!");
     } catch (e: any) {
       alert("Sync failed: " + (e?.message || "Unknown error"));
@@ -1365,7 +1384,7 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
         source_type: null,
       },
     });
-    onSave();
+    patchNodeInCache({ source_url: null, source_type: null });
   }
 
   // Auto-save only when NOT linked to Google Drive (avoids excessive API calls)
