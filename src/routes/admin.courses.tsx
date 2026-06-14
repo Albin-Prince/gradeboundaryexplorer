@@ -1121,8 +1121,14 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
       toast.dismiss("add-unit-saving");
       toast.success(`"${title}" added!`);
       const newNode = r as any;
-      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
+      // Immediately insert the new node into the cache — do NOT trigger a
+      // background refetch here because a rapid re-query can hit Supabase
+      // before the write is visible (connection-pool / replica routing) and
+      // would overwrite this optimistic update with an empty list.
+      qc.setQueryData(["admin-section", sectionId], (old: any) => ({
+        ...(old || {}),
+        nodes: [...(old?.nodes || []), newNode],
+      }));
       setSelectedId(newNode.id);
     } catch (e: any) {
       console.error("[addChild] save failed:", e);
