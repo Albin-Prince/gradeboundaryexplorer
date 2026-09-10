@@ -137,6 +137,13 @@ function FooterEditor() {
             <span aria-hidden="true">←</span>
             <span>Back to Admin</span>
           </Link>
+          <Link
+            to="/admin/analytics"
+            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
+          >
+            <span aria-hidden="true">📊</span>
+            <span>Visitor Analytics</span>
+          </Link>
           <h1 className="text-xl font-bold">Edit footer pages</h1>
         </div>
         <Link
