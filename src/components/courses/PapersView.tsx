@@ -4,6 +4,10 @@ import { signPaperButton } from "@/lib/courses.functions";
 
 type PaperButton = { id: string; label: string; url?: string | null; storage_path?: string | null };
 
+// Keep signed URLs in memory for their one-hour lifetime so reopening a paper
+// does not create another database + Storage operation.
+const signedUrlCache = new Map<string, { url: string; expiresAt: number }>();
+
 export function PapersView({ groups }: { groups: any[] }) {
   if (!groups || groups.length === 0) return <p className="text-sm text-[var(--text-muted)]">No content yet.</p>;
   return (
@@ -49,15 +53,21 @@ function PaperLink({ button }: { button: PaperButton }) {
       return;
     }
 
-    // Open the tab synchronously so browsers do not treat the later signed URL
-    // navigation as a popup. The actual file URL is filled in after signing.
+    const cached = signedUrlCache.get(button.id);
+    if (cached && cached.expiresAt > Date.now()) {
+      window.open(cached.url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
     const popup = window.open("about:blank", "_blank");
     if (!popup) return;
     setLoading(true);
     try {
       const result = await sign({ data: { id: button.id } });
-      if (result?.url) popup.location.href = result.url;
-      else popup.close();
+      if (result?.url) {
+        signedUrlCache.set(button.id, { url: result.url, expiresAt: Date.now() + 55 * 60 * 1000 });
+        popup.location.href = result.url;
+      } else popup.close();
     } catch {
       popup.close();
     } finally {
