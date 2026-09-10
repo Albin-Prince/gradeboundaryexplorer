@@ -2,17 +2,10 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signPaperButton } from "@/lib/courses.functions";
 
-type PaperButton = {
-  id: string;
-  label: string;
-  url?: string | null;
-  storage_path?: string | null;
-};
+type PaperButton = { id: string; label: string; url?: string | null; storage_path?: string | null };
 
 export function PapersView({ groups }: { groups: any[] }) {
-  if (!groups || groups.length === 0)
-    return <p className="text-sm text-[var(--text-muted)]">No content yet.</p>;
-
+  if (!groups || groups.length === 0) return <p className="text-sm text-[var(--text-muted)]">No content yet.</p>;
   return (
     <div className="space-y-10">
       {groups.map((g) => (
@@ -50,27 +43,30 @@ function PaperLink({ button }: { button: PaperButton }) {
   const [loading, setLoading] = useState(false);
 
   async function openFile() {
+    if (loading || (!button.url && !button.storage_path)) return;
     if (button.url) {
       window.open(button.url, "_blank", "noopener,noreferrer");
       return;
     }
-    if (!button.storage_path || loading) return;
+
+    // Open the tab synchronously so browsers do not treat the later signed URL
+    // navigation as a popup. The actual file URL is filled in after signing.
+    const popup = window.open("about:blank", "_blank");
+    if (!popup) return;
     setLoading(true);
     try {
       const result = await sign({ data: { id: button.id } });
-      if (result?.url) window.open(result.url, "_blank", "noopener,noreferrer");
+      if (result?.url) popup.location.href = result.url;
+      else popup.close();
+    } catch {
+      popup.close();
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <button
-      type="button"
-      onClick={openFile}
-      disabled={loading || (!button.url && !button.storage_path)}
-      className="font-medium text-green-500 hover:underline disabled:cursor-wait disabled:opacity-60"
-    >
+    <button type="button" onClick={openFile} disabled={loading || (!button.url && !button.storage_path)} className="font-medium text-green-500 hover:underline disabled:cursor-wait disabled:opacity-60">
       {loading ? "Opening…" : button.label}
     </button>
   );
