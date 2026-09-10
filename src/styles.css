@@ -53,7 +53,6 @@
   --input: oklch(0.929 0.013 255.508);
   --ring: oklch(0.704 0.04 256.788);
 
-  /* App-specific tokens (light) */
   --bg: #f7fafc;
   --sidebar-bg: #1a202c;
   --sidebar-fg: #ffffff;
@@ -109,81 +108,19 @@
   html, body { color-scheme: light dark; }
 }
 
-/* ... everything else stays exactly the same above ... */
-
-@layer base {
-  * { border-color: var(--color-border); }
-  body { background-color: var(--bg); color: var(--text-main); }
-  html, body { color-scheme: light dark; }
-}
-
-/* Add this right here to hide the badge */
-#lovable-badge {
-  display: none !important;
-}
-
-/* Base typography inside rich-text-content.
-   NOTE: We use very light defaults and NO !important so Google Doc inline
-   styles (font-size, color, background-color, line-height, margin) win. */
-.rich-text-content h1 {
-  font-weight: 700;
-}
-
-.rich-text-content h2 {
-  font-weight: 600;
-}
-
-.rich-text-content h3 {
-  font-weight: 600;
-}
-
-/* Ensure empty paragraphs from Google Docs (with &nbsp;) are visible */
-.rich-text-content p {
-  min-height: 1em;
-}
-
-.rich-text-content ul {
-  list-style-type: disc;
-  padding-left: 1.25rem;
-}
-
-.rich-text-content ol {
-  list-style-type: decimal;
-  padding-left: 1.25rem;
-}
-
-.rich-text-content li {
-  margin-bottom: 0.25rem;
-}
-
-.rich-text-content strong, .rich-text-content b {
-  font-weight: 700;
-}
-
-.rich-text-content em, .rich-text-content i {
-  font-style: italic;
-}
-
-.rich-text-content a {
-  color: #3b82f6;
-  text-decoration: underline;
-}
-
-.rich-text-content a:hover {
-  color: #2563eb;
-}
-
-.rich-text-content img {
-  max-width: 100%;
-  height: auto;
-  border-radius: 0.5rem;
-}
-
-/* Google Docs table support */
-.rich-text-content table {
-  width: 100%;
-  border-collapse: collapse;
-}
+.rich-text-content h1 { font-weight: 700; }
+.rich-text-content h2 { font-weight: 600; }
+.rich-text-content h3 { font-weight: 600; }
+.rich-text-content p { min-height: 1em; }
+.rich-text-content ul { list-style-type: disc; padding-left: 1.25rem; }
+.rich-text-content ol { list-style-type: decimal; padding-left: 1.25rem; }
+.rich-text-content li { margin-bottom: 0.25rem; }
+.rich-text-content strong, .rich-text-content b { font-weight: 700; }
+.rich-text-content em, .rich-text-content i { font-style: italic; }
+.rich-text-content a { color: #3b82f6; text-decoration: underline; }
+.rich-text-content a:hover { color: #2563eb; }
+.rich-text-content img { max-width: 100%; height: auto; border-radius: 0.5rem; }
+.rich-text-content table { width: 100%; border-collapse: collapse; }
 .rich-text-content td,
 .rich-text-content th {
   border: 1px solid var(--border);
@@ -191,19 +128,12 @@
   text-align: left;
   vertical-align: top;
 }
-.rich-text-content th {
-  background-color: var(--card-bg);
-  font-weight: 600;
-}
-.rich-text-content tr:nth-child(even) {
-  background-color: var(--card-bg);
-}
+.rich-text-content th { background-color: var(--card-bg); font-weight: 600; }
+.rich-text-content tr:nth-child(even) { background-color: var(--card-bg); }
 .rich-text-content blockquote {
   border-left: 3px solid var(--border);
   padding-left: 1rem;
   font-style: italic;
   color: var(--muted-foreground);
 }
-.rich-text-content span[style*="text-decoration: line-through"] {
-  text-decoration: line-through;
-}
+.rich-text-content span[style*="text-decoration: line-through"] { text-decoration: line-through; }
