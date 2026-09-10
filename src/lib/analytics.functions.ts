@@ -5,48 +5,33 @@ import { supabase } from "@/integrations/supabase/client";
 
 const ERR_GENERIC = "Operation failed. Please try again.";
 
-// Public: record a page visit. user_id is derived server-side from the
-// authenticated session if a bearer token is attached; never trusted from the client body.
-// Cloudflare supplies the country and referrer headers on Pages requests.
+// Public analytics deliberately records anonymous visits only. There is no
+// reason to validate a JWT just to write a page-view row; that extra auth work
+// used to add latency to every navigation.
 export const recordVisit = createServerFn({ method: "POST" })
-  .validator(
-    z.object({
-      path: z.string().min(1).max(500),
-    }),
-  )
+  .validator(z.object({ path: z.string().min(1).max(500) }))
   .handler(async ({ data }) => {
-    let userId: string | null = null;
     let country: string | null = null;
     let referrer: string | null = null;
 
     try {
       const { getRequest } = await import("@tanstack/react-start/server");
       const req = getRequest();
-      const authHeader = req?.headers?.get("authorization");
-      if (authHeader?.startsWith("Bearer ")) {
-        const token = authHeader.slice("Bearer ".length);
-        const { data: claimsRes } = await supabase.auth.getClaims(token);
-        userId = (claimsRes?.claims?.sub as string | undefined) ?? null;
-      }
-
       country = req?.headers?.get("cf-ipcountry")?.slice(0, 2).toUpperCase() || null;
       referrer = req?.headers?.get("referer")?.slice(0, 1000) || null;
     } catch {
-      userId = null;
+      // Metadata is optional; still record the visit.
     }
 
     const { error } = await (supabase as any)
       .from("page_visits")
-      .insert({ path: data.path, user_id: userId, country, referrer });
-    if (error) {
-      // Fail silently — visit logging should never break the app
-      console.error("[analytics] record visit failed", error);
-    }
+      .insert({ path: data.path, user_id: null, country, referrer });
+    if (error) console.error("[analytics] record visit failed", error);
     return { ok: true };
   });
 
-async function assertAdmin(supabase: any, userId: string) {
-  const { data, error } = await supabase
+async function assertAdmin(supabaseClient: any, userId: string) {
+  const { data, error } = await supabaseClient
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
@@ -55,7 +40,6 @@ async function assertAdmin(supabase: any, userId: string) {
   if (error || !data) throw new Error("Unauthorized");
 }
 
-// Admin: dashboard stats — sign-ups, visits, countries and referrers.
 export const getDashboardStats = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -75,9 +59,7 @@ export const getDashboardStats = createServerFn({ method: "GET" })
     try {
       const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
       const { data } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
-      signupsLast7 = (data?.users || []).filter(
-        (u) => u.created_at && u.created_at >= since,
-      ).length;
+      signupsLast7 = (data?.users || []).filter((u) => u.created_at && u.created_at >= since).length;
     } catch (e) {
       console.error("[analytics] signups week failed", e);
     }
@@ -99,7 +81,6 @@ export const getDashboardStats = createServerFn({ method: "GET" })
       const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);
       byDay.set(d.toISOString().slice(0, 10), 0);
     }
-
     const countries = new Map<string, number>();
     const referrers = new Map<string, number>();
     const pages = new Map<string, number>();
@@ -112,35 +93,16 @@ export const getDashboardStats = createServerFn({ method: "GET" })
         try {
           const host = new URL(v.referrer).hostname.replace(/^www\./, "");
           if (host) referrers.set(host, (referrers.get(host) ?? 0) + 1);
-        } catch {
-          // Ignore malformed referrers.
-        }
+        } catch {}
       }
       if (v.path) pages.set(v.path, (pages.get(v.path) ?? 0) + 1);
     }
 
     const visitsPerDay = Array.from(byDay.entries()).map(([date, count]) => ({ date, count }));
     const totalVisits30d = visitsPerDay.reduce((s, x) => s + x.count, 0);
-    const topCountries = Array.from(countries.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([country, count]) => ({ country, count }));
-    const topReferrers = Array.from(referrers.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([referrer, count]) => ({ referrer, count }));
-    const topPages = Array.from(pages.entries())
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 10)
-      .map(([path, count]) => ({ path, count }));
+    const topCountries = Array.from(countries.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([country, count]) => ({ country, count }));
+    const topReferrers = Array.from(referrers.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([referrer, count]) => ({ referrer, count }));
+    const topPages = Array.from(pages.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([path, count]) => ({ path, count }));
 
-    return {
-      totalSignups,
-      signupsLast7,
-      visitsPerDay,
-      totalVisits30d,
-      topCountries,
-      topReferrers,
-      topPages,
-    };
+    return { totalSignups, signupsLast7, visitsPerDay, totalVisits30d, topCountries, topReferrers, topPages };
   });
