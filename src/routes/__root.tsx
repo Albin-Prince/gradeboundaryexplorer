@@ -12,7 +12,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { UserMenu } from "@/components/UserMenu";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -44,9 +43,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -84,14 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
+      { title: "Grade Explorer" },
       {
         name: "description",
         content:
           "Grade Explorer is a web application that visualizes grade boundaries for educational assessments.",
       },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
+      { name: "author", content: "Grade Explorer" },
+      { property: "og:title", content: "Grade Explorer" },
       {
         property: "og:description",
         content:
@@ -99,22 +95,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
+      { name: "twitter:title", content: "Grade Explorer" },
       {
         name: "twitter:description",
         content:
           "Grade Explorer is a web application that visualizes grade boundaries for educational assessments.",
-      },
-      {
-        property: "og:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d64908d7-81da-4312-9ed6-d3587300a476/id-preview-8363239a--233d27e5-1a5a-4813-80c1-d18a19376f34.lovable.app-1780566578289.png",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d64908d7-81da-4312-9ed6-d3587300a476/id-preview-8363239a--233d27e5-1a5a-4813-80c1-d18a19376f34.lovable.app-1780566578289.png",
       },
     ],
     links: [
@@ -149,8 +134,6 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
 
-  // Sync the Supabase access token into a cookie so server functions
-  // (which can't read localStorage) can authenticate the request.
   useEffect(() => {
     function writeTokenCookie(token: string | null) {
       if (token) {
@@ -159,18 +142,20 @@ function RootComponent() {
         document.cookie = "sb-auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
       }
     }
-    // Sync immediately from current session
+
     supabase.auth.getSession().then(({ data }) => {
       writeTokenCookie(data.session?.access_token ?? null);
     });
-    // Keep in sync on every auth change (login, logout, token refresh)
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       writeTokenCookie(session?.access_token ?? null);
     });
+
     return () => subscription.unsubscribe();
   }, []);
 
-  // Chromeless pages (own layout): admin + auth
   const chromeless = pathname === "/auth" || pathname.startsWith("/admin");
 
   return (
