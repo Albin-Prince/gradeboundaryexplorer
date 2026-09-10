@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -83,7 +83,6 @@ function FooterAdminPage() {
 
 function FooterEditor() {
   const qc = useQueryClient();
-  const navigate = useNavigate();
   const listFn = useServerFn(listPagesAdmin);
   const saveFn = useServerFn(upsertPage);
   const deleteFn = useServerFn(deletePage);
@@ -130,10 +129,23 @@ function FooterEditor() {
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
       <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
         <div className="flex items-center gap-4">
-          <Link to="/admin" className="text-sm text-[var(--text-muted)] hover:underline">← Admin</Link>
+          <Link
+            to="/admin"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
+            aria-label="Back to admin dashboard"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back to Admin</span>
+          </Link>
           <h1 className="text-xl font-bold">Edit footer pages</h1>
         </div>
-        <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">View site</Link>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
+        >
+          <span aria-hidden="true">↗</span>
+          <span>View site</span>
+        </Link>
       </header>
 
       <main className="mx-auto max-w-5xl space-y-6 p-6">
@@ -275,7 +287,14 @@ function AdminLogin({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
         }}
         className="w-full max-w-sm space-y-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8 shadow"
       >
-        <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">← Back</Link>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
+          aria-label="Back to Grade Boundary Explorer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to Explorer</span>
+        </Link>
         <h1 className="text-2xl font-bold">Admin sign in</h1>
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
         <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
