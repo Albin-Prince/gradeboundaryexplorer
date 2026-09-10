@@ -1,95 +1,244 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronRight, FlaskConical, GraduationCap, Microscope, Wrench } from "lucide-react";
 import { listCoursesPublic } from "@/lib/courses.functions";
+import { useMemo, useState } from "react";
 
 export const Route = createFileRoute("/courses/")({
   head: () => ({ meta: [{ title: "Courses — Grade Explorer" }] }),
   component: CoursesIndex,
 });
 
-const QUAL_ORDER = ["GCSE", "A-Level", "Other"];
+const DEFAULT_SUBJECTS = ["Physics", "Chemistry", "Biology", "Computer Science", "Engineering"];
+const DEFAULT_BOARDS = ["AQA", "Edexcel", "OCR", "WJEC", "CCEA"];
+
+function cleanSubject(course: any) {
+  const title = String(course.title || "Subject").trim();
+  const board = String(course.exam_board || "").trim();
+  const qualification = String(course.qualification || "").trim();
+  return title
+    .replace(new RegExp(`^${escapeRegExp(board)}\\s*[-:]?\\s*`, "i"), "")
+    .replace(new RegExp(`^${escapeRegExp(qualification)}\\s*[-:]?\\s*`, "i"), "")
+    .replace(/^(GCSE|A[- ]?Level)\\s*[-:]?\\s*/i, "")
+    .trim() || title;
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\\]\\]/g, "\\$&");
+}
 
 function CoursesIndex() {
   const fn = useServerFn(listCoursesPublic);
   const q = useQuery({ queryKey: ["courses-public"], queryFn: () => fn(), retry: false });
-
   const courses: any[] = q.data || [];
+  const [qualification, setQualification] = useState<string | null>(null);
+  const [board, setBoard] = useState<string | null>(null);
 
-  const grouped = QUAL_ORDER.reduce(
-    (acc, qual) => {
-      const list = courses.filter((c) => (c.qualification || "GCSE") === qual);
-      if (list.length) acc[qual] = list;
-      return acc;
-    },
-    {} as Record<string, any[]>,
-  );
-  const extraQuals = [...new Set(courses.map((c) => c.qualification || "GCSE"))].filter(
-    (q) => !QUAL_ORDER.includes(q),
-  );
-  extraQuals.forEach((qual) => {
-    grouped[qual] = courses.filter((c) => c.qualification === qual);
-  });
+  const qualifications = ["GCSE", "A-Level"];
+  const boards = useMemo(() => {
+    if (!qualification) return DEFAULT_BOARDS;
+    const available = courses
+      .filter((c) => (c.qualification || "GCSE") === qualification)
+      .map((c) => c.exam_board)
+      .filter(Boolean);
+    return [...new Set([...DEFAULT_BOARDS, ...available])];
+  }, [courses, qualification]);
 
-  const sections = Object.keys(grouped);
-  const flat = sections.length <= 1;
+  const subjects = useMemo(() => {
+    if (!qualification || !board) return [];
+    const matching = courses.filter(
+      (c) => (c.qualification || "GCSE") === qualification && (c.exam_board || "") === board,
+    );
+    const bySubject = new Map<string, any>();
+    matching.forEach((course) => {
+      const subject = cleanSubject(course);
+      if (!bySubject.has(subject)) bySubject.set(subject, course);
+    });
+    return DEFAULT_SUBJECTS.map((name) => ({ name, course: bySubject.get(name) || null }))
+      .concat(
+        [...bySubject.entries()]
+          .filter(([name]) => !DEFAULT_SUBJECTS.includes(name))
+          .map(([name, course]) => ({ name, course })),
+      );
+  }, [courses, qualification, board]);
+
+  function resetToQualifications() {
+    setQualification(null);
+    setBoard(null);
+  }
+
+  function resetToBoards() {
+    setBoard(null);
+  }
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 p-6">
       <header>
+        <div className="mb-3 flex items-center gap-2 text-sm text-[var(--text-muted)]">
+          <Link to="/" className="hover:underline">Home</Link>
+          <ChevronRight className="h-4 w-4" />
+          <span>Courses</span>
+        </div>
         <h1 className="text-3xl font-bold">Courses</h1>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">
-          Past papers, mark schemes, and revision notes.
+        <p className="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
+          Choose your qualification, exam board and subject to access courses, past papers and revision resources.
         </p>
       </header>
 
-      {q.isLoading && <p className="text-sm text-[var(--text-muted)]">Loading…</p>}
-      {!q.isLoading && courses.length === 0 && (
-        <p className="text-sm text-[var(--text-muted)]">
-          No courses yet. Admins can add them from the admin dashboard.
-        </p>
+      {q.isLoading && <p className="text-sm text-[var(--text-muted)]">Loading courses…</p>}
+      {q.isError && <p className="text-sm text-red-500">Unable to load courses right now.</p>}
+
+      {!qualification && (
+        <DashboardStep
+          title="Choose a qualification"
+          subtitle="Start by selecting the level you are studying."
+          items={qualifications.map((name) => ({
+            name,
+            description: name === "GCSE" ? "GCSE subjects and resources" : "A-Level subjects and resources",
+            icon: GraduationCap,
+            onClick: () => setQualification(name),
+          }))}
+        />
       )}
 
-      {flat
-        ? courses.length > 0 && (
-            <CourseGrid courses={courses} />
-          )
-        : sections.map((qual) => (
-            <section key={qual}>
-              <h2 className="mb-4 text-xl font-bold">{qual}</h2>
-              <CourseGrid courses={grouped[qual]} />
-            </section>
-          ))}
+      {qualification && !board && (
+        <>
+          <Breadcrumbs qualification={qualification} onQualification={resetToQualifications} />
+          <DashboardStep
+            title="Choose an exam board"
+            subtitle={`Select an exam board for ${qualification}. Boards can be used even before courses have been added.`}
+            items={boards.map((name) => ({
+              name,
+              description: courses.some((c) => (c.qualification || "GCSE") === qualification && c.exam_board === name)
+                ? "Courses available"
+                : "No subjects added yet",
+              icon: BookOpen,
+              onClick: () => setBoard(name),
+            }))}
+          />
+        </>
+      )}
+
+      {qualification && board && (
+        <>
+          <Breadcrumbs qualification={qualification} board={board} onQualification={resetToQualifications} onBoard={resetToBoards} />
+          <section>
+            <div className="mb-5">
+              <h2 className="text-2xl font-bold">{board} {qualification}</h2>
+              <p className="mt-1 text-sm text-[var(--text-muted)]">
+                Select a subject. The default subjects are shown first, and admins can add more at any time.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {subjects.map(({ name, course }) => (
+                course ? (
+                  <Link
+                    key={name}
+                    to="/courses/$slug"
+                    params={{ slug: course.slug }}
+                    className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
+                  >
+                    <SubjectIcon subject={name} />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-base font-semibold">{name}</div>
+                      <div className="mt-1 text-xs text-[var(--text-muted)]">Course & past papers</div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-1" />
+                  </Link>
+                ) : (
+                  <div
+                    key={name}
+                    className="flex items-center gap-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card-bg)]/50 p-5 opacity-60"
+                  >
+                    <SubjectIcon subject={name} />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-base font-semibold">{name}</div>
+                      <div className="mt-1 text-xs text-[var(--text-muted)]">Not added yet</div>
+                    </div>
+                  </div>
+                )
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {!q.isLoading && !q.isError && courses.length === 0 && (
+        <p className="text-sm text-[var(--text-muted)]">
+          No course content has been added yet. The dashboard is ready — an admin can add subjects and their course/past-paper content from the admin dashboard.
+        </p>
+      )}
     </div>
   );
 }
 
-function CourseGrid({ courses }: { courses: any[] }) {
+function Breadcrumbs({
+  qualification,
+  board,
+  onQualification,
+  onBoard,
+}: {
+  qualification: string;
+  board?: string;
+  onQualification: () => void;
+  onBoard?: () => void;
+}) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {courses.map((c: any) => (
-        <Link
-          key={c.id}
-          to="/courses/$slug"
-          params={{ slug: c.slug }}
-          className="group flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-colors hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
-        >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-600/10 text-blue-500">
-            <BookOpen className="h-5 w-5" />
-          </span>
-          <div className="min-w-0">
-            <div className="truncate text-base font-semibold text-[var(--text-main)]">
-              {c.title}
-            </div>
-            {c.exam_board && (
-              <div className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
-                {c.exam_board}
-              </div>
-            )}
-          </div>
-        </Link>
-      ))}
+    <div className="flex flex-wrap items-center gap-1 text-sm text-[var(--text-muted)]">
+      <button onClick={onQualification} className="hover:text-[var(--text-main)] hover:underline">Courses</button>
+      <ChevronRight className="h-4 w-4" />
+      <button onClick={onQualification} className="hover:text-[var(--text-main)] hover:underline">{qualification}</button>
+      {board && (
+        <>
+          <ChevronRight className="h-4 w-4" />
+          <button onClick={onBoard} className="text-[var(--text-main)] hover:underline">{board}</button>
+        </>
+      )}
     </div>
   );
+}
+
+function DashboardStep({
+  title,
+  subtitle,
+  items,
+}: {
+  title: string;
+  subtitle: string;
+  items: { name: string; description: string; icon: any; onClick: () => void }[];
+}) {
+  return (
+    <section>
+      <div className="mb-5">
+        <h2 className="text-2xl font-bold">{title}</h2>
+        <p className="mt-1 text-sm text-[var(--text-muted)]">{subtitle}</p>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ name, description, icon: Icon, onClick }) => (
+          <button
+            key={name}
+            onClick={onClick}
+            className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500">
+              <Icon className="h-6 w-6" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-semibold">{name}</span>
+              <span className="mt-1 block text-xs text-[var(--text-muted)]">{description}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-1" />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SubjectIcon({ subject }: { subject: string }) {
+  if (subject === "Engineering") return <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500"><Wrench className="h-6 w-6" /></span>;
+  if (subject === "Physics") return <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500"><FlaskConical className="h-6 w-6" /></span>;
+  if (subject === "Biology") return <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500"><Microscope className="h-6 w-6" /></span>;
+  return <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500"><BookOpen className="h-6 w-6" /></span>;
 }
