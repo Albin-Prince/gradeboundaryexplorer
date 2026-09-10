@@ -1,2 +1,0 @@
-- [Admin save refresh pattern](admin-save-refresh.md) — after server-fn upserts, call both invalidateQueries AND refetchQueries or tree won't update.
-- [Dialog portal fix](dialog-portal.md) — usePromptDialog must render via createPortal(…, document.body) to avoid CSS transform/contain clipping.
