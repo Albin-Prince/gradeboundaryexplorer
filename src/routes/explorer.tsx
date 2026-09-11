@@ -10,7 +10,7 @@ export const Route = createFileRoute("/explorer")({
       {
         name: "description",
         content:
-          "Explore UK exam grade boundaries with historical data, 2026 predictions, paper-by-paper breakdown.",
+          "Explore UK exam grade boundaries with historical data, 2026 results, 2027 predictions and paper-by-paper breakdown.",
       },
     ],
   }),
@@ -67,7 +67,7 @@ function ExplorerPage() {
           <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">Home</Link>
           <h1 className="text-3xl font-bold">Grade Boundary Explorer</h1>
           <p className="mt-1 text-sm text-[var(--text-muted)]">
-            Pick a qualification, board, subject and tier to see historical boundaries and a 2026 prediction.
+            Pick a qualification, board, subject and tier to see historical boundaries, 2026 results and a 2027 prediction.
           </p>
         </div>
         <ThemeToggle />
@@ -102,7 +102,7 @@ function ExplorerPage() {
 
           {pred && (
             <Card>
-              <h3 className="mt-0 mb-2 text-lg font-semibold">2026 Boundary Prediction</h3>
+              <h3 className="mt-0 mb-2 text-lg font-semibold">2027 Boundary Prediction</h3>
               <div className="mt-4 grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}>
                 {gradeOrder.map((g) => (
                   <div key={g} className="rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-center">
@@ -138,7 +138,7 @@ function ExplorerPage() {
 
           {pred && (
             <Card>
-              <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2026)</h3>
+              <h3 className="mt-0 mb-4 text-lg font-semibold">Visual Comparison (Predicted 2027)</h3>
               <div className="relative h-[280px] border-b-2 border-[var(--border)]">
                 <div className="absolute inset-0 flex items-end justify-around pb-7">
                   {gradeOrder.map((g) => {
