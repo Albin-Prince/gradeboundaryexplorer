@@ -1,0 +1,52 @@
+{
+  "scope": {
+    "qualifications": ["GCSE", "A-Level"],
+    "boards": ["AQA", "Edexcel", "OCR"],
+    "series": "June 2026",
+    "exclude": ["WJEC", "Eduqas", "CCEA", "International GCSE", "International A Level", "AS"]
+  },
+  "sources": {
+    "AQA": {
+      "GCSE": {
+        "page": "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries",
+        "document": "AQA GCSE - Grade boundaries June 2026"
+      },
+      "A-Level": {
+        "page": "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries",
+        "document": "AQA A-level - Grade boundaries June 2026"
+      },
+      "archive": "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries/archive"
+    },
+    "Edexcel": {
+      "GCSE": {
+        "page": "https://qualifications.pearson.com/en/support/support-topics/results-certification/grade-boundaries.html",
+        "document": "Grade Boundaries - June 2026 - GCSE (9-1)",
+        "pdf": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2026-gcse.pdf"
+      },
+      "A-Level": {
+        "page": "https://qualifications.pearson.com/en/support/support-topics/results-certification/grade-boundaries.html",
+        "document": "Grade Boundaries - June 2026 - GCE",
+        "pdf": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2026-gce.pdf"
+      }
+    },
+    "OCR": {
+      "GCSE": {
+        "page": "https://www.ocr.org.uk/administration/grade-boundaries/",
+        "document": "760866-gcse-grade-boundaries-june-2026.pdf",
+        "pdf": "https://www.ocr.org.uk/Images/760866-gcse-grade-boundaries-june-2026.pdf"
+      },
+      "A-Level": {
+        "page": "https://www.ocr.org.uk/administration/grade-boundaries/",
+        "document": "760861-as-and-a-level-grade-boundaries-june-2026.pdf",
+        "pdf": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf"
+      },
+      "archive": "https://www.ocr.org.uk/administration/grade-boundaries/grade-boundaries-archive/grade-boundaries-archive.aspx"
+    }
+  },
+  "dataPolicy": {
+    "useQualificationLevelBoundaries": true,
+    "doNotUseNotionalComponentBoundariesAsFinalGrades": true,
+    "preserveMaximumMarkPerSpecification": true,
+    "keepHistoricalSeriesWhenOfficiallyPublished": true
+  }
+}
