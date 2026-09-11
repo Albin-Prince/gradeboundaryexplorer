@@ -40,23 +40,10 @@ function mergeDataset(base: Dataset, ...overlays: Dataset[]): Dataset {
   return result;
 }
 
-function filterVerified2020(data: Dataset): Dataset {
-  const result = structuredClone(data) as Dataset;
-  const aqaGcse = result.GCSE?.AQA;
-  if (aqaGcse) {
-    for (const subject of Object.keys(aqaGcse)) {
-      if (subject !== "English Language" && subject !== "Mathematics") {
-        delete aqaGcse[subject];
-      }
-    }
-  }
-  return result;
-}
-
 export const DATA = mergeDataset(
   DATA_RAW as Dataset,
   DATA_2019 as Dataset,
-  filterVerified2020(DATA_2020 as Dataset),
+  DATA_2020 as Dataset,
   DATA_2020_CORRECTIONS as Dataset,
   DATA_DOUBLE_2020 as Dataset,
 );
