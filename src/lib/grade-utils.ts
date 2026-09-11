@@ -2,6 +2,7 @@ import DATA_RAW from "@/data/explorer.json";
 import DATA_2019 from "@/data/board-2019.json";
 import DATA_2020 from "@/data/board-2020.json";
 import DATA_2020_CORRECTIONS from "@/data/board-2020-corrections.json";
+import DATA_DOUBLE_2020 from "@/data/double-science-2020.json";
 
 export type Boundaries = { [grade: string]: number | null };
 export type SubjectData = {
@@ -39,9 +40,6 @@ function mergeDataset(base: Dataset, ...overlays: Dataset[]): Dataset {
   return result;
 }
 
-// AQA had no summer 2020 GCSE exams. Its November 2020 GCSE series
-// contains English Language and Mathematics only, so ignore the legacy
-// science placeholders from the original 2020 overlay.
 function filterVerified2020(data: Dataset): Dataset {
   const result = structuredClone(data) as Dataset;
   const aqaGcse = result.GCSE?.AQA;
@@ -60,9 +58,14 @@ export const DATA = mergeDataset(
   DATA_2019 as Dataset,
   filterVerified2020(DATA_2020 as Dataset),
   DATA_2020_CORRECTIONS as Dataset,
+  DATA_DOUBLE_2020 as Dataset,
 );
 
 export const GCSE_GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
+export const DOUBLE_SCIENCE_GRADES = [
+  "9-9", "9-8", "8-8", "8-7", "7-7", "7-6", "6-6", "6-5",
+  "5-5", "5-4", "4-4", "4-3", "3-3", "3-2", "2-2", "2-1", "1-1",
+];
 export const A_GRADES = ["A*", "A", "B", "C", "D", "E"];
 
 export const GRADE_COLORS: Record<string, string> = {
@@ -75,6 +78,23 @@ export const GRADE_COLORS: Record<string, string> = {
   "3": "#f59e0b",
   "2": "#ea580c",
   "1": "#dc2626",
+  "9-9": "#16a34a",
+  "9-8": "#22c55e",
+  "8-8": "#15803d",
+  "8-7": "#0ea5e9",
+  "7-7": "#3b82f6",
+  "7-6": "#2563eb",
+  "6-6": "#6366f1",
+  "6-5": "#8b5cf6",
+  "5-5": "#a855f7",
+  "5-4": "#c084fc",
+  "4-4": "#f59e0b",
+  "4-3": "#f97316",
+  "3-3": "#ea580c",
+  "3-2": "#dc2626",
+  "2-2": "#b91c1c",
+  "2-1": "#991b1b",
+  "1-1": "#7f1d1d",
   "A*": "#16a34a",
   A: "#15803d",
   B: "#0ea5e9",
@@ -85,6 +105,7 @@ export const GRADE_COLORS: Record<string, string> = {
 };
 
 export function gradesFor(qual: string) {
+  if (qual === "GCSE Double Science") return DOUBLE_SCIENCE_GRADES;
   return qual === "GCSE" ? GCSE_GRADES : A_GRADES;
 }
 
