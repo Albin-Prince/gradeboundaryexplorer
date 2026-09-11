@@ -1,4 +1,5 @@
 import DATA_RAW from "@/data/explorer.json";
+import DATA_2019 from "@/data/board-2019.json";
 
 export type Boundaries = { [grade: string]: number | null };
 export type SubjectData = {
@@ -10,7 +11,31 @@ export type Dataset = {
   [qual: string]: { [board: string]: { [subject: string]: SubjectData } };
 };
 
-export const DATA = DATA_RAW as Dataset;
+function merge2019(base: Dataset, overlay: Dataset): Dataset {
+  const result = structuredClone(base) as Dataset;
+  for (const [qual, boards] of Object.entries(overlay)) {
+    result[qual] ??= {};
+    for (const [board, subjects] of Object.entries(boards)) {
+      result[qual][board] ??= {};
+      for (const [subject, incoming] of Object.entries(subjects)) {
+        const existing = result[qual][board][subject];
+        if (!existing) {
+          result[qual][board][subject] = incoming;
+          continue;
+        }
+        existing.tiers = Array.from(new Set([...existing.tiers, ...incoming.tiers]));
+        existing.max_mark = { ...existing.max_mark, ...incoming.max_mark };
+        for (const [tier, years] of Object.entries(incoming.years)) {
+          existing.years[tier] ??= {};
+          existing.years[tier] = { ...existing.years[tier], ...years };
+        }
+      }
+    }
+  }
+  return result;
+}
+
+export const DATA = merge2019(DATA_RAW as Dataset, DATA_2019 as Dataset);
 
 export const GCSE_GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 export const A_GRADES = ["A*", "A", "B", "C", "D", "E"];
