@@ -1,6 +1,7 @@
 import DATA_RAW from "@/data/explorer.json";
 import DATA_2019 from "@/data/board-2019.json";
 import DATA_2020 from "@/data/board-2020.json";
+import DATA_2020_CORRECTIONS from "@/data/board-2020-corrections.json";
 
 export type Boundaries = { [grade: string]: number | null };
 export type SubjectData = {
@@ -38,10 +39,27 @@ function mergeDataset(base: Dataset, ...overlays: Dataset[]): Dataset {
   return result;
 }
 
+// AQA had no summer 2020 GCSE exams. Its November 2020 GCSE series
+// contains English Language and Mathematics only, so ignore the legacy
+// science placeholders from the original 2020 overlay.
+function filterVerified2020(data: Dataset): Dataset {
+  const result = structuredClone(data) as Dataset;
+  const aqaGcse = result.GCSE?.AQA;
+  if (aqaGcse) {
+    for (const subject of Object.keys(aqaGcse)) {
+      if (subject !== "English Language" && subject !== "Mathematics") {
+        delete aqaGcse[subject];
+      }
+    }
+  }
+  return result;
+}
+
 export const DATA = mergeDataset(
   DATA_RAW as Dataset,
   DATA_2019 as Dataset,
-  DATA_2020 as Dataset,
+  filterVerified2020(DATA_2020 as Dataset),
+  DATA_2020_CORRECTIONS as Dataset,
 );
 
 export const GCSE_GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
