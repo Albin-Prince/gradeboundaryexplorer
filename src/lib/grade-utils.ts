@@ -1,8 +1,5 @@
 import DATA_RAW from "@/data/explorer.json";
 import DATA_2019 from "@/data/board-2019.json";
-import DATA_2020 from "@/data/board-2020.json";
-import DATA_2020_CORRECTIONS from "@/data/board-2020-corrections.json";
-import DATA_DOUBLE_2020 from "@/data/double-science-2020.json";
 
 export type Boundaries = { [grade: string]: number | null };
 export type SubjectData = {
@@ -40,13 +37,7 @@ function mergeDataset(base: Dataset, ...overlays: Dataset[]): Dataset {
   return result;
 }
 
-export const DATA = mergeDataset(
-  DATA_RAW as Dataset,
-  DATA_2019 as Dataset,
-  DATA_2020 as Dataset,
-  DATA_2020_CORRECTIONS as Dataset,
-  DATA_DOUBLE_2020 as Dataset,
-);
+export const DATA = mergeDataset(DATA_RAW as Dataset, DATA_2019 as Dataset);
 
 export const GCSE_GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 export const DOUBLE_SCIENCE_GRADES = [
