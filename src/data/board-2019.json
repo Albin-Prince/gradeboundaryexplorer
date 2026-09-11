@@ -1,0 +1,29 @@
+{
+  "GCSE": {
+    "Edexcel": {
+      "Mathematics": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":240,"Higher":240},"years":{"Foundation":{"2019":{"5":184,"4":149,"3":111,"2":73,"1":36}},"Higher":{"2019":{"9":198,"8":167,"7":137,"6":108,"5":80,"4":52,"3":38}}}},
+      "Biology": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":200,"Higher":200},"years":{"Foundation":{"2019":{"5":113,"4":91,"3":67,"2":43,"1":20}},"Higher":{"2019":{"9":157,"8":141,"7":126,"6":103,"5":80,"4":57,"3":45}}}},
+      "Chemistry": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":200,"Higher":200},"years":{"Foundation":{"2019":{"5":116,"4":93,"3":68,"2":43,"1":19}},"Higher":{"2019":{"9":160,"8":142,"7":124,"6":101,"5":78,"4":55,"3":43}}}},
+      "Computer Science": {"tiers":["Overall"],"max_mark":{"Overall":160},"years":{"Overall":{"2019":{"9":109,"8":94,"7":80,"6":68,"5":56,"4":45,"3":33,"2":21,"1":10}}}},
+      "English Language": {"tiers":["Overall"],"max_mark":{"Overall":160},"years":{"Overall":{"2019":{"9":135,"8":125,"7":116,"6":105,"5":94,"4":83,"3":62,"2":41,"1":20}}}}
+    },
+    "OCR": {
+      "Mathematics": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":300,"Higher":300},"years":{"Foundation":{"2019":{"5":189,"4":144,"3":104,"2":64,"1":24}},"Higher":{"2019":{"9":256,"8":213,"7":171,"6":136,"5":102,"4":68,"3":51}}}},
+      "Biology A": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":180,"Higher":180},"years":{"Foundation":{"2019":{"5":96,"4":81,"3":60,"2":39,"1":18}},"Higher":{"2019":{"9":134,"8":120,"7":107,"6":90,"5":73,"4":57,"3":49}}}},
+      "Chemistry A": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":180,"Higher":180},"years":{"Foundation":{"2019":{"5":94,"4":78,"3":58,"2":39,"1":20}},"Higher":{"2019":{"9":135,"8":120,"7":105,"6":88,"5":72,"4":56,"3":48}}}},
+      "Physics A": {"tiers":["Foundation","Higher"],"max_mark":{"Foundation":180,"Higher":180},"years":{"Foundation":{"2019":{"5":91,"4":76,"3":57,"2":38,"1":20}},"Higher":{"2019":{"9":137,"8":121,"7":106,"6":90,"5":74,"4":58,"3":50}}}},
+      "Computer Science": {"tiers":["Overall"],"max_mark":{"Overall":160},"years":{"Overall":{"2019":{"9":137,"8":125,"7":113,"6":99,"5":85,"4":71,"3":54,"2":38,"1":22}}}}
+    }
+  },
+  "A-Level": {
+    "Edexcel": {
+      "Mathematics": {"tiers":["Overall"],"max_mark":{"Overall":300},"years":{"Overall":{"2019":{"A*":217,"A":165,"B":134,"C":103,"D":73,"E":43}}},
+      "Biology": {"tiers":["Overall"],"max_mark":{"Overall":300},"years":{"Overall":{"2019":{"A*":199,"A":167,"B":140,"C":114,"D":88,"E":62}}},
+      "Chemistry": {"tiers":["Overall"],"max_mark":{"Overall":300},"years":{"Overall":{"2019":{"A*":242,"A":202,"B":165,"C":129,"D":93,"E":57}}}
+    },
+    "OCR": {
+      "Chemistry A": {"tiers":["Overall"],"max_mark":{"Overall":270},"years":{"Overall":{"2019":{"A*":230,"A":196,"B":161,"C":126,"D":91,"E":56}}},
+      "Physics A": {"tiers":["Overall"],"max_mark":{"Overall":270},"years":{"Overall":{"2019":{"A*":230,"A":204,"B":174,"C":144,"D":114,"E":84}}}
+    }
+  }
+}
