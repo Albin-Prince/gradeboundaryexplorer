@@ -187,7 +187,8 @@ export const autoGrantAdmin = createServerFn({ method: "POST" })
       return { ok: false };
     }
     const email = userData.user.email;
-    if (email !== "albinprinceashok@gmail.com") return { ok: false };
+    const seedEmail = process.env.ADMIN_SEED_EMAIL;
+    if (!seedEmail || email !== seedEmail) return { ok: false };
     const { error } = await supabaseAdmin
       .from("user_roles")
       .insert({ user_id: context.userId, role: "admin" });

@@ -8,7 +8,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -16,7 +16,6 @@ import { UserMenu } from "@/components/UserMenu";
 import { AppSidebar } from "@/components/AppSidebar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
-import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -107,6 +106,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -134,27 +138,10 @@ function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [collapsed, setCollapsed] = useState(false);
 
-  useEffect(() => {
-    function writeTokenCookie(token: string | null) {
-      if (token) {
-        document.cookie = `sb-auth-token=${encodeURIComponent(token)}; path=/; SameSite=Lax`;
-      } else {
-        document.cookie = "sb-auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-      }
-    }
-
-    supabase.auth.getSession().then(({ data }) => {
-      writeTokenCookie(data.session?.access_token ?? null);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      writeTokenCookie(session?.access_token ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
+  // Note: session sync to an HttpOnly cookie must be handled server-side
+  // (e.g. in a middleware or edge function). Writing auth tokens from client
+  // JS cannot set HttpOnly, so we rely on Supabase's own client persistence
+  // and on the request Authorization header carried by server functions.
 
   const chromeless = pathname === "/auth" || pathname.startsWith("/admin");
 

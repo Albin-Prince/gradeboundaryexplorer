@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { autoGrantAdmin } from "@/lib/admin-users.functions";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — Grade Explorer" }] }),
@@ -27,10 +26,6 @@ function AuthPage() {
     const handleOAuth = async () => {
       const { data } = await supabase.auth.getSession();
       if (data.session?.user && !autoAdminDone) {
-        const user = data.session.user;
-        if (user.email === "albinprinceashok@gmail.com") {
-          await autoGrantAdmin().catch(() => {});
-        }
         setAutoAdminDone(true);
         navigate({ to: "/" });
       }
@@ -56,10 +51,8 @@ function AuthPage() {
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        // Auto-grant admin to albinprinceashok@gmail.com
-        if (data.user?.email === "albinprinceashok@gmail.com") {
-          await autoGrantAdmin().catch(() => {});
-        }
+        // Admin role is granted via the database (supabase/schema.sql seeds
+        // app_owners), not from client-side code.
       }
       navigate({ to: "/" });
     } catch (e: any) {

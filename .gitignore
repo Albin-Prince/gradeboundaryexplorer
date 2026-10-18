@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.build/
+.output/
+.vinxi/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Wrangler / deploy output
+.wrangler/
+
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/

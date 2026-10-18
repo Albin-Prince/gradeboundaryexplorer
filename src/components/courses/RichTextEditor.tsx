@@ -5,6 +5,7 @@ import Link from "@tiptap/extension-link";
 import { DOMParser as ProseMirrorDOMParser } from "@tiptap/pm/model";
 import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 // Converts plain-text/markdown-ish pasted content into HTML so headings,
 // bold text, and lists from pasted notes (e.g. "1. Overview & Format",
@@ -181,7 +182,7 @@ export function RichTextEditor({
 
   async function uploadImage(file: File) {
     if (file.size > 25 * 1024 * 1024) {
-      alert("Image must be under 25 MB");
+      toast.error("Image must be under 25 MB");
       return;
     }
     const path = `notes/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
@@ -190,7 +191,7 @@ export function RichTextEditor({
       upsert: false,
     });
     if (error) {
-      alert("Upload failed: " + error.message);
+      toast.error("Upload failed: " + error.message);
       return;
     }
     const { data } = await supabase.storage

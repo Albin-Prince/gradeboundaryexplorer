@@ -69,10 +69,30 @@ function PageView() {
   function handleAccept() { if (!scrolledToBottom || saving) return; setSaving(true); localStorage.setItem(TERMS_KEY, new Date().toISOString()); setAccepted(true); setSaving(false); }
 
   if (page.isLoading) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">Loading...</div>;
-  if (!page.data) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]"><div className="text-center"><h1 className="text-2xl font-bold">Page not found</h1><Link to="/" className="mt-3 inline-block text-blue-500 hover:underline">← Back to explorer</Link></div></div>;
 
-  const p = page.data;
-  const pageText = isTermsPage ? DETAILED_TERMS : p.text;
+  let p = page.data as any;
+
+  // Fall back to the embedded terms text if the database row is missing so a
+  // user can always accept the terms and continue (otherwise they are stuck in
+  // a redirect loop from the authenticated layout).
+  if (!p && isTermsPage) {
+    p = { title: "Terms & Conditions", slug: "terms-and-privacy", text: DETAILED_TERMS, files: [] };
+  }
+
+  if (!p) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold">Page not found</h1>
+          <Link to="/" className="mt-3 inline-block text-blue-500 hover:underline">
+            ← Back to explorer
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const pageText = p.text;
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
       <header className="border-b border-[var(--border)] bg-[var(--card-bg)]"><div className="mx-auto flex max-w-4xl items-center justify-between p-4"><div className="flex flex-wrap items-center gap-3 text-sm"><Link to="/" className="font-semibold">📊 Grade Explorer</Link>{(all.data || []).map((pg: any) => <Link key={pg.slug} to="/p/$slug" params={{ slug: pg.slug }} className="text-[var(--text-muted)] hover:text-[var(--text-main)]">{pg.title}</Link>)}</div><ThemeToggle /></div></header>

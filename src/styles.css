@@ -51,8 +51,6 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-
   --bg: #f7fafc;
   --sidebar-bg: #1a202c;
   --sidebar-fg: #ffffff;

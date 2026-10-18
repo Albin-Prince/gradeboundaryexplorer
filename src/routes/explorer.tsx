@@ -3,6 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import { DATA, GRADE_COLORS, GCSE_GRADES, DOUBLE_SCIENCE_GRADES, A_GRADES, predict } from "@/lib/grade-utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
+const DATA_DISCLAIMER =
+  "2026 boundaries were normalised from an AI-parsed PDF and are not yet verified against official exam-board publications — treat them as estimates.";
+
 export const Route = createFileRoute("/explorer")({
   head: () => ({
     meta: [
@@ -22,7 +25,6 @@ function ExplorerPage() {
   const [board, setBoard] = useState("");
   const [subject, setSubject] = useState("");
   const [tier, setTier] = useState("");
-  const [paper, setPaper] = useState("Overall");
   const [showPct, setShowPct] = useState(false);
 
   const quals = Object.keys(DATA);
@@ -58,8 +60,6 @@ function ExplorerPage() {
     return `${Math.round((v / maxMark) * 100)}%`;
   };
 
-  const papers = ["Overall", "Paper 1", "Paper 2", "Paper 3"];
-
   return (
     <div className="mx-auto max-w-6xl p-6">
       <header className="mb-6 flex items-start justify-between gap-4">
@@ -78,12 +78,15 @@ function ExplorerPage() {
         <Field label="Exam Board"><Select value={board} onChange={setBoard} options={boards} disabled={!qual} /></Field>
         <Field label="Subject"><Select value={subject} onChange={setSubject} options={subjects} disabled={!board} /></Field>
         <Field label="Tier"><Select value={tier} onChange={setTier} options={tiers} disabled={!subject} /></Field>
-        <Field label="Paper"><Select value={paper} onChange={setPaper} options={papers} disabled={!showing} /></Field>
         <label className="col-span-full mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
           <input type="checkbox" checked={showPct} onChange={(e) => setShowPct(e.target.checked)} />
           Show as % of max mark
         </label>
       </section>
+
+      <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        {DATA_DISCLAIMER}
+      </div>
 
       {!showing ? (
         <div className="mt-20 text-center text-[var(--text-muted)]">
@@ -96,8 +99,7 @@ function ExplorerPage() {
             {subject} <span className="font-normal text-[var(--text-muted)]">({board} {tier})</span>
           </h2>
           <p className="mb-6 text-sm text-[var(--text-muted)]">
-            View: <strong>{paper}</strong>
-            {paper !== "Overall" && <span className="ml-2 text-amber-500">— per-paper data not yet imported, showing overall</span>}
+            View: overall (per-paper breakdown not yet imported)
           </p>
 
           {pred && (

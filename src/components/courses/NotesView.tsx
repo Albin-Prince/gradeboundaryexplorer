@@ -28,6 +28,23 @@ function buildTree(nodes: Node[]) {
   return roots;
 }
 
+// Lightweight HTML sanitiser for user/admin-supplied note content rendered
+// with dangerouslySetInnerHTML. Strips script/style, event-handler attributes,
+// javascript: URLs, and dangerous tags (iframe/object/embed/form).
+function sanitizeHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/\s+on\w+="[^"]*"/gi, "")
+    .replace(/\s+on\w+='[^']*'/gi, "")
+    .replace(/\s+on\w+=[^\s>]+/gi, "")
+    .replace(/javascript:/gi, "javascript:blocked:")
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
+    .replace(/<object[\s\S]*?<\/object>/gi, "")
+    .replace(/<embed[\s\S]*?>/gi, "")
+    .replace(/<form[\s\S]*?<\/form>/gi, "");
+}
+
 export function NotesView({ nodes: initialNodes }: { nodes: Node[] }) {
   const tree = useMemo(() => buildTree(initialNodes), [initialNodes]);
   const firstLeaf = useMemo(() => {
@@ -134,7 +151,7 @@ function NoteContent({ selected, liveContent }: { selected: any; liveContent: Re
     return (
       <div
         className="notes-content rich-text-content max-w-none text-[var(--text-main)]"
-        dangerouslySetInnerHTML={{ __html: cached.html }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(cached.html) }}
       />
     );
   }
@@ -144,7 +161,7 @@ function NoteContent({ selected, liveContent }: { selected: any; liveContent: Re
     return (
       <div
         className="notes-content rich-text-content max-w-none text-[var(--text-main)]"
-        dangerouslySetInnerHTML={{ __html: selected.content }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(selected.content) }}
       />
     );
   }

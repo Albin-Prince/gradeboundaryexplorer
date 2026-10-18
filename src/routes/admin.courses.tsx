@@ -959,11 +959,11 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
   async function upload(file: File) {
     const safeLabel = (label.trim() || btn.label || "").trim();
     if (!safeLabel) {
-      alert("Add a label before uploading a file.");
+      toast.error("Add a label before uploading a file.");
       return;
     }
     if (file.size > 25 * 1024 * 1024) {
-      alert("File must be under 25 MB");
+      toast.error("File must be under 25 MB");
       return;
     }
     setUploading(true);
@@ -971,7 +971,7 @@ function ButtonEditor({ btn, rowId, onChange, upBtn, delBtn }: any) {
       const path = `courses/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
       const { error } = await supabase.storage.from("page-assets").upload(path, file);
       if (error) {
-        alert("Upload failed: " + error.message);
+        toast.error("Upload failed: " + error.message);
         return;
       }
       // Uploading a file clears the URL (a button is either a link or a file, not both)
@@ -1156,9 +1156,9 @@ function NotesEditor({ sectionId }: { sectionId: string }) {
     setPublishing(true);
     try {
       await publishFn();
-      alert("Build triggered! Changes will be live in a few minutes.");
+      toast("Build triggered! Changes will be live in a few minutes.");
     } catch (e: any) {
-      alert("Publish failed: " + (e?.message || "Unknown error"));
+      toast.error("Publish failed: " + (e?.message || "Unknown error"));
     } finally {
       setPublishing(false);
     }
@@ -1347,11 +1347,11 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
 
   async function handleSync() {
     if (!docUrl.trim()) {
-      alert("Please paste a Google Doc URL first.");
+      toast.error("Please paste a Google Doc URL first.");
       return;
     }
     if (!docUrl.includes("docs.google.com/document/")) {
-      alert("URL must be a Google Docs document link.");
+      toast.error("URL must be a Google Docs document link.");
       return;
     }
     setSyncing(true);
@@ -1363,9 +1363,9 @@ function NodeEditor({ node, sectionId, onSave, upFn }: any) {
       setContent(synced);
       patchNodeInCache({ source_url: docUrl.trim(), content: synced });
       setStatus("saved");
-      alert("Synced successfully!");
+      toast("Synced successfully!");
     } catch (e: any) {
-      alert("Sync failed: " + (e?.message || "Unknown error"));
+      toast.error("Sync failed: " + (e?.message || "Unknown error"));
     } finally {
       setSyncing(false);
     }
