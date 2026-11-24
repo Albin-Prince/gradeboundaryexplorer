@@ -2,6 +2,8 @@
 
 UK exam grade-boundary explorer, mock tracker, and 2027 boundary predictor for GCSE and A-Level students.
 
+Planning: [`plan.md`](plan.md) — free student hub strategy plus the phase-by-phase delivery plan (canonical copies in `docs/`).
+
 ## Stack
 
 - [TanStack Start](https://tanstack.com/start) (React 19) + Vite 7
