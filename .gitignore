@@ -29,3 +29,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# harvested source PDFs (re-downloaded on demand)
+.cache/
