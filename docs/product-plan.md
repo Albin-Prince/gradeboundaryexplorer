@@ -1,5 +1,7 @@
 # Product plan v3: a free, student-only revision hub
 
+**Delivery detail:** week-by-week tasks, gates and budgets live in `docs/implementation-plan.md`.
+
 **Scope:** free for every student; no B2B, no teacher tools, no class tracking. Boundaries, revision
 notes, past-paper links, grade tracking and (later) flashcards in one place. Accounts exist only so a
 student can save their own grades across devices. Teacher licensing is parked in section 12.
