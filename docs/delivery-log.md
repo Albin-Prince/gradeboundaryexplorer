@@ -44,16 +44,19 @@ Short record of what actually shipped, what is deliberately deferred and why. St
   - Every HTML page view still reaches the worker, because the worker serves the SPA document: one
     Worker request per page view. Free tier is 100,000 requests/day, so the practical ceiling today is
     ~100k page views/day; a page render costs well under the 10 ms CPU allowance.
-  - The quota-free upgrade is to emit one static `index.html` per public route at build time and exclude
-    those paths from `_routes.json`. Cloudflare then serves pages from the CDN and the worker only runs
-    for server functions (auth, courses), which is both cheaper and faster than runtime SSR.
+  - Implemented: `scripts/emit-static-html.mjs` writes one static `index.html` per public route (158)
+    by capturing the document from the built worker, then excludes `/`, `/explorer`, `/predictor`,
+    `/courses` and `/gcse/*` from `_routes.json`. Pages are now served from the CDN; the worker only
+    handles server functions.
+  - Residual cost: each visit still makes ~2 `_serverFn` calls (session lookup, visit tracking), so a
+    page view costs about 2 Worker requests rather than 1. That is ~50k page views/day on the free
+    tier, and the visit tracker is the first thing to drop if that ever matters.
   - Do not switch to runtime SSR: it adds CPU per request for no quota benefit.
 
 **Next five**
 
-  1. Emit static HTML for the 158 public routes and exclude them from `_routes.json` (zero Worker
-     invocations for page views).
-  2. Move to server rendering (the blocked item above) so hubs ship real HTML.
-  3. Papers schema + AQA harvester for Maths and Combined Science.
-  4. Internal linking: board/subject index pages that list every hub.
+  1. Papers schema and the AQA harvester, starting with Maths and Combined Science.
+  2. Internal linking: board/subject index pages that list every hub.
+  3. Reduce per-visit server functions (make visit tracking fire-and-forget or client-side only).
+  4. Run the harvested paper URLs through the link checker before they go live.
   5. Analytics events for calculator use and outbound board clicks.

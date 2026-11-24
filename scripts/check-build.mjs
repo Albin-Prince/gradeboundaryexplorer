@@ -35,6 +35,19 @@ else if (bundle.size < 100000) failures.push(`client bundle ${bundle.file} looks
 const routes = read("_routes.json");
 if (!routes.includes("/")) failures.push("_routes.json does not include the site root");
 
+const shell = read("index.html");
+if (shell.length < 300) failures.push("static shell dist/index.html is missing or truncated");
+if (!shell.includes('<div id="root">')) failures.push("static shell does not mount the app");
+
+const hubShell = read("gcse/aqa/mathematics/index.html");
+if (hubShell.length < 300) failures.push("AQA maths hub was not emitted as static HTML");
+
+const staticPages = fs
+  .readdirSync(dist, { recursive: true })
+  .filter((entry) => String(entry).endsWith("index.html")).length;
+if (staticPages < 150) failures.push(`only ${staticPages} static pages were emitted`);
+if (!routes.includes('"/gcse/*"')) failures.push("_routes.json does not exclude /gcse/* from the worker");
+
 const robots = read("robots.txt");
 if (!robots.includes("Sitemap:")) failures.push("robots.txt does not point at the sitemap");
 
