@@ -1,12 +1,12 @@
-# Product plan v2: a free, student-only revision hub
+# Product plan v3: a free, student-only revision hub
 
-**Scope change from v1:** no B2B, no teacher tools, no class tracking, free for every student.
-Grade boundaries + revision notes + (later) flashcards in one place, positioned against Save My Exams
-but without the paywall. Teacher licensing is parked in section 11, not planned.
+**Scope:** free for every student; no B2B, no teacher tools, no class tracking. Boundaries, revision
+notes, past-paper links, grade tracking and (later) flashcards in one place. Accounts exist only so a
+student can save their own grades across devices. Teacher licensing is parked in section 12.
 
-**North star:** a student can land on one page for their board and subject, see the boundaries, convert
-their mock mark into a grade, see exactly which topics they are missing, and revise those topics — free,
-without an account.
+**North star:** a student lands on one page for their board and subject, sees the boundaries, converts a
+mock mark into a grade, opens the official past paper and mark scheme, sees which topics to revise, and
+tracks the result. Free; an account is only needed to save that tracking beyond one device.
 
 ---
 
@@ -14,53 +14,131 @@ without an account.
 
 | Player | What they give | What they charge | Gap |
 | --- | --- | --- | --- |
-| Exam boards | Official boundaries PDFs | Free | Fragmented, no conversion, no notes |
-| Save My Exams | Notes, exam questions, mark schemes | ~£8/mo | Paywalled at the exact moment of panic |
+| Exam boards | Official boundaries and past papers (PDF) | Free | Fragmented, no conversion, no notes |
+| Save My Exams | Notes, exam questions, mark schemes | ~£8/mo | Paywalled at the moment of panic |
 | BBC Bitesize | Notes, videos | Free | Not board-specific, no boundaries |
-| Physics & Maths Tutor | Past papers | Free | No notes layer, no grade conversion |
+| Physics & Maths Tutor | Past papers by topic | Free | No notes layer, no grade conversion |
 | The Student Room / Reddit | Threads, leaked tables | Free | Unreliable, untraceable |
 
-Free removes the biggest drop-off in exam season (no card at 07:55 on results day) and removes almost all
-of the data-protection and safeguarding burden that accounts and tracking create. The cost moves from
-infrastructure to content: that is the constraint this plan is built around.
+Free removes the biggest drop-off in exam season and makes the product shareable without a card. The cost
+moves from infrastructure to content, which is the constraint this plan is built around.
 
-Free does **not** mean vanity metrics. It means: no login wall, no tracking of minors, no ads that
-profile children, and infrastructure that costs pocket money until traffic justifies more.
+Free does **not** mean: login walls, tracked minors, published personal data, or ad networks that profile
+children. Accounts exist for one purpose (saving a student's own marks) and the site is fully usable
+without one.
 
 ---
 
 ## 2. Product shape
 
-Four surfaces, one loop:
+Five surfaces, one loop:
 
-1. **Hub page** `/gcse/aqa/maths` — the SEO destination and the product. Boundaries for every series,
-   the mark-to-grade calculator inline, the spec topic map, links into notes, past papers, exam dates.
-2. **Calculator** `/calculator?mark=57&board=aqa&subject=maths&tier=higher` — the front door for
-   'what grade is 57 in AQA maths'. Shareable, embeddable, no login.
-3. **Note page** `/gcse/aqa/maths/algebra/quadratics` — original explanation, worked examples,
-   exam-style question with a mark scheme, common mistakes, spec references, related topics.
-4. **Flashcards** (later) `/flashcards/gcse/aqa/maths` — generated from the notes, spaced repetition,
-   local-first, works offline.
+1. **Subject hub** `/gcse/aqa/maths` — the SEO destination. Boundaries for every series, the calculator,
+   the spec topic map, the papers table, note links, exam dates.
+2. **Calculator** `/gcse/aqa/maths/calculator?mark=57` — 'what grade is 57 in AQA maths', shareable,
+   embeddable, no login.
+3. **Papers** `/gcse/aqa/maths/paper-1` — every series for that component with Question paper / Mark
+   scheme / Examiner report buttons that open the **board's own PDF**, plus the subject landing page.
+4. **Note page** `/gcse/aqa/maths/algebra/quadratics` — original explanation, worked examples,
+   exam-style question with mark scheme, common mistakes, spec refs, related topics.
+5. **Tracker** `/my-grades` — mock marks, computed grades, target grades, progress across the year.
+   Works locally without an account; an account syncs it across devices.
 
-Every surface links to the other three, in both directions. The hub is the page that ranks; the note is
-the page that gets bookmarked; the calculator is the page that gets shared; the flashcards are the reason
-to come back in February.
+The hub ranks; the paper page captures the long tail ('AQA maths paper 1 mark scheme 2024'); the note gets
+bookmarked; the calculator gets shared; the tracker brings them back in February.
 
 ---
 
-## 3. Content model: write once, map to every board
+## 3. Papers layer: link to the boards, never host
 
-This is the difference between a 400-page project and a 4,000-page one. Maths is maths; the boards differ
-in codes, sequence and wording, not in the underlying concept.
+Students want the real PDF from the board, not a copy. We store a verified link and send them to
+`filestore.aqa.org.uk`, `qualifications.pearson.com`, `ocr.org.uk` or `wjec.co.uk`.
 
-  - **Concept library**: one canonical note per concept (e.g. 'solving quadratics by factorising').
-  - **Spec mapping layer**: a table of board + spec code + tier + topic path -> concept id, plus the
-    board's own wording where it matters. One concept then appears under AQA, Edexcel and OCR.
-  - **Original content only**: never copy board specification text, mark schemes or Save My Exams. Use
-    spec codes and topic names descriptively, with attribution, and link to official past papers rather
-    than hosting them.
+**Data model** (`papers` table, one row per asset):
 
-Coverage staircase (by share of exam entries, not by how interesting the subject is):
+| Field | Example |
+| --- | --- |
+| qual / board / spec | GCSE / AQA / 8300 |
+| component | Paper 1 (Non-calculator), 8300/1H |
+| series | 2024 June |
+| asset | qp / ms / er |
+| url | https://filestore.aqa.org.uk/.../AQA-8300H-QP-JUN24.PDF |
+| filename, bytes | AQA-8300H-QP-JUN24.PDF, 1.2 MB |
+| source_page | the board materials page it was found on |
+| checked_at, http_status | 2026-11-24, 200 |
+
+**Never construct a URL at request time.** Board schemes change without notice, so every URL is discovered
+from the board's own materials page at import, stored, and re-checked monthly. What the schemes actually
+look like:
+
+| Board | Pattern | Reality |
+| --- | --- | --- |
+| AQA | `filestore.aqa.org.uk/sample-papers-and-mark-schemes/{yyyy}/{month}/AQA-{spec}{tier}-{QP\|MS\|ER}-{MON}{YY}.PDF` | Close to regular; verify each component, tiers and series |
+| Pearson Edexcel | `qualifications.pearson.com/content/dam/pdf/.../1MA1_1H_que_20230606.pdf` | Per-series filenames, no runtime pattern; harvest from Exam materials |
+| OCR | `ocr.org.uk/Images/{opaque-id}.pdf` | Opaque numeric ids; must be harvested |
+| WJEC / Eduqas | `wjec.co.uk/media/...`, `eduqas.co.uk/media/...` | Opaque; harvest per qualification |
+| CCEA | `ccea.org.uk/...` | Opaque; harvest |
+| Cambridge (CAIE) | papers portal | Recent series often need a school login: link the qualification page, label 'account required' |
+
+**Rules:**
+
+  - Link only. No proxying, no caching, no rehosting, no framebuffer; `rel="noopener"`, straight to the PDF.
+  - Examiner reports are published late and some boards have stopped: show 'not published', never a dead link.
+  - Every paper row also stores a `landing_url` (the qualification's materials page) used when a deep link
+    rots, so a 404 still lands the student somewhere useful.
+  - Weekly link check (HEAD, expect 200 + `application/pdf`); failures are flagged in the admin view and
+    replaced by the landing page automatically.
+  - Cite the source ('Source: AQA') and the date checked.
+
+**Import pipeline:** per board + spec, fetch the official materials page once per series, extract anchors
+ending in `.pdf`, classify by label (question paper, mark scheme, examiner report), normalise to component
+and series, then human-check a sample per board. Discovered links only; no guessing.
+
+---
+
+## 4. Accounts and grade tracking
+
+Optional, minimal, and built for under-18s from the start.
+
+**Guest first.** The tracker writes to localStorage: subjects, mock series, marks, target grades. No
+account, no cookie, no prompt. 'Save this across devices' is the only reason to sign up, offered after the
+student has entered their first mock, not before.
+
+**Account:** email magic link or email + password (Supabase Auth). Sign-up asks for an email, an optional
+display name (pseudonyms welcome), and an age bracket (under 13 / 13-15 / 16-17 / 18+). Under 13 is
+blocked from accounts and stays in guest mode. No school, no real name, no date of birth beyond the
+bracket, no phone number, no location.
+
+**Data stored:** pinned subject/tier, mock label and date, marks and max marks per paper, optional target
+grade, optional short note. The grade itself is computed in the browser from the boundary dataset, so the
+server never needs to store a derived grade or a history of what was viewed. Existing schema already has
+`profiles`, `pinned_subjects`, `mock_scores` with RLS per user; the tracker mostly completes what is there.
+
+**Security:** RLS on every table (already present), Turnstile on sign-up and reset, rate limits on auth,
+email verification before first sign-in, session revocation on password change, no service-role key in the
+browser, RLS test suite in CI.
+
+**Rights:** one-click export (JSON of everything the student entered) and one-click delete (cascade).
+Inactive accounts get a reminder at 18 months and are deleted at 24 months. Privacy notice in plain
+English, with a DPIA and AADC assessment written before launch because the users are children.
+
+**Defaults for children (AADC):** high privacy, no profiling, no behavioural ads, no nudge techniques, no
+streak pressure, no location, no contact access. The tracker is a notebook, not a growth loop.
+
+---
+
+## 5. Content model: write once, map to every board
+
+One canonical note per concept, mapped to each board's spec codes and topic names. Maths is maths;
+duplicating by board would triple the work for no student benefit.
+
+  - **Concept library:** one note per concept (e.g. 'solving quadratics by factorising').
+  - **Spec mapping:** board + spec code + tier + topic path -> concept id, with the board's wording
+    where it matters.
+  - **Original content only:** never copy board specification text, mark schemes or a competitor's notes.
+    Past papers are linked, not mirrored (section 3).
+
+Coverage staircase, by share of exam entries:
 
 | Wave | Subjects | Concepts | Share of GCSE entries |
 | --- | --- | --- | --- |
@@ -69,160 +147,146 @@ Coverage staircase (by share of exam entries, not by how interesting the subject
 | 3 | History, Geography, Computer Science, Business | ~90 | ~85% |
 | 4 | Everything else, then A-Level | ~300 | 100% |
 
-Production pipeline per page: LLM first draft -> teacher review -> spec/fact check -> publish -> annual
-review. Realistic throughput solo is 3-5 pages/day at quality; with two part-time reviewers, 10-15.
-Budget £20-40 per reviewed page if outsourced; 250 pages is £5-10k or ~150 hours of your own time.
+Pipeline: LLM draft -> teacher review -> spec/fact check -> publish -> annual review. Solo throughput is
+3-5 pages/day at quality; two part-time reviewers get 10-15. £20-40 per reviewed page outsourced.
 
 ---
 
-## 4. Phases
+## 6. Phases
 
 ### Phase 0 — Foundation (weeks 1-3)
 
   - Finish the data claim: A-Level from PDFs, Combined Science pairs, WJEC/Eduqas/CCEA/IGCSE, option routes.
-  - Re-enable prerendering so every page exists as real HTML (without it, nothing else in this plan works).
-  - Analytics that count pageviews, not people: no cookies, no user ids, no third-party profiling.
-  - Legal: original-content policy, attribution page, 'not affiliated' terms, privacy notice, AADC note
-    written even though there are no accounts yet.
-  - **Exit:** every boundary row cites a source; sitemap live; build smoke test in CI.
+  - Restore prerendering so every page is real HTML; build smoke test in CI.
+  - Privacy-first analytics (pageviews, no people, no cookies).
+  - Legal: original-content policy, attribution, terms, privacy notice, DPIA and AADC assessment for
+    accounts and children's data.
+  - **Exit:** every boundary row cites a source; sitemap live; DPIA signed off.
 
-### Phase 1 — The hub (weeks 3-8)
+### Phase 1 — The hub, the papers and the tracker (weeks 3-10)
 
-  - Generate one hub per qualification/board/subject/tier (~3,000 URLs) with boundaries, calculator,
-    spec map, exam dates and note links.
-  - Mark-to-grade calculator with shareable URL and OG image; instant, keyboard-friendly, works offline.
-  - Results-day mode: publish banner, edge-cached JSON, static fallback, sub-second pages.
-  - Search Console, sitemap submission, internal linking rules, breadcrumbs, JSON-LD.
-  - **Exit:** 1,000+ pages indexed; 10k organic clicks/week in season; calculator completion >60%.
+  - Hub template + one page per qual/board/subject/tier (~3,000 URLs).
+  - Calculator route with shareable URL and OG image.
+  - Papers: `papers` table, per-board harvesters, weekly link checker, landing-page fallback,
+    component pages (`/gcse/aqa/maths/paper-1`).
+  - Accounts: magic link, 13+ gate, export, delete, RLS tests, Turnstile, rate limits.
+  - Tracker v1: add mock, compute grade, set target, see distance to next grade; guest mode first.
+  - **Exit:** 1,000+ pages indexed; 95% of AQA/Edexcel/OCR series have working QP + MS links;
+    tracker usable end to end without an account.
 
 ### Phase 2 — First notes (weeks 6-14)
 
-  - Note template + MDX content pipeline in the repo; concept library + spec mapping tables.
-  - 120 pages across Maths, Combined Science and English Language (wave 1), reviewed.
-  - Each note carries: spec refs, exam-style question, mark scheme, common mistakes, related concepts.
-  - Hub pages switch from 'notes coming soon' to real links as coverage lands per topic.
-  - **Exit:** 120 reviewed pages, 85% of wave-1 topics covered, notes average 3+ minutes on page.
+  - Note schema + 120 reviewed pages across Maths, Combined Science, English Language.
+  - Each note: spec refs, exam-style question, mark scheme, common mistakes, related concepts.
+  - Hub pages link real notes as coverage lands.
+  - **Exit:** 120 reviewed pages; 85% of wave-1 topics covered.
 
 ### Phase 3 — Flashcards and habit (weeks 12-20)
 
-  - Auto-generate card decks from note front/back fields (design the schema now, not later).
-  - Spaced repetition with local-first storage; optional magic-link account purely for sync, no PII.
-  - Progress is local and private: 'you are 6 marks off a 7 in Algebra' with no server-side profile.
-  - Exam-season reminder via optional email only; no push notifications to minors.
+  - Decks generated from note front/back fields; FSRS scheduling in the browser; works offline.
+  - Sync only when signed in; guest decks stay local.
+  - Two honest emails at most: 'boundaries published' and 'mock season'.
   - **Exit:** 20k deck sessions, 30% week-4 return among flashcard users.
 
 ### Phase 4 — Complete the library (months 5-12)
 
-  - Waves 2-4 of notes; A-Level notes for the top 10 subjects.
-  - Past-paper question index by topic (links, not hosted copies).
-  - Results-day machine: first to publish, press-ready data stories, share cards.
-  - Annual refresh pipeline so 2027 boundaries land within an hour of publication.
-  - **Exit:** 85% of GCSE entries have notes for their board; 1M+ peak monthly; 70% returning in season.
+  - Waves 2-4 notes; A-Level notes for the top 10 subjects.
+  - Past-paper questions indexed by topic (links out, never rehosted).
+  - Results-day machine: publish first, press-ready data stories, share cards.
+  - Annual refresh so 2027 boundaries and 2026 papers land within the hour.
+  - **Exit:** 85% of GCSE entries covered by notes; 1M+ peak monthly; 70% returning in season.
 
 ---
 
-## 5. Growth
+## 7. Growth
 
-1. **SEO is the product.** Two query families land on the same hub: 'AQA GCSE maths grade boundaries'
-   and 'AQA GCSE maths revision notes'. The hub ranks for both, the notes keep the visit, the calculator
-   earns the share. Target 3,000-5,000 indexable pages by year two.
-2. **Results day.** Publish boundaries within the hour, free, no sign-up. Every newsroom and every
-   group chat needs one link; be that link. Pre-write the grade-inflation story with real numbers.
-3. **Shareable calculator.** 'I got 57 in AQA Maths Higher, that is a 6' as an image. Zero PII, free
-   distribution, works in Snapchat/TikTok/WhatsApp.
-4. **Communities and creators.** r/GCSE, The Student Room, TikTok revision accounts; give them a free
-   link that is better than a screenshot of a PDF.
-5. **Teachers, without tracking them.** They will recommend the site because it is free and accurate.
-   That is word of mouth, not a product surface: no class lists, no dashboards, no accounts for staff.
+1. **SEO is the product.** Two query families hit the same hub: 'AQA GCSE maths grade boundaries' and
+   'AQA GCSE maths revision notes'; a third hits the paper pages: 'AQA maths paper 1 2024 mark scheme'.
+2. **Results day.** Publish within the hour, free, no sign-up; be the link every group chat shares.
+3. **Shareable calculator and result cards.** Image, no PII, works in WhatsApp/TikTok.
+4. **Communities and creators.** r/GCSE, The Student Room, TikTok revision accounts.
+5. **Teachers by word of mouth only.** No staff accounts, no class lists, no dashboards.
 
 ---
 
-## 6. Money and cost
-
-Free for students; the site must be cheap enough that nobody has to pay for it.
+## 8. Money and cost
 
 | Line | Monthly |
 | --- | --- |
 | Cloudflare Pages/Workers + CDN | £0-20 |
-| Supabase (only for optional sync/alerts) | £0-25 |
-| Email alerts (Resend free tier) | £0 |
-| Search/analytics (privacy-first) | £0-9 |
-| Domain, misc | £2 |
+| Supabase (auth, tracker, alerts; free to 50k MAU) | £0-25 |
+| Email (Resend free tier) | £0 |
+| Analytics, domain, misc | £0-11 |
 | **Total** | **under £60** |
 
-Content is the only real cost: ~£25/page reviewed, or your time. Funding options that do not break the
-free promise, in order of preference:
+Content is the real cost (~£25/page reviewed, or time). Funding that keeps the free promise: self-funded
+first, donations after results day, one contextual sponsorship slot (no tracking), and a future Pro tier
+for extras (printable workbooks) that never gates boundaries, papers, notes or flashcards.
 
-1. Self-funded until traffic proves the wedge (recommended while solo).
-2. Donations / 'buy me a coffee' after results day; low yield but zero strings.
-3. Contextual sponsorship from a revision-adjacent brand (one static slot, no tracking, no profiling,
-   never an ad network aimed at minors).
-4. A future Pro tier for extras (past-paper packs, printable workbooks) that never gates boundaries,
-   notes or flashcards. Decide in year two, with data.
-
-Deliberately rejected: behaviourally targeted ads (illegal-ish for under-18s under the AADC), paywalling
-boundaries, selling data, and school licensing.
+Rejected: behavioural ads, paywalling boundaries, selling data, school licensing.
 
 ---
 
-## 7. Technical shape
+## 9. Technical shape
 
-  - Content as MDX in the repo, validated at build time (front matter: board, spec refs, concept id,
-    tier, exam question, mark scheme). Broken links or missing mark schemes fail the build.
-  - Everything prerendered; the worker serves static HTML and a small JSON API for the calculator.
-  - No database on the read path; no auth for readers; optional Supabase only for email alerts and sync.
-  - Flashcard scheduling in the browser (FSRS or SM-2) with localStorage; export/import as JSON.
-  - Search: build-time index (Pagefind or a small JSON index), no third-party search script.
-  - Budgets: <100KB JS on hub and note pages, LCP <1.5s on mid-range Android, Lighthouse 95+.
+  - Content as MDX in the repo, validated at build (front matter: board, spec refs, concept id, tier,
+    question, mark scheme). Missing pieces fail the build.
+  - Everything prerendered; worker serves static HTML plus small JSON (boundaries, papers).
+  - No DB on the read path; Supabase only for auth, tracker and alerts.
+  - Papers served from a generated JSON snapshot, refreshed by the harvester; link checker runs weekly.
+  - Flashcards: FSRS in the browser, localStorage, JSON export; sync via Supabase when signed in.
+  - Budgets: <100KB JS on hub/paper pages, LCP <1.5s mid-range Android, Lighthouse 95+.
 
 ---
 
-## 8. Legal and safeguarding
+## 10. Legal and safeguarding
 
-  - Notes and questions are original; past papers are linked to the board's own site, never rehosted.
-  - Boundaries are facts with a source citation and retrieval date; a public corrections log.
-  - No accounts for minors means no profiles, no tracking, no cookies beyond a theme preference.
-  - If email alerts ship: single field, double opt-in, delete-on-request, no marketing beyond the
-    two alerts the student asked for.
+  - Notes and questions original; past papers linked to the board's domain, never rehosted.
+  - Boundaries are facts with source citation and retrieval date; public corrections log.
+  - Accounts: DPIA, AADC defaults, data minimisation, 13+ gate, export/delete, 24-month retention rule.
+  - No ads that profile children; no third-party scripts on pages aimed at students.
   - Accessibility: WCAG 2.2 AA, keyboard-first calculator, colour-blind-safe grade colours.
 
 ---
 
-## 9. Metrics
+## 11. Metrics
 
 | Metric | Year 1 | Year 2 | Year 3 |
 | --- | --- | --- | --- |
 | Indexed pages | 1,500 | 4,000 | 6,000 |
 | Reviewed note pages | 120 | 600 | 1,200 |
+| Past-paper links verified | 2,000 | 6,000 | 9,000 |
+| Broken paper links (weekly) | 0 | 0 | 0 |
 | Peak monthly uniques (August) | 300k | 1M | 2M |
 | In-season monthly actives | 50k | 200k | 350k |
 | Calculator sessions / month (season) | 80k | 400k | 800k |
-| Flashcard sessions / month | 5k | 80k | 250k |
+| Mocks logged / month (season) | 15k | 120k | 300k |
+| Accounts created | 10k | 60k | 150k |
 | Organic clicks/week (season) | 8k | 60k | 150k |
 | Results-day p95 response | <800ms | <500ms | <400ms |
 
-Vanity metrics to ignore: registered users, pageviews without completion, social followers.
+Vanity metrics to ignore: followers, pageviews without completion, time on page without an action.
 
 ---
 
-## 10. First 90 days
+## 12. First 90 days
 
-1. Restore prerendering + build smoke test; submit sitemap.
-2. Finish the data claim: A-Level, Combined Science pairs, WJEC/Eduqas/CCEA, IGCSE.
-3. Ship the mark-to-grade calculator route with shareable URL and OG image.
-4. Build the hub template and generate every subject page from the dataset.
-5. Write the note schema and 12 pilot pages in AQA Maths, with teacher review.
-6. Instrument privacy-first analytics and set the two dashboards: search and calculator.
-7. Write the content pipeline docs (how a page gets drafted, reviewed and published) so contributors
-   can help without you in the loop.
+1. Prerendering + build smoke test; sitemap submitted.
+2. Data claim finished: A-Level, Combined Science pairs, WJEC/Eduqas/CCEA, IGCSE.
+3. Calculator route with shareable URL and OG image.
+4. Hub template generated from the dataset.
+5. Papers: schema, AQA/Edexcel/OCR harvesters, weekly link checker, component pages, landing fallbacks.
+6. Accounts: magic link, 13+ gate, Turnstile, export, delete, RLS tests, DPIA/AADC paperwork.
+7. Tracker v1: guest mode + signed-in sync, mock entry, grade and target display.
+8. Note schema + 12 pilot pages in AQA Maths with teacher review.
+9. Privacy-first analytics, Search Console, weekly metrics review.
 
 ---
 
-## 11. Parked (not in this plan)
+## 13. Parked (not in this plan)
 
-  - Teacher/class dashboards, student tracking, school licences, MAT analytics.
-  - Paid tiers of any kind until year two at the earliest.
-  - Behavioural ads, data licensing, or anything requiring a profile of a minor.
+  - Teacher/class dashboards, school licences, MAT analytics.
+  - Paid tiers until year two at the earliest.
+  - Behavioural ads, data licensing, anything requiring a profile of a minor.
 
-Revisit only if the free product reaches 500k+ in-season actives and the content pipeline is stable; the
-same dataset and note library would make the B2B version cheap to add later, in that order, not before.
+Revisit only if the free product reaches 500k+ in-season actives and the content pipeline is stable.
