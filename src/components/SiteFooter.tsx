@@ -11,7 +11,7 @@ export function SiteFooter() {
 
   const grouped = new Map<string, Array<{ slug: string; title: string; sort_order: number }>>();
   for (const col of COLUMNS) grouped.set(col, []);
-  for (const p of (pagesQ.data || []) as any[]) {
+  for (const p of (Array.isArray(pagesQ.data) ? pagesQ.data : []) as any[]) {
     if (p.placement !== "footer") continue;
     const col = COLUMNS.includes(p.footer_column as any) ? p.footer_column : "Resources";
     grouped.get(col)!.push({ slug: p.slug, title: p.title, sort_order: p.sort_order ?? 0 });

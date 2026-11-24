@@ -70,7 +70,9 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
     };
   }, [session]);
 
-  const sidebarPages = (pagesQ.data || [])
+  // The public page list is best-effort: a failed request must not blank the
+  // whole app, so keep the built-in navigation when the payload is not a list.
+  const sidebarPages = (Array.isArray(pagesQ.data) ? pagesQ.data : [])
     .filter((p: any) => p.placement === "sidebar")
     .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 

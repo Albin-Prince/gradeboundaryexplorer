@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { DATA, gradeForMark, gradesFor, predict, GRADE_COLORS } from "@/lib/grade-utils";
+import { DATA, gradeForMark, gradesFor, predict, GRADE_COLORS, PREDICTION_YEAR } from "@/lib/grade-utils";
 import {
   BarChart,
   Bar,
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/predictor")({
       {
         name: "description",
         content:
-          "Enter your raw mock mark and see what grade it would have achieved in every year from 2019 to 2026 across UK exam boards.",
+          "Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a 2027 projection.",
       },
     ],
   }),
@@ -57,18 +57,18 @@ function Predictor() {
         color: GRADE_COLORS[g] || "#6b7280",
       };
     });
-    const pred = predict(yearsData);
+    const pred = predict(yearsData, { maxMark });
     if (pred) {
       const g = gradeForMark(Number(mark), pred, qual);
       rows.push({
-        year: "2026*",
+        year: `${PREDICTION_YEAR}*`,
         grade: g,
         value: Math.max(1, gradesFor(qual).length - gradesFor(qual).indexOf(g)),
         color: GRADE_COLORS[g] || "#6b7280",
       });
     }
     return rows;
-  }, [yearsData, mark, qual]);
+  }, [yearsData, mark, qual, maxMark]);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
@@ -147,10 +147,10 @@ function Predictor() {
         {yearsData && mark !== "" && (
           <div className="mt-8 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
             <h2 className="mb-1 text-lg font-semibold">
-              {mark} / {maxMark} → grade by year
+              {mark} / {maxMark} → grade by series
             </h2>
             <p className="mb-4 text-sm text-[var(--text-muted)]">
-              2026 is predicted from historical trend (marked *)
+              {PREDICTION_YEAR} is projected from the historical trend (marked *)
             </p>
 
             <div style={{ width: "100%", height: 320 }}>
@@ -196,7 +196,7 @@ function Predictor() {
 
         {(!yearsData || mark === "") && (
           <p className="mt-10 text-center text-[var(--text-muted)]">
-            Choose a subject and enter a mark to see the prediction.
+            Choose a subject and enter a mark to see the grade by series.
           </p>
         )}
       </main>

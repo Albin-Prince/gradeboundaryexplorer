@@ -1,0 +1,319 @@
+{
+  "source": "data/grade-boundaries-gcse.csv",
+  "provenance": "Official AQA, Edexcel and OCR grade-boundary PDFs (June series only). Rebuild with: npm run data:build",
+  "boards": [
+    "AQA",
+    "Edexcel",
+    "OCR"
+  ],
+  "years": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "subjects": 77,
+  "subjectYears": 563,
+  "optionAggregates": [
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2019",
+      "tier": "Overall",
+      "options": 22
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2022",
+      "tier": "Overall",
+      "options": 20
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2023",
+      "tier": "Overall",
+      "options": 22
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2024",
+      "tier": "Overall",
+      "options": 22
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2025",
+      "tier": "Overall",
+      "options": 21
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2026",
+      "tier": "Overall",
+      "options": 20
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2019",
+      "tier": "Overall",
+      "options": 129
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2023",
+      "tier": "Overall",
+      "options": 140
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2024",
+      "tier": "Overall",
+      "options": 101
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2025",
+      "tier": "Overall",
+      "options": 111
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2026",
+      "tier": "Overall",
+      "options": 108
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 6
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 6
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2018",
+      "tier": "Overall",
+      "rows": 53
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 95
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 118
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 82
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 110
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 106
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2018",
+      "tier": "Overall",
+      "rows": 14
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 16
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 14
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 13
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2018",
+      "tier": "Overall",
+      "rows": 28
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 28
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 24
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 28
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 26
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 23
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 25
+    },
+    {
+      "board": "OCR",
+      "subject": "History A (Explaining the Modern World)",
+      "year": "2018",
+      "tier": "Higher",
+      "rows": 3
+    },
+    {
+      "board": "OCR",
+      "subject": "History A (Explaining the Modern World)",
+      "year": "2019",
+      "tier": "Higher",
+      "rows": 10
+    },
+    {
+      "board": "OCR",
+      "subject": "History A (Explaining the Modern World)",
+      "year": "2022",
+      "tier": "Higher",
+      "rows": 11
+    }
+  ],
+  "optionAggregateSubjects": [
+    "AQA::History",
+    "AQA::Religious Studies A",
+    "Edexcel::Design & Technology",
+    "Edexcel::History",
+    "Edexcel::Religious Studies A",
+    "Edexcel::Religious Studies B",
+    "OCR::History A (Explaining the Modern World)",
+    "OCR::Religious Studies"
+  ],
+  "skipped": {
+    "novemberSeries": 88,
+    "otherSeries": 0
+  },
+  "warnings": [],
+  "errors": []
+}

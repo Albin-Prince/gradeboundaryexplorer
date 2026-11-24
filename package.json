@@ -12,7 +12,9 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "data:build": "node scripts/import-boundaries.mjs && node scripts/import-a-level.mjs",
+    "data:verify": "node scripts/audit-grade-boundaries.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
