@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { nitro } from "nitro/vite";
@@ -5,14 +8,58 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
+const SITE_URL = "https://gradeboundaryexplorer.com";
+
+function slug(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/** Every subject hub becomes real HTML at build time; the worker only serves the shell for new routes. */
+function hubPages(): { path: string }[] {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "src/data/gcse.json"), "utf8"));
+    const boards = Object.keys(raw?.GCSE ?? {});
+    return boards.flatMap((board) =>
+      Object.keys(raw.GCSE[board] ?? {}).flatMap((subject) => {
+        const base = `/gcse/${slug(board)}/${slug(subject)}`;
+        return [{ path: base }, { path: `${base}/calculator` }];
+      }),
+    );
+  } catch {
+    return [];
+  }
+}
+
 export default defineConfig(() => {
+  const pages = [
+    { path: "/" },
+    { path: "/explorer" },
+    { path: "/predictor" },
+    { path: "/courses" },
+    ...hubPages(),
+  ];
+
   return {
     plugins: [
       tanstackStart({
         server: { entry: "server" },
+        sitemap: { enabled: true, host: SITE_URL },
+        pages,
+        prerender: {
+          enabled: false,
+          crawlLinks: false,
+          concurrency: 6,
+          failOnError: false,
+          autoSubfolderIndex: true,
+          retryCount: 1,
+        },
       }),
-      // Cloudflare Pages serves the SSR worker for every route; the worker
-      // renders the HTML shell and the client entry hydrates it.
+      // Cloudflare Pages serves the prerendered HTML from the asset binding and
+      // falls back to the worker for anything generated after the build.
       nitro({ preset: "cloudflare-pages" }),
       tailwindcss(),
       tsconfigPaths(),

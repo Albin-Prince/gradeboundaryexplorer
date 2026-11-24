@@ -26,6 +26,8 @@ import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
 import { Route as CoursesSlugSectionRouteImport } from './routes/courses.$slug.$section'
+import { Route as GcseBoardSubjectRouteImport } from './routes/gcse.$board.$subject'
+import { Route as GcseBoardSubjectCalculatorRouteImport } from './routes/gcse.$board.$subject_.calculator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -111,6 +113,17 @@ const CoursesSlugSectionRoute = CoursesSlugSectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => CoursesSlugRoute,
 } as any)
+const GcseBoardSubjectRoute = GcseBoardSubjectRouteImport.update({
+  id: '/gcse/$board/$subject',
+  path: '/gcse/$board/$subject',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GcseBoardSubjectCalculatorRoute =
+  GcseBoardSubjectCalculatorRouteImport.update({
+    id: '/gcse/$board/$subject_/calculator',
+    path: '/gcse/$board/$subject/calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -128,7 +141,9 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
+  '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -144,7 +159,9 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug': typeof CoursesSlugIndexRoute
+  '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -164,7 +181,9 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
+  '/gcse/$board/$subject_/calculator': typeof GcseBoardSubjectCalculatorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -184,7 +203,9 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/courses/'
     | '/courses/$slug/$section'
+    | '/gcse/$board/$subject'
     | '/courses/$slug/'
+    | '/gcse/$board/$subject/calculator'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -200,7 +221,9 @@ export interface FileRouteTypes {
     | '/admin'
     | '/courses'
     | '/courses/$slug/$section'
+    | '/gcse/$board/$subject'
     | '/courses/$slug'
+    | '/gcse/$board/$subject/calculator'
   id:
     | '__root__'
     | '/'
@@ -219,7 +242,9 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/courses/'
     | '/courses/$slug/$section'
+    | '/gcse/$board/$subject'
     | '/courses/$slug/'
+    | '/gcse/$board/$subject_/calculator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -234,6 +259,8 @@ export interface RootRouteChildren {
   AdminFooterRoute: typeof AdminFooterRoute
   PSlugRoute: typeof PSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  GcseBoardSubjectRoute: typeof GcseBoardSubjectRoute
+  GcseBoardSubjectCalculatorRoute: typeof GcseBoardSubjectCalculatorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -357,6 +384,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugSectionRouteImport
       parentRoute: typeof CoursesSlugRoute
     }
+    '/gcse/$board/$subject': {
+      id: '/gcse/$board/$subject'
+      path: '/gcse/$board/$subject'
+      fullPath: '/gcse/$board/$subject'
+      preLoaderRoute: typeof GcseBoardSubjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gcse/$board/$subject_/calculator': {
+      id: '/gcse/$board/$subject_/calculator'
+      path: '/gcse/$board/$subject/calculator'
+      fullPath: '/gcse/$board/$subject/calculator'
+      preLoaderRoute: typeof GcseBoardSubjectCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -412,6 +453,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminFooterRoute: AdminFooterRoute,
   PSlugRoute: PSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
+  GcseBoardSubjectRoute: GcseBoardSubjectRoute,
+  GcseBoardSubjectCalculatorRoute: GcseBoardSubjectCalculatorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
