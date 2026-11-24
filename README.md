@@ -14,6 +14,19 @@ UK exam grade-boundary explorer, mock tracker, and 2027 boundary predictor for G
 
 The Cloudflare Pages worker answers every page route (`dist/_routes.json` includes `/*`) with the shell in `index.html`, which loads `src/client.tsx`; the router then renders the requested page in the browser. Data and privileged operations run as server functions on the same worker. There is no static prerender step: routes such as `/courses` are rendered per request by the worker, and `npm run build` produces `dist/_worker.js` plus hashed client chunks in `dist/assets`.
 
+### Cloudflare Pages project settings
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | 20 or 22 (`NODE_VERSION`) |
+| Compatibility flag | `nodejs_compat` (Settings → Runtime) |
+
+The two `VITE_*` variables are public and are inlined into the browser bundle **at build time**, so they must be set for both Production and Preview. A build without them throws `Missing Supabase environment variable(s)` as soon as a page loads, which looks like a blank site.
+
+The `SUPABASE_*` variables are read by the worker at runtime. `nodejs_compat` exposes them as `process.env` bindings; the repo has no root `wrangler.toml`, so that flag is set in the Pages project, not in this repository. The public pages (`/`, `/explorer`, `/predictor`) only need the build-time pair: the worker serves the shell and the browser renders them, so a runtime misconfiguration cannot blank them.
+
 ## Project structure
 
 ```
