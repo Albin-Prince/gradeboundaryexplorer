@@ -1,11 +1,11 @@
-import { GRADE_COLORS, gradesFor, type SubjectData } from "@/lib/grade-utils";
-import { sortedYears } from "@/lib/subjects";
+import { GRADE_COLORS, type SubjectData } from "@/lib/grade-utils";
+import { availableGrades, sortedYears } from "@/lib/subjects";
 
 type Props = { qual: string; data: SubjectData; tier: string };
 
 export function BoundariesTable({ qual, data, tier }: Props) {
   const years = sortedYears(data, tier);
-  const grades = gradesFor(qual);
+  const grades = availableGrades(qual, data, tier);
 
   if (years.length === 0) {
     return (

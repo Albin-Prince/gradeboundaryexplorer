@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import { GRADE_COLORS, gradeForMark, gradesFor, type SubjectData } from "@/lib/grade-utils";
-import { sortedYears } from "@/lib/subjects";
+import { GRADE_COLORS, gradeForMark, type SubjectData } from "@/lib/grade-utils";
+import { availableGrades, sortedYears } from "@/lib/subjects";
 
 type Props = {
   qual: string;
@@ -16,7 +16,7 @@ export function GradeCalculator({ qual, data, tier, initialMark, onMarkChange }:
   const latestYear = years[0];
   const boundaries = (latestYear != null ? data.years?.[tier]?.[String(latestYear)] : null) ?? {};
   const maxMark = data.max_mark?.[tier] ?? 0;
-  const grades = gradesFor(qual);
+  const grades = availableGrades(qual, data, tier);
 
   const [mark, setMark] = useState<number>(() => {
     if (initialMark == null || Number.isNaN(initialMark)) return Math.round(maxMark / 2);

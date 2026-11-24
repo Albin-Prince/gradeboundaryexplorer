@@ -33,12 +33,26 @@ Short record of what actually shipped, what is deliberately deferred and why. St
     (`src/server.ts` + `shellComponent`, delete `index.html`/`src/client.tsx`) or add a headless
     prerender step. Until then, do not claim server-rendered HTML in the plan.
   - Papers layer (Phase 1C): no `papers` data or harvester yet, so no paper links are rendered.
-  - Grades 1 and 2 show `—` for AQA Maths: the imported CSV has no boundaries below grade 3 for this
-    subject. Needs a data audit before the hub copy claims 'every grade'.
+  - ~~Grades 1 and 2 show `—`~~ — corrected: not an import bug. AQA Higher genuinely awards only
+    9-3 and Foundation only 5-1, and the CSV matches the board documents. The UI now hides grades the
+    tier does not award and says so ('AQA does not award grades 9, 8, 7 and 6 on the Foundation tier').
+
+## Quota notes (Cloudflare Pages free tier)
+
+  - Static assets (JS, CSS, fonts, robots.txt) are unlimited and free, and `_routes.json` already
+    excludes `/assets/*` and `/favicon.svg` from the worker.
+  - Every HTML page view still reaches the worker, because the worker serves the SPA document: one
+    Worker request per page view. Free tier is 100,000 requests/day, so the practical ceiling today is
+    ~100k page views/day; a page render costs well under the 10 ms CPU allowance.
+  - The quota-free upgrade is to emit one static `index.html` per public route at build time and exclude
+    those paths from `_routes.json`. Cloudflare then serves pages from the CDN and the worker only runs
+    for server functions (auth, courses), which is both cheaper and faster than runtime SSR.
+  - Do not switch to runtime SSR: it adds CPU per request for no quota benefit.
 
 **Next five**
 
-  1. Fix the GCSE import gap for bottom grades (audit where 1/2 rows drop out).
+  1. Emit static HTML for the 158 public routes and exclude them from `_routes.json` (zero Worker
+     invocations for page views).
   2. Move to server rendering (the blocked item above) so hubs ship real HTML.
   3. Papers schema + AQA harvester for Maths and Combined Science.
   4. Internal linking: board/subject index pages that list every hub.

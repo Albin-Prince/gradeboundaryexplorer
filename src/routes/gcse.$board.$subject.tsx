@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
+import { gradesFor } from "@/lib/grade-utils";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import {
+  availableGrades,
   boardSlug,
   defaultTier,
   resolveHub,
@@ -48,6 +50,10 @@ function SubjectHubPage() {
   const latest = years[0];
   const maxMark = data.max_mark?.[tier];
   const tiers = data.tiers ?? [];
+  const awarded = availableGrades("GCSE", data, tier);
+  const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
+  const unawardedLabel =
+    unawarded.length > 1 ? `${unawarded.slice(0, -1).join(", ")} and ${unawarded[unawarded.length - 1]}` : unawarded[0];
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
@@ -110,6 +116,12 @@ function SubjectHubPage() {
             </p>
           </div>
           <BoundariesTable qual="GCSE" data={data} tier={tier} />
+          {unawarded.length > 0 && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
+              {tier} tier, so those rows are not shown.
+            </p>
+          )}
         </section>
 
         <section className="rounded-xl border border-border bg-card p-5">

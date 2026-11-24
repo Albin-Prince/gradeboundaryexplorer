@@ -1,4 +1,4 @@
-import { DATA, type SubjectData } from "./grade-utils";
+import { DATA, gradesFor, type SubjectData } from "./grade-utils";
 
 export const QUAL_SLUG = "gcse";
 
@@ -73,6 +73,16 @@ export function sortedYears(data: SubjectData, tier: string): number[] {
     .map(Number)
     .filter((year) => Number.isFinite(year))
     .sort((a, b) => b - a);
+}
+
+/** Grades the tier actually awards: AQA Higher stops at 3, Foundation starts at 5. */
+export function availableGrades(qual: string, data: SubjectData, tier: string): string[] {
+  const all = gradesFor(qual);
+  const years = Object.keys(data.years?.[tier] ?? {});
+  const awarded = all.filter((grade) =>
+    years.some((year) => data.years?.[tier]?.[year]?.[grade] != null),
+  );
+  return awarded.length > 0 ? awarded : all;
 }
 
 export function allHubPaths(): string[] {
