@@ -34,3 +34,7 @@ Thumbs.db
 
 # harvested source PDFs (re-downloaded on demand)
 .cache/
+
+# scratch files used while importing
+.tmp-*
+.git-msg.txt

@@ -1,4 +1,0 @@
-Correct the explorer's series coverage note
-
-The note still said GCSE covered 2019 and 2022-2026; the data now runs
-2017-2026 (2020 and 2021 cancelled).
