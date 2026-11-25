@@ -342,3 +342,40 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
     all. The addendum/v2 file names Pearson would use for a corrected edition return 404, so no official
     `1HI0` boundary for that series exists to import; the page explains this rather than guessing.
 
+
+## 2026-11-26 — Full grade-table refresh
+
+**Checked, not assumed**
+
+  - Every source document behind the tables was re-downloaded and compared byte for byte with the
+    cached copy used to build the data. AQA June 2017-2024 and 2026, OCR June 2018-2026 and Edexcel
+    June 2018-2026 are identical to the files the boards serve today (SHA-256 match), so no table is
+    built from a superseded edition. AQA's `AQA-GCSE-GDE-BDY-JUN-2025.PDF` URL now returns an HTML
+    error page; the 450 KB June 2025 document already in `.cache` is the real one and stays in use.
+  - The completeness sweep was rerun: 159 subjects, 1,133 subject-series, no interior hole beyond the
+    documented Edexcel History 1HI0 June 2022.
+
+**Two real problems found and fixed**
+
+  - **Rescaled numbers are gone.** The builder used to multiply a series onto the latest total whenever
+    a specification changed total, so AQA History's June 2022 rows (published out of 124) were printed
+    as if out of 168 — grade 9 showed 117, a number AQA never published. The multiplication has been
+    removed: every series now keeps the total its own document printed and the table labels the year
+    (`2022 out of 124`). 32 series are affected, all of them genuine re-totallings: the reduced summer
+    2022 papers (AQA History 124, AQA English Literature 130, AQA Art 96, OCR Geography A 167,
+    OCR PE 120, OCR English Literature 120, OCR Ancient History 165, Edexcel Geography B 206,
+    Edexcel PE 300), OCR History A's move from 160 to 210 marks in 2023, and the 120-mark OCR Art
+    portfolio in 2022. `src/data/gcse-meta.json` now records the list under `retotalled`.
+  - **Edexcel November 2021 removed (25 rows).** Those rows are not qualification boundaries: Edexcel
+    Art & Design is 180 marks (108 + 72) yet the November 2021 row was 72 marks with grade 9 at 57
+    (79%), i.e. the Component 2 table; Music 80, DT 100 and PE 210 are component totals too, against
+    200/200/350 elsewhere. No cached document or importer in the repo produces these rows, so they
+    could not be verified and are gone rather than rescaled into numbers nobody published. Edexcel now
+    starts in June 2018 with no November 2021 column.
+
+**Verified**
+
+  - `npm run data:build`: 159 subjects, 1,133 subject-series, 32 re-totalled series, no warnings.
+  - `npm run check` passes (valid datasets, 322 pages and sitemap URLs).
+  - AQA History 2022 now reads 86 for grade 9 with `out of 124`; AQA Art 2022 reads 81 with
+    `out of 96`; OCR Geography A 2022 reads 124 with `out of 167`.

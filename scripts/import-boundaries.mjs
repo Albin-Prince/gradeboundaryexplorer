@@ -211,6 +211,7 @@ const col = {
 const gradeCols = GRADES.map((g) => index("Grade " + g));
 
 const warnings = [];
+const retotalled = [];
 const rows = [];
 let skippedNovember = 0;
 let skippedOther = 0;
@@ -264,44 +265,12 @@ for (const cells of raw.slice(1)) {
 // Tier comes from the column when present, otherwise from the title, otherwise
 // (OCR only) from the shape of the row. It is resolved while reading the row so
 // nothing can drift out of sync with the CSV.
-const rescaled = [];
-
-const latestMax = new Map();
-for (const row of rows) {
-  const key = [row.board, row.family, row.tier].join("::");
-  const current = latestMax.get(key);
-  if (!current || Number(row.year) >= Number(current.year)) {
-    latestMax.set(key, { year: row.year, maxMark: row.maxMark });
-  }
-}
-
-// Some legacy series publish the same specification on a different total (for
-// example AQA Art 2018 uses a 480-mark total where later series use 96).
-// Rescale them to the latest total so one subject never mixes two scales.
-//
-// OCR History A is the exception: from June 2023 the routes moved from a
-// 160-mark total to a 210-mark total because the papers changed, not because
-// the same papers were scaled. Multiplying the 2022 boundaries by 210/160
-// would print numbers the board never published, so this family keeps each
-// series exactly as published (the route rows carry their own max mark).
-// OCR Art belongs here too: in summer 2022 the externally set task was removed,
-// so the qualification was assessed on the 120-mark portfolio alone. The 2022
-// row is a real 120-mark assessment, not the 200-mark papers scaled down.
-const KEEP_PUBLISHED_TOTAL = new Set(["OCR::J410"]);
-const keepPublishedTotal = (board, family) =>
-  KEEP_PUBLISHED_TOTAL.has(board + "::" + family) || (board === "OCR" && /^J17\d$/.test(family));
-for (const row of rows) {
-  if (keepPublishedTotal(row.board, row.family)) continue;
-  const target = latestMax.get([row.board, row.family, row.tier].join("::"));
-  if (!target || target.maxMark === row.maxMark) continue;
-  const ratio = target.maxMark / row.maxMark;
-  for (const grade of GRADES) {
-    if (row.boundaries[grade] === null) continue;
-    row.boundaries[grade] = Math.round(row.boundaries[grade] * ratio);
-  }
-  rescaled.push({ board: row.board, spec: row.family, year: row.year, from: row.maxMark, to: target.maxMark });
-  row.maxMark = target.maxMark;
-}
+// Every series keeps the total its own document printed. Rescaling one series
+// onto another total would publish numbers the board never printed, and the
+// boards re-total qualifications for real reasons (reduced summer 2022 papers,
+// OCR History A moving from 160 to 210 marks in 2023, the 120-mark Art
+// portfolio in 2022). The per-series totals are recorded in yearMax below and
+// labelled in the table ("2022 out of 124").
 
 // Display name per specification family (consistent across years).
 const OCR_ART_NAMES = {
@@ -360,11 +329,10 @@ function addEntry(board, subject, tier, year, maxMark, boundaries) {
   if (!entry.tiers.includes(tier)) entry.tiers.push(tier);
   const markKey = subjectKey + "::" + tier;
   const previous = maxMarks.get(markKey);
-  // A documented re-totalling is not a data error: the year totals are kept and
-  // labelled in the table instead (see KEEP_PUBLISHED_TOTAL).
-  const totalled = board === "OCR" && (/^History A/.test(subject) || /^Art & Design/.test(subject));
-  if (previous !== undefined && previous !== maxMark && !totalled) {
-    warnings.push("max mark changed over years: " + board + " " + subject + " " + tier + " " + previous + " -> " + maxMark + " (" + year + ")");
+  // A change of total is a published fact for this series, not a parse error:
+  // the year keeps its own total and the table labels it.
+  if (previous !== undefined && previous !== maxMark) {
+    retotalled.push(board + " " + subject + " " + tier + ": " + previous + " -> " + maxMark + " (" + year + ")");
   }
   maxMarks.set(markKey, Math.max(previous || 0, maxMark));
   entry.max_mark[tier] = maxMarks.get(markKey);
@@ -522,6 +490,7 @@ const meta = {
   optionAggregates: aggregated.slice(0, 40),
   optionAggregateSubjects: [...new Set(aggregated.map((item) => item.board + "::" + item.subject))].sort(),
   skipped: { novemberSeries: skippedNovember, otherSeries: skippedOther },
+  retotalled: retotalled.slice(0, 60),
   warnings: warnings.slice(0, 40),
   errors,
 };
@@ -530,6 +499,7 @@ fs.writeFileSync(META, JSON.stringify(meta, null, 2) + "\n");
 console.log("boards:", boards.join(", "));
 console.log("subjects:", meta.subjects, "subject-years:", subjectYears);
 console.log("years:", meta.years.join(", "));
+if (retotalled.length) console.log("re-totalled series:", retotalled.length, "-", retotalled.slice(0, 3).join(" | "));
 if (warnings.length) console.log("warnings:", warnings.length, "-", warnings.slice(0, 4).join(" | "));
 if (errors.length) {
   console.error("VALIDATION ERRORS:", errors.length);
