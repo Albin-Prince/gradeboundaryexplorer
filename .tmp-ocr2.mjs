@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const pdf = require("pdf-parse");
+const out = await pdf(fs.readFileSync(".cache/ocr-2026.pdf"));
+const lines = out.text.split(/\r?\n/);
+fs.writeFileSync(".cache/ocr-2026.txt", out.text);
+const i = lines.findIndex(l => /J560|Mathematics/.test(l));
+console.log("index", i);
+console.log(lines.slice(Math.max(0,i-6), i+40).map((l,n)=>String(i-6+n)+": "+JSON.stringify(l)).join("\n"));
