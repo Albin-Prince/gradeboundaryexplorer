@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 212,
-  "subjectYears": 1099,
+  "subjects": 158,
+  "subjectYears": 1018,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -25,13 +25,6 @@
       "year": "2019",
       "tier": "Overall",
       "options": 22
-    },
-    {
-      "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2022",
-      "tier": "Overall",
-      "options": 20
     },
     {
       "board": "AQA",
@@ -196,13 +189,6 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Combined Science",
-      "year": "2019",
-      "tier": "Overall",
-      "rows": 2
-    },
-    {
-      "board": "Edexcel",
       "subject": "Design & Technology (02 1A)",
       "year": "2019",
       "tier": "Overall",
@@ -266,13 +252,6 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Combined Science",
-      "year": "2023",
-      "tier": "Overall",
-      "rows": 2
-    },
-    {
-      "board": "Edexcel",
       "subject": "Design & Technology (02 1A)",
       "year": "2023",
       "tier": "Overall",
@@ -298,12 +277,18 @@
       "year": "2023",
       "tier": "Overall",
       "rows": 28
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2022",
+      "tier": "Overall",
+      "options": 20
     }
   ],
   "optionAggregateSubjects": [
     "AQA::History",
     "AQA::Religious Studies A",
-    "Edexcel::Combined Science",
     "Edexcel::Design & Technology (02 1A)",
     "Edexcel::History",
     "Edexcel::History A (B1 10 30)",
@@ -314,8 +299,8 @@
     "Edexcel::Religious Studies B (Short Course) (1A & 2C)"
   ],
   "skipped": {
-    "novemberSeries": 98,
-    "otherSeries": 12
+    "novemberSeries": 96,
+    "otherSeries": 4
   },
   "warnings": [],
   "errors": []

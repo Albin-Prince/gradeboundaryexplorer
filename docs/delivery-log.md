@@ -144,3 +144,11 @@ Values are split from digit runs by a descending DP that prefers two-digit bound
 Cross-check: the 2019 and 2023 parses agree with the independently imported 2024 boundaries for every shared qualification (0 rows drifting more than 35 marks); the only 2022 outliers are the art subjects, whose 72-mark maximum is genuinely different that year.
 
 **Edexcel now 1,427 rows** (was 1,175), dataset **3,168 rows**, 428 static pages.
+
+### AQA June 2022 rebuilt from coordinates, dataset tidied
+
+The June 2022 filestore PDF prints one column per grade and glues text runs together, so the line parser could only recover 74 rows (several of them wrong: Physics H read as `775,645,98,...`, Sociology as `533,313,...`). `scripts/import-aqa-2022.mjs` now rebuilds each row from text-item coordinates, using the page's own 9..1 header to place every boundary in its grade column.
+
+- **89 AQA June 2022 rows, 35 subjects**; the 24 rows that already existed reproduce exactly, and the three corrupt rows are corrected.
+- `scripts/normalise-subjects.mjs` removes 100 notional component rows (codes containing `/`) and 8 paired-grade Combined Science rows that the nine-column schema cannot hold, and renames three rows whose subject had been swallowed by a past parse.
+- Dataset **3,075 rows**: AQA 1,325 · Edexcel 1,419 · OCR 331, 82 subjects.
