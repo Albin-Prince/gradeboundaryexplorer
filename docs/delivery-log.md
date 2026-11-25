@@ -151,24 +151,24 @@ The June 2022 filestore PDF prints one column per grade and glues text runs toge
 
 - **89 AQA June 2022 rows, 35 subjects**; the 24 rows that already existed reproduce exactly, and the three corrupt rows are corrected.
 - `scripts/normalise-subjects.mjs` removes 100 notional component rows (codes containing `/`) and 8 paired-grade Combined Science rows that the nine-column schema cannot hold, and renames three rows whose subject had been swallowed by a past parse.
-- Dataset **3,075 rows**: AQA 1,325 · Edexcel 1,419 · OCR 331, 82 subjects.
+- Dataset **3,075 rows**: AQA 1,325 Â· Edexcel 1,419 Â· OCR 331, 82 subjects.
 
 ### AQA June 2018 and the Edexcel archive gaps
 
 `scripts/import-aqa-2018.mjs` reads AQA's `AQA-GCSE-RF-GDE-BDY-JUN-2018.PDF` (the first full 9-1 series) and adds **39 rows across 21 subjects**. Every code it shares with June 2019 carries the same maximum mark (36/36), which is the check that the rows are aligned.
 
-`scripts/import-edexcel-archive.mjs` lost rows wherever Pearson split a title mid-word. Rejoining a fragment after a short word tail, joining one- or two-letter heading fragments, and pairing `1MA1Mathematics` with a following `(Foundation)Subject…` line lifts June 2022 from **142 to 231 rows (44 subjects)**. The 142 rows that already existed reproduce exactly.
+`scripts/import-edexcel-archive.mjs` lost rows wherever Pearson split a title mid-word. Rejoining a fragment after a short word tail, joining one- or two-letter heading fragments, and pairing `1MA1Mathematics` with a following `(Foundation)Subjectâ€¦` line lifts June 2022 from **142 to 231 rows (44 subjects)**. The 142 rows that already existed reproduce exactly.
 
-`scripts/import-edexcel.mjs` now repairs the same breaks in the 2026 PDF (`Chemistr`/`y`, `1DT0Design and Technolog`/`ySubject…`), taking June 2026 from **198 rows / 28 subjects to 204 rows / 35 subjects**, level with 2024 and 2025.
+`scripts/import-edexcel.mjs` now repairs the same breaks in the 2026 PDF (`Chemistr`/`y`, `1DT0Design and Technolog`/`ySubjectâ€¦`), taking June 2026 from **198 rows / 28 subjects to 204 rows / 35 subjects**, level with 2024 and 2025.
 
-- Dataset **3,209 rows**: AQA 1,370 · Edexcel 1,508 · OCR 331.
-- Edexcel archive write covers only the five archive series; 2024–2026 keep the current-series parser, and both refuse Combined Science (`1SC0` prints paired grades the nine-column schema cannot hold).
+- Dataset **3,209 rows**: AQA 1,370 Â· Edexcel 1,508 Â· OCR 331.
+- Edexcel archive write covers only the five archive series; 2024â€“2026 keep the current-series parser, and both refuse Combined Science (`1SC0` prints paired grades the nine-column schema cannot hold).
 
 ### AQA June 2017
 
 `scripts/import-aqa-2017.mjs` reads the first 9-1 series (`AQA-GCSE-RF-GDE-BDY-JUN-2017.PDF`). That PDF prints one boundary per line, so rows are rebuilt by collecting value tokens until the next code and splitting the run with the shared helper. It adds the only four qualifications examined that year: English Language, English Literature and Mathematics Foundation/Higher.
 
-- Dataset **3,213 rows**: AQA 1,374 · Edexcel 1,508 · OCR 331, 158 subject pages.
+- Dataset **3,213 rows**: AQA 1,374 Â· Edexcel 1,508 Â· OCR 331, 158 subject pages.
 
 ### Explicit option column
 
@@ -194,3 +194,16 @@ Large option sets were still collapsed to a single "middle" route on the page ev
 - Verified in the browser: AQA History route AA shows 2025 grade 9 = 114 (default 119), route BB marked 100/168 reports grade 7 and 8 marks to grade 8, and AQA Mathematics still has no route selector.
 - `gcse.json` grows 105 KB -> 182 KB; build still emits 324 static pages.
 
+
+### Edexcel June 2018 from the Pearson archive
+
+June 2018 was the last Edexcel series still missing. The archive file only resolves with its exact mixed-case name (`1806-GCSE-9-1-Subject-Grade-Boundaries.pdf`); the lower-case path returns the 152 KB HTML error page every earlier attempt had been hitting. Importing it added 170 rows over 19 subjects, including 81 History routes, which replaces the 53 unlabelled rows that series used to hold.
+
+Parser fixes the 2018 layout forced:
+
+- the subject heading is glued to the column header ("BiologyMax Marka*abcdefgu") and is now stripped;
+- "History Continued" page headers reuse the previous subject instead of inventing a subject;
+- routes there are all-numeric ("10, 22 & 30"), so a route is now any two-or-more paper tokens, with only F/H tier combinations skipped;
+- `cleanTitle` only collapses "HISTORY AA" to History for AQA, so Edexcel's real "History A"/"History B" specifications keep their letters.
+
+Dataset: 3,261 rows, 1,118 subject-series. Edexcel History offers 320 routes across 2018-2026, History A 72 and History B 37. Build still writes 324 static pages.

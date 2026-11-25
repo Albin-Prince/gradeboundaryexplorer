@@ -10,10 +10,12 @@ const req = createRequire(import.meta.url);
 const pdf = req("pdf-parse");
 const WRITE = process.argv.includes("--write");
 
-const FILES = { 1906: "June 2019", 1911: "November 2019", 2206: "June 2022", 2306: "June 2023", 2311: "November 2023" };
+const FILES = { 1806: "June 2018", 1906: "June 2019", 1911: "November 2019", 2206: "June 2022", 2306: "June 2023", 2311: "November 2023" };
 const SUBJECT_MAP = {
   "Physical Education": "PE", "Religious Studies A": "RE", "Religious Studies B": "RE",
-  "Art, Craft & Design": "Art", "Art and Design": "Art", Mathematics: "Maths",
+  "Art, Craft & Design": "Art", "Art, Craft and Design": "Art", "Art and Design": "Art",
+  "3D Design": "Art", "Fine Art": "Art", "Graphic Design": "Art", "Photography": "Art",
+  "Textile Design": "Art", Mathematics: "Maths",
   "Design and Technology": "DT", "English Language 2.0": "English Language",
 };
 
@@ -72,9 +74,18 @@ function normalise(lines) {
   return out;
 }
 
+/** "History Continued" is the same subject table repeating on the next page. */
+function continueSection(name, previous) {
+  if (/ Continued$/.test(name)) return previous || name.replace(/ Continued$/, "");
+  return name;
+}
+
 function sectionName(lines, i) {
-  const base = lines[i] ?? "";
-  const prev = lines[i - 1] ?? "";
+  // The 2018 PDF glues the table heading onto the subject line
+  // ("BiologyMax Marka*abcdefgu"), so drop that tail before using it.
+  const clean = (value) => (value ?? "").replace(/\s*Max Mark.*$/i, "").trim();
+  const base = clean(lines[i]);
+  const prev = clean(lines[i - 1]);
   if (base.length <= 2 && /^[A-Za-z]{4,}$/.test(prev)) return prev + base;
   return base;
 }
@@ -90,8 +101,8 @@ for (const [code, series] of Object.entries(FILES)) {
   let pendingTitle = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (/^Overall grade boundaries/.test(line)) { section = sectionName(lines, i - 1); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
-    if (line === "Overall" && /^grade boundaries/.test(lines[i + 1] ?? "")) { section = sectionName(lines, i - 1); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
+    if (/^Overall grade boundaries/.test(line)) { section = continueSection(sectionName(lines, i - 1), section); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
+    if (line === "Overall" && /^grade boundaries/.test(lines[i + 1] ?? "")) { section = continueSection(sectionName(lines, i - 1), section); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
     if (/^[0-9][A-Z0-9]{3}$/.test(line)) { lastCode = line; continue; }
     // "1MA1Mathematics" followed by "(Foundation)Subject240..." on the next line.
     const inlineCode = line.match(/^([0-9][A-Z0-9]{3})([A-Za-z].*)$/);

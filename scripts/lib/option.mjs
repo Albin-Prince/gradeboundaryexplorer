@@ -23,9 +23,12 @@ export function optionFromTitle(title, { board = "", subject = "" } = {}) {
       const label = combo[1].toUpperCase().replace(/\s+/g, " ").trim();
       const tokens = label.split(/[\s,]+/).filter((token) => token && token !== "&");
       const hasDigit = /[0-9]/.test(label);
-      const hasRoute = /[A-Z]/.test(label.replace(/[FH]/g, ""));
-      const tierOnly = tokens.every((token) => /^[0-9]+[FH]?$/.test(token));
-      if (hasDigit && hasRoute && !tierOnly) return label;
+      // "1F 2F 3F" is a tier combination, not a route; "10, 22 & 30" is the
+      // 2018 spelling of a route and must be kept.
+      const tierOnly = tokens.every((token) => /^[0-9]+[FH]$/.test(token));
+      // Two or more paper tokens: "1A 2C 3A" and the all-numeric 2018 form
+      // "10, 22 & 30" are both routes; a lone "(Foundation)" is not.
+      if (hasDigit && tokens.length >= 2 && !tierOnly) return label;
     }
   }
   return "";

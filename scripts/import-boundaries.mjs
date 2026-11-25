@@ -94,7 +94,7 @@ function titleCase(value) {
     .trim();
 }
 
-function cleanTitle(title) {
+function cleanTitle(title, board = "") {
   let value = title.trim();
   value = value.replace(/^GCSE\s+/i, "");
   value = value.replace(/\s*-\s*J\d{3}\b.*$/i, "");
@@ -105,7 +105,9 @@ function cleanTitle(title) {
   value = value.replace(/\s+TIER\s+[FH]\b/gi, "");
   value = value.replace(/\s*\((Foundation|Higher)\)\s*$/i, "");
   value = value.replace(/\s+(OPTION|OPT)\s+[A-Z0-9]{1,3}\b(\s*\([^)]*\))?$/i, "");
-  value = value.replace(/^HISTORY\s+[A-Z0-9]{1,3}$/i, "History");
+  // AQA numbers its History routes ("HISTORY AA"); Edexcel lettered specs
+  // ("History A") are real specification names and must keep the letter.
+  if (board === "AQA") value = value.replace(/^HISTORY\s+[A-Z0-9]{1,3}$/i, "History");
   value = value.replace(/\s+/g, " ").trim();
   if (value.length === 0) return titleCase(title);
   return titleCase(value)
@@ -300,14 +302,18 @@ const OCR_ART_NAMES = {
 const names = new Map();
 for (const row of rows) {
   const key = row.board + "::" + row.family;
-  if (!names.has(key)) names.set(key, { subject: row.subject, title: row.title, code: row.family });
+  if (names.has(key)) continue;
+  // Edexcel History titles end with the route ("History (10, 2A & 30)"); the
+  // display name must not inherit the first route in the file.
+  const title = /history/i.test(row.subject) ? row.title.replace(/\s*\([^()]+\)\s*$/, "").trim() : row.title;
+  names.set(key, { subject: row.subject, title: title || row.title, code: row.family });
 }
 // Two specifications can share a display title (OCR Art, for example). Suffix
 // the specification code so neither one silently overwrites the other.
 const titleUse = new Map();
 for (const [key, value] of names) {
   const board = key.split("::")[0];
-  value.base = cleanTitle(value.title);
+  value.base = cleanTitle(value.title, value.board || key.split("::")[0]);
   const unique = board + "::" + value.base;
   titleUse.set(unique, (titleUse.get(unique) || 0) + 1);
 }
