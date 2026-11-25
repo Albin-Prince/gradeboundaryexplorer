@@ -95,3 +95,9 @@ Run with `npm run data:crosscheck:aqa`.
 - Option rows now carry their paper combination, e.g. `History (10 2A 30)`, instead of 106 identical `History` rows.
 - Combined Science is skipped: Pearson prints ten paired-grade columns that the nine-column schema cannot hold.
 - June 2019-2023 Pearson URLs return a non-PDF, so those series keep their existing rows.
+
+### OCR archive (in progress)
+
+The OCR archive page (`/administration/grade-boundaries/grade-boundaries-archive/`) lists 22 GCSE PDFs from 2017 to 2025; the harvested URLs are in `scripts/ocr-archive.json`.
+
+OCR renders its tables two ways - some subjects print a qualification row inline (`J198Overall210171...`), others print a grid whose grade rows carry one value per component column with `Overall` last. A parser handling both is drafted but only reaches 12 of 33 subjects, so it is deliberately **not** committed or wired into the build; existing OCR rows are untouched.
