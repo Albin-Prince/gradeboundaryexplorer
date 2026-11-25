@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 158,
-  "subjectYears": 801,
+  "subjects": 182,
+  "subjectYears": 898,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -119,27 +119,6 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2024",
-      "tier": "Overall",
-      "rows": 5
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2025",
-      "tier": "Overall",
-      "rows": 6
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2026",
-      "tier": "Overall",
-      "rows": 5
-    },
-    {
-      "board": "Edexcel",
       "subject": "History",
       "year": "2018",
       "tier": "Overall",
@@ -158,27 +137,6 @@
       "year": "2023",
       "tier": "Overall",
       "rows": 118
-    },
-    {
-      "board": "Edexcel",
-      "subject": "History",
-      "year": "2024",
-      "tier": "Overall",
-      "rows": 82
-    },
-    {
-      "board": "Edexcel",
-      "subject": "History",
-      "year": "2025",
-      "tier": "Overall",
-      "rows": 110
-    },
-    {
-      "board": "Edexcel",
-      "subject": "History",
-      "year": "2026",
-      "tier": "Overall",
-      "rows": 106
     },
     {
       "board": "Edexcel",
@@ -205,27 +163,6 @@
       "board": "Edexcel",
       "subject": "Religious Studies A",
       "year": "2023",
-      "tier": "Overall",
-      "rows": 10
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2024",
-      "tier": "Overall",
-      "rows": 14
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2025",
-      "tier": "Overall",
-      "rows": 13
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2026",
       "tier": "Overall",
       "rows": 10
     },
@@ -258,27 +195,6 @@
       "rows": 28
     },
     {
-      "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2024",
-      "tier": "Overall",
-      "rows": 26
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2025",
-      "tier": "Overall",
-      "rows": 23
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2026",
-      "tier": "Overall",
-      "rows": 25
-    },
-    {
       "board": "OCR",
       "subject": "History A (Explaining the Modern World)",
       "year": "2018",
@@ -298,6 +214,90 @@
       "year": "2022",
       "tier": "Higher",
       "rows": 11
+    },
+    {
+      "board": "OCR",
+      "subject": "Religious Studies",
+      "year": "2024",
+      "tier": "Higher",
+      "rows": 5
+    },
+    {
+      "board": "OCR",
+      "subject": "Religious Studies",
+      "year": "2025",
+      "tier": "Higher",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 82
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 14
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2024",
+      "tier": "Overall",
+      "rows": 26
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 6
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 110
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 13
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2025",
+      "tier": "Overall",
+      "rows": 23
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 106
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 10
     }
   ],
   "optionAggregateSubjects": [

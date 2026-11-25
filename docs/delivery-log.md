@@ -86,3 +86,12 @@ Run with `npm run data:crosscheck:aqa`.
 ### AQA coverage expansion
 
 `scripts/import-aqa-missing.mjs --write` added 237 rows for subjects that were absent (English Language, English Literature, Drama, Dance, Citizenship, Food Prep, community languages, and others), taking AQA from 19 to 79 subject labels. Every added row is extracted from the board's own PDFs.
+
+### Edexcel rebuild (June 2024-2026)
+
+`scripts/import-edexcel.mjs --write` regenerates Edexcel rows for the three series Pearson still publishes, straight from `grade-boundaries-june-<year>-gcse.pdf`:
+
+- 36 subject labels, up from 17 (English Language, English Literature, Drama, Statistics, Psychology, Astronomy, and the community languages were missing).
+- Option rows now carry their paper combination, e.g. `History (10 2A 30)`, instead of 106 identical `History` rows.
+- Combined Science is skipped: Pearson prints ten paired-grade columns that the nine-column schema cannot hold.
+- June 2019-2023 Pearson URLs return a non-PDF, so those series keep their existing rows.

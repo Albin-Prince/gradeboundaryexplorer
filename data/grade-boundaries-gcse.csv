@@ -1169,9 +1169,6 @@ Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2019,180,147,134,122,105,89,73,
 Edexcel,Art,1AD0,"Art, Craft & Design",none,November 2021,72,57,51,45,37,30,23,16,10,4
 Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1AD0,"Art, Craft & Design",none,June 2026,180,148,136,124,108,92,76,54,32,11
 Edexcel,Biology,1BI0,Biology (Foundation),F,June 2018,200,,,,,105,78,57,36,16
 Edexcel,Biology,1BI0,Biology (Higher),H,June 2018,200,145,129,114,93,73,53,33,,
 Edexcel,Biology,1BI0,Biology (Foundation),F,June 2019,200,,,,,113,91,67,43,20
@@ -1182,19 +1179,10 @@ Edexcel,Biology,1BI0,Biology (Foundation),F,June 2022,200,,,,,115,95,69,43,17
 Edexcel,Biology,1BI0,Biology (Higher),H,June 2022,200,165,147,130,107,85,63,52,,
 Edexcel,Biology,1BI0,Biology (Foundation),F,June 2023,200,,,,,119,98,72,47,22
 Edexcel,Biology,1BI0,Biology (Higher),H,June 2023,200,162,146,131,107,83,59,47,,
-Edexcel,Biology,1BI0,Biology (Foundation),F,June 2024,200,,,,,130,111,81,51,22
-Edexcel,Biology,1BI0,Biology (Higher),H,June 2024,200,166,152,139,116,93,71,60,,
-Edexcel,Biology,1BI0,Biology (Foundation),F,June 2025,200,,,,,130,111,81,51,22
-Edexcel,Biology,1BI0,Biology (Higher),H,June 2025,200,167,155,144,124,104,84,74,,
-Edexcel,Biology,1BI0,Biology (Foundation),F,June 2026,200,,,,,132,115,84,53,22
-Edexcel,Biology,1BI0,Biology (Higher),H,June 2026,200,170,158,147,126,105,84,73,,
 Edexcel,Business,1BS0,Business,none,June 2019,180,135,125,115,102,89,77,57,37,17
 Edexcel,Business,1BS0,Business,none,November 2021,180,126,114,103,89,75,62,44,26,9
 Edexcel,Business,1BS0,Business,none,June 2022,180,136,125,114,100,86,72,52,32,12
 Edexcel,Business,1BS0,Business,none,June 2023,180,143,132,122,108,95,82,60,38,16
-Edexcel,Business,1BS0,Business,none,June 2024,180,147,137,128,114,100,86,62,39,16
-Edexcel,Business,1BS0,Business,none,June 2025,180,143,133,124,110,96,83,61,40,19
-Edexcel,Business,1BS0,Business,none,June 2026,180,147,136,125,110,95,81,58,35,12
 Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2018,200,,,,,108,87,64,41,18
 Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2018,200,153,132,112,92,72,52,32,,
 Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2019,200,,,,,116,93,68,43,19
@@ -1205,17 +1193,8 @@ Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2022,200,,,,,110,87,63,40,1
 Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2022,200,146,125,105,83,62,41,30,,
 Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2023,200,,,,,124,103,75,48,21
 Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2023,200,159,142,125,101,77,54,42,,
-Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2024,200,,,,,119,99,75,51,28
-Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2024,200,148,128,109,87,66,45,34,,
-Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2025,200,,,,,124,104,78,52,27
-Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2025,200,161,144,128,106,84,62,51,,
-Edexcel,Chemistry,1CH0,Chemistry (Foundation),F,June 2026,200,,,,,137,118,88,59,30
-Edexcel,Chemistry,1CH0,Chemistry (Higher),H,June 2026,200,165,146,127,103,79,55,43,,
 Edexcel,Computer Science,1CP2,Computer Science,none,June 2022,150,123,107,92,76,60,45,32,19,7
 Edexcel,Computer Science,1CP2,Computer Science,none,June 2023,150,127,112,97,80,64,48,34,20,7
-Edexcel,Computer Science,1CP2,Computer Science,none,June 2024,150,119,105,91,76,61,47,34,21,8
-Edexcel,Computer Science,1CP2,Computer Science,none,June 2025,150,124,109,94,79,64,49,36,23,10
-Edexcel,Computer Science,1CP2,Computer Science,none,June 2026,150,118,103,88,74,60,46,33,20,8
 Edexcel,DT,1DT0,Design and Technology,none,June 2019,200,147,134,121,107,93,79,58,37,16
 Edexcel,DT,1DT0,Design and Technology,none,June 2019,200,142,132,123,109,95,82,60,39,18
 Edexcel,DT,1DT0,Design and Technology,none,June 2019,200,147,134,121,107,94,81,60,40,20
@@ -1235,29 +1214,10 @@ Edexcel,DT,1DT0,Design and Technology,none,June 2023,200,141,129,117,102,87,73,5
 Edexcel,DT,1DT0,Design and Technology,none,June 2023,200,143,129,116,101,86,71,51,31,11
 Edexcel,DT,1DT0,Design and Technology,none,June 2023,200,146,132,119,104,89,74,53,33,13
 Edexcel,DT,1DT0,Design and Technology,none,June 2023,200,141,127,113,98,84,70,50,30,11
-Edexcel,DT,1DT0,Design and Technology,none,June 2024,200,144,131,118,103,89,75,54,33,12
-Edexcel,DT,1DT0,Design and Technology,none,June 2024,200,141,129,117,103,89,76,54,33,12
-Edexcel,DT,1DT0,Design and Technology,none,June 2024,200,144,131,118,103,89,75,53,32,11
-Edexcel,DT,1DT0,Design and Technology,none,June 2024,200,141,129,117,103,89,76,55,34,13
-Edexcel,DT,1DT0,Design and Technology,none,June 2024,200,140,126,113,99,85,71,52,33,14
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,150,136,123,108,93,78,57,36,16
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,149,136,123,108,93,79,58,37,16
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,150,136,123,108,93,79,58,37,16
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,149,135,122,107,92,78,57,36,16
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,148,135,122,107,92,78,57,36,16
-Edexcel,DT,1DT0,Design and Technology,none,June 2025,200,146,132,119,104,89,75,54,33,13
-Edexcel,DT,1DT0,Design and Technology,none,June 2026,200,148,134,120,104,89,74,54,34,14
-Edexcel,DT,1DT0,Design and Technology,none,June 2026,200,149,135,122,107,92,77,56,35,15
-Edexcel,DT,1DT0,Design and Technology,none,June 2026,200,148,134,120,105,90,75,54,34,14
-Edexcel,DT,1DT0,Design and Technology,none,June 2026,200,147,133,119,104,89,74,53,33,13
-Edexcel,DT,1DT0,Design and Technology,none,June 2026,200,146,132,118,103,88,74,54,34,14
 Edexcel,Art,1FA0,Fine Art,none,June 2018,180,147,134,122,105,88,71,50,30,10
 Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2019,180,147,134,122,105,89,73,52,31,10
 Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1FA0,Art & Design: Fine Art,none,June 2026,180,148,136,124,108,92,76,54,32,11
 Edexcel,French,1FR0,French (Foundation),F,June 2018,280,,,,,162,132,97,62,28
 Edexcel,French,1FR0,French (Higher),H,June 2018,280,225,192,160,137,115,93,71,,
 Edexcel,French,1FR0,French (Foundation),F,June 2019,280,,,,,203,164,121,78,36
@@ -1268,24 +1228,14 @@ Edexcel,French,1FR0,French (Foundation),F,June 2022,280,,,,,174,148,108,68,28
 Edexcel,French,1FR0,French (Higher),H,June 2022,280,223,196,169,144,120,96,84,,
 Edexcel,French,1FR0,French (Foundation),F,June 2023,280,,,,,187,162,118,74,30
 Edexcel,French,1FR0,French (Higher),H,June 2023,280,230,205,181,155,129,104,91,,
-Edexcel,French,1FR0,French (Foundation),F,June 2024,280,,,,,192,168,130,93,56
-Edexcel,French,1FR0,French (Higher),H,June 2024,280,226,199,172,149,126,103,91,,
-Edexcel,French,1FR0,French (Foundation),F,June 2025,280,,,,,190,171,130,90,50
-Edexcel,French,1FR0,French (Higher),H,June 2025,280,226,200,175,153,131,110,99,,
 Edexcel,Geography,1GB0,Geography B,none,June 2018,256,195,177,159,139,119,99,69,40,11
 Edexcel,Geography,1GB0,Geography B,none,June 2019,256,199,181,163,143,124,105,75,45,16
 Edexcel,Geography,1GB0,Geography B,none,November 2021,236,173,155,138,117,96,76,54,33,12
 Edexcel,Geography,1GB0,Geography B,none,June 2022,206,163,148,134,116,98,81,58,35,13
 Edexcel,Geography,1GB0,Geography B,none,June 2023,256,211,194,177,156,136,116,82,48,14
-Edexcel,Geography,1GB0,Geography B,none,June 2024,256,210,193,177,158,139,120,86,52,19
-Edexcel,Geography,1GB0,Geography B,none,June 2025,256,217,201,185,164,143,122,87,53,19
-Edexcel,Geography,1GB0,Geography B,none,June 2026,256,215,198,182,161,140,120,85,51,17
 Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2019,180,147,134,122,105,89,73,52,31,10
 Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1GC0,Art & Design: Graphic Communication,none,June 2026,180,148,136,124,108,92,76,54,32,11
 Edexcel,German,1GN0,German (Foundation),F,June 2018,280,,,,,173,139,102,65,28
 Edexcel,German,1GN0,German (Higher),H,June 2018,280,221,188,156,131,106,81,56,,
 Edexcel,German,1GN0,German (Foundation),F,June 2019,280,,,,,171,137,102,67,32
@@ -1296,10 +1246,6 @@ Edexcel,German,1GN0,German (Foundation),F,June 2022,280,,,,,171,141,105,70,35
 Edexcel,German,1GN0,German (Higher),H,June 2022,280,220,191,163,138,113,88,75,,
 Edexcel,German,1GN0,German (Foundation),F,June 2023,280,,,,,203,176,131,86,41
 Edexcel,German,1GN0,German (Higher),H,June 2023,280,230,208,187,159,131,103,89,,
-Edexcel,German,1GN0,German (Foundation),F,June 2024,280,,,,,190,161,121,81,41
-Edexcel,German,1GN0,German (Higher),H,June 2024,280,220,197,174,148,123,98,85,,
-Edexcel,German,1GN0,German (Foundation),F,June 2025,280,,,,,190,163,122,81,41
-Edexcel,German,1GN0,German (Higher),H,June 2025,280,226,199,173,150,127,105,94,,
 Edexcel,History,1HI0,History,none,June 2018,168,139,125,112,97,82,68,49,30,12
 Edexcel,History,1HI0,History,none,June 2018,168,138,124,111,96,82,68,49,30,12
 Edexcel,History,1HI0,History,none,June 2018,168,141,127,114,99,84,69,50,31,12
@@ -1566,304 +1512,6 @@ Edexcel,History,1HI0,History,none,June 2023,168,148,134,121,106,91,76,55,35,15
 Edexcel,History,1HI0,History,none,June 2023,168,146,132,119,104,89,74,53,33,13
 Edexcel,History,1HI0,History,none,June 2023,168,148,134,121,106,91,77,56,35,14
 Edexcel,History,1HI0,History,none,June 2023,168,146,132,119,105,91,77,56,35,14
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,108,95,82,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,109,96,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,108,96,84,62,40,18
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,109,97,85,63,41,19
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,108,95,83,61,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,106,92,79,58,37,17
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,94,81,60,39,19
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,107,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,106,93,80,58,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,143,132,121,107,94,81,60,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,109,96,83,62,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,143,132,121,108,95,83,61,39,17
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,108,95,82,60,38,17
-Edexcel,History,1HI0,History,none,June 2024,168,146,133,120,106,92,79,58,37,17
-Edexcel,History,1HI0,History,none,June 2024,168,149,134,120,107,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,145,132,120,106,93,80,58,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,106,93,80,59,38,18
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,108,95,82,61,40,20
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,107,94,81,59,38,17
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,95,82,62,42,22
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,93,80,60,40,21
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,106,92,79,58,38,18
-Edexcel,History,1HI0,History,none,June 2024,168,140,130,121,107,93,80,60,40,20
-Edexcel,History,1HI0,History,none,June 2024,168,144,132,120,106,92,78,58,38,19
-Edexcel,History,1HI0,History,none,June 2024,168,152,136,121,107,93,80,60,40,21
-Edexcel,History,1HI0,History,none,June 2024,168,148,134,120,106,93,80,59,38,18
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,94,81,61,41,22
-Edexcel,History,1HI0,History,none,June 2024,168,148,136,124,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,148,136,124,111,98,86,63,41,19
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,96,83,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,148,136,124,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,97,85,62,40,18
-Edexcel,History,1HI0,History,none,June 2024,168,145,134,123,110,97,84,62,40,18
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,97,85,63,41,19
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,80,59,38,17
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,95,82,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,95,82,60,38,16
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,147,134,122,108,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,123,109,95,82,60,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,124,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,97,84,61,39,17
-Edexcel,History,1HI0,History,none,June 2024,168,145,134,123,109,96,83,61,39,17
-Edexcel,History,1HI0,History,none,June 2024,168,149,136,123,109,95,82,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,147,134,122,108,95,82,60,38,16
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,81,60,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,96,83,62,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,109,96,83,61,39,17
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,95,82,60,38,17
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,95,81,60,40,20
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,107,93,79,59,39,19
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,95,81,61,41,21
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,80,59,38,18
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,80,60,40,20
-Edexcel,History,1HI0,History,none,June 2024,168,143,133,123,109,95,81,60,40,20
-Edexcel,History,1HI0,History,none,June 2024,168,148,136,124,110,96,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2024,168,145,134,123,109,95,82,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,122,107,93,79,59,39,19
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,122,108,94,80,59,38,18
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,95,82,61,40,19
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,108,94,81,60,39,19
-Edexcel,History,1HI0,History,none,June 2024,168,146,134,122,109,96,83,61,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,106,92,78,57,36,16
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,93,79,57,36,15
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,93,80,58,36,15
-Edexcel,History,1HI0,History,none,June 2024,168,146,133,121,106,92,78,57,36,16
-Edexcel,History,1HI0,History,none,June 2024,168,147,134,121,107,93,79,57,36,15
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,93,79,58,37,17
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,107,93,80,58,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,106,91,77,57,37,18
-Edexcel,History,1HI0,History,none,June 2024,168,145,133,121,106,92,78,57,37,17
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,110,97,84,62,40,18
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,95,82,60,39,18
-Edexcel,History,1HI0,History,none,June 2024,168,148,136,124,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2024,168,147,135,123,109,96,83,61,39,17
-Edexcel,History,1HI0,History,none,June 2024,168,149,135,122,108,94,80,59,38,17
-Edexcel,History,1HI0,History,none,June 2024,168,154,138,122,108,95,82,60,38,16
-Edexcel,History,1HI0,History,none,June 2024,168,150,136,122,108,94,81,59,37,16
-Edexcel,History,1HI0,History,none,June 2024,168,147,134,122,108,94,80,59,38,18
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,98,86,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,112,100,89,67,45,24
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,112,100,89,67,45,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,126,113,101,89,67,45,23
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,113,101,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,126,113,101,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,111,99,87,66,45,24
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,100,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,144,133,122,109,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,109,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,121,109,97,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,110,98,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,98,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,124,111,98,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,112,99,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2025,168,144,133,122,109,96,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,144,133,122,108,95,82,62,42,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,109,96,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,111,98,85,64,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,111,98,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,108,95,82,62,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,121,108,96,84,63,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,85,64,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,144,133,122,109,97,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,97,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,124,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,125,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,97,84,63,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,148,136,125,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,110,98,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,124,112,100,88,66,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,99,87,65,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,148,137,126,113,100,88,66,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,100,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2025,168,148,137,126,113,100,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,98,86,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,108,95,82,61,40,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,83,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,109,96,83,61,40,19
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,83,61,40,19
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,124,110,96,83,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,109,96,83,61,40,19
-Edexcel,History,1HI0,History,none,June 2025,168,148,136,124,110,96,83,61,40,19
-Edexcel,History,1HI0,History,none,June 2025,168,146,133,121,108,96,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,123,110,97,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,122,109,97,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,123,110,97,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,85,63,41,19
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,98,85,63,41,19
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,97,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,82,61,40,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,133,121,108,95,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,97,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,109,96,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,123,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,109,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,97,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,109,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,97,85,64,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,86,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,124,111,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,99,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,148,137,126,113,100,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,100,88,66,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,108,95,82,61,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,144,132,121,108,96,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,134,128,123,110,97,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,109,96,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,97,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,82,62,42,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,108,94,81,61,41,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,110,96,82,61,41,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,113,101,90,67,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,148,137,126,114,102,90,67,44,22
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,113,101,89,67,45,23
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,124,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2025,168,144,132,121,109,97,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,111,99,87,65,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,110,98,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,135,123,111,99,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,99,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,144,132,121,109,97,85,64,43,23
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,110,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,134,123,110,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,145,134,123,110,97,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2025,168,146,135,124,111,98,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,147,136,125,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2025,168,145,133,122,109,96,84,63,43,23
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,98,86,65,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,112,100,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,112,100,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,100,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,89,67,45,23
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,114,102,90,67,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,102,90,67,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,97,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,99,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,145,133,122,110,98,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,99,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,111,99,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,112,100,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,101,89,66,43,20
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,89,66,43,20
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,98,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,87,65,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,112,100,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,100,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,100,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,144,132,121,108,95,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,145,133,122,109,97,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,97,84,63,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,112,98,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,97,84,63,43,23
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,97,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,98,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,112,99,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,114,101,88,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,145,134,124,111,99,87,65,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,113,101,89,66,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,114,101,88,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,150,139,129,115,102,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,115,102,90,67,44,21
-Edexcel,History,1HI0,History,none,June 2026,168,150,139,129,116,103,90,67,44,21
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,112,99,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,113,99,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,113,100,87,64,41,19
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,113,100,87,64,41,19
-Edexcel,History,1HI0,History,none,June 2026,168,145,134,124,111,98,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,113,100,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,112,100,88,65,42,19
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,113,100,88,65,42,19
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,113,100,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,150,139,129,115,101,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,115,102,89,65,42,19
-Edexcel,History,1HI0,History,none,June 2026,168,150,139,129,115,102,89,65,42,19
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,112,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,113,100,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,113,100,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,137,127,114,101,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,145,134,124,110,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,112,98,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,112,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,112,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,114,100,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,114,100,87,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,147,136,126,112,98,84,62,41,20
-Edexcel,History,1HI0,History,none,June 2026,168,145,134,124,110,96,82,61,41,21
-Edexcel,History,1HI0,History,none,June 2026,168,144,133,123,109,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2026,168,146,135,125,111,97,84,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,145,134,124,111,98,85,63,41,20
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,113,99,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,138,128,114,100,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,110,97,85,64,43,23
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,99,87,65,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,101,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,111,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,98,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,113,100,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,100,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,114,101,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,112,99,86,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,145,133,122,108,94,81,61,41,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,96,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,96,82,62,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,144,132,121,108,95,82,62,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,110,96,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,112,98,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,100,87,65,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,151,139,128,114,101,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,151,139,128,115,102,89,66,44,22
-Edexcel,History,1HI0,History,none,June 2026,168,147,135,124,111,98,86,65,44,24
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,113,100,88,66,44,23
-Edexcel,History,1HI0,History,none,June 2026,168,149,137,126,112,99,86,64,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,151,139,128,114,100,87,65,43,21
-Edexcel,History,1HI0,History,none,June 2026,168,151,139,128,114,101,88,65,42,20
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,113,99,85,64,43,22
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,113,99,86,64,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,111,97,83,62,41,21
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,111,97,83,62,42,22
-Edexcel,History,1HI0,History,none,June 2026,168,150,138,127,113,99,85,63,42,21
-Edexcel,History,1HI0,History,none,June 2026,168,146,134,123,109,95,82,62,42,23
-Edexcel,History,1HI0,History,none,June 2026,168,148,136,125,111,97,84,63,42,22
 Edexcel,Maths,1MA1,Mathematics (Foundation),F,June 2018,240,,,,,169,136,101,66,31
 Edexcel,Maths,1MA1,Mathematics (Higher),H,June 2018,240,202,170,139,109,79,50,35,,
 Edexcel,Maths,1MA1,Mathematics (Foundation),F,November 2018,240,,,,,167,132,96,61,26
@@ -1882,32 +1530,20 @@ Edexcel,Maths,1MA1,Mathematics (Foundation),F,June 2023,240,,,,,182,147,109,71,3
 Edexcel,Maths,1MA1,Mathematics (Higher),H,June 2023,240,203,174,145,112,79,47,31,,
 Edexcel,Maths,1MA1,Mathematics (Foundation),F,November 2023,240,,,,,175,140,104,68,33
 Edexcel,Maths,1MA1,Mathematics (Higher),H,November 2023,240,203,174,145,112,79,47,31,,
-Edexcel,Maths,1MA1,Mathematics (Foundation),F,June 2024,240,,,,,175,142,103,65,27
-Edexcel,Maths,1MA1,Mathematics (Higher),H,June 2024,240,197,167,137,105,73,42,26,,
 Edexcel,Maths,1MA1,Mathematics (Foundation),F,November 2024,240,,,,,174,141,103,66,29
 Edexcel,Maths,1MA1,Mathematics (Higher),H,November 2024,240,200,170,140,107,75,43,27,,
-Edexcel,Maths,1MA1,Mathematics (Foundation),F,June 2025,240,,,,,175,144,105,67,29
-Edexcel,Maths,1MA1,Mathematics (Higher),H,June 2025,240,217,186,156,121,87,53,36,,
 Edexcel,Maths,1MA1,Mathematics (Foundation),F,November 2025,240,,,,,174,143,105,67,29
 Edexcel,Maths,1MA1,Mathematics (Higher),H,November 2025,240,211,182,153,119,85,51,34,,
-Edexcel,Maths,1MA1,Mathematics (Foundation),F,June 2026,240,,,,,181,151,110,69,29
-Edexcel,Maths,1MA1,Mathematics (Higher),H,June 2026,240,208,177,146,114,82,50,34,,
 Edexcel,Music,1MU0,Music,none,June 2018,200,167,155,144,131,119,107,82,58,34
 Edexcel,Music,1MU0,Music,none,June 2019,200,169,158,148,136,124,112,87,62,38
 Edexcel,Music,1MU0,Music,none,November 2021,80,49,42,35,29,23,18,14,10,6
 Edexcel,Music,1MU0,Music,none,June 2022,200,164,153,143,129,116,103,83,63,44
 Edexcel,Music,1MU0,Music,none,June 2023,200,170,159,148,134,121,108,86,64,43
-Edexcel,Music,1MU0,Music,none,June 2024,200,170,160,150,137,124,111,88,65,43
-Edexcel,Music,1MU0,Music,none,June 2025,200,174,165,156,142,129,116,92,69,46
-Edexcel,Music,1MU0,Music,none,June 2026,200,174,164,154,141,128,116,92,69,46
 Edexcel,PE,1PE0,Physical Education,none,June 2018,350,270,252,235,213,192,171,133,95,57
 Edexcel,PE,1PE0,Physical Education,none,June 2019,350,268,252,236,214,192,171,129,88,47
 Edexcel,PE,1PE0,Physical Education,none,November 2021,210,142,128,115,97,80,63,46,30,14
 Edexcel,PE,1PE0,Physical Education,none,June 2022,300,235,220,206,185,164,144,111,78,46
 Edexcel,PE,1PE0,Physical Education,none,June 2023,350,290,273,256,233,210,187,141,95,50
-Edexcel,PE,1PE0,Physical Education,none,June 2024,350,278,261,245,223,201,180,138,96,55
-Edexcel,PE,1PE0,Physical Education,none,June 2025,350,296,279,262,237,213,189,144,99,55
-Edexcel,PE,1PE0,Physical Education,none,June 2026,350,295,278,261,237,214,191,146,101,57
 Edexcel,Physics,1PH0,Physics (Foundation),F,June 2018,200,,,,,116,95,70,45,20
 Edexcel,Physics,1PH0,Physics (Higher),H,June 2018,200,153,134,115,93,72,51,30,,
 Edexcel,Physics,1PH0,Physics (Foundation),F,June 2019,200,,,,,130,106,78,51,24
@@ -1918,18 +1554,9 @@ Edexcel,Physics,1PH0,Physics (Foundation),F,June 2022,200,,,,,123,104,75,46,17
 Edexcel,Physics,1PH0,Physics (Higher),H,June 2022,200,156,138,121,99,78,57,46,,
 Edexcel,Physics,1PH0,Physics (Foundation),F,June 2023,200,,,,,134,119,86,54,22
 Edexcel,Physics,1PH0,Physics (Higher),H,June 2023,200,163,147,131,111,92,73,63,,
-Edexcel,Physics,1PH0,Physics (Foundation),F,June 2024,200,,,,,135,119,90,62,34
-Edexcel,Physics,1PH0,Physics (Higher),H,June 2024,200,161,146,131,109,87,66,55,,
-Edexcel,Physics,1PH0,Physics (Foundation),F,June 2025,200,,,,,131,114,86,58,30
-Edexcel,Physics,1PH0,Physics (Higher),H,June 2025,200,161,145,130,110,90,71,61,,
-Edexcel,Physics,1PH0,Physics (Foundation),F,June 2026,200,,,,,135,118,88,59,30
-Edexcel,Physics,1PH0,Physics (Higher),H,June 2026,200,163,148,134,113,92,71,60,,
 Edexcel,Art,1PY0,Art & Design: Photography,none,June 2019,180,147,134,122,105,89,73,52,31,10
 Edexcel,Art,1PY0,Art & Design: Photography,none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1PY0,Art & Design: Photography,none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1PY0,Art & Design: Photography,none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1PY0,Art & Design: Photography,none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1PY0,Art & Design: Photography,none,June 2026,180,148,136,124,108,92,76,54,32,11
 Edexcel,RE,1RA0,Religious Studies A,none,June 2018,204,140,128,116,102,88,75,54,34,14
 Edexcel,RE,1RA0,Religious Studies A,none,June 2018,204,136,124,112,98,84,71,52,33,14
 Edexcel,RE,1RA0,Religious Studies A,none,June 2018,204,137,127,117,104,91,79,58,37,16
@@ -1981,43 +1608,6 @@ Edexcel,RE,1RA0,Religious Studies A,none,June 2023,204,154,143,132,118,105,92,69
 Edexcel,RE,1RA0,Religious Studies A,none,June 2023,204,158,147,136,122,109,96,72,48,24
 Edexcel,RE,1RA0,Religious Studies A,none,June 2023,204,158,147,136,122,109,96,71,46,22
 Edexcel,RE,1RA0,Religious Studies A,none,June 2023,204,152,141,130,116,102,88,66,44,22
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,146,133,121,107,93,80,57,34,11
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,149,136,124,111,98,85,60,35,11
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,139,126,114,99,84,70,49,28,8
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,142,129,117,103,89,75,52,30,8
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,147,134,122,107,92,77,55,34,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,150,137,125,111,97,84,60,36,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,147,134,122,103,85,67,47,28,9
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,149,136,124,109,94,80,57,34,11
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,140,127,115,99,83,67,48,29,10
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,143,130,118,103,88,74,52,31,10
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,157,144,132,119,106,93,69,46,23
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,164,151,139,126,113,100,75,51,27
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,165,152,140,126,113,100,73,46,20
-Edexcel,RE,1RA0,Religious Studies A,none,June 2024,204,156,143,131,117,103,90,67,45,23
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,145,131,118,105,92,79,56,34,12
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,137,124,111,96,82,68,48,28,8
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,141,128,116,102,88,75,52,30,8
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,151,138,125,111,97,84,60,36,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,154,141,128,114,101,88,63,38,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,151,138,125,108,92,76,54,32,10
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,154,141,128,113,98,84,59,35,11
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,143,130,118,103,88,73,51,30,9
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,149,136,123,110,97,84,60,36,12
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,149,136,124,110,97,84,59,34,10
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,155,141,128,115,102,90,64,39,14
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,155,142,129,116,103,90,64,38,12
-Edexcel,RE,1RA0,Religious Studies A,none,June 2025,204,147,134,121,107,93,80,57,34,11
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,146,133,120,104,88,72,51,30,10
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,142,129,116,100,84,68,48,28,9
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,146,133,120,104,88,73,51,30,9
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,149,136,123,107,91,76,55,34,14
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,150,137,124,109,94,79,57,35,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,150,136,123,108,93,79,57,35,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,145,132,119,103,87,72,52,32,13
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,152,139,126,110,95,80,58,36,14
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,153,140,127,112,97,83,60,37,14
-Edexcel,RE,1RA0,Religious Studies A,none,June 2026,204,148,135,122,107,92,78,56,34,13
 Edexcel,RE,1RB0,Religious Studies B,none,June 2018,204,140,128,117,105,93,81,58,36,14
 Edexcel,RE,1RB0,Religious Studies B,none,June 2018,204,129,119,109,96,83,70,51,32,14
 Edexcel,RE,1RB0,Religious Studies B,none,June 2018,204,133,123,114,100,87,74,54,34,15
@@ -2130,80 +1720,6 @@ Edexcel,RE,1RB0,Religious Studies B,none,June 2023,204,137,128,120,105,90,76,54,
 Edexcel,RE,1RB0,Religious Studies B,none,June 2023,204,152,143,135,123,111,100,72,44,17
 Edexcel,RE,1RB0,Religious Studies B,none,June 2023,204,151,142,134,121,108,95,69,43,18
 Edexcel,RE,1RB0,Religious Studies B,none,June 2023,204,146,137,129,119,109,99,73,47,22
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,147,136,126,111,96,81,58,35,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,131,120,110,97,84,71,51,31,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,152,141,131,116,102,88,63,38,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,145,134,124,109,94,80,57,35,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,144,133,123,110,97,84,61,38,16
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,140,127,115,102,90,78,56,34,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,144,133,123,108,94,80,57,34,11
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,148,137,127,115,103,92,65,38,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,149,138,128,114,101,88,63,38,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,149,138,128,116,105,94,67,40,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,153,142,132,117,103,89,63,38,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,154,145,136,125,114,103,74,46,18
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,156,145,135,118,101,84,61,38,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,160,149,139,125,111,98,72,46,20
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,153,142,132,117,102,88,64,40,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,152,141,131,119,108,97,70,44,18
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,149,138,128,113,98,83,60,37,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,153,142,132,120,108,97,71,45,20
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,151,140,130,116,102,88,63,38,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,155,144,134,123,112,102,74,46,19
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,149,138,128,117,106,95,68,41,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,147,136,126,112,98,85,60,36,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,155,144,134,121,108,95,69,43,18
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,148,137,127,113,100,87,64,41,18
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,139,128,118,107,96,85,62,39,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2024,204,147,136,126,113,100,87,63,39,16
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,148,137,127,112,97,82,58,35,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,135,124,114,102,90,79,57,36,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,152,141,130,115,101,87,61,36,11
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,144,133,123,109,95,81,58,35,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,143,132,122,109,96,84,60,37,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,139,128,117,106,95,84,60,37,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,142,131,121,107,94,81,58,35,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,149,138,127,114,102,90,63,37,11
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,144,133,123,112,101,90,63,37,11
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,143,133,124,110,96,82,59,36,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,154,144,134,121,109,97,69,42,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,144,133,123,108,93,78,56,34,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,155,144,133,119,106,93,66,40,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,147,136,126,111,97,83,60,37,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,147,136,126,114,103,92,66,40,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,146,135,125,111,97,84,61,38,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,157,146,135,123,111,99,71,44,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,146,135,125,111,97,84,60,37,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,157,146,135,123,111,99,71,43,16
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,145,134,124,109,95,81,58,35,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,159,148,137,122,107,93,67,41,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,151,140,130,115,101,87,63,40,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2025,204,146,135,124,112,101,90,66,42,18
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,147,137,127,112,97,83,59,35,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,143,133,123,108,93,79,57,35,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,140,129,119,107,95,83,60,37,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,153,143,134,120,106,92,65,38,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,149,139,130,116,102,88,63,38,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,147,137,127,114,101,88,63,39,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,146,136,126,114,103,92,66,40,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,148,138,128,115,102,89,63,38,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,148,138,128,116,105,94,66,39,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,150,140,130,118,106,95,67,39,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,146,134,123,110,97,84,60,36,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,145,134,124,110,96,83,60,37,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,148,136,125,113,101,89,64,39,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,146,135,125,110,96,82,58,35,12
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,148,137,127,113,100,87,62,38,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,147,137,127,113,99,86,62,38,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,146,136,126,113,100,87,63,39,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,148,138,128,116,104,92,67,42,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,147,137,127,114,101,88,63,38,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,149,139,129,117,105,93,67,41,16
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,144,133,123,110,97,85,61,37,13
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,145,135,125,110,96,82,59,36,14
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,151,141,131,116,102,88,63,39,15
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,147,137,127,112,98,84,61,39,17
-Edexcel,RE,1RB0,Religious Studies B,none,June 2026,204,144,133,123,111,99,88,64,41,18
 Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2018,360,193,173,154,133,112,91,70,50,30
 Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2018,360,260,243,227,211,195,177,159,141,124
 Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2019,360,,,,,,,,203,182
@@ -2214,12 +1730,6 @@ Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2022,360,,,,,
 Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2022,360,266,249,232,215,198,180,162,144,126
 Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2023,360,,,,,,,,224,206
 Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2023,360,279,265,251,237,223,203,183,163,144
-Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2024,360,,,,,,,,217,197
-Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2024,360,272,256,240,225,210,190,170,151,132
-Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2025,360,,,,,,,,215,194
-Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2025,360,284,269,255,241,227,207,187,167,147
-Edexcel,Combined Science,1SC0,Combined Science (Foundation),F,June 2026,360,,,,,,,,231,212
-Edexcel,Combined Science,1SC0,Combined Science (Higher),H,June 2026,360,282,266,251,236,221,202,183,164,145
 Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2018,280,,,,,179,151,110,70,30
 Edexcel,Spanish,1SP0,Spanish (Higher),H,June 2018,280,231,195,160,135,110,86,62,,
 Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2019,280,,,,,184,155,114,73,33
@@ -2230,22 +1740,12 @@ Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2022,280,,,,,173,151,109,68,27
 Edexcel,Spanish,1SP0,Spanish (Higher),H,June 2022,280,233,205,177,153,129,105,93,,
 Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2023,280,,,,,180,156,112,68,24
 Edexcel,Spanish,1SP0,Spanish (Higher),H,June 2023,280,239,207,175,150,126,102,90,,
-Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2024,280,,,,,192,166,130,94,58
-Edexcel,Spanish,1SP0,Spanish (Higher),H,June 2024,280,239,208,178,152,127,102,89,,
-Edexcel,Spanish,1SP0,Spanish (Foundation),F,June 2025,280,,,,,189,166,127,88,50
-Edexcel,Spanish,1SP0,Spanish (Higher),H,June 2025,280,240,212,185,159,134,109,96,,
 Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2019,180,147,134,122,105,89,73,52,31,10
 Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1TD0,Art & Design: 3D Design,none,June 2026,180,148,136,124,108,92,76,54,32,11
 Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2019,180,147,134,122,105,89,73,52,31,10
 Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2022,72,59,53,48,41,34,27,19,11,4
 Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2023,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2024,180,147,134,122,105,89,73,52,31,10
-Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2025,180,148,135,123,106,90,74,53,32,11
-Edexcel,Art,1TE0,Art & Design: Textile Design,none,June 2026,180,148,136,124,108,92,76,54,32,11
 OCR,Art,J170,Art and Design - J170,none,June 2018,200,185,172,159,141,124,107,80,54,28
 OCR,Art,J170,Art and Design - J170,none,June 2019,200,186,173,160,143,126,109,82,55,28
 OCR,Art,J170,Art and Design - J170,none,June 2023,200,187,174,162,144,127,110,80,51,22
@@ -2724,3 +2224,596 @@ AQA,& Des Ext Set,8206/XART,& DES (PHOTOGRAPHY) EXT SET,none,June 2026,192,162,1
 AQA,& Des Pfo,8204/CART,& DES (TEXTILES DESIGN) PFO,none,June 2026,288,243,222,204,180,159,138,99,60,24
 AQA,& Des Ext Set,8204/XART,& DES (TEXTILES DESIGN) EXT SET,none,June 2026,192,162,148,136,120,106,92,66,40,16
 AQA,Speaking Test Tier H6,8638/SHBENGALI,SPEAKING TEST TIER H6,none,June 2026,56,53,50,41,33,25,2,1,,
+Edexcel,Arabic,1AA0,Arabic (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,158,136,109,82,55
+Edexcel,Arabic,1AA0,Arabic (Higher) (1H 2H 3H 4H),H,June 2024,280,225,196,168,146,124,103,92,,
+Edexcel,Art,1AD0,"Art, Craft & Design (01 02)",none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Art,1FA0,Art & Design: Fine Art (01 02),none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Art,1GC0,Art & Design: Graphic Communication (01 02),none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Art,1PY0,Art & Design: Photography (01 02),none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Art,1TD0,Art & Design: 3D Design (01 02),none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Art,1TE0,Art & Design: Textile Design (01 02),none,June 2024,180,147,134,122,105,89,73,52,31,10
+Edexcel,Astronomy,1AS0,Astronomy (01 02),none,June 2024,200,156,140,124,109,94,80,60,41,22
+Edexcel,Biblical Hebrew,1BH0,Biblical Hebrew (01 02),none,June 2024,200,162,150,138,126,114,102,85,68,51
+Edexcel,Biology,1BI0,Biology (Foundation) (1F 2F),F,June 2024,200,,,,,130,111,81,51,22
+Edexcel,Biology,1BI0,Biology (Higher) (1H 2H),H,June 2024,200,166,152,139,116,93,71,60,,
+Edexcel,Business,1BS0,Business (01 02),none,June 2024,180,147,137,128,114,100,86,62,39,16
+Edexcel,Chemistry,1CH0,Chemistry (Foundation) (1F 2F),F,June 2024,200,,,,,119,99,75,51,28
+Edexcel,Chemistry,1CH0,Chemistry (Higher) (1H 2H),H,June 2024,200,148,128,109,87,66,45,34,,
+Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,199,157,115,73,31
+Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2024,280,211,184,157,130,103,77,64,,
+Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2024,150,119,105,91,76,61,47,34,21,8
+Edexcel,Citizenship,1CS0,Citizenship Studies (01 02),none,June 2024,160,134,124,115,100,85,71,51,32,13
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2024,200,144,131,118,103,89,75,54,33,12
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2024,200,141,129,117,103,89,76,54,33,12
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2024,200,144,131,118,103,89,75,53,32,11
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2024,200,141,129,117,103,89,76,55,34,13
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2024,200,140,126,113,99,85,71,52,33,14
+Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2024,240,200,188,176,160,144,128,96,64,32
+Edexcel,English Language,1EN0,English Language (01 02),none,June 2024,160,132,123,114,104,94,84,64,45,26
+Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2024,160,142,132,123,110,97,84,64,44,24
+Edexcel,English Literature,1ET0,English Literature (01 02),none,June 2024,160,133,122,112,98,84,70,51,33,15
+Edexcel,French,1FR0,French (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,192,168,130,93,56
+Edexcel,French,1FR0,French (Higher) (1H 2H 3H 4H),H,June 2024,280,226,199,172,149,126,103,91,,
+Edexcel,Geography,1GA0,Geography A (01 02 03),none,June 2024,256,209,193,177,157,138,119,84,50,16
+Edexcel,Geography,1GB0,Geography B (01 02 03),none,June 2024,256,210,193,177,158,139,120,86,52,19
+Edexcel,German,1GN0,German (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,190,161,121,81,41
+Edexcel,German,1GN0,German (Higher) (1H 2H 3H 4H),H,June 2024,280,220,197,174,148,123,98,85,,
+Edexcel,Greek,1GK0,Greek (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,259,208,157,106,55
+Edexcel,Greek,1GK0,Greek (Higher) (1H 2H 3H 4H),H,June 2024,280,254,236,218,200,183,166,157,,
+Edexcel,Gujarati,1GU0,Gujarati (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,152,122,92,62,33
+Edexcel,Gujarati,1GU0,Gujarati (Higher) (1H 2H 3H 4H),H,June 2024,280,247,219,191,163,136,109,95,,
+Edexcel,History,1HI0,History (10 2A 30),none,June 2024,168,145,133,121,108,95,82,61,40,19
+Edexcel,History,1HI0,History (10 2B 30),none,June 2024,168,146,134,122,109,96,84,63,42,21
+Edexcel,History,1HI0,History (10 2C 30),none,June 2024,168,145,133,121,108,96,84,62,40,18
+Edexcel,History,1HI0,History (10 2K 30),none,June 2024,168,147,135,123,110,98,86,64,43,22
+Edexcel,History,1HI0,History (10 2M 30),none,June 2024,168,146,134,122,109,97,85,63,41,19
+Edexcel,History,1HI0,History (10 2R 30),none,June 2024,168,145,133,121,108,95,83,61,39,18
+Edexcel,History,1HI0,History (10 2A 31),none,June 2024,168,144,132,120,106,92,79,58,37,17
+Edexcel,History,1HI0,History (10 2B 31),none,June 2024,168,145,133,121,107,94,81,60,39,19
+Edexcel,History,1HI0,History (10 2C 31),none,June 2024,168,144,132,120,107,94,81,59,37,16
+Edexcel,History,1HI0,History (10 2D 31),none,June 2024,168,144,132,120,106,93,80,58,37,16
+Edexcel,History,1HI0,History (10 2J 31),none,June 2024,168,143,132,121,107,94,81,60,39,18
+Edexcel,History,1HI0,History (10 2K 31),none,June 2024,168,146,134,122,109,96,83,62,41,20
+Edexcel,History,1HI0,History (10 2L 31),none,June 2024,168,143,132,121,108,95,83,61,39,17
+Edexcel,History,1HI0,History (10 2M 31),none,June 2024,168,145,133,121,108,95,82,60,38,17
+Edexcel,History,1HI0,History (10 2N 31),none,June 2024,168,146,133,120,106,92,79,58,37,17
+Edexcel,History,1HI0,History (10 2Q 31),none,June 2024,168,149,134,120,107,94,81,59,37,16
+Edexcel,History,1HI0,History (10 2R 31),none,June 2024,168,145,132,120,106,93,80,58,37,16
+Edexcel,History,1HI0,History (10 2T 31),none,June 2024,168,144,132,120,106,93,80,59,38,18
+Edexcel,History,1HI0,History (10 2U 31),none,June 2024,168,145,133,121,108,95,82,61,40,20
+Edexcel,History,1HI0,History (10 2W 31),none,June 2024,168,144,132,120,107,94,81,59,38,17
+Edexcel,History,1HI0,History (10 2K 32),none,June 2024,168,146,134,122,108,95,82,62,42,22
+Edexcel,History,1HI0,History (10 2P 32),none,June 2024,168,145,133,121,107,93,80,60,40,21
+Edexcel,History,1HI0,History (10 2R 32),none,June 2024,168,144,132,120,106,92,79,58,38,18
+Edexcel,History,1HI0,History (10 2J 33),none,June 2024,168,140,130,121,107,93,80,60,40,20
+Edexcel,History,1HI0,History (10 2N 33),none,June 2024,168,144,132,120,106,92,78,58,38,19
+Edexcel,History,1HI0,History (10 2P 33),none,June 2024,168,152,136,121,107,93,80,60,40,21
+Edexcel,History,1HI0,History (10 2Q 33),none,June 2024,168,148,134,120,106,93,80,59,38,18
+Edexcel,History,1HI0,History (10 2U 33),none,June 2024,168,145,133,121,107,94,81,61,41,22
+Edexcel,History,1HI0,History (11 2J 30),none,June 2024,168,148,136,124,111,98,85,63,41,20
+Edexcel,History,1HI0,History (11 2M 30),none,June 2024,168,148,136,124,111,98,86,63,41,19
+Edexcel,History,1HI0,History (11 2N 30),none,June 2024,168,147,135,123,109,96,83,61,40,19
+Edexcel,History,1HI0,History (11 2P 30),none,June 2024,168,148,136,124,111,98,85,63,42,21
+Edexcel,History,1HI0,History (11 2Q 30),none,June 2024,168,147,135,123,110,97,85,62,40,18
+Edexcel,History,1HI0,History (11 2R 30),none,June 2024,168,145,134,123,110,97,84,62,40,18
+Edexcel,History,1HI0,History (11 2T 30),none,June 2024,168,147,135,123,110,97,84,62,41,20
+Edexcel,History,1HI0,History (11 2W 30),none,June 2024,168,147,135,123,110,97,85,63,41,19
+Edexcel,History,1HI0,History (11 2A 31),none,June 2024,168,146,134,122,108,94,80,59,38,17
+Edexcel,History,1HI0,History (11 2B 31),none,June 2024,168,147,135,123,109,95,82,61,40,19
+Edexcel,History,1HI0,History (11 2C 31),none,June 2024,168,146,134,122,108,95,82,60,38,16
+Edexcel,History,1HI0,History (11 2D 31),none,June 2024,168,146,134,122,108,94,81,59,37,16
+Edexcel,History,1HI0,History (11 2H 31),none,June 2024,168,147,134,122,108,94,81,59,37,16
+Edexcel,History,1HI0,History (11 2J 31),none,June 2024,168,146,134,123,109,95,82,60,39,18
+Edexcel,History,1HI0,History (11 2K 31),none,June 2024,168,147,135,124,110,97,84,62,41,20
+Edexcel,History,1HI0,History (11 2L 31),none,June 2024,168,147,135,123,110,97,84,61,39,17
+Edexcel,History,1HI0,History (11 2M 31),none,June 2024,168,145,134,123,109,96,83,61,39,17
+Edexcel,History,1HI0,History (11 2P 31),none,June 2024,168,149,136,123,109,95,82,61,40,19
+Edexcel,History,1HI0,History (11 2Q 31),none,June 2024,168,147,134,122,108,95,82,60,38,16
+Edexcel,History,1HI0,History (11 2T 31),none,June 2024,168,146,134,122,108,94,81,60,39,18
+Edexcel,History,1HI0,History (11 2U 31),none,June 2024,168,147,135,123,109,96,83,62,41,20
+Edexcel,History,1HI0,History (11 2V 31),none,June 2024,168,146,134,122,109,96,83,61,39,17
+Edexcel,History,1HI0,History (11 2W 31),none,June 2024,168,146,134,122,108,95,82,60,38,17
+Edexcel,History,1HI0,History (11 2J 32),none,June 2024,168,147,135,123,109,95,81,60,40,20
+Edexcel,History,1HI0,History (11 2N 32),none,June 2024,168,146,134,122,107,93,79,59,39,19
+Edexcel,History,1HI0,History (11 2P 32),none,June 2024,168,147,135,123,109,95,81,61,41,21
+Edexcel,History,1HI0,History (11 2R 32),none,June 2024,168,146,134,122,108,94,80,59,38,18
+Edexcel,History,1HI0,History (11 2T 32),none,June 2024,168,146,134,122,108,94,80,60,40,20
+Edexcel,History,1HI0,History (11 2J 33),none,June 2024,168,143,133,123,109,95,81,60,40,20
+Edexcel,History,1HI0,History (11 2K 33),none,June 2024,168,148,136,124,110,96,83,62,42,22
+Edexcel,History,1HI0,History (11 2M 33),none,June 2024,168,145,134,123,109,95,82,61,40,19
+Edexcel,History,1HI0,History (11 2N 33),none,June 2024,168,145,133,122,107,93,79,59,39,19
+Edexcel,History,1HI0,History (11 2R 33),none,June 2024,168,145,133,122,108,94,80,59,38,18
+Edexcel,History,1HI0,History (11 2V 33),none,June 2024,168,146,134,122,108,95,82,61,40,19
+Edexcel,History,1HI0,History (11 2W 33),none,June 2024,168,146,134,122,108,94,81,60,39,19
+Edexcel,History,1HI0,History (12 2W 30),none,June 2024,168,146,134,122,109,96,83,61,39,18
+Edexcel,History,1HI0,History (12 2A 31),none,June 2024,168,145,133,121,106,92,78,57,36,16
+Edexcel,History,1HI0,History (12 2D 31),none,June 2024,168,145,133,121,107,93,79,57,36,15
+Edexcel,History,1HI0,History (12 2G 31),none,June 2024,168,145,133,121,107,93,80,58,36,15
+Edexcel,History,1HI0,History (12 2N 31),none,June 2024,168,146,133,121,106,92,78,57,36,16
+Edexcel,History,1HI0,History (12 2R 31),none,June 2024,168,147,134,121,107,93,79,57,36,15
+Edexcel,History,1HI0,History (12 2T 31),none,June 2024,168,145,133,121,107,93,79,58,37,17
+Edexcel,History,1HI0,History (12 2V 31),none,June 2024,168,145,133,121,107,94,81,59,37,16
+Edexcel,History,1HI0,History (12 2W 31),none,June 2024,168,145,133,121,107,93,80,58,37,16
+Edexcel,History,1HI0,History (12 2A 33),none,June 2024,168,145,133,121,106,91,77,57,37,18
+Edexcel,History,1HI0,History (12 2D 33),none,June 2024,168,145,133,121,106,92,78,57,37,17
+Edexcel,History,1HI0,History (13 2R 30),none,June 2024,168,147,135,123,110,97,84,62,40,18
+Edexcel,History,1HI0,History (13 2J 31),none,June 2024,168,147,135,123,109,95,82,60,39,18
+Edexcel,History,1HI0,History (13 2K 31),none,June 2024,168,148,136,124,110,97,84,62,41,20
+Edexcel,History,1HI0,History (13 2M 31),none,June 2024,168,147,135,123,109,96,83,61,39,17
+Edexcel,History,1HI0,History (13 2N 31),none,June 2024,168,149,135,122,108,94,80,59,38,17
+Edexcel,History,1HI0,History (13 2Q 31),none,June 2024,168,154,138,122,108,95,82,60,38,16
+Edexcel,History,1HI0,History (13 2R 31),none,June 2024,168,150,136,122,108,94,81,59,37,16
+Edexcel,History,1HI0,History (13 2R 33),none,June 2024,168,147,134,122,108,94,80,59,38,18
+Edexcel,Italian,1IN0,Italian (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,203,163,123,83,43
+Edexcel,Italian,1IN0,Italian (Higher) (1H 2H 3H 4H),H,June 2024,280,255,231,207,179,151,123,109,,
+Edexcel,Japanese,1JA0,Japanese (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,194,156,118,81,44
+Edexcel,Japanese,1JA0,Japanese (Higher) (1H 2H 3H 4H),H,June 2024,280,219,194,169,144,119,94,81,,
+Edexcel,Maths,1MA1,Mathematics (Foundation) (1F 2F 3F),F,June 2024,240,,,,,175,142,103,65,27
+Edexcel,Maths,1MA1,Mathematics (Higher) (1H 2H 3H),H,June 2024,240,197,167,137,105,73,42,26,,
+Edexcel,Music,1MU0,Music (01 02 03),none,June 2024,200,170,160,150,137,124,111,88,65,43
+Edexcel,Persian,1PN0,Persian (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,209,166,123,81,39
+Edexcel,Persian,1PN0,Persian (Higher) (1H 2H 3H 4H),H,June 2024,280,243,223,203,183,163,143,133,,
+Edexcel,PE,1PE0,Physical Education (01 02 03 04),none,June 2024,350,278,261,245,223,201,180,138,96,55
+Edexcel,Physics,1PH0,Physics (Foundation) (1F 2F),F,June 2024,200,,,,,135,119,90,62,34
+Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2024,200,161,146,131,109,87,66,55,,
+Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,205,163,121,79,38
+Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2024,280,254,236,219,189,159,130,115,,
+Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2024,180,121,109,97,83,70,57,42,27,12
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2024,204,146,133,121,107,93,80,57,34,11
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 4A),none,June 2024,204,149,136,124,111,98,85,60,35,11
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2024,204,139,126,114,99,84,70,49,28,8
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2024,204,142,129,117,103,89,75,52,30,8
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2024,204,147,134,122,107,92,77,55,34,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2024,204,150,137,125,111,97,84,60,36,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2024,204,147,134,122,103,85,67,47,28,9
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2024,204,149,136,124,109,94,80,57,34,11
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2024,204,140,127,115,99,83,67,48,29,10
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 4A),none,June 2024,204,143,130,118,103,88,74,52,31,10
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2024,204,157,144,132,119,106,93,69,46,23
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2024,204,164,151,139,126,113,100,75,51,27
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2024,204,165,152,140,126,113,100,73,46,20
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2024,204,156,143,131,117,103,90,67,45,23
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2024,204,147,136,126,111,96,81,58,35,13
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2024,204,131,120,110,97,84,71,51,31,12
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2024,204,152,141,131,116,102,88,63,38,13
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2024,204,145,134,124,109,94,80,57,35,13
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2024,204,144,133,123,110,97,84,61,38,16
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2024,204,140,127,115,102,90,78,56,34,12
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2024,204,144,133,123,108,94,80,57,34,11
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2024,204,148,137,127,115,103,92,65,38,12
+Edexcel,RE,1RB0,Religious Studies B (1B 3D),none,June 2024,204,149,138,128,114,101,88,63,38,13
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2024,204,149,138,128,116,105,94,67,40,13
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2024,204,153,142,132,117,103,89,63,38,13
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2024,204,154,145,136,125,114,103,74,46,18
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2024,204,156,145,135,118,101,84,61,38,15
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2024,204,160,149,139,125,111,98,72,46,20
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2024,204,153,142,132,117,102,88,64,40,17
+Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2024,204,152,141,131,119,108,97,70,44,18
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2024,204,149,138,128,113,98,83,60,37,15
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2024,204,153,142,132,120,108,97,71,45,20
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2024,204,151,140,130,116,102,88,63,38,14
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2024,204,155,144,134,123,112,102,74,46,19
+Edexcel,RE,1RB0,Religious Studies B (1G 3C),none,June 2024,204,149,138,128,117,106,95,68,41,14
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2024,204,147,136,126,112,98,85,60,36,12
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2024,204,155,144,134,121,108,95,69,43,18
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2024,204,148,137,127,113,100,87,64,41,18
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2024,204,139,128,118,107,96,85,62,39,17
+Edexcel,RE,1RB0,Religious Studies B (2G 3B),none,June 2024,204,147,136,126,113,100,87,63,39,16
+Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,155,124,93,62,31
+Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2024,280,228,191,154,134,114,94,84,,
+Edexcel,Spanish,1SP0,Spanish (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,192,166,130,94,58
+Edexcel,Spanish,1SP0,Spanish (Higher) (1H 2H 3H 4H),H,June 2024,280,239,208,178,152,127,102,89,,
+Edexcel,Statistics,1ST0,Statistics (Foundation) (1F 2F),F,June 2024,160,,,,,92,70,50,31,12
+Edexcel,Statistics,1ST0,Statistics (Higher) (1H 2H),H,June 2024,160,125,106,87,67,47,28,18,,
+Edexcel,Turkish,1TU0,Turkish (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,146,118,90,62,34
+Edexcel,Turkish,1TU0,Turkish (Higher) (1H 2H 3H 4H),H,June 2024,280,244,218,192,158,125,92,75,,
+Edexcel,Urdu,1UR0,Urdu (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,196,168,121,74,27
+Edexcel,Urdu,1UR0,Urdu (Higher) (1H 2H 3H 4H),H,June 2024,280,267,255,244,213,182,151,135,,
+Edexcel,Arabic,1AA0,Arabic (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,164,144,110,77,44
+Edexcel,Arabic,1AA0,Arabic (Higher) (1H 2H 3H 4H),H,June 2025,280,237,208,179,156,134,112,101,,
+Edexcel,Art,1AD0,"Art, Craft & Design (01 02)",none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Art,1FA0,Art & Design: Fine Art (01 02),none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Art,1GC0,Art & Design: Graphic Communication (01 02),none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Art,1PY0,Art & Design: Photography (01 02),none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Art,1TD0,Art & Design: 3D Design (01 02),none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Art,1TE0,Art & Design: Textile Design (01 02),none,June 2025,180,148,135,123,106,90,74,53,32,11
+Edexcel,Astronomy,1AS0,Astronomy (01 02),none,June 2025,200,162,147,133,118,103,88,68,49,30
+Edexcel,Biblical Hebrew,1BH0,Biblical Hebrew (01 02),none,June 2025,200,149,137,125,113,102,91,75,60,45
+Edexcel,Biology,1BI0,Biology (Foundation) (1F 2F),F,June 2025,200,,,,,130,111,81,51,22
+Edexcel,Biology,1BI0,Biology (Higher) (1H 2H),H,June 2025,200,167,155,144,124,104,84,74,,
+Edexcel,Business,1BS0,Business (01 02),none,June 2025,180,143,133,124,110,96,83,61,40,19
+Edexcel,Chemistry,1CH0,Chemistry (Foundation) (1F 2F),F,June 2025,200,,,,,124,104,78,52,27
+Edexcel,Chemistry,1CH0,Chemistry (Higher) (1H 2H),H,June 2025,200,161,144,128,106,84,62,51,,
+Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,199,157,115,73,31
+Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2025,280,219,193,168,142,116,90,77,,
+Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2025,150,124,109,94,79,64,49,36,23,10
+Edexcel,Citizenship,1CS0,Citizenship Studies (01 02),none,June 2025,160,136,127,118,104,90,77,57,37,17
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2025,200,150,136,123,108,93,78,57,36,16
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2025,200,149,136,123,108,93,79,58,37,16
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2025,200,150,136,123,108,93,79,58,37,16
+Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2025,200,149,135,122,107,92,78,57,36,16
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2025,200,148,135,122,107,92,78,57,36,16
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2025,200,146,132,119,104,89,75,54,33,13
+Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2025,240,200,188,176,160,144,128,96,64,32
+Edexcel,English Language,1EN0,English Language (01 02),none,June 2025,160,131,123,115,105,95,86,66,46,26
+Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2025,160,140,130,121,109,97,86,65,44,24
+Edexcel,English Literature,1ET0,English Literature (01 02),none,June 2025,160,135,125,115,101,87,73,54,35,17
+Edexcel,French,1FR0,French (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,190,171,130,90,50
+Edexcel,French,1FR0,French (Higher) (1H 2H 3H 4H),H,June 2025,280,226,200,175,153,131,110,99,,
+Edexcel,Geography,1GA0,Geography A (01 02 03),none,June 2025,256,206,188,171,150,129,108,77,46,15
+Edexcel,Geography,1GB0,Geography B (01 02 03),none,June 2025,256,217,201,185,164,143,122,87,53,19
+Edexcel,German,1GN0,German (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,190,163,122,81,41
+Edexcel,German,1GN0,German (Higher) (1H 2H 3H 4H),H,June 2025,280,226,199,173,150,127,105,94,,
+Edexcel,Greek,1GK0,Greek (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,249,199,149,99,50
+Edexcel,Greek,1GK0,Greek (Higher) (1H 2H 3H 4H),H,June 2025,280,260,240,221,201,181,162,152,,
+Edexcel,Gujarati,1GU0,Gujarati (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,163,133,103,73,43
+Edexcel,Gujarati,1GU0,Gujarati (Higher) (1H 2H 3H 4H),H,June 2025,280,249,220,191,162,133,105,91,,
+Edexcel,History,1HI0,History (10 2A 30),none,June 2025,168,145,134,123,110,98,86,65,44,23
+Edexcel,History,1HI0,History (10 2K 30),none,June 2025,168,146,135,124,112,100,89,67,45,24
+Edexcel,History,1HI0,History (10 2M 30),none,June 2025,168,146,135,124,112,100,89,67,45,23
+Edexcel,History,1HI0,History (10 2P 30),none,June 2025,168,147,136,126,113,101,89,67,45,23
+Edexcel,History,1HI0,History (10 2Q 30),none,June 2025,168,146,135,125,113,101,89,66,44,22
+Edexcel,History,1HI0,History (10 2R 30),none,June 2025,168,147,136,126,113,101,89,66,44,22
+Edexcel,History,1HI0,History (10 2T 30),none,June 2025,168,145,134,123,111,99,87,66,45,24
+Edexcel,History,1HI0,History (10 2W 30),none,June 2025,168,147,136,125,112,100,88,66,44,23
+Edexcel,History,1HI0,History (10 2A 31),none,June 2025,168,144,133,122,109,96,83,62,41,21
+Edexcel,History,1HI0,History (10 2B 31),none,June 2025,168,146,135,124,110,97,84,63,42,21
+Edexcel,History,1HI0,History (10 2C 31),none,June 2025,168,145,134,123,110,97,84,62,41,20
+Edexcel,History,1HI0,History (10 2D 31),none,June 2025,168,146,135,124,110,97,84,62,41,20
+Edexcel,History,1HI0,History (10 2E 31),none,June 2025,168,145,133,122,109,96,83,62,41,21
+Edexcel,History,1HI0,History (10 2J 31),none,June 2025,168,145,133,121,109,97,85,64,43,22
+Edexcel,History,1HI0,History (10 2K 31),none,June 2025,168,145,134,123,110,98,86,64,43,22
+Edexcel,History,1HI0,History (10 2L 31),none,June 2025,168,145,133,122,110,98,86,64,42,21
+Edexcel,History,1HI0,History (10 2M 31),none,June 2025,168,146,134,123,110,98,86,64,42,21
+Edexcel,History,1HI0,History (10 2N 31),none,June 2025,168,145,134,123,110,97,85,63,42,21
+Edexcel,History,1HI0,History (10 2P 31),none,June 2025,168,146,135,125,112,99,86,64,42,21
+Edexcel,History,1HI0,History (10 2Q 31),none,June 2025,168,145,134,124,111,98,86,64,42,20
+Edexcel,History,1HI0,History (10 2R 31),none,June 2025,168,146,135,125,112,99,86,64,42,20
+Edexcel,History,1HI0,History (10 2T 31),none,June 2025,168,144,133,122,109,96,84,63,42,22
+Edexcel,History,1HI0,History (10 2U 31),none,June 2025,168,146,135,124,111,98,85,64,43,22
+Edexcel,History,1HI0,History (10 2W 31),none,June 2025,168,146,135,124,111,98,85,63,42,21
+Edexcel,History,1HI0,History (10 2A 32),none,June 2025,168,144,133,122,108,95,82,62,42,23
+Edexcel,History,1HI0,History (10 2C 32),none,June 2025,168,145,134,123,109,96,83,62,42,22
+Edexcel,History,1HI0,History (10 2P 32),none,June 2025,168,146,135,125,111,98,85,64,43,23
+Edexcel,History,1HI0,History (10 2R 32),none,June 2025,168,146,135,125,111,98,85,64,43,22
+Edexcel,History,1HI0,History (10 2E 33),none,June 2025,168,145,133,122,108,95,82,62,42,22
+Edexcel,History,1HI0,History (10 2H 33),none,June 2025,168,146,135,124,110,96,83,62,41,21
+Edexcel,History,1HI0,History (10 2J 33),none,June 2025,168,145,133,121,108,96,84,63,43,23
+Edexcel,History,1HI0,History (10 2K 33),none,June 2025,168,145,134,123,110,97,85,64,43,23
+Edexcel,History,1HI0,History (10 2L 33),none,June 2025,168,144,133,122,109,97,85,64,43,22
+Edexcel,History,1HI0,History (10 2M 33),none,June 2025,168,146,134,123,110,97,85,64,43,22
+Edexcel,History,1HI0,History (10 2N 33),none,June 2025,168,145,134,123,110,97,84,63,42,22
+Edexcel,History,1HI0,History (10 2Q 33),none,June 2025,168,145,134,124,111,98,85,63,42,21
+Edexcel,History,1HI0,History (10 2R 33),none,June 2025,168,146,135,125,111,98,85,63,42,21
+Edexcel,History,1HI0,History (10 2U 33),none,June 2025,168,146,135,124,110,97,84,63,43,23
+Edexcel,History,1HI0,History (11 2H 30),none,June 2025,168,148,136,125,112,99,86,64,42,21
+Edexcel,History,1HI0,History (11 2J 30),none,June 2025,168,145,133,122,110,98,87,65,44,23
+Edexcel,History,1HI0,History (11 2M 30),none,June 2025,168,147,135,124,112,100,88,66,44,22
+Edexcel,History,1HI0,History (11 2N 30),none,June 2025,168,146,135,124,111,99,87,65,43,22
+Edexcel,History,1HI0,History (11 2P 30),none,June 2025,168,148,137,126,113,100,88,66,44,22
+Edexcel,History,1HI0,History (11 2Q 30),none,June 2025,168,147,136,125,112,100,88,65,43,21
+Edexcel,History,1HI0,History (11 2R 30),none,June 2025,168,148,137,126,113,100,88,65,43,21
+Edexcel,History,1HI0,History (11 2T 30),none,June 2025,168,146,134,123,110,98,86,65,44,23
+Edexcel,History,1HI0,History (11 2A 31),none,June 2025,168,145,133,122,108,95,82,61,40,20
+Edexcel,History,1HI0,History (11 2B 31),none,June 2025,168,146,135,124,110,96,83,62,41,20
+Edexcel,History,1HI0,History (11 2C 31),none,June 2025,168,145,134,123,109,96,83,61,40,19
+Edexcel,History,1HI0,History (11 2D 31),none,June 2025,168,146,135,124,110,96,83,61,40,19
+Edexcel,History,1HI0,History (11 2F 31),none,June 2025,168,147,135,124,110,96,83,62,41,20
+Edexcel,History,1HI0,History (11 2G 31),none,June 2025,168,146,134,123,109,96,83,61,40,19
+Edexcel,History,1HI0,History (11 2H 31),none,June 2025,168,148,136,124,110,96,83,61,40,19
+Edexcel,History,1HI0,History (11 2J 31),none,June 2025,168,146,133,121,108,96,84,63,42,21
+Edexcel,History,1HI0,History (11 2K 31),none,June 2025,168,147,135,123,110,97,85,63,42,21
+Edexcel,History,1HI0,History (11 2L 31),none,June 2025,168,146,134,122,109,97,85,63,41,20
+Edexcel,History,1HI0,History (11 2M 31),none,June 2025,168,147,135,123,110,97,85,63,41,20
+Edexcel,History,1HI0,History (11 2N 31),none,June 2025,168,146,134,123,110,97,84,62,41,20
+Edexcel,History,1HI0,History (11 2P 31),none,June 2025,168,147,136,125,111,98,85,63,41,20
+Edexcel,History,1HI0,History (11 2Q 31),none,June 2025,168,146,135,124,111,98,85,63,41,19
+Edexcel,History,1HI0,History (11 2R 31),none,June 2025,168,147,136,125,111,98,85,63,41,19
+Edexcel,History,1HI0,History (11 2P 32),none,June 2025,168,147,136,125,111,97,84,63,42,22
+Edexcel,History,1HI0,History (11 2D 33),none,June 2025,168,146,135,124,110,96,82,61,40,20
+Edexcel,History,1HI0,History (11 2J 33),none,June 2025,168,146,133,121,108,95,83,62,42,22
+Edexcel,History,1HI0,History (11 2K 33),none,June 2025,168,146,134,123,110,97,84,63,42,22
+Edexcel,History,1HI0,History (11 2L 33),none,June 2025,168,145,133,122,109,96,84,63,42,21
+Edexcel,History,1HI0,History (11 2M 33),none,June 2025,168,147,135,123,110,97,84,63,42,21
+Edexcel,History,1HI0,History (11 2N 33),none,June 2025,168,146,134,123,109,96,83,62,41,21
+Edexcel,History,1HI0,History (11 2P 33),none,June 2025,168,147,136,125,111,97,84,63,42,21
+Edexcel,History,1HI0,History (11 2R 33),none,June 2025,168,147,136,125,111,97,84,62,41,20
+Edexcel,History,1HI0,History (11 2V 33),none,June 2025,168,145,134,123,109,96,83,62,41,21
+Edexcel,History,1HI0,History (12 2A 30),none,June 2025,168,146,134,123,110,97,85,64,43,23
+Edexcel,History,1HI0,History (12 2B 30),none,June 2025,168,147,136,125,112,99,86,65,44,23
+Edexcel,History,1HI0,History (12 2G 30),none,June 2025,168,147,135,124,111,98,86,64,43,22
+Edexcel,History,1HI0,History (12 2N 30),none,June 2025,168,146,135,124,111,99,87,65,44,23
+Edexcel,History,1HI0,History (12 2P 30),none,June 2025,168,148,137,126,113,100,88,66,44,23
+Edexcel,History,1HI0,History (12 2Q 30),none,June 2025,168,147,136,125,112,100,88,66,44,22
+Edexcel,History,1HI0,History (12 2W 30),none,June 2025,168,147,136,125,112,99,87,65,44,23
+Edexcel,History,1HI0,History (12 2A 31),none,June 2025,168,145,133,122,108,95,82,61,41,21
+Edexcel,History,1HI0,History (12 2J 31),none,June 2025,168,144,132,121,108,96,84,63,42,22
+Edexcel,History,1HI0,History (12 2M 31),none,June 2025,168,134,128,123,110,97,85,63,42,21
+Edexcel,History,1HI0,History (12 2N 31),none,June 2025,168,146,134,123,110,97,84,63,42,21
+Edexcel,History,1HI0,History (12 2P 31),none,June 2025,168,147,136,125,111,98,85,63,42,21
+Edexcel,History,1HI0,History (12 2Q 31),none,June 2025,168,146,135,124,111,98,85,63,41,20
+Edexcel,History,1HI0,History (12 2T 31),none,June 2025,168,145,133,122,109,96,83,62,42,22
+Edexcel,History,1HI0,History (12 2U 31),none,June 2025,168,146,135,124,110,97,84,63,42,22
+Edexcel,History,1HI0,History (12 2V 31),none,June 2025,168,145,134,123,110,97,84,63,42,21
+Edexcel,History,1HI0,History (12 2B 32),none,June 2025,168,146,135,124,110,96,82,62,42,23
+Edexcel,History,1HI0,History (12 2A 33),none,June 2025,168,145,133,122,108,94,81,61,41,22
+Edexcel,History,1HI0,History (12 2D 33),none,June 2025,168,146,135,124,110,96,82,61,41,21
+Edexcel,History,1HI0,History (13 2Q 30),none,June 2025,168,147,136,125,113,101,90,67,44,22
+Edexcel,History,1HI0,History (13 2R 30),none,June 2025,168,148,137,126,114,102,90,67,44,22
+Edexcel,History,1HI0,History (13 2W 30),none,June 2025,168,147,136,125,113,101,89,67,45,23
+Edexcel,History,1HI0,History (13 2H 31),none,June 2025,168,147,135,124,111,98,85,63,41,20
+Edexcel,History,1HI0,History (13 2J 31),none,June 2025,168,144,132,121,109,97,86,64,43,22
+Edexcel,History,1HI0,History (13 2K 31),none,June 2025,168,146,134,123,111,99,87,65,43,22
+Edexcel,History,1HI0,History (13 2L 31),none,June 2025,168,145,133,122,110,98,87,65,43,21
+Edexcel,History,1HI0,History (13 2M 31),none,June 2025,168,147,135,123,111,99,87,65,43,21
+Edexcel,History,1HI0,History (13 2P 31),none,June 2025,168,147,136,125,112,99,87,65,43,21
+Edexcel,History,1HI0,History (13 2Q 31),none,June 2025,168,146,135,124,111,99,87,64,42,20
+Edexcel,History,1HI0,History (13 2R 31),none,June 2025,168,147,136,125,112,99,87,64,42,20
+Edexcel,History,1HI0,History (13 2U 31),none,June 2025,168,146,135,124,111,98,86,64,43,22
+Edexcel,History,1HI0,History (13 2R 32),none,June 2025,168,147,136,125,112,99,86,64,43,22
+Edexcel,History,1HI0,History (13 2J 33),none,June 2025,168,144,132,121,109,97,85,64,43,23
+Edexcel,History,1HI0,History (13 2L 33),none,June 2025,168,145,133,122,110,98,86,64,43,22
+Edexcel,History,1HI0,History (13 2M 33),none,June 2025,168,146,134,123,110,98,86,64,43,22
+Edexcel,History,1HI0,History (13 2N 33),none,June 2025,168,145,134,123,110,97,85,64,43,22
+Edexcel,History,1HI0,History (13 2Q 33),none,June 2025,168,146,135,124,111,98,86,64,42,21
+Edexcel,History,1HI0,History (13 2R 33),none,June 2025,168,147,136,125,112,99,86,64,42,21
+Edexcel,History,1HI0,History (13 2T 33),none,June 2025,168,145,133,122,109,96,84,63,43,23
+Edexcel,Italian,1IN0,Italian (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,210,168,126,84,43
+Edexcel,Italian,1IN0,Italian (Higher) (1H 2H 3H 4H),H,June 2025,280,256,233,210,181,153,125,111,,
+Edexcel,Japanese,1JA0,Japanese (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,204,164,124,84,44
+Edexcel,Japanese,1JA0,Japanese (Higher) (1H 2H 3H 4H),H,June 2025,280,235,208,181,154,128,102,89,,
+Edexcel,Maths,1MA1,Mathematics (Foundation) (1F 2F 3F),F,June 2025,240,,,,,175,144,105,67,29
+Edexcel,Maths,1MA1,Mathematics (Higher) (1H 2H 3H),H,June 2025,240,217,186,156,121,87,53,36,,
+Edexcel,Music,1MU0,Music (01 02 03),none,June 2025,200,174,165,156,142,129,116,92,69,46
+Edexcel,Persian,1PN0,Persian (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,214,170,126,82,39
+Edexcel,Persian,1PN0,Persian (Higher) (1H 2H 3H 4H),H,June 2025,280,249,229,209,189,169,149,139,,
+Edexcel,PE,1PE0,Physical Education (01 02 03 04),none,June 2025,350,296,279,262,237,213,189,144,99,55
+Edexcel,Physics,1PH0,Physics (Foundation) (1F 2F),F,June 2025,200,,,,,131,114,86,58,30
+Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2025,200,161,145,130,110,90,71,61,,
+Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,205,163,121,79,38
+Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2025,280,258,242,226,194,163,132,116,,
+Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2025,180,124,111,99,85,72,59,44,29,14
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2025,204,145,131,118,105,92,79,56,34,12
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2025,204,137,124,111,96,82,68,48,28,8
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2025,204,141,128,116,102,88,75,52,30,8
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2025,204,151,138,125,111,97,84,60,36,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2025,204,154,141,128,114,101,88,63,38,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2025,204,151,138,125,108,92,76,54,32,10
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2025,204,154,141,128,113,98,84,59,35,11
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2025,204,143,130,118,103,88,73,51,30,9
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2025,204,149,136,123,110,97,84,60,36,12
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 4B),none,June 2025,204,149,136,124,110,97,84,59,34,10
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2025,204,155,141,128,115,102,90,64,39,14
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2025,204,155,142,129,116,103,90,64,38,12
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2025,204,147,134,121,107,93,80,57,34,11
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2025,204,148,137,127,112,97,82,58,35,12
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2025,204,135,124,114,102,90,79,57,36,15
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2025,204,152,141,130,115,101,87,61,36,11
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2025,204,144,133,123,109,95,81,58,35,13
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2025,204,143,132,122,109,96,84,60,37,14
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2025,204,139,128,117,106,95,84,60,37,14
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2025,204,142,131,121,107,94,81,58,35,12
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2025,204,149,138,127,114,102,90,63,37,11
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2025,204,144,133,123,112,101,90,63,37,11
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2025,204,143,133,124,110,96,82,59,36,13
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2025,204,154,144,134,121,109,97,69,42,15
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2025,204,144,133,123,108,93,78,56,34,12
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2025,204,155,144,133,119,106,93,66,40,14
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2025,204,147,136,126,111,97,83,60,37,15
+Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2025,204,147,136,126,114,103,92,66,40,14
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2025,204,146,135,125,111,97,84,61,38,15
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2025,204,157,146,135,123,111,99,71,44,17
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2025,204,146,135,125,111,97,84,60,37,14
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2025,204,157,146,135,123,111,99,71,43,16
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2025,204,145,134,124,109,95,81,58,35,13
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2025,204,159,148,137,122,107,93,67,41,15
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2025,204,151,140,130,115,101,87,63,40,17
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2025,204,146,135,124,112,101,90,66,42,18
+Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,155,124,93,62,31
+Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2025,280,234,203,173,146,120,94,81,,
+Edexcel,Spanish,1SP0,Spanish (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,189,166,127,88,50
+Edexcel,Spanish,1SP0,Spanish (Higher) (1H 2H 3H 4H),H,June 2025,280,240,212,185,159,134,109,96,,
+Edexcel,Statistics,1ST0,Statistics (Foundation) (1F 2F),F,June 2025,160,,,,,87,68,49,30,12
+Edexcel,Statistics,1ST0,Statistics (Higher) (1H 2H),H,June 2025,160,121,100,80,61,42,24,15,,
+Edexcel,Turkish,1TU0,Turkish (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,169,136,103,71,39
+Edexcel,Turkish,1TU0,Turkish (Higher) (1H 2H 3H 4H),H,June 2025,280,243,219,195,163,131,99,83,,
+Edexcel,Urdu,1UR0,Urdu (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,196,168,122,76,31
+Edexcel,Urdu,1UR0,Urdu (Higher) (1H 2H 3H 4H),H,June 2025,280,267,252,237,207,178,149,134,,
+Edexcel,Arabic,1AA0,Arabic (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,165,145,111,77,44
+Edexcel,Arabic,1AA0,Arabic (Higher) (1H 2H 3H 4H),H,June 2026,280,225,197,169,149,129,110,100,,
+Edexcel,Art,1AD0,"Art, Craft & Design (01 02)",none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Art,1FA0,Art & Design: Fine Art (01 02),none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Art,1GC0,Art & Design: Graphic Communication (01 02),none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Art,1PY0,Art & Design: Photography (01 02),none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Art,1TD0,Art & Design: 3D Design (01 02),none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Art,1TE0,Art & Design: Textile Design (01 02),none,June 2026,180,148,136,124,108,92,76,54,32,11
+Edexcel,Astronomy,1AS0,Astronomy (01 02),none,June 2026,200,161,146,131,116,101,86,66,47,28
+Edexcel,Astronomy,1BH0,Biblical Hebrew (01 02),none,June 2026,200,152,141,130,116,103,90,72,54,36
+Edexcel,Biology,1BI0,Biology (Foundation) (1F 2F),F,June 2026,200,,,,,132,115,84,53,22
+Edexcel,Biology,1BI0,Biology (Higher) (1H 2H),H,June 2026,200,170,158,147,126,105,84,73,,
+Edexcel,Business,1BS0,Business (01 02),none,June 2026,180,147,136,125,110,95,81,58,35,12
+Edexcel,Business,1CH0,Chemistry (Foundation) (1F 2F),F,June 2026,200,,,,,137,118,88,59,30
+Edexcel,Business,1CH0,Chemistry (Higher) (1H 2H),H,June 2026,200,165,146,127,103,79,55,43,,
+Edexcel,Business,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,215,169,123,77,31
+Edexcel,Business,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2026,280,229,201,173,149,126,103,91,,
+Edexcel,Business,1CP2,Computer Science (01 02),none,June 2026,150,118,103,88,74,60,46,33,20,8
+Edexcel,Business,1CS0,Citizenship Studies (01 02),none,June 2026,160,135,125,115,101,88,75,55,36,17
+Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2026,240,200,188,177,162,147,132,100,68,36
+Edexcel,English Language,1EN0,English Language (01 02),none,June 2026,160,132,123,115,105,96,87,67,47,27
+Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2026,160,137,127,117,106,95,85,64,44,24
+Edexcel,English Literature,1ET0,English Literature (01 02),none,June 2026,160,136,126,116,102,88,75,56,37,18
+Edexcel,French,1FR1,French (Foundation) (1F 2F 3F 4F),F,June 2026,200,,,,,152,141,100,60,20
+Edexcel,French,1FR1,French (Higher) (1H 2H 3H 4H),H,June 2026,200,175,161,147,133,120,107,100,,
+Edexcel,Geography,1GA0,Geography A (01 02 03),none,June 2026,256,207,191,176,158,140,123,89,55,22
+Edexcel,Geography,1GB0,Geography B (01 02 03),none,June 2026,256,215,198,182,161,140,120,85,51,17
+Edexcel,German,1GN1,German (Foundation) (1F 2F 3F 4F),F,June 2026,200,,,,,152,140,100,60,20
+Edexcel,German,1GN1,German (Higher) (1H 2H 3H 4H),H,June 2026,200,175,160,146,130,115,100,92,,
+Edexcel,Greek,1GK0,Greek (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,249,199,149,99,50
+Edexcel,Greek,1GK0,Greek (Higher) (1H 2H 3H 4H),H,June 2026,280,261,242,223,203,183,163,153,,
+Edexcel,Gujarati,1GU0,Gujarati (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,163,133,103,73,43
+Edexcel,Gujarati,1GU0,Gujarati (Higher) (1H 2H 3H 4H),H,June 2026,280,249,220,191,162,133,105,91,,
+Edexcel,History,1HI0,History (10 2A 30),none,June 2026,168,146,134,123,110,98,86,65,44,23
+Edexcel,History,1HI0,History (10 2K 30),none,June 2026,168,147,135,124,112,100,88,66,44,23
+Edexcel,History,1HI0,History (10 2M 30),none,June 2026,168,147,135,124,112,100,89,66,44,22
+Edexcel,History,1HI0,History (10 2N 30),none,June 2026,168,148,136,125,112,100,88,66,44,23
+Edexcel,History,1HI0,History (10 2P 30),none,June 2026,168,150,138,127,114,101,89,67,45,23
+Edexcel,History,1HI0,History (10 2Q 30),none,June 2026,168,149,137,126,114,102,90,67,44,22
+Edexcel,History,1HI0,History (10 2R 30),none,June 2026,168,150,138,127,114,102,90,67,44,22
+Edexcel,History,1HI0,History (10 2A 31),none,June 2026,168,146,134,123,110,97,85,63,42,21
+Edexcel,History,1HI0,History (10 2D 31),none,June 2026,168,148,136,125,112,99,87,64,42,20
+Edexcel,History,1HI0,History (10 2F 31),none,June 2026,168,148,136,125,112,99,86,64,42,21
+Edexcel,History,1HI0,History (10 2G 31),none,June 2026,168,147,135,124,111,99,87,64,42,20
+Edexcel,History,1HI0,History (10 2J 31),none,June 2026,168,145,133,122,110,98,86,64,42,21
+Edexcel,History,1HI0,History (10 2K 31),none,June 2026,168,147,135,124,111,99,87,65,43,21
+Edexcel,History,1HI0,History (10 2L 31),none,June 2026,168,146,134,123,111,99,88,65,42,20
+Edexcel,History,1HI0,History (10 2M 31),none,June 2026,168,147,135,124,112,100,88,65,42,20
+Edexcel,History,1HI0,History (10 2N 31),none,June 2026,168,148,136,125,112,99,87,65,43,21
+Edexcel,History,1HI0,History (10 2P 31),none,June 2026,168,150,138,127,114,101,88,65,43,21
+Edexcel,History,1HI0,History (10 2Q 31),none,June 2026,168,149,137,126,113,101,89,66,43,20
+Edexcel,History,1HI0,History (10 2R 31),none,June 2026,168,150,138,127,114,101,89,66,43,20
+Edexcel,History,1HI0,History (10 2T 31),none,June 2026,168,146,134,123,110,98,86,64,43,22
+Edexcel,History,1HI0,History (10 2U 31),none,June 2026,168,148,136,125,112,99,87,65,43,22
+Edexcel,History,1HI0,History (10 2V 31),none,June 2026,168,147,135,124,112,100,88,65,43,21
+Edexcel,History,1HI0,History (10 2W 31),none,June 2026,168,148,136,125,112,100,88,65,43,21
+Edexcel,History,1HI0,History (10 2R 32),none,June 2026,168,149,137,126,113,100,87,65,43,21
+Edexcel,History,1HI0,History (10 2C 33),none,June 2026,168,146,134,123,110,97,84,63,42,21
+Edexcel,History,1HI0,History (10 2H 33),none,June 2026,168,147,135,124,110,97,84,63,42,21
+Edexcel,History,1HI0,History (10 2J 33),none,June 2026,168,144,132,121,108,95,83,62,42,22
+Edexcel,History,1HI0,History (10 2L 33),none,June 2026,168,145,133,122,109,97,85,63,42,21
+Edexcel,History,1HI0,History (10 2N 33),none,June 2026,168,147,135,124,110,97,84,63,42,22
+Edexcel,History,1HI0,History (10 2P 33),none,June 2026,168,149,137,126,112,98,85,64,43,22
+Edexcel,History,1HI0,History (10 2R 33),none,June 2026,168,149,137,126,112,99,86,64,42,21
+Edexcel,History,1HI0,History (10 2U 33),none,June 2026,168,147,135,124,110,97,84,63,43,23
+Edexcel,History,1HI0,History (10 2V 33),none,June 2026,168,146,134,123,110,97,85,64,43,22
+Edexcel,History,1HI0,History (10 2W 33),none,June 2026,168,147,135,124,111,98,85,64,43,22
+Edexcel,History,1HI0,History (11 2A 30),none,June 2026,168,146,135,125,112,99,86,64,43,22
+Edexcel,History,1HI0,History (11 2H 30),none,June 2026,168,148,137,127,114,101,88,65,43,21
+Edexcel,History,1HI0,History (11 2J 30),none,June 2026,168,145,134,124,111,99,87,65,43,22
+Edexcel,History,1HI0,History (11 2M 30),none,June 2026,168,147,136,126,113,101,89,66,43,21
+Edexcel,History,1HI0,History (11 2N 30),none,June 2026,168,148,137,127,114,101,88,66,44,22
+Edexcel,History,1HI0,History (11 2P 30),none,June 2026,168,150,139,129,115,102,89,66,44,22
+Edexcel,History,1HI0,History (11 2Q 30),none,June 2026,168,149,138,128,115,102,90,67,44,21
+Edexcel,History,1HI0,History (11 2R 30),none,June 2026,168,150,139,129,116,103,90,67,44,21
+Edexcel,History,1HI0,History (11 2T 30),none,June 2026,168,146,135,125,112,99,87,65,44,23
+Edexcel,History,1HI0,History (11 2A 31),none,June 2026,168,146,135,125,111,98,85,63,41,20
+Edexcel,History,1HI0,History (11 2B 31),none,June 2026,168,148,137,127,113,99,86,64,42,20
+Edexcel,History,1HI0,History (11 2C 31),none,June 2026,168,147,136,126,113,100,87,64,41,19
+Edexcel,History,1HI0,History (11 2D 31),none,June 2026,168,148,137,127,113,100,87,64,41,19
+Edexcel,History,1HI0,History (11 2J 31),none,June 2026,168,145,134,124,111,98,86,64,42,20
+Edexcel,History,1HI0,History (11 2K 31),none,June 2026,168,147,136,126,113,100,87,64,42,20
+Edexcel,History,1HI0,History (11 2L 31),none,June 2026,168,146,135,125,112,100,88,65,42,19
+Edexcel,History,1HI0,History (11 2M 31),none,June 2026,168,147,136,126,113,100,88,65,42,19
+Edexcel,History,1HI0,History (11 2N 31),none,June 2026,168,148,137,127,113,100,87,64,42,20
+Edexcel,History,1HI0,History (11 2P 31),none,June 2026,168,150,139,129,115,101,88,65,42,20
+Edexcel,History,1HI0,History (11 2Q 31),none,June 2026,168,149,138,128,115,102,89,65,42,19
+Edexcel,History,1HI0,History (11 2R 31),none,June 2026,168,150,139,129,115,102,89,65,42,19
+Edexcel,History,1HI0,History (11 2T 31),none,June 2026,168,146,135,125,112,99,86,64,42,21
+Edexcel,History,1HI0,History (11 2U 31),none,June 2026,168,148,137,127,113,100,87,65,43,21
+Edexcel,History,1HI0,History (11 2V 31),none,June 2026,168,147,136,126,113,100,88,65,42,20
+Edexcel,History,1HI0,History (11 2W 31),none,June 2026,168,148,137,127,114,101,88,65,42,20
+Edexcel,History,1HI0,History (11 2A 32),none,June 2026,168,145,134,124,110,96,83,62,41,21
+Edexcel,History,1HI0,History (11 2B 32),none,June 2026,168,147,136,126,112,98,84,63,42,21
+Edexcel,History,1HI0,History (11 2D 32),none,June 2026,168,147,136,126,112,98,85,63,41,20
+Edexcel,History,1HI0,History (11 2N 32),none,June 2026,168,147,136,126,112,98,85,63,42,21
+Edexcel,History,1HI0,History (11 2P 32),none,June 2026,168,149,138,128,114,100,86,64,42,21
+Edexcel,History,1HI0,History (11 2R 32),none,June 2026,168,149,138,128,114,100,87,64,42,20
+Edexcel,History,1HI0,History (11 2D 33),none,June 2026,168,147,136,126,112,98,84,62,41,20
+Edexcel,History,1HI0,History (11 2E 33),none,June 2026,168,145,134,124,110,96,82,61,41,21
+Edexcel,History,1HI0,History (11 2J 33),none,June 2026,168,144,133,123,109,96,83,62,41,21
+Edexcel,History,1HI0,History (11 2K 33),none,June 2026,168,146,135,125,111,97,84,63,42,21
+Edexcel,History,1HI0,History (11 2L 33),none,June 2026,168,145,134,124,111,98,85,63,41,20
+Edexcel,History,1HI0,History (11 2P 33),none,June 2026,168,149,138,128,113,99,85,63,42,21
+Edexcel,History,1HI0,History (11 2R 33),none,June 2026,168,149,138,128,114,100,86,64,42,20
+Edexcel,History,1HI0,History (12 2A 30),none,June 2026,168,146,134,123,110,97,85,64,43,23
+Edexcel,History,1HI0,History (12 2G 30),none,June 2026,168,147,135,124,111,99,87,65,43,22
+Edexcel,History,1HI0,History (12 2N 30),none,June 2026,168,148,136,125,112,99,87,65,44,23
+Edexcel,History,1HI0,History (12 2P 30),none,June 2026,168,150,138,127,114,101,88,66,44,23
+Edexcel,History,1HI0,History (12 2Q 30),none,June 2026,168,149,137,126,113,101,89,66,44,22
+Edexcel,History,1HI0,History (12 2R 30),none,June 2026,168,150,138,127,114,101,89,66,44,22
+Edexcel,History,1HI0,History (12 2D 31),none,June 2026,168,148,136,125,112,99,86,64,42,20
+Edexcel,History,1HI0,History (12 2F 31),none,June 2026,168,148,136,125,111,98,85,63,42,21
+Edexcel,History,1HI0,History (12 2K 31),none,June 2026,168,147,135,124,111,98,86,64,42,21
+Edexcel,History,1HI0,History (12 2P 31),none,June 2026,168,150,138,127,113,100,87,65,43,21
+Edexcel,History,1HI0,History (12 2Q 31),none,June 2026,168,149,137,126,113,100,88,65,42,20
+Edexcel,History,1HI0,History (12 2R 31),none,June 2026,168,150,138,127,114,101,88,65,42,20
+Edexcel,History,1HI0,History (12 2U 31),none,June 2026,168,148,136,125,112,99,86,64,43,22
+Edexcel,History,1HI0,History (12 2A 33),none,June 2026,168,145,133,122,108,94,81,61,41,22
+Edexcel,History,1HI0,History (12 2D 33),none,June 2026,168,147,135,124,110,96,83,62,41,21
+Edexcel,History,1HI0,History (12 2F 33),none,June 2026,168,147,135,124,110,96,82,62,42,22
+Edexcel,History,1HI0,History (12 2J 33),none,June 2026,168,144,132,121,108,95,82,62,42,22
+Edexcel,History,1HI0,History (12 2N 33),none,June 2026,168,147,135,124,110,96,83,62,42,22
+Edexcel,History,1HI0,History (12 2R 33),none,June 2026,168,149,137,126,112,98,85,63,42,21
+Edexcel,History,1HI0,History (13 2N 30),none,June 2026,168,149,137,126,113,100,87,65,44,23
+Edexcel,History,1HI0,History (13 2P 30),none,June 2026,168,151,139,128,114,101,88,66,44,23
+Edexcel,History,1HI0,History (13 2R 30),none,June 2026,168,151,139,128,115,102,89,66,44,22
+Edexcel,History,1HI0,History (13 2T 30),none,June 2026,168,147,135,124,111,98,86,65,44,24
+Edexcel,History,1HI0,History (13 2W 30),none,June 2026,168,149,137,126,113,100,88,66,44,23
+Edexcel,History,1HI0,History (13 2D 31),none,June 2026,168,149,137,126,112,99,86,64,42,20
+Edexcel,History,1HI0,History (13 2P 31),none,June 2026,168,151,139,128,114,100,87,65,43,21
+Edexcel,History,1HI0,History (13 2R 31),none,June 2026,168,151,139,128,114,101,88,65,42,20
+Edexcel,History,1HI0,History (13 2P 32),none,June 2026,168,150,138,127,113,99,85,64,43,22
+Edexcel,History,1HI0,History (13 2R 32),none,June 2026,168,150,138,127,113,99,86,64,42,21
+Edexcel,History,1HI0,History (13 2D 33),none,June 2026,168,148,136,125,111,97,83,62,41,21
+Edexcel,History,1HI0,History (13 2N 33),none,June 2026,168,148,136,125,111,97,83,62,42,22
+Edexcel,History,1HI0,History (13 2R 33),none,June 2026,168,150,138,127,113,99,85,63,42,21
+Edexcel,History,1HI0,History (13 2T 33),none,June 2026,168,146,134,123,109,95,82,62,42,23
+Edexcel,History,1HI0,History (13 2W 33),none,June 2026,168,148,136,125,111,97,84,63,42,22
+Edexcel,Italian,1IN0,Italian (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,210,168,126,84,43
+Edexcel,Italian,1IN0,Italian (Higher) (1H 2H 3H 4H),H,June 2026,280,256,233,210,181,153,125,111,,
+Edexcel,Japanese,1JA0,Japanese (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,210,168,126,85,44
+Edexcel,Japanese,1JA0,Japanese (Higher) (1H 2H 3H 4H),H,June 2026,280,221,198,175,152,129,106,94,,
+Edexcel,Maths,1MA1,Mathematics (Foundation) (1F 2F 3F),F,June 2026,240,,,,,181,151,110,69,29
+Edexcel,Maths,1MA1,Mathematics (Higher) (1H 2H 3H),H,June 2026,240,208,177,146,114,82,50,34,,
+Edexcel,Music,1MU0,Music (01 02 03),none,June 2026,200,174,164,154,141,128,116,92,69,46
+Edexcel,Persian,1PN0,Persian (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,207,165,123,81,39
+Edexcel,Persian,1PN0,Persian (Higher) (1H 2H 3H 4H),H,June 2026,280,232,216,200,184,168,152,144,,
+Edexcel,PE,1PE0,Physical Education (01 02 03 04),none,June 2026,350,295,278,261,237,214,191,146,101,57
+Edexcel,Physics,1PH0,Physics (Foundation) (1F 2F),F,June 2026,200,,,,,135,118,88,59,30
+Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2026,200,163,148,134,113,92,71,60,,
+Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,206,164,122,80,38
+Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2026,280,250,233,216,186,156,126,111,,
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2026,204,146,133,120,104,88,72,51,30,10
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2026,204,142,129,116,100,84,68,48,28,9
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2026,204,146,133,120,104,88,73,51,30,9
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2026,204,149,136,123,107,91,76,55,34,14
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2026,204,150,137,124,109,94,79,57,35,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2026,204,150,136,123,108,93,79,57,35,13
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2026,204,145,132,119,103,87,72,52,32,13
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2026,204,152,139,126,110,95,80,58,36,14
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2026,204,153,140,127,112,97,83,60,37,14
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2026,204,148,135,122,107,92,78,56,34,13
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2026,204,147,137,127,112,97,83,59,35,12
+Edexcel,RE,1RB0,Religious Studies B (1A 2D),none,June 2026,204,143,133,123,108,93,79,57,35,14
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2026,204,140,129,119,107,95,83,60,37,15
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2026,204,153,143,134,120,106,92,65,38,12
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2026,204,149,139,130,116,102,88,63,38,14
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2026,204,147,137,127,114,101,88,63,39,15
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2026,204,146,136,126,114,103,92,66,40,15
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2026,204,148,138,128,115,102,89,63,38,13
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2026,204,148,138,128,116,105,94,66,39,12
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2026,204,150,140,130,118,106,95,67,39,12
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2026,204,146,134,123,110,97,84,60,36,13
+Edexcel,RE,1RB0,Religious Studies B (1C 2D),none,June 2026,204,145,134,124,110,96,83,60,37,14
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2026,204,148,136,125,113,101,89,64,39,15
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2026,204,146,135,125,110,96,82,58,35,12
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2026,204,148,137,127,113,100,87,62,38,14
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2026,204,147,137,127,113,99,86,62,38,15
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2026,204,146,136,126,113,100,87,63,39,15
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2026,204,148,138,128,116,104,92,67,42,17
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2026,204,147,137,127,114,101,88,63,38,14
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2026,204,149,139,129,117,105,93,67,41,16
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2026,204,144,133,123,110,97,85,61,37,13
+Edexcel,RE,1RB0,Religious Studies B (2B 3D),none,June 2026,204,145,135,125,110,96,82,59,36,14
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2026,204,151,141,131,116,102,88,63,39,15
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2026,204,147,137,127,112,98,84,61,39,17
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2026,204,144,133,123,111,99,88,64,41,18
+Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,174,138,102,66,31
+Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2026,280,239,210,182,155,128,101,87,,
+Edexcel,Spanish,1SP1,Spanish (Foundation) (1F 2F 3F 4F),F,June 2026,200,,,,,152,141,100,60,20
+Edexcel,Spanish,1SP1,Spanish (Higher) (1H 2H 3H 4H),H,June 2026,200,179,165,152,137,122,108,101,,
+Edexcel,Statistics,1ST0,Statistics (Foundation) (1F 2F),F,June 2026,160,,,,,83,66,48,30,12
+Edexcel,Statistics,1ST0,Statistics (Higher) (1H 2H),H,June 2026,160,129,105,82,63,45,27,18,,
+Edexcel,Turkish,1TU0,Turkish (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,174,139,104,69,34
+Edexcel,Turkish,1TU0,Turkish (Higher) (1H 2H 3H 4H),H,June 2026,280,242,220,199,165,132,99,82,,
+Edexcel,Urdu,1UR0,Urdu (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,197,169,123,77,31
+Edexcel,Urdu,1UR0,Urdu (Higher) (1H 2H 3H 4H),H,June 2026,280,269,255,242,209,176,143,126,,
