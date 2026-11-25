@@ -304,10 +304,41 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
 
 **Deferred, with the reason**
 
-  - OCR Art 2022 (J170-J176): the official June 2022 document contains only component rows
-    (`J170 01 ... Portfolio`) and zero `Overall` rows, so there is no published overall boundary to
-    import. The page keeps its earlier series instead of guessing.
-  - Edexcel History 1HI0 June 2022: the "Grade Boundaries Edexcel GCSE (9-1) June 2022" document in the
-    archive lists `1HIA`/`1HIB` History A/B routes only and no `1HI0` row, so the missing series
-    cannot be sourced from it.
+  - OCR Art 2022 and Edexcel History 1HI0 2022 were still open at this point; both are closed or
+    explained in the next section.
+
+## 2026-11-25 — Last remaining series gaps
+
+**Shipped**
+
+  - OCR Art & Design June 2022 (J170-J176) is now in the data. OCR removed Component 02 (the externally
+    set task) for summer 2022 — "We have removed Component (02): Externally set task for summer 2022" —
+    so the qualification was assessed on the 120-mark Portfolio alone. The June 2022 boundaries document
+    therefore prints one row per title (`J170 01 Art, Craft and Design: Portfolio Raw 120 ...`) and no
+    `Overall` row: with a single component the portfolio boundary is the qualification boundary.
+    `scripts/import-ocr-art-2022.mjs` imports those seven rows at 120 marks.
+  - Art is excluded from the builder's rescale (like OCR History A), so 2022 keeps its published
+    120-mark numbers instead of being multiplied up to 200. The table labels the year `2022 out of 120`
+    and the header lists the different total, so all four totals (2018, 2019, 2022, 2023-2026) read
+    correctly side by side.
+  - Pages now name a series they cannot show. `seriesGaps()` finds years missing between the first and
+    last published series (2020 and 2021 are skipped: those exams were cancelled) and renders them in a
+    "Series with no overall boundary" box under the table. Notes live in `src/data/series-notes.json`;
+    the Edexcel History page now says why 2022 is absent instead of silently jumping from 2023 to 2019.
+
+**Verified**
+
+  - A spec-level sweep of the CSV (every spec code, every June series) now finds no interior hole in the
+    GCSE dataset at all: the only two left were OCR Art 2022 and Edexcel History 1HI0 2022.
+  - `npm run data:build`: 159 subjects, 1,133 subject-series, no warnings; `npm run check` passes
+    (322 static pages, sitemap 322 URLs).
+  - OCR Art & Design: Fine Art now lists 2018-2026 with `2022 out of 120` and a grade 9 boundary of 112
+    (published), and Edexcel History shows the 2022 note under its 2026-2018 table.
+
+**Deferred, with the reason**
+
+  - Edexcel History 1HI0 June 2022: Pearson's "Grade Boundaries Edexcel GCSE (9-1) June 2022" document
+    lists `1HIA` (History A, 132 marks) and `1HIB` (History B, 116 marks) routes and no `1HI0` row at
+    all. The addendum/v2 file names Pearson would use for a corrected edition return 404, so no official
+    `1HI0` boundary for that series exists to import; the page explains this rather than guessing.
 

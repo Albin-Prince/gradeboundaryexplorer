@@ -1,4 +1,5 @@
 import { DATA, gradesFor, type Boundaries, type SubjectData } from "./grade-utils";
+import seriesNotes from "@/data/series-notes.json";
 
 export const QUAL_SLUG = "gcse";
 
@@ -100,6 +101,38 @@ export function successorSubjects(board: string, subject: string): { name: strin
     })
     .filter((candidate) => Number.isFinite(candidate.from) && candidate.from > latest)
     .sort((a, b) => a.from - b.from);
+}
+
+/** Summer 2020 and 2021 were cancelled: no series exists, so no gap to explain. */
+const NO_EXAM_SERIES = new Set([2020, 2021]);
+
+export type SeriesGap = { year: number; note: string };
+
+/**
+ * Series missing between the first and last published one (Edexcel History has
+ * no June 2022 overall boundary). 2020/2021 are skipped because those exams
+ * were cancelled, and the note comes from src/data/series-notes.json so the
+ * page says why a year is absent instead of silently skipping it.
+ */
+export function seriesGaps(board: string, subject: string, data: SubjectData): SeriesGap[] {
+  const years = new Set<number>();
+  for (const tierYears of Object.values(data.years ?? {})) {
+    for (const year of Object.keys(tierYears)) years.add(Number(year));
+  }
+  const published = [...years].filter((year) => Number.isFinite(year)).sort((a, b) => a - b);
+  if (published.length < 2) return [];
+  const notes = seriesNotes as Record<string, string>;
+  const gaps: SeriesGap[] = [];
+  for (let year = published[0] + 1; year < published[published.length - 1]; year += 1) {
+    if (years.has(year) || NO_EXAM_SERIES.has(year)) continue;
+    gaps.push({
+      year,
+      note:
+        notes[board + "|" + subject + "|" + year] ??
+        board + " did not publish overall grade boundaries for this series.",
+    });
+  }
+  return gaps;
 }
 
 /** The routes worth surfacing first: the ones published in the most series. */

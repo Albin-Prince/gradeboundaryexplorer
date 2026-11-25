@@ -284,9 +284,14 @@ for (const row of rows) {
 // the same papers were scaled. Multiplying the 2022 boundaries by 210/160
 // would print numbers the board never published, so this family keeps each
 // series exactly as published (the route rows carry their own max mark).
+// OCR Art belongs here too: in summer 2022 the externally set task was removed,
+// so the qualification was assessed on the 120-mark portfolio alone. The 2022
+// row is a real 120-mark assessment, not the 200-mark papers scaled down.
 const KEEP_PUBLISHED_TOTAL = new Set(["OCR::J410"]);
+const keepPublishedTotal = (board, family) =>
+  KEEP_PUBLISHED_TOTAL.has(board + "::" + family) || (board === "OCR" && /^J17\d$/.test(family));
 for (const row of rows) {
-  if (KEEP_PUBLISHED_TOTAL.has(row.board + "::" + row.family)) continue;
+  if (keepPublishedTotal(row.board, row.family)) continue;
   const target = latestMax.get([row.board, row.family, row.tier].join("::"));
   if (!target || target.maxMark === row.maxMark) continue;
   const ratio = target.maxMark / row.maxMark;
@@ -357,7 +362,7 @@ function addEntry(board, subject, tier, year, maxMark, boundaries) {
   const previous = maxMarks.get(markKey);
   // A documented re-totalling is not a data error: the year totals are kept and
   // labelled in the table instead (see KEEP_PUBLISHED_TOTAL).
-  const totalled = board === "OCR" && /^History A/.test(subject);
+  const totalled = board === "OCR" && (/^History A/.test(subject) || /^Art & Design/.test(subject));
   if (previous !== undefined && previous !== maxMark && !totalled) {
     warnings.push("max mark changed over years: " + board + " " + subject + " " + tier + " " + previous + " -> " + maxMark + " (" + year + ")");
   }

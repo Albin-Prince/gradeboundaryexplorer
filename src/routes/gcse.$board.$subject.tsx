@@ -11,6 +11,7 @@ import {
   commonOptionLabels,
   optionLabels,
   resolveHub,
+  seriesGaps,
   sortedYears,
   subjectSlug,
   successorSubjects,
@@ -67,6 +68,7 @@ function SubjectHubPage() {
   const maxMark = source.maxMark ?? data.max_mark?.[tier];
   const tiers = data.tiers ?? [];
   const successors = selectedOption ? [] : successorSubjects(board, subject);
+  const gaps = seriesGaps(board, subject, data);
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
@@ -116,6 +118,7 @@ function SubjectHubPage() {
             <Link
               to="/gcse/$board/$subject"
               params={{ board: boardSlug(board), subject: subjectSlug(successor.name) }}
+              search={{ tier, option: undefined }}
               className="font-medium text-foreground underline underline-offset-2"
             >
               {successor.name}
@@ -213,6 +216,18 @@ function SubjectHubPage() {
               {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
               {tier} tier, so those rows are not shown.
             </p>
+          )}
+          {!selectedOption && gaps.length > 0 && (
+            <div className="mt-3 rounded-md border border-dashed border-border px-3 py-2 text-xs">
+              <p className="font-medium">Series with no overall boundary</p>
+              <ul className="mt-1 space-y-1 text-muted-foreground">
+                {gaps.map((gap) => (
+                  <li key={gap.year}>
+                    <span className="font-medium tabular-nums text-foreground">{gap.year}</span>: {gap.note}
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
         </section>
 
