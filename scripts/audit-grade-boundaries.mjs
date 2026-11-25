@@ -56,7 +56,7 @@ if (!fs.existsSync(csvPath)) {
       const option = (cells[optionCol] || "").trim().toUpperCase();
       if (option) {
         labelled += 1;
-        if (!/^[A-Z0-9][A-Z0-9 &,()]{0,11}$/.test(option)) errors.push("CSV: odd option label " + option + " in " + cells[0] + " " + cells[2]);
+        if (!/^[A-Z0-9][A-Z0-9 &,()]{0,19}$/.test(option)) errors.push("CSV: odd option label " + option + " in " + cells[0] + " " + cells[2]);
       }
       const key = [cells[0], cells[5], cells[2], cells[4], option].join("|");
       const signature = cells.slice(7, 16).join(",");

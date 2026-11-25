@@ -180,3 +180,6 @@ Option rows (AQA "OPTION BB" / "HISTORY AA", Edexcel History paper routes such a
 - AQA June 2019 published RS Short Course twice (once as "SHORT COURSE OPTION A", once as "SC OPT A") with a one-mark difference. `scripts/normalise-subjects.mjs` now keeps the fuller title, which corrects two rows by one mark, and records the drop.
 - Dataset settles at **3,205 rows**, 160 subject entries, 1,105 subject-series; build still emits 324 static pages.
 
+
+Option column follow-up: the first write appended a second trailing field once the column already existed, so rows were 18 fields wide against a 17-field header and Edexcel History routes still looked unlabelled. `scripts/add-option-column.mjs` now splices at the option index instead of appending, which keeps the CSV rectangular and lifts labelled rows to 1,645 (617 distinct routes), including Pearson's "History (10, 2A & 30)" form.
+

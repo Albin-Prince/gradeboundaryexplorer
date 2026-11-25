@@ -18,10 +18,14 @@ export function optionFromTitle(title, { board = "", subject = "" } = {}) {
   // Edexcel History prints its route as the paper combination in brackets.
   // Tier-only combinations ("1F 2F 3F", "01 02") are sat by everyone.
   if (board === "Edexcel" && /^history/i.test(subject)) {
-    const combo = value.match(/\(([0-9][A-Z0-9]{0,3}(?:\s+[0-9][A-Z0-9]{0,3}){1,4})\)\s*$/);
+    const combo = value.match(/\(([^()]{2,40})\)\s*$/);
     if (combo) {
-      const tokens = combo[1].toUpperCase().split(/\s+/);
-      if (!tokens.every((token) => /^[0-9]+[FH]?$/.test(token))) return tokens.join(" ");
+      const label = combo[1].toUpperCase().replace(/\s+/g, " ").trim();
+      const tokens = label.split(/[\s,]+/).filter((token) => token && token !== "&");
+      const hasDigit = /[0-9]/.test(label);
+      const hasRoute = /[A-Z]/.test(label.replace(/[FH]/g, ""));
+      const tierOnly = tokens.every((token) => /^[0-9]+[FH]?$/.test(token));
+      if (hasDigit && hasRoute && !tierOnly) return label;
     }
   }
   return "";

@@ -28,9 +28,12 @@ const seen = new Set();
 const out = [];
 let filled = 0, duplicates = 0;
 for (const row of rows) {
-  const cells = row.slice(0, header.length - (hasColumn ? 0 : 1));
-  while (cells.length < header.length - 1) cells.push("");
-  const existing = hasColumn ? (row[optionIndex] ?? "").trim().toUpperCase() : "";
+  // Everything before the option column is data. Slicing to optionIndex keeps
+  // this idempotent: an earlier run (or an importer that appended its own
+  // extra field) can never add a second trailing column.
+  const cells = row.slice(0, optionIndex);
+  while (cells.length < optionIndex) cells.push("");
+  const existing = hasColumn ? (row[optionIndex] || "").trim().toUpperCase() : "";
   const option = existing || optionFromTitle(cells[3] ?? "", { board: cells[0] ?? "", subject: cells[1] ?? "" });
   if (option) filled += 1;
   const full = [...cells, option];
