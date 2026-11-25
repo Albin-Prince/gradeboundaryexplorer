@@ -67,3 +67,18 @@ Short record of what actually shipped, what is deliberately deferred and why. St
 - AQA June 2026: 216/218 rows match exactly; the 2 exceptions are Combined Science, whose 17-column paired-grade table is mapped to top-of-pair by `fix-combined-science.mjs`.
 - Board pages for AQA and OCR only link the current series; historical PDFs are not discoverable from them.
 - Pearson GCSE PDFs follow `.../GCSE/grade-boundaries-june-<year>-gcse.pdf` and download for 2019-2026, but their rows are per option (differentiated by paper combination, not title), so `verify-edexcel.mjs` under-reports until option pairing is added.
+
+### AQA archive sweep
+
+AQA's raw-mark archive page lists every past series, so all five available June series were re-derived:
+
+| Series | Rows | Exact | Mismatched |
+| --- | --- | --- | --- |
+| June 2025 | 218 | 213 | 0 |
+| June 2024 | 221 | 219 | 0 |
+| June 2023 | 215 | 204 | 0 |
+| June 2022 | 63 | 42 | 0 |
+| June 2019 | 219 | 217 | 0 |
+
+No row contradicts its official PDF. June 2020/2021 were cancelled series and have no tables.
+Run with `npm run data:crosscheck:aqa`.

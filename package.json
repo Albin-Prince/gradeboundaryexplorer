@@ -19,6 +19,7 @@
     "data:build": "node scripts/import-boundaries.mjs && node scripts/import-a-level.mjs",
     "data:verify": "node scripts/audit-grade-boundaries.mjs",
     "data:crosscheck": "node scripts/verify-boundaries.mjs",
+    "data:crosscheck:aqa": "node scripts/verify-aqa-all.mjs",
     "check:build": "node scripts/check-build.mjs",
     "check": "npm run data:verify && npm run check:build"
   },
