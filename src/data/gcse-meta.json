@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 210,
-  "subjectYears": 986,
+  "subjects": 206,
+  "subjectYears": 1048,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -195,20 +195,6 @@
       "rows": 28
     },
     {
-      "board": "OCR",
-      "subject": "History A (Explaining the Modern World) - Option Ka: 01+08+14",
-      "year": "2022",
-      "tier": "Higher",
-      "rows": 11
-    },
-    {
-      "board": "OCR",
-      "subject": "Religious Studies",
-      "year": "2024",
-      "tier": "Higher",
-      "rows": 5
-    },
-    {
       "board": "Edexcel",
       "subject": "Design & Technology",
       "year": "2024",
@@ -292,12 +278,10 @@
     "Edexcel::Design & Technology",
     "Edexcel::History",
     "Edexcel::Religious Studies A",
-    "Edexcel::Religious Studies B",
-    "OCR::History A (Explaining the Modern World) - Option Ka: 01+08+14",
-    "OCR::Religious Studies"
+    "Edexcel::Religious Studies B"
   ],
   "skipped": {
-    "novemberSeries": 84,
+    "novemberSeries": 95,
     "otherSeries": 12
   },
   "warnings": [],

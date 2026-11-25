@@ -117,3 +117,14 @@ June 2026 is now read the same way as the archive years, using the live page's P
 This also corrects a real error in the previous June 2026 rows: the tiered subjects (Biology, Chemistry, Physics) had Higher-tier rows carrying Foundation values. For example Biology A Higher now reads `141,131,121,103,86,69,60` at grades 9-3, matching the PDF.
 
 OCR totals: **285 rows, 41 subjects**; all four boards together are 2,870 rows.
+
+### OCR: glyph-run rebuild, 2022-2024 recovered
+
+The 2022-2024 PDFs were never clipped - OCR draws each page as per-glyph runs, so concatenating items in x order (space only at real gaps) restores the full text: `G` + `CSE (9-1) qualif` + `icat` + `ion an` -> `GCSE (9-1) qualification and...`.
+
+`scripts/import-ocr.mjs` now rebuilds every line that way before parsing, which unlocked the series the earlier note called unreadable:
+
+- June 2022 (36), June 2023 (42), June 2024 (42) added; June 2017 and the November summaries also imported.
+- **331 OCR rows, 41 subjects, 17 series** (was 285).
+- Validation: 23 of the June 2024 rows reproduced the previously stored values exactly, with **0 disagreements**.
+- A series is only replaced when the parse reaches ten rows or keeps within three of the existing coverage, so a half-read layout cannot overwrite good rows.
