@@ -109,7 +109,7 @@ function ExplorerPage() {
         <div className="mt-20 text-center text-[var(--text-muted)]">
           <h2 className="text-2xl font-semibold text-[var(--text-main)]">Select options above to begin</h2>
           <p className="mt-2">
-            GCSE covers 2019 and 2022–2026 (2017–2018 where the board published 9–1), with AQA, Edexcel and OCR all included.
+            GCSE covers every published June series from 2017 to 2026 (2020 and 2021 were cancelled), with AQA, Edexcel and OCR all included.
           </p>
           <p className="mt-1">
             Combined Science is listed as a single 9–1 ladder from the board’s double-award table.
