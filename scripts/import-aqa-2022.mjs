@@ -59,15 +59,17 @@ for (const items of pages) {
   }
   for (const row of rows) {
     row.items.sort((a, b) => a.x - b.x);
-    const codeItem = row.items.find((it) => it.x < 100 && /^\d{4}/.test(it.str));
+    // History routes print as "814A01" (specification 8145, option A01).
+    const codeItem = row.items.find((it) => it.x < 100 && /^(\d{4}|\d{3}A\d{2})/.test(it.str));
     if (!codeItem) continue;
     const code = codeItem.str;
     if (code.includes("/")) continue;            // notional component rows
-    if (!/^\d{4}[A-Z]{0,3}$/.test(code)) continue;
+    if (!/^\d{4}[A-Z]{0,3}$/.test(code) && !/^\d{3}A\d{2}$/.test(code)) continue;
     if (/^\d{4}\//.test(row.items.find((it) => it.x >= 100 && it.x < 310)?.str ?? "")) continue;
     const title = row.items.filter((it) => it.x >= 100 && it.x < 310).map((it) => it.str).join(" ").trim();
     if (!title || /^\d{4}\//.test(title)) continue;
-    if (/\d{2,}/.test(title)) continue;         // title column caught boundary digits
+    const resolvedCode = /^\d{3}A\d{2}$/.test(code) && /^HISTORY/i.test(title) ? "8145" : code;
+    if (/\d{2,}/.test(title) && !/^HISTORY A\d{2}$/.test(title)) continue;   // title column caught boundary digits
     if (/^846[45]/.test(code)) continue;         // paired-grade Combined Science
     const numbers = row.items.filter((it) => it.x >= 310 && /^\d{1,3}$/.test(it.str));
     if (!numbers.length) continue;
@@ -88,7 +90,7 @@ for (const items of pages) {
     if (present.some((v, i) => i > 0 && v > present[i - 1])) continue;
     if (present[0] > max) continue;
     const tier = /\bTIER H\b/.test(title) ? "H" : /\bTIER F\b/.test(title) ? "F" : "none";
-    out.push({ code, tier, title, max, cells });
+    out.push({ code: resolvedCode, tier, title, max, cells });
   }
 }
 // One row per code; option rows that repeat the same numbers collapse.

@@ -97,6 +97,8 @@ function titleCase(value) {
 function cleanTitle(title, board = "") {
   let value = title.trim();
   value = value.replace(/^GCSE\s+/i, "");
+  // A past parse ate the F that was glued to the code ("8585FOOD ...").
+  value = value.replace(/^OOD\s+/i, "FOOD ");
   value = value.replace(/\s*-\s*J\d{3}\b.*$/i, "");
   value = value.replace(/\s*-\s*All options?\s*$/i, "");
   value = value.replace(/\s*-\s*Option components?.*$/i, "");

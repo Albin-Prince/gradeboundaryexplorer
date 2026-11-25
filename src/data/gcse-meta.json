@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 160,
-  "subjectYears": 1118,
+  "subjects": 159,
+  "subjectYears": 1121,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -28,73 +28,10 @@
     },
     {
       "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2023",
-      "tier": "Overall",
-      "options": 22
-    },
-    {
-      "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2024",
-      "tier": "Overall",
-      "options": 22
-    },
-    {
-      "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2025",
-      "tier": "Overall",
-      "options": 21
-    },
-    {
-      "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2026",
-      "tier": "Overall",
-      "options": 20
-    },
-    {
-      "board": "AQA",
       "subject": "History",
       "year": "2019",
       "tier": "Overall",
       "options": 129
-    },
-    {
-      "board": "AQA",
-      "subject": "History",
-      "year": "2023",
-      "tier": "Overall",
-      "options": 140
-    },
-    {
-      "board": "AQA",
-      "subject": "History",
-      "year": "2024",
-      "tier": "Overall",
-      "options": 101
-    },
-    {
-      "board": "AQA",
-      "subject": "History",
-      "year": "2025",
-      "tier": "Overall",
-      "options": 111
-    },
-    {
-      "board": "AQA",
-      "subject": "History",
-      "year": "2026",
-      "tier": "Overall",
-      "options": 108
-    },
-    {
-      "board": "AQA",
-      "subject": "Religious Studies A",
-      "year": "2022",
-      "tier": "Overall",
-      "options": 20
     },
     {
       "board": "Edexcel",
@@ -298,6 +235,69 @@
       "year": "2022",
       "tier": "Overall",
       "rows": 24
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B (Short Course) (1A & 2C)",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 6
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology (02 1A)",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2023",
+      "tier": "Overall",
+      "options": 118
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A (1A 2C 3A)",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B (1A 2C)",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 28
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2022",
+      "tier": "Overall",
+      "options": 23
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2022",
+      "tier": "Overall",
+      "options": 20
+    },
+    {
+      "board": "AQA",
+      "subject": "History",
+      "year": "2023",
+      "tier": "Overall",
+      "options": 140
+    },
+    {
+      "board": "AQA",
+      "subject": "Religious Studies A",
+      "year": "2023",
+      "tier": "Overall",
+      "options": 22
     }
   ],
   "optionAggregateSubjects": [

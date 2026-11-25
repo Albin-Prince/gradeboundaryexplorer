@@ -25,12 +25,48 @@ for (const r of data) {
   if (!r[2].includes("/") && !bad(r[1])) clean.set(base, r[1]);
 }
 
+// One display name per specification: the same code must not split into two
+// subjects ("Geography" / "Geography A", "History" / "History A (Continued)").
+// Continuation pages and stray prefixes are cleaned first.
+for (const r of data) {
+  r[1] = r[1].replace(/\s*\(Continued\)$/i, "").trim();
+  // A past parse ate the F of "FOOD ..." when the tier letter was glued to the code.
+  if (/^(Ood|Food) Preparation (and|&) Nutrition$/i.test(r[1])) r[1] = "Food Preparation & Nutrition";
+  const stray = /^Ahistory\s+([A-Z]{1,3})$/i.exec(r[1]);
+  if (stray && /^8145[FH]?$/.test(r[2])) {
+    r[1] = "History";
+    r[2] = "8145";
+    const option = stray[1].toUpperCase();
+    r[16] = option;
+    r[3] = "HISTORY " + option;
+  }
+}
+const groups = new Map();
+for (const r of data) {
+  const key = r[0] + "|" + r[2];
+  if (!groups.has(key)) groups.set(key, new Map());
+  const names = groups.get(key);
+  names.set(r[1], (names.get(r[1]) || 0) + 1);
+}
+const canonical = new Map();
+for (const [key, names] of groups) {
+  if (names.size < 2) continue;
+  canonical.set(key, [...names.entries()].sort((a, b) => b[0].length - a[0].length || b[1] - a[1])[0][0]);
+}
+
 let droppedComponents = 0, droppedPair = 0, renamed = 0, unresolved = 0;
 let kept = [];
 for (const r of data) {
   if (r[2].includes("/")) { droppedComponents++; continue; }
-  if (r[2] === "1SC0" || r[2] === "8464" || r[2] === "8465") { droppedPair++; continue; }
+  if (/^(1SC0|846[45])[FH]?$/.test(r[2])) { droppedPair++; continue; }
   if (r[1] === "Art & Design") { r[1] = "Art"; renamed++; }
+  // Edexcel prints Art endorsements with the qualification prefix; they are the
+  // same specification (1TD0 etc.) as the "Art" rows from other series.
+  if (/^Art & Design:/.test(r[1])) { r[1] = "Art"; renamed++; }
+  // AQA sometimes prints a stray leading "A" before a HISTORY route
+  // ("AHISTORY FA"); it is really History route FA of specification 8145.
+  const target = canonical.get(r[0] + "|" + r[2]);
+  if (target && target !== r[1]) { r[1] = target; renamed++; }
   if (bad(r[1])) {
     const better = clean.get(r[2].replace(/[A-Z]$/, ""));
     if (!better) { unresolved++; kept.push(r); continue; }

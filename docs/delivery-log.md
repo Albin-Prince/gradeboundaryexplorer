@@ -207,3 +207,16 @@ Parser fixes the 2018 layout forced:
 - `cleanTitle` only collapses "HISTORY AA" to History for AQA, so Edexcel's real "History A"/"History B" specifications keep their letters.
 
 Dataset: 3,261 rows, 1,118 subject-series. Edexcel History offers 320 routes across 2018-2026, History A 72 and History B 37. Build still writes 324 static pages.
+
+### AQA 2022-2026 rebuilt from the PDF columns, one name per specification
+
+AQA's 2023-2026 files print the same table as 2022 but with the code column moved inside the title band, so the 2022 parser is now `scripts/import-aqa-columns.mjs`: it reads the page's own 9..1 header, takes the code from the left of it (x < 180), drops component-coded rows and stops at the notional-component worksheet. That recovered rows the old line parser had mangled or skipped:
+
+- Food Preparation and Nutrition 2023-2026 (the line parser lost the F in `8585F OOD PREPARATION`), Media Studies 2025 (line split mid-run), Urdu/Chinese/Italian Higher, Sociology 2023, and the remaining 2022 History routes (A06, A20, A23-A25, A27, A28, A35).
+- 2022: 112 -> 121 rows; 2023: 237 -> 239; 2025: 240 -> 242; 2024 and 2026 unchanged at 245/242. Every existing row the parse reproduces matches exactly (2022: 112/112, 2024: 242/245, 2026: 239/242); the mismatches are the corrupt titles the old parser wrote (`8688F POLISH TIER F240----...`, `8192 SOCIOLOGY200...`), which are dropped.
+- `scripts/normalise-subjects.mjs` now gives each specification code one display name: it strips "(Continued)" page headers, folds `Ahistory FA/HA` into History (option FA/HA), and renames every other row of a code to the longest name recorded for it. That merges Geography/Geography A/B, Citizenship/Citizenship Studies, OCR Gateway/Gateway Science and the Edexcel History A/B continuation pages, so those subjects no longer split across two URLs with half the years each.
+- Combined Science `8464F/H` rows that older parsers had leaked in are dropped alongside `8464`/`8465`/`1SC0`; the specification is double-award and the nine-column schema cannot hold 9-9..1-1.
+
+Dataset: **3,285 rows, 1,121 subject-series, 159 subjects** (Combined Science leaves the GCSE set), 322 static pages. `npm run data:verify` passes.
+
+Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art component rows (no overalls), Edexcel's 2206 archive file has History A/B but no 1HI0 routes, and the withdrawn specs (AQA 8520/8652/8662/8692/RS Short Course, Edexcel 1FR1/1GN1/1SP1/1HIA/B, OCR J276/J282/J292) have no later series because none were published.
