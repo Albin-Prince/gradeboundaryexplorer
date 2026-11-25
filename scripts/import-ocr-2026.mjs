@@ -90,7 +90,14 @@ for (let i = 0; i < lines.length; i++) {
   const max = Number(maxMatch[1]);
   let raw = overall.slice(maxMatch[0].length);
   j++;
-  while (j < lines.length && !/^(J\d{3}|GCSE )/.test(lines[j].trim())) { raw += lines[j].trim(); j++; }
+  // Values can wrap mid-token ("...343n/" + "an/a0"), so keep joining until a
+  // line starts with a capital letter, which is always the next heading.
+  while (j < lines.length) {
+    const next = lines[j].trim();
+    if (next === "" || /^[A-Z]/.test(next)) break;
+    raw += next;
+    j++;
+  }
   const fields = parseFields(raw.replace(/\s/g, ""), max);
   if (!fields || fields.length !== 10) { console.warn("skip " + base + (tierSuffix ?? "") + " fields=" + (fields ? fields.length : "null")); continue; }
   records.push({ base, tier: tierSuffix ?? "", subject, max, grades: fields.slice(0, 9) });
@@ -112,7 +119,7 @@ const lookup = (name) => {
 
 const existing = new Set(fs.readFileSync(CSV, "utf8").trimEnd().split("\n").slice(1).map((l) => {
   const c = l.split(",");
-  return c[0] + "|" + c[1] + "|" + c[2] + "|" + c[5];
+  return c[0] + "|" + c[1] + "|" + c[2] + "|" + c[4] + "|" + c[5];
 }));
 
 const rows = [];
