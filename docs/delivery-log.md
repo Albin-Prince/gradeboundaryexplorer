@@ -128,3 +128,19 @@ The 2022-2024 PDFs were never clipped - OCR draws each page as per-glyph runs, s
 - **331 OCR rows, 41 subjects, 17 series** (was 285).
 - Validation: 23 of the June 2024 rows reproduced the previously stored values exactly, with **0 disagreements**.
 - A series is only replaced when the parse reaches ten rows or keeps within three of the existing coverage, so a half-read layout cannot overwrite good rows.
+
+### Edexcel archive series (June 2019, June 2022, June 2023, Nov 2019, Nov 2023)
+
+Pearson keeps the older files under `YYMM-gcse-9-1-subject-grade-boundaries.pdf`; 2019/2022/2023 and two November series download as real PDFs, 2020/2021 were cancelled years.
+
+`scripts/import-edexcel-archive.mjs` handles these layouts, which differ from 2024+ in three ways:
+
+- records are spread over lines (`1AA0` / `Arabic (Foundation)` / `Subject2801521309662280`) or flattened onto one;
+- 2022 splits words mid-run (`Sub` + `ject200...`, `Biolo` + `gy`), so fragments shorter than five characters are re-joined;
+- 2022 art subjects use a 72-mark scale (2022 adaptations) instead of 180, so the max mark is detected rather than assumed.
+
+Values are split from digit runs by a descending DP that prefers two-digit boundaries, which is what stopped `31,10` being read as `3,1,0`.
+
+Cross-check: the 2019 and 2023 parses agree with the independently imported 2024 boundaries for every shared qualification (0 rows drifting more than 35 marks); the only 2022 outliers are the art subjects, whose 72-mark maximum is genuinely different that year.
+
+**Edexcel now 1,427 rows** (was 1,175), dataset **3,168 rows**, 428 static pages.

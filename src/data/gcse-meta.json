@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 206,
-  "subjectYears": 1048,
+  "subjects": 212,
+  "subjectYears": 1099,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -98,45 +98,10 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2019",
-      "tier": "Overall",
-      "rows": 6
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2022",
-      "tier": "Overall",
-      "rows": 5
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Design & Technology",
-      "year": "2023",
-      "tier": "Overall",
-      "rows": 5
-    },
-    {
-      "board": "Edexcel",
       "subject": "History",
       "year": "2018",
       "tier": "Overall",
       "rows": 53
-    },
-    {
-      "board": "Edexcel",
-      "subject": "History",
-      "year": "2019",
-      "tier": "Overall",
-      "rows": 95
-    },
-    {
-      "board": "Edexcel",
-      "subject": "History",
-      "year": "2023",
-      "tier": "Overall",
-      "rows": 118
     },
     {
       "board": "Edexcel",
@@ -147,27 +112,6 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2019",
-      "tier": "Overall",
-      "rows": 16
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2022",
-      "tier": "Overall",
-      "rows": 10
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies A",
-      "year": "2023",
-      "tier": "Overall",
-      "rows": 10
-    },
-    {
-      "board": "Edexcel",
       "subject": "Religious Studies B",
       "year": "2018",
       "tier": "Overall",
@@ -175,28 +119,7 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2019",
-      "tier": "Overall",
-      "rows": 28
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2022",
-      "tier": "Overall",
-      "rows": 24
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Religious Studies B",
-      "year": "2023",
-      "tier": "Overall",
-      "rows": 28
-    },
-    {
-      "board": "Edexcel",
-      "subject": "Design & Technology",
+      "subject": "Design & Technology (02 1A)",
       "year": "2024",
       "tier": "Overall",
       "rows": 5
@@ -224,7 +147,7 @@
     },
     {
       "board": "Edexcel",
-      "subject": "Design & Technology",
+      "subject": "Design & Technology (02 1A)",
       "year": "2025",
       "tier": "Overall",
       "rows": 6
@@ -270,18 +193,128 @@
       "year": "2026",
       "tier": "Overall",
       "rows": 25
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Combined Science",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 2
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology (02 1A)",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 6
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 95
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 16
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A (Short Course) (01 & 03)",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 4
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 28
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B (Short Course) (1A & 2C)",
+      "year": "2019",
+      "tier": "Overall",
+      "rows": 11
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology (02 1A)",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History A (B1 10 30)",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 72
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History B (B1 P1 30)",
+      "year": "2022",
+      "tier": "Overall",
+      "rows": 37
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Combined Science",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 2
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Design & Technology (02 1A)",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 5
+    },
+    {
+      "board": "Edexcel",
+      "subject": "History",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 118
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies A",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2023",
+      "tier": "Overall",
+      "rows": 28
     }
   ],
   "optionAggregateSubjects": [
     "AQA::History",
     "AQA::Religious Studies A",
-    "Edexcel::Design & Technology",
+    "Edexcel::Combined Science",
+    "Edexcel::Design & Technology (02 1A)",
     "Edexcel::History",
+    "Edexcel::History A (B1 10 30)",
+    "Edexcel::History B (B1 P1 30)",
     "Edexcel::Religious Studies A",
-    "Edexcel::Religious Studies B"
+    "Edexcel::Religious Studies A (Short Course) (01 & 03)",
+    "Edexcel::Religious Studies B",
+    "Edexcel::Religious Studies B (Short Course) (1A & 2C)"
   ],
   "skipped": {
-    "novemberSeries": 95,
+    "novemberSeries": 98,
     "otherSeries": 12
   },
   "warnings": [],
