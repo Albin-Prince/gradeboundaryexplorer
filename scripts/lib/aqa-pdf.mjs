@@ -25,7 +25,14 @@ export function splitRun(digits, count, max) {
 export function parseLine(line) {
   const code = line.match(/^[0-9]{4}(?:\/[A-Z0-9]+)*[FH]?/);
   if (!code) return null;
-  const rest = line.slice(code[0].length);
+  let spec = code[0];
+  let rest = line.slice(spec.length);
+  // A tier letter glued to the code belongs to the title when a word follows it
+  // ("8585FOOD PREPARATION ..." was read as code 8585F + "OOD ...").
+  if (/[FH]$/.test(spec) && /^[A-Za-z]/.test(rest)) {
+    rest = spec.slice(-1) + rest;
+    spec = spec.slice(0, -1);
+  }
   for (let i = 3; i < rest.length - 3; i++) {
     if (!/^\d{3}$/.test(rest.slice(i, i + 3))) continue;
     if (!/^[-0-9\s]+$/.test(rest.slice(i + 3))) continue;
@@ -39,7 +46,7 @@ export function parseLine(line) {
     if (!vals) continue;
     const trailing = dashes > 0 && run.lastIndexOf("-") > run.search(/[0-9]/);
     return {
-      code: code[0],
+      code: spec,
       title: rest.slice(0, i).trim(),
       max,
       cells: trailing

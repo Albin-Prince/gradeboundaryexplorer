@@ -17,21 +17,21 @@
     2026
   ],
   "subjects": 159,
-  "subjectYears": 1121,
+  "subjectYears": 1126,
   "optionAggregates": [
     {
       "board": "AQA",
       "subject": "Religious Studies A",
       "year": "2019",
       "tier": "Overall",
-      "options": 22
+      "options": 23
     },
     {
       "board": "AQA",
       "subject": "History",
       "year": "2019",
       "tier": "Overall",
-      "options": 129
+      "options": 154
     },
     {
       "board": "Edexcel",
@@ -122,7 +122,7 @@
       "subject": "History",
       "year": "2018",
       "tier": "Overall",
-      "options": 53
+      "options": 81
     },
     {
       "board": "Edexcel",
@@ -164,7 +164,7 @@
       "subject": "History",
       "year": "2019",
       "tier": "Overall",
-      "options": 95
+      "options": 133
     },
     {
       "board": "Edexcel",
@@ -206,14 +206,14 @@
       "subject": "History A",
       "year": "2022",
       "tier": "Overall",
-      "options": 72
+      "options": 73
     },
     {
       "board": "Edexcel",
       "subject": "History B",
       "year": "2022",
       "tier": "Overall",
-      "options": 37
+      "options": 40
     },
     {
       "board": "Edexcel",
@@ -255,7 +255,7 @@
       "subject": "History",
       "year": "2023",
       "tier": "Overall",
-      "options": 118
+      "options": 140
     },
     {
       "board": "Edexcel",
@@ -276,21 +276,21 @@
       "subject": "History",
       "year": "2022",
       "tier": "Overall",
-      "options": 23
+      "options": 32
     },
     {
       "board": "AQA",
       "subject": "Religious Studies A",
       "year": "2022",
       "tier": "Overall",
-      "options": 20
+      "options": 23
     },
     {
       "board": "AQA",
       "subject": "History",
       "year": "2023",
       "tier": "Overall",
-      "options": 140
+      "options": 153
     },
     {
       "board": "AQA",
@@ -310,7 +310,8 @@
     "Edexcel::Religious Studies A (1A 2C 3A)",
     "Edexcel::Religious Studies A (Short Course) (01 & 03)",
     "Edexcel::Religious Studies B (1A 2C)",
-    "Edexcel::Religious Studies B (Short Course) (1A & 2C)"
+    "Edexcel::Religious Studies B (Short Course) (1A & 2C)",
+    "OCR::History A"
   ],
   "skipped": {
     "novemberSeries": 93,

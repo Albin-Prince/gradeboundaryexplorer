@@ -278,7 +278,15 @@ for (const row of rows) {
 // Some legacy series publish the same specification on a different total (for
 // example AQA Art 2018 uses a 480-mark total where later series use 96).
 // Rescale them to the latest total so one subject never mixes two scales.
+//
+// OCR History A is the exception: from June 2023 the routes moved from a
+// 160-mark total to a 210-mark total because the papers changed, not because
+// the same papers were scaled. Multiplying the 2022 boundaries by 210/160
+// would print numbers the board never published, so this family keeps each
+// series exactly as published (the route rows carry their own max mark).
+const KEEP_PUBLISHED_TOTAL = new Set(["OCR::J410"]);
 for (const row of rows) {
+  if (KEEP_PUBLISHED_TOTAL.has(row.board + "::" + row.family)) continue;
   const target = latestMax.get([row.board, row.family, row.tier].join("::"));
   if (!target || target.maxMark === row.maxMark) continue;
   const ratio = target.maxMark / row.maxMark;
@@ -305,9 +313,14 @@ const names = new Map();
 for (const row of rows) {
   const key = row.board + "::" + row.family;
   if (names.has(key)) continue;
-  // Edexcel History titles end with the route ("History (10, 2A & 30)"); the
-  // display name must not inherit the first route in the file.
-  const title = /history/i.test(row.subject) ? row.title.replace(/\s*\([^()]+\)\s*$/, "").trim() : row.title;
+  // Edexcel History titles end with the route ("History (10, 2A & 30)") and the
+  // MFL titles carry the tier plus papers ("French (Foundation) (1F 2F 3F 4F)");
+  // the display name must not inherit whichever row happened to come first.
+  const routeyTitle =
+    /history/i.test(row.subject) || (row.board === "Edexcel" && /^(French|German|Spanish)$/.test(row.subject));
+  const title = routeyTitle
+    ? row.title.replace(/(?:\s*\([^()]+\))+\s*$/, "").trim()
+    : row.title;
   names.set(key, { subject: row.subject, title: title || row.title, code: row.family });
 }
 // Two specifications can share a display title (OCR Art, for example). Suffix
@@ -342,13 +355,22 @@ function addEntry(board, subject, tier, year, maxMark, boundaries) {
   if (!entry.tiers.includes(tier)) entry.tiers.push(tier);
   const markKey = subjectKey + "::" + tier;
   const previous = maxMarks.get(markKey);
-  if (previous !== undefined && previous !== maxMark) {
+  // A documented re-totalling is not a data error: the year totals are kept and
+  // labelled in the table instead (see KEEP_PUBLISHED_TOTAL).
+  const totalled = board === "OCR" && /^History A/.test(subject);
+  if (previous !== undefined && previous !== maxMark && !totalled) {
     warnings.push("max mark changed over years: " + board + " " + subject + " " + tier + " " + previous + " -> " + maxMark + " (" + year + ")");
   }
   maxMarks.set(markKey, Math.max(previous || 0, maxMark));
   entry.max_mark[tier] = maxMarks.get(markKey);
   entry.years[tier] = entry.years[tier] || {};
   entry.years[tier][year] = boundaries;
+  // A few specifications were re-totalled between series (OCR History A moved
+  // from 160 to 210 marks in 2023). Record each series' own total so the site
+  // can label the year instead of quietly pretending one total covers all.
+  entry.yearMax = entry.yearMax || {};
+  entry.yearMax[tier] = entry.yearMax[tier] || {};
+  entry.yearMax[tier][year] = maxMark;
 }
 
 // Large option sets (History and RE) keep one published route as the subject
@@ -375,9 +397,18 @@ for (const [key, group] of groups) {
   const [board, family, tier, year] = key.split("::");
   const baseName = names.get(board + "::" + family).base || names.get(board + "::" + family).subject;
 
+  // Dedupe identical rows. Route-heavy subjects (more labels than the variant
+  // limit) must keep every route even when two routes share a boundary ladder -
+  // OCR prints BA and AA with the same numbers in some series - while small
+  // option sets that repeat one ladder ("Computer Science (8525)" A/B/C) still
+  // collapse to a single subject.
+  const routeLabels = new Set(group.map((row) => row.option || optionLabel(row.title) || ""));
+  const keepEveryRoute = routeLabels.size > MAX_VARIANTS;
   const unique = new Map();
   for (const row of group) {
-    const signature = JSON.stringify(row.boundaries);
+    const signature = JSON.stringify(
+      keepEveryRoute ? [row.option || optionLabel(row.title) || "", row.boundaries] : row.boundaries,
+    );
     if (!unique.has(signature)) unique.set(signature, row);
   }
   const deduped = [...unique.values()];
@@ -423,12 +454,23 @@ for (const entry of subjects) {
   nameUse.set(key, (nameUse.get(key) || 0) + 1);
 }
 
+// Only publish per-year totals when a specification actually changed total;
+// otherwise the tier's max_mark already answers the question.
+function mixedTotals(yearMax) {
+  for (const tier of Object.keys(yearMax ?? {})) {
+    const values = new Set(Object.values(yearMax[tier]));
+    if (values.size > 1) return true;
+  }
+  return false;
+}
+
 for (const entry of subjects) {
   dataset.GCSE[entry.board] = dataset.GCSE[entry.board] || {};
   dataset.GCSE[entry.board][entry.subject] = {
     tiers: entry.tiers,
     max_mark: entry.max_mark,
     years: entry.years,
+    ...(mixedTotals(entry.yearMax) ? { year_max: entry.yearMax } : {}),
     ...(entry.options ? { options: entry.options } : {}),
   };
 }

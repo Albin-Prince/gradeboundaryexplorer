@@ -11,6 +11,8 @@ export type SubjectData = {
   tiers: string[];
   max_mark: { [tier: string]: number };
   years: { [tier: string]: { [year: string]: Boundaries } };
+  /** Series marked on their own total (OCR History A moved from 160 to 210). */
+  year_max?: { [tier: string]: { [year: string]: number } };
   /** Published routes for subjects the board prints as many option rows (History, RE). */
   options?: { [label: string]: OptionData };
 };

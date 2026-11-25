@@ -61,9 +61,50 @@ export function resolveHub(boardParam: string, subjectParam: string):
   return { board, subject, data };
 }
 
-/** Published routes for subjects printed as many option rows, in natural order. */
+/**
+ * Published routes for subjects the board prints as option rows (History, RE).
+ * Routes sat in more series come first, so the picker opens on the combinations
+ * students actually sit; ties fall back to natural order ("1A 2C 3A" before
+ * "10, 22 & 30").
+ */
 export function optionLabels(data: SubjectData): string[] {
-  return Object.keys(data.options ?? {}).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const options = data.options ?? {};
+  const series = (label: string) => Object.keys(options[label]?.years ?? {}).length;
+  return Object.keys(options).sort(
+    (a, b) => series(b) - series(a) || a.localeCompare(b, "en", { numeric: true }),
+  );
+}
+
+/**
+ * Specifications that took over from this one. Boards re-code a subject when
+ * the content changes (Edexcel French 1FR0 -> 1FR1 in 2026, AQA Computer
+ * Science 8520 -> 8525 in 2022), so the last series of one spec and the first
+ * of the other never overlap. Linking them stops "2026 is missing" confusion.
+ */
+export function successorSubjects(board: string, subject: string): { name: string; from: number }[] {
+  const base = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const mine = DATA.GCSE?.[board]?.[subject];
+  if (!mine) return [];
+  const seriesOf = (data: SubjectData) =>
+    [...new Set(Object.values(data.years ?? {}).flatMap((years) => Object.keys(years)))]
+      .map(Number)
+      .filter((year) => Number.isFinite(year));
+  const mineYears = seriesOf(mine);
+  if (mineYears.length === 0) return [];
+  const latest = Math.max(...mineYears);
+  return listSubjects(board)
+    .filter((name) => name !== subject && base(name) === base(subject))
+    .map((name) => {
+      const years = seriesOf(DATA.GCSE[board][name]);
+      return { name, from: years.length > 0 ? Math.min(...years) : Number.NaN };
+    })
+    .filter((candidate) => Number.isFinite(candidate.from) && candidate.from > latest)
+    .sort((a, b) => a.from - b.from);
+}
+
+/** The routes worth surfacing first: the ones published in the most series. */
+export function commonOptionLabels(data: SubjectData, limit = 10): string[] {
+  return optionLabels(data).slice(0, limit);
 }
 
 /**

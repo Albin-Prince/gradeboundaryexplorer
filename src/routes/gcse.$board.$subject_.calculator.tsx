@@ -3,7 +3,17 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
-import { boardSlug, defaultTier, optionLabels, resolveHub, sortedYears, subjectSlug } from "@/lib/subjects";
+import {
+  boardSlug,
+  commonOptionLabels,
+  defaultTier,
+  optionLabels,
+  resolveHub,
+  sortedYears,
+  subjectSlug,
+} from "@/lib/subjects";
+
+const COMMON_ROUTES = 10;
 
 export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -105,11 +115,20 @@ function CalculatorPage() {
             className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
           >
             <option value="">Default route (middle of the range)</option>
-            {optionList.map((label) => (
+            {commonOptionLabels(data).map((label) => (
               <option key={label} value={label}>
                 {label}
               </option>
             ))}
+            {optionList.length > COMMON_ROUTES && (
+              <optgroup label={"All " + optionList.length + " published routes"}>
+                {optionList.slice(COMMON_ROUTES).map((label) => (
+                  <option key={label} value={label}>
+                    {label}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
         </div>
       )}

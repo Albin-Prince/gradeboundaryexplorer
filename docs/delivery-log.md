@@ -259,3 +259,55 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
   - Production deployment still needs a rebuild on Cloudflare; the live site was serving a stale worker.
   - Unknown paths still return the SPA shell with 200 rather than a 404.
 
+## 2026-11-25 — OCR History A routes, AQA Food 2019, per-series totals
+
+**Shipped**
+
+  - OCR History A (J410) June 2023-2026: 47 new rows, one per published route
+    (`Option AA: 01+08+11 Overall 210 ...`). OCR prints those routes under the component rows with no
+    specification code on the line, so the generic importer never saw them and the page stopped at
+    2022. `scripts/import-ocr-history-options.mjs` reads the cached archive PDFs and writes the rows
+    with the route in the Option column: 12 routes in 2023, 11 in 2024, 12 in 2025, 12 in 2026
+    (AA, AB, BA, BB, BC, EA, FA, FB, FC, GA, GB, GC).
+  - AQA Food Preparation & Nutrition June 2019 (`8585`, 200 marks, 9-1 = 173/160/147/131/115/100/75/50/26).
+    The 2019 PDF prints `8585FOOD PREPARATION AND NUTRITION200...`, so the old line parser read the code
+    as `8585F` and the title as `OOD PREPARATION ...`; the June 2018 row carried that damage in the CSV.
+    `scripts/lib/aqa-pdf.mjs` now puts a glued tier letter back into the title, and
+    `scripts/fix-aqa-food.mjs` repairs the damaged row and inserts the missing series.
+  - Per-series totals: the builder records each series' own total (`year_max`) when a specification was
+    re-totalled, and OCR History A is excluded from the rescale that assumes one total per spec. Its
+    2018/2019 rows keep the published 210-mark numbers, 2022 keeps 160, and 2023-2026 keep 210; the
+    table labels the years that differ and the header names the series the total belongs to.
+  - Route picker: routes are ordered by how many series they were published in, the ten most common
+    are listed directly and the rest sit in an "All N published routes" group (AQA History has 231,
+    Edexcel History 394), so the picker opens on the combinations students actually sit.
+  - The builder no longer merges routes that share a boundary ladder. It deduped on the numbers alone,
+    so BA and AA (identical in 2023 and 2025) collapsed into one route and three OCR routes lost two
+    series each. Route-heavy subjects now dedupe on route plus numbers; small option sets that repeat
+    one ladder (AQA Computer Science 8525 A/B/C) still collapse to a single subject.
+  - Specification hand-overs are linked: a spec whose last series is followed by a re-coded version of
+    the same subject now says so ("From 2026 this subject is examined as French (1FR1)", "From 2022
+    this subject is examined as Computer Science (8525)"), so a missing 2026 row reads as a new spec
+    rather than missing data.
+  - Edexcel French/German/Spanish display names no longer inherit the first row's tier and paper
+    combination: "French (Foundation) (1F 2F 3F 4F)" is now "French (1FR0)" and the new 2026
+    specification reads "French (1FR1)". The 2026 series was already in the data under 1FR1/1GN1/1SP1
+    (200 marks), which is a different specification from 1FR0 (280 marks), so it stays a separate page.
+
+**Verified**
+
+  - Every added row was re-read from the cached board PDFs and checked for a non-increasing ladder
+    within its own max mark; no rescaling is applied to OCR History A.
+  - `npm run data:build`: 159 subjects, 1,126 subject-series, no warnings; `npm run check` passes
+    (322 static pages, sitemap 322 URLs).
+  - OCR History A now has 2018, 2019, 2022, 2023, 2024, 2025, 2026 with a 12-route picker.
+
+**Deferred, with the reason**
+
+  - OCR Art 2022 (J170-J176): the official June 2022 document contains only component rows
+    (`J170 01 ... Portfolio`) and zero `Overall` rows, so there is no published overall boundary to
+    import. The page keeps its earlier series instead of guessing.
+  - Edexcel History 1HI0 June 2022: the "Grade Boundaries Edexcel GCSE (9-1) June 2022" document in the
+    archive lists `1HIA`/`1HIB` History A/B routes only and no `1HI0` row, so the missing series
+    cannot be sourced from it.
+

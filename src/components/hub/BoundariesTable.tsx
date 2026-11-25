@@ -7,6 +7,9 @@ export function BoundariesTable({ qual, data, tier, option }: Props) {
   const years = sortedYears(data, tier, option);
   const grades = availableGrades(qual, data, tier, option);
   const source = boundarySource(data, tier, option);
+  // A few specifications changed total mid-series; label the year instead of
+  // implying every column is out of the same mark.
+  const yearTotals = option ? {} : (data.year_max?.[tier] ?? {});
 
   if (years.length === 0) {
     return (
@@ -30,6 +33,11 @@ export function BoundariesTable({ qual, data, tier, option }: Props) {
             {years.map((year) => (
               <th key={year} scope="col" className="px-3 py-2 text-right font-medium tabular-nums">
                 {year}
+                {yearTotals[String(year)] != null && yearTotals[String(year)] !== source.maxMark && (
+                  <span className="block text-[11px] font-normal text-muted-foreground">
+                    out of {yearTotals[String(year)]}
+                  </span>
+                )}
               </th>
             ))}
           </tr>

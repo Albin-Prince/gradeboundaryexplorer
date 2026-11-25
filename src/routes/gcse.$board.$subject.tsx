@@ -8,11 +8,16 @@ import {
   boardSlug,
   boundarySource,
   defaultTier,
+  commonOptionLabels,
   optionLabels,
   resolveHub,
   sortedYears,
   subjectSlug,
+  successorSubjects,
 } from "@/lib/subjects";
+
+/** How many routes the picker lists before the "all routes" group. */
+const COMMON_ROUTES = 10;
 
 export const Route = createFileRoute("/gcse/$board/$subject")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -61,10 +66,21 @@ function SubjectHubPage() {
   const source = boundarySource(data, tier, selectedOption);
   const maxMark = source.maxMark ?? data.max_mark?.[tier];
   const tiers = data.tiers ?? [];
+  const successors = selectedOption ? [] : successorSubjects(board, subject);
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
     unawarded.length > 1 ? `${unawarded.slice(0, -1).join(", ")} and ${unawarded[unawarded.length - 1]}` : unawarded[0];
+  // "Higher tier is marked out of 210" is only true for the latest series when
+  // the specification changed total; name the series instead of generalising.
+  const yearTotals = selectedOption ? {} : (data.year_max?.[tier] ?? {});
+  const otherTotals = [
+    ...new Set(
+      years
+        .map((year) => yearTotals[String(year)])
+        .filter((total): total is number => total != null && total !== maxMark),
+    ),
+  ];
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
@@ -86,8 +102,27 @@ function SubjectHubPage() {
           {latest != null
             ? `Every published series from ${years[years.length - 1]} to ${latest}, sourced from ${board} and checked against the official documents.`
             : "Grade boundaries will appear here once the board publishes them."}
-          {maxMark ? ` ${source.tier || tier} tier is marked out of ${maxMark}.` : ""}
+          {maxMark
+            ? ` The ${latest ?? "latest"} series is marked out of ${maxMark}${
+                otherTotals.length > 0
+                  ? `; earlier series on a different total are marked above their year (${otherTotals.join(", ")}).`
+                  : "."
+              }`
+            : ""}
         </p>
+        {successors.map((successor) => (
+          <p key={successor.name} className="mt-2 text-sm text-muted-foreground">
+            From {successor.from} this subject is examined as{" "}
+            <Link
+              to="/gcse/$board/$subject"
+              params={{ board: boardSlug(board), subject: subjectSlug(successor.name) }}
+              className="font-medium text-foreground underline underline-offset-2"
+            >
+              {successor.name}
+            </Link>
+            .
+          </p>
+        ))}
       </header>
 
       {!selectedOption && tiers.length > 1 && (
@@ -133,16 +168,29 @@ function SubjectHubPage() {
             className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
           >
             <option value="">Default route (middle of the range)</option>
-            {optionList.map((label) => (
+            {commonOptionLabels(data).map((label) => (
               <option key={label} value={label}>
                 {label}
               </option>
             ))}
+            {optionList.length > COMMON_ROUTES && (
+              <optgroup label={"All " + optionList.length + " published routes"}>
+                {optionList.slice(COMMON_ROUTES).map((label) => (
+                  <option key={label} value={label}>
+                    {label}
+                  </option>
+                ))}
+              </optgroup>
+            )}
           </select>
           <p className="text-xs text-muted-foreground">
             {selectedOption
               ? "Showing route " + selectedOption + " exactly as published."
-              : optionList.length + " published routes; the table shows the route nearest the middle of the range."}
+              : optionList.length > COMMON_ROUTES
+                ? optionList.length +
+                  " published routes; the ten sat in the most series are listed first and the table shows the route nearest the middle of the range."
+                : optionList.length +
+                  " published routes; the table shows the route nearest the middle of the range."}
           </p>
         </div>
       )}
