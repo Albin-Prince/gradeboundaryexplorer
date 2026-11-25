@@ -163,3 +163,9 @@ The June 2022 filestore PDF prints one column per grade and glues text runs toge
 
 - Dataset **3,209 rows**: AQA 1,370 · Edexcel 1,508 · OCR 331.
 - Edexcel archive write covers only the five archive series; 2024–2026 keep the current-series parser, and both refuse Combined Science (`1SC0` prints paired grades the nine-column schema cannot hold).
+
+### AQA June 2017
+
+`scripts/import-aqa-2017.mjs` reads the first 9-1 series (`AQA-GCSE-RF-GDE-BDY-JUN-2017.PDF`). That PDF prints one boundary per line, so rows are rebuilt by collecting value tokens until the next code and splitting the run with the shared helper. It adds the only four qualifications examined that year: English Language, English Literature and Mathematics Foundation/Higher.
+
+- Dataset **3,213 rows**: AQA 1,374 · Edexcel 1,508 · OCR 331, 158 subject pages.
