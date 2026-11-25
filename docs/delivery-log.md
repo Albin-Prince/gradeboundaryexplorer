@@ -60,3 +60,10 @@ Short record of what actually shipped, what is deliberately deferred and why. St
   3. Reduce per-visit server functions (make visit tracking fire-and-forget or client-side only).
   4. Run the harvested paper URLs through the link checker before they go live.
   5. Analytics events for calculator use and outbound board clicks.
+
+## Boundary verification status
+
+- `npm run data:crosscheck -- <board> "<series>" <pdf>` re-derives every row from a board PDF and exits non-zero on mismatch.
+- AQA June 2026: 216/218 rows match exactly; the 2 exceptions are Combined Science, whose 17-column paired-grade table is mapped to top-of-pair by `fix-combined-science.mjs`.
+- Board pages for AQA and OCR only link the current series; historical PDFs are not discoverable from them.
+- Pearson GCSE PDFs follow `.../GCSE/grade-boundaries-june-<year>-gcse.pdf` and download for 2019-2026, but their rows are per option (differentiated by paper combination, not title), so `verify-edexcel.mjs` under-reports until option pairing is added.
