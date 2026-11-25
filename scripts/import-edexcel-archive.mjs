@@ -5,6 +5,7 @@
  *  Usage: node scripts/import-edexcel-archive.mjs [--write] */
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { optionFromTitle } from "./lib/option.mjs";
 const req = createRequire(import.meta.url);
 const pdf = req("pdf-parse");
 const WRITE = process.argv.includes("--write");
@@ -156,7 +157,7 @@ if (WRITE) {
   const rows = parseCsv(fs.readFileSync(csvPath, "utf8"));
   const seriesSet = new Set(out.map((r) => r.series));
   const kept = rows.slice(1).filter((r) => r.length > 5 && !(r[0] === "Edexcel" && seriesSet.has(r[5])));
-  const added = out.map((r) => toCsv(["Edexcel", r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells]));
+  const added = out.map((r) => toCsv(["Edexcel", r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells, optionFromTitle(r.title, { board: "Edexcel", subject: r.subject })]));
   fs.writeFileSync(csvPath, [toCsv(rows[0]), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
   console.log("written " + added.length + " rows over " + seriesSet.size + " series");
 }

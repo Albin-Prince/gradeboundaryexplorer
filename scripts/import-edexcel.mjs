@@ -3,6 +3,7 @@
  *  directly under each row. Usage: node scripts/import-edexcel.mjs [--write] */
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { optionFromTitle } from "./lib/option.mjs";
 const pdf = createRequire(import.meta.url)("pdf-parse");
 const WRITE = process.argv.includes("--write");
 
@@ -144,7 +145,7 @@ if (WRITE) {
   const header = rows[0];
   const replaced = new Set(["June 2024", "June 2025", "June 2026"]);
   const kept = rows.slice(1).filter((r) => r.length > 5 && !(r[0] === "Edexcel" && replaced.has(r[5])));
-  const added = out.map((r) => toCsv([r.board, r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells]));
+  const added = out.map((r) => toCsv([r.board, r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells, optionFromTitle(r.title, { board: r.board, subject: r.subject })]));
   fs.writeFileSync(csvPath, [toCsv(header), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
   console.log("written: " + added.length + " Edexcel rows, " + kept.length + " other rows");
 }

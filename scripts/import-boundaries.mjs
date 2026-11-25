@@ -202,6 +202,7 @@ const col = {
   tier: index("Tier"),
   series: index("Series"),
   maxMark: index("Max Mark"),
+  option: index("Option"),
 };
 const gradeCols = GRADES.map((g) => index("Grade " + g));
 
@@ -250,6 +251,8 @@ for (const cells of raw.slice(1)) {
     year: match[1],
     maxMark,
     tier: inferTier({ tier: cells[col.tier] }, { title, boundaries }, board),
+    // The explicit column wins; older CSVs that predate it fall back to the title.
+    option: (col.option >= 0 ? (cells[col.option] || "").trim().toUpperCase() : ""),
     boundaries,
   });
 }
@@ -357,7 +360,7 @@ for (const [key, group] of groups) {
     if (!unique.has(signature)) unique.set(signature, row);
   }
   const deduped = [...unique.values()];
-  const labelled = deduped.map((row) => ({ row, label: optionLabel(row.title) }));
+  const labelled = deduped.map((row) => ({ row, label: row.option || optionLabel(row.title) }));
   const labels = new Set(labelled.map((item) => item.label).filter(Boolean));
   const allLabelled = labelled.every((item) => item.label);
 

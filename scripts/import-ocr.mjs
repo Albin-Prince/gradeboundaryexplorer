@@ -4,6 +4,7 @@
  *  Usage: node scripts/import-ocr.mjs [--write] [--series="June 2025"] */
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { optionFromTitle } from "./lib/option.mjs";
 const req = createRequire(import.meta.url);
 const pdfjs = req("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js");
 const WRITE = process.argv.includes("--write");
@@ -112,7 +113,7 @@ if (WRITE) {
   const csvPath = "data/grade-boundaries-gcse.csv";
   const rows = parseCsv(fs.readFileSync(csvPath, "utf8"));
   const kept = rows.slice(1).filter((r) => r.length > 5 && !(r[0] === "OCR" && seriesSet.has(r[5])));
-  const added = out.map((r) => toCsv(["OCR", SUBJECT_MAP[r.subject] ?? r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells]));
+  const added = out.map((r) => toCsv(["OCR", SUBJECT_MAP[r.subject] ?? r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells, optionFromTitle(r.title, { board: "OCR", subject: SUBJECT_MAP[r.subject] ?? r.subject })]));
   fs.writeFileSync(csvPath, [toCsv(rows[0]), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
   console.log("written " + added.length + " OCR rows over " + seriesSet.size + " series");
 }

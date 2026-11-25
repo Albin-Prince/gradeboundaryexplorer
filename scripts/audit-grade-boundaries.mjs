@@ -29,6 +29,55 @@ const errors = [];
 const warnings = [];
 const report = [];
 
+// The CSV is the source of truth for the bundled datasets, so the option column
+// is checked here as well: a row without a stable option label would silently
+// collapse two published routes into one boundary ladder.
+function parseCsv(text) { const rows=[];let row=[];let f="";let q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
+    else if(ch==='"')q=true; else if(ch===","){row.push(f);f="";}
+    else if(ch==="\n"){row.push(f);rows.push(row);row=[];f="";}else if(ch!=="\r")f+=ch;}
+  if(f||row.length){row.push(f);rows.push(row);} return rows; }
+
+const csvPath = path.join(ROOT, "data", "grade-boundaries-gcse.csv");
+if (!fs.existsSync(csvPath)) {
+  errors.push("CSV: missing data/grade-boundaries-gcse.csv");
+} else {
+  const table = parseCsv(fs.readFileSync(csvPath, "utf8"));
+  const header = table[0].map((h) => h.trim());
+  const optionCol = header.indexOf("Option");
+  if (optionCol < 0) errors.push("CSV: missing Option column");
+  else {
+    const seen = new Map();
+    let labelled = 0;
+    let unlabelledDuplicates = 0;
+    for (const cells of table.slice(1)) {
+      if (cells.length < 6 || !cells[0].trim()) continue;
+      const option = (cells[optionCol] || "").trim().toUpperCase();
+      if (option) {
+        labelled += 1;
+        if (!/^[A-Z0-9][A-Z0-9 &,()]{0,11}$/.test(option)) errors.push("CSV: odd option label " + option + " in " + cells[0] + " " + cells[2]);
+      }
+      const key = [cells[0], cells[5], cells[2], cells[4], option].join("|");
+      const signature = cells.slice(7, 16).join(",");
+      const previous = seen.get(key);
+      if (previous !== undefined && previous !== signature) {
+        // With an option label this is a real contradiction; without one the
+        // rows are routes we cannot name (legacy Edexcel June 2018), which the
+        // builder has to aggregate.
+        if (option) errors.push("CSV: two boundaries for " + key.replace(/\|/g, " "));
+        else unlabelledDuplicates += 1;
+      }
+      seen.set(key, signature);
+    }
+    if (labelled === 0) warnings.push("CSV: Option column is empty");
+    if (unlabelledDuplicates > 0) {
+      warnings.push("CSV: " + unlabelledDuplicates + " rows share a code without an option label (legacy series)");
+    }
+    console.log("CSV rows with an option label: " + labelled);
+  }
+}
+
 for (const { qual, file, ladder } of DATASETS) {
   const fullPath = path.join(ROOT, file);
   if (!fs.existsSync(fullPath)) {

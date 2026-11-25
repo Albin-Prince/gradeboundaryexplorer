@@ -3,6 +3,7 @@
  *  Usage: node scripts/import-aqa-2022.mjs [--write] */
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import { optionFromTitle } from "./lib/option.mjs";
 const req = createRequire(import.meta.url);
 const pdfjs = req("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js");
 const WRITE = process.argv.includes("--write");
@@ -124,7 +125,7 @@ console.log(final.slice(0, 4).map((r) => [r.subject, r.code, r.title, r.tier, r.
 const old = csv.slice(1).filter((r) => r.length > 5 && r[0] === "AQA" && r[5] === "June 2022");
 let same = 0; const diff = [];
 for (const r of final) {
-  const twin = old.find((o) => o[2] === r.code);
+  const twin = old.find((o) => o[2] === r.code && o[3] === r.title) ?? old.find((o) => o[2] === r.code);
   if (!twin) continue;
   const vals = twin.slice(7, 16).map((v) => v.trim());
   if (vals.every((v, i) => v === r.cells[i])) same++; else diff.push(r.code + " " + r.title + " csv " + vals.join(",") + " | new " + r.cells.join(","));
@@ -134,7 +135,7 @@ console.log(diff.slice(0, 6).join("\n"));
 
 if (WRITE) {
   const kept = csv.slice(1).filter((r) => r.length > 5 && !(r[0] === "AQA" && r[5] === "June 2022"));
-  const added = final.map((r) => toCsv(["AQA", r.subject, r.code, r.title, r.tier, "June 2022", String(r.max), ...r.cells]));
+  const added = final.map((r) => toCsv(["AQA", r.subject, r.code, r.title, r.tier, "June 2022", String(r.max), ...r.cells, optionFromTitle(r.title, { board: "AQA", subject: r.subject })]));
   fs.writeFileSync(csvPath, [toCsv(csv[0]), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
   console.log("written " + added.length + " AQA June 2022 rows");
 }

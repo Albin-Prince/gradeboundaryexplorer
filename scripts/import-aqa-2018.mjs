@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { parseRecords } from "./lib/aqa-pdf.mjs";
+import { optionFromTitle } from "./lib/option.mjs";
 const req = createRequire(import.meta.url);
 const pdf = req("pdf-parse");
 const WRITE = process.argv.includes("--write");
@@ -80,7 +81,7 @@ console.log(drift.slice(0, 5).join("\n"));
 
 if (WRITE) {
   const kept = csv.slice(1).filter((r) => r.length > 5 && !(r[0] === "AQA" && r[5] === "June 2018"));
-  const added = out.map((r) => toCsv(["AQA", r.subject, r.code, r.title, r.tier, "June 2018", String(r.max), ...r.cells]));
+  const added = out.map((r) => toCsv(["AQA", r.subject, r.code, r.title, r.tier, "June 2018", String(r.max), ...r.cells, optionFromTitle(r.title, { board: "AQA", subject: r.subject })]));
   fs.writeFileSync(csvPath, [toCsv(csv[0]), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
   console.log("written " + added.length + " AQA June 2018 rows");
 }

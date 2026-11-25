@@ -169,3 +169,14 @@ The June 2022 filestore PDF prints one column per grade and glues text runs toge
 `scripts/import-aqa-2017.mjs` reads the first 9-1 series (`AQA-GCSE-RF-GDE-BDY-JUN-2017.PDF`). That PDF prints one boundary per line, so rows are rebuilt by collecting value tokens until the next code and splitting the run with the shared helper. It adds the only four qualifications examined that year: English Language, English Literature and Mathematics Foundation/Higher.
 
 - Dataset **3,213 rows**: AQA 1,374 · Edexcel 1,508 · OCR 331, 158 subject pages.
+
+### Explicit option column
+
+Option rows (AQA "OPTION BB" / "HISTORY AA", Edexcel History paper routes such as "1A 2C 3A") used to be re-parsed out of the row title by the builder. That made two published routes of one specification look like duplicate rows and could not be audited.
+
+- `scripts/lib/option.mjs` is now the only option parser. It scopes the AQA-only "HISTORY 1A" form and the Edexcel History route form so OCR's "History B" specification name is not mistaken for an option.
+- `data/grade-boundaries-gcse.csv` gains an `Option` column (appended, so every positional importer keeps working). 1,407 rows carry a label; `scripts/add-option-column.mjs` fills it and `scripts/add-option-column.mjs --write` dedupes exact repeats.
+- Every importer writes the column, `scripts/import-boundaries.mjs` prefers it over the title, and `scripts/audit-grade-boundaries.mjs` fails when two different boundary rows share a specification, series, tier and option.
+- AQA June 2019 published RS Short Course twice (once as "SHORT COURSE OPTION A", once as "SC OPT A") with a one-mark difference. `scripts/normalise-subjects.mjs` now keeps the fuller title, which corrects two rows by one mark, and records the drop.
+- Dataset settles at **3,205 rows**, 160 subject entries, 1,105 subject-series; build still emits 324 static pages.
+

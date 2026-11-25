@@ -26,7 +26,7 @@ for (const r of data) {
 }
 
 let droppedComponents = 0, droppedPair = 0, renamed = 0, unresolved = 0;
-const kept = [];
+let kept = [];
 for (const r of data) {
   if (r[2].includes("/")) { droppedComponents++; continue; }
   if (r[2] === "1SC0" || r[2] === "8464" || r[2] === "8465") { droppedPair++; continue; }
@@ -38,7 +38,27 @@ for (const r of data) {
   }
   kept.push(r);
 }
-console.log("rows " + data.length + " -> " + kept.length + ": dropped " + droppedComponents + " component, " + droppedPair + " paired-grade, renamed " + renamed + ", unresolved " + unresolved);
+// A specification can be published twice for the same option (AQA June 2019
+// prints RS Short Course once as "SHORT COURSE" and once as "SC", with a one-mark
+// difference). Keep the fuller title so the row is stable and auditable.
+const byOption = new Map();
+let droppedDuplicate = 0;
+const unique = [];
+for (const r of kept) {
+  const option = (r[16] || "").trim().toUpperCase();
+  if (!option) { unique.push(r); continue; }
+  const key = [r[0], r[5], r[2], r[4], option].join("|");
+  const previous = byOption.get(key);
+  if (!previous) { byOption.set(key, r); unique.push(r); continue; }
+  droppedDuplicate += 1;
+  if (r[3].length > previous[3].length) {
+    unique[unique.indexOf(previous)] = r;
+    byOption.set(key, r);
+  }
+}
+kept = unique;
+
+console.log("rows " + data.length + " -> " + kept.length + ": dropped " + droppedComponents + " component, " + droppedPair + " paired-grade, " + droppedDuplicate + " duplicate-option, renamed " + renamed + ", unresolved " + unresolved);
 if (WRITE) {
   fs.writeFileSync(path, [toCsv(header), ...kept.map((r) => toCsv(r))].join("\n") + "\n");
   console.log("written");
