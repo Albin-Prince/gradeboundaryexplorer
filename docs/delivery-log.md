@@ -109,3 +109,11 @@ OCR renders its tables two ways - some subjects print a qualification row inline
 - Tiered rows keep their tier (`J247F` Foundation, `J247H` Higher) and blanks where OCR prints `n/a`.
 - Every row is checked for a non-increasing 9-to-1 sequence before it is written.
 - June 2022-2024 and the November files extract as clipped fragments (`SE Biology`, x=11), so they are skipped by a 10-row minimum rather than half-imported.
+
+### OCR June 2026 re-import
+
+June 2026 is now read the same way as the archive years, using the live page's PDF (`760866-gcse-grade-boundaries-june-2026.pdf`): **39 rows, 28 subjects**, up from 17 rows.
+
+This also corrects a real error in the previous June 2026 rows: the tiered subjects (Biology, Chemistry, Physics) had Higher-tier rows carrying Foundation values. For example Biology A Higher now reads `141,131,121,103,86,69,60` at grades 9-3, matching the PDF.
+
+OCR totals: **285 rows, 41 subjects**; all four boards together are 2,870 rows.
