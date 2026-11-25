@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 84,
-  "subjectYears": 586,
+  "subjects": 158,
+  "subjectYears": 801,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -312,7 +312,7 @@
   ],
   "skipped": {
     "novemberSeries": 84,
-    "otherSeries": 0
+    "otherSeries": 12
   },
   "warnings": [],
   "errors": []

@@ -82,3 +82,7 @@ AQA's raw-mark archive page lists every past series, so all five available June 
 
 No row contradicts its official PDF. June 2020/2021 were cancelled series and have no tables.
 Run with `npm run data:crosscheck:aqa`.
+
+### AQA coverage expansion
+
+`scripts/import-aqa-missing.mjs --write` added 237 rows for subjects that were absent (English Language, English Literature, Drama, Dance, Citizenship, Food Prep, community languages, and others), taking AQA from 19 to 79 subject labels. Every added row is extracted from the board's own PDFs.
