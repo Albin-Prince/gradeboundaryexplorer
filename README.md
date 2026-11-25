@@ -82,7 +82,7 @@ Rules the importer enforces (each one fixed a shipped bug):
 - boundaries are aligned to the tier — a Foundation row only carries grades 5–1, so it is never zipped blindly onto 9–1;
 - rows are grouped per specification code, so specs that share a display name (Geography A/B, Art endorsements) cannot overwrite each other;
 - complementary OCR "option components" rows (one covering 9–3, another 5–1) are merged per grade;
-- small option sets become their own subject (e.g. `History (1A)`); large sets such as History and RE use one published route near the middle of the range and are flagged in the UI and in `gcse-meta.json`. The audit rejects two different boundary rows for the same specification, series, tier and option;
+- small option sets become their own subject (e.g. `History (1A)`); large sets such as History and RE keep one published route near the middle of the range as the default table and store every route in `gcse.json` under `options`, so the subject and calculator pages offer a route picker. The audit rejects two different boundary rows for the same specification, series, tier and option;
 - legacy series published on a different total (AQA Art 2018 uses a 480-mark total where later series use 96) are rescaled to the latest total;
 - every row is validated as descending and within its max mark.
 

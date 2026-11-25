@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
-import { boardSlug, defaultTier, resolveHub, sortedYears, subjectSlug } from "@/lib/subjects";
+import { boardSlug, defaultTier, optionLabels, resolveHub, sortedYears, subjectSlug } from "@/lib/subjects";
 
 export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -16,6 +16,7 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
           : undefined;
     return {
       tier: typeof search.tier === "string" ? search.tier : undefined,
+      option: typeof search.option === "string" ? search.option : undefined,
       mark: Number.isFinite(mark) ? mark : undefined,
     };
   },
@@ -44,8 +45,13 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
 function CalculatorPage() {
   const { board, subject, data } = Route.useLoaderData();
   const search = Route.useSearch();
-  const tier = search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data);
-  const years = sortedYears(data, tier);
+  const navigate = Route.useNavigate();
+  const optionList = optionLabels(data);
+  const selectedOption = search.option && data.options?.[search.option] ? search.option : undefined;
+  const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
+  const tier =
+    routeTier ?? (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
+  const years = sortedYears(data, tier, selectedOption);
   const [lastMark, setLastMark] = useState<number | undefined>(undefined);
 
   useEffect(() => {
@@ -64,7 +70,7 @@ function CalculatorPage() {
         <Link
           to="/gcse/$board/$subject"
           params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-          search={{ tier }}
+          search={{ tier, option: selectedOption }}
           className="hover:underline"
         >
           {board} GCSE {subject}
@@ -80,25 +86,54 @@ function CalculatorPage() {
         Enter a mark to see the grade, or use the slider. The result updates live and the link keeps your mark.
       </p>
 
+      {optionList.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <label htmlFor="route" className="text-sm font-medium">
+            Route
+          </label>
+          <select
+            id="route"
+            value={selectedOption ?? ""}
+            onChange={(event) => {
+              const value = event.target.value;
+              navigate({
+                to: "/gcse/$board/$subject/calculator",
+                params: { board: boardSlug(board), subject: subjectSlug(subject) },
+                search: { tier: value ? undefined : tier, mark: search.mark, option: value || undefined },
+              });
+            }}
+            className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
+          >
+            <option value="">Default route (middle of the range)</option>
+            {optionList.map((label) => (
+              <option key={label} value={label}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <div className="mt-6">
         <GradeCalculator
           qual="GCSE"
           data={data}
           tier={tier}
+          option={selectedOption}
           initialMark={Number.isFinite(search.mark) ? search.mark : undefined}
           onMarkChange={(value) => setLastMark(value)}
         />
       </div>
 
       <div className="mt-6">
-        <BoundariesTable qual="GCSE" data={data} tier={tier} />
+        <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
       </div>
 
       <p className="mt-6 text-sm">
         <Link
           to="/gcse/$board/$subject"
           params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-          search={{ tier }}
+          search={{ tier, option: selectedOption }}
           className="text-primary hover:underline"
         >
           Back to all {subject} boundaries

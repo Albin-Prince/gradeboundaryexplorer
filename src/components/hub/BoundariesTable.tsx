@@ -1,11 +1,12 @@
 import { GRADE_COLORS, type SubjectData } from "@/lib/grade-utils";
-import { availableGrades, sortedYears } from "@/lib/subjects";
+import { availableGrades, boundarySource, sortedYears } from "@/lib/subjects";
 
-type Props = { qual: string; data: SubjectData; tier: string };
+type Props = { qual: string; data: SubjectData; tier: string; option?: string };
 
-export function BoundariesTable({ qual, data, tier }: Props) {
-  const years = sortedYears(data, tier);
-  const grades = availableGrades(qual, data, tier);
+export function BoundariesTable({ qual, data, tier, option }: Props) {
+  const years = sortedYears(data, tier, option);
+  const grades = availableGrades(qual, data, tier, option);
+  const source = boundarySource(data, tier, option);
 
   if (years.length === 0) {
     return (
@@ -18,7 +19,9 @@ export function BoundariesTable({ qual, data, tier }: Props) {
   return (
     <div className="overflow-x-auto rounded-xl border border-border bg-card">
       <table className="w-full border-collapse text-sm">
-        <caption className="sr-only">{tier} grade boundaries by year</caption>
+        <caption className="sr-only">
+          {tier} grade boundaries by year{option ? " for route " + option : ""}
+        </caption>
         <thead>
           <tr className="border-b border-border bg-muted/50">
             <th scope="col" className="sticky left-0 bg-muted/50 px-3 py-2 text-left font-medium">
@@ -43,7 +46,7 @@ export function BoundariesTable({ qual, data, tier }: Props) {
                 {grade}
               </th>
               {years.map((year) => {
-                const value = data.years?.[tier]?.[String(year)]?.[grade];
+                const value = source.years[String(year)]?.[grade];
                 return (
                   <td key={year} className="px-3 py-2 text-right tabular-nums text-muted-foreground">
                     {value == null ? "—" : value}

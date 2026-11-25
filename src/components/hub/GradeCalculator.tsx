@@ -1,22 +1,24 @@
 import { useMemo, useState } from "react";
 
 import { GRADE_COLORS, gradeForMark, type SubjectData } from "@/lib/grade-utils";
-import { availableGrades, sortedYears } from "@/lib/subjects";
+import { availableGrades, boundarySource, sortedYears } from "@/lib/subjects";
 
 type Props = {
   qual: string;
   data: SubjectData;
   tier: string;
+  option?: string;
   initialMark?: number;
   onMarkChange?: (mark: number) => void;
 };
 
-export function GradeCalculator({ qual, data, tier, initialMark, onMarkChange }: Props) {
-  const years = sortedYears(data, tier);
+export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkChange }: Props) {
+  const source = boundarySource(data, tier, option);
+  const years = sortedYears(data, tier, option);
   const latestYear = years[0];
-  const boundaries = (latestYear != null ? data.years?.[tier]?.[String(latestYear)] : null) ?? {};
-  const maxMark = data.max_mark?.[tier] ?? 0;
-  const grades = availableGrades(qual, data, tier);
+  const boundaries = (latestYear != null ? source.years[String(latestYear)] : null) ?? {};
+  const maxMark = source.maxMark ?? 0;
+  const grades = availableGrades(qual, data, tier, option);
 
   const [mark, setMark] = useState<number>(() => {
     if (initialMark == null || Number.isNaN(initialMark)) return Math.round(maxMark / 2);
@@ -39,7 +41,8 @@ export function GradeCalculator({ qual, data, tier, initialMark, onMarkChange }:
         <div>
           <h2 className="text-lg font-semibold">What grade is my mark?</h2>
           <p className="text-sm text-muted-foreground">
-            {latestYear != null ? `${latestYear} boundaries` : "No boundaries available"} · {tier} tier · out of {maxMark}
+            {latestYear != null ? `${latestYear} boundaries` : "No boundaries available"} · {source.tier || tier} tier · out of {maxMark}
+            {option ? ` · route ${option}` : ""}
           </p>
         </div>
         <div

@@ -183,3 +183,14 @@ Option rows (AQA "OPTION BB" / "HISTORY AA", Edexcel History paper routes such a
 
 Option column follow-up: the first write appended a second trailing field once the column already existed, so rows were 18 fields wide against a 17-field header and Edexcel History routes still looked unlabelled. `scripts/add-option-column.mjs` now splices at the option index instead of appending, which keeps the CSV rectangular and lifts labelled rows to 1,645 (617 distinct routes), including Pearson's "History (10, 2A & 30)" form.
 
+
+### Route picker for History and RE
+
+Large option sets were still collapsed to a single "middle" route on the page even though the CSV now carried every route. The builder now stores each published route in `src/data/gcse.json` as `options[label] = { tier, max_mark, years }` (319 routes across AQA History, AQA Religious Studies A, Edexcel History A and B) and the subject + calculator pages expose a Route selector. Choosing a route re-renders the same table, calculator and share link against that route's exact boundaries; the default table remains the published middle route.
+
+- `src/lib/subjects.ts` gains `optionLabels` and `boundarySource` so the table, calculator and pages resolve "which boundaries" in one place.
+- `defaultTier` now picks the tier with the most published series (ties towards Higher). AQA History used to default to a lone 2018 Higher row and label the page "Higher" while showing nothing useful; it now opens on Overall 2019-2026.
+- A selected route wins over `?tier=`, because a route belongs to exactly one tier; tier chips are hidden while a route is selected.
+- Verified in the browser: AQA History route AA shows 2025 grade 9 = 114 (default 119), route BB marked 100/168 reports grade 7 and 8 marks to grade 8, and AQA Mathematics still has no route selector.
+- `gcse.json` grows 105 KB -> 182 KB; build still emits 324 static pages.
+

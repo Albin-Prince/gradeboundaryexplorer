@@ -6,7 +6,9 @@ import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import {
   availableGrades,
   boardSlug,
+  boundarySource,
   defaultTier,
+  optionLabels,
   resolveHub,
   sortedYears,
   subjectSlug,
@@ -15,6 +17,7 @@ import {
 export const Route = createFileRoute("/gcse/$board/$subject")({
   validateSearch: (search: Record<string, unknown>) => ({
     tier: typeof search.tier === "string" ? search.tier : undefined,
+    option: typeof search.option === "string" ? search.option : undefined,
   }),
   loader: ({ params }) => {
     const resolved = resolveHub(params.board, params.subject);
@@ -45,12 +48,20 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
 function SubjectHubPage() {
   const { board, subject, data } = Route.useLoaderData();
   const search = Route.useSearch();
-  const tier = search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data);
-  const years = sortedYears(data, tier);
+  const navigate = Route.useNavigate();
+  const optionList = optionLabels(data);
+  const selectedOption = search.option && data.options?.[search.option] ? search.option : undefined;
+  // A published route belongs to exactly one tier, so the route wins over the
+  // ?tier= parameter (otherwise the page could label a route row "Higher").
+  const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
+  const tier =
+    routeTier ?? (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
+  const years = sortedYears(data, tier, selectedOption);
   const latest = years[0];
-  const maxMark = data.max_mark?.[tier];
+  const source = boundarySource(data, tier, selectedOption);
+  const maxMark = source.maxMark ?? data.max_mark?.[tier];
   const tiers = data.tiers ?? [];
-  const awarded = availableGrades("GCSE", data, tier);
+  const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
     unawarded.length > 1 ? `${unawarded.slice(0, -1).join(", ")} and ${unawarded[unawarded.length - 1]}` : unawarded[0];
@@ -75,11 +86,11 @@ function SubjectHubPage() {
           {latest != null
             ? `Every published series from ${years[years.length - 1]} to ${latest}, sourced from ${board} and checked against the official documents.`
             : "Grade boundaries will appear here once the board publishes them."}
-          {maxMark ? ` ${tier} tier is marked out of ${maxMark}.` : ""}
+          {maxMark ? ` ${source.tier || tier} tier is marked out of ${maxMark}.` : ""}
         </p>
       </header>
 
-      {tiers.length > 1 && (
+      {!selectedOption && tiers.length > 1 && (
         <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Tier">
           {tiers.map((option) => {
             const active = option === tier;
@@ -88,7 +99,7 @@ function SubjectHubPage() {
                 key={option}
                 to="/gcse/$board/$subject"
                 params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                search={{ tier: option }}
+                search={{ tier: option, option: selectedOption }}
                 className={`rounded-full border px-3 py-1 text-sm transition-colors ${
                   active
                     ? "border-primary bg-primary text-primary-foreground"
@@ -103,8 +114,41 @@ function SubjectHubPage() {
         </div>
       )}
 
+      {optionList.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <label htmlFor="route" className="text-sm font-medium">
+            Route
+          </label>
+          <select
+            id="route"
+            value={selectedOption ?? ""}
+            onChange={(event) => {
+              const value = event.target.value;
+              navigate({
+                to: "/gcse/$board/$subject",
+                params: { board: boardSlug(board), subject: subjectSlug(subject) },
+                search: { tier: value ? undefined : tier, option: value || undefined },
+              });
+            }}
+            className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
+          >
+            <option value="">Default route (middle of the range)</option>
+            {optionList.map((label) => (
+              <option key={label} value={label}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <p className="text-xs text-muted-foreground">
+            {selectedOption
+              ? "Showing route " + selectedOption + " exactly as published."
+              : optionList.length + " published routes; the table shows the route nearest the middle of the range."}
+          </p>
+        </div>
+      )}
+
       <div className="mt-6 space-y-6">
-        <GradeCalculator qual="GCSE" data={data} tier={tier} />
+        <GradeCalculator qual="GCSE" data={data} tier={tier} option={selectedOption} />
 
         <section aria-labelledby="boundaries-heading">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
@@ -115,7 +159,7 @@ function SubjectHubPage() {
               Source: {board} · {tier} tier · verified data
             </p>
           </div>
-          <BoundariesTable qual="GCSE" data={data} tier={tier} />
+          <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
           {unawarded.length > 0 && (
             <p className="mt-2 text-xs text-muted-foreground">
               {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
@@ -140,7 +184,7 @@ function SubjectHubPage() {
             <Link
               to="/gcse/$board/$subject/calculator"
               params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-              search={{ tier, mark: undefined }}
+              search={{ tier, mark: undefined, option: selectedOption }}
               className="inline-flex items-center rounded-md bg-primary px-3 py-2 font-medium text-primary-foreground hover:bg-primary/90"
             >
               Open the full calculator

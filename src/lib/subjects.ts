@@ -1,4 +1,4 @@
-import { DATA, gradesFor, type SubjectData } from "./grade-utils";
+import { DATA, gradesFor, type Boundaries, type SubjectData } from "./grade-utils";
 
 export const QUAL_SLUG = "gcse";
 
@@ -61,27 +61,57 @@ export function resolveHub(boardParam: string, subjectParam: string):
   return { board, subject, data };
 }
 
-/** Higher/Foundation maths-style tiers default to Higher; single-tier subjects use their only tier. */
-export function defaultTier(data: SubjectData): string {
-  const tiers = data.tiers ?? [];
-  if (tiers.includes("Higher")) return "Higher";
-  return tiers[0] ?? "";
+/** Published routes for subjects printed as many option rows, in natural order. */
+export function optionLabels(data: SubjectData): string[] {
+  return Object.keys(data.options ?? {}).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 }
 
-export function sortedYears(data: SubjectData, tier: string): number[] {
-  return Object.keys(data.years?.[tier] ?? {})
+/**
+ * One place that answers "which boundaries do I show?": an explicit route when
+ * the subject publishes routes, otherwise the subject's own tier ladder.
+ */
+export function boundarySource(
+  data: SubjectData,
+  tier: string,
+  option?: string,
+): { years: { [year: string]: Boundaries }; maxMark?: number; tier: string; option?: string } {
+  const route = option ? data.options?.[option] : undefined;
+  if (route) return { years: route.years, maxMark: route.max_mark, tier: route.tier || tier, option };
+  return { years: data.years?.[tier] ?? {}, maxMark: data.max_mark?.[tier], tier };
+}
+
+/**
+ * Pick the tier with the most published series, breaking ties towards Higher
+ * (maths-style subjects). Some subjects have a stray Foundation/Higher row
+ * from one legacy series, so "first tier in the list" is a bad default.
+ */
+export function defaultTier(data: SubjectData): string {
+  const tiers = data.tiers ?? [];
+  if (tiers.length === 0) return "";
+  const count = (tier: string) => Object.keys(data.years?.[tier] ?? {}).length;
+  const ranked = [...tiers].sort((a, b) => {
+    const diff = count(b) - count(a);
+    if (diff !== 0) return diff;
+    if (a === "Higher") return -1;
+    if (b === "Higher") return 1;
+    return 0;
+  });
+  return count(ranked[0]) > 0 ? ranked[0] : tiers[0];
+}
+
+export function sortedYears(data: SubjectData, tier: string, option?: string): number[] {
+  return Object.keys(boundarySource(data, tier, option).years)
     .map(Number)
     .filter((year) => Number.isFinite(year))
     .sort((a, b) => b - a);
 }
 
 /** Grades the tier actually awards: AQA Higher stops at 3, Foundation starts at 5. */
-export function availableGrades(qual: string, data: SubjectData, tier: string): string[] {
+export function availableGrades(qual: string, data: SubjectData, tier: string, option?: string): string[] {
   const all = gradesFor(qual);
-  const years = Object.keys(data.years?.[tier] ?? {});
-  const awarded = all.filter((grade) =>
-    years.some((year) => data.years?.[tier]?.[year]?.[grade] != null),
-  );
+  const source = boundarySource(data, tier, option).years;
+  const years = Object.keys(source);
+  const awarded = all.filter((grade) => years.some((year) => source[year]?.[grade] != null));
   return awarded.length > 0 ? awarded : all;
 }
 

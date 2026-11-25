@@ -2,10 +2,17 @@ import GCSE_RAW from "@/data/gcse.json";
 import A_LEVEL_RAW from "@/data/a-level.json";
 
 export type Boundaries = { [grade: string]: number | null };
+export type OptionData = {
+  tier: string;
+  max_mark: number;
+  years: { [year: string]: Boundaries };
+};
 export type SubjectData = {
   tiers: string[];
   max_mark: { [tier: string]: number };
   years: { [tier: string]: { [year: string]: Boundaries } };
+  /** Published routes for subjects the board prints as many option rows (History, RE). */
+  options?: { [label: string]: OptionData };
 };
 export type Dataset = {
   [qual: string]: { [board: string]: { [subject: string]: SubjectData } };

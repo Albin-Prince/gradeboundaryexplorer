@@ -343,6 +343,19 @@ function addEntry(board, subject, tier, year, maxMark, boundaries) {
   entry.years[tier][year] = boundaries;
 }
 
+// Large option sets (History and RE) keep one published route as the subject
+// ladder and park every other published route here, so the site can offer a
+// route picker instead of pretending the subject has a single boundary set.
+function addOption(board, subject, label, tier, year, maxMark, boundaries) {
+  const entry = datasets.get(board + "::" + subject);
+  if (!entry) return;
+  entry.options = entry.options || {};
+  const option = entry.options[label] || (entry.options[label] = { tier, max_mark: maxMark, years: {} });
+  option.tier = tier;
+  option.max_mark = Math.max(option.max_mark || 0, maxMark);
+  option.years[year] = boundaries;
+}
+
 const groups = new Map();
 for (const row of rows) {
   const key = [row.board, row.family, row.tier, row.year].join("::");
@@ -384,6 +397,9 @@ for (const [key, group] of groups) {
     const boundaries = enforceDescending(representativeBoundaries(deduped), board + " " + baseName + " " + tier + " " + year);
     addEntry(board, baseName, tier, year, deduped[0].maxMark, boundaries);
     if (deduped.length > 1 && allLabelled && labels.size > MAX_VARIANTS) {
+      for (const item of labelled) {
+        addOption(board, baseName, item.label, tier, year, item.row.maxMark, item.row.boundaries);
+      }
       aggregated.push({ board, subject: baseName, year, tier, options: labels.size });
     } else if (deduped.length > 1) {
       aggregated.push({ board, subject: baseName, year, tier, rows: deduped.length });
@@ -405,6 +421,7 @@ for (const entry of subjects) {
     tiers: entry.tiers,
     max_mark: entry.max_mark,
     years: entry.years,
+    ...(entry.options ? { options: entry.options } : {}),
   };
 }
 
