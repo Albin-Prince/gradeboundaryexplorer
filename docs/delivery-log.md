@@ -101,3 +101,11 @@ Run with `npm run data:crosscheck:aqa`.
 The OCR archive page (`/administration/grade-boundaries/grade-boundaries-archive/`) lists 22 GCSE PDFs from 2017 to 2025; the harvested URLs are in `scripts/ocr-archive.json`.
 
 OCR renders its tables two ways - some subjects print a qualification row inline (`J198Overall210171...`), others print a grid whose grade rows carry one value per component column with `Overall` last. A parser handling both is drafted but only reaches 12 of 33 subjects, so it is deliberately **not** committed or wired into the build; existing OCR rows are untouched.
+
+### OCR rebuild (June 2018, June 2019, June 2025)
+
+`scripts/import-ocr.mjs` reads the archive PDFs by text coordinates instead of line order, so the column-aligned tables come out correctly. It replaces OCR rows for the three series whose text layer is intact: **125 rows, 41 OCR subjects** (was 14).
+
+- Tiered rows keep their tier (`J247F` Foundation, `J247H` Higher) and blanks where OCR prints `n/a`.
+- Every row is checked for a non-increasing 9-to-1 sequence before it is written.
+- June 2022-2024 and the November files extract as clipped fragments (`SE Biology`, x=11), so they are skipped by a 10-row minimum rather than half-imported.

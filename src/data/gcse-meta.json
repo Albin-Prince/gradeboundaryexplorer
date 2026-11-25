@@ -16,8 +16,8 @@
     2025,
     2026
   ],
-  "subjects": 182,
-  "subjectYears": 898,
+  "subjects": 213,
+  "subjectYears": 964,
   "optionAggregates": [
     {
       "board": "AQA",
@@ -196,21 +196,7 @@
     },
     {
       "board": "OCR",
-      "subject": "History A (Explaining the Modern World)",
-      "year": "2018",
-      "tier": "Higher",
-      "rows": 3
-    },
-    {
-      "board": "OCR",
-      "subject": "History A (Explaining the Modern World)",
-      "year": "2019",
-      "tier": "Higher",
-      "rows": 10
-    },
-    {
-      "board": "OCR",
-      "subject": "History A (Explaining the Modern World)",
+      "subject": "History A (Explaining the Modern World) - Option Ka: 01+08+14",
       "year": "2022",
       "tier": "Higher",
       "rows": 11
@@ -219,13 +205,6 @@
       "board": "OCR",
       "subject": "Religious Studies",
       "year": "2024",
-      "tier": "Higher",
-      "rows": 5
-    },
-    {
-      "board": "OCR",
-      "subject": "Religious Studies",
-      "year": "2025",
       "tier": "Higher",
       "rows": 5
     },
@@ -298,6 +277,13 @@
       "year": "2026",
       "tier": "Overall",
       "rows": 10
+    },
+    {
+      "board": "Edexcel",
+      "subject": "Religious Studies B",
+      "year": "2026",
+      "tier": "Overall",
+      "rows": 25
     }
   ],
   "optionAggregateSubjects": [
@@ -307,7 +293,7 @@
     "Edexcel::History",
     "Edexcel::Religious Studies A",
     "Edexcel::Religious Studies B",
-    "OCR::History A (Explaining the Modern World)",
+    "OCR::History A (Explaining the Modern World) - Option Ka: 01+08+14",
     "OCR::Religious Studies"
   ],
   "skipped": {
