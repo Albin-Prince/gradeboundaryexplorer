@@ -152,3 +152,14 @@ The June 2022 filestore PDF prints one column per grade and glues text runs toge
 - **89 AQA June 2022 rows, 35 subjects**; the 24 rows that already existed reproduce exactly, and the three corrupt rows are corrected.
 - `scripts/normalise-subjects.mjs` removes 100 notional component rows (codes containing `/`) and 8 paired-grade Combined Science rows that the nine-column schema cannot hold, and renames three rows whose subject had been swallowed by a past parse.
 - Dataset **3,075 rows**: AQA 1,325 · Edexcel 1,419 · OCR 331, 82 subjects.
+
+### AQA June 2018 and the Edexcel archive gaps
+
+`scripts/import-aqa-2018.mjs` reads AQA's `AQA-GCSE-RF-GDE-BDY-JUN-2018.PDF` (the first full 9-1 series) and adds **39 rows across 21 subjects**. Every code it shares with June 2019 carries the same maximum mark (36/36), which is the check that the rows are aligned.
+
+`scripts/import-edexcel-archive.mjs` lost rows wherever Pearson split a title mid-word. Rejoining a fragment after a short word tail, joining one- or two-letter heading fragments, and pairing `1MA1Mathematics` with a following `(Foundation)Subject…` line lifts June 2022 from **142 to 231 rows (44 subjects)**. The 142 rows that already existed reproduce exactly.
+
+`scripts/import-edexcel.mjs` now repairs the same breaks in the 2026 PDF (`Chemistr`/`y`, `1DT0Design and Technolog`/`ySubject…`), taking June 2026 from **198 rows / 28 subjects to 204 rows / 35 subjects**, level with 2024 and 2025.
+
+- Dataset **3,209 rows**: AQA 1,370 · Edexcel 1,508 · OCR 331.
+- Edexcel archive write covers only the five archive series; 2024–2026 keep the current-series parser, and both refuse Combined Science (`1SC0` prints paired grades the nine-column schema cannot hold).

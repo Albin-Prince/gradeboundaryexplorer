@@ -30,6 +30,7 @@ const kept = [];
 for (const r of data) {
   if (r[2].includes("/")) { droppedComponents++; continue; }
   if (r[2] === "1SC0" || r[2] === "8464" || r[2] === "8465") { droppedPair++; continue; }
+  if (r[1] === "Art & Design") { r[1] = "Art"; renamed++; }
   if (bad(r[1])) {
     const better = clean.get(r[2].replace(/[A-Z]$/, ""));
     if (!better) { unresolved++; kept.push(r); continue; }

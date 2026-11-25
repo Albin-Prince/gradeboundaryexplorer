@@ -60,8 +60,11 @@ function normalise(lines) {
   for (const line of lines) {
     const prev = out[out.length - 1];
     const firstToken = line.split(" ")[0];
-    const continuation = /^[a-z]/.test(line) && (firstToken.length <= 4 || !line.includes(" ")) &&
-      prev && /[a-z]$/.test(prev) && !/^(grade|the|and|qualifications|also|be|minimum|Definition)/.test(line);
+    const prevTail = prev?.match(/[A-Za-z]+$/)?.[0] ?? "";
+    const continuation = /^[a-z]/.test(line) && prev &&
+      (/[a-z]$/.test(prev) && (firstToken.length <= 4 || prevTail.length <= 3 || !line.includes(" ")) ||
+        /^[A-Z]{1,2}$/.test(prev)) &&
+      !/^(grade|the|and|qualifications|also|be|minimum|Definition)/.test(line);
     if (continuation) out[out.length - 1] = prev + line;
     else out.push(line);
   }
@@ -82,20 +85,28 @@ for (const [code, series] of Object.entries(FILES)) {
   let section = null;
   let lastCode = null;
   let lastTitle = null;
+  let pendingCode = null;
+  let pendingTitle = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (/^Overall grade boundaries/.test(line)) { section = sectionName(lines, i - 1); lastCode = lastTitle = null; continue; }
-    if (line === "Overall" && /^grade boundaries/.test(lines[i + 1] ?? "")) { section = sectionName(lines, i - 1); lastCode = lastTitle = null; continue; }
+    if (/^Overall grade boundaries/.test(line)) { section = sectionName(lines, i - 1); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
+    if (line === "Overall" && /^grade boundaries/.test(lines[i + 1] ?? "")) { section = sectionName(lines, i - 1); lastCode = lastTitle = pendingCode = pendingTitle = null; continue; }
     if (/^[0-9][A-Z0-9]{3}$/.test(line)) { lastCode = line; continue; }
+    // "1MA1Mathematics" followed by "(Foundation)Subject240..." on the next line.
+    const inlineCode = line.match(/^([0-9][A-Z0-9]{3})([A-Za-z].*)$/);
+    if (inlineCode && !line.includes("Subject")) { pendingCode = inlineCode[1]; pendingTitle = inlineCode[2]; continue; }
     if (!line.includes("Subject") && !/^Paper/.test(line) && !/^grade boundaries|^(s)/.test(line)) lastTitle = line;
     const at = line.indexOf("Subject");
     if (at < 0 || !section) continue;
     const before = line.slice(0, at).trim();
     const after = line.slice(at + 7);
     if (!/^\d{2,}/.test(after)) continue;
-    let code = before.match(/^([0-9][A-Z0-9]{3})/)?.[1] ?? lastCode;
+    const tierOnly = /^\((Foundation|Higher)\)$/.exec(before);
+    let code = before.match(/^([0-9][A-Z0-9]{3})/)?.[1] ?? lastCode ?? pendingCode;
     let title = before.replace(/^[0-9][A-Z0-9]{3}/, "").trim() || lastTitle;
-    if (before && !/^[0-9][A-Z0-9]{3}/.test(before)) { lastTitle = before; title = before; }
+    if (tierOnly && pendingCode) { code = pendingCode; title = pendingTitle + " " + before; }
+    else if (tierOnly && !code) continue;
+    if (!tierOnly && before && !/^[0-9][A-Z0-9]{3}/.test(before)) { lastTitle = before; title = before; }
     else if (title && !lastTitle) lastTitle = title;
     if (!code || !title) continue;
     // Max mark is three digits (280) in most years, two (72) in 2022.
@@ -124,6 +135,9 @@ for (const [code, series] of Object.entries(FILES)) {
     if (grades.some((v, idx) => idx > 0 && v > grades[idx - 1])) continue;
     const cells = Array(9).fill("");
     grades.forEach((v, idx) => { cells[9 - (start - idx)] = String(v); });
+    if (code === "1SC0") continue;                 // Combined Science prints paired grades
+    if (!/[A-Za-z]{3}/.test(title)) continue;
+    if (!section || /^Subject/.test(section)) continue;
     const subject = SUBJECT_MAP[section] ?? section;
     const fullTitle = combo ? title + " (" + combo + ")" : title;
     const key = code + "|" + fullTitle + "|" + tier + "|" + cells.join(",");

@@ -75,7 +75,25 @@ for (const year of YEARS) {
   const text = await load(year);
   if (!text) continue;
   const series = "June " + year;
-  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const rawLines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  // 2026 splits some subject headings over two lines ("Chemistr" / "y").
+  const splitLines = [];
+  for (let i = 0; i < rawLines.length; i++) {
+    const next = rawLines[i + 1] ?? "";
+    if (/^[a-z]{1,8}$/.test(next) && /^Overall grade boundaries/.test(rawLines[i + 2] ?? "")) {
+      splitLines.push(rawLines[i] + next);
+      i++;
+    } else splitLines.push(rawLines[i]);
+  }
+  // Rows themselves can break mid-word too ("1DT0Design and Technolog" / "ySubject200...").
+  const lines = [];
+  for (const line of splitLines) {
+    const prev = lines[lines.length - 1];
+    if (prev && /^[0-9][A-Z0-9]{3}/.test(prev) && !prev.includes("Subject") &&
+        /^[a-z]/.test(line) && line.includes("Subject") && !line.includes(" ")) {
+      lines[lines.length - 1] = prev + line;
+    } else lines.push(line);
+  }
   let subject = null, subjectRaw = null;
   const seen = new Set();
   let count = 0;
@@ -110,7 +128,7 @@ for (const year of YEARS) {
     out.push({ board: "Edexcel", subject, code, title: finalTitle, tier, series, max, cells, rawTitle: subjectRaw });
     count++;
   }
-  console.log(series + ": " + count + " rows");
+  console.log(series + ": " + count + " rows, " + new Set(out.filter((r) => r.series === series).map((r) => r.subject)).size + " subjects");
 }
 
 const bySubject = {};
@@ -118,6 +136,7 @@ for (const r of out) bySubject[r.subject] = (bySubject[r.subject] ?? 0) + 1;
 console.log("subjects: " + Object.keys(bySubject).length);
 console.log(JSON.stringify(bySubject));
 console.log("sample:\n" + out.slice(0, 3).map((r) => [r.subject, r.code, r.title, r.tier, r.series, r.max, ...r.cells].join(" , ")).join("\n"));
+if (process.argv.includes("--dump")) fs.writeFileSync(".cache/edexcel-modern.json", JSON.stringify(out));
 
 if (WRITE) {
   const csvPath = "data/grade-boundaries-gcse.csv";
