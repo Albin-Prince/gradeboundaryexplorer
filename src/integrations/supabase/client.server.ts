@@ -4,9 +4,18 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
+function runtimeEnv(key: string): string | undefined {
+  // Read at call time so Cloudflare Pages' request-scoped binding is visible.
+  if (typeof process === "undefined") return undefined;
+  const value = process.env[key];
+  return value ? String(value) : undefined;
+}
+
 function createSupabaseAdminClient() {
-  const SUPABASE_URL = process.env.SUPABASE_URL;
-  const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Accept the current secret-key name as well as the classic service-role name.
+  const SUPABASE_URL = runtimeEnv("SUPABASE_URL") || runtimeEnv("VITE_SUPABASE_URL");
+  const SUPABASE_SERVICE_ROLE_KEY =
+    runtimeEnv("SUPABASE_SERVICE_ROLE_KEY") || runtimeEnv("SUPABASE_SECRET_KEY");
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     const missing = [

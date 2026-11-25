@@ -60,7 +60,14 @@ export default defineConfig(() => {
       }),
       // Cloudflare Pages serves the prerendered HTML from the asset binding and
       // falls back to the worker for anything generated after the build.
-      nitro({ preset: "cloudflare-pages" }),
+      //
+      // Nitro would otherwise answer every request from the static index.html
+      // renderer, including `/_serverFn/*`, so server functions (auth, courses,
+      // admin) never reached TanStack Start. Route that namespace explicitly.
+      nitro({
+        preset: "cloudflare-pages",
+        handlers: [{ route: "/_serverFn/**", handler: "src/lib/server-fn-handler.ts" }],
+      }),
       tailwindcss(),
       tsconfigPaths(),
       viteReact(),

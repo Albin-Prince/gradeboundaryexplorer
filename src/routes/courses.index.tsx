@@ -31,7 +31,10 @@ function escapeRegExp(value: string) {
 function CoursesIndex() {
   const fn = useServerFn(listCoursesPublic);
   const q = useQuery({ queryKey: ["courses-public"], queryFn: () => fn(), retry: false });
-  const courses: any[] = q.data || [];
+  // The RPC returns an array; guard anyway so a failed or unexpected response
+  // renders an empty state instead of crashing the whole page.
+  const courses: any[] = Array.isArray(q.data) ? q.data : [];
+  const loadFailed = q.isError;
   const [qualification, setQualification] = useState<string | null>(null);
   const [board, setBoard] = useState<string | null>(null);
 
@@ -81,6 +84,11 @@ function CoursesIndex() {
           <span>Courses</span>
         </div>
         <h1 className="text-3xl font-bold">Courses</h1>
+        {loadFailed && (
+          <p className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            Courses could not be loaded right now. Please refresh in a moment.
+          </p>
+        )}
         <p className="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
           Choose your qualification, exam board and subject to access courses, past papers and revision resources.
         </p>

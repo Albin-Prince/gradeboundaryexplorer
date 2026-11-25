@@ -55,7 +55,9 @@ for (const route of new Set(routes)) {
 const routesFile = path.join(dist, "_routes.json");
 if (fs.existsSync(routesFile)) {
   const config = JSON.parse(fs.readFileSync(routesFile, "utf8"));
-  const extra = ["/", "/explorer", "/predictor", "/courses", "/gcse/*"];
+  // Files written directly to dist/ (sitemap, page manifest) must not be
+  // swallowed by the Worker's catch-all route.
+  const extra = ["/", "/explorer", "/predictor", "/courses", "/gcse/*", "/sitemap.xml", "/pages.json"];
   const exclude = new Set([...(config.exclude ?? []), ...extra]);
   config.exclude = [...exclude];
   fs.writeFileSync(routesFile, JSON.stringify(config, null, 2));

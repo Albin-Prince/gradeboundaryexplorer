@@ -14,7 +14,11 @@ Planning: [`plan.md`](plan.md) — free student hub strategy plus the phase-by-p
 
 ### Rendering and deployment
 
-The Cloudflare Pages worker answers every page route (`dist/_routes.json` includes `/*`) with the shell in `index.html`, which loads `src/client.tsx`; the router then renders the requested page in the browser. Data and privileged operations run as server functions on the same worker. There is no static prerender step: routes such as `/courses` are rendered per request by the worker, and `npm run build` produces `dist/_worker.js` plus hashed client chunks in `dist/assets`.
+The Cloudflare Pages worker answers page routes (`dist/_routes.json` includes `/*`) with the shell in `index.html`, which loads `src/client.tsx`; the router then renders the requested page in the browser. Data and privileged operations run as server functions on the same worker.
+
+Server functions live under `/_serverFn/*`. Because the app is client-rendered, Nitro would otherwise answer that namespace with the static `index.html` renderer; `src/lib/server-fn-handler.ts` routes it to the TanStack Start server entry instead (wired in `vite.config.ts`). If auth, courses, or admin calls return HTML instead of JSON, check that route first.
+
+There is no static prerender step: pages such as `/courses` are rendered per request by the worker, and `npm run build` produces `dist/_worker.js` plus hashed client chunks in `dist/assets`.
 
 ### Cloudflare Pages project settings
 
@@ -59,7 +63,7 @@ npm run data:verify  # validate every dataset (ordering, ranges, coverage)
 
 ### Environment variables (required)
 
-Create a `.env`:
+Copy `.env.example` to `.env`:
 
 ```
 VITE_SUPABASE_URL=https://<project>.supabase.co

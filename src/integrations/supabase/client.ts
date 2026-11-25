@@ -1,15 +1,28 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
+function runtimeEnv(key: string): string | undefined {
+  // Read at call time so Cloudflare Pages' request-scoped binding is visible.
+  if (typeof process === "undefined") return undefined;
+  const value = process.env[key];
+  return value ? String(value) : undefined;
+}
+
 function createSupabaseClient() {
-  // Moving these inside the function ensures they are read at request-time on Cloudflare
-  const SUPABASE_URL = 
-    (typeof process !== "undefined" ? process.env.SUPABASE_URL : undefined) || 
-    import.meta.env.VITE_SUPABASE_URL;
-    
+  // Moving these inside the function ensures they are read at request-time on Cloudflare.
+  // Accept both current (publishable) and legacy (anon) Supabase key names.
+  const SUPABASE_URL =
+    runtimeEnv("SUPABASE_URL") ||
+    import.meta.env.VITE_SUPABASE_URL ||
+    runtimeEnv("VITE_SUPABASE_URL");
+
   const SUPABASE_PUBLISHABLE_KEY =
-    (typeof process !== "undefined" ? process.env.SUPABASE_PUBLISHABLE_KEY : undefined) || 
-    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+    runtimeEnv("SUPABASE_PUBLISHABLE_KEY") ||
+    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    runtimeEnv("VITE_SUPABASE_PUBLISHABLE_KEY") ||
+    runtimeEnv("SUPABASE_ANON_KEY") ||
+    import.meta.env.VITE_SUPABASE_ANON_KEY ||
+    runtimeEnv("VITE_SUPABASE_ANON_KEY");
 
   if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
     const missing = [

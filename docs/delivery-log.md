@@ -220,3 +220,42 @@ AQA's 2023-2026 files print the same table as 2022 but with the code column move
 Dataset: **3,285 rows, 1,121 subject-series, 159 subjects** (Combined Science leaves the GCSE set), 322 static pages. `npm run data:verify` passes.
 
 Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art component rows (no overalls), Edexcel's 2206 archive file has History A/B but no 1HI0 routes, and the withdrawn specs (AQA 8520/8652/8662/8692/RS Short Course, Edexcel 1FR1/1GN1/1SP1/1HIA/B, OCR J276/J282/J292) have no later series because none were published.
+
+## 2026-11-25 — Supabase connectivity restored (server functions were serving HTML)
+
+**Shipped**
+
+  - Every `/_serverFn/*` request returned the SPA `index.html` (200, `text/html`) in dev, in the built
+    worker and on the live site. `listCoursesPublic()` therefore resolved to `{}`, `/courses` crashed on
+    `courses.filter`, and every Supabase-backed screen (courses, admin, login) was dead.
+    Cause: the app is a client-rendered SPA, so Nitro falls back to the root `index.html` as the
+    renderer template for all paths and never invokes the compiled Start entry.
+  - `vite.config.ts` now registers a Nitro handler for `/_serverFn/**`, implemented in
+    `src/lib/server-fn-handler.ts` as `fetchViteEnv("ssr", req)`. The handler forwards to the Start
+    entry, which is what calls the server function.
+  - `src/start.ts` adds `createCsrfMiddleware({ filter: serverFn, allowRequestsWithoutOriginCheck: true })`
+    so cross-site POSTs to server functions are rejected while headerless clients still work.
+  - Supabase clients read `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY` (runtime) as well as the
+    `VITE_*` names, so the Cloudflare Pages environment variables are honoured; the browser client
+    initialises lazily behind a proxy and clears stale sessions.
+  - `src/routes/courses.index.tsx` tolerates a non-array result and shows a retry banner instead of
+    crashing the route.
+  - `scripts/emit-static-html.mjs` also excludes `/sitemap.xml` and `/pages.json` from the worker
+    catch-all, so crawlers receive XML/JSON rather than the app shell.
+  - `.env.example` documents the five variables; `.dev.vars` stays gitignored.
+
+**Verified**
+
+  - `npm run check` and `npm run check:build` pass (322 static pages, sitemap 322 URLs).
+  - Local production worker: `/_serverFn/<listCoursesPublic>` returns `application/json` with real
+    courses, `/sitemap.xml` is `application/xml` (45 KB), `/pages.json` is JSON, cross-site POSTs get 403.
+  - Supabase project reachable with the publishable key: REST `courses` returns rows and the password
+    grant returns `invalid_credentials` for a bogus account (expected), so the app's client config is
+    correct. Preview-automation typing hangs on any input (even a plain detached element), so form
+    submission was validated through the client module instead.
+
+**Deferred**
+
+  - Production deployment still needs a rebuild on Cloudflare; the live site was serving a stale worker.
+  - Unknown paths still return the SPA shell with 200 rather than a 404.
+
