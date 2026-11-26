@@ -44,6 +44,8 @@ export default defineConfig(() => {
     { path: "/explorer" },
     { path: "/predictor" },
     { path: "/courses" },
+    { path: "/courses/gcse" },
+    { path: "/courses/a-level" },
     ...hubPages(),
   ];
 

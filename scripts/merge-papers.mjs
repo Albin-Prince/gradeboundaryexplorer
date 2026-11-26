@@ -30,4 +30,25 @@ for (const subjects of Object.values(merged)) {
 }
 
 fs.writeFileSync(OUT, JSON.stringify(merged));
+
+// A tiny map the courses directory can import without pulling in the links.
+const counts = {};
+for (const [board, subjects] of Object.entries(merged)) {
+  for (const [subject, data] of Object.entries(subjects)) {
+    const total = data.papers.reduce(
+      (n, series) =>
+        n +
+        series.papers.reduce(
+          (m, paper) => m + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
+          0,
+        ),
+      0,
+    );
+    if (total > 0) counts[`${board}|${subject}`] = total;
+  }
+}
+fs.writeFileSync(
+  path.join(process.cwd(), "src", "data", "paper-counts.json"),
+  JSON.stringify(counts),
+);
 console.log("wrote", OUT, "documents:", documents, "bytes:", fs.statSync(OUT).size);

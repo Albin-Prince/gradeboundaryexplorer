@@ -24,6 +24,8 @@ import { Route as AdminCoursesRouteImport } from './routes/admin.courses'
 import { Route as AdminFooterRouteImport } from './routes/admin/footer'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
+import { Route as CoursesALevelRouteImport } from './routes/courses.a-level'
+import { Route as CoursesGcseRouteImport } from './routes/courses.gcse'
 import { Route as GcseIndexRouteImport } from './routes/gcse.index'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
@@ -106,6 +108,16 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => CoursesRoute,
 } as any)
+const CoursesALevelRoute = CoursesALevelRouteImport.update({
+  id: '/a-level',
+  path: '/a-level',
+  getParentRoute: () => CoursesRoute,
+} as any)
+const CoursesGcseRoute = CoursesGcseRouteImport.update({
+  id: '/gcse',
+  path: '/gcse',
+  getParentRoute: () => CoursesRoute,
+} as any)
 const GcseIndexRoute = GcseIndexRouteImport.update({
   id: '/gcse/',
   path: '/gcse/',
@@ -156,6 +168,8 @@ export interface FileRoutesByFullPath {
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
+  '/courses/a-level': typeof CoursesALevelRoute
+  '/courses/gcse': typeof CoursesGcseRoute
   '/p/$slug': typeof PSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
@@ -177,6 +191,8 @@ export interface FileRoutesByTo {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
+  '/courses/a-level': typeof CoursesALevelRoute
+  '/courses/gcse': typeof CoursesGcseRoute
   '/p/$slug': typeof PSlugRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
@@ -202,6 +218,8 @@ export interface FileRoutesById {
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
+  '/courses/a-level': typeof CoursesALevelRoute
+  '/courses/gcse': typeof CoursesGcseRoute
   '/p/$slug': typeof PSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
@@ -227,6 +245,8 @@ export interface FileRouteTypes {
     | '/admin/courses'
     | '/admin/footer'
     | '/courses/$slug'
+    | '/courses/a-level'
+    | '/courses/gcse'
     | '/p/$slug'
     | '/admin/'
     | '/courses/'
@@ -248,6 +268,8 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/courses'
     | '/admin/footer'
+    | '/courses/a-level'
+    | '/courses/gcse'
     | '/p/$slug'
     | '/admin'
     | '/courses'
@@ -272,6 +294,8 @@ export interface FileRouteTypes {
     | '/admin/courses'
     | '/admin/footer'
     | '/courses/$slug'
+    | '/courses/a-level'
+    | '/courses/gcse'
     | '/p/$slug'
     | '/admin/'
     | '/courses/'
@@ -409,6 +433,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugRouteImport
       parentRoute: typeof CoursesRoute
     }
+    '/courses/a-level': {
+      id: '/courses/a-level'
+      path: '/a-level'
+      fullPath: '/courses/a-level'
+      preLoaderRoute: typeof CoursesALevelRouteImport
+      parentRoute: typeof CoursesRoute
+    }
+    '/courses/gcse': {
+      id: '/courses/gcse'
+      path: '/gcse'
+      fullPath: '/courses/gcse'
+      preLoaderRoute: typeof CoursesGcseRouteImport
+      parentRoute: typeof CoursesRoute
+    }
     '/gcse/': {
       id: '/gcse/'
       path: '/gcse'
@@ -490,11 +528,15 @@ const CoursesSlugRouteWithChildren = CoursesSlugRoute._addFileChildren(
 
 interface CoursesRouteChildren {
   CoursesSlugRoute: typeof CoursesSlugRouteWithChildren
+  CoursesALevelRoute: typeof CoursesALevelRoute
+  CoursesGcseRoute: typeof CoursesGcseRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
 const CoursesRouteChildren: CoursesRouteChildren = {
   CoursesSlugRoute: CoursesSlugRouteWithChildren,
+  CoursesALevelRoute: CoursesALevelRoute,
+  CoursesGcseRoute: CoursesGcseRoute,
   CoursesIndexRoute: CoursesIndexRoute,
 }
 
