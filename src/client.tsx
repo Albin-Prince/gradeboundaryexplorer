@@ -15,8 +15,7 @@ if (container) {
   // have to be published here. createServerFn reads this global to run its client
   // middleware — without it the Supabase bearer token is never attached and every
   // authenticated server function is sent as a guest.
-  startInstance
-    .getOptions()
+  Promise.resolve(startInstance.getOptions())
     .then((options) => {
       window.__TSS_START_OPTIONS__ = options;
     })
