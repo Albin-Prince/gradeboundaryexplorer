@@ -1295,7 +1295,8 @@ export const STATIC_CSS = [
   "details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:700;font-size:14px}",
   ".static-footer{border-top:1px solid var(--line);background:#fbfcff;color:var(--muted);font-size:12px}",
   ".static-footer .static-wrap{padding:22px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.static-footer a{color:var(--blue);text-decoration:none}",
-  "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-cards{grid-template-columns:1fr}.static-nav{display:none}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}}",
+  "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-nav{display:none}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}}",
+  "@media(max-width:639px){.static-cards{grid-template-columns:1fr}}",
   "@media(max-width:520px){h1{font-size:30px}.static-header-inner{gap:12px}.static-card{padding:18px}.static-table th,.static-table td{padding:9px 8px;font-size:12.5px}}",
 ].join("");
 
