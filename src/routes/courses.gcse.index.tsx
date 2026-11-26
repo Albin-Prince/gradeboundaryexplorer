@@ -22,5 +22,5 @@ export const Route = createFileRoute("/courses/gcse/")({
       links: [{ rel: "canonical", href: url }],
     };
   },
-  component: () => <QualificationHub qualification="GCSE" />,
+  component: QualificationHub,
 });

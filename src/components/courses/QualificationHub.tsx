@@ -10,6 +10,14 @@ import { boardSlug, listBoards, listSubjects, subjectSlug } from "@/lib/subjects
 
 const COUNTS = PAPER_COUNTS as Record<string, number>;
 
+type PublicCourse = {
+  id: string;
+  slug: string;
+  title: string;
+  exam_board: string;
+  qualification?: string | null;
+};
+
 /** True when the subject page has official papers to show. */
 function hasPapers(board: string, subject: string): boolean {
   return (COUNTS[`${board}|${subject}`] ?? 0) > 0;
@@ -23,22 +31,19 @@ function boardDocuments(board: string): number {
   );
 }
 
-export function QualificationHub({ qualification }: { qualification: "GCSE" | "A-Level" }) {
+export function QualificationHub() {
   const listCourses = useServerFn(listCoursesPublic);
   const coursesQuery = useQuery({
     queryKey: ["courses-public"],
     queryFn: () => listCourses(),
     retry: false,
   });
-  const courses: any[] = Array.isArray(coursesQuery.data)
-    ? (coursesQuery.data as any[]).filter(
-        (course) => (course.qualification || "GCSE") === qualification,
-      )
-    : [];
+  const courses = (
+    (Array.isArray(coursesQuery.data) ? coursesQuery.data : []) as unknown as PublicCourse[]
+  ).filter((course) => (course.qualification || "GCSE") === "GCSE");
 
-  const boards = qualification === "GCSE" ? listBoards() : [];
+  const boards = listBoards();
   const subjectCount = boards.reduce((total, board) => total + listSubjects(board).length, 0);
-  const isGcse = qualification === "GCSE";
 
   return (
     <div>
@@ -53,81 +58,64 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
               Past papers
             </Link>
             <span aria-hidden="true"> / </span>
-            <span className="font-medium text-foreground">{qualification}</span>
+            <span className="font-medium text-foreground">GCSE</span>
           </nav>
 
           <div className="mt-4">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {qualification} past papers
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {isGcse
-                ? `${subjectCount} subjects across ${boards.length} exam boards — pick a board, then your subject.`
-                : "A-Level revision notes and past papers, added subject by subject."}
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">GCSE past papers</h1>
+            <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+              {subjectCount} subjects across {boards.length} exam boards — pick a board, then your
+              subject.
             </p>
           </div>
         </div>
       </section>
 
       <main className="mx-auto w-full max-w-7xl space-y-10 px-4 py-10 sm:px-6">
-        {isGcse ? (
-          <section>
-            <h2 className="section-title">Choose your exam board</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Every board publishes different subjects and papers — start with the one you sit.
-            </p>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {boards.map((board) => {
-                const subjects = listSubjects(board);
-                const documents = boardDocuments(board);
-                return (
-                  <Link
-                    key={board}
-                    to="/courses/gcse/$board"
-                    params={{ board: boardSlug(board) }}
-                    className="card-panel card-hover group flex h-full flex-col gap-4 p-6"
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eef2fe] text-base font-bold text-[#265bf6]">
-                        {board[0]}
-                      </span>
-                      <span className="text-xl font-extrabold tracking-tight">{board}</span>
+        <section>
+          <h2 className="section-title">Choose your exam board</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Every board publishes different subjects and papers — start with the one you sit.
+          </p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {boards.map((board) => {
+              const subjects = listSubjects(board);
+              const documents = boardDocuments(board);
+              return (
+                <Link
+                  key={board}
+                  to="/courses/gcse/$board"
+                  params={{ board: boardSlug(board) }}
+                  className="card-panel card-hover group flex h-full flex-col gap-4 p-6"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eef2fe] text-base font-bold text-[#265bf6]">
+                      {board[0]}
                     </span>
-                    <span className="block text-sm text-muted-foreground">
-                      {subjects.length} GCSE subjects
-                      {documents > 0
-                        ? ` · ${documents.toLocaleString("en-GB")} official papers`
-                        : " · boundaries and mark converter"}
-                    </span>
-                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      Browse {board} subjects
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        ) : (
-          <section className="card-panel p-6">
-            <h2 className="text-lg font-bold">A-Level is being built</h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              A-Level revision notes and papers are added as they are created. In the meantime,
-              every GCSE board and subject is already here with its boundaries, mark converter and
-              official papers.
-            </p>
-            <Link to="/courses/gcse" className="btn btn-primary btn-sm mt-4">
-              Browse GCSE
-            </Link>
-          </section>
-        )}
+                    <span className="text-xl font-extrabold tracking-tight">{board}</span>
+                  </span>
+                  <span className="block text-sm text-muted-foreground">
+                    {subjects.length} GCSE subjects
+                    {documents > 0
+                      ? ` · ${documents.toLocaleString("en-GB")} official papers`
+                      : " · boundaries and mark converter"}
+                  </span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                    Browse {board} subjects
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
 
         {courses.length > 0 && (
           <section>
-            <h2 className="section-title">{qualification} revision notes</h2>
+            <h2 className="section-title">GCSE revision notes</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Curated notes and paper sets stored in the revision library.
             </p>
@@ -201,6 +189,13 @@ export function BoardSubjects({ board }: { board: string }) {
       </section>
 
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        {board === "Edexcel" ? (
+          <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+            <strong>Official Edexcel paper links are still being added.</strong> Every subject below
+            has verified boundaries and the mark converter; we have not linked papers we cannot
+            verify.
+          </div>
+        ) : null}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="section-title">All {board} subjects</h2>
           <div className="relative w-full sm:w-72">

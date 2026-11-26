@@ -4,8 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { BarChart3, ChevronDown, LogOut, ShieldCheck, UserRound } from "lucide-react";
 
 import { useSession } from "@/hooks/useSession";
-import { isAdmin as isAdminFn } from "@/lib/pages.functions";
-import { supabase } from "@/integrations/supabase/client";
+import { isAdmin as isAdminFn } from "@/lib/is-admin.functions";
 
 export function UserMenu() {
   const session = useSession();
@@ -74,6 +73,7 @@ export function UserMenu() {
 
   const signOut = async () => {
     setOpen(false);
+    const { supabase } = await import("@/integrations/supabase/client");
     await supabase.auth.signOut();
     router.navigate({ to: "/auth", replace: true });
   };

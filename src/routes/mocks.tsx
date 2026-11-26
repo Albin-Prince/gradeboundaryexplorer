@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DATA, gradeForMark } from "@/lib/grade-utils";
+import { useSession } from "@/hooks/useSession";
 import {
   listPinned,
   addPinned,
@@ -23,8 +24,17 @@ import {
 } from "recharts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-export const Route = createFileRoute("/_authenticated/mocks")({
-  head: () => ({ meta: [{ title: "My mocks — Grade Explorer" }] }),
+export const Route = createFileRoute("/mocks")({
+  head: () => ({
+    meta: [
+      { title: "My mocks — track every mock | Grade Explorer" },
+      {
+        name: "description",
+        content:
+          "Record each mock, see the grade it would have earned against real boundaries, and track the trend across the year. Free account required to save results.",
+      },
+    ],
+  }),
   component: MocksPage,
 });
 
@@ -40,6 +50,108 @@ const COLOR_PALETTE = [
 ];
 
 function MocksPage() {
+  const session = useSession();
+  if (!session) return <SignedOutMocks />;
+  return <MocksTracker />;
+}
+
+const SAMPLE_MARKS = [142, 166, 192];
+
+function SignedOutMocks() {
+  const maths = DATA.GCSE?.AQA?.Mathematics;
+  const years = maths ? Object.keys(maths.years.Higher ?? {}).sort() : [];
+  const latestYear = years[years.length - 1] ?? "2026";
+  const boundaries = (maths?.years.Higher?.[latestYear] ?? {}) as Record<string, number | null>;
+  const maxMark = maths?.max_mark.Higher ?? 240;
+
+  return (
+    <div className="pb-24">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          Your progress
+        </p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+          Track every mock in one place
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          Record a mock, see the grade it would have earned against real boundaries, and watch the
+          trend line. Here is a sample before you create an account.
+        </p>
+      </div>
+      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 className="text-lg font-semibold">AQA GCSE Mathematics · Higher</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Sample mocks · {latestYear} series · out of {maxMark}
+              </p>
+            </div>
+            <span className="rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold">
+              Sample dashboard
+            </span>
+          </div>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr>
+                  <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left font-medium text-[var(--text-muted)]">
+                    Mock
+                  </th>
+                  <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left font-medium text-[var(--text-muted)]">
+                    Mark
+                  </th>
+                  <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left font-medium text-[var(--text-muted)]">
+                    Grade
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {SAMPLE_MARKS.map((sample, index) => (
+                  <tr key={sample}>
+                    <td className="border-b border-[var(--border)] p-3">Mock {index + 1}</td>
+                    <td className="border-b border-[var(--border)] p-3 font-semibold tabular-nums">
+                      {sample} / {maxMark}
+                    </td>
+                    <td className="border-b border-[var(--border)] p-3">
+                      <span className="inline-grid h-8 w-8 place-items-center rounded-md bg-primary text-sm font-extrabold text-primary-foreground">
+                        {gradeForMark(sample, boundaries, "GCSE")}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            The live tracker keeps every subject you pin, stores each result, and charts the trend
+            across the year.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link
+              to="/auth"
+              className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
+              Sign in to save your mocks
+            </Link>
+            <Link
+              to="/predictor"
+              className="inline-flex items-center justify-center rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold"
+            >
+              Calculate a grade first
+            </Link>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            An account is only needed to save mocks to your profile. Boundaries and the calculator
+            are free without one.
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}
+
+function MocksTracker() {
   const qc = useQueryClient();
   const pinnedFn = useServerFn(listPinned);
   const mocksFn = useServerFn(listMocks);

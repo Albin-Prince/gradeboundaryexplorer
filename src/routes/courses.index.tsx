@@ -3,15 +3,21 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 
+import { ALEVEL_BOARDS } from "@/lib/a-level-papers";
 import { listCoursesPublic } from "@/lib/courses.functions";
 
 const SITE = "https://gradeboundaryexplorer.com";
+const A_LEVEL_SUBJECTS = ALEVEL_BOARDS.reduce((total, board) => total + board.subjects.length, 0);
+const A_LEVEL_DOCUMENTS = ALEVEL_BOARDS.reduce(
+  (total, board) => total + board.subjects.reduce((sum, subject) => sum + subject.count, 0),
+  0,
+);
 
 export const Route = createFileRoute("/courses/")({
   head: () => {
-    const title = "Past papers and notes — GCSE and A-Level revision library | Grade Explorer";
+    const title = "Past papers and revision notes — GCSE and A-Level | Grade Explorer";
     const description =
-      "Official GCSE past papers, mark schemes and examiner reports across AQA, Edexcel and OCR, plus grade boundaries, mark converters and revision notes.";
+      "Official GCSE and A-Level past papers, mark schemes and examiner reports across AQA, Edexcel and OCR, plus grade boundaries, mark converters and revision notes.";
     const url = `${SITE}/courses`;
     return {
       meta: [
@@ -35,7 +41,7 @@ function CoursesIndex() {
     queryFn: () => listCourses(),
     retry: false,
   });
-  const courses: any[] = Array.isArray(query.data) ? query.data : [];
+  const courses = Array.isArray(query.data) ? query.data : [];
 
   return (
     <div>
@@ -54,8 +60,8 @@ function CoursesIndex() {
             Past papers and notes
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Every subject and board in one place, with official past papers, mark schemes, grade
-            boundaries and the revision notes we have written.
+            GCSE and A-Level subjects across AQA, Edexcel and OCR, with official past papers, mark
+            schemes, grade boundaries and the revision notes we have written.
           </p>
         </div>
       </section>
@@ -93,7 +99,8 @@ function CoursesIndex() {
               <span className="min-w-0 flex-1">
                 <span className="block text-lg font-bold">A-Level</span>
                 <span className="mt-1 block text-sm text-muted-foreground">
-                  Revision notes and past papers, added subject by subject
+                  {A_LEVEL_SUBJECTS} subjects · {A_LEVEL_DOCUMENTS.toLocaleString("en-GB")} official
+                  PDFs
                 </span>
               </span>
               <ArrowRight

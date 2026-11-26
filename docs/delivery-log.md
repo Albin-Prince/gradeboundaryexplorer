@@ -665,3 +665,31 @@ Also in this change:
 
 **Verified.** On the fixed build, entering 150/240 for AQA GCSE Maths Higher renders
 150 / 240 -> grade by series with nine bars and the page stays responsive.
+
+## 2026-11-26 - A-Level past papers for every subject
+
+**What changed.** The A-Level library is live at /courses/a-level, one page per board
+and per subject, with direct links to the official question paper, mark scheme and
+examiner report for each series. It covers AQA, Edexcel and OCR: 118 subject pages and
+7,675 publicly accessible PDFs. Links open the board's own document; we do not copy or
+rehost the files.
+
+- AQA: 37 subjects, 1,953 documents, 224 series.
+- Edexcel: 47 subjects, 2,559 documents, 303 series. Pearson documents behind a
+  teacher sign-in (/secure/) are deliberately excluded so every link is public.
+- OCR: 34 subjects, 3,163 documents, 220 series.
+
+Every subject has a build-time static page with its H1, breadcrumb, series tables and
+schema.org breadcrumbs, so the content and metadata are present before the client app
+mounts. Series are newest first and each row links QP, MS and ER separately; a missing
+document shows a dash instead of a substitute link.
+
+Adding the pages exposed a deploy problem: Nitro emitted one `_routes.json` rule per
+asset, and the list crossed Cloudflare Pages' 100-rule limit, so `wrangler pages dev`
+rejected the build. The emitter now collapses the list to 17 patterns (`/assets/*`,
+`/data/*`, the static course trees and the existing singles).
+
+**Verified.** All 118 data routes return JSON; a random sample of 120 official PDFs
+returned 200/206. `npm run build` emitted 453 static pages; `node scripts/check-build.mjs`
+passed with 453 sitemap URLs. The AQA board page, Edexcel Mathematics page and A-Level
+hub were checked at desktop and 390px width.

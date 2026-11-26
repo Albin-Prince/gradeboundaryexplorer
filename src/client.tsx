@@ -19,6 +19,13 @@ const container = document.getElementById("root");
 document.documentElement.classList.remove("dark");
 document.documentElement.style.colorScheme = "light";
 
+// Static builds ship real content and metadata for crawlers and no-JS
+// visitors. Remove that layer before React mounts so the app head is the only
+// title/description on the page and the fallback cannot linger.
+for (const node of document.querySelectorAll("[data-static-head], [data-static-css]")) {
+  node.remove();
+}
+
 if (container) {
   const render = () => createRoot(container).render(<RouterProvider router={getRouter()} />);
 

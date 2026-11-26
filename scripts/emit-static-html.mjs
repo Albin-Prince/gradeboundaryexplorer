@@ -1,66 +1,91 @@
 /**
- * Emits the SPA document as a real file for every public route, so Cloudflare
- * Pages serves those pages from the CDN and the Worker never runs for them.
+ * Emits a real HTML document for every public route, so Cloudflare Pages
+ * serves those pages from the CDN and the Worker never runs for them.
  *
- * Runtime SSR would add CPU per request and use the same free quota, which is
- * why this build-time approach is preferred. Fails soft: a deploy without the
- * files still works (the Worker serves the document as before).
+ * The app is client-rendered, so the captured shell has no content. We add
+ * the page's title, description, canonical, structured data and a readable
+ * HTML fallback inside #root. React replaces it on mount. Fails soft: a
+ * deploy without the files still works because the Worker serves the shell.
  */
-import fs from "node:fs";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { buildStaticHtml } from './static-content.mjs';
 
-const dist = path.resolve(process.cwd(), "dist");
-const workerPath = path.join(dist, "_worker.js", "index.js");
+const dist = path.resolve(process.cwd(), 'dist');
+const workerPath = path.join(dist, '_worker.js', 'index.js');
 if (!fs.existsSync(workerPath)) {
-  console.warn("[static] no worker bundle; skipping static HTML");
+  console.warn('[static] no worker bundle; skipping static HTML');
   process.exit(0);
 }
 
-const pagesFile = path.join(dist, "pages.json");
+const pagesFile = path.join(dist, 'pages.json');
 let routes = [];
 try {
-  const pages = JSON.parse(fs.readFileSync(pagesFile, "utf8"));
+  const pages = JSON.parse(fs.readFileSync(pagesFile, 'utf8'));
   const urls = pages?.urls ?? pages?.pages ?? [];
   routes = urls
-    .map((entry) => (typeof entry === "string" ? entry : entry?.path ?? entry?.loc ?? ""))
-    .filter((value) => typeof value === "string" && value.startsWith("/"));
+    .map((entry) => (typeof entry === 'string' ? entry : entry?.path ?? entry?.loc ?? ''))
+    .filter((value) => typeof value === 'string' && value.startsWith('/'));
 } catch (error) {
-  console.warn(`[static] could not read ${pagesFile}: ${error.message}`);
+  console.warn('[static] could not read ' + pagesFile + ': ' + error.message);
 }
 if (routes.length === 0) {
-  console.warn("[static] no routes to emit");
+  console.warn('[static] no routes to emit');
   process.exit(0);
 }
 
 const { default: worker } = await import(pathToFileURL(workerPath).href);
 const ctx = { waitUntil() {}, context: { waitUntil() {} } };
-const shell = await worker.fetch(new Request("http://localhost/"), {}, ctx);
-const html = await shell.text();
-if (!html.includes("<div id=\"root\">")) {
-  console.warn("[static] captured document does not look like the app shell; skipping");
+const shell = await worker.fetch(new Request('http://localhost/'), {}, ctx);
+const shellHtml = await shell.text();
+if (!shellHtml.includes('<div id="root">')) {
+  console.warn('[static] captured document does not look like the app shell; skipping');
   process.exit(0);
 }
 
+const skip = new Set(['/auth', '/viewer', '/profile', '/admin']);
 let written = 0;
+let enriched = 0;
 for (const route of new Set(routes)) {
-  const clean = route.split("?")[0].replace(/\/$/, "");
-  const target = path.join(dist, clean, "index.html");
+  const clean = route.split('?')[0].replace(/\/$/, '');
+  if (skip.has(clean) || clean.startsWith('/admin/')) continue;
+  const built = buildStaticHtml(shellHtml, clean);
+  const html = built ? built.html : shellHtml;
+  if (built) enriched += 1;
+  const target = path.join(dist, clean, 'index.html');
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, html);
   written += 1;
 }
 
 // Keep the worker out of the way for pages that now exist as static files.
-const routesFile = path.join(dist, "_routes.json");
+const routesFile = path.join(dist, '_routes.json');
 if (fs.existsSync(routesFile)) {
-  const config = JSON.parse(fs.readFileSync(routesFile, "utf8"));
-  // Files written directly to dist/ (sitemap, page manifest) must not be
-  // swallowed by the Worker's catch-all route.
-  const extra = ["/", "/explorer", "/predictor", "/courses", "/gcse/*", "/sitemap.xml", "/pages.json"];
-  const exclude = new Set([...(config.exclude ?? []), ...extra]);
-  config.exclude = [...exclude];
+  const config = JSON.parse(fs.readFileSync(routesFile, 'utf8'));
+  // Cloudflare Pages allows at most 100 include/exclude rules. Nitro writes one
+  // rule per emitted asset, which goes over the limit once every subject has a
+  // page. Replace that list with the handful of patterns that describe it.
+  config.exclude = [
+    '/',
+    '/explorer',
+    '/predictor',
+    '/courses',
+    '/courses/gcse',
+    '/courses/gcse/*',
+    '/courses/a-level',
+    '/courses/a-level/*',
+    '/gcse/*',
+    '/mocks',
+    '/assets/*',
+    '/data/*',
+    '/sitemap.xml',
+    '/pages.json',
+    '/og-default.png',
+    '/favicon.svg',
+    '/robots.txt',
+  ];
   fs.writeFileSync(routesFile, JSON.stringify(config, null, 2));
 }
 
-console.log(`[static] wrote ${written} static pages and excluded them from the worker`);
+console.log('[static] wrote ' + written + ' pages (' + enriched + ' with per-page content and metadata)');

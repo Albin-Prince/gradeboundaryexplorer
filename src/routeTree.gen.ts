@@ -14,9 +14,9 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as MocksRouteImport } from './routes/mocks'
 import { Route as PredictorRouteImport } from './routes/predictor'
 import { Route as ViewerRouteImport } from './routes/viewer'
-import { Route as AuthenticatedMocksRouteImport } from './routes/_authenticated/mocks'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
@@ -30,10 +30,14 @@ import { Route as GcseIndexRouteImport } from './routes/gcse.index'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
 import { Route as CoursesSlugSectionRouteImport } from './routes/courses.$slug.$section'
+import { Route as CoursesALevelIndexRouteImport } from './routes/courses.a-level.index'
+import { Route as CoursesALevelBoardRouteImport } from './routes/courses.a-level.$board'
 import { Route as CoursesGcseIndexRouteImport } from './routes/courses.gcse.index'
 import { Route as CoursesGcseBoardRouteImport } from './routes/courses.gcse.$board'
 import { Route as GcseBoardIndexRouteImport } from './routes/gcse.$board.index'
 import { Route as GcseBoardSubjectRouteImport } from './routes/gcse.$board.$subject'
+import { Route as CoursesALevelBoardIndexRouteImport } from './routes/courses.a-level.$board.index'
+import { Route as CoursesALevelBoardSubjectRouteImport } from './routes/courses.a-level.$board.$subject'
 import { Route as GcseBoardSubjectCalculatorRouteImport } from './routes/gcse.$board.$subject_.calculator'
 
 const IndexRoute = IndexRouteImport.update({
@@ -60,6 +64,11 @@ const ExplorerRoute = ExplorerRouteImport.update({
   path: '/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MocksRoute = MocksRouteImport.update({
+  id: '/mocks',
+  path: '/mocks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PredictorRoute = PredictorRouteImport.update({
   id: '/predictor',
   path: '/predictor',
@@ -69,11 +78,6 @@ const ViewerRoute = ViewerRouteImport.update({
   id: '/viewer',
   path: '/viewer',
   getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedMocksRoute = AuthenticatedMocksRouteImport.update({
-  id: '/mocks',
-  path: '/mocks',
-  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   id: '/profile',
@@ -140,6 +144,16 @@ const CoursesSlugSectionRoute = CoursesSlugSectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => CoursesSlugRoute,
 } as any)
+const CoursesALevelIndexRoute = CoursesALevelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CoursesALevelRoute,
+} as any)
+const CoursesALevelBoardRoute = CoursesALevelBoardRouteImport.update({
+  id: '/$board',
+  path: '/$board',
+  getParentRoute: () => CoursesALevelRoute,
+} as any)
 const CoursesGcseIndexRoute = CoursesGcseIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -160,6 +174,17 @@ const GcseBoardSubjectRoute = GcseBoardSubjectRouteImport.update({
   path: '/gcse/$board/$subject',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesALevelBoardIndexRoute = CoursesALevelBoardIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CoursesALevelBoardRoute,
+} as any)
+const CoursesALevelBoardSubjectRoute =
+  CoursesALevelBoardSubjectRouteImport.update({
+    id: '/$subject',
+    path: '/$subject',
+    getParentRoute: () => CoursesALevelBoardRoute,
+  } as any)
 const GcseBoardSubjectCalculatorRoute =
   GcseBoardSubjectCalculatorRouteImport.update({
     id: '/gcse/$board/$subject_/calculator',
@@ -172,40 +197,43 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
   '/explorer': typeof ExplorerRoute
+  '/mocks': typeof MocksRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
-  '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
-  '/courses/a-level': typeof CoursesALevelRoute
+  '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
+  '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
   '/gcse/$board/': typeof GcseBoardIndexRoute
+  '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/a-level/$board/': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/explorer': typeof ExplorerRoute
+  '/mocks': typeof MocksRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
-  '/mocks': typeof AuthenticatedMocksRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
-  '/courses/a-level': typeof CoursesALevelRoute
   '/p/$slug': typeof PSlugRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
@@ -214,9 +242,12 @@ export interface FileRoutesByTo {
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug': typeof CoursesSlugIndexRoute
+  '/courses/a-level': typeof CoursesALevelIndexRoute
   '/courses/gcse': typeof CoursesGcseIndexRoute
   '/gcse/$board': typeof GcseBoardIndexRoute
+  '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/a-level/$board': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -225,27 +256,31 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/courses': typeof CoursesRouteWithChildren
   '/explorer': typeof ExplorerRoute
+  '/mocks': typeof MocksRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
-  '/_authenticated/mocks': typeof AuthenticatedMocksRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
-  '/courses/a-level': typeof CoursesALevelRoute
+  '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
+  '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
   '/gcse/$board/': typeof GcseBoardIndexRoute
+  '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject_/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/a-level/$board/': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -254,9 +289,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/courses'
     | '/explorer'
+    | '/mocks'
     | '/predictor'
     | '/viewer'
-    | '/mocks'
     | '/profile'
     | '/admin/analytics'
     | '/admin/courses'
@@ -269,25 +304,28 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/gcse/'
     | '/courses/$slug/$section'
+    | '/courses/a-level/$board'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
     | '/courses/$slug/'
+    | '/courses/a-level/'
     | '/courses/gcse/'
     | '/gcse/$board/'
+    | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject/calculator'
+    | '/courses/a-level/$board/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/explorer'
+    | '/mocks'
     | '/predictor'
     | '/viewer'
-    | '/mocks'
     | '/profile'
     | '/admin/analytics'
     | '/admin/courses'
     | '/admin/footer'
-    | '/courses/a-level'
     | '/p/$slug'
     | '/admin'
     | '/courses'
@@ -296,9 +334,12 @@ export interface FileRouteTypes {
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
     | '/courses/$slug'
+    | '/courses/a-level'
     | '/courses/gcse'
     | '/gcse/$board'
+    | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject/calculator'
+    | '/courses/a-level/$board'
   id:
     | '__root__'
     | '/'
@@ -306,9 +347,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/courses'
     | '/explorer'
+    | '/mocks'
     | '/predictor'
     | '/viewer'
-    | '/_authenticated/mocks'
     | '/_authenticated/profile'
     | '/admin/analytics'
     | '/admin/courses'
@@ -321,12 +362,16 @@ export interface FileRouteTypes {
     | '/courses/'
     | '/gcse/'
     | '/courses/$slug/$section'
+    | '/courses/a-level/$board'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
     | '/courses/$slug/'
+    | '/courses/a-level/'
     | '/courses/gcse/'
     | '/gcse/$board/'
+    | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject_/calculator'
+    | '/courses/a-level/$board/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -335,6 +380,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CoursesRoute: typeof CoursesRouteWithChildren
   ExplorerRoute: typeof ExplorerRoute
+  MocksRoute: typeof MocksRoute
   PredictorRoute: typeof PredictorRoute
   ViewerRoute: typeof ViewerRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
@@ -385,6 +431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mocks': {
+      id: '/mocks'
+      path: '/mocks'
+      fullPath: '/mocks'
+      preLoaderRoute: typeof MocksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/predictor': {
       id: '/predictor'
       path: '/predictor'
@@ -398,13 +451,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/viewer'
       preLoaderRoute: typeof ViewerRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/mocks': {
-      id: '/_authenticated/mocks'
-      path: '/mocks'
-      fullPath: '/mocks'
-      preLoaderRoute: typeof AuthenticatedMocksRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/profile': {
       id: '/_authenticated/profile'
@@ -497,6 +543,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugSectionRouteImport
       parentRoute: typeof CoursesSlugRoute
     }
+    '/courses/a-level/': {
+      id: '/courses/a-level/'
+      path: '/'
+      fullPath: '/courses/a-level/'
+      preLoaderRoute: typeof CoursesALevelIndexRouteImport
+      parentRoute: typeof CoursesALevelRoute
+    }
+    '/courses/a-level/$board': {
+      id: '/courses/a-level/$board'
+      path: '/$board'
+      fullPath: '/courses/a-level/$board'
+      preLoaderRoute: typeof CoursesALevelBoardRouteImport
+      parentRoute: typeof CoursesALevelRoute
+    }
     '/courses/gcse/': {
       id: '/courses/gcse/'
       path: '/'
@@ -525,6 +585,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GcseBoardSubjectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses/a-level/$board/': {
+      id: '/courses/a-level/$board/'
+      path: '/'
+      fullPath: '/courses/a-level/$board/'
+      preLoaderRoute: typeof CoursesALevelBoardIndexRouteImport
+      parentRoute: typeof CoursesALevelBoardRoute
+    }
+    '/courses/a-level/$board/$subject': {
+      id: '/courses/a-level/$board/$subject'
+      path: '/$subject'
+      fullPath: '/courses/a-level/$board/$subject'
+      preLoaderRoute: typeof CoursesALevelBoardSubjectRouteImport
+      parentRoute: typeof CoursesALevelBoardRoute
+    }
     '/gcse/$board/$subject_/calculator': {
       id: '/gcse/$board/$subject_/calculator'
       path: '/gcse/$board/$subject/calculator'
@@ -536,12 +610,10 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedMocksRoute: typeof AuthenticatedMocksRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedMocksRoute: AuthenticatedMocksRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
 }
 
@@ -562,6 +634,33 @@ const CoursesSlugRouteWithChildren = CoursesSlugRoute._addFileChildren(
   CoursesSlugRouteChildren,
 )
 
+interface CoursesALevelBoardRouteChildren {
+  CoursesALevelBoardSubjectRoute: typeof CoursesALevelBoardSubjectRoute
+  CoursesALevelBoardIndexRoute: typeof CoursesALevelBoardIndexRoute
+}
+
+const CoursesALevelBoardRouteChildren: CoursesALevelBoardRouteChildren = {
+  CoursesALevelBoardSubjectRoute: CoursesALevelBoardSubjectRoute,
+  CoursesALevelBoardIndexRoute: CoursesALevelBoardIndexRoute,
+}
+
+const CoursesALevelBoardRouteWithChildren =
+  CoursesALevelBoardRoute._addFileChildren(CoursesALevelBoardRouteChildren)
+
+interface CoursesALevelRouteChildren {
+  CoursesALevelBoardRoute: typeof CoursesALevelBoardRouteWithChildren
+  CoursesALevelIndexRoute: typeof CoursesALevelIndexRoute
+}
+
+const CoursesALevelRouteChildren: CoursesALevelRouteChildren = {
+  CoursesALevelBoardRoute: CoursesALevelBoardRouteWithChildren,
+  CoursesALevelIndexRoute: CoursesALevelIndexRoute,
+}
+
+const CoursesALevelRouteWithChildren = CoursesALevelRoute._addFileChildren(
+  CoursesALevelRouteChildren,
+)
+
 interface CoursesGcseRouteChildren {
   CoursesGcseBoardRoute: typeof CoursesGcseBoardRoute
   CoursesGcseIndexRoute: typeof CoursesGcseIndexRoute
@@ -578,14 +677,14 @@ const CoursesGcseRouteWithChildren = CoursesGcseRoute._addFileChildren(
 
 interface CoursesRouteChildren {
   CoursesSlugRoute: typeof CoursesSlugRouteWithChildren
-  CoursesALevelRoute: typeof CoursesALevelRoute
+  CoursesALevelRoute: typeof CoursesALevelRouteWithChildren
   CoursesGcseRoute: typeof CoursesGcseRouteWithChildren
   CoursesIndexRoute: typeof CoursesIndexRoute
 }
 
 const CoursesRouteChildren: CoursesRouteChildren = {
   CoursesSlugRoute: CoursesSlugRouteWithChildren,
-  CoursesALevelRoute: CoursesALevelRoute,
+  CoursesALevelRoute: CoursesALevelRouteWithChildren,
   CoursesGcseRoute: CoursesGcseRouteWithChildren,
   CoursesIndexRoute: CoursesIndexRoute,
 }
@@ -599,6 +698,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CoursesRoute: CoursesRouteWithChildren,
   ExplorerRoute: ExplorerRoute,
+  MocksRoute: MocksRoute,
   PredictorRoute: PredictorRoute,
   ViewerRoute: ViewerRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,

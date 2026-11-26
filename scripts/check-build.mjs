@@ -2,8 +2,9 @@
  * Build smoke test: catches the failure mode where the deploy has no worker,
  * no client bundle, or an empty sitemap (the blank-page bug).
  *
- * HTML-level assertions are added once server rendering lands; see
- * docs/implementation-plan.md (Phase 0.2).
+ * The HTML assertions cover the static content layer: each public route needs
+ * a real title, description, canonical and visible content, not just the SPA
+ * shell. See scripts/static-content.mjs.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -23,7 +24,9 @@ function read(relative) {
 const worker = path.join(dist, "_worker.js", "index.js");
 if (!fs.existsSync(worker)) failures.push("missing worker bundle (dist/_worker.js/index.js)");
 
-const assets = fs.existsSync(path.join(dist, "assets")) ? fs.readdirSync(path.join(dist, "assets")) : [];
+const assets = fs.existsSync(path.join(dist, "assets"))
+  ? fs.readdirSync(path.join(dist, "assets"))
+  : [];
 const bundles = assets
   .filter((file) => file.startsWith("index-") && file.endsWith(".js"))
   .map((file) => ({ file, size: fs.statSync(path.join(dist, "assets", file)).size }))
@@ -34,32 +37,97 @@ else if (bundle.size < 100000) failures.push(`client bundle ${bundle.file} looks
 
 const routes = read("_routes.json");
 if (!routes.includes("/")) failures.push("_routes.json does not include the site root");
+const routeConfig = JSON.parse(routes);
+const routeRules = (routeConfig.include?.length ?? 0) + (routeConfig.exclude?.length ?? 0);
+if (routeRules > 100) failures.push(`_routes.json has ${routeRules} rules; Cloudflare allows 100`);
+if (!routeConfig.exclude?.includes("/assets/*"))
+  failures.push("_routes.json does not exclude built assets");
+if (!routeConfig.exclude?.includes("/data/*"))
+  failures.push("_routes.json does not exclude paper data");
 
 const shell = read("index.html");
 if (shell.length < 300) failures.push("static shell dist/index.html is missing or truncated");
 if (!shell.includes('<div id="root">')) failures.push("static shell does not mount the app");
+if (!shell.includes("<title data-static-head>")) failures.push("home page has no static title");
+if (!shell.includes('name="description"')) failures.push("home page has no meta description");
+if (!shell.includes('rel="canonical" href="https://gradeboundaryexplorer.com/"')) {
+  failures.push("home page has no canonical URL");
+}
+if (
+  !shell.includes('property="og:image" content="https://gradeboundaryexplorer.com/og-default.png"')
+) {
+  failures.push("home page has no default social image");
+}
+if (!shell.includes("data-static-css")) failures.push("home page has no readable fallback styling");
 
 const hubShell = read("gcse/aqa/mathematics/index.html");
 if (hubShell.length < 300) failures.push("AQA maths hub was not emitted as static HTML");
+if (!hubShell.includes("<h1>AQA GCSE Mathematics grade boundaries</h1>")) {
+  failures.push("AQA maths hub has no visible H1");
+}
+if (
+  !hubShell.includes(
+    'rel="canonical" href="https://gradeboundaryexplorer.com/gcse/aqa/mathematics"',
+  )
+) {
+  failures.push("AQA maths hub has the wrong canonical URL");
+}
+if (!hubShell.includes("application/ld+json"))
+  failures.push("AQA maths hub has no structured data");
+if (!hubShell.includes("Boundaries by year")) failures.push("AQA maths hub has no boundary table");
+if (!hubShell.includes("Checked 26 November 2026"))
+  failures.push("AQA maths hub has no data check date");
+if (!hubShell.includes("Report an error")) failures.push("AQA maths hub has no error report link");
 
 const boardIndex = read("gcse/aqa/index.html");
 if (boardIndex.length < 300) failures.push("AQA board index was not emitted as static HTML");
+if (!boardIndex.includes("<h1>AQA GCSE grade boundaries</h1>")) {
+  failures.push("AQA board index has no visible H1");
+}
 const gcseIndex = read("gcse/index.html");
 if (gcseIndex.length < 300) failures.push("GCSE board index was not emitted as static HTML");
+if (!gcseIndex.includes("<h1>GCSE grade boundaries</h1>")) {
+  failures.push("GCSE board index has no visible H1");
+}
+
+const aLevel = read("courses/a-level/index.html");
+if (!aLevel.includes("<h1>A-Level past papers</h1>"))
+  failures.push("A-Level hub has no visible H1");
+if (!aLevel.includes('href="/courses/a-level/aqa"')) failures.push("A-Level hub has no board link");
+const aLevelBoard = read("courses/a-level/aqa/index.html");
+if (!aLevelBoard.includes("<h1>AQA A-Level past papers</h1>"))
+  failures.push("AQA A-Level board page has no visible H1");
+const aLevelSubject = read("courses/a-level/edexcel/mathematics/index.html");
+if (!aLevelSubject.includes("<h1>Mathematics A-Level past papers</h1>"))
+  failures.push("Edexcel maths A-Level page has no visible H1");
+if (!aLevelSubject.includes("9MA0_01_que"))
+  failures.push("Edexcel maths A-Level page has no official paper links");
+const calculator = read("predictor/index.html");
+if (!calculator.includes("<h1>Grade calculator</h1>"))
+  failures.push("calculator page has no visible H1");
+const mocks = read("mocks/index.html");
+if (!mocks.includes("Sample mocks")) failures.push("mocks page has no sample dashboard");
+if (!fs.existsSync(path.join(dist, "og-default.png")))
+  failures.push("missing default social image dist/og-default.png");
 
 const staticPages = fs
   .readdirSync(dist, { recursive: true })
   .filter((entry) => String(entry).endsWith("index.html")).length;
-if (staticPages < 150) failures.push(`only ${staticPages} static pages were emitted`);
-if (!routes.includes('"/gcse/*"')) failures.push("_routes.json does not exclude /gcse/* from the worker");
+if (staticPages < 400) failures.push(`only ${staticPages} static pages were emitted`);
+if (!routes.includes('"/gcse/*"'))
+  failures.push("_routes.json does not exclude /gcse/* from the worker");
 
 const robots = read("robots.txt");
 if (!robots.includes("Sitemap:")) failures.push("robots.txt does not point at the sitemap");
 
 const sitemap = read("sitemap.xml");
 const urls = (sitemap.match(/<loc>/g) ?? []).length;
-if (urls < 150) failures.push(`sitemap has only ${urls} URLs`);
-if (!sitemap.includes("/gcse/aqa/mathematics<")) failures.push("sitemap is missing the AQA maths hub");
+if (urls < 400) failures.push(`sitemap has only ${urls} URLs`);
+if (!sitemap.includes("/courses/a-level/edexcel/mathematics<")) {
+  failures.push("sitemap is missing an A-Level subject page");
+}
+if (!sitemap.includes("/gcse/aqa/mathematics<"))
+  failures.push("sitemap is missing the AQA maths hub");
 if (!sitemap.includes("/gcse/aqa<")) failures.push("sitemap is missing the AQA board index");
 if (!sitemap.includes("/gcse<")) failures.push("sitemap is missing the GCSE board index");
 

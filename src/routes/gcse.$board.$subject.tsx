@@ -21,6 +21,16 @@ import {
 /** How many routes the picker lists before the "all routes" group. */
 const COMMON_ROUTES = 10;
 
+const DATA_CHECKED = "26 November 2026";
+const REPORT_EMAIL = "albinprinceashok@gmail.com";
+
+const BOARD_SOURCES: Record<string, string> = {
+  AQA: "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries",
+  Edexcel:
+    "https://qualifications.pearson.com/en/support/support-topics/results-certification/grade-boundaries.html",
+  OCR: "https://www.ocr.org.uk/administration/grade-boundaries/",
+};
+
 export const Route = createFileRoute("/gcse/$board/$subject")({
   validateSearch: (search: Record<string, unknown>) => ({
     tier: typeof search.tier === "string" ? search.tier : undefined,
@@ -72,6 +82,10 @@ function SubjectHubPage() {
   const successors = selectedOption ? [] : successorSubjects(board, subject);
   const gaps = seriesGaps(board, subject, data);
   const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+  const sourceUrl = BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
+  const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
+    `Boundary correction: ${board} GCSE ${subject} (${tier})`,
+  )}`;
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
@@ -227,7 +241,22 @@ function SubjectHubPage() {
                   Boundaries by year
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Source: {board} · {tier} tier · verified data
+                  Source:{" "}
+                  <a
+                    href={sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    {board} official grade boundaries ↗
+                  </a>{" "}
+                  · Checked {DATA_CHECKED} ·{" "}
+                  <a
+                    href={reportHref}
+                    className="font-medium text-foreground underline underline-offset-2"
+                  >
+                    Report an error
+                  </a>
                 </p>
               </div>
               <Link
@@ -275,7 +304,11 @@ function SubjectHubPage() {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 Grade Explorer is independent and is not endorsed by {board}. Boundaries are facts
                 with a source; if you find a discrepancy, the official {board} document is the
-                authority.
+                authority. Spotted a wrong number?{" "}
+                <a href={reportHref} className="font-semibold text-foreground underline">
+                  Report it for this subject
+                </a>
+                .
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link

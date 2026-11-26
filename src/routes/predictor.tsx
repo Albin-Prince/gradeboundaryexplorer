@@ -36,11 +36,12 @@ type Row = {
 };
 
 function Predictor() {
-  const [qual, setQual] = useState("");
-  const [board, setBoard] = useState("");
-  const [subject, setSubject] = useState("");
-  const [tier, setTier] = useState("");
-  const [mark, setMark] = useState<number | "">("");
+  const [qual, setQual] = useState("GCSE");
+  const [board, setBoard] = useState("AQA");
+  const [subject, setSubject] = useState("Mathematics");
+  const [tier, setTier] = useState("Higher");
+  const [mark, setMark] = useState<number | "">(142);
+  const [isExample, setIsExample] = useState(true);
 
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
@@ -116,6 +117,28 @@ function Predictor() {
       </section>
 
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        {isExample ? (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
+            <span>
+              <strong>Example loaded:</strong> AQA GCSE Mathematics · Higher · 142/240 → grade 6 in
+              2026.
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setQual("");
+                setBoard("");
+                setSubject("");
+                setTier("");
+                setMark("");
+                setIsExample(false);
+              }}
+              className="font-semibold text-foreground underline underline-offset-2"
+            >
+              Clear example
+            </button>
+          </div>
+        ) : null}
         <div className="card-panel p-5 sm:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <Sel
@@ -126,6 +149,7 @@ function Predictor() {
                 setBoard("");
                 setSubject("");
                 setTier("");
+                setIsExample(false);
               }}
               options={quals}
             />
@@ -136,6 +160,7 @@ function Predictor() {
                 setBoard(v);
                 setSubject("");
                 setTier("");
+                setIsExample(false);
               }}
               options={boards}
               disabled={!qual}
@@ -146,6 +171,7 @@ function Predictor() {
               onChange={(v) => {
                 setSubject(v);
                 setTier("");
+                setIsExample(false);
               }}
               options={subjects}
               disabled={!board}
@@ -153,7 +179,10 @@ function Predictor() {
             <Sel
               label="Tier"
               value={tier}
-              onChange={setTier}
+              onChange={(v) => {
+                setTier(v);
+                setIsExample(false);
+              }}
               options={tiers}
               disabled={!subjData || tiers.length <= 1}
             />
@@ -166,7 +195,10 @@ function Predictor() {
                 min={0}
                 max={maxMark || 999}
                 value={mark}
-                onChange={(e) => setMark(e.target.value === "" ? "" : Number(e.target.value))}
+                onChange={(e) => {
+                  setMark(e.target.value === "" ? "" : Number(e.target.value));
+                  setIsExample(false);
+                }}
                 placeholder={maxMark ? `/ ${maxMark}` : "—"}
                 className="w-full rounded-xl border border-input bg-background px-3 py-2.5 text-sm font-semibold tabular-nums outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
               />

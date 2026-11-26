@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   DATA,
   GRADE_COLORS,
@@ -9,11 +9,20 @@ import {
   predict,
 } from "@/lib/grade-utils";
 import GCSE_META from "@/data/gcse-meta.json";
+import { boardSlug, subjectSlug } from "@/lib/subjects";
 
 const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
 
-const SOURCE_NOTE =
-  "GCSE boundaries are imported from official AQA, Edexcel and OCR PDFs (June series). A-Level data is older and limited to the series listed.";
+const DATA_CHECKED = "26 November 2026";
+
+const BOARD_SOURCES: Record<string, string> = {
+  AQA: "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries",
+  Edexcel:
+    "https://qualifications.pearson.com/en/support/support-topics/results-certification/grade-boundaries.html",
+  OCR: "https://www.ocr.org.uk/administration/grade-boundaries/",
+};
+
+const REPORT_EMAIL = "albinprinceashok@gmail.com";
 
 export const Route = createFileRoute("/explorer")({
   head: () => ({
@@ -30,11 +39,12 @@ export const Route = createFileRoute("/explorer")({
 });
 
 function ExplorerPage() {
-  const [qual, setQual] = useState("");
-  const [board, setBoard] = useState("");
-  const [subject, setSubject] = useState("");
-  const [tier, setTier] = useState("");
+  const [qual, setQual] = useState("GCSE");
+  const [board, setBoard] = useState("AQA");
+  const [subject, setSubject] = useState("Mathematics");
+  const [tier, setTier] = useState("Higher");
   const [showPct, setShowPct] = useState(false);
+  const [isExample, setIsExample] = useState(true);
 
   const quals = Object.keys(DATA);
   const boards = qual && DATA[qual] ? Object.keys(DATA[qual]).sort() : [];
@@ -43,18 +53,36 @@ function ExplorerPage() {
   const subjData = qual && board && subject ? (DATA[qual]?.[board]?.[subject] ?? null) : null;
   const tiers = subjData ? subjData.tiers : [];
 
-  useEffect(() => {
+  const chooseQual = (value: string) => {
+    setQual(value);
     setBoard("");
     setSubject("");
     setTier("");
-  }, [qual]);
-  useEffect(() => {
+    setIsExample(false);
+  };
+
+  const chooseBoard = (value: string) => {
+    setBoard(value);
     setSubject("");
     setTier("");
-  }, [board]);
-  useEffect(() => {
-    setTier(subjData && subjData.tiers.length === 1 ? subjData.tiers[0] : "");
-  }, [subject, subjData]);
+    setIsExample(false);
+  };
+
+  const chooseSubject = (value: string) => {
+    setSubject(value);
+    const next = DATA[qual]?.[board]?.[value];
+    const nextTiers = next?.tiers ?? [];
+    setTier(nextTiers.includes("Higher") ? "Higher" : (nextTiers[0] ?? ""));
+    setIsExample(false);
+  };
+
+  const clearExample = () => {
+    setQual("");
+    setBoard("");
+    setSubject("");
+    setTier("");
+    setIsExample(false);
+  };
 
   const showing = Boolean(subjData && tier && subjData.years[tier]);
   const gradeOrder = qual ? gradesFor(qual) : [];
@@ -79,6 +107,10 @@ function ExplorerPage() {
     : 0;
   const isCombinedScience = subject.includes("Combined Science");
   const variesByOption = OPTION_AGGREGATES.has(`${board}::${subject}`);
+  const sourceUrl = BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
+  const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
+    `Boundary correction: ${board} ${qual} ${subject}`,
+  )}`;
 
   const fmt = (value: number | null | undefined) => {
     if (value == null) return "—";
@@ -104,16 +136,24 @@ function ExplorerPage() {
       <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
         <section className="card-panel relative z-10 -mt-6 mb-6 grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-5">
           <Field label="Qualification">
-            <Select value={qual} onChange={setQual} options={quals} />
+            <Select value={qual} onChange={chooseQual} options={quals} />
           </Field>
           <Field label="Exam Board">
-            <Select value={board} onChange={setBoard} options={boards} disabled={!qual} />
+            <Select value={board} onChange={chooseBoard} options={boards} disabled={!qual} />
           </Field>
           <Field label="Subject">
-            <Select value={subject} onChange={setSubject} options={subjects} disabled={!board} />
+            <Select value={subject} onChange={chooseSubject} options={subjects} disabled={!board} />
           </Field>
           <Field label="Tier">
-            <Select value={tier} onChange={setTier} options={tiers} disabled={!subject} />
+            <Select
+              value={tier}
+              onChange={(value) => {
+                setTier(value);
+                setIsExample(false);
+              }}
+              options={tiers}
+              disabled={!subject}
+            />
           </Field>
           <label className="col-span-full mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
             <input
@@ -125,8 +165,44 @@ function ExplorerPage() {
           </label>
         </section>
 
+        {isExample && (
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm">
+            <span>
+              <strong>Example loaded:</strong> AQA GCSE Mathematics · Higher · latest series.
+            </span>
+            <button
+              type="button"
+              onClick={clearExample}
+              className="font-semibold text-foreground underline underline-offset-2"
+            >
+              Clear example
+            </button>
+          </div>
+        )}
+
         <div className="mb-4 rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm text-[var(--text-muted)]">
-          {SOURCE_NOTE}
+          GCSE boundaries are imported from official AQA, Edexcel and OCR documents (June series)
+          and checked {DATA_CHECKED}.{" "}
+          <a
+            href={sourceUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-foreground underline underline-offset-2"
+          >
+            Open the {board || "board"} source ↗
+          </a>
+          {board && subject ? (
+            <>
+              {" "}
+              ·{" "}
+              <a
+                href={reportHref}
+                className="font-medium text-foreground underline underline-offset-2"
+              >
+                Report an error
+              </a>
+            </>
+          ) : null}
         </div>
 
         {!showing ? (
@@ -155,6 +231,18 @@ function ExplorerPage() {
                 ({board} {tier})
               </span>
             </h2>
+            {qual === "GCSE" && board && subject ? (
+              <p className="mb-2 text-sm">
+                <Link
+                  to="/gcse/$board/$subject"
+                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                  search={{ tier: undefined, option: undefined }}
+                  className="font-medium text-foreground underline underline-offset-2"
+                >
+                  Open the full subject page
+                </Link>
+              </p>
+            ) : null}
             <p className="mb-4 text-sm text-[var(--text-muted)]">
               {gradeSeries} series available · max mark {maxMark} · grades 9–1
             </p>
@@ -174,8 +262,13 @@ function ExplorerPage() {
             )}
             {qual === "A-Level" && (
               <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                A-Level has not been rebuilt from official PDFs yet: AQA covers 2019 and 2022–2025,
-                while Edexcel and OCR only have 2019. No A-Level 2026 series is included.
+                <strong>A-Level grade boundaries are still being expanded.</strong> AQA covers 2019
+                and 2022–2025; Edexcel and OCR currently have 2019. Official A-Level past papers for
+                all three boards are in the{" "}
+                <Link to="/courses/a-level" className="font-semibold underline">
+                  paper library
+                </Link>
+                .
               </div>
             )}
 
