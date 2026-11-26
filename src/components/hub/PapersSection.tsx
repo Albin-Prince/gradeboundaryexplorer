@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, FileText } from "lucide-react";
 
-import { countDocuments, type PaperEntry, type SubjectPapers } from "@/lib/papers";
+import { countDocuments, loadPapers, type PaperEntry, type SubjectPapers } from "@/lib/papers";
 
 const DOCS = [
   { key: "qp", label: "Question paper", short: "QP" },
@@ -15,18 +15,32 @@ const FIRST_VISIBLE = 4;
 export function PapersSection({
   board,
   subject,
-  data,
   backPath,
 }: {
   board: string;
   subject: string;
-  data: SubjectPapers;
   backPath: string;
 }) {
-  const [open, setOpen] = useState<string[]>(() => (data.papers[0] ? [data.papers[0].id] : []));
+  const [data, setData] = useState<SubjectPapers | null>(null);
+  const [open, setOpen] = useState<string[]>([]);
   const [visible, setVisible] = useState(FIRST_VISIBLE);
 
+  useEffect(() => {
+    let alive = true;
+    loadPapers(board, subject).then((papers) => {
+      if (!alive || !papers) return;
+      setData(papers);
+      setOpen(papers.papers[0] ? [papers.papers[0].id] : []);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [board, subject]);
+
+  if (!data) return null;
+
   const total = countDocuments(data);
+  if (total === 0) return null;
   const series = data.papers.slice(0, visible);
 
   function toggle(id: string) {
@@ -57,12 +71,7 @@ export function PapersSection({
         </a>
       </div>
 
-      {total === 0 ? (
-        <p className="card-panel mt-4 p-5 text-sm text-muted-foreground">
-          {board} has not published papers for this specification yet.
-        </p>
-      ) : (
-        <div className="mt-4 space-y-3">
+      <div className="mt-4 space-y-3">
           {series.map((row, index) => {
             const expanded = open.includes(row.id);
             return (
@@ -131,8 +140,7 @@ export function PapersSection({
               Show all {data.papers.length} series
             </button>
           )}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const RAW = path.join(process.cwd(), "scripts", ".cache", "aqa-papers-raw.json");
-const OUT = path.join(process.cwd(), "src", "data", "papers.json");
+const OUT = path.join(process.cwd(), "scripts", ".cache", "aqa-papers.json");
 
 // AQA four-digit specification code -> our GCSE subject name.
 const SUBJECTS = {
