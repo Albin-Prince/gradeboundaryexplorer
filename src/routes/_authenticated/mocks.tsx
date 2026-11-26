@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -72,23 +72,17 @@ function MocksPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
-      <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
-        <div className="flex items-center gap-4">
-          <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">
-            ← Explorer
-          </Link>
-          <h1 className="text-xl font-bold">My Mocks</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link to="/predictor" className="text-sm text-blue-500 hover:underline">
-            Predictor
-          </Link>
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-6xl space-y-8 p-6">
+    <div className="pb-24">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-10 sm:px-6">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+          Your progress
+        </p>
+        <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">My mocks</h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          Record a mock and see the grade it would have earned against real grade boundaries.
+        </p>
+      </div>
+      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
           <h2 className="mb-3 text-lg font-semibold">Pin a subject</h2>
           <div className="grid gap-3 md:grid-cols-5">

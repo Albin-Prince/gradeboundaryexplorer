@@ -3,6 +3,28 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-28 — One top bar, rebuilt as a study tool
+
+**Shipped**
+
+  - About Us, The Team, Report a Bug and the Terms gate used to draw their own second nav under the
+    site header: a small "Grade Explorer", a row of policy links and a second theme switch. That bar
+    is gone; those pages now use the real header, and the browser tab takes the page's own name.
+  - The top bar is rebuilt around one wordmark, quiet text links and a single blue underline under
+    the current section instead of floating pills. The right side is calmer: theme, `Sign in` and
+    one blue `Sign up`.
+  - `Sign up` opens the auth page already in create-account mode (`/auth?mode=signup`), so the
+    button lands on the right form. The account menu now shows the student's display name rather
+    than their email, with profile, mocks and sign out in one panel.
+  - On phones the menu lists every destination, marks the current one and adds a sign-in link when
+    signed out; it closes on navigation and on Escape. My Mocks loses its duplicate header for a
+    normal page heading.
+
+**Note**
+
+  - No URL or destination changed. The header renders before Supabase answers (signed-out actions
+    first, then the account chip), and the mobile menu follows the session once it loads.
+
 ## 2026-11-28 — The reader remembers the exact page you stopped on
 
 **Shipped**

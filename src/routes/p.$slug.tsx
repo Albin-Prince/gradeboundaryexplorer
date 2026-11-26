@@ -58,6 +58,16 @@ function PageView() {
   const page = useQuery({ queryKey: ["page", slug], queryFn: () => getFn({ data: { slug } }), retry: false });
   // Reuse the same navigation cache as the global sidebar/footer.
   const all = useQuery({ queryKey: ["pages-nav"], queryFn: () => listFn() });
+
+  const pageTitle = (page.data as any)?.title as string | undefined;
+  useEffect(() => {
+    if (!pageTitle) return;
+    const previous = document.title;
+    document.title = pageTitle + " — Grade Explorer";
+    return () => {
+      document.title = previous;
+    };
+  }, [pageTitle]);
   const isTermsPage = slug === "terms-and-privacy";
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -68,7 +78,12 @@ function PageView() {
   function handleScroll() { const el = contentRef.current; if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 5) setScrolledToBottom(true); }
   function handleAccept() { if (!scrolledToBottom || saving) return; setSaving(true); localStorage.setItem(TERMS_KEY, new Date().toISOString()); setAccepted(true); setSaving(false); }
 
-  if (page.isLoading) return <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">Loading...</div>;
+  if (page.isLoading)
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center text-sm text-muted-foreground">
+        Loading page…
+      </div>
+    );
 
   let p = page.data as any;
 
@@ -81,11 +96,15 @@ function PageView() {
 
   if (!p) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] text-[var(--text-main)]">
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">Page not found</h1>
-          <Link to="/" className="mt-3 inline-block text-blue-500 hover:underline">
-            ← Back to explorer
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">404</p>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">Page not found</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            This page may have moved or been removed.
+          </p>
+          <Link to="/" className="btn btn-primary mt-5">
+            Back to the explorer
           </Link>
         </div>
       </div>
@@ -94,13 +113,94 @@ function PageView() {
 
   const pageText = p.text;
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
-      <header className="border-b border-[var(--border)] bg-[var(--card-bg)]"><div className="mx-auto flex max-w-4xl items-center justify-between p-4"><div className="flex flex-wrap items-center gap-3 text-sm"><Link to="/" className="font-semibold">📊 Grade Explorer</Link>{(all.data || []).map((pg: any) => <Link key={pg.slug} to="/p/$slug" params={{ slug: pg.slug }} className="text-[var(--text-muted)] hover:text-[var(--text-main)]">{pg.title}</Link>)}</div><ThemeToggle /></div></header>
-      <main className="mx-auto max-w-4xl space-y-6 p-6"><h1 className="text-3xl font-bold">{p.title}</h1>
-        {isTermsPage && !accepted ? <><div ref={contentRef} onScroll={handleScroll} className="max-h-[55vh] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-6 whitespace-pre-wrap">{pageText}</div><div className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-5">{!scrolledToBottom ? <p className="mb-3 text-sm text-amber-500">↓ Scroll to the bottom of the terms to enable acceptance</p> : <p className="mb-3 text-sm text-[var(--text-muted)]">You've read the terms. Click below to accept and continue.</p>}<button onClick={handleAccept} disabled={!scrolledToBottom || saving} className="w-full rounded-md bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">{saving ? "Saving..." : "I have read and accept the Terms & Conditions"}</button></div></> : <>{pageText && <div className="whitespace-pre-wrap text-[var(--text-main)]">{pageText}</div>}{isTermsPage && accepted && <div className="rounded-lg border border-green-500 bg-green-50 p-4 text-center text-sm text-green-700 dark:bg-green-950 dark:text-green-300">✅ You have accepted the Terms & Conditions. <Link to="/mocks" className="font-semibold underline">Continue to the site →</Link></div>}</>}
-        {p.files?.some((f: any) => f.is_image) && <section className="grid gap-4 md:grid-cols-2">{p.files.filter((f: any) => f.is_image).map((f: any) => <img key={f.id} src={f.url} alt={f.name} className="w-full rounded-lg border border-[var(--border)]" />)}</section>}
-        {p.files?.some((f: any) => !f.is_image) && <section><h2 className="mb-2 text-lg font-semibold">Downloads</h2><ul className="space-y-2">{p.files.filter((f: any) => !f.is_image).map((f: any) => <li key={f.id}><a href={f.url} download={f.name} className="inline-flex items-center gap-2 rounded border border-[var(--border)] bg-[var(--card-bg)] px-4 py-2 text-blue-500 hover:bg-[var(--card-alt-bg)]">📥 {f.name}</a></li>)}</ul></section>}
-      </main>
+    <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-12 sm:px-6">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+        {isTermsPage ? "Policy" : "About Grade Explorer"}
+      </p>
+      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{p.title}</h1>
+
+      {isTermsPage && !accepted ? (
+        <div className="mt-8 space-y-4">
+          <div
+            ref={contentRef}
+            onScroll={handleScroll}
+            className="card-panel max-h-[55vh] overflow-y-auto whitespace-pre-wrap p-6 text-[14.5px] leading-7 text-foreground/90"
+          >
+            {pageText}
+          </div>
+          <div className="card-panel p-5">
+            {!scrolledToBottom ? (
+              <p className="mb-3 text-sm font-medium text-amber-600 dark:text-amber-400">
+                Scroll to the bottom of the terms to continue.
+              </p>
+            ) : (
+              <p className="mb-3 text-sm text-muted-foreground">
+                You've read the terms. Accept them to continue.
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={handleAccept}
+              disabled={!scrolledToBottom || saving}
+              className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {saving ? "Saving..." : "I have read and accept the terms"}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-8">
+          {pageText ? (
+            <div className="whitespace-pre-wrap text-[15px] leading-7 text-foreground/90">
+              {pageText}
+            </div>
+          ) : null}
+          {isTermsPage && accepted ? (
+            <div className="mt-6 rounded-lg border border-green-500/40 bg-green-500/10 p-4 text-sm text-foreground">
+              You've accepted the terms.{" "}
+              <Link to="/mocks" className="font-semibold text-primary underline underline-offset-4">
+                Continue to the site →
+              </Link>
+            </div>
+          ) : null}
+        </div>
+      )}
+
+      {p.files?.some((f: any) => f.is_image) ? (
+        <section className="mt-10 grid gap-4 md:grid-cols-2">
+          {p.files
+            .filter((f: any) => f.is_image)
+            .map((f: any) => (
+              <img
+                key={f.id}
+                src={f.url}
+                alt={f.name}
+                className="w-full rounded-xl border border-border bg-card"
+              />
+            ))}
+        </section>
+      ) : null}
+
+      {p.files?.some((f: any) => !f.is_image) ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold">Downloads</h2>
+          <ul className="mt-3 space-y-2">
+            {p.files
+              .filter((f: any) => !f.is_image)
+              .map((f: any) => (
+                <li key={f.id}>
+                  <a
+                    href={f.url}
+                    download={f.name}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/40"
+                  >
+                    Download {f.name}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

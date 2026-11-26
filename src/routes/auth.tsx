@@ -4,17 +4,20 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — Grade Explorer" }] }),
-  validateSearch: (search: Record<string, string>) => ({
-    suspended: search.suspended as string | undefined,
+  validateSearch: (search: Record<string, unknown>): { suspended?: string; mode?: "signup" } => ({
+    suspended: typeof search.suspended === "string" ? search.suspended : undefined,
+    mode: search.mode === "signup" ? "signup" : undefined,
   }),
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
-  const { suspended } = Route.useSearch();
+  const { suspended, mode: initialMode } = Route.useSearch();
   const [autoAdminDone, setAutoAdminDone] = useState(false);
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [mode, setMode] = useState<"signin" | "signup">(
+    initialMode === "signup" ? "signup" : "signin",
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
