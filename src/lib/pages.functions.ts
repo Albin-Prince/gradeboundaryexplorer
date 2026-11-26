@@ -67,7 +67,7 @@ async function attachUrls(supabaseClient: any, files: any[]) {
 
 export const isAdmin = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   try { await assertAdmin(context.supabase, context.userId); return { isAdmin: true }; }
-  catch { return { isAdmin: false }; }
+  catch (error) { console.error("[pages] isAdmin check failed", error); return { isAdmin: false }; }
 });
 
 export const listPagesAdmin = createServerFn({ method: "GET" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
