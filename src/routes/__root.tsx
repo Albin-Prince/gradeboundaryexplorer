@@ -144,7 +144,8 @@ function RootComponent() {
   // JS cannot set HttpOnly, so we rely on Supabase's own client persistence
   // and on the request Authorization header carried by server functions.
 
-  const chromeless = pathname === "/auth" || pathname.startsWith("/admin");
+  const chromeless =
+    pathname === "/auth" || pathname.startsWith("/admin") || pathname === "/viewer";
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signPaperButton } from "@/lib/courses.functions";
+import { isViewablePdf } from "@/lib/papers";
 
 type PaperButton = { id: string; label: string; url?: string | null; storage_path?: string | null };
 
@@ -42,6 +43,12 @@ export function PapersView({ groups }: { groups: any[] }) {
   );
 }
 
+/** Board PDFs open in our own viewer; anything else keeps its normal tab. */
+function viewerUrl(url: string, label: string) {
+  if (!isViewablePdf(url)) return url;
+  return `/viewer?src=${encodeURIComponent(url)}&title=${encodeURIComponent(label)}`;
+}
+
 function PaperLink({ button }: { button: PaperButton }) {
   const sign = useServerFn(signPaperButton);
   const [loading, setLoading] = useState(false);
@@ -49,13 +56,13 @@ function PaperLink({ button }: { button: PaperButton }) {
   async function openFile() {
     if (loading || (!button.url && !button.storage_path)) return;
     if (button.url) {
-      window.open(button.url, "_blank", "noopener,noreferrer");
+      window.open(viewerUrl(button.url, button.label), "_blank", "noopener,noreferrer");
       return;
     }
 
     const cached = signedUrlCache.get(button.id);
     if (cached && cached.expiresAt > Date.now()) {
-      window.open(cached.url, "_blank", "noopener,noreferrer");
+      window.open(viewerUrl(cached.url, button.label), "_blank", "noopener,noreferrer");
       return;
     }
 
@@ -66,7 +73,7 @@ function PaperLink({ button }: { button: PaperButton }) {
       const result = await sign({ data: { id: button.id } });
       if (result?.url) {
         signedUrlCache.set(button.id, { url: result.url, expiresAt: Date.now() + 55 * 60 * 1000 });
-        popup.location.href = result.url;
+        popup.location.href = viewerUrl(result.url, button.label);
       } else popup.close();
     } catch {
       popup.close();

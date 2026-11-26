@@ -3,6 +3,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { gradesFor } from "@/lib/grade-utils";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
+import { PapersSection } from "@/components/hub/PapersSection";
+import { countDocuments, getPapers } from "@/lib/papers";
 import {
   availableGrades,
   boardSlug,
@@ -69,6 +71,9 @@ function SubjectHubPage() {
   const tiers = data.tiers ?? [];
   const successors = selectedOption ? [] : successorSubjects(board, subject);
   const gaps = seriesGaps(board, subject, data);
+  const papers = getPapers(board, subject);
+  const paperCount = countDocuments(papers);
+  const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
@@ -296,10 +301,18 @@ function SubjectHubPage() {
                   <dt className="text-muted-foreground">Latest total</dt>
                   <dd className="font-semibold tabular-nums">{maxMark ? `${maxMark} marks` : "—"}</dd>
                 </div>
+                {paperCount > 0 && (
+                  <div className="flex items-center justify-between gap-3">
+                    <dt className="text-muted-foreground">Past papers</dt>
+                    <dd className="font-semibold tabular-nums">{paperCount.toLocaleString("en-GB")} PDFs</dd>
+                  </div>
+                )}
               </dl>
             </div>
           </aside>
         </div>
+
+        {papers && <PapersSection board={board} subject={subject} data={papers} backPath={subjectPath} />}
       </main>
     </div>
   );

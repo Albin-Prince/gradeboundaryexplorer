@@ -3,6 +3,30 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-26 — Official past papers, mark schemes and examiner reports in one viewer
+
+**Shipped**
+
+  - `src/data/papers.json` (2,524 documents across 42 AQA GCSE subjects) built from AQA's own
+    assessment-resources pages: every question paper, mark scheme and examiner report is linked
+    straight from AQA's file store, never re-hosted or copied.
+  - `scripts/scrape-aqa-papers.mjs` walks AQA's sitemap for every GCSE assessment page and parses the
+    embedded resource payload; `scripts/import-aqa-papers.mjs` maps specification codes onto our
+    subject names and writes the dataset. Re-run those two scripts to refresh a series.
+  - New `/viewer` route embeds the board's PDF in a reader with title, back link, open-in-new-tab and
+    download. It only accepts PDFs from official board hosts (AQA, OCR, Pearson, Sanity CDN, Supabase
+    storage) so the viewer cannot be pointed at arbitrary sites.
+  - Subject pages gained a "Past papers & mark schemes" section: series accordions (latest first) with
+    question paper / mark scheme / examiner report buttons per paper, plus a document count in the
+    "At a glance" panel. Paper labels name the tier (Higher/Foundation) and, for languages, the skill.
+  - Course paper buttons now open board PDFs through the viewer instead of a raw tab.
+
+**Deferred**
+
+  - OCR and Pearson: both sites render their resource lists client-side, so their PDF URLs need a
+    rendered-page scrape rather than AQA's embedded payload. Until that lands, those subjects show no
+    papers section rather than a broken or guessed link.
+
 ## 2026-11-26 — Visual redesign and a predictor chart that means something
 
 **Shipped**
