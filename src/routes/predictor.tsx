@@ -32,33 +32,39 @@ function Predictor() {
   const effectiveTier = tier || (tiers.length === 1 ? tiers[0] : "");
   const yearsData = subjData && effectiveTier ? subjData.years[effectiveTier] : null;
   const maxMark = subjData && effectiveTier ? subjData.max_mark[effectiveTier] : 0;
+  const yearMax = subjData?.year_max ?? {};
 
   const chartData = useMemo(() => {
     if (!yearsData || mark === "" || !qual) return [];
     const years = Object.keys(yearsData)
       .map(Number)
       .sort((a, b) => a - b);
-    const rows = years.map((y) => {
-      const g = gradeForMark(Number(mark), yearsData[String(y)], qual);
+    // A series can be marked out of a different total (2022 in most subjects).
+    // Comparing a /480 mark with a /96 table would always read as a top grade,
+    // so convert it to the series total and say so next to the row.
+    const rowFor = (label: string, boundaries: Record<string, number | null>, seriesMax: number) => {
+      const comparable =
+        seriesMax > 0 && maxMark > 0 ? Math.round((Number(mark) / maxMark) * seriesMax) : Number(mark);
+      const g = gradeForMark(comparable, boundaries, qual);
       return {
-        year: String(y),
+        year: label,
         grade: g,
         value: Math.max(1, gradesFor(qual).length - gradesFor(qual).indexOf(g)),
         color: GRADE_COLORS[g] || "#6b7280",
+        seriesMax,
+        converted: seriesMax !== maxMark ? comparable : null,
       };
-    });
+    };
+
+    const rows = years.map((y) =>
+      rowFor(String(y), yearsData[String(y)] ?? {}, Number(yearMax[String(y)] ?? maxMark)),
+    );
     const pred = predict(yearsData, { maxMark });
-    if (pred) {
-      const g = gradeForMark(Number(mark), pred, qual);
-      rows.push({
-        year: `${PREDICTION_YEAR}*`,
-        grade: g,
-        value: Math.max(1, gradesFor(qual).length - gradesFor(qual).indexOf(g)),
-        color: GRADE_COLORS[g] || "#6b7280",
-      });
-    }
+    if (pred) rows.push(rowFor(`${PREDICTION_YEAR}*`, pred, maxMark));
     return rows;
-  }, [yearsData, mark, qual, maxMark]);
+  }, [yearsData, mark, qual, maxMark, yearMax]);
+
+  const rescaled = chartData.filter((row) => row.converted !== null);
 
   // Tallest bar is the top grade, so every bar is a share of it.
   const tallest = chartData.reduce((max, row) => Math.max(max, row.value), 1);
@@ -174,13 +180,26 @@ function Predictor() {
                   key={d.year}
                   className="flex items-center justify-between rounded-lg border border-[var(--border)] px-3 py-2"
                 >
-                  <span className="text-[var(--text-muted)]">{d.year}</span>
+                  <span className="text-[var(--text-muted)]">
+                    {d.year}
+                    {d.converted !== null ? (
+                      <span className="ml-1 text-[11px]">({d.converted}/{d.seriesMax})</span>
+                    ) : null}
+                  </span>
                   <span className="font-semibold" style={{ color: d.color }}>
                     {d.grade}
                   </span>
                 </li>
               ))}
             </ul>
+
+            {rescaled.length > 0 ? (
+              <p className="mt-3 text-xs text-[var(--text-muted)]">
+                {rescaled.map((row) => row.year).join(", ")} {rescaled.length === 1 ? "was" : "were"} marked
+                out of a different total, so your mark was converted proportionally before comparing it with
+                those boundaries.
+              </p>
+            ) : null}
           </div>
         )}
 
