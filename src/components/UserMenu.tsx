@@ -47,19 +47,19 @@ export function UserMenu() {
 
   if (!session?.user) {
     return (
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         <Link
           to="/auth"
-          className="hidden h-9 items-center rounded-full px-3 text-[13px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:inline-flex"
+          className="hidden h-10 items-center rounded-full px-3.5 text-sm font-medium text-[#323232] transition-colors hover:bg-[#f5f5f5] hover:text-[#0a0a0a] sm:inline-flex"
         >
-          Sign in
+          Log in
         </Link>
         <Link
           to="/auth"
           search={{ mode: "signup" }}
-          className="hidden h-9 items-center rounded-full bg-primary px-3.5 text-[13px] font-semibold text-primary-foreground shadow-[0_8px_18px_-14px_rgba(38,91,246,0.9)] transition-colors hover:bg-primary/90 sm:inline-flex"
+          className="inline-flex h-10 items-center rounded-full bg-[#265bf6] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1c4fe0]"
         >
-          Sign up
+          Sign up free
         </Link>
       </div>
     );
@@ -68,8 +68,7 @@ export function UserMenu() {
   const user = session.user;
   const email = user.email ?? "Account";
   const metaName = (user.user_metadata?.display_name ?? user.user_metadata?.full_name) as
-    | string
-    | undefined;
+    string | undefined;
   const name = metaName?.trim() || email.split("@")[0];
   const initial = (name[0] ?? "?").toUpperCase();
 
@@ -84,12 +83,12 @@ export function UserMenu() {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex h-9 items-center gap-2 rounded-full pl-1 pr-1.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-muted sm:pr-2.5"
+        className="flex h-10 items-center gap-2 rounded-full pl-1 pr-2 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#f5f5f5]"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Account menu"
       >
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-[11px] font-bold text-primary-foreground">
+        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#265bf6] text-[12px] font-bold text-white">
           {initial}
         </span>
         <span className="hidden max-w-[130px] truncate sm:inline">{name}</span>

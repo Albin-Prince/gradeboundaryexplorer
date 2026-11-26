@@ -3,246 +3,273 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-26 — One light theme, modelled on the study sites students already use
+
+**Shipped**
+
+- The site no longer has a dark mode. A stored dark preference, an old tab or the operating
+  system can no longer flip a page to navy: the boot script clears the class and every palette
+  token is light. The theme switch is gone from public pages (admin keeps its analytics link).
+- Rebuilt the shared look around white paper, near-black text and the existing `#265bf6` blue:
+  16px white cards with hairline borders, soft shadows, pill buttons, pale-blue icon tiles and one
+  shared 48px page-title size inside tinted page headers.
+- The header now has a slim navy announcement strip with a lime accent, a white sticky bar, a
+  graduation-cap wordmark, quiet pill navigation and a real subject search that jumps straight to
+  a subject page. Signed-out actions read `Log in` and `Sign up free`; on phones the sign-up pill
+  stays visible and the mobile menu keeps every destination.
+- The home page is rebuilt around the same furniture: pale-blue hero with the headline, three
+  stacked action cards (check a boundary, predict a grade, track mocks), the latest published
+  series, board cards, popular subjects and a flat navy predictor panel with a lime button.
+  Inner pages inherit the new hero, cards, chips and footer.
+- The footer is white with smaller column headings, drops empty CMS columns instead of showing a
+  dash, and uses the same cap mark as the header.
+
+**Note**
+
+- Visual language only: no board, paper, grade or URL changed. The saved marks, page memory,
+  admin access and static pages are untouched.
+- `/admin` and `/auth` are also light now, including the Google sign-in card.
+
 ## 2026-11-26 — Owner access repairs itself
 
 **Fixed**
 
-  - Admin access is decided by `user_roles`, but the owner row in `app_owners` was not guaranteed
-    to have a matching admin role. After a database restore — or on any account that had not been
-    granted since owner access moved into the database — the owner could sign in and still be told
-    "Access Denied" on `/admin`.
-  - `isAdmin` and every admin server function now fall back to `app_owners`. When the owner is
-    recognised, the missing admin role is re-inserted with the service key on the way through, so
-    the repair sticks instead of needing a manual SQL fix.
-  - The Access Denied screen now shows which email is signed in, and the account menu asks whether
-    the account is an admin when it opens, showing "Admin dashboard" when it is.
+- Admin access is decided by `user_roles`, but the owner row in `app_owners` was not guaranteed
+  to have a matching admin role. After a database restore — or on any account that had not been
+  granted since owner access moved into the database — the owner could sign in and still be told
+  "Access Denied" on `/admin`.
+- `isAdmin` and every admin server function now fall back to `app_owners`. When the owner is
+  recognised, the missing admin role is re-inserted with the service key on the way through, so
+  the repair sticks instead of needing a manual SQL fix.
+- The Access Denied screen now shows which email is signed in, and the account menu asks whether
+  the account is an admin when it opens, showing "Admin dashboard" when it is.
 
 ## 2026-11-28 — One top bar, rebuilt as a study tool
 
 **Shipped**
 
-  - About Us, The Team, Report a Bug and the Terms gate used to draw their own second nav under the
-    site header: a small "Grade Explorer", a row of policy links and a second theme switch. That bar
-    is gone; those pages now use the real header, and the browser tab takes the page's own name.
-  - The top bar is rebuilt around one wordmark, quiet text links and a single blue underline under
-    the current section instead of floating pills. The right side is calmer: theme, `Sign in` and
-    one blue `Sign up`.
-  - `Sign up` opens the auth page already in create-account mode (`/auth?mode=signup`), so the
-    button lands on the right form. The account menu now shows the student's display name rather
-    than their email, with profile, mocks and sign out in one panel.
-  - On phones the menu lists every destination, marks the current one and adds a sign-in link when
-    signed out; it closes on navigation and on Escape. My Mocks loses its duplicate header for a
-    normal page heading.
+- About Us, The Team, Report a Bug and the Terms gate used to draw their own second nav under the
+  site header: a small "Grade Explorer", a row of policy links and a second theme switch. That bar
+  is gone; those pages now use the real header, and the browser tab takes the page's own name.
+- The top bar is rebuilt around one wordmark, quiet text links and a single blue underline under
+  the current section instead of floating pills. The right side is calmer: theme, `Sign in` and
+  one blue `Sign up`.
+- `Sign up` opens the auth page already in create-account mode (`/auth?mode=signup`), so the
+  button lands on the right form. The account menu now shows the student's display name rather
+  than their email, with profile, mocks and sign out in one panel.
+- On phones the menu lists every destination, marks the current one and adds a sign-in link when
+  signed out; it closes on navigation and on Escape. My Mocks loses its duplicate header for a
+  normal page heading.
 
 **Note**
 
-  - No URL or destination changed. The header renders before Supabase answers (signed-out actions
-    first, then the account chip), and the mobile menu follows the session once it loads.
+- No URL or destination changed. The header renders before Supabase answers (signed-out actions
+  first, then the account chip), and the mobile menu follows the session once it loads.
 
 ## 2026-11-28 — The reader remembers the exact page you stopped on
 
 **Shipped**
 
-  - Papers, mark schemes and examiner reports now open in our own reader. Each PDF is streamed
-    through `/api/paper`, which only accepts the official board hosts, follows at most three
-    redirects (re-checking every hop) and passes byte ranges straight through, so the browser
-    caches the file and can jump into the middle of it.
-  - Every document remembers its own page and how far down that page you were, keyed by the PDF's
-    own URL. A question paper and its mark scheme sit side by side and each returns to its own
-    place when you switch tabs, reopen the link or come back days later. The memory is local
-    (capped at 400 documents), so clearing site data simply forgets it.
-  - The reader opens on a whole page and has page back/next, a page box, zoom, and click the
-    percentage to fit the page to the window width. `Original` on each pane and `Open in new tab`
-    in the header still open the board's own PDF for searching, printing and copying text.
+- Papers, mark schemes and examiner reports now open in our own reader. Each PDF is streamed
+  through `/api/paper`, which only accepts the official board hosts, follows at most three
+  redirects (re-checking every hop) and passes byte ranges straight through, so the browser
+  caches the file and can jump into the middle of it.
+- Every document remembers its own page and how far down that page you were, keyed by the PDF's
+  own URL. A question paper and its mark scheme sit side by side and each returns to its own
+  place when you switch tabs, reopen the link or come back days later. The memory is local
+  (capped at 400 documents), so clearing site data simply forgets it.
+- The reader opens on a whole page and has page back/next, a page box, zoom, and click the
+  percentage to fit the page to the window width. `Original` on each pane and `Open in new tab`
+  in the header still open the board's own PDF for searching, printing and copying text.
 
 **Note**
 
-  - The proxy streams from the board on demand and rehosts nothing; if a document cannot be read
-    in-page the pane says so and offers the original file instead.
-  - The router's own scroll restoration is switched off inside `/viewer`: it was moving the pane to
-    the previous document's page because the tab switches reuse one location key.
+- The proxy streams from the board on demand and rehosts nothing; if a document cannot be read
+  in-page the pane says so and offers the original file instead.
+- The router's own scroll restoration is switched off inside `/viewer`: it was moving the pane to
+  the previous document's page because the tab switches reuse one location key.
 
 ## 2026-11-27 — Papers remember where you were, reports get their own button
 
 **Shipped**
 
-  - The viewer remembers each paper. Which tab and whether split view was on are stored per paper
-    in `localStorage`, and the split reopens by itself when you come back to that paper's link;
-    nothing is sent anywhere and a blocked storage just means no memory.
-  - The subject page reopens the series you last read and marks that paper row `Last opened`, so
-    returning to a subject lands where you stopped instead of on the newest series.
-  - The examiner report is now its own button on each series, not a third pill on every paper row:
-    AQA and OCR publish one report per series, so it sits beside the series title and opens with the
-    paper's question paper and mark scheme still available as tabs.
-  - Letter-coded AQA components are spelled out: `Paper CE` is `NEA (coursework)`, `Paper W` is
-    `Written paper`, plus `Coursework`, `Externally set assignment`, `Performance` and `Practical
-    endorsement`. Rows with no documents are dropped instead of listing `QP n/a / MS n/a`.
+- The viewer remembers each paper. Which tab and whether split view was on are stored per paper
+  in `localStorage`, and the split reopens by itself when you come back to that paper's link;
+  nothing is sent anywhere and a blocked storage just means no memory.
+- The subject page reopens the series you last read and marks that paper row `Last opened`, so
+  returning to a subject lands where you stopped instead of on the newest series.
+- The examiner report is now its own button on each series, not a third pill on every paper row:
+  AQA and OCR publish one report per series, so it sits beside the series title and opens with the
+  paper's question paper and mark scheme still available as tabs.
+- Letter-coded AQA components are spelled out: `Paper CE` is `NEA (coursework)`, `Paper W` is
+  `Written paper`, plus `Coursework`, `Externally set assignment`, `Performance` and `Practical
+endorsement`. Rows with no documents are dropped instead of listing `QP n/a / MS n/a`.
 
 **Note**
 
-  - A PDF rendered in another origin's viewer cannot report its scroll position, so the remembered
-    position is the document and split choice, not the page inside the PDF.
+- A PDF rendered in another origin's viewer cannot report its scroll position, so the remembered
+  position is the document and split choice, not the page inside the PDF.
 
 ## 2026-11-27 — Paper, mark scheme and examiner report in one viewer
 
 **Shipped**
 
-  - The viewer is now paper-aware. Opening a question paper carries the mark scheme and examiner
-    report for the same paper, so the top bar shows them as tabs (Question paper / Mark scheme /
-    Examiner report) and a Split view toggle. Split opens the paper beside its companion with a
-    "Alongside" picker; on phones the panes stack.
-  - The split choice is in the URL (`split=`), so a side-by-side paper and mark scheme can be
-    linked, bookmarked and reopened. Switching tab keeps the split open and never shows the same
-    document in both panes.
-  - `PapersSection` passes `base`, `qp`, `ms` and `er` to the viewer; every URL is still checked
-    against the board allowlist before it is embedded, and PDFs stay on the boards' own servers.
+- The viewer is now paper-aware. Opening a question paper carries the mark scheme and examiner
+  report for the same paper, so the top bar shows them as tabs (Question paper / Mark scheme /
+  Examiner report) and a Split view toggle. Split opens the paper beside its companion with a
+  "Alongside" picker; on phones the panes stack.
+- The split choice is in the URL (`split=`), so a side-by-side paper and mark scheme can be
+  linked, bookmarked and reopened. Switching tab keeps the split open and never shows the same
+  document in both panes.
+- `PapersSection` passes `base`, `qp`, `ms` and `er` to the viewer; every URL is still checked
+  against the board allowlist before it is embedded, and PDFs stay on the boards' own servers.
 
 ## 2026-11-27 — Board-first GCSE, slimmer nav, honest series totals
 
 **Shipped**
 
-  - `/courses/gcse` now leads with the three exam boards (AQA 59 subjects / 2,524 papers,
-    Edexcel 52, OCR 48 / 2,353) and each board opens its own subject list at
-    `/courses/gcse/{board}`. The route file was split into a layout plus `index` and `$board`
-    leaves; before the split the layout swallowed the child and every board URL rendered the
-    board picker again.
-  - The header nav drops the GCSE pill (Explorer, Predictor, Courses, My mocks); `/gcse` stays
-    reachable from the homepage, the footer and the Courses hub.
-  - Predictor bug: `year_max` is keyed by tier, so 2022 series were measured against the latest
-    total. AQA Art & Design (Fine Art) showed "81 / 480" and a stub bar; it now reads "81 / 96"
-    and the bar matches the other series.
+- `/courses/gcse` now leads with the three exam boards (AQA 59 subjects / 2,524 papers,
+  Edexcel 52, OCR 48 / 2,353) and each board opens its own subject list at
+  `/courses/gcse/{board}`. The route file was split into a layout plus `index` and `$board`
+  leaves; before the split the layout swallowed the child and every board URL rendered the
+  board picker again.
+- The header nav drops the GCSE pill (Explorer, Predictor, Courses, My mocks); `/gcse` stays
+  reachable from the homepage, the footer and the Courses hub.
+- Predictor bug: `year_max` is keyed by tier, so 2022 series were measured against the latest
+  total. AQA Art & Design (Fine Art) showed "81 / 480" and a stub bar; it now reads "81 / 96"
+  and the bar matches the other series.
 
 **Deferred**
 
-  - Edexcel past papers: the Algolia source is captured in `scripts/scrape-pearson-papers.mjs`,
-    but specification codes still need to be mapped onto our unit-code subject names before any
-    link is shown.
+- Edexcel past papers: the Algolia source is captured in `scripts/scrape-pearson-papers.mjs`,
+  but specification codes still need to be mapped onto our unit-code subject names before any
+  link is shown.
 
 ## 2026-11-27 — Courses: a GCSE section that holds every subject
 
 **Shipped**
 
-  - `/courses/gcse` and `/courses/a-level` are real pages. The qualification cards pointed at
-    `/courses/gcse`, which fell through to "Course not found"; those dead ends are gone.
-  - The GCSE page lists all 159 subjects across AQA, Edexcel and OCR, grouped by board with a subject
-    filter. Each card opens that subject's boundaries, mark converter and — where the board publishes
-    them — official papers. Paper availability comes from `src/data/paper-counts.json`, generated by
-    `scripts/merge-papers.mjs`, so a subject never advertises papers it does not have.
-  - `/courses` is now a qualification picker plus the course notes already stored in the library;
-    `QualificationHub` backs both qualification pages. A-Level lists its courses when they exist and
-    otherwise says plainly that it is still being built.
-  - `vite.config.ts` emits `/courses/gcse` and `/courses/a-level` as static pages (328 total) and adds
-    them to the sitemap.
+- `/courses/gcse` and `/courses/a-level` are real pages. The qualification cards pointed at
+  `/courses/gcse`, which fell through to "Course not found"; those dead ends are gone.
+- The GCSE page lists all 159 subjects across AQA, Edexcel and OCR, grouped by board with a subject
+  filter. Each card opens that subject's boundaries, mark converter and — where the board publishes
+  them — official papers. Paper availability comes from `src/data/paper-counts.json`, generated by
+  `scripts/merge-papers.mjs`, so a subject never advertises papers it does not have.
+- `/courses` is now a qualification picker plus the course notes already stored in the library;
+  `QualificationHub` backs both qualification pages. A-Level lists its courses when they exist and
+  otherwise says plainly that it is still being built.
+- `vite.config.ts` emits `/courses/gcse` and `/courses/a-level` as static pages (328 total) and adds
+  them to the sitemap.
 
 ## 2026-11-26 — Official past papers, mark schemes and examiner reports in one viewer
 
 **Shipped**
 
-  - Official paper links for two boards, taken from the boards' own pages and never re-hosted:
-    2,524 documents across 42 AQA GCSE subjects and 2,353 documents across 40 OCR GCSE subjects
-    (question papers, mark schemes and examiners' reports).
-  - `scripts/scrape-aqa-papers.mjs` walks AQA's sitemap for every GCSE assessment page and parses the
-    embedded resource payload (examiner reports are named `WRE` in AQA file names);
-    `scripts/scrape-ocr-papers.mjs` reads OCR's assessment pages and groups resources by series and
-    tier. `import-aqa-papers.mjs`, `import-ocr-papers.mjs` and `merge-papers.mjs` map specification
-    codes onto our subject names and merge them into `src/data/papers.json`.
-  - The merged `src/data/papers.json` (4,877 documents) is imported only by a server function
-    (`getSubjectPapers`), so the links stay in the worker and a subject page downloads just its own
-    papers instead of bundling every board's.
-  - New `/viewer` route embeds the board's PDF in a reader with title, back link, open-in-new-tab and
-    download. It only accepts PDFs from official board hosts (AQA, OCR, Pearson, Sanity CDN, Supabase
-    storage) so the viewer cannot be pointed at arbitrary sites.
-  - Subject pages gained a "Past papers & mark schemes" section: series accordions (latest first) with
-    question paper / mark scheme / examiner report buttons per paper. Paper labels name the tier
-    (Higher/Foundation) and, for languages, the skill.
-  - Course paper buttons now open board PDFs through the viewer instead of a raw tab.
+- Official paper links for two boards, taken from the boards' own pages and never re-hosted:
+  2,524 documents across 42 AQA GCSE subjects and 2,353 documents across 40 OCR GCSE subjects
+  (question papers, mark schemes and examiners' reports).
+- `scripts/scrape-aqa-papers.mjs` walks AQA's sitemap for every GCSE assessment page and parses the
+  embedded resource payload (examiner reports are named `WRE` in AQA file names);
+  `scripts/scrape-ocr-papers.mjs` reads OCR's assessment pages and groups resources by series and
+  tier. `import-aqa-papers.mjs`, `import-ocr-papers.mjs` and `merge-papers.mjs` map specification
+  codes onto our subject names and merge them into `src/data/papers.json`.
+- The merged `src/data/papers.json` (4,877 documents) is imported only by a server function
+  (`getSubjectPapers`), so the links stay in the worker and a subject page downloads just its own
+  papers instead of bundling every board's.
+- New `/viewer` route embeds the board's PDF in a reader with title, back link, open-in-new-tab and
+  download. It only accepts PDFs from official board hosts (AQA, OCR, Pearson, Sanity CDN, Supabase
+  storage) so the viewer cannot be pointed at arbitrary sites.
+- Subject pages gained a "Past papers & mark schemes" section: series accordions (latest first) with
+  question paper / mark scheme / examiner report buttons per paper. Paper labels name the tier
+  (Higher/Foundation) and, for languages, the skill.
+- Course paper buttons now open board PDFs through the viewer instead of a raw tab.
 
 **Deferred**
 
-  - Pearson Edexcel: their exam-materials pages are JavaScript-driven and currently answer automated
-    requests with 502/404, so there is no reliable list to harvest yet. Edexcel subjects show no papers
-    section rather than a guessed link; retry the Pearson scrape before claiming coverage.
+- Pearson Edexcel: their exam-materials pages are JavaScript-driven and currently answer automated
+  requests with 502/404, so there is no reliable list to harvest yet. Edexcel subjects show no papers
+  section rather than a guessed link; retry the Pearson scrape before claiming coverage.
 
 ## 2026-11-26 — Visual redesign and a predictor chart that means something
 
 **Shipped**
 
-  - New design language across the public site: Save My Exams-style blue (`#265bf6`) plus lime
-    (`#c5ed43`) accent, Plus Jakarta Sans, pill buttons, soft cards, tinted hero bands and breadcrumbs.
-    Tokens live in `src/styles.css` (`:root` and `.dark`), with legacy `var(--bg)`-style aliases kept so
-    the admin dashboard and account pages still inherit a coherent palette. No Save My Exams copy,
-    imagery or layout was copied — only the general visual language.
-  - Top navigation replaces the old sidebar shell: `SiteHeader` (sticky, blur, mobile menu),
-    restyled `ThemeToggle`, inline `UserMenu`, light `SiteFooter`.
-  - Rebuilt pages: home, `/gcse`, `/gcse/{board}` (with a subject filter), `/gcse/{board}/{subject}`
-    (table left, sticky calculator rail on desktop), `/predictor`, `/explorer`, `/courses` and `/auth`.
-  - Predictor chart rewritten as CSS bars measured as a share of each series total, with a 0–100%
-    axis, dashed gridlines and a "you" line. Bars are now comparable instead of all having the same
-    height, and series marked out of a different total are still converted proportionally and labelled.
-  - Mobile pass: two-digit year ticks on narrow screens, compact mark labels, stacked controls.
+- New design language across the public site: Save My Exams-style blue (`#265bf6`) plus lime
+  (`#c5ed43`) accent, Plus Jakarta Sans, pill buttons, soft cards, tinted hero bands and breadcrumbs.
+  Tokens live in `src/styles.css` (`:root` and `.dark`), with legacy `var(--bg)`-style aliases kept so
+  the admin dashboard and account pages still inherit a coherent palette. No Save My Exams copy,
+  imagery or layout was copied — only the general visual language.
+- Top navigation replaces the old sidebar shell: `SiteHeader` (sticky, blur, mobile menu),
+  restyled `ThemeToggle`, inline `UserMenu`, light `SiteFooter`.
+- Rebuilt pages: home, `/gcse`, `/gcse/{board}` (with a subject filter), `/gcse/{board}/{subject}`
+  (table left, sticky calculator rail on desktop), `/predictor`, `/explorer`, `/courses` and `/auth`.
+- Predictor chart rewritten as CSS bars measured as a share of each series total, with a 0–100%
+  axis, dashed gridlines and a "you" line. Bars are now comparable instead of all having the same
+  height, and series marked out of a different total are still converted proportionally and labelled.
+- Mobile pass: two-digit year ticks on narrow screens, compact mark labels, stacked controls.
 
 **Notes**
 
-  - Boundaries are untouched: the tables still show published raw marks, per-series totals are labelled,
-    and nothing is rescaled in the tables themselves.
+- Boundaries are untouched: the tables still show published raw marks, per-series totals are labelled,
+  and nothing is rescaled in the tables themselves.
 
 ## 2026-11-24 — Phase 1A/1B first slice
 
 **Shipped**
 
-  - `/gcse/{board}/{subject}` hub for every GCSE board/subject pair (158 URLs, generated from the
-    dataset): boundaries by year, tier switcher in the URL, inline mark-to-grade calculator, FAQ-style
-    explanatory copy, canonical + OG tags, breadcrumb and not-found handling.
-  - `/gcse/{board}/{subject}/calculator?mark=57&tier=Higher`: standalone calculator page, shareable URL
-    that keeps the mark as you move the slider.
-  - `src/lib/subjects.ts`: slug/resolve helpers so routes, links and the sitemap all agree on one URL
-    scheme (`Combined Science: Trilogy` -> `combined-science-trilogy`).
-  - `sitemap.xml` (158 URLs) + `robots.txt` generated at build; `pages.json` written for later use.
-  - `npm run check:build`: fails the deploy when the worker, client bundle, robots file or sitemap is
-    missing or truncated.
+- `/gcse/{board}/{subject}` hub for every GCSE board/subject pair (158 URLs, generated from the
+  dataset): boundaries by year, tier switcher in the URL, inline mark-to-grade calculator, FAQ-style
+  explanatory copy, canonical + OG tags, breadcrumb and not-found handling.
+- `/gcse/{board}/{subject}/calculator?mark=57&tier=Higher`: standalone calculator page, shareable URL
+  that keeps the mark as you move the slider.
+- `src/lib/subjects.ts`: slug/resolve helpers so routes, links and the sitemap all agree on one URL
+  scheme (`Combined Science: Trilogy` -> `combined-science-trilogy`).
+- `sitemap.xml` (158 URLs) + `robots.txt` generated at build; `pages.json` written for later use.
+- `npm run check:build`: fails the deploy when the worker, client bundle, robots file or sitemap is
+  missing or truncated.
 
 **Verified**
 
-  - AQA Maths Higher: 2026 boundaries render 219/192/166/131/97/63/46; mark 180 -> grade 7 with
-    '12 more marks for grade 8 (192 marks)'. Foundation tab switches to the Foundation ladder.
-  - No console errors on hub or calculator; build passes `check:build`.
+- AQA Maths Higher: 2026 boundaries render 219/192/166/131/97/63/46; mark 180 -> grade 7 with
+  '12 more marks for grade 8 (192 marks)'. Foundation tab switches to the Foundation ladder.
+- No console errors on hub or calculator; build passes `check:build`.
 
 **Deferred, with the reason**
 
-  - Server rendering / prerendering: the app still builds as a client-rendered SPA (the root
-    `index.html` makes Nitro serve a shell for every route, and TanStack's prerender path spawns
-    `npx wrangler pages dev`, which fails on Windows). Hubs are fully functional but only become
-    HTML for crawlers after JS. Next step: either migrate the entries to Start's SSR defaults
-    (`src/server.ts` + `shellComponent`, delete `index.html`/`src/client.tsx`) or add a headless
-    prerender step. Until then, do not claim server-rendered HTML in the plan.
-  - Papers layer (Phase 1C): no `papers` data or harvester yet, so no paper links are rendered.
-  - ~~Grades 1 and 2 show `—`~~ — corrected: not an import bug. AQA Higher genuinely awards only
-    9-3 and Foundation only 5-1, and the CSV matches the board documents. The UI now hides grades the
-    tier does not award and says so ('AQA does not award grades 9, 8, 7 and 6 on the Foundation tier').
+- Server rendering / prerendering: the app still builds as a client-rendered SPA (the root
+  `index.html` makes Nitro serve a shell for every route, and TanStack's prerender path spawns
+  `npx wrangler pages dev`, which fails on Windows). Hubs are fully functional but only become
+  HTML for crawlers after JS. Next step: either migrate the entries to Start's SSR defaults
+  (`src/server.ts` + `shellComponent`, delete `index.html`/`src/client.tsx`) or add a headless
+  prerender step. Until then, do not claim server-rendered HTML in the plan.
+- Papers layer (Phase 1C): no `papers` data or harvester yet, so no paper links are rendered.
+- ~~Grades 1 and 2 show `—`~~ — corrected: not an import bug. AQA Higher genuinely awards only
+  9-3 and Foundation only 5-1, and the CSV matches the board documents. The UI now hides grades the
+  tier does not award and says so ('AQA does not award grades 9, 8, 7 and 6 on the Foundation tier').
 
 ## Quota notes (Cloudflare Pages free tier)
 
-  - Static assets (JS, CSS, fonts, robots.txt) are unlimited and free, and `_routes.json` already
-    excludes `/assets/*` and `/favicon.svg` from the worker.
-  - Every HTML page view still reaches the worker, because the worker serves the SPA document: one
-    Worker request per page view. Free tier is 100,000 requests/day, so the practical ceiling today is
-    ~100k page views/day; a page render costs well under the 10 ms CPU allowance.
-  - Implemented: `scripts/emit-static-html.mjs` writes one static `index.html` per public route (158)
-    by capturing the document from the built worker, then excludes `/`, `/explorer`, `/predictor`,
-    `/courses` and `/gcse/*` from `_routes.json`. Pages are now served from the CDN; the worker only
-    handles server functions.
-  - Residual cost: each visit still makes ~2 `_serverFn` calls (session lookup, visit tracking), so a
-    page view costs about 2 Worker requests rather than 1. That is ~50k page views/day on the free
-    tier, and the visit tracker is the first thing to drop if that ever matters.
-  - Do not switch to runtime SSR: it adds CPU per request for no quota benefit.
+- Static assets (JS, CSS, fonts, robots.txt) are unlimited and free, and `_routes.json` already
+  excludes `/assets/*` and `/favicon.svg` from the worker.
+- Every HTML page view still reaches the worker, because the worker serves the SPA document: one
+  Worker request per page view. Free tier is 100,000 requests/day, so the practical ceiling today is
+  ~100k page views/day; a page render costs well under the 10 ms CPU allowance.
+- Implemented: `scripts/emit-static-html.mjs` writes one static `index.html` per public route (158)
+  by capturing the document from the built worker, then excludes `/`, `/explorer`, `/predictor`,
+  `/courses` and `/gcse/*` from `_routes.json`. Pages are now served from the CDN; the worker only
+  handles server functions.
+- Residual cost: each visit still makes ~2 `_serverFn` calls (session lookup, visit tracking), so a
+  page view costs about 2 Worker requests rather than 1. That is ~50k page views/day on the free
+  tier, and the visit tracker is the first thing to drop if that ever matters.
+- Do not switch to runtime SSR: it adds CPU per request for no quota benefit.
 
 **Next five**
 
-  1. Papers schema and the AQA harvester, starting with Maths and Combined Science.
-  2. Internal linking: board/subject index pages that list every hub.
-  3. Reduce per-visit server functions (make visit tracking fire-and-forget or client-side only).
-  4. Run the harvested paper URLs through the link checker before they go live.
-  5. Analytics events for calculator use and outbound board clicks.
+1. Papers schema and the AQA harvester, starting with Maths and Combined Science.
+2. Internal linking: board/subject index pages that list every hub.
+3. Reduce per-visit server functions (make visit tracking fire-and-forget or client-side only).
+4. Run the harvested paper URLs through the link checker before they go live.
+5. Analytics events for calculator use and outbound board clicks.
 
 ## Boundary verification status
 
@@ -255,13 +282,13 @@ Short record of what actually shipped, what is deliberately deferred and why. St
 
 AQA's raw-mark archive page lists every past series, so all five available June series were re-derived:
 
-| Series | Rows | Exact | Mismatched |
-| --- | --- | --- | --- |
-| June 2025 | 218 | 213 | 0 |
-| June 2024 | 221 | 219 | 0 |
-| June 2023 | 215 | 204 | 0 |
-| June 2022 | 63 | 42 | 0 |
-| June 2019 | 219 | 217 | 0 |
+| Series    | Rows | Exact | Mismatched |
+| --------- | ---- | ----- | ---------- |
+| June 2025 | 218  | 213   | 0          |
+| June 2024 | 221  | 219   | 0          |
+| June 2023 | 215  | 204   | 0          |
+| June 2022 | 63   | 42    | 0          |
+| June 2019 | 219  | 217   | 0          |
 
 No row contradicts its official PDF. June 2020/2021 were cancelled series and have no tables.
 Run with `npm run data:crosscheck:aqa`.
@@ -363,9 +390,7 @@ Option rows (AQA "OPTION BB" / "HISTORY AA", Edexcel History paper routes such a
 - AQA June 2019 published RS Short Course twice (once as "SHORT COURSE OPTION A", once as "SC OPT A") with a one-mark difference. `scripts/normalise-subjects.mjs` now keeps the fuller title, which corrects two rows by one mark, and records the drop.
 - Dataset settles at **3,205 rows**, 160 subject entries, 1,105 subject-series; build still emits 324 static pages.
 
-
 Option column follow-up: the first write appended a second trailing field once the column already existed, so rows were 18 fields wide against a 17-field header and Edexcel History routes still looked unlabelled. `scripts/add-option-column.mjs` now splices at the option index instead of appending, which keeps the CSV rectangular and lifts labelled rows to 1,645 (617 distinct routes), including Pearson's "History (10, 2A & 30)" form.
-
 
 ### Route picker for History and RE
 
@@ -376,7 +401,6 @@ Large option sets were still collapsed to a single "middle" route on the page ev
 - A selected route wins over `?tier=`, because a route belongs to exactly one tier; tier chips are hidden while a route is selected.
 - Verified in the browser: AQA History route AA shows 2025 grade 9 = 114 (default 119), route BB marked 100/168 reports grade 7 and 8 marks to grade 8, and AQA Mathematics still has no route selector.
 - `gcse.json` grows 105 KB -> 182 KB; build still emits 324 static pages.
-
 
 ### Edexcel June 2018 from the Pearson archive
 
@@ -408,187 +432,184 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
 
 **Shipped**
 
-  - Every `/_serverFn/*` request returned the SPA `index.html` (200, `text/html`) in dev, in the built
-    worker and on the live site. `listCoursesPublic()` therefore resolved to `{}`, `/courses` crashed on
-    `courses.filter`, and every Supabase-backed screen (courses, admin, login) was dead.
-    Cause: the app is a client-rendered SPA, so Nitro falls back to the root `index.html` as the
-    renderer template for all paths and never invokes the compiled Start entry.
-  - `vite.config.ts` now registers a Nitro handler for `/_serverFn/**`, implemented in
-    `src/lib/server-fn-handler.ts` as `fetchViteEnv("ssr", req)`. The handler forwards to the Start
-    entry, which is what calls the server function.
-  - `src/start.ts` adds `createCsrfMiddleware({ filter: serverFn, allowRequestsWithoutOriginCheck: true })`
-    so cross-site POSTs to server functions are rejected while headerless clients still work.
-  - Supabase clients read `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY` (runtime) as well as the
-    `VITE_*` names, so the Cloudflare Pages environment variables are honoured; the browser client
-    initialises lazily behind a proxy and clears stale sessions.
-  - `src/routes/courses.index.tsx` tolerates a non-array result and shows a retry banner instead of
-    crashing the route.
-  - `scripts/emit-static-html.mjs` also excludes `/sitemap.xml` and `/pages.json` from the worker
-    catch-all, so crawlers receive XML/JSON rather than the app shell.
-  - `.env.example` documents the five variables; `.dev.vars` stays gitignored.
+- Every `/_serverFn/*` request returned the SPA `index.html` (200, `text/html`) in dev, in the built
+  worker and on the live site. `listCoursesPublic()` therefore resolved to `{}`, `/courses` crashed on
+  `courses.filter`, and every Supabase-backed screen (courses, admin, login) was dead.
+  Cause: the app is a client-rendered SPA, so Nitro falls back to the root `index.html` as the
+  renderer template for all paths and never invokes the compiled Start entry.
+- `vite.config.ts` now registers a Nitro handler for `/_serverFn/**`, implemented in
+  `src/lib/server-fn-handler.ts` as `fetchViteEnv("ssr", req)`. The handler forwards to the Start
+  entry, which is what calls the server function.
+- `src/start.ts` adds `createCsrfMiddleware({ filter: serverFn, allowRequestsWithoutOriginCheck: true })`
+  so cross-site POSTs to server functions are rejected while headerless clients still work.
+- Supabase clients read `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY` (runtime) as well as the
+  `VITE_*` names, so the Cloudflare Pages environment variables are honoured; the browser client
+  initialises lazily behind a proxy and clears stale sessions.
+- `src/routes/courses.index.tsx` tolerates a non-array result and shows a retry banner instead of
+  crashing the route.
+- `scripts/emit-static-html.mjs` also excludes `/sitemap.xml` and `/pages.json` from the worker
+  catch-all, so crawlers receive XML/JSON rather than the app shell.
+- `.env.example` documents the five variables; `.dev.vars` stays gitignored.
 
 **Verified**
 
-  - `npm run check` and `npm run check:build` pass (322 static pages, sitemap 322 URLs).
-  - Local production worker: `/_serverFn/<listCoursesPublic>` returns `application/json` with real
-    courses, `/sitemap.xml` is `application/xml` (45 KB), `/pages.json` is JSON, cross-site POSTs get 403.
-  - Supabase project reachable with the publishable key: REST `courses` returns rows and the password
-    grant returns `invalid_credentials` for a bogus account (expected), so the app's client config is
-    correct. Preview-automation typing hangs on any input (even a plain detached element), so form
-    submission was validated through the client module instead.
+- `npm run check` and `npm run check:build` pass (322 static pages, sitemap 322 URLs).
+- Local production worker: `/_serverFn/<listCoursesPublic>` returns `application/json` with real
+  courses, `/sitemap.xml` is `application/xml` (45 KB), `/pages.json` is JSON, cross-site POSTs get 403.
+- Supabase project reachable with the publishable key: REST `courses` returns rows and the password
+  grant returns `invalid_credentials` for a bogus account (expected), so the app's client config is
+  correct. Preview-automation typing hangs on any input (even a plain detached element), so form
+  submission was validated through the client module instead.
 
 **Deferred**
 
-  - Production deployment still needs a rebuild on Cloudflare; the live site was serving a stale worker.
-  - Unknown paths still return the SPA shell with 200 rather than a 404.
+- Production deployment still needs a rebuild on Cloudflare; the live site was serving a stale worker.
+- Unknown paths still return the SPA shell with 200 rather than a 404.
 
 ## 2026-11-25 — OCR History A routes, AQA Food 2019, per-series totals
 
 **Shipped**
 
-  - OCR History A (J410) June 2023-2026: 47 new rows, one per published route
-    (`Option AA: 01+08+11 Overall 210 ...`). OCR prints those routes under the component rows with no
-    specification code on the line, so the generic importer never saw them and the page stopped at
-    2022. `scripts/import-ocr-history-options.mjs` reads the cached archive PDFs and writes the rows
-    with the route in the Option column: 12 routes in 2023, 11 in 2024, 12 in 2025, 12 in 2026
-    (AA, AB, BA, BB, BC, EA, FA, FB, FC, GA, GB, GC).
-  - AQA Food Preparation & Nutrition June 2019 (`8585`, 200 marks, 9-1 = 173/160/147/131/115/100/75/50/26).
-    The 2019 PDF prints `8585FOOD PREPARATION AND NUTRITION200...`, so the old line parser read the code
-    as `8585F` and the title as `OOD PREPARATION ...`; the June 2018 row carried that damage in the CSV.
-    `scripts/lib/aqa-pdf.mjs` now puts a glued tier letter back into the title, and
-    `scripts/fix-aqa-food.mjs` repairs the damaged row and inserts the missing series.
-  - Per-series totals: the builder records each series' own total (`year_max`) when a specification was
-    re-totalled, and OCR History A is excluded from the rescale that assumes one total per spec. Its
-    2018/2019 rows keep the published 210-mark numbers, 2022 keeps 160, and 2023-2026 keep 210; the
-    table labels the years that differ and the header names the series the total belongs to.
-  - Route picker: routes are ordered by how many series they were published in, the ten most common
-    are listed directly and the rest sit in an "All N published routes" group (AQA History has 231,
-    Edexcel History 394), so the picker opens on the combinations students actually sit.
-  - The builder no longer merges routes that share a boundary ladder. It deduped on the numbers alone,
-    so BA and AA (identical in 2023 and 2025) collapsed into one route and three OCR routes lost two
-    series each. Route-heavy subjects now dedupe on route plus numbers; small option sets that repeat
-    one ladder (AQA Computer Science 8525 A/B/C) still collapse to a single subject.
-  - Specification hand-overs are linked: a spec whose last series is followed by a re-coded version of
-    the same subject now says so ("From 2026 this subject is examined as French (1FR1)", "From 2022
-    this subject is examined as Computer Science (8525)"), so a missing 2026 row reads as a new spec
-    rather than missing data.
-  - Edexcel French/German/Spanish display names no longer inherit the first row's tier and paper
-    combination: "French (Foundation) (1F 2F 3F 4F)" is now "French (1FR0)" and the new 2026
-    specification reads "French (1FR1)". The 2026 series was already in the data under 1FR1/1GN1/1SP1
-    (200 marks), which is a different specification from 1FR0 (280 marks), so it stays a separate page.
+- OCR History A (J410) June 2023-2026: 47 new rows, one per published route
+  (`Option AA: 01+08+11 Overall 210 ...`). OCR prints those routes under the component rows with no
+  specification code on the line, so the generic importer never saw them and the page stopped at 2022. `scripts/import-ocr-history-options.mjs` reads the cached archive PDFs and writes the rows
+  with the route in the Option column: 12 routes in 2023, 11 in 2024, 12 in 2025, 12 in 2026
+  (AA, AB, BA, BB, BC, EA, FA, FB, FC, GA, GB, GC).
+- AQA Food Preparation & Nutrition June 2019 (`8585`, 200 marks, 9-1 = 173/160/147/131/115/100/75/50/26).
+  The 2019 PDF prints `8585FOOD PREPARATION AND NUTRITION200...`, so the old line parser read the code
+  as `8585F` and the title as `OOD PREPARATION ...`; the June 2018 row carried that damage in the CSV.
+  `scripts/lib/aqa-pdf.mjs` now puts a glued tier letter back into the title, and
+  `scripts/fix-aqa-food.mjs` repairs the damaged row and inserts the missing series.
+- Per-series totals: the builder records each series' own total (`year_max`) when a specification was
+  re-totalled, and OCR History A is excluded from the rescale that assumes one total per spec. Its
+  2018/2019 rows keep the published 210-mark numbers, 2022 keeps 160, and 2023-2026 keep 210; the
+  table labels the years that differ and the header names the series the total belongs to.
+- Route picker: routes are ordered by how many series they were published in, the ten most common
+  are listed directly and the rest sit in an "All N published routes" group (AQA History has 231,
+  Edexcel History 394), so the picker opens on the combinations students actually sit.
+- The builder no longer merges routes that share a boundary ladder. It deduped on the numbers alone,
+  so BA and AA (identical in 2023 and 2025) collapsed into one route and three OCR routes lost two
+  series each. Route-heavy subjects now dedupe on route plus numbers; small option sets that repeat
+  one ladder (AQA Computer Science 8525 A/B/C) still collapse to a single subject.
+- Specification hand-overs are linked: a spec whose last series is followed by a re-coded version of
+  the same subject now says so ("From 2026 this subject is examined as French (1FR1)", "From 2022
+  this subject is examined as Computer Science (8525)"), so a missing 2026 row reads as a new spec
+  rather than missing data.
+- Edexcel French/German/Spanish display names no longer inherit the first row's tier and paper
+  combination: "French (Foundation) (1F 2F 3F 4F)" is now "French (1FR0)" and the new 2026
+  specification reads "French (1FR1)". The 2026 series was already in the data under 1FR1/1GN1/1SP1
+  (200 marks), which is a different specification from 1FR0 (280 marks), so it stays a separate page.
 
 **Verified**
 
-  - Every added row was re-read from the cached board PDFs and checked for a non-increasing ladder
-    within its own max mark; no rescaling is applied to OCR History A.
-  - `npm run data:build`: 159 subjects, 1,126 subject-series, no warnings; `npm run check` passes
-    (322 static pages, sitemap 322 URLs).
-  - OCR History A now has 2018, 2019, 2022, 2023, 2024, 2025, 2026 with a 12-route picker.
+- Every added row was re-read from the cached board PDFs and checked for a non-increasing ladder
+  within its own max mark; no rescaling is applied to OCR History A.
+- `npm run data:build`: 159 subjects, 1,126 subject-series, no warnings; `npm run check` passes
+  (322 static pages, sitemap 322 URLs).
+- OCR History A now has 2018, 2019, 2022, 2023, 2024, 2025, 2026 with a 12-route picker.
 
 **Deferred, with the reason**
 
-  - OCR Art 2022 and Edexcel History 1HI0 2022 were still open at this point; both are closed or
-    explained in the next section.
+- OCR Art 2022 and Edexcel History 1HI0 2022 were still open at this point; both are closed or
+  explained in the next section.
 
 ## 2026-11-25 — Last remaining series gaps
 
 **Shipped**
 
-  - OCR Art & Design June 2022 (J170-J176) is now in the data. OCR removed Component 02 (the externally
-    set task) for summer 2022 — "We have removed Component (02): Externally set task for summer 2022" —
-    so the qualification was assessed on the 120-mark Portfolio alone. The June 2022 boundaries document
-    therefore prints one row per title (`J170 01 Art, Craft and Design: Portfolio Raw 120 ...`) and no
-    `Overall` row: with a single component the portfolio boundary is the qualification boundary.
-    `scripts/import-ocr-art-2022.mjs` imports those seven rows at 120 marks.
-  - Art is excluded from the builder's rescale (like OCR History A), so 2022 keeps its published
-    120-mark numbers instead of being multiplied up to 200. The table labels the year `2022 out of 120`
-    and the header lists the different total, so all four totals (2018, 2019, 2022, 2023-2026) read
-    correctly side by side.
-  - Pages now name a series they cannot show. `seriesGaps()` finds years missing between the first and
-    last published series (2020 and 2021 are skipped: those exams were cancelled) and renders them in a
-    "Series with no overall boundary" box under the table. Notes live in `src/data/series-notes.json`;
-    the Edexcel History page now says why 2022 is absent instead of silently jumping from 2023 to 2019.
+- OCR Art & Design June 2022 (J170-J176) is now in the data. OCR removed Component 02 (the externally
+  set task) for summer 2022 — "We have removed Component (02): Externally set task for summer 2022" —
+  so the qualification was assessed on the 120-mark Portfolio alone. The June 2022 boundaries document
+  therefore prints one row per title (`J170 01 Art, Craft and Design: Portfolio Raw 120 ...`) and no
+  `Overall` row: with a single component the portfolio boundary is the qualification boundary.
+  `scripts/import-ocr-art-2022.mjs` imports those seven rows at 120 marks.
+- Art is excluded from the builder's rescale (like OCR History A), so 2022 keeps its published
+  120-mark numbers instead of being multiplied up to 200. The table labels the year `2022 out of 120`
+  and the header lists the different total, so all four totals (2018, 2019, 2022, 2023-2026) read
+  correctly side by side.
+- Pages now name a series they cannot show. `seriesGaps()` finds years missing between the first and
+  last published series (2020 and 2021 are skipped: those exams were cancelled) and renders them in a
+  "Series with no overall boundary" box under the table. Notes live in `src/data/series-notes.json`;
+  the Edexcel History page now says why 2022 is absent instead of silently jumping from 2023 to 2019.
 
 **Verified**
 
-  - A spec-level sweep of the CSV (every spec code, every June series) now finds no interior hole in the
-    GCSE dataset at all: the only two left were OCR Art 2022 and Edexcel History 1HI0 2022.
-  - `npm run data:build`: 159 subjects, 1,133 subject-series, no warnings; `npm run check` passes
-    (322 static pages, sitemap 322 URLs).
-  - OCR Art & Design: Fine Art now lists 2018-2026 with `2022 out of 120` and a grade 9 boundary of 112
-    (published), and Edexcel History shows the 2022 note under its 2026-2018 table.
+- A spec-level sweep of the CSV (every spec code, every June series) now finds no interior hole in the
+  GCSE dataset at all: the only two left were OCR Art 2022 and Edexcel History 1HI0 2022.
+- `npm run data:build`: 159 subjects, 1,133 subject-series, no warnings; `npm run check` passes
+  (322 static pages, sitemap 322 URLs).
+- OCR Art & Design: Fine Art now lists 2018-2026 with `2022 out of 120` and a grade 9 boundary of 112
+  (published), and Edexcel History shows the 2022 note under its 2026-2018 table.
 
 **Deferred, with the reason**
 
-  - Edexcel History 1HI0 June 2022: Pearson's "Grade Boundaries Edexcel GCSE (9-1) June 2022" document
-    lists `1HIA` (History A, 132 marks) and `1HIB` (History B, 116 marks) routes and no `1HI0` row at
-    all. The addendum/v2 file names Pearson would use for a corrected edition return 404, so no official
-    `1HI0` boundary for that series exists to import; the page explains this rather than guessing.
-
+- Edexcel History 1HI0 June 2022: Pearson's "Grade Boundaries Edexcel GCSE (9-1) June 2022" document
+  lists `1HIA` (History A, 132 marks) and `1HIB` (History B, 116 marks) routes and no `1HI0` row at
+  all. The addendum/v2 file names Pearson would use for a corrected edition return 404, so no official
+  `1HI0` boundary for that series exists to import; the page explains this rather than guessing.
 
 ## 2026-11-26 — Full grade-table refresh
 
 **Checked, not assumed**
 
-  - Every source document behind the tables was re-downloaded and compared byte for byte with the
-    cached copy used to build the data. AQA June 2017-2024 and 2026, OCR June 2018-2026 and Edexcel
-    June 2018-2026 are identical to the files the boards serve today (SHA-256 match), so no table is
-    built from a superseded edition. AQA's `AQA-GCSE-GDE-BDY-JUN-2025.PDF` URL now returns an HTML
-    error page; the 450 KB June 2025 document already in `.cache` is the real one and stays in use.
-  - The completeness sweep was rerun: 159 subjects, 1,133 subject-series, no interior hole beyond the
-    documented Edexcel History 1HI0 June 2022.
+- Every source document behind the tables was re-downloaded and compared byte for byte with the
+  cached copy used to build the data. AQA June 2017-2024 and 2026, OCR June 2018-2026 and Edexcel
+  June 2018-2026 are identical to the files the boards serve today (SHA-256 match), so no table is
+  built from a superseded edition. AQA's `AQA-GCSE-GDE-BDY-JUN-2025.PDF` URL now returns an HTML
+  error page; the 450 KB June 2025 document already in `.cache` is the real one and stays in use.
+- The completeness sweep was rerun: 159 subjects, 1,133 subject-series, no interior hole beyond the
+  documented Edexcel History 1HI0 June 2022.
 
 **Two real problems found and fixed**
 
-  - **Rescaled numbers are gone.** The builder used to multiply a series onto the latest total whenever
-    a specification changed total, so AQA History's June 2022 rows (published out of 124) were printed
-    as if out of 168 — grade 9 showed 117, a number AQA never published. The multiplication has been
-    removed: every series now keeps the total its own document printed and the table labels the year
-    (`2022 out of 124`). 32 series are affected, all of them genuine re-totallings: the reduced summer
-    2022 papers (AQA History 124, AQA English Literature 130, AQA Art 96, OCR Geography A 167,
-    OCR PE 120, OCR English Literature 120, OCR Ancient History 165, Edexcel Geography B 206,
-    Edexcel PE 300), OCR History A's move from 160 to 210 marks in 2023, and the 120-mark OCR Art
-    portfolio in 2022. `src/data/gcse-meta.json` now records the list under `retotalled`.
-  - **Edexcel November 2021 removed (25 rows).** Those rows are not qualification boundaries: Edexcel
-    Art & Design is 180 marks (108 + 72) yet the November 2021 row was 72 marks with grade 9 at 57
-    (79%), i.e. the Component 2 table; Music 80, DT 100 and PE 210 are component totals too, against
-    200/200/350 elsewhere. No cached document or importer in the repo produces these rows, so they
-    could not be verified and are gone rather than rescaled into numbers nobody published. Edexcel now
-    starts in June 2018 with no November 2021 column.
+- **Rescaled numbers are gone.** The builder used to multiply a series onto the latest total whenever
+  a specification changed total, so AQA History's June 2022 rows (published out of 124) were printed
+  as if out of 168 — grade 9 showed 117, a number AQA never published. The multiplication has been
+  removed: every series now keeps the total its own document printed and the table labels the year
+  (`2022 out of 124`). 32 series are affected, all of them genuine re-totallings: the reduced summer
+  2022 papers (AQA History 124, AQA English Literature 130, AQA Art 96, OCR Geography A 167,
+  OCR PE 120, OCR English Literature 120, OCR Ancient History 165, Edexcel Geography B 206,
+  Edexcel PE 300), OCR History A's move from 160 to 210 marks in 2023, and the 120-mark OCR Art
+  portfolio in 2022. `src/data/gcse-meta.json` now records the list under `retotalled`.
+- **Edexcel November 2021 removed (25 rows).** Those rows are not qualification boundaries: Edexcel
+  Art & Design is 180 marks (108 + 72) yet the November 2021 row was 72 marks with grade 9 at 57
+  (79%), i.e. the Component 2 table; Music 80, DT 100 and PE 210 are component totals too, against
+  200/200/350 elsewhere. No cached document or importer in the repo produces these rows, so they
+  could not be verified and are gone rather than rescaled into numbers nobody published. Edexcel now
+  starts in June 2018 with no November 2021 column.
 
 **Verified**
 
-  - `npm run data:build`: 159 subjects, 1,133 subject-series, 32 re-totalled series, no warnings.
-  - `npm run check` passes (valid datasets, 322 pages and sitemap URLs).
-  - AQA History 2022 now reads 86 for grade 9 with `out of 124`; AQA Art 2022 reads 81 with
-    `out of 96`; OCR Geography A 2022 reads 124 with `out of 167`.
-
+- `npm run data:build`: 159 subjects, 1,133 subject-series, 32 re-totalled series, no warnings.
+- `npm run check` passes (valid datasets, 322 pages and sitemap URLs).
+- AQA History 2022 now reads 86 for grade 9 with `out of 124`; AQA Art 2022 reads 81 with
+  `out of 96`; OCR Geography A 2022 reads 124 with `out of 167`.
 
 ## 2026-11-26 — Board index pages, CSV shape guard
 
 **Shipped**
 
-  - `/gcse` and `/gcse/<board>` now exist. They were missing: the only way into a subject
-    table was the explorer's selects or a search result, and both URLs rendered the client 404.
-    `/gcse` lists the three boards with their subject counts and series range; `/gcse/aqa`
-    (and Edexcel, OCR) lists every subject with its series count and latest series. Both are
-    emitted as static HTML (326 pages, 326 sitemap URLs) and linked from the subject-page
-    breadcrumb.
-  - The four AQA Art 8201 rows whose `Series` cell read `none` are gone. They were duplicates of
-    correct rows whose title (`ART & DESIGN (ART,CRAFT & DES)`) contained an unquoted comma: the
-    comma shifted every later column, so the tier became `CRAFT & DES)` and the series became
-    `none`. The builder skipped them, which is why the data was already right, but the CSV was not.
-  - `data:verify` now rejects that shape: every row must have the header's field count, a
-    `Series` of `June YYYY` or `November YYYY`, and a tier of `none`, `F` or `H`. Verified by
-    injecting the bad row again — the audit fails with `bad series "none"` and `bad tier
-    "CRAFT & DES)"`.
+- `/gcse` and `/gcse/<board>` now exist. They were missing: the only way into a subject
+  table was the explorer's selects or a search result, and both URLs rendered the client 404.
+  `/gcse` lists the three boards with their subject counts and series range; `/gcse/aqa`
+  (and Edexcel, OCR) lists every subject with its series count and latest series. Both are
+  emitted as static HTML (326 pages, 326 sitemap URLs) and linked from the subject-page
+  breadcrumb.
+- The four AQA Art 8201 rows whose `Series` cell read `none` are gone. They were duplicates of
+  correct rows whose title (`ART & DESIGN (ART,CRAFT & DES)`) contained an unquoted comma: the
+  comma shifted every later column, so the tier became `CRAFT & DES)` and the series became
+  `none`. The builder skipped them, which is why the data was already right, but the CSV was not.
+- `data:verify` now rejects that shape: every row must have the header's field count, a
+  `Series` of `June YYYY` or `November YYYY`, and a tier of `none`, `F` or `H`. Verified by
+  injecting the bad row again — the audit fails with `bad series "none"` and `bad tier
+"CRAFT & DES)"`.
 
 **Verified**
 
-  - `npm run data:build`: 159 subjects, 1,133 subject-series, unchanged (the duplicate rows never
-    reached the dataset).
-  - `npm run check` passes: 326 static pages, 326 sitemap URLs, board index and subject tables
-    emitted.
+- `npm run data:build`: 159 subjects, 1,133 subject-series, unchanged (the duplicate rows never
+  reached the dataset).
+- `npm run check` passes: 326 static pages, 326 sitemap URLs, board index and subject tables
+  emitted.
 
 ## 2026-11-26 — Fixed the freeze when typing into any input
 
@@ -611,10 +632,10 @@ canonical all correct and no nested <html>.
 
 Also in this change:
 
-  - The predictor's chart no longer uses recharts (a ~500 kB dependency) for what
-    is nine bars. Bars are plain divs; the grades are still listed underneath.
-  - vite dev now ignores editor temp directories (`.xxx.tmpdir/**`), which used
-    to crash it with EBUSY on Windows whenever a route file was saved.
+- The predictor's chart no longer uses recharts (a ~500 kB dependency) for what
+  is nine bars. Bars are plain divs; the grades are still listed underneath.
+- vite dev now ignores editor temp directories (`.xxx.tmpdir/**`), which used
+  to crash it with EBUSY on Windows whenever a route file was saved.
 
 **Verified.** On the fixed build, entering 150/240 for AQA GCSE Maths Higher renders
 150 / 240 -> grade by series with nine bars and the page stays responsive.

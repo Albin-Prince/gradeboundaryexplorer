@@ -25,7 +25,11 @@ function boardDocuments(board: string): number {
 
 export function QualificationHub({ qualification }: { qualification: "GCSE" | "A-Level" }) {
   const listCourses = useServerFn(listCoursesPublic);
-  const coursesQuery = useQuery({ queryKey: ["courses-public"], queryFn: () => listCourses(), retry: false });
+  const coursesQuery = useQuery({
+    queryKey: ["courses-public"],
+    queryFn: () => listCourses(),
+    retry: false,
+  });
   const courses: any[] = Array.isArray(coursesQuery.data)
     ? (coursesQuery.data as any[]).filter(
         (course) => (course.qualification || "GCSE") === qualification,
@@ -52,20 +56,15 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
             <span className="font-medium text-foreground">{qualification}</span>
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground">
-              {isGcse ? "G" : "A"}
-            </span>
-            <div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {qualification} courses
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {isGcse
-                  ? `${subjectCount} subjects across ${boards.length} exam boards — pick a board, then your subject.`
-                  : "A-Level course notes and past papers, added subject by subject."}
-              </p>
-            </div>
+          <div className="mt-4">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {qualification} courses
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {isGcse
+                ? `${subjectCount} subjects across ${boards.length} exam boards — pick a board, then your subject.`
+                : "A-Level course notes and past papers, added subject by subject."}
+            </p>
           </div>
         </div>
       </section>
@@ -89,18 +88,23 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
                     className="card-panel card-hover group flex h-full flex-col gap-4 p-6"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary text-base font-extrabold text-primary-foreground">
+                      <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#eef2fe] text-base font-bold text-[#265bf6]">
                         {board[0]}
                       </span>
                       <span className="text-xl font-extrabold tracking-tight">{board}</span>
                     </span>
                     <span className="block text-sm text-muted-foreground">
                       {subjects.length} GCSE subjects
-                      {documents > 0 ? ` · ${documents.toLocaleString("en-GB")} official papers` : ""}
+                      {documents > 0
+                        ? ` · ${documents.toLocaleString("en-GB")} official papers`
+                        : ""}
                     </span>
                     <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                       Browse {board} subjects
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </span>
                   </Link>
                 );
@@ -111,8 +115,9 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
           <section className="card-panel p-6">
             <h2 className="text-lg font-bold">A-Level is being built</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              A-Level courses and papers are added as they are created. In the meantime, every GCSE board and
-              subject is already here with its boundaries, mark converter and official papers.
+              A-Level courses and papers are added as they are created. In the meantime, every GCSE
+              board and subject is already here with its boundaries, mark converter and official
+              papers.
             </p>
             <Link to="/courses/gcse" className="btn btn-primary btn-sm mt-4">
               Browse GCSE
@@ -129,14 +134,21 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {courses.map((course) => (
                 <li key={course.id}>
-                  <Link to="/courses/$slug" params={{ slug: course.slug }} className="card-panel card-hover flex items-center justify-between gap-3 p-4">
+                  <Link
+                    to="/courses/$slug"
+                    params={{ slug: course.slug }}
+                    className="card-panel card-hover flex items-center justify-between gap-3 p-4"
+                  >
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{course.title}</span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         {[course.exam_board, course.qualification].filter(Boolean).join(" · ")}
                       </span>
                     </span>
-                    <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </li>
               ))}
@@ -152,7 +164,9 @@ export function BoardSubjects({ board }: { board: string }) {
   const subjects = useMemo(() => listSubjects(board), [board]);
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
-  const visible = needle ? subjects.filter((subject) => subject.toLowerCase().includes(needle)) : subjects;
+  const visible = needle
+    ? subjects.filter((subject) => subject.toLowerCase().includes(needle))
+    : subjects;
 
   return (
     <div>
@@ -174,16 +188,14 @@ export function BoardSubjects({ board }: { board: string }) {
             <span className="font-medium text-foreground">{board}</span>
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground">
-              {board[0]}
-            </span>
-            <div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{board} GCSE subjects</h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {subjects.length} subjects — boundaries, mark converter and official papers where published.
-              </p>
-            </div>
+          <div className="mt-4">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {board} GCSE subjects
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {subjects.length} subjects — boundaries, mark converter and official papers where
+              published.
+            </p>
           </div>
         </div>
       </section>
@@ -229,7 +241,10 @@ export function BoardSubjects({ board }: { board: string }) {
                         : "Boundaries · converter"}
                     </span>
                   </span>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-muted-foreground"
+                    aria-hidden="true"
+                  />
                 </Link>
               </li>
             ))}

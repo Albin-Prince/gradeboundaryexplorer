@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { GraduationCap } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 
@@ -27,64 +28,73 @@ export function SiteFooter() {
   }
   for (const arr of grouped.values()) arr.sort((a, b) => a.sort_order - b.sort_order);
 
+  const visibleColumns = COLUMNS.filter((col) => (grouped.get(col) ?? []).length > 0);
+
   return (
-    <footer className="mt-16 border-t border-border bg-surface">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.6fr_repeat(4,1fr)]">
-        <div>
+    <footer className="mt-20 border-t border-[#ececec] bg-white">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 md:flex-row md:gap-14">
+        <div className="shrink-0 md:w-[32%]">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary text-base font-extrabold text-primary-foreground">
-              G
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#265bf6] text-white">
+              <GraduationCap className="h-[19px] w-[19px]" aria-hidden="true" />
             </span>
-            <span className="text-[15px] font-extrabold tracking-tight">Grade Explorer</span>
+            <span className="text-[17px] font-extrabold tracking-[-0.03em] text-[#0a0a0a]">
+              Grade Explorer
+            </span>
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5f5f5f]">
             Every GCSE grade boundary from AQA, Edexcel and OCR, with a mark-to-grade calculator and
             mock tracking. Built for students, free to use.
           </p>
-          <p className="mt-4 text-xs text-muted-foreground">
+          <p className="mt-4 text-xs text-[#8a8a8a]">
             Independent study tool. Not endorsed by any exam board.
           </p>
         </div>
 
-        <div>
-          <h4 className="text-xs font-bold uppercase tracking-widest text-foreground">Study tools</h4>
-          <ul className="mt-3 space-y-2">
-            {TOOLS.map((tool) => (
-              <li key={tool.to}>
-                <Link to={tool.to as any} className="text-sm text-muted-foreground hover:text-primary">
-                  {tool.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {COLUMNS.map((col) => (
-          <div key={col}>
-            <h4 className="text-xs font-bold uppercase tracking-widest text-foreground">{col}</h4>
-            <ul className="mt-3 space-y-2">
-              {grouped.get(col)!.length === 0 && (
-                <li className="text-sm text-muted-foreground/70">—</li>
-              )}
-              {grouped.get(col)!.map((p) => (
-                <li key={p.slug}>
+        <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-4">
+          <div>
+            <h4 className="text-[13px] font-semibold text-[#0a0a0a]">Study tools</h4>
+            <ul className="mt-3.5 space-y-2.5">
+              {TOOLS.map((tool) => (
+                <li key={tool.to}>
                   <Link
-                    to="/p/$slug"
-                    params={{ slug: p.slug }}
-                    className="text-sm text-muted-foreground hover:text-primary"
+                    to={tool.to as any}
+                    className="text-sm text-[#5f5f5f] transition-colors hover:text-[#265bf6]"
                   >
-                    {p.title}
+                    {tool.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
-        ))}
+
+          {visibleColumns.map((col) => (
+            <div key={col}>
+              <h4 className="text-[13px] font-semibold text-[#0a0a0a]">{col}</h4>
+              <ul className="mt-3.5 space-y-2.5">
+                {grouped.get(col)!.map((p) => (
+                  <li key={p.slug}>
+                    <Link
+                      to="/p/$slug"
+                      params={{ slug: p.slug }}
+                      className="text-sm text-[#5f5f5f] transition-colors hover:text-[#265bf6]"
+                    >
+                      {p.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="border-t border-border">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© {new Date().getFullYear()} Grade Explorer. Boundaries are facts, sourced from the boards.</p>
+      <div className="border-t border-[#ececec]">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-[#8a8a8a] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            © {new Date().getFullYear()} Grade Explorer. Boundaries are facts, sourced from the
+            boards.
+          </p>
           <p>Data for reference only — always check the official board document.</p>
         </div>
       </div>
