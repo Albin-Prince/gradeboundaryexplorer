@@ -3,6 +3,27 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-27 — Papers remember where you were, reports get their own button
+
+**Shipped**
+
+  - The viewer remembers each paper. Which tab and whether split view was on are stored per paper
+    in `localStorage`, and the split reopens by itself when you come back to that paper's link;
+    nothing is sent anywhere and a blocked storage just means no memory.
+  - The subject page reopens the series you last read and marks that paper row `Last opened`, so
+    returning to a subject lands where you stopped instead of on the newest series.
+  - The examiner report is now its own button on each series, not a third pill on every paper row:
+    AQA and OCR publish one report per series, so it sits beside the series title and opens with the
+    paper's question paper and mark scheme still available as tabs.
+  - Letter-coded AQA components are spelled out: `Paper CE` is `NEA (coursework)`, `Paper W` is
+    `Written paper`, plus `Coursework`, `Externally set assignment`, `Performance` and `Practical
+    endorsement`. Rows with no documents are dropped instead of listing `QP n/a / MS n/a`.
+
+**Note**
+
+  - A PDF rendered in another origin's viewer cannot report its scroll position, so the remembered
+    position is the document and split choice, not the page inside the PDF.
+
 ## 2026-11-27 — Paper, mark scheme and examiner report in one viewer
 
 **Shipped**

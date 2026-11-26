@@ -18,6 +18,30 @@ for (const file of ["aqa-papers.json", "ocr-papers.json"]) {
   console.log("merged", file, Object.keys(parsed).join(","));
 }
 
+// AQA publishes some components by letter code only: 8852/CE is the centre-endorsed
+// NEA, not "Paper CE". Expand the codes we know into the wording students see on
+// the board's own specification page, and leave everything else untouched.
+const COMPONENT_LABELS = {
+  "Paper W": "Written paper",
+  "Paper C": "Coursework",
+  "Paper CE": "NEA (coursework)",
+  "Paper X": "Externally set assignment",
+  "Paper P": "Performance",
+  "Paper PE": "Practical endorsement",
+};
+
+function normaliseLabel(label) {
+  return COMPONENT_LABELS[label] ?? label;
+}
+
+for (const subjects of Object.values(merged)) {
+  for (const subject of Object.values(subjects)) {
+    for (const series of subject.papers) {
+      for (const paper of series.papers) paper.label = normaliseLabel(paper.label);
+    }
+  }
+}
+
 let documents = 0;
 for (const subjects of Object.values(merged)) {
   for (const subject of Object.values(subjects)) {

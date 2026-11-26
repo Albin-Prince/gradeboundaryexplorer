@@ -5,14 +5,18 @@ import { ChevronDown, FileText } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
 import { getSubjectPapers } from "@/lib/papers.functions";
 import { countDocuments, type PaperEntry, type SubjectPapers } from "@/lib/papers";
+import { lastViewedBase } from "@/lib/viewer-memory";
 
-const DOCS = [
+/** Documents shown as a pill on each paper row. Reports belong to the series. */
+const PAPER_DOCS = [
   { key: "qp", label: "Question paper", short: "QP" },
   { key: "ms", label: "Mark scheme", short: "MS" },
-  { key: "er", label: "Examiner report", short: "ER" },
 ] as const;
 
 const FIRST_VISIBLE = 4;
+
+const baseOf = (subject: string, seriesLabel: string, paperLabel: string) =>
+  `${subject} · ${seriesLabel} · ${paperLabel}`;
 
 export function PapersSection({
   board,
@@ -27,6 +31,7 @@ export function PapersSection({
   const [data, setData] = useState<SubjectPapers | null>(null);
   const [open, setOpen] = useState<string[]>([]);
   const [visible, setVisible] = useState(FIRST_VISIBLE);
+  const [lastBase, setLastBase] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -34,7 +39,18 @@ export function PapersSection({
       .then((papers) => {
         if (!alive || !papers) return;
         setData(papers);
-        setOpen(papers.papers[0] ? [papers.papers[0].id] : []);
+
+        // Reopen the series and paper this subject was last read at.
+        const remembered = lastViewedBase(`${subject} · `);
+        const base = remembered?.base ?? null;
+        setLastBase(base);
+        const index = base
+          ? papers.papers.findIndex((series) =>
+              series.papers.some((paper) => baseOf(subject, series.label, paper.label) === base),
+            )
+          : -1;
+        if (index >= FIRST_VISIBLE) setVisible(index + 1);
+        setOpen([index >= 0 ? papers.papers[index].id : papers.papers[0]?.id].filter(Boolean));
       })
       .catch(() => undefined);
     return () => {
@@ -59,7 +75,7 @@ export function PapersSection({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="papers-heading" className="section-title">
-            Past papers & mark schemes
+            Past papers, mark schemes & examiner reports
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             {total.toLocaleString("en-GB")} official {board} documents across {data.papers.length}{" "}
@@ -77,44 +93,77 @@ export function PapersSection({
       </div>
 
       <div className="mt-4 space-y-3">
-          {series.map((row, index) => {
-            const expanded = open.includes(row.id);
-            return (
-              <div
-                key={row.id}
-                className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]"
-              >
+        {series.map((row, index) => {
+          const expanded = open.includes(row.id);
+          const papers = row.papers.filter((paper) => paper.qp || paper.ms);
+          const report = row.papers.find((paper) => paper.er);
+          return (
+            <div
+              key={row.id}
+              className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-card)]"
+            >
+              <div className="flex flex-wrap items-center gap-2 px-4 py-2">
                 <button
                   type="button"
                   onClick={() => toggle(row.id)}
                   aria-expanded={expanded}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/60"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 py-1.5 text-left transition-colors hover:text-primary"
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
-                        expanded ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate font-bold">{row.label}</span>
-                    {index === 0 && <span className="chip shrink-0">Latest</span>}
-                  </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">
-                    {row.papers.length} paper{row.papers.length === 1 ? "" : "s"}
-                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate font-bold">{row.label}</span>
+                  {index === 0 && <span className="chip shrink-0">Latest</span>}
+                  {papers.length > 0 && (
+                    <span className="ml-auto shrink-0 pl-2 text-xs text-muted-foreground">
+                      {papers.length} paper{papers.length === 1 ? "" : "s"}
+                    </span>
+                  )}
                 </button>
 
-                {expanded && (
-                  <ul className="divide-y divide-border border-t border-border">
-                    {row.papers.map((paper) => (
+                {report && (
+                  <DocLink
+                    paper={report}
+                    docs={{
+                      qp: row.papers.find((paper) => paper.qp)?.qp ?? null,
+                      ms: row.papers.find((paper) => paper.ms)?.ms ?? null,
+                      er: report.er,
+                    }}
+                    docKey="er"
+                    label="Examiner report"
+                    short="ER"
+                    board={board}
+                    base={`${subject} · ${row.label}`}
+                    backPath={backPath}
+                    emphasis
+                  />
+                )}
+              </div>
+
+              {expanded && (
+                <ul className="divide-y divide-border border-t border-border">
+                  {papers.length === 0 && (
+                    <li className="px-4 py-2.5 text-sm text-muted-foreground">
+                      No question paper or mark scheme published for this series.
+                    </li>
+                  )}
+                  {papers.map((paper) => {
+                    const base = baseOf(subject, row.label, paper.label);
+                    const isLast = base === lastBase;
+                    return (
                       <li
                         key={paper.code}
                         className="flex flex-col gap-1.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2"
                       >
-                        <span className="text-sm font-medium">{paper.label}</span>
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="text-sm font-medium">{paper.label}</span>
+                          {isLast && <span className="chip shrink-0">Last opened</span>}
+                        </span>
                         <span className="flex flex-wrap gap-1.5">
-                          {DOCS.map((doc) => (
+                          {PAPER_DOCS.filter((doc) => Boolean(paper[doc.key])).map((doc) => (
                             <DocLink
                               key={doc.key}
                               paper={paper}
@@ -122,28 +171,29 @@ export function PapersSection({
                               label={doc.label}
                               short={doc.short}
                               board={board}
-                              base={`${subject} · ${row.label} · ${paper.label}`}
+                              base={base}
                               backPath={backPath}
                             />
                           ))}
                         </span>
                       </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            );
-          })}
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          );
+        })}
 
-          {data.papers.length > visible && (
-            <button
-              type="button"
-              onClick={() => setVisible(data.papers.length)}
-              className="btn btn-outline btn-sm"
-            >
-              Show all {data.papers.length} series
-            </button>
-          )}
+        {data.papers.length > visible && (
+          <button
+            type="button"
+            onClick={() => setVisible(data.papers.length)}
+            className="btn btn-outline btn-sm"
+          >
+            Show all {data.papers.length} series
+          </button>
+        )}
       </div>
     </section>
   );
@@ -151,22 +201,27 @@ export function PapersSection({
 
 function DocLink({
   paper,
+  docs,
   docKey,
   label,
   short,
   board,
   base,
   backPath,
+  emphasis = false,
 }: {
   paper: PaperEntry;
+  docs?: { qp?: string | null; ms?: string | null; er?: string | null };
   docKey: "qp" | "ms" | "er";
   label: string;
   short: string;
   board: string;
   base: string;
   backPath: string;
+  emphasis?: boolean;
 }) {
-  const url = paper[docKey];
+  const trio = docs ?? paper;
+  const url = trio[docKey];
   if (!url) {
     return (
       <span
@@ -186,12 +241,14 @@ function DocLink({
         title: `${base} · ${label}`,
         base,
         doc: docKey,
-        qp: paper.qp ?? undefined,
-        ms: paper.ms ?? undefined,
-        er: paper.er ?? undefined,
+        qp: trio.qp ?? undefined,
+        ms: trio.ms ?? undefined,
+        er: trio.er ?? undefined,
         back: backPath,
       }}
-      className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary"
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-primary hover:bg-accent hover:text-primary ${
+        emphasis ? "border-primary/40 bg-accent/60 text-primary" : "border-border text-foreground"
+      }`}
       title={`${label} — ${base}`}
     >
       <FileText className="h-3 w-3" aria-hidden="true" />

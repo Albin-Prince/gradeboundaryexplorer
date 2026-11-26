@@ -52,7 +52,7 @@ export const Route = createFileRoute("/_authenticated")({
     const TERMS_KEY = "gradeexplorer_terms_accepted";
     const accepted = typeof window !== "undefined" && localStorage.getItem(TERMS_KEY);
     if (!accepted) {
-      throw redirect({ to: "/p/terms-and-privacy" });
+      throw redirect({ to: "/p/$slug", params: { slug: "terms-and-privacy" } });
     }
 
     return { user };

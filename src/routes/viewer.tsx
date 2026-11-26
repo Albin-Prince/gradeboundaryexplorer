@@ -1,8 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Columns2, Download, ExternalLink, FileWarning, Square } from "lucide-react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { isViewablePdf, safeBackPath } from "@/lib/papers";
+import { recallView, rememberView } from "@/lib/viewer-memory";
 
 const DOCS = [
   { key: "qp", label: "Question paper", short: "Paper" },
@@ -97,6 +98,27 @@ function ViewerPage() {
     split: search.split,
     ...next,
   });
+
+  // Remember what this paper was left on, and reopen it the same way.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current) return;
+    restored.current = true;
+    if (!search.base || search.split) return;
+    const memory = recallView(search.base);
+    if (!memory?.split) return;
+    if (!docs.some((doc) => doc.key === memory.split) || memory.split === active?.key) return;
+    navigate({
+      to: "/viewer",
+      search: withSearch({ split: memory.split }) as any,
+      replace: true,
+    });
+  }, [search.base, search.split]);
+
+  useEffect(() => {
+    if (!search.base || !active) return;
+    rememberView(search.base, active.key, companion?.key);
+  }, [search.base, active?.key, companion?.key]);
 
   if (!src || !allowed) {
     return (
