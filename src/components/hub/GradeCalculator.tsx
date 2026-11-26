@@ -36,17 +36,20 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
   }, [grade, grades, boundaries, mark]);
 
   return (
-    <section className="rounded-xl border border-border bg-card p-5 text-card-foreground sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <section className="card-panel p-5 text-card-foreground sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold">What grade is my mark?</h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+            Mark to grade
+          </p>
+          <h2 className="mt-1 text-xl font-extrabold">What grade is my mark?</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             {latestYear != null ? `${latestYear} boundaries` : "No boundaries available"} · {source.tier || tier} tier · out of {maxMark}
             {option ? ` · route ${option}` : ""}
           </p>
         </div>
         <div
-          className="flex h-16 w-16 items-center justify-center rounded-xl text-3xl font-bold text-white"
+          className="flex h-20 w-20 items-center justify-center rounded-2xl text-4xl font-extrabold text-white shadow-lg"
           style={{ backgroundColor: GRADE_COLORS[grade] ?? "#6b7280" }}
           aria-label={`Grade ${grade}`}
         >
@@ -54,7 +57,7 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
         </div>
       </div>
 
-      <label className="mt-5 block text-sm font-medium" htmlFor="mark-input">
+      <label className="mt-6 block text-sm font-semibold" htmlFor="mark-input">
         Your mark
       </label>
       <div className="mt-2 flex items-center gap-3">
@@ -69,7 +72,7 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
             setMark(value);
             onMarkChange?.(value);
           }}
-          className="h-2 flex-1 cursor-pointer appearance-none rounded-full bg-muted accent-primary"
+          className="h-2.5 flex-1 cursor-pointer appearance-none rounded-full bg-muted accent-primary"
           aria-valuetext={`${mark} out of ${maxMark}`}
         />
         <input
@@ -84,12 +87,12 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
             setMark(clamped);
             onMarkChange?.(clamped);
           }}
-          className="w-20 rounded-md border border-input bg-background px-2 py-1 text-right text-sm tabular-nums"
+          className="w-20 rounded-xl border border-input bg-background px-2 py-1.5 text-right text-sm font-semibold tabular-nums"
           aria-label="Mark out of total"
         />
       </div>
 
-      <p className="mt-4 text-sm" aria-live="polite">
+      <p className="mt-4 text-sm font-medium" aria-live="polite">
         {nextGrade
           ? nextGrade.marksAway <= 0
             ? `You are at the grade ${nextGrade.grade} boundary.`
@@ -104,8 +107,8 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
           return (
             <div
               key={item}
-              className={`flex items-center justify-between rounded-md border px-2 py-1 text-xs ${
-                reached ? "border-primary/40 bg-primary/10" : "border-border bg-background"
+              className={`flex items-center justify-between rounded-lg border px-2.5 py-1.5 text-xs ${
+                reached ? "border-primary/40 bg-primary/10 text-foreground" : "border-border bg-background"
               }`}
             >
               <span className="font-medium">{item}</span>

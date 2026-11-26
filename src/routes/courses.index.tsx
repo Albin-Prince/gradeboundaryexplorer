@@ -76,21 +76,23 @@ function CoursesIndex() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-6">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 py-10 sm:px-6">
       <header>
-        <div className="mb-3 flex items-center gap-2 text-sm text-[var(--text-muted)]">
-          <Link to="/" className="hover:underline">Home</Link>
-          <ChevronRight className="h-4 w-4" />
-          <span>Courses</span>
-        </div>
-        <h1 className="text-3xl font-bold">Courses</h1>
+        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
+          <Link to="/" className="hover:text-primary">Home</Link>
+          <ChevronRight className="h-3.5 w-3.5" />
+          <span className="font-medium text-foreground">Courses</span>
+        </nav>
+        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Revision library</p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Courses</h1>
         {loadFailed && (
           <p className="mt-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
             Courses could not be loaded right now. Please refresh in a moment.
           </p>
         )}
-        <p className="mt-1 max-w-2xl text-sm text-[var(--text-muted)]">
-          Choose your qualification, exam board and subject to access courses, past papers and revision resources.
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          Choose your qualification, exam board and subject to reach the revision notes, past papers and
+          mark schemes for that specification.
         </p>
       </header>
 
@@ -145,7 +147,7 @@ function CoursesIndex() {
                     key={name}
                     to="/courses/$slug"
                     params={{ slug: course.slug }}
-                    className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
+                    className="card-panel card-hover group flex items-center gap-4 p-5"
                   >
                     <SubjectIcon subject={name} />
                     <div className="min-w-0 flex-1">
@@ -157,7 +159,7 @@ function CoursesIndex() {
                 ) : (
                   <div
                     key={name}
-                    className="flex items-center gap-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card-bg)]/50 p-5 opacity-60"
+                    className="flex items-center gap-4 rounded-2xl border border-dashed border-border bg-card/60 p-5 opacity-70"
                   >
                     <SubjectIcon subject={name} />
                     <div className="min-w-0 flex-1">
@@ -219,22 +221,22 @@ function DashboardStep({
   return (
     <section>
       <div className="mb-5">
-        <h2 className="text-2xl font-bold">{title}</h2>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">{subtitle}</p>
+        <h2 className="text-2xl font-extrabold tracking-tight">{title}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ name, description, icon: Icon, onClick }) => (
           <button
             key={name}
             onClick={onClick}
-            className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 text-left transition-all hover:-translate-y-0.5 hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
+            className="card-panel card-hover group flex items-center gap-4 p-5 text-left"
           >
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-600/10 text-blue-500">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent text-primary">
               <Icon className="h-6 w-6" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-base font-semibold">{name}</span>
-              <span className="mt-1 block text-xs text-[var(--text-muted)]">{description}</span>
+              <span className="block text-base font-extrabold">{name}</span>
+              <span className="mt-1 block text-xs text-muted-foreground">{description}</span>
             </span>
             <ArrowRight className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-hover:translate-x-1" />
           </button>

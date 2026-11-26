@@ -12,8 +12,7 @@ import { createPortal } from "react-dom";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
-import { UserMenu } from "@/components/UserMenu";
-import { AppSidebar } from "@/components/AppSidebar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
 
@@ -139,7 +138,6 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [collapsed, setCollapsed] = useState(false);
 
   // Note: session sync to an HttpOnly cookie must be handled server-side
   // (e.g. in a middleware or edge function). Writing auth tokens from client
@@ -152,18 +150,15 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <Toaster richColors position="top-right" />
       <VisitTracker />
-      <UserMenu />
       {chromeless ? (
         <Outlet />
       ) : (
-        <div className="flex min-h-screen w-full bg-[var(--bg)] text-[var(--text-main)]">
-          <AppSidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
-          <div className="flex min-h-screen flex-1 flex-col">
-            <main className="flex-1">
-              <Outlet />
-            </main>
-            <SiteFooter />
-          </div>
+        <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+          <SiteHeader />
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <SiteFooter />
         </div>
       )}
     </QueryClientProvider>

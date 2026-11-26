@@ -80,15 +80,20 @@ function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-6 text-[var(--text-main)]">
-      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8 shadow">
-        <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">
-          ← Back
+    <div className="hero-surface flex min-h-screen items-center justify-center p-5 sm:p-8">
+      <div className="card-panel w-full max-w-md p-7 sm:p-8">
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-sm font-extrabold text-primary-foreground">
+            G
+          </span>
+          Grade Explorer
         </Link>
-        <h1 className="mt-3 text-2xl font-bold">
+        <h1 className="mt-6 text-2xl font-extrabold tracking-tight">
           {mode === "signin" ? "Student sign in" : "Create student account"}
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">Track your mocks and pin subjects.</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Save your mock scores and keep the subjects you care about in one place.
+        </p>
 
         {suspended && (
           <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">

@@ -1,4 +1,6 @@
+import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowRight, Search } from "lucide-react";
 
 import { DATA, type SubjectData } from "@/lib/grade-utils";
 import { boardSlug, listBoards, listSubjects, resolveBoard, subjectSlug } from "@/lib/subjects";
@@ -46,74 +48,121 @@ function BoardPage() {
   const { board, subjects } = Route.useLoaderData();
   const others = listBoards().filter((name) => name !== board);
   const data = DATA.GCSE[board] ?? {};
+  const [query, setQuery] = useState("");
+
+  const visible = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return subjects;
+    return subjects.filter((subject) => subject.toLowerCase().includes(needle));
+  }, [query, subjects]);
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
-      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-        <Link to="/" className="hover:underline">Home</Link>
-        <span aria-hidden="true"> / </span>
-        <Link to="/gcse" className="hover:underline">GCSE</Link>
-        <span aria-hidden="true"> / </span>
-        <span>{board}</span>
-      </nav>
+    <div>
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
+            <span aria-hidden="true"> / </span>
+            <Link to="/gcse" className="hover:text-primary">
+              GCSE
+            </Link>
+            <span aria-hidden="true"> / </span>
+            <span className="font-medium text-foreground">{board}</span>
+          </nav>
 
-      <header className="mt-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {board} GCSE grade boundaries
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {subjects.length} subjects, each with the boundaries {board} published for every series.
-          Open a subject for its table and a calculator that turns a mock mark into a grade.
-        </p>
-      </header>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground">
+              {board[0]}
+            </span>
+            <div>
+              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+                {board} GCSE grade boundaries
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {subjects.length} subjects · boundaries for every series {board} published
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {subjects.map((subject) => {
-          const info = data[subject] ? summarise(data[subject]) : { series: 0, latest: null };
-          return (
-            <li key={subject}>
+      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="section-title">All {board} subjects</h2>
+          <div className="relative w-full sm:w-72">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Find a subject…"
+              aria-label="Filter subjects"
+              className="w-full rounded-full border border-input bg-card py-2.5 pl-9 pr-4 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </div>
+        </div>
+
+        {visible.length === 0 ? (
+          <p className="mt-6 rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+            No {board} subject matches “{query}”.
+          </p>
+        ) : (
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {visible.map((subject) => {
+              const info = data[subject] ? summarise(data[subject]) : { series: 0, latest: null };
+              return (
+                <li key={subject}>
+                  <Link
+                    to="/gcse/$board/$subject"
+                    params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                    search={{ tier: undefined, option: undefined }}
+                    className="group flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3.5 transition-colors hover:border-primary/40 hover:bg-accent"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold leading-snug">{subject}</span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {info.series > 0
+                          ? `${info.series} series · latest ${info.latest}`
+                          : "No published series"}
+                      </span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <section className="card-panel mt-10 flex flex-wrap items-center justify-between gap-4 p-6">
+          <div>
+            <h2 className="text-lg font-extrabold">Other boards</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Compare the same subject across AQA, Edexcel and OCR.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {others.map((name) => (
               <Link
-                to="/gcse/$board/$subject"
-                params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                search={{ tier: undefined, option: undefined }}
-                className="flex h-full flex-col rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:bg-accent"
-              >
-                <span className="text-sm font-medium leading-snug">{subject}</span>
-                <span className="mt-1 text-xs text-muted-foreground">
-                  {info.series > 0
-                    ? `${info.series} series · latest ${info.latest}`
-                    : "No published series"}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-
-      <section className="mt-8 rounded-xl border border-border bg-card p-5">
-        <h2 className="text-lg font-semibold">Other boards</h2>
-        <ul className="mt-3 flex flex-wrap gap-3 text-sm">
-          {others.map((name) => (
-            <li key={name}>
-              <Link
+                key={name}
                 to="/gcse/$board"
                 params={{ board: boardSlug(name) }}
-                className="inline-flex items-center rounded-md border border-border px-3 py-2 font-medium hover:bg-accent"
+                className="btn btn-outline btn-sm"
               >
-                {name} GCSE subjects
+                {name}
               </Link>
-            </li>
-          ))}
-          <li>
-            <Link
-              to="/explorer"
-              className="inline-flex items-center rounded-md border border-border px-3 py-2 font-medium hover:bg-accent"
-            >
+            ))}
+            <Link to="/explorer" className="btn btn-outline btn-sm">
               Compare in the explorer
             </Link>
-          </li>
-        </ul>
-      </section>
-    </main>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }

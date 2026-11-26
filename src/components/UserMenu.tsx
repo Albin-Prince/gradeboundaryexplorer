@@ -28,7 +28,16 @@ export function UserMenu() {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  if (!session?.user) return null;
+  if (!session?.user) {
+    return (
+      <Link
+        to="/auth"
+        className="hidden rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary sm:inline-flex"
+      >
+        Sign in
+      </Link>
+    );
+  }
 
   const email: string = session.user.email ?? "Account";
   const initial = email[0]?.toUpperCase() ?? "?";
@@ -40,44 +49,46 @@ export function UserMenu() {
   };
 
   return (
-    <div ref={ref} className="fixed right-4 top-3 z-50">
-      <div className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2 py-1 shadow-md">
-        <button
-          onClick={() => setOpen((o) => !o)}
-          className="flex items-center gap-2 rounded-full px-2 py-1 text-sm text-[var(--text-main)] hover:opacity-80"
-          aria-haspopup="menu"
-          aria-expanded={open}
-        >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
-            {initial}
-          </span>
-          <span className="hidden max-w-[160px] truncate sm:inline">{email}</span>
-        </button>
-      </div>
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        className="flex h-9 items-center gap-2 rounded-full border border-border bg-card pl-1 pr-1 text-sm font-medium text-foreground transition-colors hover:border-primary/50 sm:pr-3"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
+      >
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+          {initial}
+        </span>
+        <span className="hidden max-w-[150px] truncate sm:inline">{email}</span>
+      </button>
 
       {open && (
-        <div className="mt-2 w-56 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card-bg)] shadow-lg">
-          <div className="border-b border-[var(--border)] px-4 py-2 text-xs text-[var(--text-muted)]">
+        <div
+          role="menu"
+          className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl border border-border bg-card shadow-xl"
+        >
+          <div className="border-b border-border bg-muted/60 px-4 py-3 text-xs text-muted-foreground">
             Signed in as
-            <div className="truncate text-sm text-[var(--text-main)]">{email}</div>
+            <div className="truncate text-sm font-semibold text-foreground">{email}</div>
           </div>
           <Link
             to="/profile"
             onClick={() => setOpen(false)}
-            className="block px-4 py-2 text-sm text-[var(--text-main)] hover:bg-[var(--sidebar-hover)]"
+            className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted"
           >
-            👤 My profile
+            My profile
           </Link>
           <Link
             to="/mocks"
             onClick={() => setOpen(false)}
-            className="block px-4 py-2 text-sm text-[var(--text-main)] hover:bg-[var(--sidebar-hover)]"
+            className="block px-4 py-2.5 text-sm text-foreground hover:bg-muted"
           >
-            📈 My mocks
+            My mocks
           </Link>
           <button
             onClick={signOut}
-            className="block w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-[var(--sidebar-hover)]"
+            className="block w-full border-t border-border px-4 py-2.5 text-left text-sm font-medium text-destructive hover:bg-muted"
           >
             Sign out
           </button>

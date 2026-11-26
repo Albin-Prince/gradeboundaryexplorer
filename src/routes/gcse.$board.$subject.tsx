@@ -85,188 +85,222 @@ function SubjectHubPage() {
   ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
-      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-        <Link to="/" className="hover:underline">Home</Link>
-        <span aria-hidden="true"> / </span>
-        <Link to="/gcse" className="hover:underline">GCSE</Link>
-        <span aria-hidden="true"> / </span>
-        <Link
-          to="/gcse/$board"
-          params={{ board: boardSlug(board) }}
-          className="hover:underline"
-        >
-          {board}
-        </Link>
-        <span aria-hidden="true"> / </span>
-        <span className="text-foreground">{subject}</span>
-      </nav>
-
-      <header className="mt-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          {board} GCSE {subject} grade boundaries
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-          {latest != null
-            ? `Every published series from ${years[years.length - 1]} to ${latest}, sourced from ${board} and checked against the official documents.`
-            : "Grade boundaries will appear here once the board publishes them."}
-          {maxMark
-            ? ` The ${latest ?? "latest"} series is marked out of ${maxMark}${
-                otherTotals.length > 0
-                  ? `; earlier series on a different total are marked above their year (${otherTotals.join(", ")}).`
-                  : "."
-              }`
-            : ""}
-        </p>
-        {successors.map((successor) => (
-          <p key={successor.name} className="mt-2 text-sm text-muted-foreground">
-            From {successor.from} this subject is examined as{" "}
-            <Link
-              to="/gcse/$board/$subject"
-              params={{ board: boardSlug(board), subject: subjectSlug(successor.name) }}
-              search={{ tier, option: undefined }}
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              {successor.name}
+    <div>
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
+          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+            <Link to="/" className="hover:text-primary">Home</Link>
+            <span aria-hidden="true"> / </span>
+            <Link to="/gcse" className="hover:text-primary">GCSE</Link>
+            <span aria-hidden="true"> / </span>
+            <Link to="/gcse/$board" params={{ board: boardSlug(board) }} className="hover:text-primary">
+              {board}
             </Link>
-            .
-          </p>
-        ))}
-      </header>
+            <span aria-hidden="true"> / </span>
+            <span className="font-medium text-foreground">{subject}</span>
+          </nav>
 
-      {!selectedOption && tiers.length > 1 && (
-        <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Tier">
-          {tiers.map((option) => {
-            const active = option === tier;
-            return (
-              <Link
-                key={option}
-                to="/gcse/$board/$subject"
-                params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                search={{ tier: option, option: selectedOption }}
-                className={`rounded-full border px-3 py-1 text-sm transition-colors ${
-                  active
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card hover:bg-accent"
-                }`}
-                aria-current={active ? "page" : undefined}
+          <div className="mt-4 flex flex-wrap items-start justify-between gap-6">
+            <div className="max-w-3xl">
+              <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+                {board} GCSE {subject} grade boundaries
+              </h1>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                {latest != null
+                  ? `Every published series from ${years[years.length - 1]} to ${latest}, sourced from ${board} and checked against the official documents.`
+                  : "Grade boundaries will appear here once the board publishes them."}
+                {maxMark
+                  ? ` The ${latest ?? "latest"} series is marked out of ${maxMark}${
+                      otherTotals.length > 0
+                        ? `; earlier series on a different total are marked above their year (${otherTotals.join(", ")}).`
+                        : "."
+                    }`
+                  : ""}
+              </p>
+              {successors.map((successor) => (
+                <p key={successor.name} className="mt-2 text-sm text-muted-foreground">
+                  From {successor.from} this subject is examined as{" "}
+                  <Link
+                    to="/gcse/$board/$subject"
+                    params={{ board: boardSlug(board), subject: subjectSlug(successor.name) }}
+                    search={{ tier, option: undefined }}
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    {successor.name}
+                  </Link>
+                  .
+                </p>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {!selectedOption && tiers.length > 1 &&
+                tiers.map((option) => {
+                  const active = option === tier;
+                  return (
+                    <Link
+                      key={option}
+                      to="/gcse/$board/$subject"
+                      params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                      search={{ tier: option, option: selectedOption }}
+                      className={`btn btn-sm ${active ? "btn-primary" : "btn-outline"}`}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {option} tier
+                    </Link>
+                  );
+                })}
+            </div>
+          </div>
+
+          {optionList.length > 0 && (
+            <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/70 px-4 py-3">
+              <label htmlFor="route" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                Route
+              </label>
+              <select
+                id="route"
+                value={selectedOption ?? ""}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  navigate({
+                    to: "/gcse/$board/$subject",
+                    params: { board: boardSlug(board), subject: subjectSlug(subject) },
+                    search: { tier: value ? undefined : tier, option: value || undefined },
+                  });
+                }}
+                className="rounded-full border border-input bg-background px-3 py-1.5 text-sm font-medium outline-none focus:border-primary"
               >
-                {option}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-
-      {optionList.length > 0 && (
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <label htmlFor="route" className="text-sm font-medium">
-            Route
-          </label>
-          <select
-            id="route"
-            value={selectedOption ?? ""}
-            onChange={(event) => {
-              const value = event.target.value;
-              navigate({
-                to: "/gcse/$board/$subject",
-                params: { board: boardSlug(board), subject: subjectSlug(subject) },
-                search: { tier: value ? undefined : tier, option: value || undefined },
-              });
-            }}
-            className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
-          >
-            <option value="">Default route (middle of the range)</option>
-            {commonOptionLabels(data).map((label) => (
-              <option key={label} value={label}>
-                {label}
-              </option>
-            ))}
-            {optionList.length > COMMON_ROUTES && (
-              <optgroup label={"All " + optionList.length + " published routes"}>
-                {optionList.slice(COMMON_ROUTES).map((label) => (
+                <option value="">Default route (middle of the range)</option>
+                {commonOptionLabels(data).map((label) => (
                   <option key={label} value={label}>
                     {label}
                   </option>
                 ))}
-              </optgroup>
-            )}
-          </select>
-          <p className="text-xs text-muted-foreground">
-            {selectedOption
-              ? "Showing route " + selectedOption + " exactly as published."
-              : optionList.length > COMMON_ROUTES
-                ? optionList.length +
-                  " published routes; the ten sat in the most series are listed first and the table shows the route nearest the middle of the range."
-                : optionList.length +
-                  " published routes; the table shows the route nearest the middle of the range."}
-          </p>
-        </div>
-      )}
-
-      <div className="mt-6 space-y-6">
-        <GradeCalculator qual="GCSE" data={data} tier={tier} option={selectedOption} />
-
-        <section aria-labelledby="boundaries-heading">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <h2 id="boundaries-heading" className="text-lg font-semibold">
-              Boundaries by year
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Source: {board} · {tier} tier · verified data
-            </p>
-          </div>
-          <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
-          {unawarded.length > 0 && (
-            <p className="mt-2 text-xs text-muted-foreground">
-              {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
-              {tier} tier, so those rows are not shown.
-            </p>
-          )}
-          {!selectedOption && gaps.length > 0 && (
-            <div className="mt-3 rounded-md border border-dashed border-border px-3 py-2 text-xs">
-              <p className="font-medium">Series with no overall boundary</p>
-              <ul className="mt-1 space-y-1 text-muted-foreground">
-                {gaps.map((gap) => (
-                  <li key={gap.year}>
-                    <span className="font-medium tabular-nums text-foreground">{gap.year}</span>: {gap.note}
-                  </li>
-                ))}
-              </ul>
+                {optionList.length > COMMON_ROUTES && (
+                  <optgroup label={"All " + optionList.length + " published routes"}>
+                    {optionList.slice(COMMON_ROUTES).map((label) => (
+                      <option key={label} value={label}>
+                        {label}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
+              </select>
+              <p className="text-xs text-muted-foreground">
+                {selectedOption
+                  ? "Showing route " + selectedOption + " exactly as published."
+                  : optionList.length > COMMON_ROUTES
+                    ? optionList.length +
+                      " published routes; the ten sat in the most series are listed first and the table shows the route nearest the middle of the range."
+                    : optionList.length +
+                      " published routes; the table shows the route nearest the middle of the range."}
+              </p>
             </div>
           )}
-        </section>
+        </div>
+      </section>
 
-        <section className="rounded-xl border border-border bg-card p-5">
-          <h2 className="text-lg font-semibold">How to read these boundaries</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            A boundary is the lowest mark that earned a grade in that series, so a row shows the total
-            marks needed for each grade. Boundaries move a little every year with the difficulty of the
-            paper, which is why the same mark can be two grades apart across years. Use the calculator
-            above to convert your mock mark using the latest published series.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Grade Explorer is independent and is not endorsed by {board}. Boundaries are facts with a
-            source; if you find a discrepancy, the official {board} document is the authority.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-3 text-sm">
-            <Link
-              to="/gcse/$board/$subject/calculator"
-              params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-              search={{ tier, mark: undefined, option: selectedOption }}
-              className="inline-flex items-center rounded-md bg-primary px-3 py-2 font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              Open the full calculator
-            </Link>
-            <Link
-              to="/explorer"
-              className="inline-flex items-center rounded-md border border-border px-3 py-2 font-medium hover:bg-accent"
-            >
-              Compare with other subjects
-            </Link>
-          </div>
-        </section>
-      </div>
-    </main>
+      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <section aria-labelledby="boundaries-heading" className="order-2 lg:order-1">
+            <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 id="boundaries-heading" className="section-title">
+                  Boundaries by year
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Source: {board} · {tier} tier · verified data
+                </p>
+              </div>
+              <Link
+                to="/gcse/$board/$subject/calculator"
+                params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                search={{ tier, mark: undefined, option: selectedOption }}
+                className="link-accent text-sm"
+              >
+                Open the full calculator →
+              </Link>
+            </div>
+
+            <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
+
+            {unawarded.length > 0 && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
+                {tier} tier, so those rows are not shown.
+              </p>
+            )}
+
+            {!selectedOption && gaps.length > 0 && (
+              <div className="mt-3 rounded-xl border border-dashed border-border px-4 py-3 text-xs">
+                <p className="font-semibold">Series with no overall boundary</p>
+                <ul className="mt-1 space-y-1 text-muted-foreground">
+                  {gaps.map((gap) => (
+                    <li key={gap.year}>
+                      <span className="font-medium tabular-nums text-foreground">{gap.year}</span>: {gap.note}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <section className="card-panel mt-6 p-6">
+              <h2 className="text-lg font-extrabold">How to read these boundaries</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                A boundary is the lowest mark that earned a grade in that series, so a row shows the total
+                marks needed for each grade. Boundaries move a little every year with the difficulty of the
+                paper, which is why the same mark can be two grades apart across years. Use the calculator
+                to convert your mock mark using the latest published series.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Grade Explorer is independent and is not endorsed by {board}. Boundaries are facts with a
+                source; if you find a discrepancy, the official {board} document is the authority.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link
+                  to="/gcse/$board/$subject/calculator"
+                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                  search={{ tier, mark: undefined, option: selectedOption }}
+                  className="btn btn-primary btn-sm"
+                >
+                  Open the calculator
+                </Link>
+                <Link to="/explorer" className="btn btn-outline btn-sm">
+                  Compare with other subjects
+                </Link>
+              </div>
+            </section>
+          </section>
+
+          <aside className="order-1 lg:order-2 lg:sticky lg:top-24">
+            <GradeCalculator qual="GCSE" data={data} tier={tier} option={selectedOption} />
+            <div className="card-panel mt-4 p-5">
+              <h2 className="text-sm font-extrabold uppercase tracking-wide text-muted-foreground">
+                At a glance
+              </h2>
+              <dl className="mt-3 space-y-2 text-sm">
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Board</dt>
+                  <dd className="font-semibold">{board}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Tier</dt>
+                  <dd className="font-semibold">{tier}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Series</dt>
+                  <dd className="font-semibold tabular-nums">{years.length}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="text-muted-foreground">Latest total</dt>
+                  <dd className="font-semibold tabular-nums">{maxMark ? `${maxMark} marks` : "—"}</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
   );
 }

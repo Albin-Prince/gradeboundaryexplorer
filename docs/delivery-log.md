@@ -3,6 +3,29 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-26 — Visual redesign and a predictor chart that means something
+
+**Shipped**
+
+  - New design language across the public site: Save My Exams-style blue (`#265bf6`) plus lime
+    (`#c5ed43`) accent, Plus Jakarta Sans, pill buttons, soft cards, tinted hero bands and breadcrumbs.
+    Tokens live in `src/styles.css` (`:root` and `.dark`), with legacy `var(--bg)`-style aliases kept so
+    the admin dashboard and account pages still inherit a coherent palette. No Save My Exams copy,
+    imagery or layout was copied — only the general visual language.
+  - Top navigation replaces the old sidebar shell: `SiteHeader` (sticky, blur, mobile menu),
+    restyled `ThemeToggle`, inline `UserMenu`, light `SiteFooter`.
+  - Rebuilt pages: home, `/gcse`, `/gcse/{board}` (with a subject filter), `/gcse/{board}/{subject}`
+    (table left, sticky calculator rail on desktop), `/predictor`, `/explorer`, `/courses` and `/auth`.
+  - Predictor chart rewritten as CSS bars measured as a share of each series total, with a 0–100%
+    axis, dashed gridlines and a "you" line. Bars are now comparable instead of all having the same
+    height, and series marked out of a different total are still converted proportionally and labelled.
+  - Mobile pass: two-digit year ticks on narrow screens, compact mark labels, stacked controls.
+
+**Notes**
+
+  - Boundaries are untouched: the tables still show published raw marks, per-series totals are labelled,
+    and nothing is rescaled in the tables themselves.
+
 ## 2026-11-24 — Phase 1A/1B first slice
 
 **Shipped**

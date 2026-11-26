@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
+import { Moon, Sun } from "lucide-react";
 
 const KEY = "theme";
 
@@ -33,20 +34,20 @@ export function ThemeToggle() {
       {isAdminArea && (
         <Link
           to="/admin/analytics"
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
+          className="hidden items-center gap-2 rounded-full border border-border bg-card px-3 py-2 text-xs font-semibold text-foreground transition hover:border-primary/50 hover:text-primary sm:inline-flex"
           title="Open visitor analytics"
         >
           <span aria-hidden="true">📊</span>
-          <span className="hidden sm:inline">Analytics</span>
+          <span>Analytics</span>
         </Link>
       )}
       <button
         onClick={toggle}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--sidebar-border)] bg-[var(--sidebar-hover)] text-[var(--sidebar-fg)] transition hover:opacity-80"
+        className="grid h-9 w-9 place-items-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
         title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
         aria-label="Toggle theme"
       >
-        {theme === "dark" ? "☀️" : "🌙"}
+        {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
       </button>
     </div>
   );

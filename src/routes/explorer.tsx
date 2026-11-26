@@ -9,7 +9,6 @@ import {
   predict,
 } from "@/lib/grade-utils";
 import GCSE_META from "@/data/gcse-meta.json";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
 
@@ -78,19 +77,16 @@ function ExplorerPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl p-6">
-      <header className="mb-6 flex items-start justify-between gap-4">
-        <div>
-          <Link to="/" className="text-sm text-[var(--text-muted)] hover:underline">Home</Link>
-          <h1 className="text-3xl font-bold">Grade Boundary Explorer</h1>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">
-            AQA, Edexcel and OCR — every subject, every tier, every published June series.
-          </p>
-        </div>
-        <ThemeToggle />
+    <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+      <header className="mb-6">
+        <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Compare</p>
+        <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Grade Boundary Explorer</h1>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          AQA, Edexcel and OCR — every subject, every tier, every published June series.
+        </p>
       </header>
 
-      <section className="mb-6 grid gap-4 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow md:grid-cols-3 lg:grid-cols-5">
+      <section className="card-panel mb-6 grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-5">
         <Field label="Qualification"><Select value={qual} onChange={setQual} options={quals} /></Field>
         <Field label="Exam Board"><Select value={board} onChange={setBoard} options={boards} disabled={!qual} /></Field>
         <Field label="Subject"><Select value={subject} onChange={setSubject} options={subjects} disabled={!board} /></Field>
