@@ -24,7 +24,7 @@ function AdminPage() {
   useEffect(() => { supabase.auth.getSession().then(({ data }) => { setSession(data.session); if (data.session) checkAdmin(); setChecking(false); }); const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => { setSession(s); if (s) checkAdmin(); else setAdmin(false); }); return () => subscription.unsubscribe(); }, []);
   if (checking) return <Message>Loading...</Message>;
   if (!session) return <LoginCard onSignedIn={checkAdmin} />;
-  if (!admin) return <Message><p className="font-semibold text-red-500">Access Denied</p><p className="mt-1 text-sm text-[var(--text-muted)]">This account does not have administrator privileges.</p><button onClick={async () => { await supabase.auth.signOut(); setSession(null); }} className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Sign out</button></Message>;
+  if (!admin) return <Message><p className="font-semibold text-red-500">Access Denied</p><p className="mt-1 text-sm text-[var(--text-muted)]">Signed in as <span className="font-medium text-[var(--text-main)]">{session.user.email}</span>. This account does not have administrator privileges.</p><p className="mt-1 text-xs text-[var(--text-muted)]">If you are the site owner, sign out and sign back in with the owner account.</p><button onClick={async () => { await supabase.auth.signOut(); setSession(null); }} className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white">Sign out</button></Message>;
   return <AdminPanel onSignOut={async () => { await supabase.auth.signOut(); setSession(null); setAdmin(false); }} />;
 }
 

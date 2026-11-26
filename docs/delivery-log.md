@@ -3,6 +3,20 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-26 — Owner access repairs itself
+
+**Fixed**
+
+  - Admin access is decided by `user_roles`, but the owner row in `app_owners` was not guaranteed
+    to have a matching admin role. After a database restore — or on any account that had not been
+    granted since owner access moved into the database — the owner could sign in and still be told
+    "Access Denied" on `/admin`.
+  - `isAdmin` and every admin server function now fall back to `app_owners`. When the owner is
+    recognised, the missing admin role is re-inserted with the service key on the way through, so
+    the repair sticks instead of needing a manual SQL fix.
+  - The Access Denied screen now shows which email is signed in, and the account menu asks whether
+    the account is an admin when it opens, showing "Admin dashboard" when it is.
+
 ## 2026-11-28 — One top bar, rebuilt as a study tool
 
 **Shipped**

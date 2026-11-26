@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
-import { BarChart3, ChevronDown, LogOut, UserRound } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { BarChart3, ChevronDown, LogOut, ShieldCheck, UserRound } from "lucide-react";
 
 import { useSession } from "@/hooks/useSession";
+import { isAdmin as isAdminFn } from "@/lib/pages.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export function UserMenu() {
@@ -21,6 +23,27 @@ export function UserMenu() {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  const isAdminCall = useServerFn(isAdminFn);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  // Only ask when the menu is actually open: the answer is cached by the server
+  // function, and this keeps ordinary page views free of an extra request.
+  useEffect(() => {
+    if (!open || !session?.user) return;
+    let alive = true;
+    isAdminCall()
+      .then((result) => {
+        if (alive) setIsAdmin(!!result?.isAdmin);
+      })
+      .catch(() => {
+        if (alive) setIsAdmin(false);
+      });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, session?.user?.id]);
 
   if (!session?.user) {
     return (
@@ -87,6 +110,16 @@ export function UserMenu() {
             <p className="truncate text-xs text-muted-foreground">{email}</p>
           </div>
           <div className="p-1.5">
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+              >
+                <ShieldCheck className="h-4 w-4 text-primary" />
+                Admin dashboard
+              </Link>
+            ) : null}
             <Link
               to="/profile"
               onClick={() => setOpen(false)}

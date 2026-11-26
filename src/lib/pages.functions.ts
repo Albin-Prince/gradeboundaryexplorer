@@ -14,7 +14,27 @@ function slugify(input: string): string {
 async function assertAdmin(supabaseClient: any, userId: string) {
   const { data, error } = await supabaseClient.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
   if (error) { console.error("[pages] role check failed", error); throw new Error(ERR_GENERIC); }
-  if (!data) throw new Error(ERR_UNAUTHORIZED);
+  if (data) return;
+
+  // The owner row in app_owners is the source of truth for this site. If the
+  // matching admin role is missing (a database restore, or an account that has
+  // not signed in since owner access moved into the database), repair it so the
+  // owner can never be locked out of the panel they own.
+  const { data: owner, error: ownerError } = await supabaseClient.rpc("is_owner", { _user_id: userId });
+  if (ownerError) { console.error("[pages] owner check failed", ownerError); throw new Error(ERR_GENERIC); }
+  if (!owner) throw new Error(ERR_UNAUTHORIZED);
+
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error: grantError } = await supabaseAdmin.from("user_roles").insert({ user_id: userId, role: "admin" });
+    if (grantError && !String(grantError.message).toLowerCase().includes("duplicate")) {
+      console.error("[pages] owner admin repair failed", grantError);
+    }
+  } catch (repairError) {
+    // The panel still opens for the owner; owner-only actions use the service
+    // role, so access can be repaired from Admin → Users.
+    console.error("[pages] owner admin repair unavailable", repairError);
+  }
 }
 
 // Cache signed page-asset URLs in the server isolate for almost their full
