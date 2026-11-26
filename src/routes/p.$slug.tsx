@@ -5,7 +5,10 @@ import { getPagePublic, listPagesPublic } from "@/lib/pages.functions";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useState, useRef, useEffect } from "react";
 
-export const Route = createFileRoute("/p/$slug")({ head: () => ({ meta: [{ title: "Page — Grade Explorer" }] }), component: PageView });
+export const Route = createFileRoute("/p/$slug")({
+  head: () => ({ meta: [{ title: "Page — Grade Explorer" }] }),
+  component: PageView,
+});
 const TERMS_KEY = "gradeexplorer_terms_accepted";
 const DETAILED_TERMS = `Terms of Service and Privacy Policy for Grade Boundary Explorer
 Last Updated: June 2026
@@ -25,7 +28,7 @@ Grade Boundary Explorer is an educational analysis tool designed to help student
 3. Privacy Policy & Information We Collect
 We are committed to protecting your privacy and security. We only collect the minimal personal data necessary to securely run the App's personalized features:
 - Authentication Data: When you sign up or log in (via Supabase Auth using email/password or Google Sign-In), we store your email address and basic profile attributes to securely manage your session.
-- Saved Application Data: To power personalized features like "My Mocks" and the "Predictor," we securely store your mock exam scores, subject selections, cohort year, and pinned subjects.
+- Saved Application Data: To power personalized features like "My Mocks" and the "Grade calculator," we securely store your mock exam scores, subject selections, cohort year, and pinned subjects.
 - Technical Usage Logs: We may collect basic, anonymous system logs (such as page visit events) to monitor system health, database load, and prevent malicious access.
 - No Data Selling or Sharing: We never sell, trade, rent, or monetize your personal information or mock exam records. We do not use third-party marketing or tracking pixels.
 - Dedicated Infrastructure: All of your saved data is securely hosted in our dedicated relational cloud database on Supabase, guarded by Row-Level Security (RLS) policies.
@@ -55,7 +58,11 @@ function PageView() {
   const { slug } = Route.useParams();
   const getFn = useServerFn(getPagePublic);
   const listFn = useServerFn(listPagesPublic);
-  const page = useQuery({ queryKey: ["page", slug], queryFn: () => getFn({ data: { slug } }), retry: false });
+  const page = useQuery({
+    queryKey: ["page", slug],
+    queryFn: () => getFn({ data: { slug } }),
+    retry: false,
+  });
   // Reuse the same navigation cache as the global sidebar/footer.
   const all = useQuery({ queryKey: ["pages-nav"], queryFn: () => listFn() });
 
@@ -74,9 +81,20 @@ function PageView() {
   const [saving, setSaving] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { if (isTermsPage && localStorage.getItem(TERMS_KEY)) setAccepted(true); }, [isTermsPage]);
-  function handleScroll() { const el = contentRef.current; if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 5) setScrolledToBottom(true); }
-  function handleAccept() { if (!scrolledToBottom || saving) return; setSaving(true); localStorage.setItem(TERMS_KEY, new Date().toISOString()); setAccepted(true); setSaving(false); }
+  useEffect(() => {
+    if (isTermsPage && localStorage.getItem(TERMS_KEY)) setAccepted(true);
+  }, [isTermsPage]);
+  function handleScroll() {
+    const el = contentRef.current;
+    if (el && el.scrollHeight - el.scrollTop - el.clientHeight < 5) setScrolledToBottom(true);
+  }
+  function handleAccept() {
+    if (!scrolledToBottom || saving) return;
+    setSaving(true);
+    localStorage.setItem(TERMS_KEY, new Date().toISOString());
+    setAccepted(true);
+    setSaving(false);
+  }
 
   if (page.isLoading)
     return (
@@ -104,7 +122,7 @@ function PageView() {
             This page may have moved or been removed.
           </p>
           <Link to="/" className="btn btn-primary mt-5">
-            Back to the explorer
+            Back to Grade Explorer
           </Link>
         </div>
       </div>

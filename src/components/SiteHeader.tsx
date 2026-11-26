@@ -7,9 +7,9 @@ import { SubjectSearch } from "./SubjectSearch";
 import { UserMenu } from "./UserMenu";
 
 const NAV = [
-  { label: "Explorer", to: "/explorer" },
-  { label: "Predictor", to: "/predictor" },
-  { label: "Courses", to: "/courses" },
+  { label: "Grade boundaries", to: "/gcse" },
+  { label: "Grade calculator", to: "/predictor" },
+  { label: "Past papers", to: "/courses" },
   { label: "My mocks", to: "/mocks" },
 ];
 

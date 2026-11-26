@@ -67,7 +67,9 @@ function FooterAdminPage() {
     return (
       <CenteredMessage>
         <p className="font-semibold text-red-500">Access Denied</p>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">Administrator privileges are required to edit footer pages.</p>
+        <p className="mt-1 text-sm text-[var(--text-muted)]">
+          Administrator privileges are required to edit footer pages.
+        </p>
         <button
           onClick={() => supabase.auth.signOut()}
           className="mt-4 rounded bg-blue-600 px-4 py-2 text-sm text-white"
@@ -159,7 +161,10 @@ function FooterEditor() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold">Team, requests and other footer links</h2>
-            <p className="text-sm text-[var(--text-muted)]">Edit the title, page content, URL, column and order. Changes appear in the footer automatically.</p>
+            <p className="text-sm text-[var(--text-muted)]">
+              Edit the title, page content, URL, column and order. Changes appear in the footer
+              automatically.
+            </p>
           </div>
           <button
             onClick={() =>
@@ -224,7 +229,9 @@ function FooterEditor() {
                   onChange={(e) => setEditing({ ...editing, footer_column: e.target.value })}
                   className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
                 >
-                  {FOOTER_COLUMNS.map((column) => <option key={column}>{column}</option>)}
+                  {FOOTER_COLUMNS.map((column) => (
+                    <option key={column}>{column}</option>
+                  ))}
                 </select>
               </label>
               <label className="space-y-1">
@@ -240,34 +247,66 @@ function FooterEditor() {
             </div>
 
             <div className="flex gap-2">
-              <button disabled={saving} className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50">
+              <button
+                disabled={saving}
+                className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+              >
                 {saving ? "Saving…" : "Save changes"}
               </button>
-              <button type="button" onClick={() => setEditing(null)} className="rounded border border-[var(--border)] px-4 py-2">
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                className="rounded border border-[var(--border)] px-4 py-2"
+              >
                 Cancel
               </button>
             </div>
           </form>
         )}
 
-        {pagesQ.isLoading && <p className="text-sm text-[var(--text-muted)]">Loading footer pages…</p>}
+        {pagesQ.isLoading && (
+          <p className="text-sm text-[var(--text-muted)]">Loading footer pages…</p>
+        )}
         {pagesQ.error && <p className="text-sm text-red-500">Could not load footer pages.</p>}
 
         <section className="space-y-3">
           {footerPages.map((page) => (
-            <div key={page.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4">
+            <div
+              key={page.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4"
+            >
               <div>
                 <h3 className="font-semibold">{page.title}</h3>
-                <p className="text-xs text-[var(--text-muted)]">{page.footer_column ?? "Resources"} · /p/{page.slug}</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {page.footer_column ?? "Resources"} · /p/{page.slug}
+                </p>
               </div>
               <div className="flex gap-3">
-                <Link to="/p/$slug" params={{ slug: page.slug ?? "" }} className="text-sm text-blue-500 hover:underline">View</Link>
-                <button onClick={() => setEditing({ ...page })} className="text-sm text-blue-500 hover:underline">Edit</button>
-                <button onClick={() => remove(page)} className="text-sm text-red-500 hover:underline">Delete</button>
+                <Link
+                  to="/p/$slug"
+                  params={{ slug: page.slug ?? "" }}
+                  className="text-sm text-blue-500 hover:underline"
+                >
+                  View
+                </Link>
+                <button
+                  onClick={() => setEditing({ ...page })}
+                  className="text-sm text-blue-500 hover:underline"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => remove(page)}
+                  className="text-sm text-red-500 hover:underline"
+                >
+                  Delete
+                </button>
               </div>
             </div>
           ))}
-          {!pagesQ.isLoading && footerPages.length === 0 && <p className="text-sm text-[var(--text-muted)]">No footer pages exist yet.</p>}
+          {!pagesQ.isLoading && footerPages.length === 0 && (
+            <p className="text-sm text-[var(--text-muted)]">No footer pages exist yet.</p>
+          )}
         </section>
       </main>
     </div>
@@ -297,16 +336,35 @@ function AdminLogin({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
         <Link
           to="/"
           className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
-          aria-label="Back to Grade Boundary Explorer"
+          aria-label="Back to Grade Explorer"
         >
           <span aria-hidden="true">←</span>
-          <span>Back to Explorer</span>
+          <span>Back to site</span>
         </Link>
         <h1 className="text-2xl font-bold">Admin sign in</h1>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
-        <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Password" required className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3" />
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          type="email"
+          placeholder="Email"
+          required
+          className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
+        />
+        <input
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          type="password"
+          placeholder="Password"
+          required
+          className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
+        />
         {error && <p className="text-sm text-red-500">{error}</p>}
-        <button disabled={busy} className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50">{busy ? "…" : "Sign in"}</button>
+        <button
+          disabled={busy}
+          className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50"
+        >
+          {busy ? "…" : "Sign in"}
+        </button>
       </form>
     </div>
   );
@@ -315,7 +373,9 @@ function AdminLogin({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
 function CenteredMessage({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--bg)] p-6 text-center text-[var(--text-main)]">
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8">{children}</div>
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8">
+        {children}
+      </div>
     </div>
   );
 }

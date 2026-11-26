@@ -14,7 +14,7 @@ import {
 export const Route = createFileRoute("/predictor")({
   head: () => ({
     meta: [
-      { title: "Mock Grade Predictor — Grade Explorer" },
+      { title: "Grade calculator — Grade Explorer" },
       {
         name: "description",
         content:
@@ -68,7 +68,9 @@ function Predictor() {
       seriesMax: number,
     ): Row => {
       const comparable =
-        seriesMax > 0 && maxMark > 0 ? Math.round((Number(mark) / maxMark) * seriesMax) : Number(mark);
+        seriesMax > 0 && maxMark > 0
+          ? Math.round((Number(mark) / maxMark) * seriesMax)
+          : Number(mark);
       const grade = gradeForMark(comparable, boundaries, qual);
       const boundary = boundaries[grade] ?? null;
       return {
@@ -104,11 +106,11 @@ function Predictor() {
         <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
           <span className="eyebrow">Mark to grade</span>
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Mock grade predictor
+            Grade calculator
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Put your raw mock mark in and see the grade it would have earned in every published series.
-            Boundaries move each year, so the same mark can be two grades apart.
+            Put your raw mock mark in and see the grade it would have earned in every published
+            series. Boundaries move each year, so the same mark can be two grades apart.
           </p>
         </div>
       </section>
@@ -188,8 +190,8 @@ function Predictor() {
                   </span>
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Bar height is the mark that earned that grade, as a share of the series total. The blue
-                  line is your mark.
+                  Bar height is the mark that earned that grade, as a share of the series total. The
+                  blue line is your mark.
                 </p>
               </div>
               <div className="flex gap-2">
@@ -244,7 +246,10 @@ function Predictor() {
 
                   <div className="absolute inset-0 flex items-end gap-1.5 sm:gap-2">
                     {rows.map((row) => (
-                      <div key={row.year} className="flex h-full min-w-0 flex-1 flex-col justify-end">
+                      <div
+                        key={row.year}
+                        className="flex h-full min-w-0 flex-1 flex-col justify-end"
+                      >
                         {row.boundary == null && (
                           <span className="mb-0.5 text-center text-[10px] font-extrabold text-muted-foreground">
                             {row.grade}
@@ -318,8 +323,8 @@ function Predictor() {
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>
                   {rescaled.map((row) => row.year).join(", ")}{" "}
-                  {rescaled.length === 1 ? "was" : "were"} marked out of a different total, so your mark
-                  was converted proportionally before comparing it with those boundaries.
+                  {rescaled.length === 1 ? "was" : "were"} marked out of a different total, so your
+                  mark was converted proportionally before comparing it with those boundaries.
                 </span>
               </p>
             ) : null}
@@ -328,15 +333,15 @@ function Predictor() {
           <div className="card-panel mt-6 flex flex-col items-start gap-4 p-8 sm:p-10">
             <h2 className="text-xl font-extrabold">Pick a subject to begin</h2>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-              We hold the boundaries for every published series from AQA, Edexcel and OCR. Choose the
-              subject you sat, type the mark from your mock, and the chart fills in.
+              We hold the boundaries for every published series from AQA, Edexcel and OCR. Choose
+              the subject you sat, type the mark from your mock, and the chart fills in.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/gcse" className="btn btn-primary btn-sm">
                 Browse grade boundaries
               </Link>
               <Link to="/explorer" className="btn btn-outline btn-sm">
-                Compare subjects
+                Compare boundaries
               </Link>
             </div>
           </div>

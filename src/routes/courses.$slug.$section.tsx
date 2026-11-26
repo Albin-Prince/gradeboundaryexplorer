@@ -6,7 +6,7 @@ import { PapersView } from "@/components/courses/PapersView";
 import { NotesView } from "@/components/courses/NotesView";
 
 export const Route = createFileRoute("/courses/$slug/$section")({
-  head: () => ({ meta: [{ title: "Course — Grade Explorer" }] }),
+  head: () => ({ meta: [{ title: "Revision notes — Grade Explorer" }] }),
   component: SectionPage,
 });
 
@@ -25,7 +25,7 @@ function SectionPage() {
       <div className="p-6">
         <h1 className="text-xl font-bold">Section not found</h1>
         <Link to="/courses" className="text-blue-500 hover:underline">
-          ← All courses
+          ← All past papers and notes
         </Link>
       </div>
     );
@@ -35,7 +35,7 @@ function SectionPage() {
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div className="text-sm text-[var(--text-muted)]">
         <Link to="/courses" className="hover:underline">
-          Courses
+          Past papers
         </Link>
         <span className="mx-2">/</span>
         <Link to="/courses/$slug" params={{ slug: course.slug }} className="hover:underline">

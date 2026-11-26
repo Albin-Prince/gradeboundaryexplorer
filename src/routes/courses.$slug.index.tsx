@@ -5,7 +5,7 @@ import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
 
 export const Route = createFileRoute("/courses/$slug/")({
-  head: () => ({ meta: [{ title: "Course — Grade Explorer" }] }),
+  head: () => ({ meta: [{ title: "Revision notes — Grade Explorer" }] }),
   component: CoursePage,
 });
 
@@ -22,9 +22,9 @@ function CoursePage() {
   if (q.isError || !q.data)
     return (
       <div className="p-6">
-        <h1 className="text-xl font-bold">Course not found</h1>
+        <h1 className="text-xl font-bold">Revision notes not found</h1>
         <Link to="/courses" className="text-blue-500 hover:underline">
-          ← All courses
+          ← All past papers and notes
         </Link>
       </div>
     );
@@ -52,7 +52,7 @@ function CoursePage() {
     <div className="mx-auto max-w-5xl space-y-6 p-6">
       <div className="text-sm text-[var(--text-muted)]">
         <Link to="/courses" className="hover:underline">
-          Courses
+          Past papers
         </Link>
         {c.qualification && (
           <>
@@ -71,9 +71,7 @@ function CoursePage() {
               {c.qualification}
             </span>
           )}
-          {c.exam_board && (
-            <span className="text-sm text-[var(--text-muted)]">{c.exam_board}</span>
-          )}
+          {c.exam_board && <span className="text-sm text-[var(--text-muted)]">{c.exam_board}</span>}
         </div>
       </header>
 

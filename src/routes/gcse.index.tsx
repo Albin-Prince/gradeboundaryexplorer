@@ -101,16 +101,16 @@ function GcseBoardsPage() {
           <div className="max-w-2xl">
             <h2 className="text-xl font-extrabold">Not sure where to start?</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              The explorer compares boundaries across subjects and boards, and the predictor turns a
+              Compare boundaries across subjects and boards, or use the grade calculator to turn a
               mock mark into the grade it would have earned in every series.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link to="/explorer" className="btn btn-primary btn-sm">
-              Open the explorer
+              Compare boundaries
             </Link>
             <Link to="/predictor" className="btn btn-outline btn-sm">
-              Predict my grades
+              Open the grade calculator
             </Link>
           </div>
         </section>

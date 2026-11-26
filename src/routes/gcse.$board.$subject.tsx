@@ -62,7 +62,8 @@ function SubjectHubPage() {
   // ?tier= parameter (otherwise the page could label a route row "Higher").
   const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
   const tier =
-    routeTier ?? (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
+    routeTier ??
+    (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
   const years = sortedYears(data, tier, selectedOption);
   const latest = years[0];
   const source = boundarySource(data, tier, selectedOption);
@@ -74,7 +75,9 @@ function SubjectHubPage() {
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
-    unawarded.length > 1 ? `${unawarded.slice(0, -1).join(", ")} and ${unawarded[unawarded.length - 1]}` : unawarded[0];
+    unawarded.length > 1
+      ? `${unawarded.slice(0, -1).join(", ")} and ${unawarded[unawarded.length - 1]}`
+      : unawarded[0];
   // "Higher tier is marked out of 210" is only true for the latest series when
   // the specification changed total; name the series instead of generalising.
   const yearTotals = selectedOption ? {} : (data.year_max?.[tier] ?? {});
@@ -91,11 +94,19 @@ function SubjectHubPage() {
       <section className="hero-surface">
         <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
           <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-primary">Home</Link>
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/gcse" className="hover:text-primary">GCSE</Link>
+            <Link to="/gcse" className="hover:text-primary">
+              GCSE
+            </Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/gcse/$board" params={{ board: boardSlug(board) }} className="hover:text-primary">
+            <Link
+              to="/gcse/$board"
+              params={{ board: boardSlug(board) }}
+              className="hover:text-primary"
+            >
               {board}
             </Link>
             <span aria-hidden="true"> / </span>
@@ -136,7 +147,8 @@ function SubjectHubPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {!selectedOption && tiers.length > 1 &&
+              {!selectedOption &&
+                tiers.length > 1 &&
                 tiers.map((option) => {
                   const active = option === tier;
                   return (
@@ -157,7 +169,10 @@ function SubjectHubPage() {
 
           {optionList.length > 0 && (
             <div className="mt-5 flex flex-wrap items-center gap-3 rounded-xl border border-border bg-card/70 px-4 py-3">
-              <label htmlFor="route" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              <label
+                htmlFor="route"
+                className="text-xs font-bold uppercase tracking-wide text-muted-foreground"
+              >
                 Route
               </label>
               <select
@@ -229,8 +244,8 @@ function SubjectHubPage() {
 
             {unawarded.length > 0 && (
               <p className="mt-2 text-xs text-muted-foreground">
-                {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel} on the{" "}
-                {tier} tier, so those rows are not shown.
+                {board} does not award {unawarded.length > 1 ? "grades" : "grade"} {unawardedLabel}{" "}
+                on the {tier} tier, so those rows are not shown.
               </p>
             )}
 
@@ -240,7 +255,8 @@ function SubjectHubPage() {
                 <ul className="mt-1 space-y-1 text-muted-foreground">
                   {gaps.map((gap) => (
                     <li key={gap.year}>
-                      <span className="font-medium tabular-nums text-foreground">{gap.year}</span>: {gap.note}
+                      <span className="font-medium tabular-nums text-foreground">{gap.year}</span>:{" "}
+                      {gap.note}
                     </li>
                   ))}
                 </ul>
@@ -250,14 +266,16 @@ function SubjectHubPage() {
             <section className="card-panel mt-6 p-6">
               <h2 className="text-lg font-extrabold">How to read these boundaries</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                A boundary is the lowest mark that earned a grade in that series, so a row shows the total
-                marks needed for each grade. Boundaries move a little every year with the difficulty of the
-                paper, which is why the same mark can be two grades apart across years. Use the calculator
-                to convert your mock mark using the latest published series.
+                A boundary is the lowest mark that earned a grade in that series, so a row shows the
+                total marks needed for each grade. Boundaries move a little every year with the
+                difficulty of the paper, which is why the same mark can be two grades apart across
+                years. Use the calculator to convert your mock mark using the latest published
+                series.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Grade Explorer is independent and is not endorsed by {board}. Boundaries are facts with a
-                source; if you find a discrepancy, the official {board} document is the authority.
+                Grade Explorer is independent and is not endorsed by {board}. Boundaries are facts
+                with a source; if you find a discrepancy, the official {board} document is the
+                authority.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
@@ -269,7 +287,7 @@ function SubjectHubPage() {
                   Open the calculator
                 </Link>
                 <Link to="/explorer" className="btn btn-outline btn-sm">
-                  Compare with other subjects
+                  Compare boundaries
                 </Link>
               </div>
             </section>
@@ -296,7 +314,9 @@ function SubjectHubPage() {
                 </div>
                 <div className="flex items-center justify-between gap-3">
                   <dt className="text-muted-foreground">Latest total</dt>
-                  <dd className="font-semibold tabular-nums">{maxMark ? `${maxMark} marks` : "—"}</dd>
+                  <dd className="font-semibold tabular-nums">
+                    {maxMark ? `${maxMark} marks` : "—"}
+                  </dd>
                 </div>
               </dl>
             </div>

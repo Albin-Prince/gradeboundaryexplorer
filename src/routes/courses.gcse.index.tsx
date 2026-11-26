@@ -6,7 +6,7 @@ const SITE = "https://gradeboundaryexplorer.com";
 
 export const Route = createFileRoute("/courses/gcse/")({
   head: () => {
-    const title = "GCSE courses — every subject, board and past paper | Grade Explorer";
+    const title = "GCSE past papers and notes — every subject and board | Grade Explorer";
     const description =
       "Every GCSE subject across AQA, Edexcel and OCR in one place: grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.";
     const url = `${SITE}/courses/gcse`;

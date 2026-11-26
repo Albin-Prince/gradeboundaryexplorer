@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  ArrowLeftRight,
   ArrowRight,
   BarChart3,
   BookOpen,
@@ -16,11 +17,11 @@ import { boardSlug, listBoards, listSubjects, subjectSlug } from "@/lib/subjects
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Grade Explorer — Exam revision tools for GCSE & A-Level" },
+      { title: "Grade Explorer — Grade boundaries, past papers and a grade calculator" },
       {
         name: "description",
         content:
-          "Grade boundaries, past papers, mock tracking, and predicted grades for UK students.",
+          "GCSE grade boundaries from AQA, Edexcel and OCR, official past papers, a mark-to-grade calculator and mock tracking for UK students.",
       },
     ],
   }),
@@ -30,20 +31,20 @@ export const Route = createFileRoute("/")({
 const FEATURES = [
   {
     icon: BarChart3,
-    title: "Grade explorer",
-    desc: "Compare historical boundaries across every board and published series.",
+    title: "Compare boundaries",
+    desc: "Put boards, subjects and published series side by side.",
     to: "/explorer",
   },
   {
     icon: Sparkles,
-    title: "Mock predictor",
+    title: "Grade calculator",
     desc: "Enter a mock mark and see the grade it would have earned in each year.",
     to: "/predictor",
   },
   {
     icon: BookOpen,
-    title: "Courses",
-    desc: "Revision notes and past papers organised by subject and board.",
+    title: "Past papers",
+    desc: "Official papers, mark schemes and revision notes by subject and board.",
     to: "/courses",
   },
   {
@@ -78,8 +79,15 @@ const START = [
     tile: "bg-[#eef2fe] text-[#265bf6]",
   },
   {
+    icon: ArrowLeftRight,
+    title: "Compare boundaries",
+    desc: "Put boards and years side by side",
+    to: "/explorer",
+    tile: "bg-[#fff3e6] text-[#b45309]",
+  },
+  {
     icon: Target,
-    title: "Predict my grade",
+    title: "Calculate my grade",
     desc: "Turn a mock mark into a real grade",
     to: "/predictor",
     tile: "bg-[#f3ecff] text-[#7c3aed]",
@@ -170,7 +178,7 @@ function HomePage() {
                 to="/predictor"
                 className="btn btn-outline h-12 w-full px-6 text-base sm:w-auto"
               >
-                Predict my grade
+                Calculate my grade
               </Link>
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-9">
@@ -274,9 +282,14 @@ function HomePage() {
                 Every subject each board publishes, with the boundaries for every series.
               </p>
             </div>
-            <Link to="/gcse" className="link-accent text-sm">
-              All GCSE boundaries →
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/explorer" className="link-accent text-sm">
+                Compare boundaries
+              </Link>
+              <Link to="/gcse" className="link-accent text-sm">
+                All GCSE boundaries →
+              </Link>
+            </div>
           </div>
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-3">
@@ -384,7 +397,7 @@ function HomePage() {
               </p>
             </div>
             <Link to="/predictor" className="btn btn-lime h-12 px-6 text-base">
-              Open the predictor
+              Open the grade calculator
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

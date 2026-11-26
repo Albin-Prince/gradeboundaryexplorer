@@ -50,7 +50,7 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
             </Link>
             <span aria-hidden="true"> / </span>
             <Link to="/courses" className="hover:text-primary">
-              Courses
+              Past papers
             </Link>
             <span aria-hidden="true"> / </span>
             <span className="font-medium text-foreground">{qualification}</span>
@@ -58,12 +58,12 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
 
           <div className="mt-4">
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {qualification} courses
+              {qualification} past papers
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {isGcse
                 ? `${subjectCount} subjects across ${boards.length} exam boards — pick a board, then your subject.`
-                : "A-Level course notes and past papers, added subject by subject."}
+                : "A-Level revision notes and past papers, added subject by subject."}
             </p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
                       {subjects.length} GCSE subjects
                       {documents > 0
                         ? ` · ${documents.toLocaleString("en-GB")} official papers`
-                        : ""}
+                        : " · boundaries and mark converter"}
                     </span>
                     <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                       Browse {board} subjects
@@ -115,9 +115,9 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
           <section className="card-panel p-6">
             <h2 className="text-lg font-bold">A-Level is being built</h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              A-Level courses and papers are added as they are created. In the meantime, every GCSE
-              board and subject is already here with its boundaries, mark converter and official
-              papers.
+              A-Level revision notes and papers are added as they are created. In the meantime,
+              every GCSE board and subject is already here with its boundaries, mark converter and
+              official papers.
             </p>
             <Link to="/courses/gcse" className="btn btn-primary btn-sm mt-4">
               Browse GCSE
@@ -127,7 +127,7 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
 
         {courses.length > 0 && (
           <section>
-            <h2 className="section-title">{qualification} course notes</h2>
+            <h2 className="section-title">{qualification} revision notes</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Curated notes and paper sets stored in the revision library.
             </p>
@@ -178,7 +178,7 @@ export function BoardSubjects({ board }: { board: string }) {
             </Link>
             <span aria-hidden="true"> / </span>
             <Link to="/courses" className="hover:text-primary">
-              Courses
+              Past papers
             </Link>
             <span aria-hidden="true"> / </span>
             <Link to="/courses/gcse" className="hover:text-primary">
@@ -190,11 +190,11 @@ export function BoardSubjects({ board }: { board: string }) {
 
           <div className="mt-4">
             <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {board} GCSE subjects
+              {board} GCSE past papers
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {subjects.length} subjects — boundaries, mark converter and official papers where
-              published.
+              {subjects.length} subjects — grade boundaries, mark converter and official papers
+              where published.
             </p>
           </div>
         </div>

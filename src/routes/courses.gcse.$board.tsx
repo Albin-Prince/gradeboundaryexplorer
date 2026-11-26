@@ -12,9 +12,9 @@ export const Route = createFileRoute("/courses/gcse/$board")({
     return { board, subjects: listSubjects(board) };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "GCSE subjects | Grade Explorer" }] };
+    if (!loaderData) return { meta: [{ title: "GCSE past papers | Grade Explorer" }] };
     const { board, subjects } = loaderData;
-    const title = `${board} GCSE subjects — boundaries and past papers | Grade Explorer`;
+    const title = `${board} GCSE past papers — boundaries, mark schemes and notes | Grade Explorer`;
     const description = `All ${subjects.length} ${board} GCSE subjects with grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.`;
     const url = `${SITE}/courses/gcse/${boardSlug(board)}`;
     return {

@@ -72,18 +72,13 @@ function BoardPage() {
             <span className="font-medium text-foreground">{board}</span>
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-4">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-primary text-lg font-extrabold text-primary-foreground">
-              {board[0]}
-            </span>
-            <div>
-              <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {board} GCSE grade boundaries
-              </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {subjects.length} subjects · boundaries for every series {board} published
-              </p>
-            </div>
+          <div className="mt-4">
+            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
+              {board} GCSE grade boundaries
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {subjects.length} subjects · boundaries for every series {board} published
+            </p>
           </div>
         </div>
       </section>
@@ -158,7 +153,7 @@ function BoardPage() {
               </Link>
             ))}
             <Link to="/explorer" className="btn btn-outline btn-sm">
-              Compare in the explorer
+              Compare boundaries
             </Link>
           </div>
         </section>

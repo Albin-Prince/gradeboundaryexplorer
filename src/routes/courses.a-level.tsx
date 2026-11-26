@@ -6,9 +6,9 @@ const SITE = "https://gradeboundaryexplorer.com";
 
 export const Route = createFileRoute("/courses/a-level")({
   head: () => {
-    const title = "A-Level courses and revision notes | Grade Explorer";
+    const title = "A-Level past papers and revision notes | Grade Explorer";
     const description =
-      "A-Level course notes and paper sets in the Grade Explorer revision library, added subject by subject.";
+      "A-Level revision notes and official paper sets in the Grade Explorer revision library, added subject by subject.";
     const url = `${SITE}/courses/a-level`;
     return {
       meta: [

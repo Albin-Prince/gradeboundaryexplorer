@@ -3,6 +3,32 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-26 — Tools are named for the job, not the interface
+
+**Shipped**
+
+  - The header now reads `Grade boundaries`, `Grade calculator`, `Past papers`, `My mocks`.
+    `Grade boundaries` is the main destination and is finally in the nav; the old `Explorer` label
+    described a screen rather than a task and read like the site name.
+  - `Predictor` is now `Grade calculator`: the tool converts a real mark using published boundaries,
+    with the 2027 trend kept as a clearly labelled projection inside the page.
+  - `Courses` is now `Past papers`. The library is overwhelmingly official papers and mark schemes,
+    not taught courses; revision notes are still called notes.
+  - The comparison tool is now `Compare boundaries`. It moved out of the four-item nav (the longer
+    labels need the room) and is surfaced in the home action cards, the GCSE hub, the subject pages
+    and the footer instead.
+  - Page headings, breadcrumbs and metadata follow the same names: `Compare grade boundaries`,
+    `Grade calculator`, `Past papers and notes`, `GCSE past papers`, `AQA GCSE past papers`.
+  - Board pages no longer put a second `A` tile beside `AQA GCSE grade boundaries`, and the
+    revision-library/course-note wording no longer promises courses.
+
+**Note**
+
+  - URLs are unchanged (`/explorer`, `/predictor`, `/courses`), so every existing link and search
+    result still lands on the same page. Only labels and headings moved.
+  - The Edexcel board has no indexed paper sets yet; its past-paper card now says `boundaries and
+    mark converter` instead of showing a blank paper count.
+
 ## 2026-11-26 — One light theme, modelled on the study sites students already use
 
 **Shipped**

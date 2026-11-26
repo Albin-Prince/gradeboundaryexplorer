@@ -45,7 +45,7 @@ export function SubjectSearch() {
   };
 
   return (
-    <div ref={box} className="relative hidden md:block">
+    <div ref={box} className="relative hidden xl:block">
       <Search
         className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8b8b8b]"
         aria-hidden="true"

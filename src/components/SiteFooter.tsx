@@ -9,9 +9,9 @@ const COLUMNS = ["Resources", "Dashboard", "Company"] as const;
 
 const TOOLS = [
   { label: "GCSE grade boundaries", to: "/gcse" },
-  { label: "Grade explorer", to: "/explorer" },
-  { label: "Mock predictor", to: "/predictor" },
-  { label: "Courses & past papers", to: "/courses" },
+  { label: "Compare boundaries", to: "/explorer" },
+  { label: "Grade calculator", to: "/predictor" },
+  { label: "Past papers & notes", to: "/courses" },
   { label: "My mocks", to: "/mocks" },
 ];
 

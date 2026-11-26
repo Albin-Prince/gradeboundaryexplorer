@@ -28,9 +28,9 @@ type NavItem = {
 };
 const NAV_PRIMARY: NavItem[] = [
   { label: "Home", to: "/", icon: Home },
-  { label: "Explorer", to: "/explorer", icon: BarChart3 },
-  { label: "Predictor", to: "/predictor", icon: Sparkles },
-  { label: "Courses", to: "/courses", icon: BookOpen },
+  { label: "Grade boundaries", to: "/gcse", icon: BarChart3 },
+  { label: "Grade calculator", to: "/predictor", icon: Sparkles },
+  { label: "Past papers", to: "/courses", icon: BookOpen },
   { label: "My Mocks", to: "/mocks", icon: LineChart, authOnly: true },
 ];
 
