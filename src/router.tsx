@@ -18,7 +18,10 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    scrollRestoration: true,
+    // The PDF viewer keeps its own per-document position; letting the router
+    // also restore the pane's scroll put a paper back on the previous document's
+    // page (the tab switches reuse the same location key).
+    scrollRestoration: ({ location }) => !location.pathname.startsWith("/viewer"),
     // Avoid eagerly refetching every preloaded route. Public data is cached by
     // React Query for five minutes instead of being treated as immediately stale.
     defaultPreloadStaleTime: 30 * 1000,

@@ -3,6 +3,29 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-28 — The reader remembers the exact page you stopped on
+
+**Shipped**
+
+  - Papers, mark schemes and examiner reports now open in our own reader. Each PDF is streamed
+    through `/api/paper`, which only accepts the official board hosts, follows at most three
+    redirects (re-checking every hop) and passes byte ranges straight through, so the browser
+    caches the file and can jump into the middle of it.
+  - Every document remembers its own page and how far down that page you were, keyed by the PDF's
+    own URL. A question paper and its mark scheme sit side by side and each returns to its own
+    place when you switch tabs, reopen the link or come back days later. The memory is local
+    (capped at 400 documents), so clearing site data simply forgets it.
+  - The reader opens on a whole page and has page back/next, a page box, zoom, and click the
+    percentage to fit the page to the window width. `Original` on each pane and `Open in new tab`
+    in the header still open the board's own PDF for searching, printing and copying text.
+
+**Note**
+
+  - The proxy streams from the board on demand and rehosts nothing; if a document cannot be read
+    in-page the pane says so and offers the original file instead.
+  - The router's own scroll restoration is switched off inside `/viewer`: it was moving the pane to
+    the previous document's page because the tab switches reuse one location key.
+
 ## 2026-11-27 — Papers remember where you were, reports get their own button
 
 **Shipped**

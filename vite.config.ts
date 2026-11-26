@@ -73,7 +73,10 @@ export default defineConfig(() => {
       // admin) never reached TanStack Start. Route that namespace explicitly.
       nitro({
         preset: "cloudflare-pages",
-        handlers: [{ route: "/_serverFn/**", handler: "src/lib/server-fn-handler.ts" }],
+        handlers: [
+          { route: "/api/paper", handler: "src/lib/pdf-proxy-handler.ts" },
+          { route: "/_serverFn/**", handler: "src/lib/server-fn-handler.ts" },
+        ],
       }),
       tailwindcss(),
       tsconfigPaths(),

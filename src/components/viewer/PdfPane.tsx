@@ -1,0 +1,339 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Loader2, Minus, Plus } from "lucide-react";
+import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+import { recallPosition, rememberPosition } from "@/lib/viewer-memory";
+
+const PAD = 12;
+const GAP = 12;
+const ZOOM_STEP = 0.2;
+
+const proxyUrl = (src: string) => `/api/paper?src=${encodeURIComponent(src)}`;
+
+/**
+ * Renders a board PDF ourselves (the boards send no CORS headers, so the file
+ * comes through /api/paper) which is what lets the reader remember the exact
+ * page it was left on for every question paper, mark scheme and examiner report.
+ */
+export function PdfPane({ src }: { src: string }) {
+  const [pdf, setPdf] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [pageSize, setPageSize] = useState({ w: 0, h: 0 });
+  const [width, setWidth] = useState(0);
+  const [height, setHeight] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const [page, setPage] = useState(1);
+  const [visible, setVisible] = useState({ from: 1, to: 3 });
+
+  const scroller = useRef<HTMLDivElement | null>(null);
+  const restored = useRef(false);
+  const saveTimer = useRef<number | null>(null);
+  const anchor = useRef<number | null>(null);
+  const latest = useRef({ page: 1, offset: 0 });
+  const loadedRef = useRef(false);
+
+  const numPages: number = pdf?.numPages ?? 0;
+  const fitScale = width > 0 && pageSize.w > 0 ? (width - PAD * 2) / pageSize.w : 1;
+  const scale = Math.max(0.2, fitScale * zoom);
+  const pageW = Math.round(pageSize.w * scale);
+  const pageH = Math.round(pageSize.h * scale);
+  const stride = pageH + GAP;
+
+  useEffect(() => {
+    let cancelled = false;
+    let doc: any = null;
+    loadedRef.current = false;
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    latest.current = { page: 1, offset: 0 };
+    setPdf(null);
+    setError(null);
+    setPage(1);
+    setZoom(1);
+    restored.current = false;
+
+    (async () => {
+      try {
+        const pdfjs: any = await import("pdfjs-dist");
+        pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+        doc = await pdfjs.getDocument({ url: proxyUrl(src) }).promise;
+        if (cancelled) return;
+        const first = await doc.getPage(1);
+        const viewport = first.getViewport({ scale: 1 });
+        if (cancelled) return;
+        setPageSize({ w: viewport.width, h: viewport.height });
+        loadedRef.current = true;
+        setPdf(doc);
+      } catch {
+        if (!cancelled) setError("This document could not be loaded here.");
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      try {
+        doc?.destroy?.();
+      } catch {
+        // already torn down
+      }
+    };
+  }, [src]);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const measure = () => {
+      setWidth(el.clientWidth);
+      setHeight(el.clientHeight);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const updateFromScroll = useCallback(() => {
+    const el = scroller.current;
+    if (!restored.current || !el || !numPages || !stride) return;
+    const raw = (el.scrollTop - PAD) / stride;
+    const next = Math.min(Math.max(1, Math.floor(raw) + 1), numPages);
+    const offset = Math.min(1, Math.max(0, raw - (next - 1)));
+    latest.current = { page: next, offset };
+    setPage((current) => (current === next ? current : next));
+    setVisible((current) => {
+      const from = Math.max(1, next - 1);
+      const to = Math.min(numPages, next + 2);
+      return current.from === from && current.to === to ? current : { from, to };
+    });
+    if (saveTimer.current) window.clearTimeout(saveTimer.current);
+    saveTimer.current = window.setTimeout(() => rememberPosition(src, next, offset), 500);
+  }, [numPages, stride, src]);
+
+  // Start on a whole page, then reopen on the page (and fraction of that page)
+  // this document was left on.
+  useEffect(() => {
+    if (!pdf || !width || !height || !pageSize.w || restored.current) return;
+    restored.current = true;
+    const widthFit = (width - PAD * 2) / pageSize.w;
+    const heightFit = (height - PAD * 2) / pageSize.h;
+    const initialZoom = Math.min(1, Math.max(0.5, heightFit / widthFit));
+    setZoom(initialZoom);
+
+    const saved = recallPosition(src);
+    const target = Math.min(Math.max(1, saved?.page ?? 1), numPages);
+    const offset = saved?.offset ?? 0;
+    const openedPageH = pageSize.h * widthFit * initialZoom;
+    const el = scroller.current;
+    if (el) el.scrollTop = PAD + (target - 1) * (openedPageH + GAP) + offset * openedPageH;
+    latest.current = { page: target, offset };
+    setPage(target);
+    setVisible({
+      from: Math.max(1, target - 1),
+      to: Math.min(numPages, target + 2),
+    });
+  }, [pdf, width, height, pageSize, numPages, src]);
+
+  useEffect(() => {
+    if (anchor.current == null) return;
+    const target = anchor.current;
+    anchor.current = null;
+    const el = scroller.current;
+    if (el) el.scrollTop = PAD + (target - 1) * stride;
+  }, [stride]);
+
+  useEffect(
+    () => () => {
+      if (saveTimer.current) window.clearTimeout(saveTimer.current);
+      if (loadedRef.current) rememberPosition(src, latest.current.page, latest.current.offset);
+    },
+    [src],
+  );
+
+  const jumpTo = (next: number) => {
+    const el = scroller.current;
+    if (!el || !numPages) return;
+    const target = Math.min(Math.max(1, next), numPages);
+    el.scrollTop = PAD + (target - 1) * stride;
+    setPage(target);
+  };
+
+  const changeZoom = (delta: number) => {
+    anchor.current = page;
+    setZoom((current) => Math.min(3, Math.max(0.6, Math.round((current + delta) * 100) / 100)));
+  };
+
+  return (
+    <div className="flex h-full min-h-0 flex-col bg-[#34383e]">
+      <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border bg-card px-2 text-xs">
+        <button
+          type="button"
+          onClick={() => jumpTo(page - 1)}
+          disabled={page <= 1}
+          aria-label="Previous page"
+          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <input
+          key={page}
+          defaultValue={page}
+          inputMode="numeric"
+          aria-label="Page number"
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            jumpTo(Number(event.currentTarget.value));
+            event.currentTarget.blur();
+          }}
+          onBlur={(event) => jumpTo(Number(event.currentTarget.value))}
+          className="h-7 w-10 rounded-md border border-border bg-background text-center font-semibold tabular-nums outline-none focus:border-primary"
+        />
+        <span className="tabular-nums text-muted-foreground">/ {numPages || "–"}</span>
+        <button
+          type="button"
+          onClick={() => jumpTo(page + 1)}
+          disabled={!numPages || page >= numPages}
+          aria-label="Next page"
+          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+        >
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        <span className="mx-1 h-4 w-px bg-border" aria-hidden="true" />
+
+        <button
+          type="button"
+          onClick={() => changeZoom(-ZOOM_STEP)}
+          aria-label="Zoom out"
+          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => changeZoom(ZOOM_STEP)}
+          aria-label="Zoom in"
+          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            anchor.current = page;
+            setZoom(1);
+          }}
+          title="Fit to width"
+          className="ml-0.5 rounded-md px-2 py-1 font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        >
+          {Math.round(scale * 100)}%
+        </button>
+
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ml-auto hidden items-center gap-1 rounded-md px-2 py-1 font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:flex"
+        >
+          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          Original
+        </a>
+      </div>
+
+      <div
+        ref={scroller}
+        onScroll={updateFromScroll}
+        className="relative min-h-0 flex-1 overflow-auto overscroll-contain"
+      >
+        {!pdf && !error && (
+          <div className="absolute inset-0 grid place-items-center gap-2 text-sm text-white/70">
+            <span className="flex items-center gap-2">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Loading document…
+            </span>
+          </div>
+        )}
+
+        {error && (
+          <div className="absolute inset-0 grid place-items-center p-6">
+            <div className="max-w-xs rounded-xl bg-card p-5 text-center shadow-lg">
+              <p className="text-sm font-semibold">{error}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                The file still opens fine on the board's own site.
+              </p>
+              <a
+                href={src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-sm mt-3"
+              >
+                Open the PDF
+              </a>
+            </div>
+          </div>
+        )}
+
+        {pdf && (
+          <div className="mx-auto py-3" style={{ width: pageW }}>
+            {Array.from({ length: numPages }, (_, index) => {
+              const number = index + 1;
+              const inRange = number >= visible.from && number <= visible.to;
+              return (
+                <div
+                  key={number}
+                  className="relative mb-3 overflow-hidden bg-white shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+                  style={{ width: pageW, height: pageH }}
+                >
+                  {inRange ? (
+                    <PageCanvas pdf={pdf} pageNumber={number} scale={scale} />
+                  ) : (
+                    <span className="grid h-full w-full place-items-center text-xs text-slate-400">
+                      {number}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PageCanvas({ pdf, pageNumber, scale }: { pdf: any; pageNumber: number; scale: number }) {
+  const canvas = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let task: any = null;
+
+    (async () => {
+      const page = await pdf.getPage(pageNumber);
+      if (cancelled) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const viewport = page.getViewport({ scale: scale * dpr });
+      const element = canvas.current;
+      if (!element) return;
+      element.width = Math.floor(viewport.width);
+      element.height = Math.floor(viewport.height);
+      const context = element.getContext("2d", { alpha: false });
+      if (!context) return;
+      task = page.render({ canvasContext: context, viewport, canvas: element });
+      try {
+        await task.promise;
+      } catch {
+        // cancelled while scrolling
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      try {
+        task?.cancel();
+      } catch {
+        // render already finished
+      }
+    };
+  }, [pdf, pageNumber, scale]);
+
+  return <canvas ref={canvas} className="block h-full w-full" aria-label={`Page ${pageNumber}`} />;
+}

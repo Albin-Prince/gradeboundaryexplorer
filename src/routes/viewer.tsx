@@ -3,6 +3,7 @@ import { ArrowLeft, Columns2, Download, ExternalLink, FileWarning, Square } from
 import { useEffect, useMemo, useRef } from "react";
 
 import { isViewablePdf, safeBackPath } from "@/lib/papers";
+import { PdfPane } from "@/components/viewer/PdfPane";
 import { recallView, rememberView } from "@/lib/viewer-memory";
 
 const DOCS = [
@@ -284,7 +285,7 @@ function ViewerPage() {
             <Pane label={companion.label} url={companion.url} />
           </div>
         ) : (
-          <iframe src={src} title={heading} className="h-full w-full border-0" />
+          <Pane label={active?.label ?? "Document"} url={src} />
         )}
       </div>
     </div>
@@ -293,11 +294,13 @@ function ViewerPage() {
 
 function Pane({ label, url }: { label: string; url: string }) {
   return (
-    <div className="flex min-h-0 flex-col bg-background">
+    <div className="flex h-full min-h-0 flex-col bg-background">
       <p className="shrink-0 border-b border-border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
         {label}
       </p>
-      <iframe src={url} title={label} className="min-h-0 w-full flex-1 border-0" />
+      <div className="min-h-0 flex-1">
+        <PdfPane src={url} />
+      </div>
     </div>
   );
 }
