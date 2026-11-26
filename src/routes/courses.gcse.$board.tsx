@@ -1,0 +1,38 @@
+import { createFileRoute, notFound } from "@tanstack/react-router";
+
+import { BoardSubjects } from "@/components/courses/QualificationHub";
+import { boardSlug, listSubjects, resolveBoard } from "@/lib/subjects";
+
+const SITE = "https://gradeboundaryexplorer.com";
+
+export const Route = createFileRoute("/courses/gcse/$board")({
+  loader: ({ params }) => {
+    const board = resolveBoard(params.board);
+    if (!board) throw notFound();
+    return { board, subjects: listSubjects(board) };
+  },
+  head: ({ loaderData }) => {
+    if (!loaderData) return { meta: [{ title: "GCSE subjects | Grade Explorer" }] };
+    const { board, subjects } = loaderData;
+    const title = `${board} GCSE subjects — boundaries and past papers | Grade Explorer`;
+    const description = `All ${subjects.length} ${board} GCSE subjects with grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.`;
+    const url = `${SITE}/courses/gcse/${boardSlug(board)}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
+  component: BoardPage,
+});
+
+function BoardPage() {
+  const { board } = Route.useLoaderData();
+  return <BoardSubjects board={board} />;
+}

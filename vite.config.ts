@@ -45,6 +45,7 @@ export default defineConfig(() => {
     { path: "/predictor" },
     { path: "/courses" },
     { path: "/courses/gcse" },
+    ...["AQA", "Edexcel", "OCR"].map((board) => ({ path: `/courses/gcse/${slug(board)}` })),
     { path: "/courses/a-level" },
     ...hubPages(),
   ];

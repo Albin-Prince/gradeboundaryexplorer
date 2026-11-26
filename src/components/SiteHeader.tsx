@@ -6,7 +6,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { UserMenu } from "./UserMenu";
 
 const NAV = [
-  { label: "GCSE", to: "/gcse" },
   { label: "Explorer", to: "/explorer" },
   { label: "Predictor", to: "/predictor" },
   { label: "Courses", to: "/courses" },

@@ -50,7 +50,8 @@ function Predictor() {
   const effectiveTier = tier || (tiers.length === 1 ? tiers[0] : "");
   const yearsData = subjData && effectiveTier ? subjData.years[effectiveTier] : null;
   const maxMark = subjData && effectiveTier ? subjData.max_mark[effectiveTier] : 0;
-  const yearMax = subjData?.year_max ?? {};
+  // year_max is keyed by tier, then year: a series can be marked out of a different total.
+  const yearMax = (effectiveTier && subjData?.year_max?.[effectiveTier]) || {};
 
   const rows = useMemo<Row[]>(() => {
     if (!yearsData || mark === "" || !qual) return [];

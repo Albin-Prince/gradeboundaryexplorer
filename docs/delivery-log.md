@@ -3,6 +3,27 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-27 — Board-first GCSE, slimmer nav, honest series totals
+
+**Shipped**
+
+  - `/courses/gcse` now leads with the three exam boards (AQA 59 subjects / 2,524 papers,
+    Edexcel 52, OCR 48 / 2,353) and each board opens its own subject list at
+    `/courses/gcse/{board}`. The route file was split into a layout plus `index` and `$board`
+    leaves; before the split the layout swallowed the child and every board URL rendered the
+    board picker again.
+  - The header nav drops the GCSE pill (Explorer, Predictor, Courses, My mocks); `/gcse` stays
+    reachable from the homepage, the footer and the Courses hub.
+  - Predictor bug: `year_max` is keyed by tier, so 2022 series were measured against the latest
+    total. AQA Art & Design (Fine Art) showed "81 / 480" and a stub bar; it now reads "81 / 96"
+    and the bar matches the other series.
+
+**Deferred**
+
+  - Edexcel past papers: the Algolia source is captured in `scripts/scrape-pearson-papers.mjs`,
+    but specification codes still need to be mapped onto our unit-code subject names before any
+    link is shown.
+
 ## 2026-11-27 — Courses: a GCSE section that holds every subject
 
 **Shipped**
