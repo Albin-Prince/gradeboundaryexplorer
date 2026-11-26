@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, FileText } from "lucide-react";
 
-import { countDocuments, loadPapers, type PaperEntry, type SubjectPapers } from "@/lib/papers";
+import { useServerFn } from "@tanstack/react-start";
+import { getSubjectPapers } from "@/lib/papers.functions";
+import { countDocuments, type PaperEntry, type SubjectPapers } from "@/lib/papers";
 
 const DOCS = [
   { key: "qp", label: "Question paper", short: "QP" },
@@ -21,21 +23,24 @@ export function PapersSection({
   subject: string;
   backPath: string;
 }) {
+  const fetchPapers = useServerFn(getSubjectPapers);
   const [data, setData] = useState<SubjectPapers | null>(null);
   const [open, setOpen] = useState<string[]>([]);
   const [visible, setVisible] = useState(FIRST_VISIBLE);
 
   useEffect(() => {
     let alive = true;
-    loadPapers(board, subject).then((papers) => {
-      if (!alive || !papers) return;
-      setData(papers);
-      setOpen(papers.papers[0] ? [papers.papers[0].id] : []);
-    });
+    fetchPapers({ data: { board, subject } })
+      .then((papers) => {
+        if (!alive || !papers) return;
+        setData(papers);
+        setOpen(papers.papers[0] ? [papers.papers[0].id] : []);
+      })
+      .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [board, subject]);
+  }, [board, subject, fetchPapers]);
 
   if (!data) return null;
 

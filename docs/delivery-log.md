@@ -15,8 +15,9 @@ Short record of what actually shipped, what is deliberately deferred and why. St
     `scripts/scrape-ocr-papers.mjs` reads OCR's assessment pages and groups resources by series and
     tier. `import-aqa-papers.mjs`, `import-ocr-papers.mjs` and `merge-papers.mjs` map specification
     codes onto our subject names and emit one file per subject.
-  - Papers ship as `public/papers/{board}/{subject}.json` (82 files, ~8 kB each) and are fetched by the
-    section itself, so a subject page loads only its own papers instead of bundling every board's.
+  - The merged `src/data/papers.json` (4,877 documents) is imported only by a server function
+    (`getSubjectPapers`), so the links stay in the worker and a subject page downloads just its own
+    papers instead of bundling every board's.
   - New `/viewer` route embeds the board's PDF in a reader with title, back link, open-in-new-tab and
     download. It only accepts PDFs from official board hosts (AQA, OCR, Pearson, Sanity CDN, Supabase
     storage) so the viewer cannot be pointed at arbitrary sites.
