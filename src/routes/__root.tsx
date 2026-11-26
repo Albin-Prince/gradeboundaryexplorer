@@ -6,9 +6,9 @@ import {
   useRouter,
   useRouterState,
   HeadContent,
-  Scripts,
 } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -119,17 +119,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// This app is client-rendered into <div id="root">, so the document already
+// exists: rendering <html>/<head>/<body> here would nest a second document
+// inside the body, which crashed the renderer as soon as a controlled input
+// updated. The shell therefore only portals the route-managed head tags into
+// the real <head> and leaves the document alone.
 function RootShell({ children }: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-        <Scripts />
-      </body>
-    </html>
+    <>
+      {mounted ? createPortal(<HeadContent />, document.head) : null}
+      {children}
+    </>
   );
 }
 

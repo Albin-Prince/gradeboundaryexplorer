@@ -406,3 +406,32 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
     reached the dataset).
   - `npm run check` passes: 326 static pages, 326 sitemap URLs, board index and subject tables
     emitted.
+
+## 2026-11-26 — Fixed the freeze when typing into any input
+
+**Symptom.** Typing a mark into the predictor locked the page: the field showed the
+first digit and then nothing responded, including clicks. The same happened in the
+sign-in form and even on a throwaway page with one controlled <input>.
+
+**Cause.** The app is client-rendered into <div id="root"> (index.html plus
+src/client.tsx), but the root route's shellComponent returned a full
+<html><head><body> document. React therefore built a second document inside the
+body, and the first controlled input update killed the renderer process. Verified by
+watching the tab's heartbeat title stop and the renderer processes drop; removing
+the shell made the same input update work immediately.
+
+**Fix.** The shell no longer renders a document. The existing document from
+index.html is left alone and the route-managed head tags (title, description,
+canonical, OG/Twitter) are portalled into the real <head> once mounted, so per-page
+metadata still works - checked on the AQA Art subject page: title, description and
+canonical all correct and no nested <html>.
+
+Also in this change:
+
+  - The predictor's chart no longer uses recharts (a ~500 kB dependency) for what
+    is nine bars. Bars are plain divs; the grades are still listed underneath.
+  - vite dev now ignores editor temp directories (`.xxx.tmpdir/**`), which used
+    to crash it with EBUSY on Windows whenever a route file was saved.
+
+**Verified.** On the fixed build, entering 150/240 for AQA GCSE Maths Higher renders
+150 / 240 -> grade by series with nine bars and the page stays responsive.

@@ -81,6 +81,9 @@ export default defineConfig(() => {
       port: 5000,
       strictPort: true,
       allowedHosts: true,
+      // Editors write atomically through a temp directory next to the file.
+      // Watching it crashes the dev server with EBUSY on Windows, so skip it.
+      watch: { ignored: ["**/.*tmpdir/**"] },
     },
   };
 });

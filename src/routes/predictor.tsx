@@ -1,16 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { DATA, gradeForMark, gradesFor, predict, GRADE_COLORS, PREDICTION_YEAR } from "@/lib/grade-utils";
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  CartesianGrid,
-  Cell,
-} from "recharts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const Route = createFileRoute("/predictor")({
@@ -69,6 +59,9 @@ function Predictor() {
     }
     return rows;
   }, [yearsData, mark, qual, maxMark]);
+
+  // Tallest bar is the top grade, so every bar is a share of it.
+  const tallest = chartData.reduce((max, row) => Math.max(max, row.value), 1);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text-main)]">
@@ -153,44 +146,41 @@ function Predictor() {
               {PREDICTION_YEAR} is projected from the historical trend (marked *)
             </p>
 
-            <div style={{ width: "100%", height: 320 }}>
-              <ResponsiveContainer>
-                <BarChart data={chartData} margin={{ top: 20, right: 20, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                  <XAxis dataKey="year" stroke="var(--text-muted)" />
-                  <YAxis hide />
-                  <Tooltip
-                    contentStyle={{
-                      background: "var(--card-bg)",
-                      border: "1px solid var(--border)",
-                    }}
-                    formatter={(_v: any, _n: any, p: any) => [p.payload.grade, "Grade"]}
-                  />
-                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                    {chartData.map((d, i) => (
-                      <Cell key={i} fill={d.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="mt-4 grid grid-cols-4 gap-2 md:grid-cols-8">
+            <div
+              className="flex h-56 items-end gap-2"
+              role="img"
+              aria-label={`Grade by series for ${mark} of ${maxMark}`}
+            >
               {chartData.map((d) => (
-                <div
-                  key={d.year}
-                  className="rounded-lg border border-[var(--border)] p-3 text-center"
-                >
-                  <div className="text-xs text-[var(--text-muted)]">{d.year}</div>
-                  <div
-                    className="mt-1 inline-block rounded-full px-3 py-1 text-sm font-bold text-white"
-                    style={{ background: d.color }}
-                  >
+                <div key={d.year} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                  <span className="text-xs font-semibold" style={{ color: d.color }}>
                     {d.grade}
-                  </div>
+                  </span>
+                  <div
+                    className="w-full rounded-t-md"
+                    style={{
+                      height: `${Math.max(6, Math.round((d.value / tallest) * 100))}%`,
+                      background: d.color,
+                    }}
+                  />
+                  <span className="text-[11px] text-[var(--text-muted)]">{d.year}</span>
                 </div>
               ))}
             </div>
+
+            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+              {chartData.map((d) => (
+                <li
+                  key={d.year}
+                  className="flex items-center justify-between rounded-lg border border-[var(--border)] px-3 py-2"
+                >
+                  <span className="text-[var(--text-muted)]">{d.year}</span>
+                  <span className="font-semibold" style={{ color: d.color }}>
+                    {d.grade}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
