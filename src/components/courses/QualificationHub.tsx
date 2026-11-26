@@ -27,7 +27,9 @@ export function QualificationHub({ qualification }: { qualification: "GCSE" | "A
   const listCourses = useServerFn(listCoursesPublic);
   const coursesQuery = useQuery({ queryKey: ["courses-public"], queryFn: () => listCourses(), retry: false });
   const courses: any[] = Array.isArray(coursesQuery.data)
-    ? coursesQuery.data.filter((course) => (course.qualification || "GCSE") === qualification)
+    ? (coursesQuery.data as any[]).filter(
+        (course) => (course.qualification || "GCSE") === qualification,
+      )
     : [];
 
   const boards = qualification === "GCSE" ? listBoards() : [];
@@ -216,6 +218,7 @@ export function BoardSubjects({ board }: { board: string }) {
                 <Link
                   to="/gcse/$board/$subject"
                   params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                  search={{ tier: undefined, option: undefined }}
                   className="card-panel card-hover flex h-full items-center justify-between gap-3 p-4"
                 >
                   <span className="min-w-0">

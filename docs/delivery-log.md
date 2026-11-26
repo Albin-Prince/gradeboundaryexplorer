@@ -3,6 +3,20 @@
 Short record of what actually shipped, what is deliberately deferred and why. Strategy lives in
 `docs/product-plan.md`; tasks and gates live in `docs/implementation-plan.md`.
 
+## 2026-11-27 — Paper, mark scheme and examiner report in one viewer
+
+**Shipped**
+
+  - The viewer is now paper-aware. Opening a question paper carries the mark scheme and examiner
+    report for the same paper, so the top bar shows them as tabs (Question paper / Mark scheme /
+    Examiner report) and a Split view toggle. Split opens the paper beside its companion with a
+    "Alongside" picker; on phones the panes stack.
+  - The split choice is in the URL (`split=`), so a side-by-side paper and mark scheme can be
+    linked, bookmarked and reopened. Switching tab keeps the split open and never shows the same
+    document in both panes.
+  - `PapersSection` passes `base`, `qp`, `ms` and `er` to the viewer; every URL is still checked
+    against the board allowlist before it is embedded, and PDFs stay on the boards' own servers.
+
 ## 2026-11-27 — Board-first GCSE, slimmer nav, honest series totals
 
 **Shipped**

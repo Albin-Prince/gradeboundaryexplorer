@@ -122,8 +122,7 @@ export function PapersSection({
                               label={doc.label}
                               short={doc.short}
                               board={board}
-                              subject={subject}
-                              seriesLabel={row.label}
+                              base={`${subject} · ${row.label} · ${paper.label}`}
                               backPath={backPath}
                             />
                           ))}
@@ -156,8 +155,7 @@ function DocLink({
   label,
   short,
   board,
-  subject,
-  seriesLabel,
+  base,
   backPath,
 }: {
   paper: PaperEntry;
@@ -165,8 +163,7 @@ function DocLink({
   label: string;
   short: string;
   board: string;
-  subject: string;
-  seriesLabel: string;
+  base: string;
   backPath: string;
 }) {
   const url = paper[docKey];
@@ -186,11 +183,16 @@ function DocLink({
       to="/viewer"
       search={{
         src: url,
-        title: `${subject} · ${seriesLabel} · ${paper.label} · ${label}`,
+        title: `${base} · ${label}`,
+        base,
+        doc: docKey,
+        qp: paper.qp ?? undefined,
+        ms: paper.ms ?? undefined,
+        er: paper.er ?? undefined,
         back: backPath,
       }}
       className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary"
-      title={`${label} — ${seriesLabel}, ${paper.label}`}
+      title={`${label} — ${base}`}
     >
       <FileText className="h-3 w-3" aria-hidden="true" />
       <span className="hidden sm:inline">{label}</span>
