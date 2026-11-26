@@ -23,12 +23,15 @@ function hubPages(): { path: string }[] {
   try {
     const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "src/data/gcse.json"), "utf8"));
     const boards = Object.keys(raw?.GCSE ?? {});
-    return boards.flatMap((board) =>
-      Object.keys(raw.GCSE[board] ?? {}).flatMap((subject) => {
-        const base = `/gcse/${slug(board)}/${slug(subject)}`;
-        return [{ path: base }, { path: `${base}/calculator` }];
-      }),
-    );
+    return [
+      ...boards.map((board) => ({ path: `/gcse/${slug(board)}` })),
+      ...boards.flatMap((board) =>
+        Object.keys(raw.GCSE[board] ?? {}).flatMap((subject) => {
+          const base = `/gcse/${slug(board)}/${slug(subject)}`;
+          return [{ path: base }, { path: `${base}/calculator` }];
+        }),
+      ),
+    ];
   } catch {
     return [];
   }
@@ -37,6 +40,7 @@ function hubPages(): { path: string }[] {
 export default defineConfig(() => {
   const pages = [
     { path: "/" },
+    { path: "/gcse" },
     { path: "/explorer" },
     { path: "/predictor" },
     { path: "/courses" },

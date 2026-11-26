@@ -42,6 +42,11 @@ if (!shell.includes('<div id="root">')) failures.push("static shell does not mou
 const hubShell = read("gcse/aqa/mathematics/index.html");
 if (hubShell.length < 300) failures.push("AQA maths hub was not emitted as static HTML");
 
+const boardIndex = read("gcse/aqa/index.html");
+if (boardIndex.length < 300) failures.push("AQA board index was not emitted as static HTML");
+const gcseIndex = read("gcse/index.html");
+if (gcseIndex.length < 300) failures.push("GCSE board index was not emitted as static HTML");
+
 const staticPages = fs
   .readdirSync(dist, { recursive: true })
   .filter((entry) => String(entry).endsWith("index.html")).length;
@@ -55,6 +60,8 @@ const sitemap = read("sitemap.xml");
 const urls = (sitemap.match(/<loc>/g) ?? []).length;
 if (urls < 150) failures.push(`sitemap has only ${urls} URLs`);
 if (!sitemap.includes("/gcse/aqa/mathematics<")) failures.push("sitemap is missing the AQA maths hub");
+if (!sitemap.includes("/gcse/aqa<")) failures.push("sitemap is missing the AQA board index");
+if (!sitemap.includes("/gcse<")) failures.push("sitemap is missing the GCSE board index");
 
 if (failures.length > 0) {
   console.error("Build check failed:");

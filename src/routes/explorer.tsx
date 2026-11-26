@@ -114,6 +114,11 @@ function ExplorerPage() {
           <p className="mt-1">
             Combined Science is listed as a single 9–1 ladder from the board’s double-award table.
           </p>
+          <p className="mt-4">
+            <Link to="/gcse" className="font-medium text-foreground underline underline-offset-2">
+              Browse every subject by board
+            </Link>
+          </p>
         </div>
       ) : (
         <>

@@ -379,3 +379,30 @@ Known gaps left honest rather than guessed: OCR's 2022 PDF lists only Art compon
   - `npm run check` passes (valid datasets, 322 pages and sitemap URLs).
   - AQA History 2022 now reads 86 for grade 9 with `out of 124`; AQA Art 2022 reads 81 with
     `out of 96`; OCR Geography A 2022 reads 124 with `out of 167`.
+
+
+## 2026-11-26 — Board index pages, CSV shape guard
+
+**Shipped**
+
+  - `/gcse` and `/gcse/<board>` now exist. They were missing: the only way into a subject
+    table was the explorer's selects or a search result, and both URLs rendered the client 404.
+    `/gcse` lists the three boards with their subject counts and series range; `/gcse/aqa`
+    (and Edexcel, OCR) lists every subject with its series count and latest series. Both are
+    emitted as static HTML (326 pages, 326 sitemap URLs) and linked from the subject-page
+    breadcrumb.
+  - The four AQA Art 8201 rows whose `Series` cell read `none` are gone. They were duplicates of
+    correct rows whose title (`ART & DESIGN (ART,CRAFT & DES)`) contained an unquoted comma: the
+    comma shifted every later column, so the tier became `CRAFT & DES)` and the series became
+    `none`. The builder skipped them, which is why the data was already right, but the CSV was not.
+  - `data:verify` now rejects that shape: every row must have the header's field count, a
+    `Series` of `June YYYY` or `November YYYY`, and a tier of `none`, `F` or `H`. Verified by
+    injecting the bad row again — the audit fails with `bad series "none"` and `bad tier
+    "CRAFT & DES)"`.
+
+**Verified**
+
+  - `npm run data:build`: 159 subjects, 1,133 subject-series, unchanged (the duplicate rows never
+    reached the dataset).
+  - `npm run check` passes: 326 static pages, 326 sitemap URLs, board index and subject tables
+    emitted.

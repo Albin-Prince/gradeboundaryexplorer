@@ -46,6 +46,12 @@ if (!fs.existsSync(csvPath)) {
   const table = parseCsv(fs.readFileSync(csvPath, "utf8"));
   const header = table[0].map((h) => h.trim());
   const optionCol = header.indexOf("Option");
+  const seriesCol = header.indexOf("Series");
+  const tierCol = header.indexOf("Tier");
+  // A title containing a comma without quotes shifts every later column: the
+  // tier becomes part of the title and the series becomes "none", so the row is
+  // silently dropped and the subject loses a series. Check the shape up front.
+  const TIER_LABELS = new Set(["none", "F", "H", "Foundation", "Higher"]);
   if (optionCol < 0) errors.push("CSV: missing Option column");
   else {
     const seen = new Map();
@@ -53,6 +59,18 @@ if (!fs.existsSync(csvPath)) {
     let unlabelledDuplicates = 0;
     for (const cells of table.slice(1)) {
       if (cells.length < 6 || !cells[0].trim()) continue;
+      if (cells.length !== header.length) {
+        errors.push("CSV: row has " + cells.length + " fields, expected " + header.length + " — " + cells.slice(0, 3).join(" "));
+        continue;
+      }
+      const seriesLabel = (cells[seriesCol] || "").trim();
+      if (!/^(June|November) \d{4}$/.test(seriesLabel)) {
+        errors.push("CSV: bad series " + JSON.stringify(seriesLabel) + " in " + cells[0] + " " + cells[2]);
+      }
+      const tierLabel = (cells[tierCol] || "").trim();
+      if (!TIER_LABELS.has(tierLabel)) {
+        errors.push("CSV: bad tier " + JSON.stringify(tierLabel) + " in " + cells[0] + " " + cells[2]);
+      }
       const option = (cells[optionCol] || "").trim().toUpperCase();
       if (option) {
         labelled += 1;

@@ -89,9 +89,15 @@ function SubjectHubPage() {
       <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
         <Link to="/" className="hover:underline">Home</Link>
         <span aria-hidden="true"> / </span>
-        <span>GCSE</span>
+        <Link to="/gcse" className="hover:underline">GCSE</Link>
         <span aria-hidden="true"> / </span>
-        <span>{board}</span>
+        <Link
+          to="/gcse/$board"
+          params={{ board: boardSlug(board) }}
+          className="hover:underline"
+        >
+          {board}
+        </Link>
         <span aria-hidden="true"> / </span>
         <span className="text-foreground">{subject}</span>
       </nav>
