@@ -1230,7 +1230,6 @@ function MockSubjectSection({
 }) {
   const [showCompare, setShowCompare] = useState(false);
   const [selectedGrade, setSelectedGrade] = useState("");
-  const [range, setRange] = useState<"recent" | "all">("recent");
   const first = entries[0];
   const subjData = DATA[first.qual]?.[first.board]?.[first.subject];
   const qualificationMax = subjData?.max_mark?.[first.tier] || 100;
@@ -1289,7 +1288,6 @@ function MockSubjectSection({
   const average = Math.round(
     chartData.reduce((sum, point) => sum + point.percent, 0) / chartData.length,
   );
-  const visibleData = range === "recent" ? chartData.slice(-10) : chartData;
   const comparisonEntries = sorted.filter(
     (m) => paperScore(m, "paper1") || paperScore(m, "paper2"),
   );
@@ -1345,7 +1343,7 @@ function MockSubjectSection({
         </div>
       </header>
 
-      {visibleData.length === 1 && latest ? (
+      {chartData.length === 1 && latest ? (
         <div className="px-5 pt-5 sm:px-6">
           <div className="flex items-center justify-between gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -1376,20 +1374,14 @@ function MockSubjectSection({
             <div>
               <h4 className="text-sm font-semibold">Percentage over time</h4>
               <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                {visibleData.length < chartData.length
-                  ? "Last " + visibleData.length + " of " + chartData.length + " results"
-                  : chartData.length + " results"}{" "}
-                · one point per mock or paper
+                {chartData.length} results · one point per mock or paper
               </p>
             </div>
-            <div className="flex flex-col items-end gap-1">
-              <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
-              {chartData.length > 10 ? <RangeToggle value={range} onChange={setRange} /> : null}
-            </div>
+            <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
           </div>
           <div className="mt-2" style={{ width: "100%", height: 240 }}>
             <ResponsiveContainer>
-              <LineChart data={visibleData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
+              <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis
                   dataKey="dateLabel"
@@ -1424,7 +1416,7 @@ function MockSubjectSection({
                         cx={cx}
                         cy={cy}
                         r={4.5}
-                        fill={visibleData[index]?.color || "#3b82f6"}
+                        fill={chartData[index]?.color || "#3b82f6"}
                         stroke="#fff"
                         strokeWidth={1.5}
                       />
@@ -1481,7 +1473,7 @@ function MockSubjectSection({
             </label>
             <div className="mt-3">
               <GradeChart
-                data={visibleData}
+                data={chartData}
                 grade={activeGrade}
                 boundaryPercent={Math.max(
                   0,
@@ -1600,40 +1592,6 @@ function GradeBasis({
         newest series we hold — not necessarily the year this result was sat.
       </p>
     </details>
-  );
-}
-
-function RangeToggle({
-  value,
-  onChange,
-}: {
-  value: "recent" | "all";
-  onChange: (value: "recent" | "all") => void;
-}) {
-  return (
-    <div className="inline-flex rounded-full border border-[var(--border)] p-0.5">
-      {(
-        [
-          ["recent", "Last 10"],
-          ["all", "All"],
-        ] as const
-      ).map(([key, label]) => (
-        <button
-          key={key}
-          type="button"
-          onClick={() => onChange(key)}
-          aria-pressed={value === key}
-          className={
-            "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition " +
-            (value === key
-              ? "bg-[var(--table-head-bg)] text-[var(--text-main)]"
-              : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
-          }
-        >
-          {label}
-        </button>
-      ))}
-    </div>
   );
 }
 
@@ -1976,7 +1934,6 @@ function TestSubjectSection({
   onEdit: (entry: any) => void;
   onLogResult: (entry: any) => void;
 }) {
-  const [range, setRange] = useState<"recent" | "all">("recent");
   const first = entries[0];
   const sorted = [...entries].sort((a, b) => {
     const byDate = (a.mock_date || "").localeCompare(b.mock_date || "");
@@ -2000,7 +1957,6 @@ function TestSubjectSection({
   const average = Math.round(
     chartData.reduce((sum, point) => sum + point.percent, 0) / chartData.length,
   );
-  const visibleData = range === "recent" ? chartData.slice(-10) : chartData;
 
   return (
     <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]">
@@ -2036,7 +1992,7 @@ function TestSubjectSection({
         </div>
       </header>
 
-      {visibleData.length === 1 && latest ? (
+      {chartData.length === 1 && latest ? (
         <div className="px-5 pt-5 sm:px-6">
           <div className="flex items-center justify-between gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -2058,20 +2014,14 @@ function TestSubjectSection({
             <div>
               <h4 className="text-sm font-semibold">Percentage over time</h4>
               <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                {visibleData.length < chartData.length
-                  ? "Last " + visibleData.length + " of " + chartData.length + " tests"
-                  : chartData.length + " tests"}{" "}
-                · one point per test
+                {chartData.length} tests · one point per test
               </p>
             </div>
-            <div className="flex flex-col items-end gap-1">
-              <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
-              {chartData.length > 10 ? <RangeToggle value={range} onChange={setRange} /> : null}
-            </div>
+            <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
           </div>
           <div className="mt-2" style={{ width: "100%", height: 220 }}>
             <ResponsiveContainer>
-              <LineChart data={visibleData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
+              <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis
                   dataKey="dateLabel"
@@ -2106,7 +2056,7 @@ function TestSubjectSection({
                         cx={cx}
                         cy={cy}
                         r={4.5}
-                        fill={visibleData[index]?.color || "#3b82f6"}
+                        fill={chartData[index]?.color || "#3b82f6"}
                         stroke="#fff"
                         strokeWidth={1.5}
                       />
