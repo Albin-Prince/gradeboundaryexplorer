@@ -106,6 +106,11 @@ function groupBySubject(entries: any[]): [string, any[]][] {
   );
 }
 
+function groupLabel(list: any[]): string {
+  const first = list[0];
+  return `${subjectLabel(first.board, first.subject)} · ${first.qual} · ${first.tier}`;
+}
+
 function defaultMockLabel(mode: MockMode, count: number): string {
   const base = `Mock ${count}`;
   if (mode === "paper1") return `${base} · Paper 1`;
@@ -691,6 +696,13 @@ export function MockProgress({
 }) {
   const entries = useMemo(() => mocks.filter((m) => !isTestEntry(m)), [mocks]);
   const groups = useMemo(() => groupBySubject(entries), [entries]);
+  const [selected, setSelected] = useState("");
+  const activeKey =
+    selected === "__all" || groups.some(([key]) => key === selected)
+      ? selected
+      : (groups[0]?.[0] ?? "");
+  const visibleGroups =
+    activeKey === "__all" ? groups : groups.filter(([key]) => key === activeKey);
 
   if (!entries.length) {
     return (
@@ -705,14 +717,33 @@ export function MockProgress({
 
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-bold tracking-tight">Mocks by subject</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          One graph per subject. Full mocks, individual papers and combined papers are plotted as a
-          percentage of the marks available, so different totals stay comparable.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Mocks by subject</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Full mocks, individual papers and combined papers are plotted as a percentage of the
+            marks available, so different totals stay comparable.
+          </p>
+        </div>
+        {groups.length > 1 && (
+          <label className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            Show subject
+            <select
+              value={activeKey}
+              onChange={(event) => setSelected(event.target.value)}
+              className="rounded-md border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--text-main)]"
+            >
+              {groups.map(([key, list]) => (
+                <option key={key} value={key}>
+                  {groupLabel(list)}
+                </option>
+              ))}
+              <option value="__all">All subjects ({groups.length})</option>
+            </select>
+          </label>
+        )}
       </div>
-      {groups.map(([key, list]) => (
+      {visibleGroups.map(([key, list]) => (
         <MockSubjectSection key={key} entries={list} onDelete={onDelete} />
       ))}
     </section>
@@ -727,6 +758,7 @@ function MockSubjectSection({
   onDelete: (id: string) => void;
 }) {
   const [showCompare, setShowCompare] = useState(false);
+  const [selectedGrade, setSelectedGrade] = useState("");
   const first = entries[0];
   const subjData = DATA[first.qual]?.[first.board]?.[first.subject];
   const qualificationMax = subjData?.max_mark?.[first.tier] || 100;
@@ -776,6 +808,11 @@ function MockSubjectSection({
   const grades = gradesFor(first.qual).filter(
     (grade) => latestBoundaries[grade] != null && Number(latestBoundaries[grade]) >= 0,
   );
+  const activeGrade = grades.includes(selectedGrade)
+    ? selectedGrade
+    : grades.includes(latestGrade)
+      ? latestGrade
+      : grades[0];
   const best = Math.max(...chartData.map((point) => point.percent));
   const average = Math.round(
     chartData.reduce((sum, point) => sum + point.percent, 0) / chartData.length,
@@ -919,27 +956,37 @@ function MockSubjectSection({
           <summary className="cursor-pointer p-3 text-sm font-semibold">
             Grade-by-grade view
             <span className="ml-2 text-xs font-normal text-[var(--text-muted)]">
-              one graph per grade · latest {latestYear} boundaries
+              choose a grade · latest {latestYear} boundaries
             </span>
           </summary>
-          <div className="grid gap-3 p-3 pt-0 sm:grid-cols-2 xl:grid-cols-3">
-            {grades.map((grade) => {
-              const boundaryMark = Number(latestBoundaries[grade]);
-              const boundaryPercent = Math.max(
-                0,
-                Math.min(100, (boundaryMark / (latestMax || 1)) * 100),
-              );
-              return (
-                <GradeChart
-                  key={grade}
-                  data={chartData}
-                  grade={grade}
-                  boundaryPercent={boundaryPercent}
-                  boundaryMark={boundaryMark}
-                  maxMark={latestMax}
-                />
-              );
-            })}
+          <div className="p-3 pt-0">
+            <label className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+              Show grade
+              <select
+                value={activeGrade}
+                onChange={(event) => setSelectedGrade(event.target.value)}
+                className="rounded-md border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--text-main)]"
+              >
+                {grades.map((grade) => (
+                  <option key={grade} value={grade}>
+                    Grade {grade}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="mt-3">
+              <GradeChart
+                data={chartData}
+                grade={activeGrade}
+                boundaryPercent={Math.max(
+                  0,
+                  Math.min(100, (Number(latestBoundaries[activeGrade]) / (latestMax || 1)) * 100),
+                )}
+                boundaryMark={Number(latestBoundaries[activeGrade])}
+                maxMark={latestMax}
+                height={240}
+              />
+            </div>
           </div>
         </details>
       )}
@@ -1047,12 +1094,14 @@ function GradeChart({
   boundaryPercent,
   boundaryMark,
   maxMark,
+  height = 150,
 }: {
   data: any[];
   grade: string;
   boundaryPercent: number;
   boundaryMark: number;
   maxMark: number;
+  height?: number;
 }) {
   const gradeColor = GRADE_COLORS[grade] ?? "#3b82f6";
   const above = data.filter((point) => point.percent >= boundaryPercent).length;
@@ -1075,7 +1124,7 @@ function GradeChart({
       <p className="mt-1 text-[11px] text-[var(--text-muted)]">
         {above} of {data.length} result{data.length === 1 ? "" : "s"} above
       </p>
-      <div style={{ width: "100%", height: 150 }}>
+      <div style={{ width: "100%", height }}>
         <ResponsiveContainer>
           <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -1296,6 +1345,13 @@ export function TestProgress({
 }) {
   const tests = useMemo(() => mocks.filter(isTestEntry), [mocks]);
   const groups = useMemo(() => groupBySubject(tests), [tests]);
+  const [selected, setSelected] = useState("");
+  const activeKey =
+    selected === "__all" || groups.some(([key]) => key === selected)
+      ? selected
+      : (groups[0]?.[0] ?? "");
+  const visibleGroups =
+    activeKey === "__all" ? groups : groups.filter(([key]) => key === activeKey);
 
   if (!tests.length) {
     return (
@@ -1310,14 +1366,33 @@ export function TestProgress({
 
   return (
     <section className="space-y-4">
-      <div>
-        <h2 className="text-xl font-bold tracking-tight">Tests by subject</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          A separate tracker for class tests. Every test is plotted as a percentage of its own
-          marks, so a 12/15 test and a 45/60 test sit on the same scale.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Tests by subject</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            A separate tracker for class tests. Every test is plotted as a percentage of its own
+            marks, so a 12/15 test and a 45/60 test sit on the same scale.
+          </p>
+        </div>
+        {groups.length > 1 && (
+          <label className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
+            Show subject
+            <select
+              value={activeKey}
+              onChange={(event) => setSelected(event.target.value)}
+              className="rounded-md border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-sm font-semibold text-[var(--text-main)]"
+            >
+              {groups.map(([key, list]) => (
+                <option key={key} value={key}>
+                  {groupLabel(list)}
+                </option>
+              ))}
+              <option value="__all">All subjects ({groups.length})</option>
+            </select>
+          </label>
+        )}
       </div>
-      {groups.map(([key, list]) => (
+      {visibleGroups.map(([key, list]) => (
         <TestSubjectSection key={key} entries={list} onDelete={onDelete} />
       ))}
     </section>
