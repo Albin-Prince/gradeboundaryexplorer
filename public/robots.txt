@@ -5,6 +5,5 @@ Allow: /
 Disallow: /admin
 Disallow: /auth
 Disallow: /my-grades
-Disallow: /courses/
 
 Sitemap: https://gradeboundaryexplorer.com/sitemap.xml
