@@ -66,7 +66,7 @@ function AuthPage() {
     }
   }
 
-  async function signInWithOAuth(provider: "google" | "apple" | "azure") {
+  async function signInWithOAuth(provider: "google") {
     setErr("");
     setLoading(true);
     try {
@@ -135,29 +135,6 @@ function AuthPage() {
               />
             </svg>
             Sign in with Google
-          </button>
-          <button
-            type="button"
-            onClick={() => signInWithOAuth("apple")}
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-md bg-black p-3 text-sm font-medium text-white hover:bg-gray-900 disabled:opacity-60"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.21-1.98 1.08-3.11-1.05.05-2.31.7-3.06 1.55-.68.77-1.27 2.01-1.11 3.11 1.18.09 2.38-.52 3.09-1.55z" />
-            </svg>
-            Sign in with Apple
-          </button>
-          <button
-            type="button"
-            onClick={() => signInWithOAuth("azure")}
-            disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-md bg-[#0078D4] p-3 text-sm font-medium text-white hover:bg-[#106EBE] disabled:opacity-60"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-              <path d="M0 0h24v24H0z" fill="none" />
-              <path d="M3 3h8v8H3zm0 10h8v8H3zm10-10h8v8h-8zm0 10h8v8h-8z" />
-            </svg>
-            Sign in with Microsoft
           </button>
         </div>
 
