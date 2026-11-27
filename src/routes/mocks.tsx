@@ -21,6 +21,7 @@ import {
   ConfirmDeleteDialog,
   EditResultDialog,
   MockProgress,
+  MocksLoadError,
   MocksSkeleton,
   TestProgress,
   isTestEntry,
@@ -231,6 +232,27 @@ function MocksTracker() {
   const [presetNonce, setPresetNonce] = useState(0);
   const [editing, setEditing] = useState<any | null>(null);
   const [deleting, setDeleting] = useState<any | null>(null);
+
+  // A failed request is not an empty tracker. Falling through would render
+  // "No mocks yet" over data that is still safely stored on the account.
+  if (pinned.isError || mocks.isError) {
+    const failed =
+      pinned.isError && mocks.isError
+        ? "subjects and results"
+        : pinned.isError
+          ? "subjects"
+          : "results";
+    return (
+      <MocksLoadError
+        message={`We couldn't load your saved ${failed}.`}
+        retrying={pinned.isFetching || mocks.isFetching}
+        onRetry={() => {
+          if (pinned.isError) void pinned.refetch();
+          if (mocks.isError) void mocks.refetch();
+        }}
+      />
+    );
+  }
 
   // The session is known, but the saved subjects and results are still on the
   // wire. "No mocks yet" here would read as data loss, so keep the skeleton.

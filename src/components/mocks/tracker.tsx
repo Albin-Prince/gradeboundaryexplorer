@@ -12,7 +12,15 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ChevronDown, GitCompareArrows, Pencil, Plus, Trash2, X } from "lucide-react";
+import {
+  AlertTriangle,
+  ChevronDown,
+  GitCompareArrows,
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+} from "lucide-react";
 import { DATA, GRADE_COLORS, gradeForMark, gradesFor } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
 
@@ -54,6 +62,63 @@ export function MocksSkeleton() {
             <div className="mt-6 h-40 rounded-xl bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
           </section>
         ))}
+      </main>
+    </div>
+  );
+}
+
+/**
+ * Shown when the saved subjects or results fail to load. Rendering the normal
+ * tracker here would show "No mocks yet" and look like the data was lost.
+ */
+export function MocksLoadError({
+  message,
+  onRetry,
+  retrying,
+}: {
+  message: string;
+  onRetry: () => void;
+  retrying: boolean;
+}) {
+  return (
+    <div className="pb-24">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
+        <h1 className="text-[28px] font-bold tracking-tight sm:text-3xl">My progress</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Every mock, paper and test in one place — as a percentage, with the grade your latest mock
+          would have earned.
+        </p>
+      </div>
+      <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6">
+        <section
+          role="alert"
+          className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 sm:p-6"
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle
+              aria-hidden="true"
+              className="mt-0.5 h-5 w-5 shrink-0 text-red-600 dark:text-red-400"
+            />
+            <div className="min-w-0">
+              <h2 className="text-sm font-semibold">We couldn't load your tracker</h2>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {message} This is usually a connection or sign-in problem, so nothing has been
+                deleted.
+              </p>
+              <button
+                type="button"
+                onClick={onRetry}
+                disabled={retrying}
+                className="mt-4 inline-flex items-center justify-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {retrying ? "Retrying…" : "Try again"}
+              </button>
+              <p className="mt-3 text-xs text-[var(--text-muted)]">
+                Your saved results are kept on your account and haven't been changed.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
