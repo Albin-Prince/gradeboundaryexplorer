@@ -786,7 +786,6 @@ function coursesGcsePage() {
 
 function coursesBoardPage(board) {
   const subjects = Object.keys(GCSE[board] ?? {}).sort((a, b) => a.localeCompare(b));
-  const isEdexcel = board === "Edexcel";
   const list = subjects
     .map((subject) => {
       const count = PAPER_COUNTS[board + "|" + subject] ?? 0;
@@ -804,16 +803,13 @@ function coursesBoardPage(board) {
     })
     .join("");
   return {
-    title: isEdexcel
-      ? "Edexcel GCSE grade boundaries and mark converter | Grade Explorer"
-      : board + " GCSE past papers — boundaries, mark schemes and notes | Grade Explorer",
-    description: isEdexcel
-      ? "Every Edexcel GCSE subject with grade boundaries and a mark-to-grade converter. Official Edexcel paper links are still being added."
-      : "All " +
-        subjects.length +
-        " " +
-        board +
-        " GCSE subjects with grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.",
+    title: board + " GCSE past papers — boundaries, mark schemes and notes | Grade Explorer",
+    description:
+      "All " +
+      subjects.length +
+      " " +
+      board +
+      " GCSE subjects with grade boundaries and a mark-to-grade converter, plus official past papers, mark schemes and examiner reports where published publicly.",
     canonical: SITE + "/courses/gcse/" + slugify(board),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -830,17 +826,11 @@ function coursesBoardPage(board) {
       ],
       eyebrow: "Past papers · GCSE",
       h1: board + " GCSE past papers",
-      lede: isEdexcel
-        ? "Every Edexcel GCSE subject with boundaries and the mark converter. Official Edexcel paper links are still being added, so the paper section is deliberately left out rather than filled with broken links."
-        : subjects.length +
-          " subjects — grade boundaries, mark converter and official papers where published.",
-      badges: isEdexcel
-        ? ["Boundaries available", "Papers still being added"]
-        : [subjects.length + " subjects", "Official papers where held"],
+      lede:
+        subjects.length +
+        " subjects — grade boundaries and mark converter for every subject, plus official past papers, mark schemes and examiner reports where the board publishes them publicly.",
+      badges: [subjects.length + " subjects", "Official papers where published"],
       main:
-        (isEdexcel
-          ? '<div class="static-note"><strong>Edexcel papers are still being added.</strong> Every subject below has official grade boundaries and the mark converter; we have not linked papers we cannot verify.</div>'
-          : "") +
         '<div class="static-card"><h2>All ' +
         esc(board) +
         ' subjects</h2><ul class="static-subjects">' +
