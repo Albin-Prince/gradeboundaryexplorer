@@ -3,18 +3,30 @@ import { useState, useEffect } from "react";
 import { GraduationCap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
+const safeNext = (value: unknown): string | undefined => {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) {
+    return undefined;
+  }
+  if (value === "/auth" || value.startsWith("/auth?")) return undefined;
+  return value;
+};
+
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — Grade Explorer" }] }),
-  validateSearch: (search: Record<string, unknown>): { suspended?: string; mode?: "signup" } => ({
+  validateSearch: (
+    search: Record<string, unknown>,
+  ): { suspended?: string; mode?: "signup"; next?: string } => ({
     suspended: typeof search.suspended === "string" ? search.suspended : undefined,
     mode: search.mode === "signup" ? "signup" : undefined,
+    next: safeNext(search.next),
   }),
   component: AuthPage,
 });
 
 function AuthPage() {
   const navigate = useNavigate();
-  const { suspended, mode: initialMode } = Route.useSearch();
+  const { suspended, mode: initialMode, next } = Route.useSearch();
+  const destination = next ?? "/";
   const [autoAdminDone, setAutoAdminDone] = useState(false);
   const [mode, setMode] = useState<"signin" | "signup">(
     initialMode === "signup" ? "signup" : "signin",
@@ -31,11 +43,11 @@ function AuthPage() {
       const { data } = await supabase.auth.getSession();
       if (data.session?.user && !autoAdminDone) {
         setAutoAdminDone(true);
-        navigate({ to: "/" });
+        navigate({ to: destination });
       }
     };
     handleOAuth();
-  }, [autoAdminDone, navigate]);
+  }, [autoAdminDone, destination, navigate]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -48,7 +60,9 @@ function AuthPage() {
           password,
           options: {
             data: { display_name: name || email.split("@")[0] },
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: next
+              ? window.location.origin + "/auth?next=" + encodeURIComponent(next)
+              : window.location.origin + "/auth",
           },
         });
         if (error) throw error;
@@ -58,7 +72,7 @@ function AuthPage() {
         // Admin role is granted via the database (supabase/schema.sql seeds
         // app_owners), not from client-side code.
       }
-      navigate({ to: "/" });
+      navigate({ to: destination });
     } catch (e: any) {
       setErr(e.message || "Failed");
     } finally {
@@ -70,11 +84,12 @@ function AuthPage() {
     setErr("");
     setLoading(true);
     try {
+      const redirectTo = next
+        ? window.location.origin + "/auth?next=" + encodeURIComponent(next)
+        : window.location.origin + "/auth";
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
-        options: {
-          redirectTo: `${window.location.origin}/auth`,
-        },
+        options: { redirectTo },
       });
       if (error) throw error;
     } catch (e: any) {

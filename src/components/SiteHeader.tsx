@@ -230,11 +230,12 @@ export function SiteHeader() {
                 );
               })}
             </nav>
-            {!session ? (
+            {session === null ? (
               <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 border-t border-[#ececec] px-4 py-3">
                 <span className="text-xs text-[#6b6b6b]">Free to use, no ads</span>
                 <Link
                   to="/auth"
+                  search={{ next: pathname === "/auth" ? "/" : pathname }}
                   onClick={() => setOpen(false)}
                   className="text-sm font-semibold text-[#265bf6]"
                 >

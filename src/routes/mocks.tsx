@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -12,12 +12,16 @@ import {
   removePinned,
   listMocks,
   addMock,
+  updateMock,
   deleteMock,
 } from "@/lib/mocks.functions";
 import {
   AddMockForm,
   AddTestForm,
+  ConfirmDeleteDialog,
+  EditResultDialog,
   MockProgress,
+  MocksSkeleton,
   TestProgress,
   isTestEntry,
 } from "@/components/mocks/tracker";
@@ -38,6 +42,9 @@ export const Route = createFileRoute("/mocks")({
 
 function MocksPage() {
   const session = useSession();
+  // `undefined` is "still asking Supabase", not "signed out". Rendering the
+  // sample dashboard here is what used to flash for returning users.
+  if (session === undefined) return <MocksSkeleton />;
   if (!session) return <SignedOutMocks />;
   return <MocksTracker />;
 }
@@ -162,6 +169,7 @@ function SignedOutMocks() {
           <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] px-5 py-4 sm:px-6">
             <Link
               to="/auth"
+              search={{ next: "/mocks" }}
               className="inline-flex items-center justify-center rounded-lg bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               Sign in to save your progress
@@ -190,6 +198,7 @@ function MocksTracker() {
   const addPinFn = useServerFn(addPinned);
   const rmPinFn = useServerFn(removePinned);
   const addMockFn = useServerFn(addMock);
+  const editMockFn = useServerFn(updateMock);
   const rmMockFn = useServerFn(deleteMock);
 
   const pinned = useQuery({ queryKey: ["pinned"], queryFn: () => pinnedFn() });
@@ -217,6 +226,16 @@ function MocksTracker() {
   const pinList: any[] = pinned.data ?? [];
   const visiblePins = showAllPins ? pinList : pinList.slice(0, 3);
 
+  const logRef = useRef<HTMLElement | null>(null);
+  const [presetPinId, setPresetPinId] = useState("");
+  const [presetNonce, setPresetNonce] = useState(0);
+  const [editing, setEditing] = useState<any | null>(null);
+  const [deleting, setDeleting] = useState<any | null>(null);
+
+  // The session is known, but the saved subjects and results are still on the
+  // wire. "No mocks yet" here would read as data loss, so keep the skeleton.
+  if (pinned.isPending || mocks.isPending) return <MocksSkeleton />;
+
   async function pin() {
     const t = tier || (tiers.length === 1 ? tiers[0] : "");
     if (!qual || !board || !subject || !t) return;
@@ -226,9 +245,46 @@ function MocksTracker() {
     qc.invalidateQueries({ queryKey: ["pinned"] });
   }
 
-  async function removeEntry(id: string) {
-    await rmMockFn({ data: { id } });
-    qc.invalidateQueries({ queryKey: ["mocks"] });
+  /** Opens the log form on this subject and brings it into view. */
+  function startLog(entry: any, tab: "mock" | "test") {
+    const match = pinList.find(
+      (item: any) =>
+        item.qual === entry.qual &&
+        item.board === entry.board &&
+        item.subject === entry.subject &&
+        item.tier === entry.tier,
+    );
+    setLogTab(tab);
+    if (match) {
+      setPresetPinId(match.id);
+      setPresetNonce((value) => value + 1);
+    }
+    requestAnimationFrame(() => {
+      logRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  async function confirmDelete(entry: any) {
+    await rmMockFn({ data: { id: entry.id } });
+    await qc.invalidateQueries({ queryKey: ["mocks"] });
+  }
+
+  async function saveEdit(payload: {
+    mock_label: string;
+    mock_date: string;
+    marks: Record<string, number>;
+    max_marks: Record<string, number>;
+    notes?: string;
+  }) {
+    if (!editing) return;
+    await editMockFn({
+      data: {
+        id: editing.id,
+        mock_color: editing.mock_color ?? "#3b82f6",
+        ...payload,
+      },
+    });
+    await qc.invalidateQueries({ queryKey: ["mocks"] });
   }
 
   return (
@@ -339,7 +395,11 @@ function MocksTracker() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5">
+        <section
+          ref={logRef}
+          id="log-result"
+          className="scroll-mt-24 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold">Log a result</h2>
@@ -380,6 +440,8 @@ function MocksTracker() {
                 onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
                 addMockFn={addMockFn}
                 mockCount={mockCount}
+                presetPinId={presetPinId}
+                presetNonce={presetNonce}
               />
             ) : (
               <AddTestForm
@@ -388,14 +450,38 @@ function MocksTracker() {
                 onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
                 addMockFn={addMockFn}
                 testCount={testCount}
+                presetPinId={presetPinId}
+                presetNonce={presetNonce}
               />
             )}
           </div>
         </section>
 
-        <MockProgress mocks={allMocks} onDelete={removeEntry} />
-        <TestProgress mocks={allMocks} onDelete={removeEntry} />
+        <MockProgress
+          mocks={allMocks}
+          onDelete={(entry) => setDeleting(entry)}
+          onEdit={(entry) => setEditing(entry)}
+          onLogResult={(entry) => startLog(entry, "mock")}
+        />
+        <TestProgress
+          mocks={allMocks}
+          onDelete={(entry) => setDeleting(entry)}
+          onEdit={(entry) => setEditing(entry)}
+          onLogResult={(entry) => startLog(entry, "test")}
+        />
       </main>
+
+      {editing ? (
+        <EditResultDialog entry={editing} onClose={() => setEditing(null)} onSave={saveEdit} />
+      ) : null}
+
+      {deleting ? (
+        <ConfirmDeleteDialog
+          entry={deleting}
+          onClose={() => setDeleting(null)}
+          onDelete={() => confirmDelete(deleting)}
+        />
+      ) : null}
     </div>
   );
 }

@@ -99,12 +99,46 @@ export const addMock = createServerFn({ method: "POST" })
     return row;
   });
 
+export const updateMock = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(
+    z.object({
+      id: z.string().uuid(),
+      mock_label: z.string().min(1).max(50),
+      mock_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+      mock_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      marks: z.record(z.string(), z.number().min(0).max(1000)),
+      max_marks: z.record(z.string(), z.number().min(1).max(1000)),
+      notes: z.string().max(500).optional(),
+    }),
+  )
+  .handler(async ({ context, data }) => {
+    const { supabase, userId } = context;
+    const { id, ...updates } = data;
+    const { data: row, error } = await supabase
+      .from("mock_scores")
+      .update(updates)
+      .eq("id", id)
+      .eq("user_id", userId)
+      .select()
+      .single();
+    if (error) {
+      console.error("[mocks] op failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
+    return row;
+  });
+
 export const deleteMock = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
-    const { supabase } = context;
-    const { error } = await supabase.from("mock_scores").delete().eq("id", data.id);
+    const { supabase, userId } = context;
+    const { error } = await supabase
+      .from("mock_scores")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", userId);
     if (error) {
       console.error("[mocks] op failed", error);
       throw new Error("Operation failed. Please try again.");

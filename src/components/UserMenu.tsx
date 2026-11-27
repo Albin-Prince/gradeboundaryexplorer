@@ -44,18 +44,31 @@ export function UserMenu() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, session?.user?.id]);
 
+  // The session resolves after the first paint. Draw neutral pills instead of
+  // "Log in", so a returning student never sees signed-out actions flash.
+  if (session === undefined) {
+    return (
+      <div className="flex items-center gap-1.5" aria-hidden="true">
+        <span className="hidden h-10 w-[62px] rounded-full bg-[#f5f5f5] sm:block" />
+        <span className="h-10 w-[92px] rounded-full bg-[#eef2fe]" />
+      </div>
+    );
+  }
+
   if (!session?.user) {
+    const nextPath = pathname && pathname !== "/auth" ? pathname : "/";
     return (
       <div className="flex items-center gap-1.5">
         <Link
           to="/auth"
+          search={{ next: nextPath }}
           className="hidden h-10 items-center rounded-full px-3.5 text-sm font-medium text-[#323232] transition-colors hover:bg-[#f5f5f5] hover:text-[#0a0a0a] sm:inline-flex"
         >
           Log in
         </Link>
         <Link
           to="/auth"
-          search={{ mode: "signup" }}
+          search={{ mode: "signup", next: nextPath }}
           className="inline-flex h-10 items-center rounded-full bg-[#265bf6] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1c4fe0]"
         >
           Sign up free

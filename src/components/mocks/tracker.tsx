@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { ChevronDown, GitCompareArrows, Trash2, X } from "lucide-react";
+import { ChevronDown, GitCompareArrows, Pencil, Plus, Trash2, X } from "lucide-react";
 import { DATA, GRADE_COLORS, gradeForMark, gradesFor } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
 
@@ -33,6 +33,31 @@ export const COLOR_PALETTE = [
 
 const INPUT =
   "w-full rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2.5 text-sm text-[var(--text-main)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10 disabled:opacity-50";
+
+/** Shared placeholder while the session or the saved results are still loading. */
+export function MocksSkeleton() {
+  return (
+    <div className="pb-24" aria-busy="true">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
+        <div className="h-8 w-44 rounded-md bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+        <div className="mt-3 h-4 w-full max-w-xl rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+      </div>
+      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-7 sm:px-6">
+        <span className="sr-only">Loading your saved results…</span>
+        {[0, 1].map((index) => (
+          <section
+            key={index}
+            className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5"
+          >
+            <div className="h-4 w-48 rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+            <div className="mt-3 h-3 w-64 rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+            <div className="mt-6 h-40 rounded-xl bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+          </section>
+        ))}
+      </main>
+    </div>
+  );
+}
 
 type DraftPaper = { mark: number | ""; max: number | "" };
 type MockMode = "full" | "paper1" | "paper2" | "both";
@@ -168,16 +193,19 @@ export function AddMockForm({
   addMockFn,
   mockCount,
   embedded = false,
+  presetPinId,
+  presetNonce = 0,
 }: {
   pinned: any[];
   onAdded: () => void;
   addMockFn: any;
   mockCount: number;
   embedded?: boolean;
+  presetPinId?: string;
+  presetNonce?: number;
 }) {
-  const [pinId, setPinId] = useState(pinned[0]?.id ?? "");
+  const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [label, setLabel] = useState("");
-  const [color, setColor] = useState(COLOR_PALETTE[0]);
   const [date, setDate] = useState(today());
   const [mode, setMode] = useState<MockMode>("full");
   const [fullMark, setFullMark] = useState<number | "">("");
@@ -197,8 +225,11 @@ export function AddMockForm({
   }, [pinId, pinned]);
 
   useEffect(() => {
+    if (presetPinId && pinned.some((item) => item.id === presetPinId)) setPinId(presetPinId);
+  }, [presetPinId, presetNonce, pinned]);
+
+  useEffect(() => {
     setLabel(defaultMockLabel("full", mockCount + 1));
-    setColor(COLOR_PALETTE[mockCount % COLOR_PALETTE.length]);
   }, [mockCount]);
 
   useEffect(() => {
@@ -305,7 +336,7 @@ export function AddMockForm({
           subject: pin.subject,
           tier: pin.tier,
           mock_label: label.trim(),
-          mock_color: color,
+          mock_color: COLOR_PALETTE[mockCount % COLOR_PALETTE.length],
           mock_date: date,
           marks,
           max_marks,
@@ -358,8 +389,8 @@ export function AddMockForm({
             onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
-            {pinned.map((p, i) => (
-              <option key={p.id} value={i}>
+            {pinned.map((p) => (
+              <option key={p.id} value={p.id}>
                 {subjectLabel(p.board, p.subject)} · {p.board} · {p.tier}
               </option>
             ))}
@@ -463,15 +494,6 @@ export function AddMockForm({
         )}
 
         <div className="md:col-span-4 flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            Colour
-            <input
-              type="color"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="h-8 w-8 cursor-pointer appearance-none rounded-full border border-[var(--border)] bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0"
-            />
-          </label>
           <span className="text-xs tabular-nums text-[var(--text-muted)]">
             {capturedMax > 0 && capturedHasScore
               ? capturedMark + "/" + capturedMax + " · " + capturedPercent + "%"
@@ -540,20 +562,23 @@ export function AddTestForm({
   addMockFn,
   testCount,
   embedded = false,
+  presetPinId,
+  presetNonce = 0,
 }: {
   pinned: any[];
   onAdded: () => void;
   addMockFn: any;
   testCount: number;
   embedded?: boolean;
+  presetPinId?: string;
+  presetNonce?: number;
 }) {
-  const [pinId, setPinId] = useState(pinned[0]?.id ?? "");
+  const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [name, setName] = useState("");
   const [topic, setTopic] = useState("");
   const [date, setDate] = useState(today());
   const [score, setScore] = useState<number | "">("");
   const [max, setMax] = useState<number | "">("");
-  const [color, setColor] = useState(COLOR_PALETTE[0]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
@@ -565,8 +590,11 @@ export function AddTestForm({
   }, [pinId, pinned]);
 
   useEffect(() => {
+    if (presetPinId && pinned.some((item) => item.id === presetPinId)) setPinId(presetPinId);
+  }, [presetPinId, presetNonce, pinned]);
+
+  useEffect(() => {
     setName("Test " + (testCount + 1));
-    setColor(COLOR_PALETTE[testCount % COLOR_PALETTE.length]);
   }, [testCount]);
 
   useEffect(() => {
@@ -611,7 +639,7 @@ export function AddTestForm({
           subject: pin.subject,
           tier: pin.tier,
           mock_label: name.trim(),
-          mock_color: color,
+          mock_color: COLOR_PALETTE[testCount % COLOR_PALETTE.length],
           mock_date: date,
           marks: { overall: Number(score), __test: 1 },
           max_marks: { overall: Number(max), __test: 1 },
@@ -659,8 +687,8 @@ export function AddTestForm({
             onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
-            {pinned.map((p, i) => (
-              <option key={p.id} value={i}>
+            {pinned.map((p) => (
+              <option key={p.id} value={p.id}>
                 {subjectLabel(p.board, p.subject)} · {p.board} · {p.tier}
               </option>
             ))}
@@ -715,15 +743,6 @@ export function AddTestForm({
           />
         </div>
         <div className="md:col-span-2 flex items-end gap-3">
-          <label className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-            Colour
-            <input
-              type="color"
-              value={color}
-              onChange={(e) => setColor(e.target.value)}
-              className="h-8 w-8 cursor-pointer appearance-none rounded-full border border-[var(--border)] bg-transparent p-0 [&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0 [&::-webkit-color-swatch-wrapper]:p-0 [&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0"
-            />
-          </label>
           <span className="pb-1 text-xs text-[var(--text-muted)]">
             {score !== "" && max !== "" && Number(max) > 0
               ? String(percentOf(Number(score), Number(max))) + "%"
@@ -761,12 +780,398 @@ export function AddTestForm({
   );
 }
 
+type EditPayload = {
+  mock_label: string;
+  mock_date: string;
+  marks: Record<string, number>;
+  max_marks: Record<string, number>;
+  notes?: string;
+};
+
+function paperDraft(entry: any, key: string): DraftPaper {
+  const mark = Number(entry?.marks?.[key]);
+  const max = Number(entry?.max_marks?.[key]);
+  return { mark: Number.isFinite(mark) ? mark : "", max: Number.isFinite(max) ? max : "" };
+}
+
+function useDialogFrame(onClose: () => void, busy: boolean) {
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !busy) onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [busy, onClose]);
+}
+
+export function EditResultDialog({
+  entry,
+  onClose,
+  onSave,
+}: {
+  entry: any;
+  onClose: () => void;
+  onSave: (payload: EditPayload) => Promise<void>;
+}) {
+  const test = isTestEntry(entry);
+  const papers = Object.keys(entry?.marks || {})
+    .filter((key) => key.startsWith("paper"))
+    .sort();
+  const hasPapers = !test && papers.length > 0;
+  const initialTotal = overallOf(entry);
+  const [label, setLabel] = useState(entry?.mock_label ?? "");
+  const [date, setDate] = useState(entry?.mock_date ?? today());
+  const [score, setScore] = useState<number | "">(initialTotal.max > 0 ? initialTotal.mark : "");
+  const [max, setMax] = useState<number | "">(initialTotal.max > 0 ? initialTotal.max : "");
+  const [drafts, setDrafts] = useState<Record<string, DraftPaper>>(() =>
+    Object.fromEntries(papers.map((key) => [key, paperDraft(entry, key)])),
+  );
+  const [topic, setTopic] = useState(entry?.notes ?? "");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  useDialogFrame(onClose, busy);
+
+  const totalIssue =
+    score === ""
+      ? "Enter the total score."
+      : max === ""
+        ? "Enter the marks available."
+        : Number(max) <= 0
+          ? "Marks available must be more than 0."
+          : Number(score) < 0
+            ? "The score cannot be negative."
+            : Number(score) > Number(max)
+              ? "The score must be between 0 and the marks available."
+              : "";
+  const paperErr = papers
+    .map((key) => {
+      const name = key === "paper1" ? "Paper 1" : key === "paper2" ? "Paper 2" : "Paper";
+      return paperIssue(name, drafts[key]);
+    })
+    .find(Boolean) as string | undefined;
+  const issue = !label.trim()
+    ? "Give this result a name."
+    : !date
+      ? "Choose the date you sat it."
+      : hasPapers
+        ? (paperErr ?? "")
+        : totalIssue;
+  const combinedMark = papers.reduce((sum, key) => sum + (Number(drafts[key]?.mark) || 0), 0);
+  const combinedMax = papers.reduce((sum, key) => sum + (Number(drafts[key]?.max) || 0), 0);
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (issue) {
+      setErr(issue);
+      return;
+    }
+    setBusy(true);
+    setErr("");
+    try {
+      const nextMarks: Record<string, number> = { ...(entry.marks || {}) };
+      const nextMax: Record<string, number> = { ...(entry.max_marks || {}) };
+      if (test) {
+        nextMarks.overall = Number(score);
+        nextMax.overall = Number(max);
+        nextMarks.__test = 1;
+        nextMax.__test = 1;
+      } else if (hasPapers) {
+        for (const key of papers) {
+          nextMarks[key] = Number(drafts[key].mark);
+          nextMax[key] = Number(drafts[key].max);
+        }
+        nextMarks.overall = combinedMark;
+        nextMax.overall = combinedMax;
+      } else {
+        nextMarks.overall = Number(score);
+        nextMax.overall = Number(max);
+      }
+      await onSave({
+        mock_label: label.trim(),
+        mock_date: date,
+        marks: nextMarks,
+        max_marks: nextMax,
+        notes: test ? topic.trim() : (entry.notes ?? undefined),
+      });
+      onClose();
+    } catch (error: any) {
+      setErr(error.message || "Could not save these changes.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-5"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !busy) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="edit-result-title"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow-2xl sm:rounded-2xl sm:p-6"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="edit-result-title" className="text-base font-semibold tracking-tight">
+              {test ? "Edit test" : "Edit result"}
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              {subjectLabel(entry.board, entry.subject)} · {entry.qual} · {entry.tier}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-md p-1 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+              Name
+            </label>
+            <input
+              autoFocus
+              value={label}
+              onChange={(event) => setLabel(event.target.value)}
+              maxLength={50}
+              className={INPUT}
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+              Date
+            </label>
+            <input
+              type="date"
+              value={date}
+              onChange={(event) => setDate(event.target.value)}
+              className={INPUT}
+            />
+          </div>
+
+          {hasPapers ? (
+            <div className="grid gap-3 sm:col-span-2 sm:grid-cols-2">
+              {papers.map((key) => {
+                const paperName = key === "paper1" ? "Paper 1" : key === "paper2" ? "Paper 2" : key;
+                return (
+                  <div
+                    key={key}
+                    className="grid gap-2 rounded-lg border border-[var(--border)] p-3"
+                  >
+                    <p className="text-[11px] font-semibold">{paperName}</p>
+                    <label className="grid grid-cols-[1fr_5rem] items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                      Score
+                      <input
+                        type="number"
+                        min={0}
+                        value={drafts[key]?.mark ?? ""}
+                        onChange={(event) =>
+                          setDrafts((current) => ({
+                            ...current,
+                            [key]: {
+                              ...current[key],
+                              mark: event.target.value === "" ? "" : Number(event.target.value),
+                            },
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                    </label>
+                    <label className="grid grid-cols-[1fr_5rem] items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                      Out of
+                      <input
+                        type="number"
+                        min={1}
+                        value={drafts[key]?.max ?? ""}
+                        onChange={(event) =>
+                          setDrafts((current) => ({
+                            ...current,
+                            [key]: {
+                              ...current[key],
+                              max: event.target.value === "" ? "" : Number(event.target.value),
+                            },
+                          }))
+                        }
+                        className={INPUT}
+                      />
+                    </label>
+                  </div>
+                );
+              })}
+              <p className="text-[11px] text-[var(--text-muted)] sm:col-span-2">
+                Combined total: {combinedMark}/{combinedMax || "—"}
+                {combinedMax > 0 ? " · " + percentOf(combinedMark, combinedMax) + "%" : ""}
+              </p>
+            </div>
+          ) : (
+            <>
+              <div>
+                <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+                  Score
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  value={score}
+                  onChange={(event) =>
+                    setScore(event.target.value === "" ? "" : Number(event.target.value))
+                  }
+                  className={INPUT}
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+                  Out of
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  value={max}
+                  onChange={(event) =>
+                    setMax(event.target.value === "" ? "" : Number(event.target.value))
+                  }
+                  className={INPUT}
+                />
+              </div>
+            </>
+          )}
+
+          {test ? (
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+                Topic covered
+              </label>
+              <textarea
+                value={topic}
+                onChange={(event) => setTopic(event.target.value)}
+                maxLength={500}
+                rows={2}
+                className={INPUT}
+              />
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+            {err ? <span className="text-xs text-red-500">{err}</span> : null}
+            <div className="ml-auto flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={busy}
+                className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
+              >
+                {busy ? "Saving…" : "Save changes"}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export function ConfirmDeleteDialog({
+  entry,
+  onClose,
+  onDelete,
+}: {
+  entry: any;
+  onClose: () => void;
+  onDelete: () => Promise<void>;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const test = isTestEntry(entry);
+  useDialogFrame(onClose, busy);
+
+  async function confirm() {
+    setBusy(true);
+    setErr("");
+    try {
+      await onDelete();
+      onClose();
+    } catch (error: any) {
+      setErr(error.message || "Could not delete this result.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-5"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !busy) onClose();
+      }}
+    >
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-result-title"
+        className="w-full max-w-sm rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow-2xl sm:rounded-2xl"
+      >
+        <h2 id="delete-result-title" className="text-base font-semibold tracking-tight">
+          Delete this {test ? "test" : "result"}?
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          <span className="font-medium text-[var(--text-main)]">{entry.mock_label}</span> will be
+          removed from your chart and history.
+        </p>
+        {err ? <p className="mt-2 text-xs text-red-500">{err}</p> : null}
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={busy}
+            className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] disabled:opacity-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={confirm}
+            disabled={busy}
+            className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+          >
+            {busy ? "Deleting…" : "Delete"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function MockProgress({
   mocks,
   onDelete,
+  onEdit,
+  onLogResult,
 }: {
   mocks: any[];
-  onDelete: (id: string) => void;
+  onDelete: (entry: any) => void;
+  onEdit: (entry: any) => void;
+  onLogResult: (entry: any) => void;
 }) {
   const entries = useMemo(() => mocks.filter((m) => !isTestEntry(m)), [mocks]);
   const groups = useMemo(() => groupBySubject(entries), [entries]);
@@ -800,7 +1205,13 @@ export function MockProgress({
         ) : null}
       </div>
       {activeGroup ? (
-        <MockSubjectSection key={activeKey} entries={activeGroup[1]} onDelete={onDelete} />
+        <MockSubjectSection
+          key={activeKey}
+          entries={activeGroup[1]}
+          onDelete={onDelete}
+          onEdit={onEdit}
+          onLogResult={onLogResult}
+        />
       ) : null}
     </section>
   );
@@ -809,12 +1220,17 @@ export function MockProgress({
 function MockSubjectSection({
   entries,
   onDelete,
+  onEdit,
+  onLogResult,
 }: {
   entries: any[];
-  onDelete: (id: string) => void;
+  onDelete: (entry: any) => void;
+  onEdit: (entry: any) => void;
+  onLogResult: (entry: any) => void;
 }) {
   const [showCompare, setShowCompare] = useState(false);
   const [selectedGrade, setSelectedGrade] = useState("");
+  const [range, setRange] = useState<"recent" | "all">("recent");
   const first = entries[0];
   const subjData = DATA[first.qual]?.[first.board]?.[first.subject];
   const qualificationMax = subjData?.max_mark?.[first.tier] || 100;
@@ -873,6 +1289,7 @@ function MockSubjectSection({
   const average = Math.round(
     chartData.reduce((sum, point) => sum + point.percent, 0) / chartData.length,
   );
+  const visibleData = range === "recent" ? chartData.slice(-10) : chartData;
   const comparisonEntries = sorted.filter(
     (m) => paperScore(m, "paper1") || paperScore(m, "paper2"),
   );
@@ -884,11 +1301,21 @@ function MockSubjectSection({
     <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]">
       <header className="flex flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-6">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold tracking-tight">
-            {subjectLabel(first.board, first.subject)}
-          </h3>
-          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-            {first.board} · {first.qual} · {first.tier}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="text-base font-semibold tracking-tight">
+              {subjectLabel(first.board, first.subject)}
+            </h3>
+            <button
+              type="button"
+              onClick={() => onLogResult(latest)}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+            >
+              <Plus className="h-3 w-3" /> Log result
+            </button>
+          </div>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
+            {first.board} · {first.qual} · {first.tier} · Best {best}% · Average {average}% ·{" "}
+            {chartData.length} {chartData.length === 1 ? "result" : "results"}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -903,17 +1330,11 @@ function MockSubjectSection({
                 {latestTotal.percent}%
               </span>
             </p>
-            <p
-              className="mt-0.5 text-[10px] text-[var(--text-muted)]"
-              title={
-                latestIsEstimate
-                  ? "Estimated by scaling this paper result to the full qualification total."
-                  : undefined
-              }
-            >
-              {latestIsEstimate ? "Estimated grade" : "Grade"}
-              {latestYear != null ? " · " + latestYear : ""}
-            </p>
+            <GradeBasis
+              year={latestYear}
+              estimated={latestIsEstimate}
+              subject={subjectLabel(first.board, first.subject)}
+            />
           </div>
           <span
             className="grid h-10 min-w-10 place-items-center rounded-full px-2 text-base font-bold text-white shadow-sm"
@@ -924,13 +1345,7 @@ function MockSubjectSection({
         </div>
       </header>
 
-      <div className="mt-5 grid grid-cols-3 gap-px border-y border-[var(--border)] bg-[var(--border)]">
-        <Stat label="Best" value={String(best) + "%"} />
-        <Stat label="Average" value={String(average) + "%"} />
-        <Stat label="Results" value={String(chartData.length)} />
-      </div>
-
-      {chartData.length === 1 && latest ? (
+      {visibleData.length === 1 && latest ? (
         <div className="px-5 pt-5 sm:px-6">
           <div className="flex items-center justify-between gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -961,14 +1376,20 @@ function MockSubjectSection({
             <div>
               <h4 className="text-sm font-semibold">Percentage over time</h4>
               <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                {chartData.length} results · one point per mock or paper
+                {visibleData.length < chartData.length
+                  ? "Last " + visibleData.length + " of " + chartData.length + " results"
+                  : chartData.length + " results"}{" "}
+                · one point per mock or paper
               </p>
             </div>
-            <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
+            <div className="flex flex-col items-end gap-1">
+              <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
+              {chartData.length > 10 ? <RangeToggle value={range} onChange={setRange} /> : null}
+            </div>
           </div>
           <div className="mt-2" style={{ width: "100%", height: 240 }}>
             <ResponsiveContainer>
-              <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
+              <LineChart data={visibleData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis
                   dataKey="dateLabel"
@@ -1003,7 +1424,7 @@ function MockSubjectSection({
                         cx={cx}
                         cy={cy}
                         r={4.5}
-                        fill={chartData[index]?.color || "#3b82f6"}
+                        fill={visibleData[index]?.color || "#3b82f6"}
                         stroke="#fff"
                         strokeWidth={1.5}
                       />
@@ -1041,9 +1462,7 @@ function MockSubjectSection({
           <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-xs font-medium [&::-webkit-details-marker]:hidden sm:px-6">
             <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)] transition group-open:rotate-180" />
             Grade view
-            <span className="font-normal text-[var(--text-muted)]">
-              latest {latestYear} boundaries
-            </span>
+            <span className="font-normal text-[var(--text-muted)]">on {latestYear} boundaries</span>
           </summary>
           <div className="px-5 pb-5 sm:px-6">
             <label className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
@@ -1062,7 +1481,7 @@ function MockSubjectSection({
             </label>
             <div className="mt-3">
               <GradeChart
-                data={chartData}
+                data={visibleData}
                 grade={activeGrade}
                 boundaryPercent={Math.max(
                   0,
@@ -1133,10 +1552,18 @@ function MockSubjectSection({
                     <span className="ml-1.5 text-[var(--text-muted)]">{total.percent}%</span>
                   </p>
                   <button
-                    onClick={() => onDelete(m.id)}
+                    onClick={() => onEdit(m)}
+                    aria-label={"Edit " + m.mock_label}
+                    title="Edit result"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => onDelete(m)}
                     aria-label={"Delete " + m.mock_label}
                     title="Delete result"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 opacity-70 hover:opacity-100 focus-visible:opacity-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1149,13 +1576,63 @@ function MockSubjectSection({
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+/** Which series the grade was read from, and why, without a hover-only tooltip. */
+function GradeBasis({
+  year,
+  estimated,
+  subject,
+}: {
+  year: number | null;
+  estimated: boolean;
+  subject: string;
+}) {
   return (
-    <div className="bg-[var(--card-bg)] px-4 py-3">
-      <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">
-        {label}
+    <details className="group/basis mt-0.5">
+      <summary className="cursor-pointer list-none text-[10px] text-[var(--text-muted)] underline decoration-dotted underline-offset-2 [&::-webkit-details-marker]:hidden">
+        {estimated ? "Estimated grade" : "Grade"}
+        {year != null ? " on " + year + " boundaries" : ""}
+      </summary>
+      <p className="ml-auto mt-1 max-w-[15rem] text-left text-[10px] leading-relaxed text-[var(--text-muted)]">
+        {estimated
+          ? "Paper and combined-paper results are scaled to the full qualification total before grading. "
+          : ""}
+        Graded on the {year ?? "latest published"} grade boundaries for {subject}, which are the
+        newest series we hold — not necessarily the year this result was sat.
       </p>
-      <p className="mt-1 text-lg font-semibold leading-none tabular-nums">{value}</p>
+    </details>
+  );
+}
+
+function RangeToggle({
+  value,
+  onChange,
+}: {
+  value: "recent" | "all";
+  onChange: (value: "recent" | "all") => void;
+}) {
+  return (
+    <div className="inline-flex rounded-full border border-[var(--border)] p-0.5">
+      {(
+        [
+          ["recent", "Last 10"],
+          ["all", "All"],
+        ] as const
+      ).map(([key, label]) => (
+        <button
+          key={key}
+          type="button"
+          onClick={() => onChange(key)}
+          aria-pressed={value === key}
+          className={
+            "rounded-full px-2.5 py-0.5 text-[10px] font-medium transition " +
+            (value === key
+              ? "bg-[var(--table-head-bg)] text-[var(--text-main)]"
+              : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
+          }
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }
@@ -1436,9 +1913,13 @@ function PaperTooltip({ active, payload }: any) {
 export function TestProgress({
   mocks,
   onDelete,
+  onEdit,
+  onLogResult,
 }: {
   mocks: any[];
-  onDelete: (id: string) => void;
+  onDelete: (entry: any) => void;
+  onEdit: (entry: any) => void;
+  onLogResult: (entry: any) => void;
 }) {
   const tests = useMemo(() => mocks.filter(isTestEntry), [mocks]);
   const groups = useMemo(() => groupBySubject(tests), [tests]);
@@ -1472,7 +1953,13 @@ export function TestProgress({
         ) : null}
       </div>
       {activeGroup ? (
-        <TestSubjectSection key={activeKey} entries={activeGroup[1]} onDelete={onDelete} />
+        <TestSubjectSection
+          key={activeKey}
+          entries={activeGroup[1]}
+          onDelete={onDelete}
+          onEdit={onEdit}
+          onLogResult={onLogResult}
+        />
       ) : null}
     </section>
   );
@@ -1481,10 +1968,15 @@ export function TestProgress({
 function TestSubjectSection({
   entries,
   onDelete,
+  onEdit,
+  onLogResult,
 }: {
   entries: any[];
-  onDelete: (id: string) => void;
+  onDelete: (entry: any) => void;
+  onEdit: (entry: any) => void;
+  onLogResult: (entry: any) => void;
 }) {
+  const [range, setRange] = useState<"recent" | "all">("recent");
   const first = entries[0];
   const sorted = [...entries].sort((a, b) => {
     const byDate = (a.mock_date || "").localeCompare(b.mock_date || "");
@@ -1508,16 +2000,27 @@ function TestSubjectSection({
   const average = Math.round(
     chartData.reduce((sum, point) => sum + point.percent, 0) / chartData.length,
   );
+  const visibleData = range === "recent" ? chartData.slice(-10) : chartData;
 
   return (
     <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]">
       <header className="flex flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-6">
         <div className="min-w-0">
-          <h3 className="text-base font-semibold tracking-tight">
-            {subjectLabel(first.board, first.subject)} tests
-          </h3>
-          <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-            {first.board} · {first.qual} · {first.tier}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <h3 className="text-base font-semibold tracking-tight">
+              {subjectLabel(first.board, first.subject)} tests
+            </h3>
+            <button
+              type="button"
+              onClick={() => onLogResult(first)}
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
+            >
+              <Plus className="h-3 w-3" /> Log test
+            </button>
+          </div>
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
+            {first.board} · {first.qual} · {first.tier} · Best {best}% · Average {average}% ·{" "}
+            {chartData.length} {chartData.length === 1 ? "test" : "tests"}
           </p>
         </div>
         <div className="text-right">
@@ -1533,13 +2036,7 @@ function TestSubjectSection({
         </div>
       </header>
 
-      <div className="mt-5 grid grid-cols-3 gap-px border-y border-[var(--border)] bg-[var(--border)]">
-        <Stat label="Best" value={String(best) + "%"} />
-        <Stat label="Average" value={String(average) + "%"} />
-        <Stat label="Tests" value={String(chartData.length)} />
-      </div>
-
-      {chartData.length === 1 && latest ? (
+      {visibleData.length === 1 && latest ? (
         <div className="px-5 pt-5 sm:px-6">
           <div className="flex items-center justify-between gap-3 text-[11px]">
             <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
@@ -1561,14 +2058,20 @@ function TestSubjectSection({
             <div>
               <h4 className="text-sm font-semibold">Percentage over time</h4>
               <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                {chartData.length} tests · one point per test
+                {visibleData.length < chartData.length
+                  ? "Last " + visibleData.length + " of " + chartData.length + " tests"
+                  : chartData.length + " tests"}{" "}
+                · one point per test
               </p>
             </div>
-            <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
+            <div className="flex flex-col items-end gap-1">
+              <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
+              {chartData.length > 10 ? <RangeToggle value={range} onChange={setRange} /> : null}
+            </div>
           </div>
           <div className="mt-2" style={{ width: "100%", height: 220 }}>
             <ResponsiveContainer>
-              <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
+              <LineChart data={visibleData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
                 <XAxis
                   dataKey="dateLabel"
@@ -1603,7 +2106,7 @@ function TestSubjectSection({
                         cx={cx}
                         cy={cy}
                         r={4.5}
-                        fill={chartData[index]?.color || "#3b82f6"}
+                        fill={visibleData[index]?.color || "#3b82f6"}
                         stroke="#fff"
                         strokeWidth={1.5}
                       />
@@ -1652,10 +2155,18 @@ function TestSubjectSection({
                     <span className="ml-1.5 text-[var(--text-muted)]">{total.percent}%</span>
                   </p>
                   <button
-                    onClick={() => onDelete(test.id)}
+                    onClick={() => onEdit(test)}
+                    aria-label={"Edit " + test.mock_label}
+                    title="Edit test"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    onClick={() => onDelete(test)}
                     aria-label={"Delete " + test.mock_label}
                     title="Delete test"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 opacity-70 hover:opacity-100 focus-visible:opacity-100"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
