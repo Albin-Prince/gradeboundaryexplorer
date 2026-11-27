@@ -4,11 +4,12 @@ import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 export type CatalogBoard = {
   name: string;
   subjects: string[];
+  labels: Record<string, string>;
   first: number | null;
   last: number | null;
 };
 
-const BOARDS = CATALOG.boards as CatalogBoard[];
+const BOARDS = CATALOG.boards as unknown as CatalogBoard[];
 
 export const GCSE_CATALOG = BOARDS;
 
@@ -18,6 +19,11 @@ export function listBoards(): string[] {
 
 export function listSubjects(board: string): string[] {
   return BOARDS.find((item) => item.name === board)?.subjects ?? [];
+}
+
+/** Display name without component-paper codes or a redundant tier suffix. */
+export function subjectLabel(board: string, subject: string): string {
+  return BOARDS.find((item) => item.name === board)?.labels?.[subject] ?? subject;
 }
 
 export function boardRange(board: string): { first: number; last: number } | null {

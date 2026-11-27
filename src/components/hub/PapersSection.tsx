@@ -21,12 +21,15 @@ const baseOf = (subject: string, seriesLabel: string, paperLabel: string) =>
 export function PapersSection({
   board,
   subject,
+  subjectName,
   backPath,
 }: {
   board: string;
   subject: string;
+  subjectName?: string;
   backPath: string;
 }) {
+  const displaySubject = subjectName ?? subject;
   const fetchPapers = useServerFn(getSubjectPapers);
   const [data, setData] = useState<SubjectPapers | null>(null);
   const [open, setOpen] = useState<string[]>([]);
@@ -41,12 +44,14 @@ export function PapersSection({
         setData(papers);
 
         // Reopen the series and paper this subject was last read at.
-        const remembered = lastViewedBase(`${subject} · `);
+        const remembered = lastViewedBase(`${displaySubject} · `);
         const base = remembered?.base ?? null;
         setLastBase(base);
         const index = base
           ? papers.papers.findIndex((series) =>
-              series.papers.some((paper) => baseOf(subject, series.label, paper.label) === base),
+              series.papers.some(
+                (paper) => baseOf(displaySubject, series.label, paper.label) === base,
+              ),
             )
           : -1;
         if (index >= FIRST_VISIBLE) setVisible(index + 1);
@@ -56,7 +61,7 @@ export function PapersSection({
     return () => {
       alive = false;
     };
-  }, [board, subject, fetchPapers]);
+  }, [board, subject, displaySubject, fetchPapers]);
 
   if (!data) return null;
 
@@ -142,7 +147,7 @@ export function PapersSection({
                     label="Examiner report"
                     short="ER"
                     board={board}
-                    base={`${subject} · ${row.label}`}
+                    base={`${displaySubject} · ${row.label}`}
                     backPath={backPath}
                     emphasis
                   />
@@ -157,7 +162,7 @@ export function PapersSection({
                     </li>
                   )}
                   {papers.map((paper) => {
-                    const base = baseOf(subject, row.label, paper.label);
+                    const base = baseOf(displaySubject, row.label, paper.label);
                     const isLast = base === lastBase;
                     return (
                       <li

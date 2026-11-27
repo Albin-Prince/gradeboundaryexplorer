@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
 import HIGHLIGHTS_RAW from "@/data/home-highlights.json";
-import { boardRange, hasSubject, listBoards, listSubjects } from "@/lib/catalog";
+import { boardRange, hasSubject, listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
@@ -295,7 +295,7 @@ function HomePage() {
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold text-[#171717]">
-                      {item.subject}
+                      {subjectLabel(item.board, item.subject)}
                     </span>
                     <span className="text-xs text-[#8a8a8a]">{item.board}</span>
                   </span>

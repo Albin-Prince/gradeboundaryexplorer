@@ -31,6 +31,43 @@ function gradeForMark(mark, boundaries) {
   return "U";
 }
 
+/**
+ * Pearson/AQA/OCR catalogue titles often append component codes and a tier:
+ * "Mathematics (Foundation) (1F 2F 3F)" or "Art & Design: Fine Art (01 02)".
+ * Those are paper codes, not part of the qualification name. Strip only
+ * multi-token code groups so genuine specification identifiers such as
+ * "French (1FR0)" or "Computer Science (8525)" stay intact.
+ */
+function cleanSubjectName(subject) {
+  return subject
+    .replace(/\s*\(\s*\d[A-Z0-9]*(?:(?:\s*&\s*|\s*,\s*|\s+)\d[A-Z0-9]*)+\s*\)\s*$/i, "")
+    .replace(/\s*\((Foundation|Higher)\)\s*$/i, "")
+    .trim();
+}
+
+/** Human labels, with a year range only when two cleaned names collide. */
+function subjectLabels(board, subjects) {
+  const cleaned = new Map(subjects.map((subject) => [subject, cleanSubjectName(subject)]));
+  const counts = new Map();
+  for (const label of cleaned.values()) counts.set(label, (counts.get(label) ?? 0) + 1);
+  return Object.fromEntries(
+    subjects.map((subject) => {
+      let label = cleaned.get(subject);
+      if ((counts.get(label) ?? 0) > 1) {
+        const specCode = subject.match(/\(([^()]+)\)\s*$/)?.[1];
+        if (specCode && !/[\s&]/.test(specCode)) {
+          label = label + " (" + specCode + ")";
+        } else {
+          const years = yearsFor(GCSE[board][subject]);
+          if (years.length)
+            label = label + " (" + Math.min(...years) + "–" + Math.max(...years) + ")";
+        }
+      }
+      return [subject, label];
+    }),
+  );
+}
+
 const boards = Object.keys(GCSE)
   .sort()
   .map((name) => {
@@ -39,6 +76,7 @@ const boards = Object.keys(GCSE)
     return {
       name,
       subjects,
+      labels: subjectLabels(name, subjects),
       first: years.length ? Math.min(...years) : null,
       last: years.length ? Math.max(...years) : null,
     };

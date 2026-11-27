@@ -18,6 +18,16 @@ const GCSE = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse.json"), "
 const PAPER_COUNTS = JSON.parse(
   fs.readFileSync(path.join(root, "src/data/paper-counts.json"), "utf8"),
 );
+const CATALOG = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse-catalog.json"), "utf8"));
+const SUBJECT_LABELS = new Map();
+for (const board of CATALOG.boards ?? []) {
+  for (const [subject, label] of Object.entries(board.labels ?? {})) {
+    SUBJECT_LABELS.set(board.name + "|" + subject, label);
+  }
+}
+function subjectLabel(board, subject) {
+  return SUBJECT_LABELS.get(board + "|" + subject) ?? subject;
+}
 const ALEVEL_INDEX = JSON.parse(
   fs.readFileSync(path.join(root, "src/data/a-level-papers-index.json"), "utf8"),
 );
@@ -301,7 +311,7 @@ function subjectCard(board, subject, latest) {
     '<li><a href="' +
     esc(href) +
     '"><strong>' +
-    esc(subject) +
+    esc(subjectLabel(board, subject)) +
     "</strong><span>" +
     esc(detail) +
     "</span></a></li>"
@@ -433,13 +443,14 @@ function subjectPage(board, subject) {
   const latest = latestSeries(board, subject);
   if (!latest) return null;
   const path = "/gcse/" + slugify(board) + "/" + slugify(subject);
+  const name = subjectLabel(board, subject);
   const faq = [
     {
       q:
         "What is the grade 7 boundary for " +
         board +
         " GCSE " +
-        subject +
+        name +
         " in " +
         latest.latest +
         "?",
@@ -454,7 +465,7 @@ function subjectPage(board, subject) {
           : "This subject does not award grade 7 on the " + latest.tier + " tier.",
     },
     {
-      q: "What mark is a grade 4 in " + board + " GCSE " + subject + "?",
+      q: "What mark is a grade 4 in " + board + " GCSE " + name + "?",
       a:
         latest.boundaries["4"] != null
           ? latest.boundaries["4"] +
@@ -491,11 +502,11 @@ function subjectPage(board, subject) {
       .join("") +
     "</section>";
   return {
-    title: board + " GCSE " + subject + " grade boundaries | Grade Explorer",
+    title: board + " GCSE " + name + " grade boundaries | Grade Explorer",
     description:
       board +
       " GCSE " +
-      subject +
+      name +
       " grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.",
     canonical: SITE + path,
     jsonLd: [
@@ -503,7 +514,7 @@ function subjectPage(board, subject) {
         { name: "Home", path: "/" },
         { name: "GCSE", path: "/gcse" },
         { name: board, path: "/gcse/" + slugify(board) },
-        { name: subject, path },
+        { name, path },
       ]),
       {
         "@context": "https://schema.org",
@@ -520,10 +531,10 @@ function subjectPage(board, subject) {
         { label: "Home", href: "/" },
         { label: "GCSE", href: "/gcse" },
         { label: board, href: "/gcse/" + slugify(board) },
-        { label: subject },
+        { label: name },
       ],
       eyebrow: "GCSE · " + board,
-      h1: board + " GCSE " + subject + " grade boundaries",
+      h1: board + " GCSE " + name + " grade boundaries",
       lede:
         "Every published series from " +
         latest.years[latest.years.length - 1] +
@@ -561,22 +572,23 @@ function calculatorPage(board, subject) {
   const latest = latestSeries(board, subject);
   if (!latest) return null;
   const path = "/gcse/" + slugify(board) + "/" + slugify(subject) + "/calculator";
+  const name = subjectLabel(board, subject);
   const exampleMark = Math.round(latest.maxMark * 0.62);
   const exampleGrade = gradeForMark(exampleMark, latest.boundaries);
   return {
-    title: board + " GCSE " + subject + " grade calculator | Grade Explorer",
+    title: board + " GCSE " + name + " grade calculator | Grade Explorer",
     description:
       "Turn a " +
       board +
       " GCSE " +
-      subject +
+      name +
       " mock mark into a grade using real boundaries from every published series. Free, no account needed.",
     canonical: SITE + path,
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "GCSE", path: "/gcse" },
       { name: board, path: "/gcse/" + slugify(board) },
-      { name: subject, path: "/gcse/" + slugify(board) + "/" + slugify(subject) },
+      { name, path: "/gcse/" + slugify(board) + "/" + slugify(subject) },
       { name: "Calculator", path },
     ]),
     body: pageHtml({
@@ -584,11 +596,11 @@ function calculatorPage(board, subject) {
         { label: "Home", href: "/" },
         { label: "GCSE", href: "/gcse" },
         { label: board, href: "/gcse/" + slugify(board) },
-        { label: subject, href: "/gcse/" + slugify(board) + "/" + slugify(subject) },
+        { label: name, href: "/gcse/" + slugify(board) + "/" + slugify(subject) },
         { label: "Calculator" },
       ],
       eyebrow: "Mark to grade",
-      h1: board + " GCSE " + subject + " grade calculator",
+      h1: board + " GCSE " + name + " grade calculator",
       lede:
         "Put your raw mock mark in and see the grade it would have earned in every published " +
         board +
@@ -795,7 +807,7 @@ function coursesBoardPage(board) {
         "/" +
         slugify(subject) +
         '"><strong>' +
-        esc(subject) +
+        esc(subjectLabel(board, subject)) +
         "</strong><span>" +
         (count > 0 ? count + " papers · boundaries · converter" : "Boundaries · converter") +
         "</span></a></li>"

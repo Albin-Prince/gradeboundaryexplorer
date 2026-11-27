@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
+import { subjectLabel } from "@/lib/catalog";
 import { commonOptionLabels, defaultTier, optionLabels, sortedYears } from "@/lib/subjects";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
@@ -32,8 +33,9 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Grade calculator | Grade Explorer" }] };
     const { board, subject } = loaderData;
-    const title = `${board} GCSE ${subject} grade calculator | Grade Explorer`;
-    const description = `Enter your ${board} GCSE ${subject} mock mark and see which grade it would have earned, plus the marks needed for the next grade.`;
+    const name = subjectLabel(board, subject);
+    const title = `${board} GCSE ${name} grade calculator | Grade Explorer`;
+    const description = `Enter your ${board} GCSE ${name} mock mark and see which grade it would have earned, plus the marks needed for the next grade.`;
     return {
       meta: [
         { title },
@@ -48,6 +50,7 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
 
 function CalculatorPage() {
   const { board, subject, data } = Route.useLoaderData();
+  const name = subjectLabel(board, subject);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const optionList = optionLabels(data);
@@ -80,14 +83,14 @@ function CalculatorPage() {
           search={{ tier, option: selectedOption }}
           className="hover:underline"
         >
-          {board} GCSE {subject}
+          {board} GCSE {name}
         </Link>
         <span aria-hidden="true"> / </span>
         <span className="text-foreground">Calculator</span>
       </nav>
 
       <h1 className="mt-4 text-3xl font-bold tracking-tight">
-        {board} GCSE {subject} grade calculator
+        {board} GCSE {name} grade calculator
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Enter a mark to see the grade, or use the slider. The result updates live and the link keeps
@@ -163,7 +166,7 @@ function CalculatorPage() {
           search={{ tier, option: selectedOption }}
           className="text-primary hover:underline"
         >
-          Back to all {subject} boundaries
+          Back to all {name} boundaries
         </Link>
         {years.length > 0 ? ` · ${years.length} series` : ""}
       </p>

@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 
-import { listBoards, listSubjects } from "@/lib/catalog";
+import { listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
-type Hit = { board: string; subject: string };
+type Hit = { board: string; subject: string; label: string };
 
 // Every GCSE subject the site holds, flattened once for the header search.
 const ALL_SUBJECTS: Hit[] = listBoards().flatMap((board) =>
-  listSubjects(board).map((subject) => ({ board, subject })),
+  listSubjects(board).map((subject) => ({ board, subject, label: subjectLabel(board, subject) })),
 );
 
 function SearchField({
@@ -38,7 +38,10 @@ function SearchField({
     const term = query.trim().toLowerCase();
     if (term.length < 2) return [];
     return ALL_SUBJECTS.filter(
-      (hit) => hit.subject.toLowerCase().includes(term) || hit.board.toLowerCase().includes(term),
+      (hit) =>
+        hit.label.toLowerCase().includes(term) ||
+        hit.subject.toLowerCase().includes(term) ||
+        hit.board.toLowerCase().includes(term),
     ).slice(0, 8);
   }, [query]);
 
@@ -109,7 +112,7 @@ function SearchField({
                   >
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-[#171717]">
-                        {hit.subject}
+                        {hit.label}
                       </span>
                       <span className="text-xs text-[#6b6b6b]">GCSE · {hit.board}</span>
                     </span>

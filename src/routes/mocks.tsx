@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { DATA, gradeForMark } from "@/lib/grade-utils";
+import { DATA, gradeForMark, gradesFor, GRADE_COLORS } from "@/lib/grade-utils";
+import { subjectLabel } from "@/lib/catalog";
 import { useSession } from "@/hooks/useSession";
 import {
   listPinned,
@@ -20,7 +21,8 @@ import {
   Tooltip,
   ResponsiveContainer,
   CartesianGrid,
-  Legend,
+  ReferenceArea,
+  ReferenceLine,
 } from "recharts";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -47,7 +49,23 @@ const COLOR_PALETTE = [
   "#ec4899",
   "#14b8a6",
   "#f97316",
+  "#6366f1",
+  "#84cc16",
+  "#06b6d4",
+  "#a855f7",
 ];
+
+function formatMockDate(value: string): string {
+  const date = new Date(value + "T00:00:00");
+  return Number.isNaN(date.getTime())
+    ? value
+    : date.toLocaleDateString("en-GB", { month: "short", year: "2-digit" });
+}
+
+function percentFor(mock: any, fallbackMax: number): number {
+  const max = mock.max_marks?.overall || fallbackMax || 1;
+  return Math.max(0, Math.min(100, Math.round((mock.marks?.overall / max) * 100)));
+}
 
 function MocksPage() {
   const session = useSession();
@@ -171,6 +189,9 @@ function MocksTracker() {
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
   const subjects = qual && board ? Object.keys(DATA[qual][board]) : [];
+  const subjectOptions = Object.fromEntries(
+    subjects.map((item) => [item, qual === "GCSE" ? subjectLabel(board, item) : item]),
+  );
   const subjData = qual && board && subject ? DATA[qual][board][subject] : null;
   const tiers = subjData ? subjData.tiers : [];
 
@@ -228,6 +249,7 @@ function MocksTracker() {
                 setTier("");
               }}
               options={subjects}
+              labels={subjectOptions}
               disabled={!board}
             />
             <Sel
@@ -256,7 +278,7 @@ function MocksTracker() {
                     className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm"
                   >
                     <span>
-                      {p.subject} · {p.board} · {p.qual} · {p.tier}
+                      {subjectLabel(p.board, p.subject)} · {p.board} · {p.qual} · {p.tier}
                     </span>
                     <button
                       onClick={async () => {
@@ -296,6 +318,12 @@ function MocksTracker() {
   );
 }
 
+type PaperRow = { mark: number | ""; max: number | "" };
+
+function blankPapers(): PaperRow[] {
+  return Array.from({ length: 4 }, () => ({ mark: "", max: "" }));
+}
+
 function AddMockForm({
   pinned,
   onAdded,
@@ -311,31 +339,88 @@ function AddMockForm({
   const [label, setLabel] = useState("");
   const [color, setColor] = useState(COLOR_PALETTE[0]);
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [entryMode, setEntryMode] = useState<"overall" | "papers">("overall");
   const [overall, setOverall] = useState<number | "">("");
-  const [p1, setP1] = useState<number | "">("");
-  const [p2, setP2] = useState<number | "">("");
+  const [overallMax, setOverallMax] = useState<number | "">("");
+  const [papers, setPapers] = useState<PaperRow[]>(blankPapers);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
+  const pin = pinned[pinIdx];
+  const subjData = pin ? DATA[pin.qual]?.[pin.board]?.[pin.subject] : null;
+  const maxMark = pin && subjData ? (subjData.max_mark[pin.tier] ?? 0) : 0;
+
   useEffect(() => {
-    setLabel(`Mock ${mockCount + 1}`);
+    setLabel("Mock " + (mockCount + 1));
     setColor(COLOR_PALETTE[mockCount % COLOR_PALETTE.length]);
   }, [mockCount]);
 
-  const pin = pinned[pinIdx];
-  const subjData = pin ? DATA[pin.qual]?.[pin.board]?.[pin.subject] : null;
-  const maxMark = pin && subjData ? subjData.max_mark[pin.tier] : 0;
+  useEffect(() => {
+    setOverall("");
+    setOverallMax(maxMark || "");
+    setPapers(blankPapers());
+    setEntryMode("overall");
+    setErr("");
+  }, [pinIdx, maxMark]);
+
+  const paperMark = papers.reduce(
+    (sum, paper) => sum + (paper.mark === "" ? 0 : Number(paper.mark)),
+    0,
+  );
+  const paperMax = papers.reduce(
+    (sum, paper) => sum + (paper.max === "" ? 0 : Number(paper.max)),
+    0,
+  );
+  const partiallyFilled = papers.some((paper) => (paper.mark === "") !== (paper.max === ""));
+  const completedPaperCount = papers.filter(
+    (paper) => paper.mark !== "" && paper.max !== "",
+  ).length;
+  const invalidPaper = papers.some(
+    (paper) =>
+      paper.mark !== "" &&
+      paper.max !== "" &&
+      (Number(paper.mark) < 0 || Number(paper.max) <= 0 || Number(paper.mark) > Number(paper.max)),
+  );
+  const capturedMark = entryMode === "overall" ? Number(overall) : paperMark;
+  const capturedMax = entryMode === "overall" ? Number(overallMax) : paperMax;
+  const capturedPercent = capturedMax > 0 ? Math.round((capturedMark / capturedMax) * 100) : 0;
+  const valid =
+    !!pin &&
+    (entryMode === "overall" ? overall !== "" : completedPaperCount > 0) &&
+    capturedMax > 0 &&
+    capturedMark >= 0 &&
+    capturedMark <= capturedMax &&
+    !partiallyFilled &&
+    !invalidPaper;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!pin || overall === "") return;
+    if (!pin) return;
+    if (!valid) {
+      setErr(
+        entryMode === "papers"
+          ? partiallyFilled
+            ? "Add both a mark and an out-of total, or leave that paper blank."
+            : invalidPaper
+              ? "Each paper mark must be between 0 and its own out-of total."
+              : "Add at least one paper with a mark and an out-of total."
+          : "Enter a mark between 0 and the paper total.",
+      );
+      return;
+    }
     setBusy(true);
     setErr("");
     try {
-      const marks: Record<string, number> = { overall: Number(overall) };
-      const max_marks: Record<string, number> = { overall: maxMark };
-      if (p1 !== "") marks.paper1 = Number(p1);
-      if (p2 !== "") marks.paper2 = Number(p2);
+      const marks: Record<string, number> = { overall: capturedMark };
+      const max_marks: Record<string, number> = { overall: capturedMax };
+      if (entryMode === "papers") {
+        papers.forEach((paper, index) => {
+          if (paper.mark !== "" && paper.max !== "") {
+            marks["paper" + (index + 1)] = Number(paper.mark);
+            max_marks["paper" + (index + 1)] = Number(paper.max);
+          }
+        });
+      }
       await addMockFn({
         data: {
           qual: pin.qual,
@@ -350,8 +435,8 @@ function AddMockForm({
         },
       });
       setOverall("");
-      setP1("");
-      setP2("");
+      setOverallMax(maxMark || "");
+      setPapers(blankPapers());
       onAdded();
     } catch (e: any) {
       setErr(e.message || "Failed");
@@ -369,7 +454,11 @@ function AddMockForm({
 
   return (
     <section className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6">
-      <h2 className="mb-3 text-lg font-semibold">Log a mock</h2>
+      <h2 className="mb-1 text-lg font-semibold">Log a mock, full paper or test</h2>
+      <p className="mb-4 text-xs text-[var(--text-muted)]">
+        Enter a whole-paper score, or split it by paper and give each paper its own out-of total.
+        Tests with a different total work the same way.
+      </p>
       <form onSubmit={submit} className="grid gap-3 md:grid-cols-3">
         <div>
           <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Subject</label>
@@ -380,7 +469,7 @@ function AddMockForm({
           >
             {pinned.map((p, i) => (
               <option key={p.id} value={i}>
-                {p.subject} ({p.tier})
+                {subjectLabel(p.board, p.subject)} ({p.tier})
               </option>
             ))}
           </select>
@@ -404,44 +493,136 @@ function AddMockForm({
             className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
           />
         </div>
-        <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
-            Overall mark / {maxMark}
-          </label>
-          <input
-            type="number"
-            min={0}
-            max={maxMark}
-            required
-            value={overall}
-            onChange={(e) => setOverall(e.target.value === "" ? "" : Number(e.target.value))}
-            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
-          />
+
+        <div className="md:col-span-3">
+          <span className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+            How was it marked?
+          </span>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setEntryMode("overall")}
+              className={
+                "rounded-full border px-4 py-2 text-sm font-medium " +
+                (entryMode === "overall"
+                  ? "border-blue-600 bg-blue-600 text-white"
+                  : "border-[var(--border)]")
+              }
+            >
+              Whole score
+            </button>
+            <button
+              type="button"
+              onClick={() => setEntryMode("papers")}
+              className={
+                "rounded-full border px-4 py-2 text-sm font-medium " +
+                (entryMode === "papers"
+                  ? "border-blue-600 bg-blue-600 text-white"
+                  : "border-[var(--border)]")
+              }
+            >
+              Paper split
+            </button>
+            <span className="self-center text-xs text-[var(--text-muted)]">
+              A full paper usually uses the qualification total; a test can use any total.
+            </span>
+          </div>
         </div>
-        <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
-            Paper 1 (optional)
-          </label>
-          <input
-            type="number"
-            min={0}
-            value={p1}
-            onChange={(e) => setP1(e.target.value === "" ? "" : Number(e.target.value))}
-            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
-          />
-        </div>
-        <div>
-          <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
-            Paper 2 (optional)
-          </label>
-          <input
-            type="number"
-            min={0}
-            value={p2}
-            onChange={(e) => setP2(e.target.value === "" ? "" : Number(e.target.value))}
-            className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
-          />
-        </div>
+
+        {entryMode === "overall" ? (
+          <>
+            <div>
+              <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Mark</label>
+              <input
+                type="number"
+                min={0}
+                max={Number(overallMax) || undefined}
+                value={overall}
+                onChange={(e) => setOverall(e.target.value === "" ? "" : Number(e.target.value))}
+                className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">
+                Out of
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={1000}
+                value={overallMax}
+                onChange={(e) => setOverallMax(e.target.value === "" ? "" : Number(e.target.value))}
+                className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-3"
+              />
+              <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                {maxMark ? "Qualification total: " + maxMark + ". Change it for a test." : ""}
+              </p>
+            </div>
+            <div className="flex items-end pb-1 text-sm text-[var(--text-muted)]">
+              {capturedMax > 0 && overall !== ""
+                ? capturedMark + "/" + capturedMax + " (" + capturedPercent + "%)"
+                : "Enter a mark and total."}
+            </div>
+          </>
+        ) : (
+          <div className="md:col-span-3">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {papers.map((paper, index) => (
+                <div key={index} className="rounded-lg border border-[var(--border)] p-3">
+                  <p className="text-xs font-semibold">Paper {index + 1}</p>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <input
+                      type="number"
+                      min={0}
+                      placeholder="Mark"
+                      aria-label={"Paper " + (index + 1) + " mark"}
+                      value={paper.mark}
+                      onChange={(e) =>
+                        setPapers((current) =>
+                          current.map((item, itemIndex) =>
+                            itemIndex === index
+                              ? {
+                                  ...item,
+                                  mark: e.target.value === "" ? "" : Number(e.target.value),
+                                }
+                              : item,
+                          ),
+                        )
+                      }
+                      className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-2 text-sm"
+                    />
+                    <input
+                      type="number"
+                      min={1}
+                      placeholder="Out of"
+                      aria-label={"Paper " + (index + 1) + " out of"}
+                      value={paper.max}
+                      onChange={(e) =>
+                        setPapers((current) =>
+                          current.map((item, itemIndex) =>
+                            itemIndex === index
+                              ? {
+                                  ...item,
+                                  max: e.target.value === "" ? "" : Number(e.target.value),
+                                }
+                              : item,
+                          ),
+                        )
+                      }
+                      className="w-full rounded-md border border-[var(--border)] bg-[var(--card-bg)] p-2 text-sm"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-2 text-xs text-[var(--text-muted)]">
+              {paperMax > 0
+                ? "Combined: " + paperMark + "/" + paperMax + " (" + capturedPercent + "%)"
+                : "Fill in at least one paper. Leave unused rows blank."}
+            </p>
+          </div>
+        )}
+
         <div>
           <label className="mb-1 block text-xs uppercase text-[var(--text-muted)]">Color</label>
           <div className="flex flex-wrap gap-2">
@@ -450,24 +631,63 @@ function AddMockForm({
                 key={c}
                 type="button"
                 onClick={() => setColor(c)}
+                aria-label={"Use " + c}
                 className="h-8 w-8 rounded-full border-2"
                 style={{ background: c, borderColor: color === c ? "#000" : "transparent" }}
               />
             ))}
           </div>
         </div>
-        <div className="md:col-span-2 flex items-end">
-          {err && <p className="mr-3 text-sm text-red-500">{err}</p>}
-          <button
-            type="submit"
-            disabled={busy}
-            className="rounded-md bg-blue-600 px-6 py-3 text-white disabled:opacity-50"
-          >
-            {busy ? "..." : "Save mock"}
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 md:col-span-3">
+          <p className="text-sm text-[var(--text-muted)]">
+            {entryMode === "papers"
+              ? "Logs the combined score and each paper separately."
+              : "Logs a single overall score."}
+          </p>
+          <div className="flex items-center gap-3">
+            {err && <p className="text-sm text-red-500">{err}</p>}
+            <button
+              type="submit"
+              disabled={busy}
+              className="rounded-md bg-blue-600 px-6 py-3 text-white disabled:opacity-50"
+            >
+              {busy ? "..." : "Save entry"}
+            </button>
+          </div>
         </div>
       </form>
     </section>
+  );
+}
+
+function MockChartTooltip({ active, payload, grade, boundaryPercent, boundaryMark, maxMark }: any) {
+  if (!active || !payload?.length) return null;
+  const point = payload[0]?.payload;
+  if (!point) return null;
+  const diff = point.percent - boundaryPercent;
+  return (
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] p-3 text-xs shadow-lg">
+      <div className="flex items-center gap-2 font-semibold">
+        <span
+          className="inline-block h-2.5 w-2.5 rounded-full"
+          style={{ background: point.color }}
+        />
+        {point.label}
+      </div>
+      <div className="mt-1 text-[var(--text-muted)]">
+        {point.dateLabel} · {point.mark}/{point.maxMark} · {point.percent}%
+      </div>
+      <div className="mt-1">
+        Grade {grade} boundary: {boundaryMark}/{maxMark} ({Math.round(boundaryPercent)}%)
+      </div>
+      <div
+        className={
+          diff >= 0 ? "mt-1 font-semibold text-emerald-600" : "mt-1 font-semibold text-red-500"
+        }
+      >
+        {diff >= 0 ? Math.round(diff) + "% above" : Math.round(Math.abs(diff)) + "% below"}
+      </div>
+    </div>
   );
 }
 
@@ -484,7 +704,7 @@ function MockProgress({
   const groups = useMemo(() => {
     const g: Record<string, any[]> = {};
     for (const m of mocks) {
-      const k = `${m.qual}|${m.board}|${m.subject}|${m.tier}`;
+      const k = m.qual + "|" + m.board + "|" + m.subject + "|" + m.tier;
       (g[k] = g[k] || []).push(m);
     }
     return g;
@@ -502,82 +722,196 @@ function MockProgress({
       {Object.entries(groups).map(([key, list]) => {
         const [qual, board, subject, tier] = key.split("|");
         const subjData = DATA[qual]?.[board]?.[subject];
-        const maxMark = subjData?.max_mark[tier] || 100;
+        const qualificationMax = subjData?.max_mark?.[tier] || 100;
         const sorted = [...list].sort((a, b) => a.mock_date.localeCompare(b.mock_date));
-        const chartData = sorted.map((m) => ({
-          date: m.mock_date,
-          label: m.mock_label,
-          percent: Math.round((m.marks.overall / (m.max_marks.overall || maxMark)) * 100),
-          color: m.mock_color,
-        }));
-        // current-year grade for latest
         const latest = sorted[sorted.length - 1];
-        const latestYear = Math.max(...Object.keys(subjData?.years[tier] || {}).map(Number));
-        const latestGrade = subjData
-          ? gradeForMark(latest.marks.overall, subjData.years[tier][String(latestYear)], qual)
-          : "?";
+        const latestYears = Object.keys(subjData?.years?.[tier] ?? {})
+          .map(Number)
+          .filter(Number.isFinite);
+        const latestYear = latestYears.length ? Math.max(...latestYears) : null;
+        const latestBoundaries =
+          latestYear != null ? (subjData?.years?.[tier]?.[String(latestYear)] ?? {}) : {};
+        const latestMax =
+          (latestYear != null && subjData?.year_max?.[tier]?.[String(latestYear)]) ||
+          qualificationMax;
+        const latestMockMax = latest.max_marks?.overall || qualificationMax;
+        const scaledLatest =
+          latestMockMax === latestMax
+            ? latest.marks.overall
+            : (latest.marks.overall / latestMockMax) * latestMax;
+        const latestGrade =
+          subjData && latestYear != null
+            ? gradeForMark(Math.round(scaledLatest), latestBoundaries, qual)
+            : "?";
+        const chartData = sorted.map((m) => {
+          const max = m.max_marks?.overall || qualificationMax;
+          return {
+            date: m.mock_date,
+            dateLabel: formatMockDate(m.mock_date),
+            label: m.mock_label,
+            percent: percentFor(m, qualificationMax),
+            mark: m.marks.overall,
+            maxMark: max,
+            color: m.mock_color,
+          };
+        });
+        const grades = gradesFor(qual).filter(
+          (grade) => latestBoundaries[grade] != null && Number(latestBoundaries[grade]) >= 0,
+        );
 
         return (
           <section
             key={key}
             className="rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6"
           >
-            <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-lg font-semibold">
-                {subject}{" "}
-                <span className="text-sm font-normal text-[var(--text-muted)]">
-                  {board} · {tier}
-                </span>
-              </h2>
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold">
+                  {subjectLabel(board, subject)}{" "}
+                  <span className="text-sm font-normal text-[var(--text-muted)]">
+                    {board} · {tier}
+                  </span>
+                </h2>
+                <p className="mt-1 text-xs text-[var(--text-muted)]">
+                  {chartData.length} mock{chartData.length === 1 ? "" : "s"} · one graph per grade,
+                  with every mock keeping its own colour.
+                </p>
+              </div>
               <div className="text-sm">
                 Latest:{" "}
                 <strong>
-                  {latest.marks.overall}/{latest.max_marks.overall}
+                  {latest.marks.overall}/{latestMockMax}
                 </strong>{" "}
                 → grade{" "}
-                <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-bold text-white">
+                <span
+                  className="rounded-full px-2 py-0.5 text-xs font-bold text-white"
+                  style={{ background: GRADE_COLORS[latestGrade] ?? "#3b82f6" }}
+                >
                   {latestGrade}
                 </span>{" "}
-                ({latestYear})
+                {latestYear != null ? "(" + latestYear + ")" : ""}
               </div>
             </div>
 
-            <div style={{ width: "100%", height: 280 }}>
-              <ResponsiveContainer>
-                <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                  <XAxis dataKey="date" stroke="var(--text-muted)" />
-                  <YAxis domain={[0, 100]} unit="%" stroke="var(--text-muted)" />
-                  <Tooltip
-                    contentStyle={{
-                      background: "var(--card-bg)",
-                      border: "1px solid var(--border)",
-                    }}
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
+              {sorted.map((m) => (
+                <span key={m.id} className="inline-flex items-center gap-1.5">
+                  <span
+                    className="inline-block h-2.5 w-2.5 rounded-full"
+                    style={{ background: m.mock_color }}
                   />
-                  <Legend />
-                  <Line
-                    type="monotone"
-                    dataKey="percent"
-                    name="% of max"
-                    stroke="#3b82f6"
-                    strokeWidth={2}
-                    dot={(props: any) => {
-                      const { cx, cy, index } = props;
-                      return (
-                        <circle
-                          key={index}
-                          cx={cx}
-                          cy={cy}
-                          r={6}
-                          fill={chartData[index]?.color || "#3b82f6"}
-                          stroke="#fff"
-                          strokeWidth={2}
-                        />
-                      );
-                    }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
+                  {m.mock_label}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {grades.map((grade) => {
+                const boundaryMark = Number(latestBoundaries[grade]);
+                const boundaryPercent = Math.max(
+                  0,
+                  Math.min(100, (boundaryMark / (latestMax || 1)) * 100),
+                );
+                const above = chartData.filter((point) => point.percent >= boundaryPercent).length;
+                const gradeColor = GRADE_COLORS[grade] ?? "#3b82f6";
+                return (
+                  <div key={grade} className="rounded-xl border border-[var(--border)] p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-2">
+                        <span
+                          className="grid h-7 w-7 place-items-center rounded-lg text-xs font-extrabold text-white"
+                          style={{ background: gradeColor }}
+                        >
+                          {grade}
+                        </span>
+                        <span className="text-xs font-semibold">Grade {grade}</span>
+                      </span>
+                      <span className="text-[11px] text-[var(--text-muted)]">
+                        {boundaryMark}/{latestMax} · {Math.round(boundaryPercent)}%
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                      {above} of {chartData.length} mock{chartData.length === 1 ? "" : "s"} above
+                    </p>
+                    <div style={{ width: "100%", height: 150 }}>
+                      <ResponsiveContainer>
+                        <LineChart
+                          data={chartData}
+                          margin={{ top: 8, right: 8, left: -22, bottom: 0 }}
+                        >
+                          <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke="var(--border)"
+                            vertical={false}
+                          />
+                          <XAxis
+                            dataKey="dateLabel"
+                            stroke="var(--text-muted)"
+                            tick={{ fontSize: 10 }}
+                            tickLine={false}
+                            axisLine={false}
+                            interval="preserveStartEnd"
+                          />
+                          <YAxis
+                            domain={[0, 100]}
+                            unit="%"
+                            width={34}
+                            stroke="var(--text-muted)"
+                            tick={{ fontSize: 10 }}
+                            tickLine={false}
+                            axisLine={false}
+                          />
+                          <Tooltip
+                            content={
+                              <MockChartTooltip
+                                grade={grade}
+                                boundaryPercent={boundaryPercent}
+                                boundaryMark={boundaryMark}
+                                maxMark={latestMax}
+                              />
+                            }
+                          />
+                          <ReferenceArea
+                            y1={boundaryPercent}
+                            y2={100}
+                            fill={gradeColor}
+                            fillOpacity={0.08}
+                          />
+                          <ReferenceLine
+                            y={boundaryPercent}
+                            stroke={gradeColor}
+                            strokeDasharray="4 4"
+                            strokeWidth={1.5}
+                          />
+                          <Line
+                            type="monotone"
+                            dataKey="percent"
+                            name="% of max"
+                            stroke="#94a3b8"
+                            strokeWidth={1.5}
+                            isAnimationActive={false}
+                            dot={(props: any) => {
+                              const { cx, cy, index } = props;
+                              return (
+                                <circle
+                                  key={String(chartData[index]?.date ?? index) + "-" + index}
+                                  cx={cx}
+                                  cy={cy}
+                                  r={4.5}
+                                  fill={chartData[index]?.color || "#3b82f6"}
+                                  stroke="#fff"
+                                  strokeWidth={1.5}
+                                />
+                              );
+                            }}
+                            activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }}
+                          />
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             <ul className="mt-4 grid gap-2 md:grid-cols-2">
@@ -586,19 +920,22 @@ function MockProgress({
                   key={m.id}
                   className="flex items-center justify-between rounded border border-[var(--border)] p-2 text-sm"
                 >
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
                     <span
                       className="inline-block h-3 w-3 rounded-full"
                       style={{ background: m.mock_color }}
                     />
                     <strong>{m.mock_label}</strong> · {m.mock_date} · {m.marks.overall}/
                     {m.max_marks.overall}
-                    {m.marks.paper1 != null && (
-                      <span className="text-[var(--text-muted)]"> · P1: {m.marks.paper1}</span>
-                    )}
-                    {m.marks.paper2 != null && (
-                      <span className="text-[var(--text-muted)]"> · P2: {m.marks.paper2}</span>
-                    )}
+                    {Object.keys(m.marks)
+                      .filter((markKey) => markKey.startsWith("paper"))
+                      .sort()
+                      .map((markKey) => (
+                        <span key={markKey} className="text-[var(--text-muted)]">
+                          · P{markKey.replace("paper", "")}: {m.marks[markKey]}
+                          {m.max_marks?.[markKey] ? "/" + m.max_marks[markKey] : ""}
+                        </span>
+                      ))}
                   </span>
                   <button
                     onClick={() => onDelete(m.id)}
@@ -621,12 +958,14 @@ function Sel({
   value,
   onChange,
   options,
+  labels,
   disabled,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   options: string[];
+  labels?: Record<string, string>;
   disabled?: boolean;
 }) {
   return (
@@ -643,7 +982,7 @@ function Sel({
         <option value="">Select...</option>
         {options.map((o) => (
           <option key={o} value={o}>
-            {o}
+            {labels?.[o] ?? o}
           </option>
         ))}
       </select>

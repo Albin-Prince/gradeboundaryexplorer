@@ -14,6 +14,7 @@ import {
   sortedYears,
   successorSubjects,
 } from "@/lib/subjects";
+import { subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 
@@ -44,8 +45,9 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Grade boundaries | Grade Explorer" }] };
     const { board, subject } = loaderData;
-    const title = `${board} GCSE ${subject} grade boundaries | Grade Explorer`;
-    const description = `${board} GCSE ${subject} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`;
+    const name = subjectLabel(board, subject);
+    const title = `${board} GCSE ${name} grade boundaries | Grade Explorer`;
+    const description = `${board} GCSE ${name} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`;
     const url = `https://gradeboundaryexplorer.com/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
     return {
       meta: [
@@ -64,6 +66,7 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
 
 function SubjectHubPage() {
   const { board, subject, data } = Route.useLoaderData();
+  const name = subjectLabel(board, subject);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const optionList = optionLabels(data);
@@ -87,7 +90,7 @@ function SubjectHubPage() {
     ? seriesSourceLabel(board, latest) + " (PDF)"
     : board + " official grade boundaries";
   const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
-    `Boundary correction: ${board} GCSE ${subject} (${tier})`,
+    `Boundary correction: ${board} GCSE ${name} (${tier})`,
   )}`;
   const awarded = availableGrades("GCSE", data, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
@@ -127,13 +130,13 @@ function SubjectHubPage() {
               {board}
             </Link>
             <span aria-hidden="true"> / </span>
-            <span className="font-medium text-foreground">{subject}</span>
+            <span className="font-medium text-foreground">{name}</span>
           </nav>
 
           <div className="mt-4 flex flex-wrap items-start justify-between gap-6">
             <div className="max-w-3xl">
               <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-                {board} GCSE {subject} grade boundaries
+                {board} GCSE {name} grade boundaries
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {latest != null
@@ -156,7 +159,7 @@ function SubjectHubPage() {
                     search={{ tier, option: undefined }}
                     className="font-semibold text-primary hover:underline"
                   >
-                    {successor.name}
+                    {subjectLabel(board, successor.name)}
                   </Link>
                   .
                 </p>
@@ -365,7 +368,7 @@ function SubjectHubPage() {
           </aside>
         </div>
 
-        <PapersSection board={board} subject={subject} backPath={subjectPath} />
+        <PapersSection board={board} subject={subject} subjectName={name} backPath={subjectPath} />
       </main>
     </div>
   );

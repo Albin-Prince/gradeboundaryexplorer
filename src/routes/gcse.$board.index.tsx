@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 
 import { DATA, type SubjectData } from "@/lib/grade-utils";
-import { listBoards, listSubjects, resolveBoard } from "@/lib/catalog";
+import { listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const SITE = "https://gradeboundaryexplorer.com";
@@ -54,8 +54,11 @@ function BoardPage() {
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return subjects;
-    return subjects.filter((subject) => subject.toLowerCase().includes(needle));
-  }, [query, subjects]);
+    return subjects.filter((subject) => {
+      const label = subjectLabel(board, subject);
+      return label.toLowerCase().includes(needle) || subject.toLowerCase().includes(needle);
+    });
+  }, [board, query, subjects]);
 
   return (
     <div>
@@ -111,6 +114,7 @@ function BoardPage() {
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((subject) => {
               const info = data[subject] ? summarise(data[subject]) : { series: 0, latest: null };
+              const label = subjectLabel(board, subject);
               return (
                 <li key={subject}>
                   <Link
@@ -120,7 +124,7 @@ function BoardPage() {
                     className="group flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3.5 transition-colors hover:border-primary/40 hover:bg-accent"
                   >
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-snug">{subject}</span>
+                      <span className="block text-sm font-semibold leading-snug">{label}</span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         {info.series > 0
                           ? `${info.series} series · latest ${info.latest}`

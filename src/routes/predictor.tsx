@@ -10,6 +10,7 @@ import {
   GRADE_COLORS,
   PREDICTION_YEAR,
 } from "@/lib/grade-utils";
+import { subjectLabel } from "@/lib/catalog";
 
 export const Route = createFileRoute("/predictor")({
   head: () => ({
@@ -51,6 +52,10 @@ function Predictor() {
   const effectiveTier = tier || (tiers.length === 1 ? tiers[0] : "");
   const yearsData = subjData && effectiveTier ? subjData.years[effectiveTier] : null;
   const maxMark = subjData && effectiveTier ? subjData.max_mark[effectiveTier] : 0;
+  const name = qual === "GCSE" && board && subject ? subjectLabel(board, subject) : subject;
+  const subjectOptions = Object.fromEntries(
+    subjects.map((item) => [item, qual === "GCSE" ? subjectLabel(board, item) : item]),
+  );
   // year_max is keyed by tier, then year: a series can be marked out of a different total.
   const yearMax = (effectiveTier && subjData?.year_max?.[effectiveTier]) || {};
 
@@ -174,6 +179,7 @@ function Predictor() {
                 setIsExample(false);
               }}
               options={subjects}
+              labels={subjectOptions}
               disabled={!board}
             />
             <Sel
@@ -206,7 +212,7 @@ function Predictor() {
           </div>
           {maxMark > 0 && effectiveTier ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              {subject} · {board} · {effectiveTier} tier · latest series marked out of {maxMark}
+              {name} · {board} · {effectiveTier} tier · latest series marked out of {maxMark}
             </p>
           ) : null}
         </div>
@@ -388,12 +394,14 @@ function Sel({
   value,
   onChange,
   options,
+  labels,
   disabled,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   options: string[];
+  labels?: Record<string, string>;
   disabled?: boolean;
 }) {
   return (
@@ -410,7 +418,7 @@ function Sel({
         <option value="">Select...</option>
         {options.map((o) => (
           <option key={o} value={o}>
-            {o}
+            {labels?.[o] ?? o}
           </option>
         ))}
       </select>

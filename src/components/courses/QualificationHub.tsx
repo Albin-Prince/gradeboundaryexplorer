@@ -6,7 +6,7 @@ import { ArrowRight, Search } from "lucide-react";
 
 import PAPER_COUNTS from "@/data/paper-counts.json";
 import { listCoursesPublic } from "@/lib/courses.functions";
-import { listBoards, listSubjects } from "@/lib/catalog";
+import { listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COUNTS = PAPER_COUNTS as Record<string, number>;
@@ -154,7 +154,10 @@ export function BoardSubjects({ board }: { board: string }) {
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
   const visible = needle
-    ? subjects.filter((subject) => subject.toLowerCase().includes(needle))
+    ? subjects.filter((subject) => {
+        const label = subjectLabel(board, subject);
+        return label.toLowerCase().includes(needle) || subject.toLowerCase().includes(needle);
+      })
     : subjects;
 
   return (
@@ -215,29 +218,32 @@ export function BoardSubjects({ board }: { board: string }) {
           </p>
         ) : (
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((subject) => (
-              <li key={subject}>
-                <Link
-                  to="/gcse/$board/$subject"
-                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                  search={{ tier: undefined, option: undefined }}
-                  className="card-panel card-hover flex h-full items-center justify-between gap-3 p-4"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold">{subject}</span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {hasPapers(board, subject)
-                        ? "Boundaries · converter · past papers"
-                        : "Boundaries · converter"}
+            {visible.map((subject) => {
+              const label = subjectLabel(board, subject);
+              return (
+                <li key={subject}>
+                  <Link
+                    to="/gcse/$board/$subject"
+                    params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                    search={{ tier: undefined, option: undefined }}
+                    className="card-panel card-hover flex h-full items-center justify-between gap-3 p-4"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">{label}</span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {hasPapers(board, subject)
+                          ? "Boundaries · converter · past papers"
+                          : "Boundaries · converter"}
+                      </span>
                     </span>
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            ))}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         )}
 

@@ -9,6 +9,7 @@ import {
   predict,
 } from "@/lib/grade-utils";
 import GCSE_META from "@/data/gcse-meta.json";
+import { subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
@@ -108,8 +109,12 @@ function ExplorerPage() {
   const isCombinedScience = subject.includes("Combined Science");
   const variesByOption = OPTION_AGGREGATES.has(`${board}::${subject}`);
   const sourceUrl = BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
+  const name = qual === "GCSE" && board && subject ? subjectLabel(board, subject) : subject;
+  const subjectOptions = Object.fromEntries(
+    subjects.map((item) => [item, qual === "GCSE" ? subjectLabel(board, item) : item]),
+  );
   const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
-    `Boundary correction: ${board} ${qual} ${subject}`,
+    `Boundary correction: ${board} ${qual} ${name}`,
   )}`;
 
   const fmt = (value: number | null | undefined) => {
@@ -142,7 +147,13 @@ function ExplorerPage() {
             <Select value={board} onChange={chooseBoard} options={boards} disabled={!qual} />
           </Field>
           <Field label="Subject">
-            <Select value={subject} onChange={chooseSubject} options={subjects} disabled={!board} />
+            <Select
+              value={subject}
+              onChange={chooseSubject}
+              options={subjects}
+              labels={subjectOptions}
+              disabled={!board}
+            />
           </Field>
           <Field label="Tier">
             <Select
@@ -226,7 +237,7 @@ function ExplorerPage() {
         ) : (
           <>
             <h2 className="mb-1 text-2xl font-bold">
-              {subject}{" "}
+              {name}{" "}
               <span className="font-normal text-[var(--text-muted)]">
                 ({board} {tier})
               </span>
@@ -417,11 +428,13 @@ function Select({
   value,
   onChange,
   options,
+  labels,
   disabled,
 }: {
   value: string;
   onChange: (value: string) => void;
   options: string[];
+  labels?: Record<string, string>;
   disabled?: boolean;
 }) {
   return (
@@ -434,7 +447,7 @@ function Select({
       <option value="">Select...</option>
       {options.map((option) => (
         <option key={option} value={option}>
-          {option}
+          {labels?.[option] ?? option}
         </option>
       ))}
     </select>
