@@ -33,8 +33,8 @@ const SECONDARY = [
     to: "/predictor",
   },
   {
-    title: "My mocks",
-    desc: "Keep every result and spot the trend",
+    title: "My progress",
+    desc: "Mocks, papers and tests in one tracker",
     to: "/mocks",
   },
 ] as const;

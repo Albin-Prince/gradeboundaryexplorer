@@ -31,7 +31,7 @@ const NAV_PRIMARY: NavItem[] = [
   { label: "Grade boundaries", to: "/gcse", icon: BarChart3 },
   { label: "Grade calculator", to: "/predictor", icon: Sparkles },
   { label: "Past papers", to: "/courses", icon: BookOpen },
-  { label: "My mocks", to: "/mocks", icon: LineChart, authOnly: true },
+  { label: "My progress", to: "/mocks", icon: LineChart, authOnly: true },
 ];
 
 export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {

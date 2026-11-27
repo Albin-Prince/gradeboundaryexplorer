@@ -28,7 +28,7 @@ Grade Boundary Explorer is an educational analysis tool designed to help student
 3. Privacy Policy & Information We Collect
 We are committed to protecting your privacy and security. We only collect the minimal personal data necessary to securely run the App's personalized features:
 - Authentication Data: When you sign up or log in (via Supabase Auth using email/password or Google Sign-In), we store your email address and basic profile attributes to securely manage your session.
-- Saved Application Data: To power personalized features like "My mocks" and the "Grade calculator," we securely store your mock exam scores, subject selections, cohort year, and pinned subjects.
+- Saved Application Data: To power personalized features like "My progress" and the "Grade calculator," we securely store your mock exam scores, subject selections, cohort year, and pinned subjects.
 - Technical Usage Logs: We may collect basic, anonymous system logs (such as page visit events) to monitor system health, database load, and prevent malicious access.
 - No Data Selling or Sharing: We never sell, trade, rent, or monetize your personal information or mock exam records. We do not use third-party marketing or tracking pixels.
 - Dedicated Infrastructure: All of your saved data is securely hosted in our dedicated relational cloud database on Supabase, guarded by Row-Level Security (RLS) policies.

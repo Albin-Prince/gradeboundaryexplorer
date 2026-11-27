@@ -14,7 +14,7 @@ const PRIMARY = [
 const TOOLS = [
   { label: 'Compare boundaries', to: '/explorer', detail: 'Two boards, side by side' },
   { label: 'Grade calculator', to: '/predictor', detail: 'Turn a mark into a grade' },
-  { label: 'My mocks', to: '/mocks', detail: 'Track results over the year' },
+  { label: 'My progress', to: '/mocks', detail: 'Mocks, papers and tests' },
 ];
 
 export function SiteHeader() {

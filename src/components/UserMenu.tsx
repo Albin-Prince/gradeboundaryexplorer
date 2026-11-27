@@ -133,7 +133,7 @@ export function UserMenu() {
               className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               <BarChart3 className="h-4 w-4 text-muted-foreground" />
-              My mocks
+              My progress
             </Link>
           </div>
           <div className="border-t border-border p-1.5">

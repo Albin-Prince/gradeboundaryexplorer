@@ -1155,19 +1155,19 @@ function mocksPage() {
     grade: latest ? gradeForMark(mark, latest.boundaries) : "—",
   }));
   return {
-    title: "My mocks — sample dashboard | Grade Explorer",
+    title: "My progress — mocks, papers and tests | Grade Explorer",
     description:
-      "See how mock tracking works before you sign in: record a mark, see the grade it would have earned, and watch the trend across the year.",
+      "See how progress tracking works before you sign in: log full mocks, individual papers and tests, then compare percentages and grades across the year.",
     canonical: SITE + "/mocks",
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
-      { name: "My mocks", path: "/mocks" },
+      { name: "My progress", path: "/mocks" },
     ]),
     body: pageHtml({
-      breadcrumbs: [{ label: "Home", href: "/" }, { label: "My mocks" }],
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "My progress" }],
       eyebrow: "Your progress",
-      h1: "Track every mock in one place",
-      lede: "Record a mock, see the grade it would have earned against real boundaries, and watch the trend line. Here is a sample before you create an account.",
+      h1: "Track every mock, paper and test",
+      lede: "Log a full mock, one paper or both papers, and record class tests with any out-of total. See the grade your latest mock would have earned and watch each subject's trend.",
       badges: ["Sample dashboard", "Free account to save"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · 2026 series · out of ' +
@@ -1188,7 +1188,7 @@ function mocksPage() {
               "</span></td></tr>",
           )
           .join("") +
-        '</tbody></table></div><p class="static-muted">The live tracker keeps every subject you pin, stores each result, and charts the trend across the year.</p><div class="static-actions"><a class="static-btn static-primary" href="/auth">Sign in to save your mocks</a><a class="static-btn" href="/predictor">Calculate a grade first</a></div></section>' +
+        '</tbody></table></div><p class="static-muted">The live tracker keeps every subject you pin, stores each result, and charts the trend across the year.</p><div class="static-actions"><a class="static-btn static-primary" href="/auth">Sign in to save your progress</a><a class="static-btn" href="/predictor">Calculate a grade first</a></div></section>' +
         toolsCard("Try it without an account") +
         "</div>",
     }),

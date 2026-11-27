@@ -12,7 +12,7 @@ const TOOLS = [
   { label: "Compare boundaries", to: "/explorer" },
   { label: "Grade calculator", to: "/predictor" },
   { label: "Past papers & notes", to: "/courses" },
-  { label: "My mocks", to: "/mocks" },
+  { label: "My progress", to: "/mocks" },
 ];
 
 export function SiteFooter() {
