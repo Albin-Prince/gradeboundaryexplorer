@@ -1,0 +1,16 @@
+{
+  "Edexcel": {
+    "French (1FR1)": {
+      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/pearson-edexcel-l1-l2-gcse-in-french-sample-assessment-materials-issue-2.pdf",
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.html"
+    },
+    "German (1GN1)": {
+      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/gcse-9-1-german-sample-assessment-materials.pdf",
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.html"
+    },
+    "Spanish (1SP1)": {
+      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2024/specification-and-sample-assessments/gcse-9-1-spanish-sample-assessment-materials.pdf",
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.html"
+    }
+  }
+}

@@ -6,6 +6,13 @@ import { useServerFn } from "@tanstack/react-start";
 import { getSubjectPapers } from "@/lib/papers.functions";
 import { countDocuments, type PaperEntry, type SubjectPapers } from "@/lib/papers";
 import { lastViewedBase } from "@/lib/viewer-memory";
+import MISSING_RESOURCES_RAW from "@/data/missing-paper-resources.json";
+
+type MissingResource = { sample: string; official: string };
+const MISSING_RESOURCES = MISSING_RESOURCES_RAW as unknown as Record<
+  string,
+  Record<string, MissingResource>
+>;
 
 /** Documents shown as a pill on each paper row. Reports belong to the series. */
 const PAPER_DOCS = [
@@ -30,6 +37,7 @@ export function PapersSection({
   backPath: string;
 }) {
   const displaySubject = subjectName ?? subject;
+  const missingResource = MISSING_RESOURCES[board]?.[subject];
   const fetchPapers = useServerFn(getSubjectPapers);
   const [data, setData] = useState<SubjectPapers | null>(null);
   const [open, setOpen] = useState<string[]>([]);
@@ -63,10 +71,18 @@ export function PapersSection({
     };
   }, [board, subject, displaySubject, fetchPapers]);
 
-  if (!data) return null;
+  if (!data) {
+    return missingResource ? (
+      <MissingPapers resource={missingResource} name={displaySubject} />
+    ) : null;
+  }
 
   const total = countDocuments(data);
-  if (total === 0) return null;
+  if (total === 0) {
+    return missingResource ? (
+      <MissingPapers resource={missingResource} name={displaySubject} />
+    ) : null;
+  }
   const series = data.papers.slice(0, visible);
 
   function toggle(id: string) {
@@ -206,6 +222,43 @@ export function PapersSection({
           </button>
         )}
       </div>
+    </section>
+  );
+}
+
+function MissingPapers({ resource, name }: { resource: MissingResource; name: string }) {
+  return (
+    <section aria-labelledby="papers-heading" className="mt-12">
+      <h2 id="papers-heading" className="section-title">
+        Past papers, mark schemes &amp; examiner reports
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+        Pearson has not published public question papers, mark schemes or examiner reports for this{" "}
+        {name} specification yet. The first examined series is 2026, and Pearson currently keeps
+        those materials behind its secure login.
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <a
+          href={resource.sample}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          Sample assessment materials (PDF) ↗
+        </a>
+        <a
+          href={resource.official}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="link-accent text-sm"
+        >
+          Official Pearson qualification page ↗
+        </a>
+      </div>
+      <p className="mt-3 text-xs text-muted-foreground">
+        The sample materials are official Pearson PDFs, not past papers. Public QP, MS and ER links
+        will appear here when Pearson releases them.
+      </p>
     </section>
   );
 }
