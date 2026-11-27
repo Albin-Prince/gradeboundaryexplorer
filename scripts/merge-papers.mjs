@@ -8,7 +8,7 @@ const dir = path.join(process.cwd(), "scripts", ".cache");
 const OUT = path.join(process.cwd(), "src", "data", "papers.json");
 
 const merged = {};
-for (const file of ["aqa-papers.json", "ocr-papers.json"]) {
+for (const file of ["aqa-papers.json", "ocr-papers.json", "edexcel-papers.json"]) {
   const target = path.join(dir, file);
   if (!fs.existsSync(target)) continue;
   const parsed = JSON.parse(fs.readFileSync(target, "utf8"));
@@ -47,7 +47,8 @@ for (const subjects of Object.values(merged)) {
   for (const subject of Object.values(subjects)) {
     for (const series of subject.papers) {
       for (const paper of series.papers) {
-        documents += Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er));
+        documents +=
+          Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er));
       }
     }
   }
@@ -63,7 +64,8 @@ for (const [board, subjects] of Object.entries(merged)) {
       (n, series) =>
         n +
         series.papers.reduce(
-          (m, paper) => m + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
+          (m, paper) =>
+            m + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
           0,
         ),
       0,

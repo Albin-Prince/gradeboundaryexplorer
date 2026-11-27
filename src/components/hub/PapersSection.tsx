@@ -81,6 +81,12 @@ export function PapersSection({
             {total.toLocaleString("en-GB")} official {board} documents across {data.papers.length}{" "}
             series, opened in the viewer here. Files stay on {board}'s own servers.
           </p>
+          {board === "Edexcel" && (
+            <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
+              Pearson keeps its newest series (2025–26) behind a secure login, so the links above
+              are the public copies.
+            </p>
+          )}
         </div>
         <a
           href={data.page}

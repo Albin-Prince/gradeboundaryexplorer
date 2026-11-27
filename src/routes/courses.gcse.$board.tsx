@@ -15,13 +15,8 @@ export const Route = createFileRoute("/courses/gcse/$board")({
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "GCSE past papers | Grade Explorer" }] };
     const { board, subjects } = loaderData;
-    const isEdexcel = board === "Edexcel";
-    const title = isEdexcel
-      ? "Edexcel GCSE grade boundaries and mark converter | Grade Explorer"
-      : `${board} GCSE past papers — boundaries, mark schemes and notes | Grade Explorer`;
-    const description = isEdexcel
-      ? "Every Edexcel GCSE subject with grade boundaries and a mark-to-grade converter. Official Edexcel GCSE paper links are still being added."
-      : `All ${subjects.length} ${board} GCSE subjects with grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.`;
+    const title = `${board} GCSE past papers — boundaries, mark schemes and notes | Grade Explorer`;
+    const description = `All ${subjects.length} ${board} GCSE subjects with grade boundaries and a mark-to-grade converter, plus official past papers, mark schemes and examiner reports where published publicly.`;
     const url = `${SITE}/courses/gcse/${boardSlug(board)}`;
     return {
       meta: [

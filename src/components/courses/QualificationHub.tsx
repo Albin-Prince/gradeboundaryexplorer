@@ -182,21 +182,15 @@ export function BoardSubjects({ board }: { board: string }) {
               {board} GCSE past papers
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              {subjects.length} subjects — grade boundaries, mark converter and official papers
-              where published.
+              {subjects.length} subjects — grade boundaries and mark converter for every subject,
+              plus official past papers, mark schemes and examiner reports where the board publishes
+              them publicly.
             </p>
           </div>
         </div>
       </section>
 
       <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-        {board === "Edexcel" ? (
-          <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-            <strong>Official Edexcel paper links are still being added.</strong> Every subject below
-            has verified boundaries and the mark converter; we have not linked papers we cannot
-            verify.
-          </div>
-        ) : null}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="section-title">All {board} subjects</h2>
           <div className="relative w-full sm:w-72">
