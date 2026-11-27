@@ -1166,9 +1166,9 @@ function mocksPage() {
     body: pageHtml({
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "My progress" }],
       eyebrow: "Your progress",
-      h1: "Track every mock, paper and test",
-      lede: "Log a full mock, one paper or both papers, and record class tests with any out-of total. See the grade your latest mock would have earned and watch each subject's trend.",
-      badges: ["Sample dashboard", "Free account to save"],
+      h1: "My progress",
+      lede: "Track full mocks, single papers and class tests by subject. See the grade your latest mock would have earned, then check what you need next.",
+      badges: ["Sample data", "Free account to save"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · 2026 series · out of ' +
         esc(latest?.maxMark ?? 240) +
