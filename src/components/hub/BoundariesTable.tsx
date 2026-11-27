@@ -1,9 +1,10 @@
 import { GRADE_COLORS, type SubjectData } from "@/lib/grade-utils";
 import { availableGrades, boundarySource, sortedYears } from "@/lib/subjects";
+import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 
-type Props = { qual: string; data: SubjectData; tier: string; option?: string };
+type Props = { qual: string; board: string; data: SubjectData; tier: string; option?: string };
 
-export function BoundariesTable({ qual, data, tier, option }: Props) {
+export function BoundariesTable({ qual, board, data, tier, option }: Props) {
   const years = sortedYears(data, tier, option);
   const grades = availableGrades(qual, data, tier, option);
   const source = boundarySource(data, tier, option);
@@ -44,18 +45,22 @@ export function BoundariesTable({ qual, data, tier, option }: Props) {
                   }`}
                 >
                   {year}
-                  {yearTotals[String(year)] != null && yearTotals[String(year)] !== source.maxMark && (
-                    <span className="block text-[11px] font-medium text-muted-foreground">
-                      out of {yearTotals[String(year)]}
-                    </span>
-                  )}
+                  {yearTotals[String(year)] != null &&
+                    yearTotals[String(year)] !== source.maxMark && (
+                      <span className="block text-[11px] font-medium text-muted-foreground">
+                        out of {yearTotals[String(year)]}
+                      </span>
+                    )}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {grades.map((grade) => (
-              <tr key={grade} className="border-t border-border/70 transition-colors hover:bg-muted/60">
+              <tr
+                key={grade}
+                className="border-t border-border/70 transition-colors hover:bg-muted/60"
+              >
                 <th
                   scope="row"
                   className="sticky left-0 z-10 bg-card px-4 py-2.5 text-left font-semibold"
@@ -75,7 +80,9 @@ export function BoundariesTable({ qual, data, tier, option }: Props) {
                     <td
                       key={year}
                       className={`px-4 py-2.5 text-right tabular-nums ${
-                        year === latest ? "bg-accent/60 font-semibold text-foreground" : "text-muted-foreground"
+                        year === latest
+                          ? "bg-accent/60 font-semibold text-foreground"
+                          : "text-muted-foreground"
                       }`}
                     >
                       {value == null ? "—" : value}
@@ -85,6 +92,36 @@ export function BoundariesTable({ qual, data, tier, option }: Props) {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr className="border-t border-border bg-surface/60">
+              <th
+                scope="row"
+                className="sticky left-0 z-10 bg-surface px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
+              >
+                Official PDF
+              </th>
+              {years.map((year) => {
+                const url = seriesSource(board, year);
+                return (
+                  <td key={year} className="px-4 py-2.5 text-right text-xs">
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={seriesSourceLabel(board, year) + " PDF"}
+                        className="font-semibold text-primary underline-offset-2 hover:underline"
+                      >
+                        PDF ↗
+                      </a>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          </tfoot>
         </table>
       </div>
     </div>

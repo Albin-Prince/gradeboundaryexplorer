@@ -6,17 +6,16 @@ import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { PapersSection } from "@/components/hub/PapersSection";
 import {
   availableGrades,
-  boardSlug,
   boundarySource,
   defaultTier,
   commonOptionLabels,
   optionLabels,
-  resolveHub,
   seriesGaps,
   sortedYears,
-  subjectSlug,
   successorSubjects,
 } from "@/lib/subjects";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
+import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 
 /** How many routes the picker lists before the "all routes" group. */
 const COMMON_ROUTES = 10;
@@ -36,7 +35,8 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
     tier: typeof search.tier === "string" ? search.tier : undefined,
     option: typeof search.option === "string" ? search.option : undefined,
   }),
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { resolveHub } = await import("@/lib/subjects");
     const resolved = resolveHub(params.board, params.subject);
     if (!resolved) throw notFound();
     return resolved;
@@ -82,7 +82,10 @@ function SubjectHubPage() {
   const successors = selectedOption ? [] : successorSubjects(board, subject);
   const gaps = seriesGaps(board, subject, data);
   const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
-  const sourceUrl = BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
+  const sourceUrl = seriesSource(board, latest) ?? BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
+  const sourceLabel = seriesSource(board, latest)
+    ? seriesSourceLabel(board, latest) + " (PDF)"
+    : board + " official grade boundaries";
   const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
     `Boundary correction: ${board} GCSE ${subject} (${tier})`,
   )}`;
@@ -248,7 +251,7 @@ function SubjectHubPage() {
                     rel="noreferrer"
                     className="font-medium text-foreground underline underline-offset-2"
                   >
-                    {board} official grade boundaries ↗
+                    {sourceLabel} ↗
                   </a>{" "}
                   · Checked {DATA_CHECKED} ·{" "}
                   <a
@@ -269,7 +272,13 @@ function SubjectHubPage() {
               </Link>
             </div>
 
-            <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
+            <BoundariesTable
+              qual="GCSE"
+              board={board}
+              data={data}
+              tier={tier}
+              option={selectedOption}
+            />
 
             {unawarded.length > 0 && (
               <p className="mt-2 text-xs text-muted-foreground">

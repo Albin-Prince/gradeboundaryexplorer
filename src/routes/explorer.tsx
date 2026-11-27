@@ -9,7 +9,7 @@ import {
   predict,
 } from "@/lib/grade-utils";
 import GCSE_META from "@/data/gcse-meta.json";
-import { boardSlug, subjectSlug } from "@/lib/subjects";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
 

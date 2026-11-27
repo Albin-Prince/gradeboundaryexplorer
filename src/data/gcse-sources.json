@@ -1,0 +1,31 @@
+{
+  "AQA": {
+    "2017": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2017.PDF",
+    "2018": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2018.PDF",
+    "2019": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2019.PDF",
+    "2022": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2022.PDF",
+    "2023": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2023.PDF",
+    "2024": "https://filestore.aqa.org.uk/over/stat_pdf/AQA-GCSE-GDE-BDY-JUN-2024.PDF",
+    "2025": "https://www.aqa.org.uk/files/276a73e7-66d8-46aa-8497-59bdb6d8d5a4/ae1e25e87bcd136c90d5db0577ff92ffce552c7b.pdf",
+    "2026": "https://www.aqa.org.uk/files/QHo9jKqPL0pZ5xdB09S2Ww/a8c1634eeced8e0ef79b2d179398dfd2414ee291.pdf"
+  },
+  "Edexcel": {
+    "2018": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/1806-GCSE-9-1-Subject-Grade-Boundaries.pdf",
+    "2019": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/1906-gcse-9-1-subject-grade-boundaries.pdf",
+    "2022": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/2206-gcse-9-1-subject-grade-boundaries.pdf",
+    "2023": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/2306-gcse-9-1-subject-grade-boundaries.pdf",
+    "2024": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-gcse.pdf",
+    "2025": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-gcse.pdf",
+    "2026": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2026-gcse.pdf"
+  },
+  "OCR": {
+    "2017": "https://www.ocr.org.uk/Images/408084-new-gcse-9-1-grade-boundaries-june-2017.pdf",
+    "2018": "https://www.ocr.org.uk/Images/500699-new-gcse-9-1-grade-boundaries-june-2018.pdf",
+    "2019": "https://www.ocr.org.uk/Images/552370-gcse-9-1-grade-boundaries-june-2019.pdf",
+    "2022": "https://www.ocr.org.uk/Images/658478-gcse-grade-boundaries-june-2022.pdf",
+    "2023": "https://www.ocr.org.uk/Images/690906-gcse-grade-boundaries-june-2023.pdf",
+    "2024": "https://www.ocr.org.uk/Images/714692-gcse-grade-boundaries-june-2024.pdf",
+    "2025": "https://www.ocr.org.uk/Images/739514-gcse-grade-boundaries-june-2025.pdf",
+    "2026": "https://www.ocr.org.uk/Images/760866-gcse-grade-boundaries-june-2026.pdf"
+  }
+}

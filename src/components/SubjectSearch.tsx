@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { Search, X } from "lucide-react";
 
-import { boardSlug, listBoards, listSubjects, subjectSlug } from '@/lib/subjects';
+import { listBoards, listSubjects } from "@/lib/catalog";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 type Hit = { board: string; subject: string };
 
@@ -19,7 +20,7 @@ function SearchField({
   onNavigate?: () => void;
 }) {
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -29,8 +30,8 @@ function SearchField({
     const onDown = (event: MouseEvent) => {
       if (box.current && !box.current.contains(event.target as Node)) setOpen(false);
     };
-    document.addEventListener('mousedown', onDown);
-    return () => document.removeEventListener('mousedown', onDown);
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
   }, [onNavigate]);
 
   const hits = useMemo(() => {
@@ -43,10 +44,10 @@ function SearchField({
 
   const go = (hit: Hit) => {
     setOpen(false);
-    setQuery('');
+    setQuery("");
     onNavigate?.();
     navigate({
-      to: '/gcse/$board/$subject',
+      to: "/gcse/$board/$subject",
       params: { board: boardSlug(hit.board), subject: subjectSlug(hit.subject) },
       search: { tier: undefined, option: undefined },
     });
@@ -68,17 +69,17 @@ function SearchField({
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setOpen(false);
+          if (event.key === "Escape") setOpen(false);
           if (!hits.length) return;
-          if (event.key === 'ArrowDown') {
+          if (event.key === "ArrowDown") {
             event.preventDefault();
             setActive((current) => (current + 1) % hits.length);
           }
-          if (event.key === 'ArrowUp') {
+          if (event.key === "ArrowUp") {
             event.preventDefault();
             setActive((current) => (current - 1 + hits.length) % hits.length);
           }
-          if (event.key === 'Enter') {
+          if (event.key === "Enter") {
             event.preventDefault();
             go(hits[active]);
           }
@@ -103,7 +104,7 @@ function SearchField({
                     onMouseEnter={() => setActive(index)}
                     onClick={() => go(hit)}
                     className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                      index === active ? 'bg-[#eef2fe]' : 'hover:bg-[#f6f6f6]'
+                      index === active ? "bg-[#eef2fe]" : "hover:bg-[#f6f6f6]"
                     }`}
                   >
                     <span className="min-w-0">
@@ -135,15 +136,20 @@ export function SubjectSearchPanel({ open, onClose }: { open: boolean; onClose: 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === "Escape") onClose();
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 xl:hidden" role="dialog" aria-modal="true" aria-label="Search a subject">
+    <div
+      className="fixed inset-0 z-50 xl:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search a subject"
+    >
       <button
         type="button"
         aria-label="Close search"

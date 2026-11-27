@@ -25,6 +25,9 @@ const ALEVEL_BOARDS = Object.values(ALEVEL_INDEX.boards).sort((a, b) =>
   a.name.localeCompare(b.name),
 );
 const ALEVEL_DIR = path.join(root, "public/data/a-level");
+const SERIES_SOURCES = JSON.parse(
+  fs.readFileSync(path.join(root, "src/data/gcse-sources.json"), "utf8"),
+);
 
 const BOARDS = Object.keys(GCSE).sort();
 const SUBJECTS = new Map();
@@ -140,7 +143,7 @@ function latestTable(latest) {
   );
 }
 
-function seriesTable(data, tier) {
+function seriesTable(data, tier, board) {
   const years = Object.keys(data.years?.[tier] ?? {})
     .map(Number)
     .filter(Number.isFinite)
@@ -169,23 +172,41 @@ function seriesTable(data, tier) {
         );
       })
       .join("") +
-    "</tbody></table></div>"
+    "</tbody><tfoot><tr><th>Official PDF</th>" +
+    years
+      .map((year) => {
+        const url = SERIES_SOURCES[board]?.[String(year)];
+        return url
+          ? '<td><a href="' +
+              esc(url) +
+              '" rel="noreferrer" aria-label="' +
+              esc(board + " June " + year + " grade boundaries PDF") +
+              '">PDF ↗</a></td>'
+          : '<td class="static-muted">—</td>';
+      })
+      .join("") +
+    "</tr></tfoot></table></div>"
   );
 }
 
-function sourceNote(board, subject) {
+function sourceNote(board, subject, latestYear) {
+  const seriesUrl = SERIES_SOURCES[board]?.[String(latestYear)];
   const url = SOURCES[board] ?? SOURCES.AQA;
   const report =
     "mailto:" +
     REPORT_EMAIL +
     "?subject=" +
     encodeURIComponent("Boundary correction: " + board + " GCSE " + subject);
+  const sourceHref = seriesUrl ?? url;
+  const sourceLabel = seriesUrl
+    ? board + " June " + latestYear + " grade boundaries (PDF)"
+    : board + " official grade boundaries";
   return (
     '<p class="static-source">Source: <a href="' +
-    esc(url) +
+    esc(sourceHref) +
     '" rel="noreferrer">' +
-    esc(board) +
-    " official grade boundaries ↗</a> · Checked " +
+    esc(sourceLabel) +
+    " ↗</a> · Checked " +
     esc(REVIEWED) +
     ' · <a href="' +
     esc(report) +
@@ -315,15 +336,21 @@ function homePage() {
       lede: "Real grade boundaries from AQA, Edexcel and OCR, the grade a mock mark would have earned in every published series, and a straight answer on what to aim for next.",
       badges: [BOARDS.length + " exam boards", subjectCount + " GCSE subjects", "2017–2026 series"],
       main:
-        '<div class="static-grid"><section class="static-card"><p class="static-eyebrow">Latest series</p>' +
+        '<div class="static-grid"><section class="static-card"><p class="static-eyebrow">Popular subjects</p>' +
         '<h2>AQA GCSE Mathematics</h2><p class="static-muted">Higher tier · ' +
         esc(latest?.latest ?? "latest") +
         " · out of " +
         esc(latest?.maxMark ?? "") +
         "</p>" +
         latestTable(latest) +
-        '<div class="static-actions"><a class="static-btn static-primary" href="/gcse/aqa/mathematics">See every AQA Maths series</a></div></section>' +
-        toolsCard("Start with your subject") +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/gcse/aqa/mathematics">See every AQA Maths series</a></div>' +
+        sourceNote("AQA", "Mathematics", latest?.latest) +
+        "</section>" +
+        '<aside class="static-card"><h2>More tools</h2>' +
+        '<ul class="static-list"><li><a href="/explorer">Compare boundaries</a></li>' +
+        '<li><a href="/predictor">Grade calculator</a></li>' +
+        '<li><a href="/courses">Past papers and notes</a></li></ul>' +
+        '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p></aside>' +
         "</div>" +
         '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">Every subject each board publishes, with the boundaries for every series.</p>' +
         boardCards() +
@@ -518,12 +545,12 @@ function subjectPage(board, subject) {
         '<div class="static-actions"><a class="static-btn static-primary" href="' +
         esc(path + "/calculator") +
         '">Open the calculator</a><a class="static-btn" href="/explorer">Compare boundaries</a></div>' +
-        sourceNote(board, subject) +
+        sourceNote(board, subject, latest.latest) +
         "</section>" +
         toolsCard() +
         "</div>" +
         '<section class="static-card static-section"><h2>Boundaries by year</h2><p class="static-muted">The lowest mark that earned each grade in every published series. A dash means the grade was not awarded on that tier.</p>' +
-        seriesTable(latest.data, latest.tier) +
+        seriesTable(latest.data, latest.tier, board) +
         "</section>" +
         faqHtml,
     }),
@@ -582,7 +609,7 @@ function calculatorPage(board, subject) {
         '<div class="static-actions"><a class="static-btn static-primary" href="/predictor">Open the interactive calculator</a><a class="static-btn" href="' +
         esc("/gcse/" + slugify(board) + "/" + slugify(subject)) +
         '">See every series</a></div>' +
-        sourceNote(board, subject) +
+        sourceNote(board, subject, latest.latest) +
         "</section>" +
         toolsCard("Need the full table?") +
         "</div>",

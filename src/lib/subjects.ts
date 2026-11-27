@@ -1,58 +1,32 @@
 import { DATA, gradesFor, type Boundaries, type SubjectData } from "./grade-utils";
+import { listBoards, listSubjects, resolveBoard, resolveSubject } from "./catalog";
+import {
+  QUAL_SLUG,
+  boardSlug,
+  calculatorPath,
+  hubPath,
+  slugify,
+  subjectSlug,
+} from "./subject-urls";
 import seriesNotes from "@/data/series-notes.json";
 
-export const QUAL_SLUG = "gcse";
+export {
+  QUAL_SLUG,
+  boardSlug,
+  calculatorPath,
+  hubPath,
+  listBoards,
+  listSubjects,
+  resolveBoard,
+  resolveSubject,
+  slugify,
+  subjectSlug,
+};
 
-/** Lowercase, ASCII, hyphenated slug used in URLs (e.g. "Combined Science: Trilogy" -> combined-science-trilogy). */
-export function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-export function boardSlug(board: string): string {
-  return slugify(board);
-}
-
-export function subjectSlug(subject: string): string {
-  return slugify(subject);
-}
-
-export function hubPath(board: string, subject: string, tier?: string): string {
-  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
-  return tier ? `${base}?tier=${encodeURIComponent(tier)}` : base;
-}
-
-export function calculatorPath(board: string, subject: string, mark?: number, tier?: string): string {
-  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/calculator`;
-  const params = new URLSearchParams();
-  if (mark != null) params.set("mark", String(mark));
-  if (tier) params.set("tier", tier);
-  const query = params.toString();
-  return query ? `${base}?${query}` : base;
-}
-
-export function listBoards(): string[] {
-  return Object.keys(DATA.GCSE ?? {}).sort();
-}
-
-export function listSubjects(board: string): string[] {
-  return Object.keys(DATA.GCSE?.[board] ?? {}).sort((a, b) => a.localeCompare(b));
-}
-
-export function resolveBoard(slug: string): string | null {
-  return listBoards().find((board) => boardSlug(board) === slug) ?? null;
-}
-
-export function resolveSubject(board: string, slug: string): string | null {
-  return listSubjects(board).find((subject) => subjectSlug(subject) === slug) ?? null;
-}
-
-export function resolveHub(boardParam: string, subjectParam: string):
-  | { board: string; subject: string; data: SubjectData }
-  | null {
+export function resolveHub(
+  boardParam: string,
+  subjectParam: string,
+): { board: string; subject: string; data: SubjectData } | null {
   const board = resolveBoard(boardParam);
   if (!board) return null;
   const subject = resolveSubject(board, subjectParam);
@@ -82,7 +56,10 @@ export function optionLabels(data: SubjectData): string[] {
  * Science 8520 -> 8525 in 2022), so the last series of one spec and the first
  * of the other never overlap. Linking them stops "2026 is missing" confusion.
  */
-export function successorSubjects(board: string, subject: string): { name: string; from: number }[] {
+export function successorSubjects(
+  board: string,
+  subject: string,
+): { name: string; from: number }[] {
   const base = (name: string) => name.replace(/\s*\([^)]*\)\s*$/, "").trim();
   const mine = DATA.GCSE?.[board]?.[subject];
   if (!mine) return [];
@@ -150,7 +127,8 @@ export function boundarySource(
   option?: string,
 ): { years: { [year: string]: Boundaries }; maxMark?: number; tier: string; option?: string } {
   const route = option ? data.options?.[option] : undefined;
-  if (route) return { years: route.years, maxMark: route.max_mark, tier: route.tier || tier, option };
+  if (route)
+    return { years: route.years, maxMark: route.max_mark, tier: route.tier || tier, option };
   return { years: data.years?.[tier] ?? {}, maxMark: data.max_mark?.[tier], tier };
 }
 
@@ -181,7 +159,12 @@ export function sortedYears(data: SubjectData, tier: string, option?: string): n
 }
 
 /** Grades the tier actually awards: AQA Higher stops at 3, Foundation starts at 5. */
-export function availableGrades(qual: string, data: SubjectData, tier: string, option?: string): string[] {
+export function availableGrades(
+  qual: string,
+  data: SubjectData,
+  tier: string,
+  option?: string,
+): string[] {
   const all = gradesFor(qual);
   const source = boundarySource(data, tier, option).years;
   const years = Object.keys(source);

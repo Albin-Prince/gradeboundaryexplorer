@@ -3,15 +3,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
-import {
-  boardSlug,
-  commonOptionLabels,
-  defaultTier,
-  optionLabels,
-  resolveHub,
-  sortedYears,
-  subjectSlug,
-} from "@/lib/subjects";
+import { commonOptionLabels, defaultTier, optionLabels, sortedYears } from "@/lib/subjects";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COMMON_ROUTES = 10;
 
@@ -30,7 +23,8 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
       mark: Number.isFinite(mark) ? mark : undefined,
     };
   },
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { resolveHub } = await import("@/lib/subjects");
     const resolved = resolveHub(params.board, params.subject);
     if (!resolved) throw notFound();
     return resolved;
@@ -60,7 +54,8 @@ function CalculatorPage() {
   const selectedOption = search.option && data.options?.[search.option] ? search.option : undefined;
   const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
   const tier =
-    routeTier ?? (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
+    routeTier ??
+    (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
   const years = sortedYears(data, tier, selectedOption);
   const [lastMark, setLastMark] = useState<number | undefined>(undefined);
 
@@ -75,7 +70,9 @@ function CalculatorPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
       <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-        <Link to="/" className="hover:underline">Home</Link>
+        <Link to="/" className="hover:underline">
+          Home
+        </Link>
         <span aria-hidden="true"> / </span>
         <Link
           to="/gcse/$board/$subject"
@@ -93,7 +90,8 @@ function CalculatorPage() {
         {board} GCSE {subject} grade calculator
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Enter a mark to see the grade, or use the slider. The result updates live and the link keeps your mark.
+        Enter a mark to see the grade, or use the slider. The result updates live and the link keeps
+        your mark.
       </p>
 
       {optionList.length > 0 && (
@@ -109,7 +107,11 @@ function CalculatorPage() {
               navigate({
                 to: "/gcse/$board/$subject/calculator",
                 params: { board: boardSlug(board), subject: subjectSlug(subject) },
-                search: { tier: value ? undefined : tier, mark: search.mark, option: value || undefined },
+                search: {
+                  tier: value ? undefined : tier,
+                  mark: search.mark,
+                  option: value || undefined,
+                },
               });
             }}
             className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
@@ -145,7 +147,13 @@ function CalculatorPage() {
       </div>
 
       <div className="mt-6">
-        <BoundariesTable qual="GCSE" data={data} tier={tier} option={selectedOption} />
+        <BoundariesTable
+          qual="GCSE"
+          board={board}
+          data={data}
+          tier={tier}
+          option={selectedOption}
+        />
       </div>
 
       <p className="mt-6 text-sm">

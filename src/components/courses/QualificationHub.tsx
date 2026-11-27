@@ -6,7 +6,8 @@ import { ArrowRight, Search } from "lucide-react";
 
 import PAPER_COUNTS from "@/data/paper-counts.json";
 import { listCoursesPublic } from "@/lib/courses.functions";
-import { boardSlug, listBoards, listSubjects, subjectSlug } from "@/lib/subjects";
+import { listBoards, listSubjects } from "@/lib/catalog";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COUNTS = PAPER_COUNTS as Record<string, number>;
 

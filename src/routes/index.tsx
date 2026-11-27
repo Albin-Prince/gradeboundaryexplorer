@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
-import { DATA, GRADE_COLORS, gradeForMark } from "@/lib/grade-utils";
-import { boardSlug, listBoards, listSubjects, subjectSlug } from "@/lib/subjects";
+import HIGHLIGHTS_RAW from "@/data/home-highlights.json";
+import { boardRange, hasSubject, listBoards, listSubjects } from "@/lib/catalog";
+import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,9 +39,21 @@ const SECONDARY = [
   },
 ] as const;
 
-const AQA_SOURCE =
-  "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries";
 const DATA_CHECKED = "26 November 2026";
+
+type Highlight = {
+  board: string;
+  subject: string;
+  label: string;
+  tier: string;
+  year: number;
+  maxMark: number;
+  exampleMark: number;
+  exampleGrade: string;
+  grades: { grade: string; mark: number }[];
+};
+
+const HIGHLIGHTS = HIGHLIGHTS_RAW as Highlight[];
 
 const POPULAR = [
   { board: "AQA", subject: "Mathematics" },
@@ -55,44 +70,12 @@ const POPULAR = [
   { board: "OCR", subject: "Mathematics (J560H)" },
 ];
 
-
-
-function seriesRange(board: string): { first: number; last: number } | null {
-  const years = new Set<number>();
-  for (const subject of listSubjects(board)) {
-    const data = DATA.GCSE[board][subject];
-    for (const tier of data.tiers ?? []) {
-      for (const year of Object.keys(data.years?.[tier] ?? {})) years.add(Number(year));
-    }
-  }
-  const sorted = [...years].filter(Number.isFinite).sort((a, b) => a - b);
-  return sorted.length > 0 ? { first: sorted[0], last: sorted[sorted.length - 1] } : null;
-}
-
-function sampleSubject() {
-  const data = DATA.GCSE["AQA"]?.["Mathematics"];
-  if (!data) return null;
-  const tier = data.tiers.includes("Higher") ? "Higher" : data.tiers[0];
-  const years = Object.keys(data.years?.[tier] ?? {})
-    .map(Number)
-    .sort((a, b) => a - b);
-  const latest = years[years.length - 1];
-  if (!latest) return null;
-  const boundaries = data.years[tier][String(latest)];
-  const maxMark = data.year_max?.[tier]?.[String(latest)] ?? data.max_mark[tier];
-  return { tier, latest, boundaries, maxMark };
-}
-
 function HomePage() {
   const boards = listBoards();
-  const sample = sampleSubject();
-  const boardCount = boards.length;
   const subjectCount = boards.reduce((total, board) => total + listSubjects(board).length, 0);
-  const sampleGrades = sample
-    ? ["9", "8", "7", "6", "5", "4"].filter((grade) => sample.boundaries[grade] != null)
-    : [];
-  const exampleMark = sample ? Math.round(sample.maxMark * 0.59) : 0;
-  const exampleGrade = sample ? gradeForMark(exampleMark, sample.boundaries, "GCSE") : "—";
+  const [highlightIndex, setHighlightIndex] = useState(0);
+  const highlight = HIGHLIGHTS[highlightIndex] ?? HIGHLIGHTS[0];
+  const highlightSource = seriesSource(highlight.board, highlight.year);
 
   return (
     <div>
@@ -112,141 +95,139 @@ function HomePage() {
               Real grade boundaries from the exam boards&rsquo; own documents, the grade your mock
               would have earned in every series, and a straight answer on what to aim for next.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8">
               <Link to="/gcse" className="btn btn-primary h-12 w-full px-6 text-base sm:w-auto">
                 Find a boundary
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
-                to="/predictor"
-                className="btn btn-outline h-12 w-full px-6 text-base sm:w-auto"
-              >
-                Calculate my grade
+            </div>
+            <nav
+              aria-label="More tools"
+              className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold"
+            >
+              <Link to="/predictor" className="text-[#323232] hover:text-[#265bf6]">
+                Grade calculator
               </Link>
-              <Link
-                to="/explorer"
-                className="text-sm font-semibold text-[#265bf6] underline-offset-4 hover:underline"
-              >
+              <span className="text-[#d4d4d4]" aria-hidden="true">
+                ·
+              </span>
+              <Link to="/explorer" className="text-[#323232] hover:text-[#265bf6]">
                 Compare boards
               </Link>
-            </div>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-x-6 gap-y-4 sm:flex sm:max-w-none sm:flex-wrap sm:gap-x-9">
-              {[
-                { label: "Exam boards", value: boardCount },
-                { label: "GCSE subjects", value: subjectCount },
-                { label: "Series covered", value: "2017–2026" },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <dd className="text-[22px] font-bold tracking-tight text-[#0a0a0a] tabular-nums">
-                    {stat.value}
-                  </dd>
-                  <dt className="text-xs text-[#6b6b6b]">{stat.label}</dt>
-                </div>
-              ))}
-            </dl>
+              <span className="text-[#d4d4d4]" aria-hidden="true">
+                ·
+              </span>
+              <Link to="/courses" className="text-[#323232] hover:text-[#265bf6]">
+                Past papers
+              </Link>
+            </nav>
+            <p className="mt-8 flex items-center gap-2 text-xs text-[#6b6b6b]">
+              <Check className="h-3.5 w-3.5 shrink-0 text-[#265bf6]" aria-hidden="true" />
+              {boards.length} exam boards · {subjectCount} GCSE subjects · 2017–2026 · Checked{" "}
+              {DATA_CHECKED}
+            </p>
           </div>
 
           <div className="rounded-2xl border border-[#e8e8e8] bg-white p-5 shadow-[0_2px_10px_-6px_rgba(16,24,40,0.12)] sm:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8a8a]">
-              More tools
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8a8a]">
+                Popular subjects
+              </p>
+              <label htmlFor="home-highlight" className="sr-only">
+                Choose a popular subject
+              </label>
+              <select
+                id="home-highlight"
+                value={highlightIndex}
+                onChange={(event) => setHighlightIndex(Number(event.target.value))}
+                className="max-w-[190px] rounded-full border border-[#e2e2e2] bg-white px-3 py-1.5 text-xs font-semibold text-[#323232] outline-none focus:border-[#265bf6] focus:ring-4 focus:ring-[#265bf6]/10"
+              >
+                {HIGHLIGHTS.map((item, index) => (
+                  <option key={item.board + item.subject} value={index}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#0a0a0a]">
+              {highlight.label}
+            </h2>
+            <p className="mt-1 text-sm text-[#6b6b6b]">
+              GCSE · {highlight.tier} tier · {highlight.year} · out of {highlight.maxMark}
             </p>
-            <ul className="mt-2 divide-y divide-[#f0f0f0]">
-              {SECONDARY.map((item) => (
-                <li key={item.to}>
-                  <Link
-                    to={item.to}
-                    className="group flex items-center gap-3 py-3.5 first:pt-1 last:pb-1"
-                  >
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold text-[#111111]">
-                        {item.title}
-                      </span>
-                      <span className="block text-sm text-[#6b6b6b]">{item.desc}</span>
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[#8a8a8a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#265bf6]"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
+            <p className="mt-4 rounded-xl bg-[#f5f8ff] px-3 py-2.5 text-sm text-[#323232]">
+              <strong className="tabular-nums">
+                {highlight.exampleMark}/{highlight.maxMark}
+              </strong>{" "}
+              would have been <strong>grade {highlight.exampleGrade}</strong> in {highlight.year}.
+            </p>
+            <div className="mt-4 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
+              {highlight.grades.map((item) => (
+                <div
+                  key={item.grade}
+                  className="rounded-xl border border-[#ececec] bg-[#fbfafa] p-2 text-center sm:min-w-[52px] sm:flex-1"
+                >
+                  <span className="mx-auto grid h-7 w-7 place-items-center rounded-lg bg-[#eef2fe] text-xs font-bold text-[#265bf6]">
+                    {item.grade}
+                  </span>
+                  <p className="mt-1.5 text-sm font-bold tabular-nums text-[#111111]">
+                    {item.mark}
+                  </p>
+                  <p className="text-[10px] text-[#8a8a8a]">of {highlight.maxMark}</p>
+                </div>
               ))}
-            </ul>
-            <Link
-              to="/courses"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#265bf6] hover:underline"
-            >
-              Past papers and notes
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <Link
+                to="/gcse/$board/$subject"
+                params={{
+                  board: boardSlug(highlight.board),
+                  subject: subjectSlug(highlight.subject),
+                }}
+                search={{ tier: highlight.tier, option: undefined }}
+                className="inline-flex items-center gap-1.5 font-semibold text-[#265bf6] hover:underline"
+              >
+                See every series
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+              {highlightSource ? (
+                <a
+                  href={highlightSource}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-[#6b6b6b] underline-offset-2 hover:text-[#265bf6] hover:underline"
+                >
+                  {seriesSourceLabel(highlight.board, highlight.year)} ↗
+                </a>
+              ) : null}
+            </div>
+            <p className="mt-2 text-[11px] text-[#8a8a8a]">Checked {DATA_CHECKED}</p>
           </div>
         </div>
       </section>
 
       <main className="mx-auto w-full max-w-7xl px-4 sm:px-6">
-        {sample ? (
-          <section className="card-panel relative z-10 -mt-8 grid gap-6 p-6 sm:p-8 lg:grid-cols-[290px_1fr] lg:items-center">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8a8a8a]">
-                Latest series
-              </p>
-              <h2 className="mt-2 text-2xl font-bold text-[#0a0a0a]">AQA GCSE Mathematics</h2>
-              <p className="mt-1 text-sm text-[#6b6b6b]">
-                {sample.tier} tier · {sample.latest} · out of {sample.maxMark}
-              </p>
-              <p className="mt-4 rounded-xl bg-[#f5f8ff] px-3 py-2.5 text-sm text-[#323232]">
-                <strong className="tabular-nums">
-                  {exampleMark}/{sample.maxMark}
-                </strong>{" "}
-                would have been{" "}
-                <strong>
-                  grade {exampleGrade}
-                </strong>{" "}
-                in {sample.latest}.
-              </p>
-              <Link
-                to="/gcse/$board/$subject"
-                params={{ board: boardSlug("AQA"), subject: subjectSlug("Mathematics") }}
-                search={{ tier: sample.tier, option: undefined }}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#265bf6] hover:underline"
-              >
-                See every AQA Maths series
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <p className="mt-3 text-xs text-[#8a8a8a]">
-                <a
-                  href={AQA_SOURCE}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="font-medium text-[#265bf6] hover:underline"
+        <nav aria-label="More tools" className="relative z-10 -mt-6">
+          <ul className="grid gap-1 rounded-2xl border border-[#e8e8e8] bg-white p-2 shadow-[0_10px_30px_-18px_rgba(16,24,40,0.35)] sm:grid-cols-3">
+            {SECONDARY.map((item) => (
+              <li key={item.to}>
+                <Link
+                  to={item.to}
+                  className="group flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-[#f7f8fb]"
                 >
-                  AQA source ↗
-                </a>{" "}
-                · Checked {DATA_CHECKED}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {sampleGrades.map((grade) => {
-                const mark = sample.boundaries[grade];
-                return (
-                  <div
-                    key={grade}
-                    className="rounded-xl border border-[#ececec] bg-[#fbfafa] p-3 text-center"
-                  >
-                    <span
-                      className="mx-auto grid h-8 w-8 place-items-center rounded-lg text-sm font-bold text-white"
-                      style={{ backgroundColor: GRADE_COLORS[grade] ?? "#6b7280" }}
-                    >
-                      {grade}
-                    </span>
-                    <p className="mt-2 text-[15px] font-bold tabular-nums text-[#111111]">{mark}</p>
-                    <p className="text-[11px] text-[#8a8a8a]">of {sample.maxMark}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        ) : null}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold text-[#111111]">{item.title}</span>
+                    <span className="block text-xs text-[#6b6b6b]">{item.desc}</span>
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-[#8a8a8a] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#265bf6]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <section className="pt-14 sm:pt-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -268,7 +249,7 @@ function HomePage() {
 
           <ul className="mt-7 grid gap-4 sm:grid-cols-3">
             {boards.map((board) => {
-              const range = seriesRange(board);
+              const range = boardRange(board);
               return (
                 <li key={board}>
                   <Link
@@ -304,7 +285,7 @@ function HomePage() {
             Jump straight to the boundaries students look up most.
           </p>
           <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {POPULAR.filter((item) => DATA.GCSE[item.board]?.[item.subject]).map((item) => (
+            {POPULAR.filter((item) => hasSubject(item.board, item.subject)).map((item) => (
               <li key={item.board + item.subject}>
                 <Link
                   to="/gcse/$board/$subject"

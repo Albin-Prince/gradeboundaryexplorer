@@ -3,7 +3,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 
 import { DATA, type SubjectData } from "@/lib/grade-utils";
-import { boardSlug, listBoards, listSubjects, resolveBoard, subjectSlug } from "@/lib/subjects";
+import { listBoards, listSubjects, resolveBoard } from "@/lib/catalog";
+import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const SITE = "https://gradeboundaryexplorer.com";
 

@@ -1,0 +1,142 @@
+[
+  {
+    "board": "AQA",
+    "subject": "Mathematics",
+    "label": "AQA Mathematics",
+    "tier": "Higher",
+    "year": 2026,
+    "maxMark": 240,
+    "exampleMark": 142,
+    "exampleGrade": "6",
+    "grades": [
+      {
+        "grade": "9",
+        "mark": 219
+      },
+      {
+        "grade": "8",
+        "mark": 192
+      },
+      {
+        "grade": "7",
+        "mark": 166
+      },
+      {
+        "grade": "6",
+        "mark": 131
+      },
+      {
+        "grade": "5",
+        "mark": 97
+      },
+      {
+        "grade": "4",
+        "mark": 63
+      }
+    ]
+  },
+  {
+    "board": "AQA",
+    "subject": "English Language",
+    "label": "AQA English Language",
+    "tier": "Overall",
+    "year": 2026,
+    "maxMark": 160,
+    "exampleMark": 94,
+    "exampleGrade": "6",
+    "grades": [
+      {
+        "grade": "9",
+        "mark": 122
+      },
+      {
+        "grade": "8",
+        "mark": 112
+      },
+      {
+        "grade": "7",
+        "mark": 103
+      },
+      {
+        "grade": "6",
+        "mark": 93
+      },
+      {
+        "grade": "5",
+        "mark": 84
+      },
+      {
+        "grade": "4",
+        "mark": 75
+      }
+    ]
+  },
+  {
+    "board": "Edexcel",
+    "subject": "Mathematics (Foundation) (1F 2F 3F)",
+    "label": "Edexcel Mathematics",
+    "tier": "Foundation",
+    "year": 2026,
+    "maxMark": 240,
+    "exampleMark": 142,
+    "exampleGrade": "3",
+    "grades": [
+      {
+        "grade": "5",
+        "mark": 181
+      },
+      {
+        "grade": "4",
+        "mark": 151
+      },
+      {
+        "grade": "3",
+        "mark": 110
+      },
+      {
+        "grade": "2",
+        "mark": 69
+      },
+      {
+        "grade": "1",
+        "mark": 29
+      }
+    ]
+  },
+  {
+    "board": "OCR",
+    "subject": "Computer Science (J277)",
+    "label": "OCR Computer Science",
+    "tier": "Higher",
+    "year": 2026,
+    "maxMark": 160,
+    "exampleMark": 94,
+    "exampleGrade": "5",
+    "grades": [
+      {
+        "grade": "9",
+        "mark": 141
+      },
+      {
+        "grade": "8",
+        "mark": 132
+      },
+      {
+        "grade": "7",
+        "mark": 124
+      },
+      {
+        "grade": "6",
+        "mark": 108
+      },
+      {
+        "grade": "5",
+        "mark": 92
+      },
+      {
+        "grade": "4",
+        "mark": 77
+      }
+    ]
+  }
+]
