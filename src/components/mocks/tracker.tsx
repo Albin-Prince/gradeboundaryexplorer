@@ -175,7 +175,7 @@ export function AddMockForm({
   mockCount: number;
   embedded?: boolean;
 }) {
-  const [pinIdx, setPinIdx] = useState(0);
+  const [pinId, setPinId] = useState(pinned[0]?.id ?? "");
   const [label, setLabel] = useState("");
   const [color, setColor] = useState(COLOR_PALETTE[0]);
   const [date, setDate] = useState(today());
@@ -187,13 +187,14 @@ export function AddMockForm({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  const pin = pinned[pinIdx];
+  const pin = pinned.find((item) => item.id === pinId) ?? pinned[0];
+  const pinIdx = pin ? pinned.findIndex((item) => item.id === pin.id) : 0;
   const subjData = pin ? DATA[pin.qual]?.[pin.board]?.[pin.subject] : null;
   const maxMark = pin && subjData ? (subjData.max_mark[pin.tier] ?? 0) : 0;
 
   useEffect(() => {
-    if (pinIdx >= pinned.length) setPinIdx(0);
-  }, [pinIdx, pinned.length]);
+    if (!pinned.some((item) => item.id === pinId)) setPinId(pinned[0]?.id ?? "");
+  }, [pinId, pinned]);
 
   useEffect(() => {
     setLabel(defaultMockLabel("full", mockCount + 1));
@@ -353,8 +354,8 @@ export function AddMockForm({
             Subject
           </label>
           <select
-            value={pinIdx}
-            onChange={(e) => setPinIdx(Number(e.target.value))}
+            value={pin?.id ?? ""}
+            onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
             {pinned.map((p, i) => (
@@ -546,7 +547,7 @@ export function AddTestForm({
   testCount: number;
   embedded?: boolean;
 }) {
-  const [pinIdx, setPinIdx] = useState(0);
+  const [pinId, setPinId] = useState(pinned[0]?.id ?? "");
   const [name, setName] = useState("");
   const [topic, setTopic] = useState("");
   const [date, setDate] = useState(today());
@@ -556,11 +557,12 @@ export function AddTestForm({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
 
-  const pin = pinned[pinIdx];
+  const pin = pinned.find((item) => item.id === pinId) ?? pinned[0];
+  const pinIdx = pin ? pinned.findIndex((item) => item.id === pin.id) : 0;
 
   useEffect(() => {
-    if (pinIdx >= pinned.length) setPinIdx(0);
-  }, [pinIdx, pinned.length]);
+    if (!pinned.some((item) => item.id === pinId)) setPinId(pinned[0]?.id ?? "");
+  }, [pinId, pinned]);
 
   useEffect(() => {
     setName("Test " + (testCount + 1));
@@ -653,8 +655,8 @@ export function AddTestForm({
             Subject
           </label>
           <select
-            value={pinIdx}
-            onChange={(e) => setPinIdx(Number(e.target.value))}
+            value={pin?.id ?? ""}
+            onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
             {pinned.map((p, i) => (
