@@ -6,6 +6,7 @@ import HIGHLIGHTS_RAW from "@/data/home-highlights.json";
 import { boardRange, hasSubject, listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
+import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,7 +85,7 @@ function HomePage() {
           <div>
             <span className="eyebrow">
               <Check className="h-3.5 w-3.5 text-[#265bf6]" aria-hidden="true" />
-              Official board data · 2017–2026
+              Official board data · {GCSE_YEAR_RANGE}
             </span>
             <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.04] tracking-[-0.04em] text-[#0a0a0a] sm:text-5xl lg:text-[3.5rem]">
               Know the mark.
@@ -123,7 +124,7 @@ function HomePage() {
             </nav>
             <p className="mt-8 flex items-center gap-2 text-xs text-[#6b6b6b]">
               <Check className="h-3.5 w-3.5 shrink-0 text-[#265bf6]" aria-hidden="true" />
-              {boards.length} exam boards · {subjectCount} GCSE subjects · 2017–2026 · Checked{" "}
+              {boards.length} exam boards · {subjectCount} GCSE subjects · {GCSE_YEAR_RANGE} · Checked{" "}
               {DATA_CHECKED}
             </p>
           </div>

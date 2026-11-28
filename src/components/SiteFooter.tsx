@@ -12,6 +12,7 @@ const TOOLS = [
   { label: "Compare boundaries", to: "/explorer" },
   { label: "Grade calculator", to: "/predictor" },
   { label: "Past papers & notes", to: "/courses" },
+  { label: "A-Level past papers", to: "/courses/a-level" },
   { label: "My progress", to: "/mocks" },
 ];
 
@@ -43,8 +44,8 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5f5f5f]">
-            Every GCSE grade boundary from AQA, Edexcel and OCR, with a mark-to-grade calculator and
-            mock tracking. Built for students, free to use.
+            GCSE grade boundaries from AQA, Edexcel and OCR, A-Level past papers, a mark-to-grade
+            calculator and mock tracking. Built for students, free to use.
           </p>
           <p className="mt-4 text-xs text-[#8a8a8a]">
             Independent study tool. Not endorsed by any exam board.

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import DOMPurify from "dompurify";
 import { ChevronDown, ChevronRight, Circle, CheckCircle2 } from "lucide-react";
 import { fetchGDocContent } from "@/lib/gdoc-client";
 
@@ -28,21 +29,23 @@ function buildTree(nodes: Node[]) {
   return roots;
 }
 
-// Lightweight HTML sanitiser for user/admin-supplied note content rendered
-// with dangerouslySetInnerHTML. Strips script/style, event-handler attributes,
-// javascript: URLs, and dangerous tags (iframe/object/embed/form).
+// Note content is admin-supplied HTML rendered with dangerouslySetInnerHTML,
+// so it goes through a real parser-based sanitiser rather than regexes (which
+// can be bypassed with entity encoding or malformed markup).
+const PURIFY_CONFIG = {
+  USE_PROFILES: { html: true },
+  FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form", "input", "button"],
+  FORBID_ATTR: ["srcdoc"],
+  ALLOW_DATA_ATTR: false,
+};
+
 function sanitizeHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/\s+on\w+="[^"]*"/gi, "")
-    .replace(/\s+on\w+='[^']*'/gi, "")
-    .replace(/\s+on\w+=[^\s>]+/gi, "")
-    .replace(/javascript:/gi, "javascript:blocked:")
-    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
-    .replace(/<object[\s\S]*?<\/object>/gi, "")
-    .replace(/<embed[\s\S]*?>/gi, "")
-    .replace(/<form[\s\S]*?<\/form>/gi, "");
+  if (typeof window === "undefined") {
+    // There is no DOM to parse against during SSR; render plain text rather
+    // than trusting the source string.
+    return html.replace(/<[^>]*>/g, " ");
+  }
+  return DOMPurify.sanitize(html, PURIFY_CONFIG);
 }
 
 export function NotesView({ nodes: initialNodes }: { nodes: Node[] }) {

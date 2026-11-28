@@ -17,6 +17,7 @@ import {
 import { subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
+import { SITE_URL } from "@/lib/site";
 
 /** How many routes the picker lists before the "all routes" group. */
 const COMMON_ROUTES = 10;
@@ -48,7 +49,7 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
     const name = subjectLabel(board, subject);
     const title = `${board} GCSE ${name} grade boundaries | Grade Explorer`;
     const description = `${board} GCSE ${name} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`;
-    const url = `https://gradeboundaryexplorer.com/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+    const url = `${SITE_URL}/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
     return {
       meta: [
         { title },

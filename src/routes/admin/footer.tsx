@@ -17,7 +17,7 @@ interface Page {
   text: string;
   slug?: string;
   placement?: "sidebar" | "footer";
-  footer_column?: string | null;
+  footer_column?: "Resources" | "Dashboard" | "Company" | "Subjects" | null;
   sort_order?: number;
 }
 
@@ -226,7 +226,16 @@ function FooterEditor() {
                 <span className="text-sm font-medium">Footer column</span>
                 <select
                   value={editing.footer_column ?? "Resources"}
-                  onChange={(e) => setEditing({ ...editing, footer_column: e.target.value })}
+                  onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  footer_column: e.target.value as
+                    | "Resources"
+                    | "Dashboard"
+                    | "Company"
+                    | "Subjects",
+                })
+              }
                   className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
                 >
                   {FOOTER_COLUMNS.map((column) => (

@@ -8,13 +8,39 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { SITE_URL } from "../site.config.js";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 const REVIEWED = "26 November 2026";
 const OG_IMAGE = SITE + "/og-default.png";
 
 const root = process.cwd();
 const GCSE = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse.json"), "utf8")).GCSE;
+const GCSE_META = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse-meta.json"), "utf8"));
+const ALEVEL_RAW = JSON.parse(fs.readFileSync(path.join(root, "src/data/a-level.json"), "utf8"));
+const GCSE_YEARS = [...GCSE_META.years].sort((a, b) => a - b);
+const GCSE_FIRST_YEAR = GCSE_YEARS[0];
+const GCSE_LATEST_YEAR = GCSE_YEARS[GCSE_YEARS.length - 1];
+const GCSE_RANGE = `${GCSE_FIRST_YEAR}–${GCSE_LATEST_YEAR}`;
+
+function newestYear(dataset) {
+  let latest = 0;
+  for (const boards of Object.values(dataset)) {
+    for (const subjects of Object.values(boards)) {
+      for (const subject of Object.values(subjects)) {
+        for (const years of Object.values(subject.years ?? {})) {
+          for (const year of Object.keys(years)) {
+            const value = Number(year);
+            if (Number.isFinite(value) && value > latest) latest = value;
+          }
+        }
+      }
+    }
+  }
+  return latest;
+}
+
+const PREDICTION_YEAR = Math.max(newestYear(GCSE), newestYear(ALEVEL_RAW)) + 1;
 const PAPER_COUNTS = JSON.parse(
   fs.readFileSync(path.join(root, "src/data/paper-counts.json"), "utf8"),
 );
@@ -226,11 +252,11 @@ function sourceNote(board, subject, latestYear) {
 
 function header() {
   return (
-    '<div class="static-strip"><span><strong>June 2026 boundaries are in.</strong> Check your subject →</span></div>' +
+    '<div class="static-strip"><span><strong>June ' + GCSE_LATEST_YEAR + ' boundaries are in.</strong> Check your subject →</span></div>' +
     '<header class="static-header"><div class="static-header-inner">' +
     '<a class="static-brand" href="/"><span class="static-mark">G</span>Grade Explorer</a>' +
     '<nav class="static-nav" aria-label="Main">' +
-    '<a href="/gcse">Grade boundaries</a><a href="/explorer">Compare</a><a href="/predictor">Grade calculator</a><a href="/courses">Past papers</a>' +
+    '<a href="/gcse">Grade boundaries</a><a href="/courses/a-level">A-Level</a><a href="/explorer">Compare</a><a href="/predictor">Grade calculator</a><a href="/courses">Past papers</a>' +
     "</nav></div></header>"
   );
 }
@@ -238,7 +264,7 @@ function header() {
 function footer() {
   return (
     '<footer class="static-footer"><div class="static-wrap"><span>Grade Explorer · independent GCSE grade-boundary reference.</span>' +
-    '<span><a href="/gcse">Boundaries</a> · <a href="/predictor">Calculator</a> · <a href="/courses">Past papers</a></span></div></footer>'
+    '<span><a href="/gcse">Boundaries</a> · <a href="/courses/a-level">A-Level</a> · <a href="/predictor">Calculator</a> · <a href="/courses">Past papers</a></span></div></footer>'
   );
 }
 
@@ -341,10 +367,10 @@ function homePage() {
       },
     },
     body: pageHtml({
-      eyebrow: "Official board data · 2017–2026",
+      eyebrow: "Official board data · " + GCSE_RANGE,
       h1: "Know the mark. Know the grade.",
       lede: "Real grade boundaries from AQA, Edexcel and OCR, the grade a mock mark would have earned in every published series, and a straight answer on what to aim for next.",
-      badges: [BOARDS.length + " exam boards", subjectCount + " GCSE subjects", "2017–2026 series"],
+      badges: [BOARDS.length + " exam boards", subjectCount + " GCSE subjects", GCSE_RANGE + " series"],
       main:
         '<div class="static-grid"><section class="static-card"><p class="static-eyebrow">Popular subjects</p>' +
         '<h2>AQA GCSE Mathematics</h2><p class="static-muted">Higher tier · ' +
@@ -359,7 +385,8 @@ function homePage() {
         '<aside class="static-card"><h2>More tools</h2>' +
         '<ul class="static-list"><li><a href="/explorer">Compare boundaries</a></li>' +
         '<li><a href="/predictor">Grade calculator</a></li>' +
-        '<li><a href="/courses">Past papers and notes</a></li></ul>' +
+        '<li><a href="/courses">Past papers and notes</a></li>' +
+        '<li><a href="/courses/a-level">A-Level past papers</a></li></ul>' +
         '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p></aside>' +
         "</div>" +
         '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">Every subject each board publishes, with the boundaries for every series.</p>' +
@@ -390,8 +417,8 @@ function gcsePage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "GCSE" }],
       eyebrow: "GCSE",
       h1: "GCSE grade boundaries",
-      lede: "Every published June series from 2017 to 2026, taken from the boards’ own grade-boundary documents. Pick a board to see its subjects.",
-      badges: [BOARDS.length + " exam boards", totalSubjects + " subjects", "2017–2026 series"],
+      lede: "Every published June series from " + GCSE_FIRST_YEAR + " to " + GCSE_LATEST_YEAR + ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects.",
+      badges: [BOARDS.length + " exam boards", totalSubjects + " subjects", GCSE_RANGE + " series"],
       main: boardCards(),
     }),
   };
@@ -650,7 +677,7 @@ function explorerPage() {
       eyebrow: "Compare",
       h1: "Compare grade boundaries",
       lede: "AQA, Edexcel and OCR — every subject, every tier and every published June series, side by side.",
-      badges: ["3 exam boards", "2017–2026 series"],
+      badges: ["3 exam boards", GCSE_RANGE + " series"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>Example: GCSE Mathematics</h2><p class="static-muted">The same qualification can need a different mark from one board to the next. Pick any subject in the interactive explorer for the full table.</p>' +
         '<div class="static-scroll"><table class="static-table"><thead><tr><th>Board</th><th>Series</th>' +
@@ -694,7 +721,7 @@ function predictorPage() {
   return {
     title: "Grade calculator — Grade Explorer",
     description:
-      "Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a 2027 projection.",
+      "Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a " + PREDICTION_YEAR + " projection.",
     canonical: SITE + "/predictor",
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -1170,7 +1197,7 @@ function mocksPage() {
       lede: "Track full mocks, single papers and class tests by subject. See the grade your latest mock would have earned, then check what you need next.",
       badges: ["Sample data", "Free account to save"],
       main:
-        '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · 2026 series · out of ' +
+        '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · ' + GCSE_LATEST_YEAR + ' series · out of ' +
         esc(latest?.maxMark ?? 240) +
         "</p>" +
         '<div class="static-scroll"><table class="static-table"><thead><tr><th>Mock</th><th>Mark</th><th>Grade</th></tr></thead><tbody>' +

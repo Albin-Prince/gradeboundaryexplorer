@@ -3,6 +3,8 @@ import { ArrowRight } from "lucide-react";
 
 import { DATA } from "@/lib/grade-utils";
 import { boardSlug, listBoards, listSubjects } from "@/lib/subjects";
+import { SITE_URL } from "@/lib/site";
+import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 
 const TITLE = "GCSE grade boundaries by board and subject | Grade Explorer";
 const DESCRIPTION =
@@ -16,9 +18,9 @@ export const Route = createFileRoute("/gcse/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gradeboundaryexplorer.com/gcse" },
+      { property: "og:url", content: `${SITE_URL}/gcse` },
     ],
-    links: [{ rel: "canonical", href: "https://gradeboundaryexplorer.com/gcse" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/gcse` }],
   }),
   component: GcseBoardsPage,
 });
@@ -56,13 +58,13 @@ function GcseBoardsPage() {
             GCSE grade boundaries
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Every published June series from 2017 to 2026, taken from the boards' own grade-boundary
-            documents. Pick a board to see its subjects.
+            Every published June series from {GCSE_YEAR_RANGE}, taken from the boards' own
+            grade-boundary documents. Pick a board to see its subjects.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <span className="chip">{boards.length} exam boards</span>
             <span className="chip">{totalSubjects} subjects</span>
-            <span className="chip">2017–2026 series</span>
+            <span className="chip">{GCSE_YEAR_RANGE} series</span>
           </div>
         </div>
       </section>

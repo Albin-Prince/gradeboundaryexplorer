@@ -1,6 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireActiveAccount, requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+
+// Bound the shape as well as each value: a record is user-controlled and must
+// not be able to grow without limit before it reaches Postgres.
+function marksRecord(value: z.ZodNumber) {
+  return z
+    .record(z.string().min(1).max(80), value)
+    .refine((record) => Object.keys(record).length <= 40, {
+      message: "Too many mark entries",
+    });
+}
 
 export const listPinned = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -18,7 +28,7 @@ export const listPinned = createServerFn({ method: "GET" })
   });
 
 export const addPinned = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireActiveAccount])
   .validator(
     z.object({
       qual: z.string().min(1).max(50),
@@ -42,7 +52,7 @@ export const addPinned = createServerFn({ method: "POST" })
   });
 
 export const removePinned = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireActiveAccount])
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     const { supabase } = context;
@@ -70,7 +80,7 @@ export const listMocks = createServerFn({ method: "GET" })
   });
 
 export const addMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireActiveAccount])
   .validator(
     z.object({
       qual: z.string().min(1).max(50),
@@ -80,8 +90,8 @@ export const addMock = createServerFn({ method: "POST" })
       mock_label: z.string().min(1).max(50),
       mock_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
       mock_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      marks: z.record(z.string(), z.number().min(0).max(1000)),
-      max_marks: z.record(z.string(), z.number().min(1).max(1000)),
+      marks: marksRecord(z.number().min(0).max(1000)),
+      max_marks: marksRecord(z.number().min(1).max(1000)),
       notes: z.string().max(500).optional(),
     }),
   )
@@ -100,15 +110,15 @@ export const addMock = createServerFn({ method: "POST" })
   });
 
 export const updateMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireActiveAccount])
   .validator(
     z.object({
       id: z.string().uuid(),
       mock_label: z.string().min(1).max(50),
       mock_color: z.string().regex(/^#[0-9a-fA-F]{6}$/),
       mock_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      marks: z.record(z.string(), z.number().min(0).max(1000)),
-      max_marks: z.record(z.string(), z.number().min(1).max(1000)),
+      marks: marksRecord(z.number().min(0).max(1000)),
+      max_marks: marksRecord(z.number().min(1).max(1000)),
       notes: z.string().max(500).optional(),
     }),
   )
@@ -130,7 +140,7 @@ export const updateMock = createServerFn({ method: "POST" })
   });
 
 export const deleteMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireActiveAccount])
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;

@@ -2,14 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { GraduationCap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-
-const safeNext = (value: unknown): string | undefined => {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) {
-    return undefined;
-  }
-  if (value === "/auth" || value.startsWith("/auth?")) return undefined;
-  return value;
-};
+import { safeNext } from "@/lib/auth-next";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: "Sign in — Grade Explorer" }] }),

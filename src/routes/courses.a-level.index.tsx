@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ALevelHub } from "@/components/alevel/ALevelHub";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 
 export const Route = createFileRoute("/courses/a-level/")({
   head: () => {

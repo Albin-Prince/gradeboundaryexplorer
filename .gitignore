@@ -26,6 +26,9 @@ Thumbs.db
 # Wrangler / deploy output
 .wrangler/
 
+# Supabase CLI scratch state
+supabase/.temp/
+
 
 # IDE
 .vscode/*

@@ -11,6 +11,7 @@ import {
 import GCSE_META from "@/data/gcse-meta.json";
 import { subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
+import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 
 const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
 
@@ -36,14 +37,23 @@ export const Route = createFileRoute("/explorer")({
       },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { qual?: string } => ({
+    qual: typeof search.qual === "string" ? search.qual : undefined,
+  }),
   component: ExplorerPage,
 });
 
 function ExplorerPage() {
-  const [qual, setQual] = useState("GCSE");
-  const [board, setBoard] = useState("AQA");
-  const [subject, setSubject] = useState("Mathematics");
-  const [tier, setTier] = useState("Higher");
+  const { qual: qualParam } = Route.useSearch();
+  const initialQual = qualParam && DATA[qualParam] ? qualParam : "GCSE";
+  const initialSubject = DATA[initialQual]?.AQA?.Mathematics ? "Mathematics" : "";
+  const initialTier = initialSubject
+    ? (DATA[initialQual]?.AQA?.[initialSubject]?.tiers[0] ?? "")
+    : "";
+  const [qual, setQual] = useState(initialQual);
+  const [board, setBoard] = useState(initialQual ? "AQA" : "");
+  const [subject, setSubject] = useState(initialSubject);
+  const [tier, setTier] = useState(initialTier);
   const [showPct, setShowPct] = useState(false);
   const [isExample, setIsExample] = useState(true);
 
@@ -222,11 +232,12 @@ function ExplorerPage() {
               Select options above to begin
             </h2>
             <p className="mt-2">
-              GCSE covers every published June series from 2017 to 2026 (2020 and 2021 were
+              GCSE covers every published June series from {GCSE_YEAR_RANGE} (2020 and 2021 were
               cancelled), with AQA, Edexcel and OCR all included.
             </p>
             <p className="mt-1">
-              Combined Science is listed as a single 9–1 ladder from the board’s double-award table.
+              Combined Science is not included yet: it is a double award with paired grades, so it
+              needs a different table from the single-grade subjects shown here.
             </p>
             <p className="mt-4">
               <Link to="/gcse" className="font-medium text-foreground underline underline-offset-2">

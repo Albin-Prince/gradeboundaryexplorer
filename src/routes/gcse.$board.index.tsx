@@ -5,8 +5,9 @@ import { ArrowRight, Search } from "lucide-react";
 import { DATA, type SubjectData } from "@/lib/grade-utils";
 import { listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 
 export const Route = createFileRoute("/gcse/$board/")({
   loader: ({ params }) => {

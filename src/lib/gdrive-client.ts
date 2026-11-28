@@ -17,7 +17,9 @@ function getJwtAuth() {
 }
 
 export function getGDriveClient() {
-  return drive({ version: "v3", auth: getJwtAuth() });
+  // @googleapis/drive and google-auth-library can resolve two nominal copies of
+  // the same JWT type; the runtime client accepts this instance.
+  return drive({ version: "v3", auth: getJwtAuth() as any });
 }
 
 /** Returns a short-lived Bearer token for direct Drive REST calls. */

@@ -1,10 +1,14 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { checkSuspended } from "@/lib/admin-users.functions";
+import { getTermsStatus } from "@/lib/terms.functions";
+import { rememberTermsNext, TERMS_KEY, TERMS_VERSION } from "@/lib/terms";
+
+let verifiedTermsFor: string | null = null;
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     let user;
 
     // 1. Authenticate user session safely
@@ -48,10 +52,27 @@ export const Route = createFileRoute("/_authenticated")({
       console.error("[auth] error checking suspension status", e);
     }
 
-    // 3. Force T&C acceptance (check browser localStorage)
-    const TERMS_KEY = "gradeexplorer_terms_accepted";
-    const accepted = typeof window !== "undefined" && localStorage.getItem(TERMS_KEY);
+    // 3. Force T&C acceptance. A module-level memo avoids a server round-trip
+    // on every child navigation, but only after the database has confirmed the
+    // acceptance for this exact user and terms version. Local storage is a
+    // convenience cache, never the authority for a signed-in account.
+    let accepted = verifiedTermsFor === `${user.id}:${TERMS_VERSION}`;
     if (!accepted) {
+      try {
+        const status = await getTermsStatus();
+        accepted = status.accepted;
+        if (accepted) {
+          verifiedTermsFor = `${user.id}:${TERMS_VERSION}`;
+          localStorage.setItem(TERMS_KEY, TERMS_VERSION);
+        }
+      } catch (e) {
+        console.error("[auth] could not check terms acceptance", e);
+      }
+    }
+    if (!accepted) {
+      if (typeof window !== "undefined") {
+        rememberTermsNext(`${location.pathname}${location.searchStr}${location.hash}`);
+      }
       throw redirect({ to: "/p/$slug", params: { slug: "terms-and-privacy" } });
     }
 

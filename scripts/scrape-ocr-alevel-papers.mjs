@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const OUT = path.join(process.cwd(), "scripts", ".cache", "ocr-alevel-raw.json");
-const UA = "GradeExplorer/1.0 (+https://gradeboundaryexplorer.com)";
+const UA = "GradeExplorer/1.0 (+https://gradeboundaryexplorer.pages.dev)";
 const BASE = "https://www.ocr.org.uk";
 
 const MONTHS = {

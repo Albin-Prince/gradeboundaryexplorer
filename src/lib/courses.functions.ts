@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabase } from "@/integrations/supabase/client";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { assertAdmin } from "./is-admin.functions";
 import { extractGoogleDocId, cleanGoogleDocHtml } from "./gdoc-utils";
 
 const ERR = "Operation failed. Please try again.";
@@ -15,12 +16,6 @@ function resolveFileId(input: string): string {
 
 function slugify(s: string) {
   return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "item";
-}
-
-async function assertAdmin(supabaseClient: any, userId: string) {
-  const { data, error } = await supabaseClient.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
-  if (error) throw new Error(ERR);
-  if (!data) throw new Error("Unauthorized");
 }
 
 // Public pages must not perform one Storage signing request per paper button.
@@ -127,7 +122,9 @@ const titleStr = z.string().min(1).max(300);
 
 async function adminUpsert(context: any, table: string, row: any) {
   await assertAdmin(context.supabase, context.userId);
-  const { data: saved, error } = await supabaseAdmin.from(table).upsert(row).select().single();
+  // The table name is chosen by the four typed callers below, never by input.
+  const client = supabaseAdmin as any;
+  const { data: saved, error } = await client.from(table).upsert(row).select().single();
   if (error) throw new Error(ERR);
   return saved;
 }

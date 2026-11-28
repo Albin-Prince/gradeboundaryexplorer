@@ -6,7 +6,7 @@ import path from "node:path";
 
 const OUT = path.join(process.cwd(), "scripts", ".cache", "aqa-alevel-raw.json");
 const SITEMAP = "https://www.aqa.org.uk/sitemap.xml";
-const UA = "GradeExplorer/1.0 (+https://gradeboundaryexplorer.com)";
+const UA = "GradeExplorer/1.0 (+https://gradeboundaryexplorer.pages.dev)";
 
 async function get(url) {
   const res = await fetch(url, { headers: { "user-agent": UA } });

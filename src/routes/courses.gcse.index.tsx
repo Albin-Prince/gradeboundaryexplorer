@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { QualificationHub } from "@/components/courses/QualificationHub";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 
 export const Route = createFileRoute("/courses/gcse/")({
   head: () => {

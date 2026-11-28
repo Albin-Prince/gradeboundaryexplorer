@@ -70,6 +70,7 @@ export type Database = {
           created_by: string | null;
           exam_board: string;
           id: string;
+          qualification: string | null;
           slug: string;
           sort_order: number;
           title: string;
@@ -80,6 +81,7 @@ export type Database = {
           created_by?: string | null;
           exam_board?: string;
           id?: string;
+          qualification?: string | null;
           slug: string;
           sort_order?: number;
           title: string;
@@ -90,6 +92,7 @@ export type Database = {
           created_by?: string | null;
           exam_board?: string;
           id?: string;
+          qualification?: string | null;
           slug?: string;
           sort_order?: number;
           title?: string;
@@ -471,6 +474,8 @@ export type Database = {
           email: string | null;
           id: string;
           suspended_until: string | null;
+          terms_accepted_at: string | null;
+          terms_version: string | null;
         };
         Insert: {
           created_at?: string;
@@ -478,6 +483,8 @@ export type Database = {
           email?: string | null;
           id: string;
           suspended_until?: string | null;
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
         };
         Update: {
           created_at?: string;
@@ -485,6 +492,8 @@ export type Database = {
           email?: string | null;
           id?: string;
           suspended_until?: string | null;
+          terms_accepted_at?: string | null;
+          terms_version?: string | null;
         };
         Relationships: [];
       };

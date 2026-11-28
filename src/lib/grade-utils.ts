@@ -33,7 +33,26 @@ export const DATA: Dataset = {
 
 export const GCSE_GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 export const A_GRADES = ["A*", "A", "B", "C", "D", "E"];
-export const PREDICTION_YEAR = 2027;
+
+function latestPublishedYear(dataset: Dataset): number {
+  let latest = 0;
+  for (const boards of Object.values(dataset)) {
+    for (const subjects of Object.values(boards)) {
+      for (const subject of Object.values(subjects)) {
+        for (const years of Object.values(subject.years)) {
+          for (const year of Object.keys(years)) {
+            const value = Number(year);
+            if (Number.isFinite(value) && value > latest) latest = value;
+          }
+        }
+      }
+    }
+  }
+  return latest;
+}
+
+/** The next series after the newest one actually published in the data. */
+export const PREDICTION_YEAR = latestPublishedYear(DATA) + 1;
 export const MIN_PREDICTION_YEARS = 3;
 
 export const GRADE_COLORS: Record<string, string> = {

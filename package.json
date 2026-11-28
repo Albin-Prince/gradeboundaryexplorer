@@ -15,6 +15,9 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "format": "prettier --write .",
     "data:build": "node scripts/import-boundaries.mjs && node scripts/import-a-level.mjs && node scripts/build-catalog.mjs",
     "data:verify": "node scripts/audit-grade-boundaries.mjs",
@@ -69,6 +72,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
+    "dompurify": "^3.5.0",
     "embla-carousel-react": "^8.6.0",
     "google-auth-library": "^10.7.0",
     "input-otp": "^1.4.2",
@@ -106,6 +110,7 @@
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^7.3.1",
+    "vitest": "^5.1.2",
     "wrangler": "^4.168.0"
   }
 }

@@ -3,12 +3,14 @@ import { Link, useRouterState } from '@tanstack/react-router';
 import { ChevronDown, GraduationCap, Menu, Search, Sparkles, X } from 'lucide-react';
 
 import { useSession } from '@/hooks/useSession';
+import { GCSE_LATEST_YEAR } from '@/lib/gcse-years';
 import { SubjectSearch, SubjectSearchPanel } from './SubjectSearch';
 import { UserMenu } from './UserMenu';
 
 const PRIMARY = [
   { label: 'Grade boundaries', to: '/gcse' },
-  { label: 'Past papers', to: '/courses' },
+  { label: 'Past papers', to: '/courses', exact: true },
+  { label: 'A-Level', to: '/courses/a-level' },
 ];
 
 const TOOLS = [
@@ -52,7 +54,8 @@ export function SiteHeader() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, toolsOpen]);
 
-  const isActive = (to: string) => pathname === to || pathname.startsWith(to + '/');
+  const isActive = (to: string, exact = false) =>
+    exact ? pathname === to : pathname === to || pathname.startsWith(to + '/');
   const toolActive = TOOLS.some((item) => isActive(item.to));
 
   return (
@@ -62,11 +65,13 @@ export function SiteHeader() {
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#c9f24d]" aria-hidden="true" />
           <p className="truncate">
             <span className="sm:hidden">
-              <span className="font-semibold text-[#c9f24d]">June 2026 is in.</span> Check your
-              boundary.
+              <span className="font-semibold text-[#c9f24d]">June {GCSE_LATEST_YEAR} is in.</span>{' '}
+              Check your boundary.
             </span>
             <span className="hidden sm:inline">
-              <span className="font-semibold text-[#c9f24d]">June 2026 GCSE boundaries are in.</span>{' '}
+              <span className="font-semibold text-[#c9f24d]">
+                June {GCSE_LATEST_YEAR} GCSE boundaries are in.
+              </span>{' '}
               Check what you needed for each grade.
             </span>
           </p>
@@ -96,7 +101,7 @@ export function SiteHeader() {
 
           <nav aria-label="Main" className="ml-3 hidden items-center gap-0.5 lg:flex">
             {PRIMARY.map((item) => {
-              const active = isActive(item.to);
+              const active = isActive(item.to, item.exact);
               return (
                 <Link
                   key={item.to}
@@ -160,7 +165,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               className="grid h-10 w-10 place-items-center rounded-full text-[#323232] transition-colors hover:bg-[#f5f5f5] xl:hidden"
-              aria-label="Search a subject"
+              aria-label="Search GCSE or A-Level subjects"
             >
               <Search className="h-[18px] w-[18px]" />
             </button>
@@ -190,10 +195,10 @@ export function SiteHeader() {
                 className="mb-2 flex w-full items-center gap-2 rounded-xl border border-[#ececec] px-3 py-3 text-left text-[15px] font-medium text-[#323232]"
               >
                 <Search className="h-4 w-4 text-[#6b6b6b]" />
-                Search a subject
+                Search GCSE or A-Level
               </button>
               {PRIMARY.map((item) => {
-                const active = isActive(item.to);
+                const active = isActive(item.to, item.exact);
                 return (
                   <Link
                     key={item.to}

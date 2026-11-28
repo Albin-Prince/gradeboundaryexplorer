@@ -7,6 +7,9 @@ CREATE TABLE public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT,
   display_name TEXT,
+  suspended_until TIMESTAMPTZ,
+  terms_accepted_at TIMESTAMPTZ,
+  terms_version TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
@@ -15,6 +18,18 @@ ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "profiles self read" ON public.profiles FOR SELECT TO authenticated USING (auth.uid() = id);
 CREATE POLICY "profiles self update" ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id);
 CREATE POLICY "profiles self insert" ON public.profiles FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+
+CREATE OR REPLACE FUNCTION public.is_suspended(user_id UUID)
+RETURNS BOOLEAN
+LANGUAGE SQL STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE id = user_id
+      AND suspended_until IS NOT NULL
+      AND suspended_until > now()
+  );
+$$;
 
 -- User roles
 CREATE TABLE public.user_roles (
@@ -94,7 +109,8 @@ CREATE TABLE public.pinned_subjects (
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.pinned_subjects TO authenticated;
 GRANT ALL ON public.pinned_subjects TO service_role;
 ALTER TABLE public.pinned_subjects ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "pinned self" ON public.pinned_subjects FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE POLICY "pinned self read" ON public.pinned_subjects FOR SELECT TO authenticated USING (user_id = auth.uid());
+CREATE POLICY "pinned self" ON public.pinned_subjects FOR ALL TO authenticated USING (user_id = auth.uid() AND NOT public.is_suspended(auth.uid())) WITH CHECK (user_id = auth.uid() AND NOT public.is_suspended(auth.uid()));
 
 -- Mock scores
 CREATE TABLE public.mock_scores (
@@ -115,7 +131,8 @@ CREATE TABLE public.mock_scores (
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.mock_scores TO authenticated;
 GRANT ALL ON public.mock_scores TO service_role;
 ALTER TABLE public.mock_scores ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "mocks self" ON public.mock_scores FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE POLICY "mocks self read" ON public.mock_scores FOR SELECT TO authenticated USING (user_id = auth.uid());
+CREATE POLICY "mocks self" ON public.mock_scores FOR ALL TO authenticated USING (user_id = auth.uid() AND NOT public.is_suspended(auth.uid())) WITH CHECK (user_id = auth.uid() AND NOT public.is_suspended(auth.uid()));
 
 REVOKE EXECUTE ON FUNCTION public.has_role(UUID, public.app_role) FROM anon, authenticated, public;
 REVOKE EXECUTE ON FUNCTION public.handle_new_user() FROM anon, authenticated, public;
@@ -367,9 +384,16 @@ CREATE TRIGGER notes_updated_at BEFORE UPDATE ON public.note_nodes FOR EACH ROW 
 -- Add suspended_until column to profiles
 -- NULL = not suspended, future date = suspended until, past date = auto-reactivated
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS suspended_until TIMESTAMPTZ;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS terms_accepted_at TIMESTAMPTZ;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS terms_version TEXT;
 
 GRANT SELECT(suspended_until) ON public.profiles TO authenticated;
 GRANT UPDATE(suspended_until) ON public.profiles TO service_role;
+
+-- Users may edit only their display name; a table-level UPDATE grant would let
+-- them clear their own suspension.
+REVOKE UPDATE ON public.profiles FROM authenticated;
+GRANT UPDATE (display_name) ON public.profiles TO authenticated;
 
 -- Function to check if a user is currently suspended (for use in RLS if needed)
 CREATE OR REPLACE FUNCTION public.is_suspended(user_id UUID)

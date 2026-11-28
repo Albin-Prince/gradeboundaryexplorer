@@ -2,8 +2,9 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { ALevelSubjectPage } from "@/components/alevel/ALevelSubjectPage";
 import { aLevelBoard, aLevelSubject } from "@/lib/a-level-papers";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 
 export const Route = createFileRoute("/courses/a-level/$board/$subject")({
   loader: ({ params }) => {

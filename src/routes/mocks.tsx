@@ -6,6 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { DATA, GRADE_COLORS, gradeForMark } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
 import { useSession } from "@/hooks/useSession";
+import { checkSuspended } from "@/lib/admin-users.functions";
 import {
   listPinned,
   addPinned,
@@ -47,6 +48,41 @@ function MocksPage() {
   // sample dashboard here is what used to flash for returning users.
   if (session === undefined) return <MocksSkeleton />;
   if (!session) return <SignedOutMocks />;
+  return <SignedInMocks />;
+}
+
+function SignedInMocks() {
+  const check = useServerFn(checkSuspended);
+  const status = useQuery({
+    queryKey: ["suspension"],
+    queryFn: () => check(),
+    retry: false,
+    staleTime: 30_000,
+  });
+  if (status.isPending) return <MocksSkeleton />;
+  if (status.data?.suspended) {
+    const until = status.data.suspendedUntil
+      ? new Date(status.data.suspendedUntil).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })
+      : "further notice";
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6">
+          <h1 className="text-xl font-bold tracking-tight">Your account is suspended</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Your saved work remains safe. Adding or editing mocks, papers and tests is paused until{' '}
+            <strong className="text-foreground">{until}</strong>.
+          </p>
+          <Link to="/" className="btn btn-primary mt-5 inline-flex">
+            Back to Grade Explorer
+          </Link>
+        </div>
+      </div>
+    );
+  }
   return <MocksTracker />;
 }
 
@@ -230,6 +266,7 @@ function MocksTracker() {
   const logRef = useRef<HTMLElement | null>(null);
   const [presetPinId, setPresetPinId] = useState("");
   const [presetNonce, setPresetNonce] = useState(0);
+  const [logError, setLogError] = useState("");
   const [editing, setEditing] = useState<any | null>(null);
   const [deleting, setDeleting] = useState<any | null>(null);
 
@@ -268,7 +305,12 @@ function MocksTracker() {
   }
 
   /** Opens the log form on this subject and brings it into view. */
-  function startLog(entry: any, tab: "mock" | "test") {
+  async function startLog(entry: any, tab: "mock" | "test") {
+    setLogTab(tab);
+    // Results outlive pins: a saved subject can be removed from the pin list
+    // while its results remain. In that case pin it again first, otherwise the
+    // form would keep an unrelated default subject selected and save the new
+    // result against the wrong subject.
     const match = pinList.find(
       (item: any) =>
         item.qual === entry.qual &&
@@ -276,11 +318,31 @@ function MocksTracker() {
         item.subject === entry.subject &&
         item.tier === entry.tier,
     );
-    setLogTab(tab);
-    if (match) {
-      setPresetPinId(match.id);
-      setPresetNonce((value) => value + 1);
+    let pinId = match?.id;
+    if (!pinId) {
+      try {
+        const created = await addPinFn({
+          data: {
+            qual: entry.qual,
+            board: entry.board,
+            subject: entry.subject,
+            tier: entry.tier,
+          },
+        });
+        pinId = created?.id;
+        await qc.invalidateQueries({ queryKey: ["pinned"] });
+      } catch {
+        setLogError("That subject could not be pinned again. Refresh and try once more.");
+        return;
+      }
     }
+    if (!pinId) {
+      setLogError("That subject could not be prepared for a new result.");
+      return;
+    }
+    setLogError("");
+    setPresetPinId(pinId);
+    setPresetNonce((value) => value + 1);
     requestAnimationFrame(() => {
       logRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -454,6 +516,14 @@ function MocksTracker() {
               </button>
             </div>
           </div>
+          {logError ? (
+            <p
+              role="alert"
+              className="mt-4 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600"
+            >
+              {logError}
+            </p>
+          ) : null}
           <div className="mt-4">
             {logTab === "mock" ? (
               <AddMockForm

@@ -11,6 +11,7 @@ import {
   PREDICTION_YEAR,
 } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
+import { GCSE_LATEST_YEAR } from "@/lib/gcse-years";
 
 export const Route = createFileRoute("/predictor")({
   head: () => ({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/predictor")({
       {
         name: "description",
         content:
-          "Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a 2027 projection.",
+          `Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a ${PREDICTION_YEAR} projection.`,
       },
     ],
   }),
@@ -42,6 +43,9 @@ function Predictor() {
   const [subject, setSubject] = useState("Mathematics");
   const [tier, setTier] = useState("Higher");
   const [mark, setMark] = useState<number | "">(142);
+  const exampleBoundaries =
+    DATA.GCSE?.AQA?.Mathematics?.years?.Higher?.[GCSE_LATEST_YEAR] ?? {};
+  const exampleGrade = gradeForMark(142, exampleBoundaries, "GCSE");
   const [isExample, setIsExample] = useState(true);
 
   const quals = Object.keys(DATA);
@@ -125,8 +129,8 @@ function Predictor() {
         {isExample ? (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
             <span>
-              <strong>Example loaded:</strong> AQA GCSE Mathematics · Higher · 142/240 → grade 6 in
-              2026.
+              <strong>Example loaded:</strong> AQA GCSE Mathematics · Higher · 142/240 → grade{' '}
+              {exampleGrade} in {GCSE_LATEST_YEAR}.
             </span>
             <button
               type="button"

@@ -3,14 +3,38 @@ import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 
 import { listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
+import { ALEVEL_BOARDS } from "@/lib/a-level-papers";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
-type Hit = { board: string; subject: string; label: string };
+type Hit = {
+  qual: "GCSE" | "A-Level";
+  board: string;
+  subject: string;
+  label: string;
+  subjectPath: string;
+};
 
-// Every GCSE subject the site holds, flattened once for the header search.
-const ALL_SUBJECTS: Hit[] = listBoards().flatMap((board) =>
-  listSubjects(board).map((subject) => ({ board, subject, label: subjectLabel(board, subject) })),
-);
+// Both qualifications the site actually publishes, flattened once.
+const ALL_SUBJECTS: Hit[] = [
+  ...listBoards().flatMap((board) =>
+    listSubjects(board).map((subject) => ({
+      qual: "GCSE" as const,
+      board,
+      subject,
+      label: subjectLabel(board, subject),
+      subjectPath: subjectSlug(subject),
+    })),
+  ),
+  ...ALEVEL_BOARDS.flatMap((board) =>
+    board.subjects.map((subject) => ({
+      qual: "A-Level" as const,
+      board: board.name,
+      subject: subject.name,
+      label: subject.name,
+      subjectPath: subject.slug,
+    })),
+  ),
+];
 
 function SearchField({
   autoFocus = false,
@@ -41,14 +65,22 @@ function SearchField({
       (hit) =>
         hit.label.toLowerCase().includes(term) ||
         hit.subject.toLowerCase().includes(term) ||
-        hit.board.toLowerCase().includes(term),
-    ).slice(0, 8);
+        hit.board.toLowerCase().includes(term) ||
+        hit.qual.toLowerCase().includes(term),
+    ).slice(0, 10);
   }, [query]);
 
   const go = (hit: Hit) => {
     setOpen(false);
     setQuery("");
     onNavigate?.();
+    if (hit.qual === "A-Level") {
+      navigate({
+        to: "/courses/a-level/$board/$subject",
+        params: { board: hit.board.toLowerCase(), subject: hit.subjectPath },
+      });
+      return;
+    }
     navigate({
       to: "/gcse/$board/$subject",
       params: { board: boardSlug(hit.board), subject: subjectSlug(hit.subject) },
@@ -87,8 +119,8 @@ function SearchField({
             go(hits[active]);
           }
         }}
-        placeholder="Search a subject"
-        aria-label="Search a subject"
+        placeholder="Search GCSE or A-Level"
+        aria-label="Search GCSE or A-Level subjects"
         className="h-10 w-full rounded-full border border-[#e2e2e2] bg-white pl-9 pr-4 text-sm text-[#171717] outline-none transition-[border-color,box-shadow] placeholder:text-[#8b8b8b] focus:border-[#265bf6] focus:ring-4 focus:ring-[#265bf6]/10"
       />
 
@@ -99,7 +131,7 @@ function SearchField({
           ) : (
             <ul role="listbox" aria-label="Subject results" className="p-1.5">
               {hits.map((hit, index) => (
-                <li key={hit.board + hit.subject}>
+                <li key={hit.qual + hit.board + hit.subject}>
                   <button
                     type="button"
                     role="option"
@@ -114,7 +146,7 @@ function SearchField({
                       <span className="block truncate text-sm font-semibold text-[#171717]">
                         {hit.label}
                       </span>
-                      <span className="text-xs text-[#6b6b6b]">GCSE · {hit.board}</span>
+                      <span className="text-xs text-[#6b6b6b]">{hit.qual} · {hit.board}</span>
                     </span>
                   </button>
                 </li>

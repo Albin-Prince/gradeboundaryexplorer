@@ -5,8 +5,9 @@ import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 
 import { ALEVEL_BOARDS } from "@/lib/a-level-papers";
 import { listCoursesPublic } from "@/lib/courses.functions";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 const A_LEVEL_SUBJECTS = ALEVEL_BOARDS.reduce((total, board) => total + board.subjects.length, 0);
 const A_LEVEL_DOCUMENTS = ALEVEL_BOARDS.reduce(
   (total, board) => total + board.subjects.reduce((sum, subject) => sum + subject.count, 0),

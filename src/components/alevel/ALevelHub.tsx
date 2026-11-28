@@ -42,6 +42,18 @@ export function ALevelHub() {
             <span className="chip">{totalSubjects} subjects</span>
             <span className="chip">{totalDocuments.toLocaleString("en-GB")} official PDFs</span>
           </div>
+          <div className="mt-6 max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-foreground">
+            <strong>A-Level grade boundaries are still being expanded.</strong> AQA covers 2019 and
+            2022–2025; Edexcel and OCR currently cover 2019. You can compare those series in the{' '}
+            <Link
+              to="/explorer"
+              search={{ qual: "A-Level" }}
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              boundary explorer
+            </Link>
+            {' '}and choose A-Level there. Official papers are complete below.
+          </div>
         </div>
       </section>
 

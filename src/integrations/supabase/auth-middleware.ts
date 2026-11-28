@@ -1,6 +1,6 @@
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
 function getCookieValue(request: Request, name: string): string | null {
@@ -9,6 +9,32 @@ function getCookieValue(request: Request, name: string): string | null {
   const match = cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
   return match ? decodeURIComponent(match[1]) : null;
 }
+
+/**
+ * Use after requireSupabaseAuth on user-owned write surfaces. RLS enforces the
+ * same rule, but returning a clear error beats a silent zero-row update.
+ */
+export const requireActiveAccount = createMiddleware({ type: "function" }).server(
+  async ({ next, context }) => {
+    const { supabase, userId } = context as unknown as {
+      supabase: SupabaseClient<Database>;
+      userId: string;
+    };
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("suspended_until")
+      .eq("id", userId)
+      .maybeSingle();
+    if (error) {
+      console.error("[auth] suspension check failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
+    if (data?.suspended_until && new Date(data.suspended_until) > new Date()) {
+      throw new Error("Your account is suspended. Contact support if you think this is a mistake.");
+    }
+    return next();
+  },
+);
 
 export const requireSupabaseAuth = createMiddleware({ type: "function" }).server(
   async ({ next }) => {

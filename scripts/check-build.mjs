@@ -8,6 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { SITE_URL } from "../site.config.js";
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
@@ -50,11 +51,11 @@ if (shell.length < 300) failures.push("static shell dist/index.html is missing o
 if (!shell.includes('<div id="root">')) failures.push("static shell does not mount the app");
 if (!shell.includes("<title data-static-head>")) failures.push("home page has no static title");
 if (!shell.includes('name="description"')) failures.push("home page has no meta description");
-if (!shell.includes('rel="canonical" href="https://gradeboundaryexplorer.com/"')) {
+if (!shell.includes(`rel="canonical" href="${SITE_URL}/"`)) {
   failures.push("home page has no canonical URL");
 }
 if (
-  !shell.includes('property="og:image" content="https://gradeboundaryexplorer.com/og-default.png"')
+  !shell.includes(`property="og:image" content="${SITE_URL}/og-default.png"`)
 ) {
   failures.push("home page has no default social image");
 }
@@ -67,7 +68,7 @@ if (!hubShell.includes("<h1>AQA GCSE Mathematics grade boundaries</h1>")) {
 }
 if (
   !hubShell.includes(
-    'rel="canonical" href="https://gradeboundaryexplorer.com/gcse/aqa/mathematics"',
+    `rel="canonical" href="${SITE_URL}/gcse/aqa/mathematics"`,
   )
 ) {
   failures.push("AQA maths hub has the wrong canonical URL");

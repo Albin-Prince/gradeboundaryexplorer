@@ -6,4 +6,4 @@ Disallow: /admin
 Disallow: /auth
 Disallow: /my-grades
 
-Sitemap: https://gradeboundaryexplorer.com/sitemap.xml
+Sitemap: https://gradeboundaryexplorer.pages.dev/sitemap.xml

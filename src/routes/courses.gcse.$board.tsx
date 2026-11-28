@@ -3,8 +3,9 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { BoardSubjects } from "@/components/courses/QualificationHub";
 import { listSubjects, resolveBoard } from "@/lib/catalog";
 import { boardSlug } from "@/lib/subject-urls";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = "https://gradeboundaryexplorer.com";
+const SITE = SITE_URL;
 
 export const Route = createFileRoute("/courses/gcse/$board")({
   loader: ({ params }) => {
