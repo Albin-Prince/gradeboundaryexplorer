@@ -73,7 +73,7 @@ function SignedInMocks() {
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6">
           <h1 className="text-xl font-bold tracking-tight">Your account is suspended</h1>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
-            Your saved work remains safe. Adding or editing mocks, papers and tests is paused until{' '}
+            Your saved work remains safe. Adding or editing mocks, papers and tests is paused until{" "}
             <strong className="text-foreground">{until}</strong>.
           </p>
           <Link to="/" className="btn btn-primary mt-5 inline-flex">
@@ -267,6 +267,7 @@ function MocksTracker() {
   const [presetPinId, setPresetPinId] = useState("");
   const [presetNonce, setPresetNonce] = useState(0);
   const [logError, setLogError] = useState("");
+  const [pinError, setPinError] = useState("");
   const [editing, setEditing] = useState<any | null>(null);
   const [deleting, setDeleting] = useState<any | null>(null);
 
@@ -298,10 +299,15 @@ function MocksTracker() {
   async function pin() {
     const t = tier || (tiers.length === 1 ? tiers[0] : "");
     if (!qual || !board || !subject || !t) return;
-    await addPinFn({ data: { qual, board, subject, tier: t } });
-    setSubject("");
-    setTier("");
-    qc.invalidateQueries({ queryKey: ["pinned"] });
+    setPinError("");
+    try {
+      await addPinFn({ data: { qual, board, subject, tier: t } });
+      setSubject("");
+      setTier("");
+      qc.invalidateQueries({ queryKey: ["pinned"] });
+    } catch {
+      setPinError("Could not add this subject. Check your connection and try again.");
+    }
   }
 
   /** Opens the log form on this subject and brings it into view. */
@@ -403,8 +409,17 @@ function MocksTracker() {
                     </span>
                     <button
                       onClick={async () => {
-                        await rmPinFn({ data: { id: p.id } });
-                        qc.invalidateQueries({ queryKey: ["pinned"] });
+                        setPinError("");
+                        try {
+                          await rmPinFn({ data: { id: p.id } });
+                          qc.invalidateQueries({ queryKey: ["pinned"] });
+                        } catch {
+                          setPinError(
+                            "Could not stop tracking " +
+                              subjectLabel(p.board, p.subject) +
+                              ". Nothing was removed — try again.",
+                          );
+                        }
                       }}
                       aria-label={"Stop tracking " + subjectLabel(p.board, p.subject)}
                       className="rounded-full p-0.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500"
@@ -428,6 +443,14 @@ function MocksTracker() {
               <span className="text-xs text-[var(--text-muted)]">No subjects yet</span>
             )}
           </div>
+          {pinError ? (
+            <p
+              role="alert"
+              className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-600"
+            >
+              {pinError}
+            </p>
+          ) : null}
           <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]">
             <Sel
               label="Qualification"

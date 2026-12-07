@@ -571,7 +571,11 @@ export function AddMockForm({
           >
             {busy ? "Saving…" : "Save mock"}
           </button>
-          {err && <span className="text-xs text-red-500">{err}</span>}
+          {err && (
+            <span role="alert" className="text-xs text-red-500">
+              {err}
+            </span>
+          )}
         </div>
       </form>
     </section>
@@ -838,7 +842,11 @@ export function AddTestForm({
           >
             {busy ? "Saving…" : "Save test"}
           </button>
-          {err && <span className="text-xs text-red-500">{err}</span>}
+          {err && (
+            <span role="alert" className="text-xs text-red-500">
+              {err}
+            </span>
+          )}
         </div>
       </form>
     </section>
@@ -1132,7 +1140,11 @@ export function EditResultDialog({
           ) : null}
 
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
-            {err ? <span className="text-xs text-red-500">{err}</span> : null}
+            {err ? (
+              <span role="alert" className="text-xs text-red-500">
+                {err}
+              </span>
+            ) : null}
             <div className="ml-auto flex items-center gap-2">
               <button
                 type="button"
@@ -1203,7 +1215,11 @@ export function ConfirmDeleteDialog({
           <span className="font-medium text-[var(--text-main)]">{entry.mock_label}</span> will be
           removed from your chart and history.
         </p>
-        {err ? <p className="mt-2 text-xs text-red-500">{err}</p> : null}
+        {err ? (
+          <p role="alert" className="mt-2 text-xs text-red-500">
+            {err}
+          </p>
+        ) : null}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
