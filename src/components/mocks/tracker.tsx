@@ -15,14 +15,18 @@ import {
 import {
   AlertTriangle,
   ChevronDown,
+  Download,
   GitCompareArrows,
   Pencil,
   Plus,
+  Printer,
   Trash2,
+  Upload,
   X,
 } from "lucide-react";
 import { DATA, GRADE_COLORS, gradeForMark, gradesFor } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
+import { boardSlug, hubPath, subjectSlug } from "@/lib/subject-urls";
 
 export const COLOR_PALETTE = [
   "#3b82f6",
@@ -41,6 +45,134 @@ export const COLOR_PALETTE = [
 
 const INPUT =
   "w-full rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2.5 text-sm text-[var(--text-main)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10 disabled:opacity-50";
+
+/** Local helpers shared by the follow-up improvements (no schema changes). */
+export function isFutureDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  return value > today();
+}
+
+export function isDuplicateLabel(
+  entries: { mock_label?: string; mock_date?: string }[],
+  label: string,
+  date: string,
+  ignoreId?: string,
+): boolean {
+  const needle = label.trim().toLowerCase();
+  return entries.some(
+    (entry) =>
+      (entry as { id?: string }).id !== ignoreId &&
+      (entry.mock_label ?? "").trim().toLowerCase() === needle &&
+      (entry.mock_date ?? "") === date,
+  );
+}
+
+function targetStorageKey(first: {
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+}): string {
+  return `mock-target|${first.qual}|${first.board}|${first.subject}|${first.tier}`;
+}
+
+export function loadTargetGrade(first: {
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+}): string {
+  try {
+    return localStorage.getItem(targetStorageKey(first)) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveTargetGrade(
+  first: { qual: string; board: string; subject: string; tier: string },
+  grade: string,
+): void {
+  try {
+    if (grade) localStorage.setItem(targetStorageKey(first), grade);
+    else localStorage.removeItem(targetStorageKey(first));
+  } catch {
+    /* private mode — targets simply do not persist */
+  }
+}
+
+export function academicYearOf(date: string): string {
+  const year = Number((date ?? "").slice(0, 4));
+  if (!Number.isFinite(year)) return "Unknown";
+  const month = Number((date ?? "").slice(5, 7));
+  const start = month >= 9 ? year : year - 1;
+  return `${start}–${String(start + 1).slice(2)}`;
+}
+
+export function trendPercents(values: number[]): number[] {
+  if (values.length < 2) return values.slice();
+  const n = values.length;
+  const sumX = ((n - 1) * n) / 2;
+  const sumY = values.reduce((a, b) => a + b, 0);
+  const sumXY = values.reduce((a, b, i) => a + b * i, 0);
+  const sumXX = values.reduce((a, _b, i) => a + i * i, 0);
+  const denominator = n * sumXX - sumX * sumX;
+  if (denominator === 0) return values.slice();
+  const slope = (n * sumXY - sumX * sumY) / denominator;
+  const intercept = (sumY - slope * sumX) / n;
+  return values.map((_, i) => Math.max(0, Math.min(100, Math.round(intercept + slope * i))));
+}
+
+export function toResultsCsv(entries: { [key: string]: unknown }[]): string {
+  const rows = [
+    ["label", "date", "kind", "mark", "max", "percent", "notes"],
+    ...entries.map((entry) => {
+      const record = entry as Record<string, unknown>;
+      const marks = (record.marks as Record<string, number> | undefined) ?? {};
+      const maxMarks = (record.max_marks as Record<string, number> | undefined) ?? {};
+      const mark = Number(marks.overall ?? 0);
+      const max = Number(maxMarks.overall ?? 0);
+      const kind =
+        Number(marks.__test) === 1
+          ? "test"
+          : Object.keys(marks).some((key) => key.startsWith("paper"))
+            ? "papers"
+            : "mock";
+      const percent = max > 0 ? Math.round((mark / max) * 100) : 0;
+      const escape = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+      return [
+        escape(record.mock_label),
+        escape(record.mock_date),
+        escape(kind),
+        String(mark),
+        String(max),
+        String(percent),
+        escape(record.notes),
+      ].join(",");
+    }),
+  ];
+  return rows.map((row) => (Array.isArray(row) ? row.join(",") : row)).join("\n");
+}
+
+export function downloadTextFile(filename: string, text: string, mime = "text/csv"): void {
+  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function subjectHubPath(board: string, subject: string): string {
+  try {
+    return hubPath(board, subject);
+  } catch {
+    return `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+  }
+}
 
 /** Shared placeholder while the session or the saved results are still loading. */
 export function MocksSkeleton() {
@@ -260,6 +392,7 @@ export function AddMockForm({
   embedded = false,
   presetPinId,
   presetNonce = 0,
+  existing = [],
 }: {
   pinned: any[];
   onAdded: () => void;
@@ -268,6 +401,7 @@ export function AddMockForm({
   embedded?: boolean;
   presetPinId?: string;
   presetNonce?: number;
+  existing?: any[];
 }) {
   const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [label, setLabel] = useState("");
@@ -360,15 +494,21 @@ export function AddMockForm({
       : mode === "both"
         ? p1.mark !== "" || p2.mark !== ""
         : (mode === "paper1" ? p1.mark : p2.mark) !== "";
+  const duplicateMock =
+    label.trim() && date && !isFutureDate(date) ? isDuplicateLabel(existing, label, date) : false;
   const issue = !pin
     ? "Pin a subject first."
     : !label.trim()
       ? "Give this result a name."
       : !date
         ? "Choose the date you sat it."
-        : mode === "full"
-          ? fullIssue
-          : paperErr;
+        : isFutureDate(date)
+          ? "The date cannot be in the future."
+          : duplicateMock
+            ? "You already logged this name on this date — change one of them."
+            : mode === "full"
+              ? fullIssue
+              : paperErr;
   const valid = !issue;
 
   async function submit(e: React.FormEvent) {
@@ -633,6 +773,7 @@ export function AddTestForm({
   embedded = false,
   presetPinId,
   presetNonce = 0,
+  existing = [],
 }: {
   pinned: any[];
   onAdded: () => void;
@@ -641,6 +782,7 @@ export function AddTestForm({
   embedded?: boolean;
   presetPinId?: string;
   presetNonce?: number;
+  existing?: any[];
 }) {
   const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [name, setName] = useState("");
@@ -674,23 +816,29 @@ export function AddTestForm({
     setErr("");
   }, [pinIdx, testCount]);
 
+  const duplicateTest =
+    name.trim() && date && !isFutureDate(date) ? isDuplicateLabel(existing, name, date) : false;
   const issue = !pin
     ? "Pin a subject first."
     : !name.trim()
       ? "Give this test a name."
       : !date
         ? "Choose the test date."
-        : score === ""
-          ? "Enter your test score."
-          : max === ""
-            ? "Enter the marks available for this test."
-            : Number(max) <= 0
-              ? "Marks available must be more than 0."
-              : Number(score) < 0
-                ? "Your score cannot be negative."
-                : Number(score) > Number(max)
-                  ? "Your score must be between 0 and the marks available."
-                  : "";
+        : isFutureDate(date)
+          ? "The date cannot be in the future."
+          : duplicateTest
+            ? "You already logged this name on this date — change one of them."
+            : score === ""
+              ? "Enter your test score."
+              : max === ""
+                ? "Enter the marks available for this test."
+                : Number(max) <= 0
+                  ? "Marks available must be more than 0."
+                  : Number(score) < 0
+                    ? "Your score cannot be negative."
+                    : Number(score) > Number(max)
+                      ? "Your score must be between 0 and the marks available."
+                      : "";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -886,10 +1034,12 @@ export function EditResultDialog({
   entry,
   onClose,
   onSave,
+  existing = [],
 }: {
   entry: any;
   onClose: () => void;
   onSave: (payload: EditPayload) => Promise<void>;
+  existing?: any[];
 }) {
   const test = isTestEntry(entry);
   const papers = Object.keys(entry?.marks || {})
@@ -928,13 +1078,21 @@ export function EditResultDialog({
       return paperIssue(name, drafts[key]);
     })
     .find(Boolean) as string | undefined;
+  const duplicateEdit =
+    label.trim() && date && !isFutureDate(date)
+      ? isDuplicateLabel(existing, label, date, entry?.id)
+      : false;
   const issue = !label.trim()
     ? "Give this result a name."
     : !date
       ? "Choose the date you sat it."
-      : hasPapers
-        ? (paperErr ?? "")
-        : totalIssue;
+      : isFutureDate(date)
+        ? "The date cannot be in the future."
+        : duplicateEdit
+          ? "Another result already uses this name on this date."
+          : hasPapers
+            ? (paperErr ?? "")
+            : totalIssue;
   const combinedMark = papers.reduce((sum, key) => sum + (Number(drafts[key]?.mark) || 0), 0);
   const combinedMax = papers.reduce((sum, key) => sum + (Number(drafts[key]?.max) || 0), 0);
 
@@ -1248,13 +1406,23 @@ export function MockProgress({
   onDelete,
   onEdit,
   onLogResult,
+  yearFilter = "all",
 }: {
   mocks: any[];
   onDelete: (entry: any) => void;
   onEdit: (entry: any) => void;
   onLogResult: (entry: any) => void;
+  yearFilter?: string;
 }) {
-  const entries = useMemo(() => mocks.filter((m) => !isTestEntry(m)), [mocks]);
+  const entries = useMemo(
+    () =>
+      mocks.filter(
+        (m) =>
+          !isTestEntry(m) &&
+          (yearFilter === "all" || !yearFilter || academicYearOf(m.mock_date ?? "") === yearFilter),
+      ),
+    [mocks, yearFilter],
+  );
   const groups = useMemo(() => groupBySubject(entries), [entries]);
   const [selected, setSelected] = useState("");
   const activeKey = groups.some(([key]) => key === selected) ? selected : (groups[0]?.[0] ?? "");
@@ -1311,9 +1479,11 @@ function MockSubjectSection({
 }) {
   const [showCompare, setShowCompare] = useState(false);
   const [selectedGrade, setSelectedGrade] = useState("");
+  const [yearOverride, setYearOverride] = useState("");
   const first = entries[0];
   const subjData = DATA[first.qual]?.[first.board]?.[first.subject];
   const qualificationMax = subjData?.max_mark?.[first.tier] || 100;
+  const [targetGrade, setTargetGrade] = useState(() => loadTargetGrade(first));
   const sorted = [...entries].sort((a, b) => {
     const byDate = (a.mock_date || "").localeCompare(b.mock_date || "");
     return byDate !== 0 ? byDate : (a.created_at || "").localeCompare(b.created_at || "");
@@ -1322,11 +1492,14 @@ function MockSubjectSection({
   const latestYears = Object.keys(subjData?.years?.[first.tier] ?? {})
     .map(Number)
     .filter(Number.isFinite);
+  const availableYears = [...latestYears].sort((a, b) => b - a);
   const latestYear = latestYears.length ? Math.max(...latestYears) : null;
+  const boundaryYear =
+    yearOverride && latestYears.includes(Number(yearOverride)) ? Number(yearOverride) : latestYear;
   const latestBoundaries =
-    latestYear != null ? (subjData?.years?.[first.tier]?.[String(latestYear)] ?? {}) : {};
+    boundaryYear != null ? (subjData?.years?.[first.tier]?.[String(boundaryYear)] ?? {}) : {};
   const latestMax =
-    (latestYear != null && subjData?.year_max?.[first.tier]?.[String(latestYear)]) ||
+    (boundaryYear != null && subjData?.year_max?.[first.tier]?.[String(boundaryYear)]) ||
     qualificationMax;
   const latestTotal = overallOf(latest);
   const latestKind = entryKind(latest);
@@ -1338,11 +1511,20 @@ function MockSubjectSection({
         ? (latestTotal.mark / latestTotal.max) * latestMax
         : 0;
   const latestGrade =
-    subjData && latestYear != null && latestMax > 0
+    subjData && boundaryYear != null && latestMax > 0
       ? gradeForMark(Math.round(scaledLatest), latestBoundaries, first.qual)
       : "?";
+  useEffect(() => {
+    saveTargetGrade(first, targetGrade);
+  }, [first.qual, first.board, first.subject, first.tier, targetGrade]);
+  const targetBoundary = targetGrade ? Number(latestBoundaries[targetGrade]) : NaN;
+  const targetPercent =
+    Number.isFinite(targetBoundary) && latestMax > 0
+      ? Math.round((targetBoundary / latestMax) * 100)
+      : null;
+  const toTarget = targetPercent != null ? targetPercent - latestTotal.percent : null;
 
-  const chartData = sorted.map((m) => {
+  const baseChartData = sorted.map((m) => {
     const total = overallOf(m);
     return {
       date: m.mock_date,
@@ -1357,6 +1539,11 @@ function MockSubjectSection({
       p2: paperScore(m, "paper2"),
     };
   });
+  const trendValues = trendPercents(baseChartData.map((point) => point.percent));
+  const chartData = baseChartData.map((point, index) => ({
+    ...point,
+    trend: trendValues[index],
+  }));
   const grades = gradesFor(first.qual).filter(
     (grade) => latestBoundaries[grade] != null && Number(latestBoundaries[grade]) >= 0,
   );
@@ -1410,7 +1597,7 @@ function MockSubjectSection({
               </span>
             </p>
             <GradeBasis
-              year={latestYear}
+              year={boundaryYear}
               estimated={latestIsEstimate}
               subject={subjectLabel(first.board, first.subject)}
             />
@@ -1423,6 +1610,77 @@ function MockSubjectSection({
           </span>
         </div>
       </header>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 pt-4 sm:px-6">
+        {availableYears.length > 1 ? (
+          <label className="inline-flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+            Boundaries
+            <select
+              value={boundaryYear != null ? String(boundaryYear) : ""}
+              onChange={(event) => setYearOverride(event.target.value)}
+              aria-label="Boundary year"
+              className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
+            >
+              {availableYears.map((year) => (
+                <option key={year} value={String(year)}>
+                  {year}
+                  {year === latestYear ? " (latest)" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {grades.length > 0 ? (
+          <label className="inline-flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+            Target
+            <select
+              value={targetGrade}
+              onChange={(event) => setTargetGrade(event.target.value)}
+              aria-label="Target grade"
+              className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
+            >
+              <option value="">No target</option>
+              {grades.map((grade) => (
+                <option key={grade} value={grade}>
+                  Grade {grade}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        <span className="sr-only" role="status">
+          Best {best} percent. Average {average} percent across {chartData.length} results.
+          {toTarget != null && targetGrade
+            ? toTarget <= 0
+              ? ` On track for grade ${targetGrade}.`
+              : ` ${toTarget} points below grade ${targetGrade}.`
+            : ""}
+        </span>
+      </div>
+
+      {targetGrade && targetPercent != null && toTarget != null ? (
+        <div className="px-5 pt-3 sm:px-6">
+          <p
+            className={`rounded-lg border px-3 py-2 text-[11px] leading-relaxed ${
+              toTarget <= 0
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                : "border-[var(--border)] bg-[var(--table-head-bg)] text-[var(--text-muted)]"
+            }`}
+          >
+            {toTarget <= 0 ? (
+              <>
+                On track for grade {targetGrade} — latest {latestTotal.percent}% meets the{" "}
+                {targetPercent}% boundary.
+              </>
+            ) : (
+              <>
+                To reach grade {targetGrade}: need {targetBoundary}/{latestMax} ({targetPercent}%) —{" "}
+                {toTarget}% above your latest result.
+              </>
+            )}
+          </p>
+        </div>
+      ) : null}
 
       {chartData.length === 1 && latest ? (
         <div className="px-5 pt-5 sm:px-6">
@@ -1482,6 +1740,23 @@ function MockSubjectSection({
                   axisLine={false}
                 />
                 <Tooltip content={<MockTooltip />} />
+                <ReferenceLine
+                  y={average}
+                  stroke="#64748b"
+                  strokeDasharray="3 3"
+                  strokeWidth={1}
+                  label={{ value: `Avg ${average}%`, fontSize: 10, fill: "var(--text-muted)" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="trend"
+                  name="Trend"
+                  stroke="#cbd5e1"
+                  strokeWidth={1.5}
+                  strokeDasharray="5 4"
+                  isAnimationActive={false}
+                  dot={false}
+                />
                 <Line
                   type="monotone"
                   dataKey="percent"
@@ -1535,7 +1810,9 @@ function MockSubjectSection({
           <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-xs font-medium [&::-webkit-details-marker]:hidden sm:px-6">
             <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)] transition group-open:rotate-180" />
             Grade view
-            <span className="font-normal text-[var(--text-muted)]">on {latestYear} boundaries</span>
+            <span className="font-normal text-[var(--text-muted)]">
+              on {boundaryYear} boundaries
+            </span>
           </summary>
           <div className="px-5 pb-5 sm:px-6">
             <label className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
@@ -1569,11 +1846,17 @@ function MockSubjectSection({
         </details>
       )}
 
+      <ReviseLinks board={first.board} subject={first.subject} average={average} />
+
       <div className="border-t border-[var(--border)]">
-        <div className="px-5 py-3 sm:px-6">
+        <div className="flex items-center justify-between gap-2 px-5 py-3 sm:px-6">
           <h4 className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--text-muted)]">
             Results
           </h4>
+          <SubjectExportButtons
+            entries={sorted}
+            filename={`${subjectSlug(first.subject)}-results.csv`}
+          />
         </div>
         <ul>
           {sorted
@@ -1672,6 +1955,233 @@ function GradeBasis({
         Graded on the {year ?? "latest published"} grade boundaries for {subject}, which are the
         newest series we hold — not necessarily the year this result was sat.
       </p>
+    </details>
+  );
+}
+
+export function OnboardingChecklist({
+  pinnedCount,
+  mockCount,
+  testCount,
+}: {
+  pinnedCount: number;
+  mockCount: number;
+  testCount: number;
+}) {
+  const steps = [
+    { done: pinnedCount > 0, label: "Pin your first subject above" },
+    { done: mockCount + testCount > 0, label: "Log your first mock or test" },
+    { done: mockCount + testCount > 1, label: "Log a second result to see your trend" },
+  ];
+  if (steps.every((step) => step.done)) return null;
+  return (
+    <section
+      aria-label="Getting started"
+      className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5"
+    >
+      <h2 className="text-sm font-semibold">Getting started</h2>
+      <ul className="mt-2 space-y-1.5">
+        {steps.map((step) => (
+          <li key={step.label} className="flex items-center gap-2 text-xs">
+            <span
+              aria-hidden="true"
+              className={`grid h-4 w-4 place-items-center rounded-full text-[10px] font-bold ${
+                step.done
+                  ? "bg-emerald-500 text-white"
+                  : "bg-[var(--table-head-bg)] text-[var(--text-muted)]"
+              }`}
+            >
+              {step.done ? "✓" : "·"}
+            </span>
+            <span className={step.done ? "text-[var(--text-muted)] line-through" : ""}>
+              {step.label}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function SubjectExportButtons({ entries, filename }: { entries: any[]; filename: string }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      <button
+        type="button"
+        onClick={() => downloadTextFile(filename, toResultsCsv(entries))}
+        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+        title="Download these results as CSV"
+      >
+        <Download className="h-3.5 w-3.5" /> CSV
+      </button>
+      <button
+        type="button"
+        onClick={() => window.print()}
+        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+        title="Print or save this page as PDF"
+      >
+        <Printer className="h-3.5 w-3.5" /> Print
+      </button>
+    </span>
+  );
+}
+
+export function ReviseLinks({
+  board,
+  subject,
+  average,
+}: {
+  board: string;
+  subject: string;
+  average: number;
+}) {
+  const hub = subjectHubPath(board, subject);
+  return (
+    <div className="border-t border-[var(--border)] px-5 py-4 sm:px-6">
+      <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+        {average < 70 ? (
+          <>Average {average}% — targeted practice would help here. </>
+        ) : (
+          <>Average {average}% — solid. Bank more past-paper reps to hold it. </>
+        )}
+        <a
+          href={hub}
+          className="font-medium text-[var(--primary)] underline-offset-4 hover:underline"
+        >
+          Revise {subjectLabel(board, subject)} with official past papers
+        </a>{" "}
+        or open the subject hub for boundaries and the calculator.
+      </p>
+    </div>
+  );
+}
+
+export function BulkImport({
+  pinned,
+  addMockFn,
+  onAdded,
+}: {
+  pinned: any[];
+  addMockFn: any;
+  onAdded: () => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
+  if (!pinned.length) return null;
+
+  async function handleFile(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setBusy(true);
+    setIsError(false);
+    setMessage("Reading file…");
+    try {
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).filter((line) => line.trim());
+      if (lines.length < 2) throw new Error("That file has no result rows.");
+      const header = lines[0].toLowerCase();
+      const hasHeader = /label/.test(header) && /date/.test(header);
+      const rows = (hasHeader ? lines.slice(1) : lines).slice(0, 200);
+      const byPin = new Map(
+        pinned.map((pin) => [
+          `${pin.qual}|${pin.board}|${pin.subject}|${pin.tier}`.toLowerCase(),
+          pin,
+        ]),
+      );
+      let imported = 0;
+      const errors: string[] = [];
+      for (const [index, line] of rows.entries()) {
+        const parts = line.split(",").map((part) => part.trim().replace(/^"|"$/g, ""));
+        // label,date,mark,max[,qual,board,subject,tier,notes]
+        const [label, date, markRaw, maxRaw, qual, board, subject, tier, notes] = parts;
+        if (!label || !date || !markRaw || !maxRaw) {
+          errors.push(`Row ${index + 1}: needs label, date, mark and max.`);
+          continue;
+        }
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isFutureDate(date)) {
+          errors.push(`Row ${index + 1}: date must be YYYY-MM-DD and not in the future.`);
+          continue;
+        }
+        const mark = Number(markRaw);
+        const max = Number(maxRaw);
+        if (!Number.isFinite(mark) || !Number.isFinite(max) || max <= 0 || mark < 0 || mark > max) {
+          errors.push(`Row ${index + 1}: mark must be between 0 and max.`);
+          continue;
+        }
+        const pin =
+          qual && board && subject && tier
+            ? byPin.get(`${qual}|${board}|${subject}|${tier}`.toLowerCase())
+            : (pinned[0] ?? null);
+        if (!pin) {
+          errors.push(`Row ${index + 1}: subject not pinned.`);
+          continue;
+        }
+        try {
+          await addMockFn({
+            data: {
+              qual: pin.qual,
+              board: pin.board,
+              subject: pin.subject,
+              tier: pin.tier,
+              mock_label: label.slice(0, 50),
+              mock_color: "#3b82f6",
+              mock_date: date,
+              marks: { overall: mark },
+              max_marks: { overall: max },
+              notes: notes?.slice(0, 500) || undefined,
+            },
+          });
+          imported += 1;
+        } catch {
+          errors.push(`Row ${index + 1}: could not save (duplicate or connection).`);
+        }
+        if (imported + errors.length >= 200) break;
+      }
+      onAdded();
+      setIsError(errors.length > 0 && imported === 0);
+      setMessage(
+        `Imported ${imported} result${imported === 1 ? "" : "s"}` +
+          (errors.length ? `. ${errors.length} skipped: ${errors.slice(0, 3).join(" ")}` : "."),
+      );
+    } catch (error: unknown) {
+      setIsError(true);
+      setMessage(error instanceof Error ? error.message : "Could not read that file.");
+    } finally {
+      setBusy(false);
+      event.target.value = "";
+    }
+  }
+
+  return (
+    <details className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3 sm:px-5">
+      <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium [&::-webkit-details-marker]:hidden">
+        <Upload className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+        Bulk import from CSV
+        <span className="font-normal text-[var(--text-muted)]">label, date, mark, max</span>
+      </summary>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <input
+          type="file"
+          accept=".csv,text/csv"
+          disabled={busy}
+          onChange={handleFile}
+          aria-label="Choose a CSV file to import"
+          className="text-xs"
+        />
+        {message ? (
+          <p
+            role={isError ? "alert" : "status"}
+            className={`text-xs ${isError ? "text-red-500" : "text-[var(--text-muted)]"}`}
+          >
+            {busy ? "Importing…" : message}
+          </p>
+        ) : (
+          <p className="text-[11px] text-[var(--text-muted)]">
+            Up to 200 rows. Extra columns: qual, board, subject, tier, notes.
+          </p>
+        )}
+      </div>
     </details>
   );
 }
@@ -1954,13 +2464,25 @@ export function TestProgress({
   onDelete,
   onEdit,
   onLogResult,
+  yearFilter = "all",
 }: {
   mocks: any[];
   onDelete: (entry: any) => void;
   onEdit: (entry: any) => void;
   onLogResult: (entry: any) => void;
+  yearFilter?: string;
 }) {
-  const tests = useMemo(() => mocks.filter(isTestEntry), [mocks]);
+  const tests = useMemo(
+    () =>
+      mocks.filter(
+        (entry) =>
+          isTestEntry(entry) &&
+          (yearFilter === "all" ||
+            !yearFilter ||
+            academicYearOf(entry.mock_date ?? "") === yearFilter),
+      ),
+    [mocks, yearFilter],
+  );
   const groups = useMemo(() => groupBySubject(tests), [tests]);
   const [selected, setSelected] = useState("");
   const activeKey = groups.some(([key]) => key === selected) ? selected : (groups[0]?.[0] ?? "");

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Undo2, WifiOff, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DATA, GRADE_COLORS, gradeForMark } from "@/lib/grade-utils";
@@ -19,12 +19,15 @@ import {
 import {
   AddMockForm,
   AddTestForm,
+  BulkImport,
   ConfirmDeleteDialog,
   EditResultDialog,
   MockProgress,
   MocksLoadError,
   MocksSkeleton,
+  OnboardingChecklist,
   TestProgress,
+  academicYearOf,
   isTestEntry,
 } from "@/components/mocks/tracker";
 
@@ -270,6 +273,48 @@ function MocksTracker() {
   const [pinError, setPinError] = useState("");
   const [editing, setEditing] = useState<any | null>(null);
   const [deleting, setDeleting] = useState<any | null>(null);
+  const [yearFilter, setYearFilter] = useState("all");
+  const [lastDeleted, setLastDeleted] = useState<any | null>(null);
+  const [undoError, setUndoError] = useState("");
+  const [isOffline, setIsOffline] = useState(
+    () => typeof navigator !== "undefined" && navigator.onLine === false,
+  );
+
+  useEffect(() => {
+    function updateOnline() {
+      setIsOffline(typeof navigator !== "undefined" && navigator.onLine === false);
+    }
+    window.addEventListener("online", updateOnline);
+    window.addEventListener("offline", updateOnline);
+    return () => {
+      window.removeEventListener("online", updateOnline);
+      window.removeEventListener("offline", updateOnline);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!lastDeleted) return;
+    const timer = setTimeout(() => setLastDeleted(null), 10000);
+    return () => clearTimeout(timer);
+  }, [lastDeleted]);
+
+  const yearOptions = useMemo(() => {
+    const years = new Set<string>();
+    for (const entry of allMocks) years.add(academicYearOf(entry.mock_date ?? ""));
+    return [...years]
+      .filter((year) => year !== "Unknown")
+      .sort()
+      .reverse();
+  }, [allMocks]);
+  const existingKeys = useMemo(
+    () =>
+      allMocks.map((entry: any) => ({
+        id: entry.id,
+        mock_label: entry.mock_label,
+        mock_date: entry.mock_date,
+      })),
+    [allMocks],
+  );
 
   // A failed request is not an empty tracker. Falling through would render
   // "No mocks yet" over data that is still safely stored on the account.
@@ -356,7 +401,38 @@ function MocksTracker() {
 
   async function confirmDelete(entry: any) {
     await rmMockFn({ data: { id: entry.id } });
+    setLastDeleted(entry);
+    setUndoError("");
     await qc.invalidateQueries({ queryKey: ["mocks"] });
+  }
+
+  async function undoDelete() {
+    if (!lastDeleted) return;
+    setUndoError("");
+    try {
+      await addMockFn({
+        data: {
+          qual: lastDeleted.qual,
+          board: lastDeleted.board,
+          subject: lastDeleted.subject,
+          tier: lastDeleted.tier,
+          mock_label: String(lastDeleted.mock_label ?? "Restored result").slice(0, 50),
+          mock_color:
+            typeof lastDeleted.mock_color === "string" &&
+            /^#[0-9a-fA-F]{6}$/.test(lastDeleted.mock_color)
+              ? lastDeleted.mock_color
+              : "#3b82f6",
+          mock_date: lastDeleted.mock_date,
+          marks: lastDeleted.marks,
+          max_marks: lastDeleted.max_marks,
+          notes: lastDeleted.notes ?? undefined,
+        },
+      });
+      setLastDeleted(null);
+      await qc.invalidateQueries({ queryKey: ["mocks"] });
+    } catch {
+      setUndoError("Could not restore that result. Check your connection and try again.");
+    }
   }
 
   async function saveEdit(payload: {
@@ -557,6 +633,7 @@ function MocksTracker() {
                 mockCount={mockCount}
                 presetPinId={presetPinId}
                 presetNonce={presetNonce}
+                existing={existingKeys}
               />
             ) : (
               <AddTestForm
@@ -567,19 +644,102 @@ function MocksTracker() {
                 testCount={testCount}
                 presetPinId={presetPinId}
                 presetNonce={presetNonce}
+                existing={existingKeys}
               />
             )}
           </div>
         </section>
 
+        {isOffline ? (
+          <p
+            role="alert"
+            className="flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-700 dark:text-amber-300"
+          >
+            <WifiOff className="h-4 w-4" />
+            You are offline. New results will fail to save until you reconnect — nothing is lost,
+            just try again once you are back online.
+          </p>
+        ) : null}
+
+        {lastDeleted ? (
+          <div
+            role="status"
+            className="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] px-4 py-3"
+          >
+            <p className="text-xs">
+              Deleted <strong>{lastDeleted.mock_label}</strong>. You have a few seconds to bring it
+              back.
+            </p>
+            <button
+              type="button"
+              onClick={undoDelete}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-[var(--primary-foreground)]"
+            >
+              <Undo2 className="h-3.5 w-3.5" /> Undo delete
+            </button>
+            <button
+              type="button"
+              onClick={() => setLastDeleted(null)}
+              className="text-xs text-[var(--text-muted)] underline-offset-4 hover:underline"
+            >
+              Dismiss
+            </button>
+            {undoError ? (
+              <p role="alert" className="w-full text-xs text-red-500">
+                {undoError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
+        <OnboardingChecklist
+          pinnedCount={pinList.length}
+          mockCount={mockCount}
+          testCount={testCount}
+        />
+
+        {yearOptions.length > 1 ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
+              Academic year
+              <select
+                value={yearFilter}
+                onChange={(event) => setYearFilter(event.target.value)}
+                aria-label="Filter by academic year"
+                className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
+              >
+                <option value="all">All years</option>
+                {yearOptions.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {yearFilter !== "all" ? (
+              <span className="text-[11px] text-[var(--text-muted)]">
+                Showing results sat in {yearFilter}.
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+
+        <BulkImport
+          pinned={pinned.data || []}
+          addMockFn={addMockFn}
+          onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
+        />
+
         <MockProgress
           mocks={allMocks}
+          yearFilter={yearFilter}
           onDelete={(entry) => setDeleting(entry)}
           onEdit={(entry) => setEditing(entry)}
           onLogResult={(entry) => startLog(entry, "mock")}
         />
         <TestProgress
           mocks={allMocks}
+          yearFilter={yearFilter}
           onDelete={(entry) => setDeleting(entry)}
           onEdit={(entry) => setEditing(entry)}
           onLogResult={(entry) => startLog(entry, "test")}
@@ -587,7 +747,12 @@ function MocksTracker() {
       </main>
 
       {editing ? (
-        <EditResultDialog entry={editing} onClose={() => setEditing(null)} onSave={saveEdit} />
+        <EditResultDialog
+          entry={editing}
+          existing={existingKeys}
+          onClose={() => setEditing(null)}
+          onSave={saveEdit}
+        />
       ) : null}
 
       {deleting ? (
