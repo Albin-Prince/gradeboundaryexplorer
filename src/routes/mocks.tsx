@@ -748,6 +748,7 @@ function MocksTracker() {
 
       {editing ? (
         <EditResultDialog
+          key={editing.id ?? "editing"}
           entry={editing}
           existing={existingKeys}
           onClose={() => setEditing(null)}
@@ -757,6 +758,7 @@ function MocksTracker() {
 
       {deleting ? (
         <ConfirmDeleteDialog
+          key={deleting.id ?? "deleting"}
           entry={deleting}
           onClose={() => setDeleting(null)}
           onDelete={() => confirmDelete(deleting)}

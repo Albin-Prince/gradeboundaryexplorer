@@ -27,6 +27,9 @@ import {
 import { DATA, GRADE_COLORS, gradeForMark, gradesFor } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
 import { boardSlug, hubPath, subjectSlug } from "@/lib/subject-urls";
+import { parseCsvLine, toResultsCsv } from "@/lib/mocks-csv";
+
+export { parseCsvLine, toResultsCsv };
 
 export const COLOR_PALETTE = [
   "#3b82f6",
@@ -121,37 +124,6 @@ export function trendPercents(values: number[]): number[] {
   const slope = (n * sumXY - sumX * sumY) / denominator;
   const intercept = (sumY - slope * sumX) / n;
   return values.map((_, i) => Math.max(0, Math.min(100, Math.round(intercept + slope * i))));
-}
-
-export function toResultsCsv(entries: { [key: string]: unknown }[]): string {
-  const rows = [
-    ["label", "date", "kind", "mark", "max", "percent", "notes"],
-    ...entries.map((entry) => {
-      const record = entry as Record<string, unknown>;
-      const marks = (record.marks as Record<string, number> | undefined) ?? {};
-      const maxMarks = (record.max_marks as Record<string, number> | undefined) ?? {};
-      const mark = Number(marks.overall ?? 0);
-      const max = Number(maxMarks.overall ?? 0);
-      const kind =
-        Number(marks.__test) === 1
-          ? "test"
-          : Object.keys(marks).some((key) => key.startsWith("paper"))
-            ? "papers"
-            : "mock";
-      const percent = max > 0 ? Math.round((mark / max) * 100) : 0;
-      const escape = (value: unknown) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-      return [
-        escape(record.mock_label),
-        escape(record.mock_date),
-        escape(kind),
-        String(mark),
-        String(max),
-        String(percent),
-        escape(record.notes),
-      ].join(",");
-    }),
-  ];
-  return rows.map((row) => (Array.isArray(row) ? row.join(",") : row)).join("\n");
 }
 
 export function downloadTextFile(filename: string, text: string, mime = "text/csv"): void {
@@ -2080,8 +2052,9 @@ export function BulkImport({
       const text = await file.text();
       const lines = text.split(/\r?\n/).filter((line) => line.trim());
       if (lines.length < 2) throw new Error("That file has no result rows.");
-      const header = lines[0].toLowerCase();
-      const hasHeader = /label/.test(header) && /date/.test(header);
+      const headerCells = parseCsvLine(lines[0]).map((cell) => cell.toLowerCase());
+      const hasHeader = headerCells.includes("label") && headerCells.includes("date");
+      const headerIndex = (name: string) => headerCells.indexOf(name);
       const rows = (hasHeader ? lines.slice(1) : lines).slice(0, 200);
       const byPin = new Map(
         pinned.map((pin) => [
@@ -2092,9 +2065,32 @@ export function BulkImport({
       let imported = 0;
       const errors: string[] = [];
       for (const [index, line] of rows.entries()) {
-        const parts = line.split(",").map((part) => part.trim().replace(/^"|"$/g, ""));
-        // label,date,mark,max[,qual,board,subject,tier,notes]
-        const [label, date, markRaw, maxRaw, qual, board, subject, tier, notes] = parts;
+        const parts = parseCsvLine(line);
+        // Accepts label,date,mark,max[,qual,board,subject,tier,notes] as well as
+        // the label,date,kind,mark,max,percent,notes layout written by CSV export.
+        const pick = (name: string, fallback: number): string => {
+          if (!hasHeader) return parts[fallback] ?? "";
+          const at = headerIndex(name);
+          if (at >= 0) return parts[at] ?? "";
+          // Header present but column absent (e.g. exported files have no
+          // qual/board/subject/tier): return empty instead of misreading a
+          // positional column such as max/percent/notes.
+          if (name === "label") return parts[0] ?? "";
+          if (name === "date") return parts[1] ?? "";
+          if (name === "mark") return parts[2] ?? "";
+          if (name === "max") return parts[3] ?? "";
+          return "";
+        };
+        const label = pick("label", 0);
+        const date = pick("date", 1);
+        const kind = hasHeader ? pick("kind", -1) : "";
+        const markRaw = pick("mark", 2);
+        const maxRaw = pick("max", 3);
+        const qual = pick("qual", 4);
+        const board = pick("board", 5);
+        const subject = pick("subject", 6);
+        const tier = pick("tier", 7);
+        const notes = pick("notes", 8);
         if (!label || !date || !markRaw || !maxRaw) {
           errors.push(`Row ${index + 1}: needs label, date, mark and max.`);
           continue;
@@ -2127,8 +2123,14 @@ export function BulkImport({
               mock_label: label.slice(0, 50),
               mock_color: "#3b82f6",
               mock_date: date,
-              marks: { overall: mark },
-              max_marks: { overall: max },
+              marks:
+                kind.trim().toLowerCase() === "test"
+                  ? { overall: mark, __test: 1 }
+                  : { overall: mark },
+              max_marks:
+                kind.trim().toLowerCase() === "test"
+                  ? { overall: max, __test: 1 }
+                  : { overall: max },
               notes: notes?.slice(0, 500) || undefined,
             },
           });
@@ -2178,7 +2180,8 @@ export function BulkImport({
           </p>
         ) : (
           <p className="text-[11px] text-[var(--text-muted)]">
-            Up to 200 rows. Extra columns: qual, board, subject, tier, notes.
+            Up to 200 rows. Exported CSV files work too. Extra columns: qual, board, subject, tier,
+            notes.
           </p>
         )}
       </div>
