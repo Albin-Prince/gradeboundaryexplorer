@@ -41,12 +41,24 @@ function hubPages(): { path: string }[] {
     const raw = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), "src/data/gcse.json"), "utf8"),
     );
+    const catalog = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), "src/data/gcse-catalog.json"), "utf8"),
+    ) as { boards?: { name: string; subjects?: string[] }[] };
     const boards = Object.keys(raw?.GCSE ?? {});
+    // The catalogue adds paper-only subjects (Combined Science) that are not in
+    // gcse.json; they have a past-paper page but no calculator.
+    const listed = new Map<string, string[]>();
+    for (const board of boards) listed.set(board, Object.keys(raw.GCSE[board] ?? {}));
+    for (const board of catalog.boards ?? []) {
+      const known = listed.get(board.name) ?? [];
+      listed.set(board.name, [...new Set([...known, ...(board.subjects ?? [])])]);
+    }
     return [
       ...boards.map((board) => ({ path: `/gcse/${slug(board)}` })),
       ...boards.flatMap((board) =>
-        Object.keys(raw.GCSE[board] ?? {}).flatMap((subject) => {
+        (listed.get(board) ?? []).flatMap((subject) => {
           const base = `/gcse/${slug(board)}/${slug(subject)}`;
+          if (!raw.GCSE[board]?.[subject]) return [{ path: base }];
           return [{ path: base }, { path: `${base}/calculator` }];
         }),
       ),

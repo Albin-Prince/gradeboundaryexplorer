@@ -12,12 +12,13 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GCSE = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/gcse.json"), "utf8")).GCSE;
+const PAPERS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/papers.json"), "utf8"));
 
 const GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 
 function yearsFor(data) {
   const years = new Set();
-  for (const tierYears of Object.values(data.years ?? {})) {
+  for (const tierYears of Object.values(data?.years ?? {})) {
     for (const year of Object.keys(tierYears)) years.add(Number(year));
   }
   return [...years].filter(Number.isFinite);
@@ -58,7 +59,7 @@ function subjectLabels(board, subjects) {
         if (specCode && !/[\s&]/.test(specCode)) {
           label = label + " (" + specCode + ")";
         } else {
-          const years = yearsFor(GCSE[board][subject]);
+          const years = yearsFor(GCSE[board]?.[subject]);
           if (years.length)
             label = label + " (" + Math.min(...years) + "–" + Math.max(...years) + ")";
         }
@@ -71,11 +72,31 @@ function subjectLabels(board, subjects) {
 const boards = Object.keys(GCSE)
   .sort()
   .map((name) => {
-    const subjects = Object.keys(GCSE[name] ?? {}).sort((a, b) => a.localeCompare(b));
-    const years = subjects.flatMap((subject) => yearsFor(GCSE[name][subject]));
+    // Combined Science (double award) has official papers but paired grades
+    // (9-9 ... 1-1), which the boundary tables do not hold yet. A subject with
+    // papers but no boundary data still gets a catalogue entry so its past-paper
+    // page is reachable from search and the board lists.
+    const boundarySubjects = Object.keys(GCSE[name] ?? {});
+    // A paper key that is just a renamed boundary subject ("Latin" vs
+    // "Latin (J282)") must not become a duplicate paper-only page.
+    const base = (subject) => subject.replace(/\s*\([^()]*\)/g, "").trim();
+    const boundaryBases = new Set(boundarySubjects.map(base));
+    const paperOnly = Object.keys(PAPERS[name] ?? {})
+      .filter(
+        (subject) =>
+          !(subject in (GCSE[name] ?? {})) &&
+          (PAPERS[name][subject]?.papers?.length ?? 0) > 0 &&
+          !boundaryBases.has(base(subject)),
+      )
+      .sort((a, b) => a.localeCompare(b));
+    const subjects = [...new Set([...boundarySubjects, ...paperOnly])].sort((a, b) =>
+      a.localeCompare(b),
+    );
+    const years = boundarySubjects.flatMap((subject) => yearsFor(GCSE[name][subject]));
     return {
       name,
       subjects,
+      papersOnly: paperOnly,
       labels: subjectLabels(name, subjects),
       first: years.length ? Math.min(...years) : null,
       last: years.length ? Math.max(...years) : null,

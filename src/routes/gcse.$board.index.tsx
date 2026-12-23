@@ -3,11 +3,13 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 
 import { DATA, type SubjectData } from "@/lib/grade-utils";
-import { listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
+import PAPER_COUNTS from "@/data/paper-counts.json";
+import { isPaperOnly, listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 import { SITE_URL } from "@/lib/site";
 
 const SITE = SITE_URL;
+const COUNTS = PAPER_COUNTS as Record<string, number>;
 
 export const Route = createFileRoute("/gcse/$board/")({
   loader: ({ params }) => {
@@ -129,7 +131,9 @@ function BoardPage() {
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         {info.series > 0
                           ? `${info.series} series · latest ${info.latest}`
-                          : "No published series"}
+                          : isPaperOnly(board, subject)
+                            ? `Past papers only${(COUNTS[`${board}|${subject}`] ?? 0) > 0 ? ` · ${COUNTS[`${board}|${subject}`]} docs` : ""}`
+                            : "No published series"}
                       </span>
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />

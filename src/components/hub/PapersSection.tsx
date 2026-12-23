@@ -258,11 +258,6 @@ export function PapersSection({
                 {report && (
                   <DocLink
                     paper={report}
-                    docs={{
-                      qp: row.papers.find((paper) => paper.qp)?.qp ?? null,
-                      ms: row.papers.find((paper) => paper.ms)?.ms ?? null,
-                      er: report.er,
-                    }}
                     docKey="er"
                     label="Examiner report"
                     short="ER"
@@ -409,7 +404,6 @@ function MissingPapersContent({
 
 function DocLink({
   paper,
-  docs,
   docKey,
   label,
   short,
@@ -419,7 +413,6 @@ function DocLink({
   emphasis = false,
 }: {
   paper: PaperEntry;
-  docs?: { qp?: string | null; ms?: string | null; er?: string | null };
   docKey: "qp" | "ms" | "er";
   label: string;
   short: string;
@@ -428,8 +421,7 @@ function DocLink({
   backPath: string;
   emphasis?: boolean;
 }) {
-  const trio = docs ?? paper;
-  const url = trio[docKey];
+  const url = paper[docKey];
   if (!url) {
     return (
       <span
@@ -443,15 +435,15 @@ function DocLink({
 
   return (
     <Link
-      to="/viewer/"
+      to="/viewer"
       search={{
         src: url,
         title: `${base} · ${label}`,
         base,
         doc: docKey,
-        qp: trio.qp ?? undefined,
-        ms: trio.ms ?? undefined,
-        er: trio.er ?? undefined,
+        qp: paper.qp ?? undefined,
+        ms: paper.ms ?? undefined,
+        er: paper.er ?? undefined,
         back: backPath,
       }}
       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${

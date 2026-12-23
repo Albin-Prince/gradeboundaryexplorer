@@ -909,3 +909,67 @@ or mark scheme" note; and the AQA GCSE History page lists the June 2023 Paper
 1A, 1B, 2A and 2B reports as clickable rows and shows report buttons on the
 June 2025 paper rows that have them. The rendered layout was not reviewed at
 desktop width; console logs showed no errors or warnings.
+## 2026-12-23 - Series-header reports open with their own paper; Combined Science papers
+
+**What changed.** On the GCSE paper pages (`src/components/hub/PapersSection.tsx`),
+the series-header Examiner report button now opens with the question paper and
+mark scheme links from the same paper row as the report. Before, the header
+took the question paper and mark scheme from the first paper in the series, so
+the AQA History June 2023 header report for Paper 1A opened beside Paper 1AA's
+question paper and mark scheme. When the report's own row has no question
+paper or mark scheme (56 of the 764 header reports in the GCSE library), those
+links are simply absent. The now-unused `docs` override on `DocLink` is
+removed. No paper data changed for existing subjects.
+
+Combined Science is now in the GCSE paper library on every board that
+publishes it: AQA Combined Science: Trilogy (8464, 8 series, 216 documents)
+and Synergy (8465, 8 series, 126), Edexcel Combined Science (1SC0, 6 series,
+216) and OCR Combined Science A (Gateway Science) (J250, 8 series, 273) and
+Combined Science B (Twenty First Century Science) (J260, 8 series, 177). The
+importers add the missing specifications (`scripts/import-aqa-papers.mjs`,
+`scripts/import-edexcel-papers.mjs` where 1SC0 shares `gcse16-science` with the
+separate sciences, `scripts/import-ocr-papers.mjs`, and the two OCR pages in
+`scripts/scrape-ocr-papers.mjs`). OCR writes J250 question-paper units with a
+dash (`J250-01`) and mark schemes with a slash (`J250/01`), so the importer
+normalises the dash; J260 question-paper labels are title-cased from OCR's
+"Combined science" to "Combined Science" so they match the report rows. The
+J260 page's legacy A171/A172/A173/A181 rows and blank units are skipped
+instead of being retagged to J260.
+
+Combined Science grade boundaries are paired grades (9-9 ... 1-1) and are still
+outside the boundary tables, so these subjects have no boundary table,
+calculator or explorer entry. `scripts/build-catalog.mjs` adds subjects that
+have papers in `src/data/papers.json` but no boundary data to the catalogue,
+`scripts/refresh-papers.mjs` runs it after `merge-papers.mjs`, and the Vite
+page list adds a hub page but no calculator page for them. `resolveHub` returns
+`data: null` for these subjects; the hub route renders a new `PaperOnlyHub`
+page with the papers and a note about paired grades, and the calculator route
+returns 404. Each board's `papersOnly` list in `gcse-catalog.json` drives the
+"Past papers only" / "Past papers · N official docs" labels on the board and
+course cards, without pulling the boundary dataset into those list routes; the
+static HTML layer has a paper-only subject page, and the "Combined Science is
+not included yet" copy in the courses pages and static content now says the
+papers are included while paired-grade boundaries are not.
+
+**Verified.** `npx tsc --noEmit`, `npx eslint .`, `npx vitest run` (34 tests),
+`npm run build` (411 static pages, 411 sitemap URLs) and `npm run check:build`
+passed. In the preview at 127.0.0.1:5000: the AQA History page's June 2023
+header report link carries only the examiner report (no qp/ms parameters) and
+the viewer shows only the Examiner report; the AQA History June 2025 header
+report links its own Paper 1B question paper (that row has QP + ER); the OCR
+Combined Science A June 2025 header report opens with its own Paper 1 question
+paper, mark scheme and examiner report; the AQA Trilogy, Edexcel 1SC0 and OCR
+J250/J260 pages load their paper lists (216, 216, 273, 177 documents); and the
+AQA board and courses pages list Combined Science as past papers only. A data
+check found 127 GCSE paper subjects, 859 series and 9,821 documents, with no
+duplicate row keys and no row without a document. The commit was also checked
+on its own in a clean worktree: `npx tsc --noEmit`, `npx vitest run` (20
+tests), `npm run build` (449 static pages) and `npm run check:build` (449
+sitemap URLs) passed.
+
+**Not covered.** Paired-grade Combined Science boundaries, calculator and
+explorer comparison are still not implemented. The link checker was not run
+for the 1,008 new document links; they come from the boards' own pages and
+existing URL patterns. OCR J250 2018, 2020 and 2021 publish question papers
+only; the legacy 2016-2017 J260 rows are left out; OCR erratum rows stay as
+separate question-paper rows as on the other OCR pages.

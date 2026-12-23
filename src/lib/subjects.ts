@@ -26,13 +26,14 @@ export {
 export function resolveHub(
   boardParam: string,
   subjectParam: string,
-): { board: string; subject: string; data: SubjectData } | null {
+): { board: string; subject: string; data: SubjectData | null } | null {
   const board = resolveBoard(boardParam);
   if (!board) return null;
   const subject = resolveSubject(board, subjectParam);
   if (!subject) return null;
-  const data = DATA.GCSE[board]?.[subject];
-  if (!data) return null;
+  // Subjects with official papers but no boundary table (GCSE Combined
+  // Science, a double award with paired grades) still resolve, with data null.
+  const data = DATA.GCSE[board]?.[subject] ?? null;
   return { board, subject, data };
 }
 
@@ -73,7 +74,8 @@ export function successorSubjects(
   return listSubjects(board)
     .filter((name) => name !== subject && base(name) === base(subject))
     .map((name) => {
-      const years = seriesOf(DATA.GCSE[board][name]);
+      const data = DATA.GCSE[board]?.[name];
+      const years = data ? seriesOf(data) : [];
       return { name, from: years.length > 0 ? Math.min(...years) : Number.NaN };
     })
     .filter((candidate) => Number.isFinite(candidate.from) && candidate.from > latest)

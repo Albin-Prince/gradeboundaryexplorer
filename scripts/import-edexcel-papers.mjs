@@ -46,6 +46,10 @@ const RULES = {
   "english-language-lift": ["English Language 2.0 (01 02)"],
   "gcse15-englit": ["English Literature (01 02)"],
   "gcse16-science": [
+    // Combined Science (1SC0) shares the Science specification code with the
+    // separate sciences; its files are named 1sc0-1bf-que and titled "Science
+    // Paper 1BF". Match the file code before the separate-science titles.
+    { test: (r) => /1sc0/i.test(r.url), subject: "Combined Science (1SC0)" },
     { test: (r) => /Biology\s+Paper/i.test(r.title), subject: "Biology (Foundation) (1F 2F)" },
     { test: (r) => /Chemistry\s+Paper/i.test(r.title), subject: "Chemistry (Foundation) (1F 2F)" },
     { test: (r) => /Physics\s+Paper/i.test(r.title), subject: "Physics (Foundation) (1F 2F)" },
@@ -207,6 +211,12 @@ function labelFromCode(code, isHistory) {
   // 3RB0_2BX covers Paper 2B and 2C; the paper row uses the shorter label.
   if (/^\d[A-C]X$/.test(code)) return `Paper ${code.slice(0, 2)}`;
   if (/^\d[A-Z]$/.test(code) || /^[BP]\d$/.test(code)) return `Paper ${code}`;
+  // Combined Science 1SC0 files: 1bf = Biology Paper 1 Foundation, 2ph = Physics Paper 2 Higher.
+  const science = /^([12])([BCP])([FH])$/.exec(code);
+  if (science) {
+    const subject = { B: "Biology", C: "Chemistry", P: "Physics" }[science[2]];
+    return `${subject} Paper ${science[1]} (${science[3] === "H" ? "Higher" : "Foundation"})`;
+  }
   return null;
 }
 

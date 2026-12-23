@@ -44,6 +44,7 @@ const PREDICTION_YEAR = Math.max(newestYear(GCSE), newestYear(ALEVEL_RAW)) + 1;
 const PAPER_COUNTS = JSON.parse(
   fs.readFileSync(path.join(root, "src/data/paper-counts.json"), "utf8"),
 );
+const PAPERS = JSON.parse(fs.readFileSync(path.join(root, "src/data/papers.json"), "utf8"));
 const CATALOG = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse-catalog.json"), "utf8"));
 const SUBJECT_LABELS = new Map();
 for (const board of CATALOG.boards ?? []) {
@@ -66,9 +67,19 @@ const SERIES_SOURCES = JSON.parse(
 );
 
 const BOARDS = Object.keys(GCSE).sort();
+// The catalogue adds paper-only subjects (Combined Science) that are not in the
+// boundary dataset but still have a public past-paper page.
+const CATALOG_SUBJECTS = new Map();
+for (const entry of CATALOG.boards ?? []) {
+  CATALOG_SUBJECTS.set(entry.name, entry.subjects ?? []);
+}
+function listedSubjects(board) {
+  const subjects = CATALOG_SUBJECTS.get(board) ?? Object.keys(GCSE[board] ?? {});
+  return [...subjects].sort((a, b) => a.localeCompare(b));
+}
 const SUBJECTS = new Map();
 for (const board of BOARDS) {
-  for (const subject of Object.keys(GCSE[board] ?? {})) {
+  for (const subject of listedSubjects(board)) {
     SUBJECTS.set(slugify(board) + "/" + slugify(subject), { board, subject });
   }
 }
@@ -320,7 +331,7 @@ function boardCards() {
         esc(board) +
         "</strong>" +
         '<span class="static-muted">' +
-        Object.keys(GCSE[board]).length +
+        listedSubjects(board).length +
         " subjects</span>" +
         '<span class="static-link">Browse ' +
         esc(board) +
@@ -332,7 +343,12 @@ function boardCards() {
 
 function subjectCard(board, subject, latest) {
   const href = "/gcse/" + slugify(board) + "/" + slugify(subject);
-  const detail = latest ? latest.latest + " · " + latest.tier : "No published series";
+  const papers = PAPER_COUNTS[board + "|" + subject] ?? 0;
+  const detail = latest
+    ? latest.latest + " · " + latest.tier
+    : papers > 0
+      ? papers + " official papers"
+      : "No published series";
   return (
     '<li><a href="' +
     esc(href) +
@@ -346,7 +362,7 @@ function subjectCard(board, subject, latest) {
 
 function homePage() {
   const subjectCount = BOARDS.reduce(
-    (total, board) => total + Object.keys(GCSE[board] ?? {}).length,
+    (total, board) => total + listedSubjects(board).length,
     0,
   );
   const latest = latestSeries("AQA", "Mathematics");
@@ -403,7 +419,7 @@ function homePage() {
 }
 
 function gcsePage() {
-  const totalSubjects = BOARDS.reduce((n, board) => n + Object.keys(GCSE[board]).length, 0);
+  const totalSubjects = BOARDS.reduce((n, board) => n + listedSubjects(board).length, 0);
   return {
     title: "GCSE grade boundaries by board and subject | Grade Explorer",
     description:
@@ -425,7 +441,7 @@ function gcsePage() {
 }
 
 function boardPage(board) {
-  const subjects = Object.keys(GCSE[board] ?? {}).sort((a, b) => a.localeCompare(b));
+  const subjects = listedSubjects(board);
   const list = subjects
     .map((subject) => subjectCard(board, subject, latestSeries(board, subject)))
     .join("");
@@ -468,7 +484,7 @@ function boardPage(board) {
 
 function subjectPage(board, subject) {
   const latest = latestSeries(board, subject);
-  if (!latest) return null;
+  if (!latest) return paperOnlySubjectPage(board, subject);
   const path = "/gcse/" + slugify(board) + "/" + slugify(subject);
   const name = subjectLabel(board, subject);
   const faq = [
@@ -591,6 +607,117 @@ function subjectPage(board, subject) {
         seriesTable(latest.data, latest.tier, board) +
         "</section>" +
         faqHtml,
+    }),
+  };
+}
+
+/**
+ * Static fallback for a subject with official papers but no boundary table
+ * (Combined Science). Mirrors the client page: it explains the paired grades
+ * and lists every question paper, mark scheme and examiner report by series.
+ */
+function paperOnlySubjectPage(board, subject) {
+  const entry = PAPERS?.[board]?.[subject];
+  if (!entry || !Array.isArray(entry.papers) || entry.papers.length === 0) return null;
+  const path = "/gcse/" + slugify(board) + "/" + slugify(subject);
+  const name = subjectLabel(board, subject);
+  const docLink = (url, label) =>
+    url
+      ? '<a href="' +
+        esc(url) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        label +
+        "</a>"
+      : "—";
+  let documents = 0;
+  const seriesHtml = entry.papers
+    .map((series, index) => {
+      const rows = series.papers
+        .map((paper) => {
+          documents +=
+            Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er));
+          return (
+            "<tr><td>" +
+            esc(paper.label) +
+            "</td><td>" +
+            docLink(paper.qp, "Question paper") +
+            "</td><td>" +
+            docLink(paper.ms, "Mark scheme") +
+            "</td><td>" +
+            docLink(paper.er, "Examiner report") +
+            "</td></tr>"
+          );
+        })
+        .join("");
+      return (
+        "<details" +
+        (index === 0 ? " open" : "") +
+        "><summary>" +
+        esc(series.label) +
+        " · " +
+        series.papers.length +
+        " paper" +
+        (series.papers.length === 1 ? "" : "s") +
+        "</summary>" +
+        '<div class="static-scroll"><table class="static-table"><thead><tr><th>Paper</th><th>Question paper</th><th>Mark scheme</th><th>Examiner report</th></tr></thead><tbody>' +
+        rows +
+        "</tbody></table></div></details>"
+      );
+    })
+    .join("");
+  return {
+    title:
+      board + " GCSE " + name + " past papers, mark schemes and examiner reports | Grade Explorer",
+    description:
+      "Official " +
+      board +
+      " GCSE " +
+      name +
+      " question papers, mark schemes and examiner reports grouped by series. " +
+      name +
+      " is a double award with paired grades (9-9 to 1-1), so its boundary tables are not shown yet.",
+    canonical: SITE + path,
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "GCSE", path: "/gcse" },
+      { name: board, path: "/gcse/" + slugify(board) },
+      { name, path },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "GCSE", href: "/gcse" },
+        { label: board, href: "/gcse/" + slugify(board) },
+        { label: name },
+      ],
+      eyebrow: "GCSE · " + board + " · Past papers",
+      h1: board + " GCSE " + name + " past papers",
+      lede:
+        "Official " +
+        board +
+        " question papers, mark schemes and examiner reports for " +
+        name +
+        ", grouped by exam series and linked to " +
+        board +
+        "’s own PDFs.",
+      badges: [
+        board + " GCSE",
+        "Double award",
+        documents.toLocaleString("en-GB") + " official PDFs",
+      ],
+      main:
+        '<div class="static-card static-section"><h2>About the boundaries for this subject</h2><p class="static-muted">' +
+        esc(name) +
+        " is a double award. " +
+        esc(board) +
+        " publishes its grade boundaries as paired grades (9-9 to 1-1), and paired-grade boundary tables are not in Grade Explorer yet, so this page lists the past papers instead of a boundary table or calculator. The official boundaries are on <a href=\"" +
+        esc(SOURCES[board] ?? SOURCES.AQA) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        esc(board) +
+        "’s grade boundaries page</a>.</p></div>" +
+        '<section class="static-card static-section"><h2>Past papers, mark schemes and examiner reports</h2>' +
+        seriesHtml +
+        "</section>",
     }),
   };
 }
@@ -824,10 +951,18 @@ function coursesGcsePage() {
 }
 
 function coursesBoardPage(board) {
-  const subjects = Object.keys(GCSE[board] ?? {}).sort((a, b) => a.localeCompare(b));
+  const subjects = listedSubjects(board);
   const list = subjects
     .map((subject) => {
       const count = PAPER_COUNTS[board + "|" + subject] ?? 0;
+      const hasBoundaries = Boolean(GCSE[board]?.[subject]);
+      const detail = hasBoundaries
+        ? count > 0
+          ? count + " papers · boundaries · converter"
+          : "Boundaries · converter"
+        : count > 0
+          ? count + " papers · paired-grade boundaries not shown yet"
+          : "No published papers yet";
       return (
         '<li><a href="/gcse/' +
         slugify(board) +
@@ -836,7 +971,7 @@ function coursesBoardPage(board) {
         '"><strong>' +
         esc(subjectLabel(board, subject)) +
         "</strong><span>" +
-        (count > 0 ? count + " papers · boundaries · converter" : "Boundaries · converter") +
+        detail +
         "</span></a></li>"
       );
     })

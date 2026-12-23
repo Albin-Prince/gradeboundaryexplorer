@@ -29,7 +29,9 @@ export const Route = createFileRoute("/gcse/")({
 function seriesRange(board: string): { first: number; last: number } | null {
   const years = new Set<number>();
   for (const subject of listSubjects(board)) {
-    const data = DATA.GCSE[board][subject];
+    // Paper-only subjects (Combined Science) have no boundary years to count.
+    const data = DATA.GCSE[board]?.[subject];
+    if (!data) continue;
     for (const tier of data.tiers ?? []) {
       for (const year of Object.keys(data.years?.[tier] ?? {})) years.add(Number(year));
     }

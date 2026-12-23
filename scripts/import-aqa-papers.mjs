@@ -33,6 +33,8 @@ const SUBJECTS = {
   8461: "Biology",
   8462: "Chemistry",
   8463: "Physics",
+  8464: "Combined Science: Trilogy",
+  8465: "Combined Science: Synergy",
   8525: "Computer Science (8525)",
   8552: "Design & Technology",
   8572: "Media Studies",

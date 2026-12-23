@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
-import { gradesFor } from "@/lib/grade-utils";
+import { gradesFor, type SubjectData } from "@/lib/grade-utils";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
+import { PaperOnlyHub } from "@/components/hub/PaperOnlyHub";
 import { PapersSection } from "@/components/hub/PapersSection";
 import {
   availableGrades,
@@ -45,11 +46,15 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Grade boundaries | Grade Explorer" }] };
-    const { board, subject } = loaderData;
+    const { board, subject, data } = loaderData;
     const name = subjectLabel(board, subject);
-    const title = `${board} GCSE ${name} grade boundaries | Grade Explorer`;
-    const description = `${board} GCSE ${name} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`;
     const url = `${SITE_URL}/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+    const title = data
+      ? `${board} GCSE ${name} grade boundaries | Grade Explorer`
+      : `${board} GCSE ${name} past papers, mark schemes and examiner reports | Grade Explorer`;
+    const description = data
+      ? `${board} GCSE ${name} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`
+      : `Official ${board} GCSE ${name} question papers, mark schemes and examiner reports by series. ${name} is a double award with paired grades (9-9 to 1-1), so its boundary tables are not shown yet.`;
     return {
       meta: [
         { title },
@@ -67,6 +72,22 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
 
 function SubjectHubPage() {
   const { board, subject, data } = Route.useLoaderData();
+  const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+  // A paper-only subject (Combined Science) has no boundary data; the two
+  // views are separate components so each keeps a stable hook order.
+  if (!data) return <PaperOnlyHub board={board} subject={subject} backPath={subjectPath} />;
+  return <BoundaryHubPage board={board} subject={subject} data={data} />;
+}
+
+function BoundaryHubPage({
+  board,
+  subject,
+  data,
+}: {
+  board: string;
+  subject: string;
+  data: SubjectData;
+}) {
   const name = subjectLabel(board, subject);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();

@@ -6,7 +6,7 @@ import { ArrowRight, Search } from "lucide-react";
 
 import PAPER_COUNTS from "@/data/paper-counts.json";
 import { listCoursesPublic } from "@/lib/courses.functions";
-import { listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
+import { isPaperOnly, listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COUNTS = PAPER_COUNTS as Record<string, number>;
@@ -231,9 +231,11 @@ export function BoardSubjects({ board }: { board: string }) {
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold">{label}</span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
-                        {hasPapers(board, subject)
-                          ? "Boundaries · converter · past papers"
-                          : "Boundaries · converter"}
+                        {isPaperOnly(board, subject)
+                          ? `Past papers · ${COUNTS[`${board}|${subject}`] ?? 0} official docs`
+                          : hasPapers(board, subject)
+                            ? "Boundaries · converter · past papers"
+                            : "Boundaries · converter"}
                       </span>
                     </span>
                     <ArrowRight

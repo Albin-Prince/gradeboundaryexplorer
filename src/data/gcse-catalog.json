@@ -15,6 +15,8 @@
         "Chemistry",
         "Chinese (Spoken Mandarin)",
         "Citizenship Studies",
+        "Combined Science: Synergy",
+        "Combined Science: Trilogy",
         "Computer Science (8520)",
         "Computer Science (8525)",
         "Dance",
@@ -63,6 +65,10 @@
         "Statistics",
         "Urdu"
       ],
+      "papersOnly": [
+        "Combined Science: Synergy",
+        "Combined Science: Trilogy"
+      ],
       "labels": {
         "Art & Design (3D Design)": "Art & Design (3D Design)",
         "Art & Design (Art Craft & Design)": "Art & Design (Art Craft & Design)",
@@ -76,6 +82,8 @@
         "Chemistry": "Chemistry",
         "Chinese (Spoken Mandarin)": "Chinese (Spoken Mandarin)",
         "Citizenship Studies": "Citizenship Studies",
+        "Combined Science: Synergy": "Combined Science: Synergy",
+        "Combined Science: Trilogy": "Combined Science: Trilogy",
         "Computer Science (8520)": "Computer Science (8520)",
         "Computer Science (8525)": "Computer Science (8525)",
         "Dance": "Dance",
@@ -144,6 +152,7 @@
         "Chemistry (Foundation) (1F 2F)",
         "Chinese (Foundation) (1F 2F 3F 4F)",
         "Citizenship Studies (01 02)",
+        "Combined Science (1SC0)",
         "Computer Science (01 & 02)",
         "Computer Science (01 02)",
         "Design & Technology (02 1A)",
@@ -183,6 +192,9 @@
         "Turkish (Foundation) (1F 2F 3F 4F)",
         "Urdu (Foundation) (1F 2F 3F 4F)"
       ],
+      "papersOnly": [
+        "Combined Science (1SC0)"
+      ],
       "labels": {
         "Arabic (Foundation) (1F 2F 3F 4F)": "Arabic",
         "Art & Design: 3D Design (01 02)": "Art & Design: 3D Design",
@@ -198,6 +210,7 @@
         "Chemistry (Foundation) (1F 2F)": "Chemistry",
         "Chinese (Foundation) (1F 2F 3F 4F)": "Chinese",
         "Citizenship Studies (01 02)": "Citizenship Studies",
+        "Combined Science (1SC0)": "Combined Science (1SC0)",
         "Computer Science (01 & 02)": "Computer Science (2018–2019)",
         "Computer Science (01 02)": "Computer Science (2022–2026)",
         "Design & Technology (02 1A)": "Design & Technology",
@@ -265,6 +278,8 @@
         "Classical Greek (J292)",
         "Classical Greek (J292F)",
         "Classical Greek (J292H)",
+        "Combined Science A (Gateway Science) (J250)",
+        "Combined Science B (Twenty First Century Science) (J260)",
         "Computer Science (J276)",
         "Computer Science (J277)",
         "Design & Technology",
@@ -292,6 +307,10 @@
         "Psychology",
         "Religious Studies"
       ],
+      "papersOnly": [
+        "Combined Science A (Gateway Science) (J250)",
+        "Combined Science B (Twenty First Century Science) (J260)"
+      ],
       "labels": {
         "Ancient History": "Ancient History",
         "Art & Design: 3D Design": "Art & Design: 3D Design",
@@ -315,6 +334,8 @@
         "Classical Greek (J292)": "Classical Greek (J292)",
         "Classical Greek (J292F)": "Classical Greek (J292F)",
         "Classical Greek (J292H)": "Classical Greek (J292H)",
+        "Combined Science A (Gateway Science) (J250)": "Combined Science A (Gateway Science) (J250)",
+        "Combined Science B (Twenty First Century Science) (J260)": "Combined Science B (Twenty First Century Science) (J260)",
         "Computer Science (J276)": "Computer Science (J276)",
         "Computer Science (J277)": "Computer Science (J277)",
         "Design & Technology": "Design & Technology",

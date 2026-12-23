@@ -27,8 +27,9 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
   loader: async ({ params }) => {
     const { resolveHub } = await import("@/lib/subjects");
     const resolved = resolveHub(params.board, params.subject);
-    if (!resolved) throw notFound();
-    return resolved;
+    // A paper-only subject (Combined Science) has no boundaries to calculate with.
+    if (!resolved || !resolved.data) throw notFound();
+    return { board: resolved.board, subject: resolved.subject, data: resolved.data };
   },
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Grade calculator | Grade Explorer" }] };

@@ -7,6 +7,8 @@ export type CatalogBoard = {
   labels: Record<string, string>;
   first: number | null;
   last: number | null;
+  /** Subjects with official past papers but no boundary table (Combined Science). */
+  papersOnly?: string[];
 };
 
 const BOARDS = CATALOG.boards as unknown as CatalogBoard[];
@@ -34,6 +36,10 @@ export function boardRange(board: string): { first: number; last: number } | nul
 
 export function hasSubject(board: string, subject: string): boolean {
   return listSubjects(board).includes(subject);
+}
+
+export function isPaperOnly(board: string, subject: string): boolean {
+  return BOARDS.find((item) => item.name === board)?.papersOnly?.includes(subject) ?? false;
 }
 
 export function resolveBoard(slug: string): string | null {

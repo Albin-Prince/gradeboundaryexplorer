@@ -31,6 +31,8 @@ const GCSE_BUILD_STEPS = [
   "import-ocr-papers.mjs",
   "import-edexcel-papers.mjs",
   "merge-papers.mjs",
+  // Paper-only subjects (Combined Science) enter the catalogue from papers.json.
+  "build-catalog.mjs",
 ];
 const ALEVEL_BUILD_STEPS = ["build-alevel-papers.mjs"];
 

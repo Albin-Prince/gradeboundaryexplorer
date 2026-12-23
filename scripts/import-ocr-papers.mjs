@@ -21,6 +21,10 @@ const MAP = {
     h: "Chemistry B (Twenty First Century Science) (J258H)",
   },
   J249: { f: "Physics A (Gateway Science) (J249F)", h: "Physics A (Gateway Science) (J249H)" },
+  // Combined Science is a double award: both tiers stay in one subject page
+  // and the tier is written into each paper label ("Paper 1 (Foundation)").
+  J250: { all: "Combined Science A (Gateway Science) (J250)" },
+  J260: { all: "Combined Science B (Twenty First Century Science) (J260)" },
   J259: {
     f: "Physics B (Twenty First Century Science) (J259F)",
     h: "Physics B (Twenty First Century Science) (J259H)",
@@ -155,13 +159,16 @@ for (const [slug, page] of Object.entries(raw)) {
     // Inserts and modified-format copies are not the paper itself.
     if (/\binsert\b|modified/i.test(row.paper)) continue;
     if (!row.unit) continue;
-    let unit = row.unit.trim();
+    // OCR writes Combined Science question-paper units with a dash (J250-01)
+    // and mark schemes with a slash (J250/01); one spelling keeps them paired.
+    let unit = row.unit.trim().replace(/^([A-Z]\d{3})-(\d{1,2})$/i, "$1/$2");
     let spec = unit.split("/")[0].toUpperCase();
     if (!MAP[spec]) continue;
     // OCR misfiles a few shared reports under a different specification code
     // (the History B page lists "J410/13/16/19"); trust the page's own code
-    // when the row's code does not belong to the page at all.
-    if (pageSpec && !slugSpecs.includes(spec) && MAP[pageSpec]) {
+    // when the row's code does not belong to the page at all. Legacy pre-2016
+    // unit codes (A171, A172, A173, A181 on the J260 page) are not retagged.
+    if (pageSpec && /^J\d{3}$/i.test(spec) && !slugSpecs.includes(spec) && MAP[pageSpec]) {
       const slash = unit.indexOf("/");
       spec = pageSpec;
       unit = pageSpec + (slash === -1 ? "" : unit.slice(slash));
