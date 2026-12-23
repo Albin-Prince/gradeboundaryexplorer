@@ -1,4 +1,5 @@
 export type PaperDocLinks = { qp: string | null; ms: string | null; er: string | null };
+export type PaperDocKey = keyof PaperDocLinks;
 export type PaperEntry = PaperDocLinks & { code: string; label: string };
 export type PaperSeries = {
   id: string;
@@ -20,6 +21,40 @@ export function countDocuments(data: SubjectPapers | null): number {
       ),
     0,
   );
+}
+
+/**
+ * The paper row that a series header links to as its quick "Examiner report".
+ * Prefer a report attached to a real paper row: endorsement and coursework-only
+ * reports (English Language, Music, Art) sort first but are not the series
+ * report students expect there.
+ */
+export function seriesHeaderReport(series: PaperSeries): PaperEntry | undefined {
+  return (
+    series.papers.find((paper) => paper.er && (paper.qp || paper.ms)) ??
+    series.papers.find((paper) => paper.er)
+  );
+}
+
+/**
+ * The viewer search fields for one document button. The document link and the
+ * qp, ms and er links all come from that same paper row, so a header report
+ * never opens beside another paper's question paper or mark scheme; missing
+ * documents stay undefined. Returns null when the row has no link for `docKey`.
+ */
+export function docViewerLinks(
+  paper: PaperEntry,
+  docKey: PaperDocKey,
+): { src: string; doc: PaperDocKey; qp?: string; ms?: string; er?: string } | null {
+  const src = paper[docKey];
+  if (!src) return null;
+  return {
+    src,
+    doc: docKey,
+    qp: paper.qp ?? undefined,
+    ms: paper.ms ?? undefined,
+    er: paper.er ?? undefined,
+  };
 }
 
 /**

@@ -4,7 +4,14 @@ import { ChevronDown, FileText, RotateCw } from "lucide-react";
 
 import { useServerFn } from "@tanstack/react-start";
 import { getSubjectPapers } from "@/lib/papers.functions";
-import { countDocuments, type PaperEntry, type SubjectPapers } from "@/lib/papers";
+import {
+  countDocuments,
+  docViewerLinks,
+  seriesHeaderReport,
+  type PaperDocKey,
+  type PaperEntry,
+  type SubjectPapers,
+} from "@/lib/papers";
 import { lastViewedBase } from "@/lib/viewer-memory";
 import MISSING_RESOURCES_RAW from "@/data/missing-paper-resources.json";
 
@@ -216,12 +223,7 @@ export function PapersSection({
           // such as the Edexcel Maths Chief examiner report and the extra AQA
           // History option reports. The header keeps one quick report link.
           const rows = row.papers.filter((paper) => paper.qp || paper.ms || paper.er);
-          // Prefer a report attached to a real paper row: endorsement and
-          // coursework-only reports (English Language, Music, Art) sort first
-          // but are not the series report students expect here.
-          const report =
-            row.papers.find((paper) => paper.er && (paper.qp || paper.ms)) ??
-            row.papers.find((paper) => paper.er);
+          const report = seriesHeaderReport(row);
           return (
             <div
               key={row.id}
@@ -413,7 +415,7 @@ function DocLink({
   emphasis = false,
 }: {
   paper: PaperEntry;
-  docKey: "qp" | "ms" | "er";
+  docKey: PaperDocKey;
   label: string;
   short: string;
   board: string;
@@ -421,8 +423,8 @@ function DocLink({
   backPath: string;
   emphasis?: boolean;
 }) {
-  const url = paper[docKey];
-  if (!url) {
+  const links = docViewerLinks(paper, docKey);
+  if (!links) {
     return (
       <span
         className="inline-flex items-center rounded-md border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
@@ -437,13 +439,9 @@ function DocLink({
     <Link
       to="/viewer"
       search={{
-        src: url,
+        ...links,
         title: `${base} · ${label}`,
         base,
-        doc: docKey,
-        qp: paper.qp ?? undefined,
-        ms: paper.ms ?? undefined,
-        er: paper.er ?? undefined,
         back: backPath,
       }}
       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${

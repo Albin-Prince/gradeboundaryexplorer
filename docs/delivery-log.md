@@ -919,7 +919,14 @@ the AQA History June 2023 header report for Paper 1A opened beside Paper 1AA's
 question paper and mark scheme. When the report's own row has no question
 paper or mark scheme (56 of the 764 header reports in the GCSE library), those
 links are simply absent. The now-unused `docs` override on `DocLink` is
-removed. No paper data changed for existing subjects.
+removed. The header row is chosen by `seriesHeaderReport` and the link's
+viewer fields (`src`, `doc`, `qp`, `ms`, `er`) are built from that one row by
+`docViewerLinks`, both in `src/lib/papers.ts`. A focused test in
+`src/lib/papers.test.ts` pins the viewer fields for the AQA History June 2023
+Paper 1A report (the report only, never Paper 1AA's question paper or mark
+scheme), the June 2025 Paper 1B report (its own question paper, no mark
+scheme) and the row-selection fallbacks. No paper data changed for existing
+subjects.
 
 Combined Science is now in the GCSE paper library on every board that
 publishes it: AQA Combined Science: Trilogy (8464, 8 series, 216 documents)
@@ -967,9 +974,15 @@ on its own in a clean worktree: `npx tsc --noEmit`, `npx vitest run` (20
 tests), `npm run build` (449 static pages) and `npm run check:build` (449
 sitemap URLs) passed.
 
+Follow-up: `npx vitest run src/lib/papers.test.ts` (5 tests), the full
+`npx vitest run` (39 tests in the working tree), `npx tsc --noEmit` and
+`npx eslint` on the changed files passed. A link check of all 1,008 unique
+Combined Science document URLs (372 question papers, 330 mark schemes, 306
+examiner reports: 342 on cdn.sanity.io, 216 on qualifications.pearson.com, 450
+on www.ocr.org.uk) returned HTTP 206 with `application/pdf` for every URL, with
+no redirects and no broken links.
+
 **Not covered.** Paired-grade Combined Science boundaries, calculator and
-explorer comparison are still not implemented. The link checker was not run
-for the 1,008 new document links; they come from the boards' own pages and
-existing URL patterns. OCR J250 2018, 2020 and 2021 publish question papers
-only; the legacy 2016-2017 J260 rows are left out; OCR erratum rows stay as
-separate question-paper rows as on the other OCR pages.
+explorer comparison are still not implemented. OCR J250 2018, 2020 and 2021
+publish question papers only; the legacy 2016-2017 J260 rows are left out; OCR
+erratum rows stay as separate question-paper rows as on the other OCR pages.
