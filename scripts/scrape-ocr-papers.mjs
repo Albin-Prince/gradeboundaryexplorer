@@ -42,7 +42,13 @@ const QUALS = [
   "religious-studies-j625-j125-from-2016",
 ];
 
-const MONTHS = { january: "January", june: "June", november: "November", march: "March", october: "October" };
+const MONTHS = {
+  january: "January",
+  june: "June",
+  november: "November",
+  march: "March",
+  october: "October",
+};
 
 function decode(text) {
   return text
@@ -65,11 +71,17 @@ function parsePage(html, pageUrl) {
   const rows = [];
 
   // Each series is an <h4> with an id ending "-{year}-{month}-series".
-  const seriesRe = /<h4[^>]*id="[^"]*-(\d{4})-(january|june|november|march|october)-series[^"]*"[^>]*>\s*<span>([^<]+)<\/span>/g;
+  const seriesRe =
+    /<h4[^>]*id="[^"]*-(\d{4})-(january|june|november|march|october)-series[^"]*"[^>]*>\s*<span>([^<]+)<\/span>/g;
   const starts = [];
   let m;
   while ((m = seriesRe.exec(html))) {
-    starts.push({ index: m.index, year: Number(m[1]), month: m[2].toLowerCase(), label: decode(m[3]) });
+    starts.push({
+      index: m.index,
+      year: Number(m[1]),
+      month: m[2].toLowerCase(),
+      label: decode(m[3]),
+    });
   }
 
   for (let i = 0; i < starts.length; i += 1) {
@@ -83,10 +95,14 @@ function parsePage(html, pageUrl) {
     let t;
     while ((t = tierRe.exec(chunk))) {
       const text = decode(t[1]);
-      tiers.push({ index: t.index, tier: /foundation/i.test(text) ? "Foundation" : /higher/i.test(text) ? "Higher" : null });
+      tiers.push({
+        index: t.index,
+        tier: /foundation/i.test(text) ? "Foundation" : /higher/i.test(text) ? "Higher" : null,
+      });
     }
 
-    const linkRe = /<a href="(\/Images\/[^"]+\.pdf)"[^>]*>([^<]+)<\/a>\s*(?:<span class="unit-code">([^<]*)<\/span>)?/g;
+    const linkRe =
+      /<a href="(\/Images\/[^"]+\.pdf)"[^>]*>([^<]+)<\/a>\s*(?:<span class="unit-code">([^<]*)<\/span>)?/g;
     let a;
     while ((a = linkRe.exec(chunk))) {
       const label = decode(a[2]);
@@ -94,7 +110,11 @@ function parsePage(html, pageUrl) {
       if (!kind) continue;
       const previousTiers = tiers.filter((row) => row.index < a.index);
       const tier = previousTiers.length ? previousTiers[previousTiers.length - 1].tier : null;
-      const rest = label.split(/\s+-\s+/).slice(1).join(" - ") || "Paper";
+      const rest =
+        label
+          .split(/\s+-\s+/)
+          .slice(1)
+          .join(" - ") || "Paper";
       rows.push({
         page: pageUrl,
         seriesId: `${starts[i].year}-${starts[i].month}`,

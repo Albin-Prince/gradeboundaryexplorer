@@ -25,29 +25,58 @@ async function query(body) {
 const base = {
   query: "",
   hitsPerPage: 1000,
-  facetFilters: [["category:Pearson-UK:Category/Exam-materials"], ["category:Pearson-UK:Qualification-Family/GCSE"]],
   attributesToRetrieve: ["url", "title", "category", "extension"],
 };
+const FILTERS = [
+  ["category:Pearson-UK:Category/Exam-materials"],
+  ["category:Pearson-UK:Qualification-Family/GCSE"],
+];
 
-const first = await query({ ...base, page: 0 });
-const pages = first.nbPages;
-const hits = [...first.hits];
-console.log("gcse exam materials:", first.nbHits, "pages:", pages);
+// The index only returns the first 10,000 hits of one query. That limit used to
+// drop the newest series (including June 2025) from the export, so ask for one
+// exam series at a time; each series is well under the cap.
+const facet = await query({
+  ...base,
+  hitsPerPage: 0,
+  facetFilters: FILTERS,
+  facets: ["category"],
+  maxValuesPerFacet: 2000,
+});
+const SERIES_PREFIX = "Pearson-UK:Exam-Series/";
+const seriesList = Object.keys(facet.facets?.category ?? {})
+  .filter((category) => category.startsWith(SERIES_PREFIX))
+  .sort();
+console.log("gcse exam materials:", facet.nbHits, "series:", seriesList.length);
 
-for (let page = 1; page < pages; page += 1) {
-  const next = await query({ ...base, page });
-  hits.push(...next.hits);
-  process.stdout.write(`\rpage ${page + 1}/${pages}`);
+const hits = [];
+for (const series of seriesList) {
+  let page = 0;
+  let pages = 1;
+  while (page < pages) {
+    const json = await query({
+      ...base,
+      page,
+      facetFilters: [...FILTERS, [`category:${series}`]],
+    });
+    pages = json.nbPages;
+    hits.push(...(json.hits ?? []));
+    page += 1;
+  }
+  console.log("ok", series.slice(SERIES_PREFIX.length), hits.length);
 }
-console.log("");
 
-const rows = hits
-  .filter((hit) => hit.extension === "PDF" || /\.pdf$/i.test(hit.url ?? ""))
-  .map((hit) => ({
+// A record can carry more than one series facet, so keep each URL once.
+const rowsByUrl = new Map();
+for (const hit of hits) {
+  if (!hit.url) continue;
+  if (!(hit.extension === "PDF" || /\.pdf$/i.test(hit.url))) continue;
+  rowsByUrl.set(hit.url, {
     url: hit.url.startsWith("http") ? hit.url : "https://qualifications.pearson.com" + hit.url,
     title: hit.title,
     categories: hit.category ?? [],
-  }));
+  });
+}
+const rows = [...rowsByUrl.values()];
 
 await fs.mkdir(path.dirname(OUT), { recursive: true });
 await fs.writeFile(OUT, JSON.stringify(rows, null, 1));

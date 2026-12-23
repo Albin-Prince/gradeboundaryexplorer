@@ -9,57 +9,59 @@ const OUT = path.join(process.cwd(), "scripts", ".cache", "aqa-papers.json");
 
 // AQA four-digit specification code -> our GCSE subject name.
 const SUBJECTS = {
-  "8035": "Geography",
-  "8061": "Religious Studies (Short Course)",
-  "8062": "Religious Studies A",
-  "8063": "Religious Studies B",
-  "8100": "Citizenship Studies",
-  "8132": "Business",
-  "8136": "Economics",
-  "8145": "History",
-  "8182": "Psychology",
-  "8192": "Sociology",
-  "8201": "Art & Design (Art Craft & Design)",
-  "8202": "Art & Design (Fine Art)",
-  "8203": "Art & Design (Graphic Comm)",
-  "8204": "Art & Design (Textiles Design)",
-  "8205": "Art & Design (3D Design)",
-  "8206": "Art & Design (Photography)",
-  "8236": "Dance",
-  "8261": "Drama",
-  "8271": "Music",
-  "8300": "Mathematics",
-  "8382": "Statistics",
-  "8461": "Biology",
-  "8462": "Chemistry",
-  "8463": "Physics",
-  "8525": "Computer Science (8525)",
-  "8552": "Design & Technology",
-  "8572": "Media Studies",
-  "8582": "Physical Education",
-  "8585": "Food Preparation & Nutrition",
-  "8633": "Italian",
-  "8638": "Bengali",
-  "8648": "Urdu",
-  "8652": "French (8652)",
-  "8658": "French (8658)",
-  "8662": "German (8662)",
-  "8668": "German (8668)",
-  "8673": "Chinese (Spoken Mandarin)",
-  "8678": "Modern Hebrew",
-  "8683": "Panjabi",
-  "8688": "Polish",
-  "8692": "Spanish (8692)",
-  "8698": "Spanish (8698)",
-  "8700": "English Language",
-  "8702": "English Literature",
-  "8852": "Engineering",
+  8035: "Geography",
+  8061: "Religious Studies (Short Course)",
+  8062: "Religious Studies A",
+  8063: "Religious Studies B",
+  8100: "Citizenship Studies",
+  8132: "Business",
+  8136: "Economics",
+  8145: "History",
+  8182: "Psychology",
+  8192: "Sociology",
+  8201: "Art & Design (Art Craft & Design)",
+  8202: "Art & Design (Fine Art)",
+  8203: "Art & Design (Graphic Comm)",
+  8204: "Art & Design (Textiles Design)",
+  8205: "Art & Design (3D Design)",
+  8206: "Art & Design (Photography)",
+  8236: "Dance",
+  8261: "Drama",
+  8271: "Music",
+  8300: "Mathematics",
+  8382: "Statistics",
+  8461: "Biology",
+  8462: "Chemistry",
+  8463: "Physics",
+  8525: "Computer Science (8525)",
+  8552: "Design & Technology",
+  8572: "Media Studies",
+  8582: "Physical Education",
+  8585: "Food Preparation & Nutrition",
+  8633: "Italian",
+  8638: "Bengali",
+  8648: "Urdu",
+  8652: "French (8652)",
+  8658: "French (8658)",
+  8662: "German (8662)",
+  8668: "German (8668)",
+  8673: "Chinese (Spoken Mandarin)",
+  8678: "Modern Hebrew",
+  8683: "Panjabi",
+  8688: "Polish",
+  8692: "Spanish (8692)",
+  8698: "Spanish (8698)",
+  8700: "English Language",
+  8702: "English Literature",
+  8852: "Engineering",
 };
 
 const SCIENCES = { B: "Biology", C: "Chemistry", P: "Physics" };
 const SKILLS = { L: "Listening", R: "Reading", S: "Speaking", W: "Writing" };
 
 function paperLabel(code) {
+  // Art & Design examiner reports cover the whole qualification.
+  if (/^overall$/i.test(code)) return "Overall";
   let m = /^(\d)([FH])$/.exec(code);
   if (m) return `Paper ${m[1]} (${m[2] === "H" ? "Higher" : "Foundation"})`;
   m = /^([BCP])(\d)([FH])$/.exec(code);
@@ -75,6 +77,7 @@ function paperLabel(code) {
 }
 
 const MONTHS = { JUN: "June", NOV: "November" };
+const MONTH_ORDER = { NOV: 0, OCT: 1, JUN: 2, MAR: 3 };
 
 const raw = JSON.parse(fs.readFileSync(RAW, "utf8"));
 const out = { AQA: {} };
@@ -125,11 +128,12 @@ for (const [spec, entry] of Object.entries(raw)) {
         .sort((a, b) => a.code.localeCompare(b.code)),
     }))
     .filter((seriesRow) => seriesRow.papers.length > 0)
-    .sort((a, b) => b.year - a.year || (a.month === "NOV" ? -1 : 1));
+    .sort((a, b) => b.year - a.year || (MONTH_ORDER[a.month] ?? 9) - (MONTH_ORDER[b.month] ?? 9));
 
   if (series.length === 0) continue;
   docCount += series.reduce(
-    (n, row) => n + row.papers.reduce((m, p) => m + Boolean(p.qp) + Boolean(p.ms) + Boolean(p.er), 0),
+    (n, row) =>
+      n + row.papers.reduce((m, p) => m + Boolean(p.qp) + Boolean(p.ms) + Boolean(p.er), 0),
     0,
   );
 
@@ -144,4 +148,9 @@ fs.writeFileSync(OUT, JSON.stringify(out));
 const subjects = Object.keys(out.AQA).length;
 console.log("subjects:", subjects, "documents:", docCount);
 console.log("bytes:", fs.statSync(OUT).size);
-console.log("missing subjects:", Object.values(SUBJECTS).filter((name) => !out.AQA[name]).join(", ") || "none");
+console.log(
+  "missing subjects:",
+  Object.values(SUBJECTS)
+    .filter((name) => !out.AQA[name])
+    .join(", ") || "none",
+);

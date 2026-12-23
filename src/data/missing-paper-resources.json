@@ -1,16 +1,101 @@
 {
+  "AQA": {
+    "Computer Science (8520)": {
+      "official": "https://www.aqa.org.uk/subjects/computer-science",
+      "assessment": "https://www.aqa.org.uk/past-papers-and-mark-schemes-finder",
+      "note": "AQA has retired the legacy 8520 qualification pages and no longer lists 8520 past papers on its public website. The current specification is 8525; use the AQA past-papers finder for the papers it still publishes."
+    },
+    "French (8652)": {
+      "official": "https://www.aqa.org.uk/subjects/french/gcse/french-8652",
+      "assessment": "https://www.aqa.org.uk/subjects/french/gcse/french-8652/assessment-resources",
+      "note": "We have not added verified public paper links for this specification yet. AQA publishes its assessment resources on the official qualification page."
+    },
+    "French (8658)": {
+      "official": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "assessment": "https://www.aqa.org.uk/past-papers-and-mark-schemes-finder",
+      "note": "AQA removed the legacy 8658 pages and their past papers from its public website on 1 December 2026. Legacy papers and mark schemes remain available to teachers through AQA Centre Services (secure login). Use the AQA past-papers finder for current specifications."
+    },
+    "German (8662)": {
+      "official": "https://www.aqa.org.uk/subjects/german/gcse/german-8662",
+      "assessment": "https://www.aqa.org.uk/subjects/german/gcse/german-8662/assessment-resources",
+      "note": "We have not added verified public paper links for this specification yet. AQA publishes its assessment resources on the official qualification page."
+    },
+    "German (8668)": {
+      "official": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "assessment": "https://www.aqa.org.uk/past-papers-and-mark-schemes-finder",
+      "note": "AQA removed the legacy 8668 pages and their past papers from its public website on 1 December 2026. Legacy papers and mark schemes remain available to teachers through AQA Centre Services (secure login). Use the AQA past-papers finder for current specifications."
+    },
+    "Spanish (8692)": {
+      "official": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8692",
+      "assessment": "https://www.aqa.org.uk/subjects/spanish/gcse/spanish-8692/assessment-resources",
+      "note": "We have not added verified public paper links for this specification yet. AQA publishes its assessment resources on the official qualification page."
+    },
+    "Spanish (8698)": {
+      "official": "https://www.aqa.org.uk/find-past-papers-and-mark-schemes",
+      "assessment": "https://www.aqa.org.uk/past-papers-and-mark-schemes-finder",
+      "note": "AQA removed the legacy 8698 pages and their past papers from its public website on 1 December 2026. Legacy papers and mark schemes remain available to teachers through AQA Centre Services (secure login). Use the AQA past-papers finder for current specifications."
+    }
+  },
   "Edexcel": {
     "French (1FR1)": {
       "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/pearson-edexcel-l1-l2-gcse-in-french-sample-assessment-materials-issue-2.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.html"
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.html",
+      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.coursematerials.html",
+      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
     },
     "German (1GN1)": {
       "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/gcse-9-1-german-sample-assessment-materials.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.html"
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.html",
+      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.coursematerials.html",
+      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
     },
     "Spanish (1SP1)": {
       "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2024/specification-and-sample-assessments/gcse-9-1-spanish-sample-assessment-materials.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.html"
+      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.html",
+      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.coursematerials.html",
+      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
+    }
+  },
+  "OCR": {
+    "Art & Design: 3D Design": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Art, Craft & Design": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Critical & Contextual Studies": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Fine Art": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Graphic Communication": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Photography": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Art & Design: Textile Design": {
+      "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",
+      "assessment": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/",
+      "note": "Art and Design is assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page."
+    },
+    "Computer Science (J276)": {
+      "official": "https://www.ocr.org.uk/qualifications/past-paper-finder/",
+      "assessment": "https://www.ocr.org.uk/qualifications/past-paper-finder/",
+      "note": "J276 was replaced by J277. OCR's old J276 qualification pages now redirect to J277, and we could not verify public J276 paper links on the OCR site; check the OCR past-paper finder or Interchange for legacy J276 materials."
     }
   }
 }

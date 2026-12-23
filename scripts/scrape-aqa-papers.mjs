@@ -18,14 +18,18 @@ function parseAssets(html) {
   const text = html.split('\\"').join('"').split("\\/").join("/");
   const assets = [];
   // Some assets are uppercased (.PDF), so match the extension case-insensitively.
-  const re = /"originalFilename":"([^"]+?\.pdf)"[\s\S]{0,400}?"url":"(https:\/\/cdn\.sanity\.io\/files\/[^"]+)"/gi;
+  const re =
+    /"originalFilename":"([^"]+?\.pdf)"[\s\S]{0,400}?"url":"(https:\/\/cdn\.sanity\.io\/files\/[^"]+)"/gi;
   let m;
   while ((m = re.exec(text))) assets.push({ filename: m[1], url: m[2] });
   return assets;
 }
 
 function parseFilename(filename) {
-  const m = /^AQA-(\d{4})([A-Z0-9]*)-(QP|MS|ER|INS|EXS?|WRE|CAND)-([A-Z]{3})(\d{2})(?:-([A-Z0-9]+))?\.pdf$/i.exec(filename);
+  const m =
+    /^AQA-(\d{4})([A-Z0-9]*)-(QP|MS|ER|INS|EXS?|WRE|CAND)-([A-Z]{3})(\d{2})(?:-([A-Z0-9]+))?\.pdf$/i.exec(
+      filename,
+    );
   if (!m) return null;
   const [, code, paperCode, docType, month, yy, variant] = m;
   return {

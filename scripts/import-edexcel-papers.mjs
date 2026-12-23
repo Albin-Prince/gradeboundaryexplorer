@@ -24,6 +24,10 @@ const DEAD_URLS = new Set([
   "https://qualifications.pearson.com/content/dam/pdf/GCSE/Turkish/2018/Exam-materials/1TU0_1H_msc_20210211.pdf",
 ]);
 
+// Short-course RS files carry code 3RA0 / 3RB0 and full-course files 1RA0 / 1RB0.
+// Titles sometimes omit "Short Course", so the file code decides.
+const isShortCourse = (record) => /(?:^|[/_-])3r[ab]0[_-]/i.test(record.url);
+
 const ART = [
   "Art & Design: 3D Design (01 02)",
   "Art & Design: Fine Art (01 02)",
@@ -58,7 +62,7 @@ const RULES = {
   "gcse16-geography-b": ["Geography B (01 02 03)"],
   "gcse16-history": ["History"],
   "gcse16-music": ["Music (01 02 03)"],
-  "gcse17-designtechnology": ["Design & Technology (02 1A)"],
+  "gcse17-designtechnology": ["Design & Technology"],
   "gcse17-psychology": ["Psychology (01 02)"],
   "gcse17-stat": ["Statistics (Foundation) (1F 2F)"],
   "gcse17-astronomy": ["Astronomy (01 02)"],
@@ -77,19 +81,14 @@ const RULES = {
   ],
 
   // Religious Studies: full and short courses share a specification code.
+  // Use the catalogue subject names so every subject page finds its papers.
   "gcse16-rs-a": [
-    {
-      test: (r) => /short course/i.test(r.title),
-      subject: "Religious Studies A (Short Course) (01 & 03)",
-    },
-    { test: (r) => !/short course/i.test(r.title), subject: "Religious Studies A (1A 2C 3A)" },
+    { test: isShortCourse, subject: "Religious Studies A (Short Course)" },
+    { test: (r) => !isShortCourse(r), subject: "Religious Studies A" },
   ],
   "gcse16-rs-b": [
-    {
-      test: (r) => /short course/i.test(r.title),
-      subject: "Religious Studies B (Short Course) (1A & 2C)",
-    },
-    { test: (r) => !/short course/i.test(r.title), subject: "Religious Studies B (1A 2C)" },
+    { test: isShortCourse, subject: "Religious Studies B (Short Course)" },
+    { test: (r) => !isShortCourse(r), subject: "Religious Studies B" },
   ],
 
   // Modern languages (2016 specification, then the 2024 specification)
@@ -114,10 +113,15 @@ const RULES = {
   "gcse18-turkish": ["Turkish (Foundation) (1F 2F 3F 4F)"],
 
   // Computer Science: 1CP2 is the current specification, 1CS0 the legacy one.
+  // 1CP1 (2016) has public November 2021 papers and joins 1CP0 under the same
+  // catalogue subject.
   "gcse20-computerscience": ["Computer Science (01 02)"],
+  "gcse16-computerscience": ["Computer Science (01 & 02)"],
   "gcse13-comp": ["Computer Science (01 & 02)"],
 
-  // Legacy History A/B last examined in 2017; the subject pages still exist.
+  // Legacy History A/B routes were last examined in June 2017. They belong to
+  // the catalogue subject "History"; the loop below tags their paper labels so
+  // both route sets keep every document in one series.
   "2ha01": ["History A"],
   "2hb01": ["History B"],
 };
@@ -168,18 +172,53 @@ function unitLabel(record) {
   if (!unit) return "";
   return unit
     .replace(/-/g, " ")
+    .replace(/^Paper 0+(\d)/i, "Paper $1")
     .replace(/^Paper (\d)/i, "Paper $1")
     .replace(/^Option (\d)/i, "Option $1")
     .replace(/^Unit (\d)/i, "Unit $1");
 }
 
+const DOC_TOKENS = new Set(["que", "rms", "msc", "pef"]);
+
+/** Paper code from a Pearson file name: 1ma1-1f-que-20240516.pdf -> "1F". */
+function urlPaperCode(url) {
+  const file = (url.split("/").pop() ?? "")
+    .toLowerCase()
+    .replace(/\.pdf$/i, "")
+    .replace(/_/g, "-");
+  const parts = file.split("-").filter(Boolean);
+  const index = parts.findIndex((part) => DOC_TOKENS.has(part));
+  if (index < 1) return null;
+  const code = parts[index - 1];
+  return /^[a-z0-9]{1,4}$/i.test(code) ? code.toUpperCase() : null;
+}
+
+/**
+ * Label from the code Pearson puts in the file name. Titles contain template
+ * text, typos and wrong paper numbers, while the file code matches the paper.
+ */
+function labelFromCode(code, isHistory) {
+  if (code === "CE") return "Whole course";
+  if (code === "ALL") return "All specialisms";
+  if (code === "E") return "Spoken language endorsement";
+  if (/^\d{2}$/.test(code)) {
+    return isHistory ? `Option ${code}` : `Paper ${Number(code)}`;
+  }
+  // 3RB0_2BX covers Paper 2B and 2C; the paper row uses the shorter label.
+  if (/^\d[A-C]X$/.test(code)) return `Paper ${code.slice(0, 2)}`;
+  if (/^\d[A-Z]$/.test(code) || /^[BP]\d$/.test(code)) return `Paper ${code}`;
+  return null;
+}
+
 function cleanLabel(title, record) {
   let value = title.replace(/\s+/g, " ").trim();
   value = value.replace(
-    /^(Question paper(?: GCSE \(9-1\))?(?: and source booklet)?|Exam paper|Mark scheme|Examiner report|Monitors' report|Chief examiner report)(?=\s|[:–-]|$)[\s:–-]*/i,
+    /^(Question paper(?: GCSE \(9-1\))?(?: and source booklet)?|Exam paper|Mark scheme|Examiners?'?\s+report|Monitors' report|Chief examiner report)(?=\s|[:–-]|$)[\s:–-]*/i,
     "",
   );
-  value = value.replace(/\s*[-–]?\s*(January|June|November)\s+\d{4}\b.*$/i, "").trim();
+  value = value
+    .replace(/\s*[-–]?\s*(January|March|June|October|November|Summer)\s+\d{4}\b.*$/i, "")
+    .trim();
   value = value.replace(/,.*$/, "").trim();
   value = value.replace(/\s*[-–]\s*$/, "").trim();
   value = value.replace(/^[-–]\s*/, "");
@@ -189,9 +228,10 @@ function cleanLabel(title, record) {
   value = value.replace(/^Pape\b/i, "Paper");
   value = value.replace(/^Paper\s+0+(\d)/i, "Paper $1");
   value = value.replace(/^Paper\s+(\d+)-(?=\s|$)/i, "Paper $1");
-  value = value.replace(/^1MU0\s*\/\s*(\d+).*$/i, "Paper $1");
+  value = value.replace(/^1MU0\s*\/\s*(\d+).*$/i, (_, unit) => `Paper ${Number(unit)}`);
   value = value.replace(/^1MA1\s+(\d[A-Z]?)\b.*$/i, "Paper $1");
   value = value.replace(/^1MA1\b.*$/i, "Chief examiner report");
+  value = value.replace(/^GCSE History 1HI0\s+(\d{2})$/i, "Option $1");
   value = value.replace(/\s+/g, " ").trim();
   if (!value) value = unitLabel(record);
   return value || "Whole course";
@@ -234,7 +274,7 @@ function main() {
     const spec = specs(record).find((item) => RULES[item.toLowerCase()]);
     if (!spec) continue;
     if (
-      /programming language subset|centre guidance|skills mapping|summary of changes|version \d|notional component grade boundaries/i.test(
+      /programming language subset|centre guidance|skills mapping|summary of changes|version \d|notional component grade boundaries|^\s*SAMs\b|to reflect the summer \d{4} changes/i.test(
         record.title,
       )
     )
@@ -245,12 +285,18 @@ function main() {
     if (subjects.length === 0) continue;
     considered += 1;
 
-    for (const subject of subjects) {
+    for (const rawSubject of subjects) {
+      const legacyHistory = rawSubject === "History A" || rawSubject === "History B";
+      const subject = legacyHistory ? "History" : rawSubject;
+      const legacyTag = legacyHistory ? rawSubject.slice("History ".length) : null;
       if (!bySubject.has(subject)) bySubject.set(subject, new Map());
       const seriesMap = bySubject.get(subject);
       if (!seriesMap.has(series.id)) seriesMap.set(series.id, { series, papers: new Map() });
       const group = seriesMap.get(series.id);
-      const key = paperLabel || "Whole course";
+      const urlCode = legacyHistory ? null : urlPaperCode(record.url);
+      const urlLabel = urlCode ? labelFromCode(urlCode, rawSubject === "History") : null;
+      const label = urlLabel || paperLabel || "Whole course";
+      const key = legacyTag ? `History ${legacyTag}: ${label}` : label;
       const duplicate = [...group.papers.values()].some((paper) => paper[type] === record.url);
       if (duplicate) continue;
       if (!group.papers.has(key)) {
@@ -298,7 +344,6 @@ function main() {
           papers: list.filter((paper) => paper.qp || paper.ms || paper.er),
         };
       })
-      .filter((entry) => entry.papers.some((paper) => paper.qp || paper.ms))
       .sort(
         (a, b) =>
           b.year - a.year || (b.month === "NOVEMBER" ? 11 : 6) - (a.month === "NOVEMBER" ? 11 : 6),

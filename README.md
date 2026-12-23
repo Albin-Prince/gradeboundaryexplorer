@@ -62,9 +62,10 @@ npm run typecheck  # tsc --noEmit
 npm test           # Vitest unit tests
 npm run lint
 npm run format
-npm run data:build   # regenerate src/data/*.json from the CSV + legacy A-Level files
-npm run data:verify  # validate every dataset (ordering, ranges, coverage)
-npm run check:build  # verify the built worker, assets, robots and sitemap
+npm run data:build     # regenerate src/data/*.json from the CSV + legacy A-Level files
+npm run papers:refresh # rebuild all GCSE and A-Level paper links, then check them
+npm run data:verify    # validate every dataset (ordering, ranges, coverage)
+npm run check:build    # verify the built worker, assets, robots and sitemap
 ```
 
 ### Environment variables (required)

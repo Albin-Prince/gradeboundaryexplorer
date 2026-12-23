@@ -91,6 +91,10 @@ const PEARSON_SPEC_SUBJECT = {
   "9el0": "English Language",
   "9et0": "English Literature",
   "9en0": "English Language and Literature",
+  // Algolia files 9DT0 and 9EB0 papers under two subject names each, which
+  // splits them across two pages. Keep each specification on one page.
+  "9dt0": "Product Design",
+  "9eb0": "Economics B",
 };
 
 function titleCase(value) {
@@ -134,6 +138,8 @@ function seriesFromId(id, fallbackLabel) {
   };
 }
 
+const isGenericLabel = (value) => /^\s*(paper|unit)?\s*$/i.test(String(value ?? ""));
+
 function addPaper(store, row) {
   const series = row.series;
   if (!series) return;
@@ -151,7 +157,12 @@ function addPaper(store, row) {
     ms: null,
     er: null,
   };
-  paper[row.kind] = row.url;
+  // OCR sometimes lists a generic "Paper" examiner report before the question
+  // paper; keep the specific name, and the first copy of each document.
+  if (isGenericLabel(paper.label) && !isGenericLabel(row.paperLabel)) {
+    paper.label = row.paperLabel;
+  }
+  if (!paper[row.kind]) paper[row.kind] = row.url;
   entry.papers.set(key, paper);
   store.specLabels.set(spec, row.specLabel || `Specification ${spec}`);
 }
@@ -226,12 +237,7 @@ for (const [specCode, spec] of Object.entries(aqa)) {
     const series = seriesFromId(row.series);
     if (!series) continue;
     const code = row.paper === "overall" ? "overall" : String(row.paper);
-    const paperLabel =
-      code === "overall"
-        ? "Overall"
-        : /^\d+[A-Z]?$/i.test(code)
-          ? `Paper ${code}`
-          : `Paper ${code}`;
+    const paperLabel = code === "overall" ? "Overall" : `Paper ${code}`;
     addPaper(store, {
       spec: specCode,
       specLabel: AQA_SPEC_LABEL[specCode] || `Specification ${specCode}`,
@@ -245,31 +251,186 @@ for (const [specCode, spec] of Object.entries(aqa)) {
 }
 
 // OCR -----------------------------------------------------------------------
+
+// Errata, corrections and advance notices are extra copies of a paper, never
+// the paper itself.
+const OCR_VARIANT = /\b(erratum|post[- ]exam[- ]correction|advance notice(?: article)?)\b/i;
+
+function ocrPaper(row) {
+  const rawLabel = String(row.paper ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  let label = rawLabel;
+  // Legacy units print the unit code in the name: "Unit F791/01 - Global tectonics".
+  const unit = rawLabel.match(/^Unit\s+[A-Z]{0,2}\d{3,4}(?:\/(\d{2}))?\s*[-–]\s*(.+)$/i);
+  if (unit) label = unit[2];
+  label =
+    label.replace(/\s*[-–]\s*(January|March|June|October|November)(?:\s+\d{4})?\s*$/i, "").trim() ||
+    rawLabel;
+  let code = String(row.code ?? "").trim();
+  if (!/^\d{2}$/.test(code) && code !== "overall") {
+    // Legacy OCR units put the paper name (or nothing) in the code column.
+    // Each legacy unit is one paper, so keep its QP, MS and ER on one row.
+    const printed = rawLabel.match(/\/\s*(\d{2})\b/) ?? String(row.spec ?? "").match(/-(\d{2})$/);
+    code = printed ? printed[1] : "01";
+  }
+  return { code, label };
+}
+
+function ocrSpec(row, aLevel) {
+  const raw = String(row.spec ?? "").trim();
+  const match = raw.match(/^H(0*)(\d{3,4})/i);
+  if (!match) {
+    // Legacy MEI units list the component after the unit code: Y421-01.
+    const legacy = raw.match(/^([A-Z]\d{3})-\d{2}$/i);
+    return legacy ? legacy[1].toLowerCase() : raw || "default";
+  }
+  // OCR tags some A-level mark schemes with a variant code: H0410 for Film
+  // Studies and H420A / H432A / H557A in the sciences.
+  const code = ("H" + match[2].replace(/^0+(?=\d{3}$)/, "")).toUpperCase();
+  if (aLevel.has(code)) return code.toLowerCase();
+  // H405 (Design and Technology: Fashion and Textiles) is A-level but missing
+  // from the page URL. AS codes start with H0, H1 or H2.
+  if (/^H[456]/.test(code)) return code.toLowerCase();
+  return null;
+}
+
 for (const spec of Object.values(ocr)) {
   const subject = spec.subject;
   if (!subject || /^AS and A Level$/i.test(subject)) continue;
-  const store = storeFor("OCR", subject, spec.page);
+  // New-spec pages (from 2026 or 2027) can appear first with no rows yet.
+  // Keep the page that actually lists the rows as the subject's archive link.
+  const store = storeFor("OCR", subject, spec.rows.length ? spec.page : null);
   const aLevel = ocrALevelCodes(spec.page);
+  // A few rows lose their paper name in the OCR table ("Paper"). Reuse the
+  // name that the same unit has in other series on the same page.
+  const namesByUnit = new Map();
+  for (const row of spec.rows) {
+    if (OCR_VARIANT.test(String(row.paper ?? ""))) continue;
+    const paper = ocrPaper(row);
+    if (isGenericLabel(paper.label)) continue;
+    const unitKey = `${ocrSpec(row, aLevel)}|${paper.code}`;
+    if (!namesByUnit.has(unitKey)) namesByUnit.set(unitKey, paper.label);
+  }
   for (const row of spec.rows) {
     // OCR keeps AS and A-Level in separate tabs, but old AS units can still
     // appear inside the A-Level resource list. Keep numeric legacy units and
     // only the H-codes that belong to the A-Level specification.
-    if (/^H\d{3}$/i.test(row.spec) && !aLevel.has(row.spec.toUpperCase())) continue;
+    const specCode = ocrSpec(row, aLevel);
+    if (!specCode) continue;
+    if (OCR_VARIANT.test(String(row.paper ?? ""))) continue;
     const series = seriesFromId(row.seriesId, row.seriesLabel);
     if (!series) continue;
+    const paper = ocrPaper(row);
+    if (isGenericLabel(paper.label)) {
+      paper.label = namesByUnit.get(`${specCode}|${paper.code}`) ?? paper.label;
+    }
     addPaper(store, {
-      spec: row.spec || "default",
-      specLabel: row.spec ? `Specification ${row.spec}` : "Specification",
+      spec: specCode,
+      specLabel: `Specification ${specCode.toUpperCase()}`,
       series,
-      paperCode: row.code || row.paper,
-      paperLabel: row.paper,
+      paperCode: paper.code,
+      paperLabel: paper.label,
       kind: row.kind,
-      url: row.url,
+      // OCR's CDN keeps a stale 406 error for some upper-case /Images/ URLs.
+      // The lower-case path always returns the PDF.
+      url: row.url.replace("://www.ocr.org.uk/Images/", "://www.ocr.org.uk/images/"),
     });
   }
 }
 
 // Pearson -------------------------------------------------------------------
+// Pearson often lists two copies of one document: an old upper-case file name
+// and a newer lower-case one, a question paper plus its answer booklet or
+// transcript, or several versions of a mark scheme. Pick the copy that is the
+// real exam document, preferring newer versions.
+function pearsonScore(hit, kind) {
+  const title = String(hit.title ?? "");
+  const file = decodeURIComponent(hit.url.split("/").pop());
+  const text = `${title} ${file}`;
+  let score = 0;
+  if (kind === "qp") {
+    if (/answer booklet|transcript/i.test(title)) score -= 10;
+    if (/candidate/i.test(text) || /[-_]CV(?:[-_.]|$)/.test(file)) score += 3;
+    if (/teacher|examiner booklet/i.test(text) || /[-_]TV(?:[-_.]|$)/.test(file)) score -= 2;
+  }
+  const version = file.match(/(?:[-_ ]v|_V)(\d+)(?:[-_.]|$)/i);
+  if (version) score += Math.min(Number(version[1]), 9);
+  return score;
+}
+
+function pearsonBetter(candidate, best, kind, paperCode) {
+  const scoreDiff = pearsonScore(candidate, kind) - pearsonScore(best, kind);
+  if (scoreDiff !== 0) return scoreDiff;
+  const fileName = (hit) => decodeURIComponent(hit.url.split("/").pop());
+  // Prefer the file whose code is exactly this paper (9HI0_04_, not 9HI0_04T_).
+  const exactCode = new RegExp(`9[a-z0-9]{3}[-_]${paperCode}(?![a-z0-9])`, "i");
+  if (exactCode.test(fileName(candidate)) !== exactCode.test(fileName(best))) {
+    return exactCode.test(fileName(candidate)) ? 1 : -1;
+  }
+  // A dated file name such as 9CN0_02_que_20190611.pdf is the clean copy.
+  const dated = (hit) => /\d{8}\.pdf$/i.test(hit.url);
+  if (dated(candidate) !== dated(best)) return dated(candidate) ? 1 : -1;
+  // Newer Pearson file names use lower case with hyphens.
+  const lower = (hit) => {
+    const name = fileName(hit);
+    return /[a-z]/.test(name) && !/[A-Z]/.test(name);
+  };
+  if (lower(candidate) !== lower(best)) return lower(candidate) ? 1 : -1;
+  return candidate.url.localeCompare(best.url);
+}
+
+// Most Pearson files name the specification and paper (9MA0_01_que). A few
+// current specifications (the al15-..al18- ones) use other shapes: 9MU01-02,
+// 9FR003, 9AD0 02, 9ad0-2, 9bi0-e, or leave the code to the Unit category
+// (Paper-2) or the title ("Paper 1").
+const isCurrentSpecTag = (c) => /^Pearson-UK:Specification-Code\/al1[5-8]-/i.test(c);
+const specByTag = new Map();
+for (const hit of pearson) {
+  if (!/\.pdf$/i.test(hit.url)) continue;
+  const fileName = decodeURIComponent(hit.url.split("/").pop() ?? "");
+  const fileCode = fileName.match(/(9[a-z]{2}0)[-_ ](\d{2}|\d[a-z])(?=[-_. ])/i);
+  if (!fileCode) continue;
+  for (const c of hit.category ?? []) {
+    if (isCurrentSpecTag(c)) {
+      specByTag.set(c.split("/").pop().toLowerCase(), fileCode[1].toLowerCase());
+    }
+  }
+}
+
+function pearsonCode(hit, cats, fileName) {
+  const fileCode = fileName.match(/(9[a-z0-9]{3})[-_](\d{2}|\d[a-z])(?=[-_. ])/i);
+  if (fileCode) {
+    const spec = fileCode[1].toLowerCase();
+    // Legacy Edexcel specifications use numeric codes such as 9374 or 9712.
+    // The A-level library covers the current codes only (9MA0, 9FM0, ...).
+    if (!/^9[a-z]{2}\d$/.test(spec)) return null;
+    return { spec, paperCode: fileCode[2].toUpperCase() };
+  }
+  const tags = cats.filter(isCurrentSpecTag).map((c) => c.split("/").pop().toLowerCase());
+  if (!tags.length) return null;
+  // AS-level documents share the al15-..al18- tags. They name an 8XXX code
+  // or an AS paper, so trust a file only when it names a 9XXX specification
+  // or its title says A Level.
+  const fileSpec = fileName.match(/(9[a-z]{2}0)/i)?.[1].toLowerCase();
+  if (!fileSpec && !/\bA[\s-]?Level\b/i.test(String(hit.title ?? ""))) return null;
+  const spec = fileSpec ?? tags.map((tag) => specByTag.get(tag)).find(Boolean);
+  if (!spec) return null;
+  const unit = cats.find((c) => c.startsWith("Pearson-UK:Unit/"))?.split("/")[1] ?? "";
+  const title = String(hit.title ?? "");
+  const pad = (value) => (value ? value.padStart(2, "0") : undefined);
+  const code =
+    fileName.match(/(?:9[a-z]{2}0\d?)[-_ ](\d{2}|\d[a-z]|[a-z])(?=[-_. ])/i)?.[1] ??
+    pad(fileName.match(/9[a-z]{2}0[-_](\d)(?=[-_. ])/i)?.[1]) ??
+    fileName.match(/9[a-z]{2}0(\d{2})(?=[-_. ])/i)?.[1] ??
+    pad(unit.match(/^(?:Paper|Option)-(\d{1,2})$/i)?.[1]) ??
+    pad(title.match(/\bPaper\s+(\d{1,2})\b/i)?.[1]) ??
+    title.match(/9[a-z]{2}0\s*\/\s*(\d{2})/i)?.[1];
+  if (!code) return null;
+  return { spec, paperCode: code.toUpperCase() };
+}
+
+const pearsonGroups = new Map();
 for (const hit of pearson) {
   if (!/\.pdf$/i.test(hit.url)) continue;
   // Pearson keeps some newer examiner reports behind a teacher sign-in.
@@ -277,60 +438,193 @@ for (const hit of pearson) {
   if (/\/secure\//i.test(hit.url)) continue;
   const cats = hit.category ?? [];
   const type = cats.find((c) => c.startsWith("Pearson-UK:Document-Type/"))?.split("/")[1] ?? "";
-  const kind =
-    type === "Question-paper"
+  const title = String(hit.title ?? "");
+  // A few Pearson records use capitals: "Examiner-Report", "Mark-Scheme".
+  // Two current-spec records have no Document-Type; their titles start with
+  // the document kind.
+  const kindOf = (value) =>
+    /^question-paper$/i.test(value)
       ? "qp"
-      : type === "Mark-scheme"
+      : /^mark-scheme$/i.test(value)
         ? "ms"
-        : type === "Examiner-report"
+        : /^examiner-report$/i.test(value)
+          ? "er"
+          : null;
+  const kind = type
+    ? kindOf(type)
+    : /^question paper\b/i.test(title)
+      ? "qp"
+      : /^mark scheme\b/i.test(title)
+        ? "ms"
+        : /^examiner report\b/i.test(title)
           ? "er"
           : null;
   if (!kind) continue;
-  if (
-    /modified|large print|braille|insert|source booklet|pre-release|data file|exemplar|specimen/i.test(
-      hit.title,
-    )
-  )
-    continue;
-  const fileCode = hit.url.match(/(9[a-z0-9]{3})[-_](\d{2})/i);
-  if (!fileCode) continue;
-  const spec = fileCode[1].toLowerCase();
-  const paperCode = fileCode[2];
+  // "Question paper and source booklet" is the real question paper for some
+  // Business papers; a standalone source booklet is not.
+  const excluded =
+    /modified|large print|braille|insert|pre-release|data file|exemplar|specimen/i.test(title) ||
+    (/source booklet/i.test(title) && !/question paper/i.test(title));
+  if (excluded) continue;
+  const fileName = decodeURIComponent(hit.url.split("/").pop());
+  const code = pearsonCode(hit, cats, fileName);
+  if (!code) continue;
+  const { spec } = code;
+  let { paperCode } = code;
+  // Some files add a letter to the paper code. Keep a letter code only when
+  // the title, unit or full code names it: "Paper 3A", "Option 1A",
+  // "9FM0-3A". In MFL, 3A and 3B are the teacher-examined and
+  // visiting-examiner copies of Paper 3, so they belong to Paper 3. A
+  // single-letter code such as E (endorsement) is not an option.
+  if (/^\d[A-Z]$/.test(paperCode)) {
+    const unit = cats.find((c) => c.startsWith("Pearson-UK:Unit/"))?.split("/")[1] ?? "";
+    if (
+      /^9(?:fr|gn|sp)0$/.test(spec) &&
+      /^3[AB]$/.test(paperCode) &&
+      /\bpaper\s*3\b/i.test(title)
+    ) {
+      paperCode = "03";
+    } else {
+      const named = new RegExp(`\\b(?:paper|option)[- ]?${paperCode}\\b`, "i");
+      const coded = new RegExp(`\\b${spec}[-_]${paperCode}(?![a-z0-9])`, "i");
+      if (!named.test(`${title} ${unit}`) && !coded.test(title)) continue;
+    }
+  }
   const seriesCat = cats.find((c) => c.startsWith("Pearson-UK:Exam-Series/"))?.split("/")[1];
   if (!seriesCat) continue;
+  if (!seriesFromId(seriesCat)) continue;
+  const key = [spec, paperCode, seriesCat, kind].join("|");
+  if (!pearsonGroups.has(key)) pearsonGroups.set(key, { kind, hits: [], paperCode, spec });
+  pearsonGroups.get(key).hits.push(hit);
+}
+
+const pearsonPapers = new Map();
+for (const { kind, hits, paperCode, spec } of pearsonGroups.values()) {
+  const hit = hits.reduce((best, item) =>
+    pearsonBetter(item, best, kind, paperCode) > 0 ? item : best,
+  );
+  const cats = hit.category ?? [];
+  // Music Technology files for Paper 4 were named 9mt0-41-* until 2025, when
+  // its mark scheme and examiner report switched to 9mt0-04-*.
+  const code = spec === "9mt0" && paperCode === "41" ? "04" : paperCode;
+  const seriesCat = cats.find((c) => c.startsWith("Pearson-UK:Exam-Series/"))?.split("/")[1];
+  const key = [spec, code, seriesCat].join("|");
+  if (!pearsonPapers.has(key)) {
+    pearsonPapers.set(key, { spec, paperCode: code, seriesCat, kinds: {} });
+  }
+  pearsonPapers.get(key).kinds[kind] = hit;
+}
+
+// Paper names for one specification and paper code should read the same in
+// every series; one report may use an odd title such as "Paper 3B".
+const pearsonNames = new Map();
+for (const entry of pearsonPapers.values()) {
+  const hits = Object.values(entry.kinds);
+  const titles = hits.map((hit) => String(hit.title ?? "")).join(" ");
+  const units = hits
+    .map(
+      (hit) =>
+        (hit.category ?? []).find((c) => c.startsWith("Pearson-UK:Unit/"))?.split("/")[1] ?? "",
+    )
+    .join(" ");
+  const clean = (value) => value.replace(/^0+(?=\d)/, "");
+  const fromTitle = [...titles.matchAll(/\bPaper\s+(\d+[A-Z]?)\b/gi)].map((m) => clean(m[1]));
+  const fromUnit = [...units.matchAll(/\bPaper[- ](\d+[A-Z]?)\b/gi)].map((m) => clean(m[1]));
+  const fromOption = [...`${titles} ${units}`.matchAll(/\bOption[- ](\d+[A-Z]?)\b/gi)].map((m) =>
+    clean(m[1]),
+  );
+  const code = entry.paperCode.toUpperCase();
+  // A letter code must match exactly: Paper 4F is not Paper 4.
+  const matches = (value) =>
+    /[A-Z]/.test(code)
+      ? value.toUpperCase() === code
+      : value.replace(/[A-Z]+$/i, "") === String(Number(code));
+  const matching = [...fromTitle, ...fromUnit].filter(matches);
+  const codeKey = `${entry.spec}|${entry.paperCode}`;
+  const names = pearsonNames.get(codeKey) ?? {
+    titles: [],
+    matching: [],
+    options: [],
+    unitFirst: [],
+    titleFirst: [],
+  };
+  pearsonNames.set(codeKey, names);
+  names.titles.push(titles);
+  for (const value of matching) if (!names.matching.includes(value)) names.matching.push(value);
+  if (!names.options.length) {
+    const option = fromOption.find(matches);
+    if (option) names.options.push(option);
+  }
+  for (const value of fromUnit) if (!names.unitFirst.includes(value)) names.unitFirst.push(value);
+  for (const value of fromTitle)
+    if (!names.titleFirst.includes(value)) names.titleFirst.push(value);
+}
+
+function pearsonPaperLabel({ spec, paperCode }) {
+  const names = pearsonNames.get(`${spec}|${paperCode}`);
+  // "9bi0-e-pef-*": the practical endorsement of the science A levels.
+  if (paperCode === "E") return "Practical endorsement";
+  if (spec === "9ma0" && (paperCode === "31" || paperCode === "32")) {
+    const qualifier = names.titles
+      .join(" ")
+      .match(
+        /9[A-Z0-9]{3}-\d{2}\s+(?:A|AS) Level\s+(.+?)\s+-\s+(?:January|March|June|October|November)/i,
+      )?.[1];
+    return `Paper 3 — ${qualifier ?? (paperCode === "31" ? "Statistics" : "Mechanics")}`;
+  }
+  // History lists its papers as options: 1A, 2H, 30.
+  if (names.options.length) return `Option ${names.options[0]}`;
+  // Prefer the plain "Paper 3" form; one report may be titled "Paper 3B".
+  const plain = names.matching.find((value) => /^\d+$/.test(value));
+  const paper = plain ?? names.matching[0];
+  if (paper) {
+    // Further Mathematics names its option papers: 9FM0 3B is Further Statistics 1.
+    if (/[A-Z]$/i.test(paper)) {
+      const name = names.titles
+        .map(
+          (title) =>
+            title.match(
+              /9[A-Z0-9]{3}-\d[A-Z]\s+(?:A|AS) Level\s+(.+?)\s+-\s+(?:January|March|June|October|November)/i,
+            )?.[1],
+        )
+        .find((value) => value && !/^(paper|option)\b/i.test(value));
+      if (name) return `Paper ${paper} — ${name}`;
+    }
+    return `Paper ${paper}`;
+  }
+  return `Paper ${names.unitFirst[0] ?? names.titleFirst[0] ?? (Number(paperCode) || paperCode)}`;
+}
+
+for (const entry of pearsonPapers.values()) {
+  const { spec, paperCode, seriesCat, kinds } = entry;
   const series = seriesFromId(seriesCat);
-  if (!series) continue;
-  const subjectRaw = cats
+  const first = Object.values(kinds)[0];
+  const subjectRaw = (first.category ?? [])
     .find((c) => c.startsWith("Pearson-UK:Qualification-Subject/"))
     ?.split("/")[1];
   if (!subjectRaw) continue;
   const subject =
     PEARSON_SPEC_SUBJECT[spec] || PEARSON_SUBJECT[subjectRaw] || titleCase(subjectRaw);
-  const unit = cats.find((c) => c.startsWith("Pearson-UK:Unit/"))?.split("/")[1];
-  const qualifier = hit.title.match(
-    /9[A-Z0-9]{3}-\d{2}\s+(?:A|AS) Level\s+(.+?)\s+-\s+(?:January|March|June|October|November)/i,
-  )?.[1];
-  const paperLabel =
-    paperCode === "31" || paperCode === "32"
-      ? `Paper 3 — ${qualifier ?? (paperCode === "31" ? "Statistics" : "Mechanics")}`
-      : unit && /paper/i.test(unit)
-        ? unit.replace(/-/g, " ")
-        : `Paper ${Number(paperCode) || paperCode}`;
+  const paperLabel = pearsonPaperLabel(entry);
   const store = storeFor(
     "Edexcel",
     subject,
     "https://qualifications.pearson.com/en/support/support-topics/results-certification/grade-boundaries.html",
   );
-  const url = hit.url.startsWith("http") ? hit.url : `https://qualifications.pearson.com${hit.url}`;
-  addPaper(store, {
-    spec,
-    specLabel: `Specification ${spec.toUpperCase()}`,
-    series,
-    paperCode,
-    paperLabel,
-    kind,
-    url,
-  });
+  for (const [kind, hit] of Object.entries(kinds)) {
+    const url = hit.url.startsWith("http")
+      ? hit.url
+      : `https://qualifications.pearson.com${hit.url}`;
+    addPaper(store, {
+      spec,
+      specLabel: `Specification ${spec.toUpperCase()}`,
+      series,
+      paperCode,
+      paperLabel,
+      kind,
+      url,
+    });
+  }
 }
 
 // Write ---------------------------------------------------------------------

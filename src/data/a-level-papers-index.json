@@ -305,30 +305,6 @@
       "name": "Edexcel",
       "subjects": [
         {
-          "name": "Applied Art and Design",
-          "slug": "applied-art-and-design",
-          "count": 1,
-          "series": 1,
-          "papers": 1,
-          "specs": 1
-        },
-        {
-          "name": "Applied Business",
-          "slug": "applied-business",
-          "count": 4,
-          "series": 4,
-          "papers": 4,
-          "specs": 1
-        },
-        {
-          "name": "Applied ICT",
-          "slug": "applied-ict",
-          "count": 6,
-          "series": 4,
-          "papers": 4,
-          "specs": 1
-        },
-        {
           "name": "Arabic",
           "slug": "arabic",
           "count": 54,
@@ -339,23 +315,23 @@
         {
           "name": "Art & Design",
           "slug": "art-and-design",
-          "count": 12,
+          "count": 17,
           "series": 9,
-          "papers": 11,
+          "papers": 15,
           "specs": 1
         },
         {
           "name": "Biology",
           "slug": "biology",
-          "count": 162,
+          "count": 166,
           "series": 9,
-          "papers": 54,
+          "papers": 58,
           "specs": 2
         },
         {
           "name": "Business",
           "slug": "business",
-          "count": 75,
+          "count": 81,
           "series": 9,
           "papers": 27,
           "specs": 1
@@ -363,9 +339,9 @@
         {
           "name": "Chemistry",
           "slug": "chemistry",
-          "count": 81,
+          "count": 83,
           "series": 9,
-          "papers": 27,
+          "papers": 29,
           "specs": 1
         },
         {
@@ -377,35 +353,27 @@
           "specs": 1
         },
         {
-          "name": "Design and Technology: Product Design",
-          "slug": "design-and-technology-product-design",
-          "count": 4,
-          "series": 2,
-          "papers": 2,
-          "specs": 1
-        },
-        {
           "name": "Drama and Theatre",
           "slug": "drama-and-theatre",
-          "count": 32,
+          "count": 34,
           "series": 8,
-          "papers": 16,
+          "papers": 18,
           "specs": 1
         },
         {
           "name": "Economics",
           "slug": "economics",
-          "count": 161,
+          "count": 81,
           "series": 9,
-          "papers": 54,
-          "specs": 2
+          "papers": 27,
+          "specs": 1
         },
         {
           "name": "Economics B",
           "slug": "economics-b",
-          "count": 1,
-          "series": 1,
-          "papers": 1,
+          "count": 81,
+          "series": 9,
+          "papers": 27,
           "specs": 1
         },
         {
@@ -419,7 +387,7 @@
         {
           "name": "English Language and Literature",
           "slug": "english-language-and-literature",
-          "count": 88,
+          "count": 89,
           "series": 9,
           "papers": 35,
           "specs": 1
@@ -427,7 +395,7 @@
         {
           "name": "English Literature",
           "slug": "english-literature",
-          "count": 86,
+          "count": 88,
           "series": 9,
           "papers": 34,
           "specs": 1
@@ -435,17 +403,17 @@
         {
           "name": "French",
           "slug": "french",
-          "count": 59,
+          "count": 62,
           "series": 8,
-          "papers": 21,
+          "papers": 22,
           "specs": 1
         },
         {
           "name": "Further Mathematics",
           "slug": "further-mathematics",
-          "count": 42,
+          "count": 209,
           "series": 7,
-          "papers": 14,
+          "papers": 70,
           "specs": 1
         },
         {
@@ -459,7 +427,7 @@
         {
           "name": "German",
           "slug": "german",
-          "count": 59,
+          "count": 62,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -481,19 +449,11 @@
           "specs": 1
         },
         {
-          "name": "Health and Social Care",
-          "slug": "health-and-social-care",
-          "count": 2,
-          "series": 2,
-          "papers": 2,
-          "specs": 1
-        },
-        {
           "name": "History",
           "slug": "history",
-          "count": 271,
+          "count": 697,
           "series": 9,
-          "papers": 95,
+          "papers": 237,
           "specs": 1
         },
         {
@@ -507,7 +467,7 @@
         {
           "name": "Italian",
           "slug": "italian",
-          "count": 52,
+          "count": 53,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -521,51 +481,27 @@
           "specs": 1
         },
         {
-          "name": "Law",
-          "slug": "law",
-          "count": 2,
-          "series": 2,
-          "papers": 2,
-          "specs": 2
-        },
-        {
           "name": "Mathematics",
           "slug": "mathematics",
-          "count": 94,
-          "series": 9,
-          "papers": 32,
-          "specs": 2
-        },
-        {
-          "name": "Media",
-          "slug": "media",
-          "count": 1,
-          "series": 1,
-          "papers": 1,
+          "count": 93,
+          "series": 8,
+          "papers": 31,
           "specs": 1
         },
         {
           "name": "Music",
           "slug": "music",
-          "count": 38,
-          "series": 8,
-          "papers": 20,
+          "count": 39,
+          "series": 9,
+          "papers": 21,
           "specs": 1
         },
         {
           "name": "Music Technology",
           "slug": "music-technology",
-          "count": 53,
-          "series": 8,
-          "papers": 27,
-          "specs": 2
-        },
-        {
-          "name": "Performing Arts",
-          "slug": "performing-arts",
-          "count": 1,
-          "series": 1,
-          "papers": 1,
+          "count": 52,
+          "series": 7,
+          "papers": 24,
           "specs": 1
         },
         {
@@ -587,17 +523,17 @@
         {
           "name": "Physics",
           "slug": "physics",
-          "count": 81,
+          "count": 83,
           "series": 9,
-          "papers": 27,
+          "papers": 29,
           "specs": 1
         },
         {
           "name": "Politics",
           "slug": "politics",
-          "count": 42,
+          "count": 84,
           "series": 7,
-          "papers": 14,
+          "papers": 28,
           "specs": 1
         },
         {
@@ -611,15 +547,15 @@
         {
           "name": "Product Design",
           "slug": "product-design",
-          "count": 22,
+          "count": 26,
           "series": 7,
-          "papers": 11,
+          "papers": 12,
           "specs": 1
         },
         {
           "name": "Psychology",
           "slug": "psychology",
-          "count": 80,
+          "count": 81,
           "series": 9,
           "papers": 27,
           "specs": 1
@@ -627,15 +563,15 @@
         {
           "name": "Religious Studies",
           "slug": "religious-studies",
-          "count": 71,
+          "count": 193,
           "series": 8,
-          "papers": 24,
+          "papers": 65,
           "specs": 1
         },
         {
           "name": "Russian",
           "slug": "russian",
-          "count": 51,
+          "count": 52,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -643,7 +579,7 @@
         {
           "name": "Spanish",
           "slug": "spanish",
-          "count": 60,
+          "count": 62,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -654,14 +590,6 @@
           "count": 63,
           "series": 7,
           "papers": 21,
-          "specs": 1
-        },
-        {
-          "name": "Travel and Tourism",
-          "slug": "travel-and-tourism",
-          "count": 4,
-          "series": 4,
-          "papers": 4,
           "specs": 1
         },
         {
@@ -696,18 +624,18 @@
         {
           "name": "Art and Design",
           "slug": "art-and-design",
-          "count": 2,
+          "count": 1,
           "series": 1,
-          "papers": 2,
-          "specs": 2
+          "papers": 1,
+          "specs": 1
         },
         {
           "name": "Biology A",
           "slug": "biology-a",
           "count": 77,
           "series": 9,
-          "papers": 30,
-          "specs": 2
+          "papers": 27,
+          "specs": 1
         },
         {
           "name": "Biology B (Advancing Biology)",
@@ -730,13 +658,13 @@
           "slug": "chemistry-a",
           "count": 78,
           "series": 9,
-          "papers": 28,
-          "specs": 2
+          "papers": 27,
+          "specs": 1
         },
         {
           "name": "Chemistry B (Salters)",
           "slug": "chemistry-b-salters",
-          "count": 79,
+          "count": 78,
           "series": 10,
           "papers": 28,
           "specs": 1
@@ -744,18 +672,18 @@
         {
           "name": "Classical Civilisation",
           "slug": "classical-civilisation",
-          "count": 127,
+          "count": 126,
           "series": 6,
-          "papers": 47,
-          "specs": 2
+          "papers": 46,
+          "specs": 1
         },
         {
           "name": "Classical Greek",
           "slug": "classical-greek",
-          "count": 58,
+          "count": 56,
           "series": 5,
-          "papers": 22,
-          "specs": 3
+          "papers": 20,
+          "specs": 1
         },
         {
           "name": "Computer Science",
@@ -768,18 +696,18 @@
         {
           "name": "Design and Technology",
           "slug": "design-and-technology",
-          "count": 55,
+          "count": 75,
           "series": 5,
-          "papers": 20,
-          "specs": 2
+          "papers": 30,
+          "specs": 3
         },
         {
           "name": "Drama and Theatre",
           "slug": "drama-and-theatre",
-          "count": 81,
+          "count": 80,
           "series": 4,
-          "papers": 35,
-          "specs": 2
+          "papers": 34,
+          "specs": 1
         },
         {
           "name": "Economics",
@@ -818,24 +746,24 @@
           "slug": "film-studies",
           "count": 28,
           "series": 5,
-          "papers": 18,
-          "specs": 2
+          "papers": 10,
+          "specs": 1
         },
         {
           "name": "Further Mathematics A",
           "slug": "further-mathematics-a",
-          "count": 154,
+          "count": 153,
           "series": 10,
-          "papers": 70,
+          "papers": 58,
           "specs": 16
         },
         {
           "name": "Further Mathematics B (MEI)",
           "slug": "further-mathematics-b-mei",
-          "count": 326,
+          "count": 308,
           "series": 11,
-          "papers": 213,
-          "specs": 42
+          "papers": 137,
+          "specs": 33
         },
         {
           "name": "Geography",
@@ -848,9 +776,9 @@
         {
           "name": "Geology",
           "slug": "geology",
-          "count": 87,
+          "count": 83,
           "series": 12,
-          "papers": 58,
+          "papers": 40,
           "specs": 5
         },
         {
@@ -880,18 +808,18 @@
         {
           "name": "Mathematics A",
           "slug": "mathematics-a",
-          "count": 194,
+          "count": 189,
           "series": 12,
-          "papers": 116,
+          "papers": 77,
           "specs": 14
         },
         {
           "name": "Mathematics B (MEI)",
           "slug": "mathematics-b-mei",
-          "count": 146,
+          "count": 142,
           "series": 11,
-          "papers": 89,
-          "specs": 11
+          "papers": 62,
+          "specs": 12
         },
         {
           "name": "Media Studies",
@@ -930,8 +858,8 @@
           "slug": "physics-b-advancing-physics",
           "count": 75,
           "series": 9,
-          "papers": 28,
-          "specs": 2
+          "papers": 27,
+          "specs": 1
         },
         {
           "name": "Psychology",

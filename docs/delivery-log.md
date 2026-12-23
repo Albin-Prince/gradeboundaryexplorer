@@ -693,3 +693,219 @@ rejected the build. The emitter now collapses the list to 17 patterns (`/assets/
 returned 200/206. `npm run build` emitted 453 static pages; `node scripts/check-build.mjs`
 passed with 453 sitemap URLs. The AQA board page, Edexcel Mathematics page and A-Level
 hub were checked at desktop and 390px width.
+
+## 2026-12-22 - Past-paper links and labels refreshed for GCSE and A-Level
+
+**What changed.** Every GCSE and A-Level past-paper page was rebuilt from the
+boards' live public pages (AQA, Pearson Edexcel, OCR), so each series lists the
+current question papers, mark schemes and examiner reports with one correct
+label per paper.
+
+GCSE (`src/data/papers.json`: 122 subjects, 8,800 documents, 3,500 paper
+rows in 812 series; latest series November 2025 for AQA and Edexcel,
+2025-november for OCR):
+
+- AQA: whole-qualification rows use the code `overall` and the label "Overall".
+- OCR: papers group by unit; question-paper rows for extra documents are kept;
+  the History B slug is fixed; whole-qualification reports (`J560`, `J560F`,
+  `J560H`) show as "Overall" and private AS-only rows stay out. All OCR links
+  use lower-case `/images/` because the CDN returns 406 for some upper-case
+  paths.
+- Edexcel: 47 subjects. Paper codes and labels come from the file code and
+  title (short-course rows, 3RB0 2BX/2CX), with the title as fallback. Only
+  modern (2017+) catalogue specs are mapped; legacy pre-2017 specs and Edexcel
+  Combined Science 1SC0 stay out of the site scope.
+- `src/data/missing-paper-resources.json` covers the subjects with no public
+  papers (AQA 8520, 8658, 8668, 8698; OCR J276) and stale Edexcel entries are
+  removed.
+- `PapersSection.tsx`: a series examiner report links to the ER on a row that
+  also has a question paper and mark scheme before it falls back to another ER
+  row.
+
+A-Level (`scripts/build-alevel-papers.mjs`; 109 subject pages, 8,412
+documents):
+
+- AQA: 37 subjects, 1,953 documents (unchanged).
+- Edexcel: 38 subjects, 3,314 documents (the last log had 47 subjects, 2,559).
+  Letter-suffix papers are included when the title, unit or full code names
+  them: History Options 1A-2H, Further Mathematics 3A-4D (labelled "Paper 3A —
+  Further Pure Mathematics 1" and so on), Politics 3A/3B, Religious Studies
+  4A-4F and Drama 2A/2B. In MFL, files 3A/3B are the teacher-examined and
+  visiting-examiner copies of Paper 3, so they merge into Paper 3; this adds
+  the 2018 mark schemes and examiner reports and removes the fake "Paper
+  3A/3B" rows. Pearson document-type categories match without case. Music
+  Technology code 41 maps to 04. 9DT0 shows as Product Design and 9EB0 as
+  Economics B. A spec-code parse bug that gave Art & Design and Music extra
+  "9996", "9279" and "9276" specifications is fixed. Five junk legacy subjects
+  (Applied Business, Applied ICT, Health and Social Care, Law, Travel and
+  Tourism) are removed and "Design and Technology: Product Design" merges into
+  Product Design. Legacy specifications with numeric codes (the 2006
+  Mathematics archive report and the 2010 Applied Art & Design, Media and
+  Performing Arts reports) are left out too, so every Edexcel row uses a
+  current specification code such as 9MA0. Dead mappings and the Edexcel Law
+  banner for removed subjects are deleted. Business 2023 and 2024 question
+  papers titled "Question paper and source booklet" are included; only
+  standalone source booklets are left out.
+- OCR: 34 subjects, 3,145 documents. Legacy MEI units use specification
+  `y421` and take the paper code from the `-NN` suffix. Generic "Paper" rows
+  reuse the unit name from the same page. All links use lower-case `/images/`.
+  The subject archive link uses the page that lists the series; Business,
+  Psychology and Sociology pointed at the newer 2026/2027 specification pages,
+  which have no series yet, and now point at the current specification pages.
+
+**Note.** No board has published June 2026 papers on its public site (Pearson
+keeps them under `/content/dam/secure/`, teacher sign-in only), so the latest
+series is June 2025 for A-Level and November 2025 for GCSE. AQA removed the
+legacy GCSE French, German and Spanish 8658/8668/8698 pages on 1 December
+2026; those subjects show the missing-resource note. 269 Edexcel GCSE links
+contain a space in the file name exactly as published; browsers encode them
+and they return 200.
+
+**Verified.** A link check of all 17,077 unique URLs (GCSE, A-Level and
+missing-resource links) returned 0 failures. Every eligible public Edexcel
+QP/MS/ER record in the Pearson cache maps to a row (3,314 of 3,314; 0 missing,
+0 extra). `npx tsc --noEmit`, `npx eslint .` and `npx vitest run` (34 tests)
+passed. `npm run build` wrote 406 static pages and `npm run check:build`
+passed with 406 sitemap URLs. In the browser preview at 127.0.0.1:5000, the
+Edexcel Further Mathematics page shows 7 series, 70 papers and 209 PDFs, with
+June 2025 at 10 papers including "Paper 3A — Further Pure Mathematics 1", and
+the OCR GCSE Mathematics (J560H) page shows 141 OCR documents across 15
+series. Signed-in Supabase pages and the PDFs behind the links were not opened
+in the browser.
+
+## 2026-12-22 - One-command refresh script for GCSE and A-Level past papers
+
+**What changed.** `scripts/refresh-papers.mjs` (also `npm run papers:refresh`)
+repeats the whole past-paper refresh in one command:
+
+1. Fetches the six raw board sources (AQA, OCR and Pearson for GCSE and
+   A-Level) in parallel. A scraper failure, a scraper that returns no pages or
+   a missing raw output stops the run before any paper data is replaced, and
+   removes that scraper's raw file so `--skip-fetch` cannot reuse a partial
+   cache.
+2. Imports the GCSE datasets and merges them into `src/data/papers.json` and
+   `src/data/paper-counts.json`.
+3. Rebuilds the A-Level subject files in `public/data/a-level/` and
+   `src/data/a-level-papers-index.json`. If a build step fails, or if any
+   board loses subjects or documents, the previous data is restored from a
+   temporary copy. If the rebuilt GCSE content matches the current files, the
+   existing `papers.json` and `paper-counts.json` are kept as they are (the
+   OCR scraper writes pages in completion order, so a repeat run can order OCR
+   subjects differently).
+4. Checks every unique URL in the rebuilt library: question papers, mark
+   schemes, examiner reports, subject pages and missing-resource links. PDF
+   links must return a PDF (Pearson serves dead PDFs as its 404 page with
+   status 200); page links must return HTML and must not land on a 404 page.
+   Failures are listed and cause exit code 1.
+
+Options: `--skip-fetch` rebuilds from the raw files in `scripts/.cache`,
+`--skip-links` skips the check, `--links-only` checks the current data without
+rebuilding, `--allow-loss` accepts a drop in subjects or documents that the
+boards intended, and `--help` prints usage.
+`src/data/missing-paper-resources.json` is still maintained by hand; the link
+check covers its links.
+
+**Verified.** A full `node scripts/refresh-papers.mjs` run fetched all six
+sources with 0 failures, kept the GCSE files (122 subjects, 8,800 documents),
+rebuilt 109 A-Level subject pages (8,412 documents), and checked 17,221 unique
+links (17,062 PDF, 159 page) with 0 failures in 80s. The data files kept their
+original SHA-256 hashes, so the paper data is unchanged. `--links-only`
+checked the same links without a rebuild, and `--skip-fetch --skip-links`
+exited 0. Removing five rows from the cached AQA GCSE raw data made the drop
+guard restore the previous data and exit 1; `--allow-loss` accepted the same
+drop (8,798 documents) and exited 0. A deliberately missing scraper exited 1
+without touching the data or leaving its old raw file behind.
+
+## 2026-12-23 - Paper link completeness fixes and a simpler refresh script
+
+**What changed.** `scripts/refresh-papers.mjs` was reviewed and cut down:
+`--links-only` is removed (use `--skip-fetch` to skip fetching, or run the full
+command), the option list lives only in `--help`, `readLibrary(true)` takes a
+plain flag, and `tidy` uses `replaceAll`. `scripts/import-ocr-papers.mjs` now
+sorts its subjects, so the GCSE output no longer depends on the order the OCR
+scraper's parallel workers finished; the `sameData`/`keepIfUnchanged`
+workaround and its "Kept existing…" message are gone with it. Fetch, build,
+snapshot/restore, the drop guard and the link check behave as before.
+
+The link audits found public documents that the importers dropped:
+
+- Edexcel GCSE (`scripts/import-edexcel-papers.mjs`): the 2016 Computer
+  Science specification (`gcse16-computerscience`) joins the same catalogue
+  subject as 1CP0, which adds the November 2021 1CP1 question papers, mark
+  schemes and Paper 2 examiner report. The series filter that required a
+  question paper or mark scheme is removed, which brings back the Art & Design
+  June 2022 examiner report (`1ad0-01-pef-20220825.pdf`, shown under all six
+  art subjects) and the Chief Examiner reports for Mathematics June 2017 and
+  June 2018. `PapersSection` already shows report-only series.
+- Edexcel A-Level (`scripts/build-alevel-papers.mjs`): Pearson files for
+  current specifications do not all follow the `9MA0_01` name. They can join
+  code and paper (`9MU01-02`), omit the separator (`9FR003`), use a space
+  (`9AD0 02`), use one digit (`9ad0-2`), use the endorsement letter
+  (`9bi0-e`), or leave the code to the Unit category (`Paper-2`, `Paper-1`)
+  or the title ("Paper 1"). The builder now reads these, and takes the
+  document kind from the title when the Document-Type category is missing.
+  AS-level files share the `al15-..al18-` tags, so this path accepts a file
+  only when it names a 9XXX specification or its title says A Level; AS files
+  are still left out. The letter-code check now only applies to option codes
+  such as `1A` and `3A`, and code `E` is labelled "Practical endorsement".
+  This adds 15 documents: Art & Design Paper 2 question papers for June 2017,
+  2018, 2019, November 2021 and June 2023; practical endorsement examiner
+  reports for June 2023 and June 2025 (Biology A `9bn0`, Biology B `9bi0`,
+  Chemistry `9ch0`, Physics `9ph0`); the French June 2018 Paper 3 question
+  paper; and the Music June 2020 Paper 2 composition briefs (a new series).
+
+GCSE grew from 8,800 to 8,813 documents; A-Level grew from 8,412 to 8,427.
+The rebuilt A-Level tree differs only in the six Edexcel subject files that
+hold the new documents (`art-and-design`, `biology`, `chemistry`, `french`,
+`music`, `physics`); the other 103 files are byte-identical.
+
+**Verified.** A full `node scripts/refresh-papers.mjs` run on the final code
+fetched all six sources (7s), rebuilt the data and checked 17,244 unique links
+(17,085 PDF, 159 page) with 0 failures in 61s, exit 0. Two
+`--skip-fetch --skip-links` runs produced byte-identical `papers.json`,
+`paper-counts.json` and `a-level-papers-index.json` (OCR subjects are now in
+sorted order), and the full run's hashes matched them. A structural diff
+against the previous data showed only the 28 added document links (13 GCSE,
+15 A-Level), with no removals or changed links elsewhere. `--links-only` now
+exits 1 as an unknown option; `--help` lists the remaining options.
+`npx tsc --noEmit`, `npx eslint .`, `npx vitest run` (34 tests), `npm run build`
+(406 static pages) and `npm run check:build` (406 sitemap URLs) passed. In the
+preview, Edexcel GCSE Computer Science (01 & 02) expands November 2021 with
+all five 1CP1 links, Edexcel GCSE Fine Art shows the June 2022 report-only
+series, and Edexcel A-Level Biology shows the four practical endorsement links.
+
+**Not covered.** Pearson keeps every June 2026 paper behind its secure sign-in
+(`/content/dam/secure/...`), so those links are not public. The AQA GCSE
+French, German and Spanish (8652/8662/8692) assessment pages still list sample
+materials only, and the OCR J276 page lists no rows; Combined Science (AQA
+8464/8465, Edexcel 1SC0) is not in the GCSE catalogue and stays outside the
+library. `src/data/missing-paper-resources.json` is unchanged. The GCSE paper
+table still shows one examiner report in each series header and question
+paper/mark scheme rows in the list, so extra report-only rows (for example the
+other AQA History option reports or Edexcel whole-course reports) stay in the
+data and pass the link check but have no button on the page; that UI behaviour
+was not changed.
+
+## 2026-12-23 - Every GCSE examiner report is clickable
+
+**What changed.** On the GCSE paper pages (`src/components/hub/PapersSection.tsx`),
+every row in an expanded series now shows an Examiner report button when that
+row has a report, and report-only rows are listed too. The series header keeps
+its one Examiner report shortcut. Before, only the header report and question
+paper/mark scheme rows had buttons, so 305 report links in the data had no
+button on the page, including the Edexcel GCSE Mathematics June 2019 Chief
+examiner report, the extra AQA History option reports and the per-paper reports
+for AQA Geography and Religious Studies. No paper data changed.
+
+**Verified.** `npx tsc --noEmit`, `npx eslint .`, `npx vitest run` (34 tests),
+`npm run build` (406 static pages) and `npm run check:build` (406 sitemap URLs)
+passed. A model check of the list logic found all 2,937 report links in
+`src/data/papers.json` rendered (0 hidden) across 3,510 rows, with no row left
+without a link. In the preview at 127.0.0.1:5000, the Edexcel GCSE Mathematics
+page lists the June 2019 Chief examiner report and a Question paper, Mark
+scheme and Examiner report button on each of Papers 1F-3H; its June 2017 and
+June 2018 report-only series list their report row below the "No question paper
+or mark scheme" note; and the AQA GCSE History page lists the June 2023 Paper
+1A, 1B, 2A and 2B reports as clickable rows and shows report buttons on the
+June 2025 paper rows that have them. The rendered layout was not reviewed at
+desktop width; console logs showed no errors or warnings.

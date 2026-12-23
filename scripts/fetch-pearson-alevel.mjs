@@ -30,21 +30,19 @@ const base = {
   attributesToRetrieve: ["url", "title", "category", "objectID"],
 };
 
-const seed = JSON.parse(
-  await fs.readFile(
-    path.join(process.cwd(), "scripts", ".cache", "pearson-alevel-raw.json"),
-    "utf8",
-  ),
-);
-const subjects = [
-  ...new Set(
-    seed.flatMap((hit) =>
-      (hit.category ?? [])
-        .filter((c) => c.startsWith("Pearson-UK:Qualification-Subject/"))
-        .map((c) => c.split("/")[1]),
-    ),
-  ),
-].sort();
+// Read the subject list from the index facets so the fetch needs no seed file.
+const facet = await query({
+  ...base,
+  hitsPerPage: 0,
+  facetFilters: [MATERIALS, FAMILY],
+  facets: ["category"],
+  maxValuesPerFacet: 2000,
+});
+const SUBJECT_PREFIX = "Pearson-UK:Qualification-Subject/";
+const subjects = Object.keys(facet.facets?.category ?? {})
+  .filter((category) => category.startsWith(SUBJECT_PREFIX))
+  .map((category) => category.slice(SUBJECT_PREFIX.length))
+  .sort();
 
 console.log("subjects:", subjects.length);
 const byUrl = new Map();

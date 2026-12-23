@@ -20,6 +20,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "data:build": "node scripts/import-boundaries.mjs && node scripts/import-a-level.mjs && node scripts/build-catalog.mjs",
+    "papers:refresh": "node scripts/refresh-papers.mjs",
     "data:verify": "node scripts/audit-grade-boundaries.mjs",
     "data:crosscheck": "node scripts/verify-boundaries.mjs",
     "data:crosscheck:aqa": "node scripts/verify-aqa-all.mjs",
