@@ -4,6 +4,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { subjectLabel } from "@/lib/catalog";
+import {
+  SCIENCE_TIERS,
+  gcseScienceTier,
+  isScienceCourse,
+  scienceBoundaryData,
+  scienceQueryTier,
+  scienceTierGapNote,
+} from "@/lib/science-tiers";
 import { commonOptionLabels, defaultTier, optionLabels, sortedYears } from "@/lib/subjects";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
@@ -54,13 +62,23 @@ function CalculatorPage() {
   const name = subjectLabel(board, subject);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const optionList = optionLabels(data);
-  const selectedOption = search.option && data.options?.[search.option] ? search.option : undefined;
-  const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
+  const science = isScienceCourse(subject);
+  const view = science ? scienceBoundaryData(data, subject) : data;
+  const optionList = optionLabels(view);
+  const selectedOption = search.option && view.options?.[search.option] ? search.option : undefined;
+  const routeTier = selectedOption ? view.options?.[selectedOption]?.tier : undefined;
+  const defaultTierName = science
+    ? (gcseScienceTier(defaultTier(data), subject) ?? SCIENCE_TIERS[0])
+    : defaultTier(view);
   const tier =
     routeTier ??
-    (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
-  const years = sortedYears(data, tier, selectedOption);
+    (science
+      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      : search.tier && view.tiers.includes(search.tier)
+        ? search.tier
+        : defaultTierName);
+  const years = sortedYears(view, tier, selectedOption);
+  const hasBoundaries = years.length > 0;
   const [lastMark, setLastMark] = useState<number | undefined>(undefined);
 
   useEffect(() => {
@@ -98,6 +116,29 @@ function CalculatorPage() {
         your mark.
       </p>
 
+      {science && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            Science tier
+          </span>
+          {view.tiers.map((option) => {
+            const active = option === tier;
+            return (
+              <Link
+                key={option}
+                to="/gcse/$board/$subject/calculator"
+                params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                search={{ tier: option, mark: search.mark, option: selectedOption }}
+                className={`btn btn-sm ${active ? "btn-primary" : "btn-outline"}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {option}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
       {optionList.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <label htmlFor="route" className="text-sm font-medium">
@@ -121,7 +162,7 @@ function CalculatorPage() {
             className="rounded-md border border-input bg-background px-3 py-1.5 text-sm"
           >
             <option value="">Default route (middle of the range)</option>
-            {commonOptionLabels(data).map((label) => (
+            {commonOptionLabels(view).map((label) => (
               <option key={label} value={label}>
                 {label}
               </option>
@@ -139,26 +180,37 @@ function CalculatorPage() {
         </div>
       )}
 
-      <div className="mt-6">
-        <GradeCalculator
-          qual="GCSE"
-          data={data}
-          tier={tier}
-          option={selectedOption}
-          initialMark={Number.isFinite(search.mark) ? search.mark : undefined}
-          onMarkChange={(value) => setLastMark(value)}
-        />
-      </div>
+      {science && !hasBoundaries ? (
+        <div className="card-panel mt-6 p-5">
+          <h2 className="text-lg font-bold">No {tier} grade boundaries yet</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {scienceTierGapNote(tier, subject)} The calculator needs boundaries for this tier.
+          </p>
+        </div>
+      ) : (
+        <>
+          <div className="mt-6">
+            <GradeCalculator
+              qual="GCSE"
+              data={view}
+              tier={tier}
+              option={selectedOption}
+              initialMark={Number.isFinite(search.mark) ? search.mark : undefined}
+              onMarkChange={(value) => setLastMark(value)}
+            />
+          </div>
 
-      <div className="mt-6">
-        <BoundariesTable
-          qual="GCSE"
-          board={board}
-          data={data}
-          tier={tier}
-          option={selectedOption}
-        />
-      </div>
+          <div className="mt-6">
+            <BoundariesTable
+              qual="GCSE"
+              board={board}
+              data={view}
+              tier={tier}
+              option={selectedOption}
+            />
+          </div>
+        </>
+      )}
 
       <p className="mt-6 text-sm">
         <Link

@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
+import { SCIENCE_TIERS, isScienceCourse, tierLabel } from "@/lib/science-tiers";
 
 export const Route = createFileRoute("/courses/$slug/")({
   head: () => ({ meta: [{ title: "Revision notes — Grade Explorer" }] }),
@@ -32,20 +33,25 @@ function CoursePage() {
   const c: any = q.data;
   const sections: any[] = c.sections || [];
 
-  const classified = sections.filter((s) => s.classification?.trim());
   const unclassified = sections.filter((s) => !s.classification?.trim());
-
-  const classGroups = classified.reduce(
-    (acc, s) => {
-      const key = s.classification.trim();
-      if (!acc[key]) acc[key] = [];
-      acc[key].push(s);
-      return acc;
-    },
-    {} as Record<string, any[]>,
-  );
-
-  const classNames = Object.keys(classGroups);
+  const science = isScienceCourse(c.title);
+  const classGroups: Record<string, any[]> = {};
+  for (const section of sections) {
+    const raw = (section.classification ?? "").trim();
+    if (!raw) continue;
+    const key = tierLabel(raw, science);
+    if (!classGroups[key]) classGroups[key] = [];
+    classGroups[key].push(section);
+  }
+  const foundNames = Object.keys(classGroups);
+  // Every science course shows the three science tiers, even before a tier
+  // has its first section.
+  const classNames = science
+    ? [
+        ...SCIENCE_TIERS,
+        ...foundNames.filter((name) => !SCIENCE_TIERS.some((tier) => tier === name)),
+      ]
+    : foundNames;
   const hasClassification = classNames.length > 0;
 
   return (
@@ -82,7 +88,13 @@ function CoursePage() {
           {classNames.map((cls) => (
             <section key={cls}>
               <h2 className="mb-3 text-lg font-bold">{cls}</h2>
-              <SectionGrid sections={classGroups[cls]} courseSlug={c.slug} />
+              {classGroups[cls]?.length ? (
+                <SectionGrid sections={classGroups[cls]} courseSlug={c.slug} />
+              ) : (
+                <p className="text-sm text-[var(--text-muted)]">
+                  No sections published for this tier yet.
+                </p>
+              )}
             </section>
           ))}
           {unclassified.length > 0 && (

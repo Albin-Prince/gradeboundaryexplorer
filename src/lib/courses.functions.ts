@@ -100,14 +100,54 @@ export const deleteCourse = createServerFn({ method: "POST" }).middleware([requi
   return { ok: true };
 });
 
-export const upsertSection = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator(z.object({ id: z.string().uuid().optional(), course_id: z.string().uuid(), title: z.string().min(1).max(200), kind: z.enum(["papers", "notes"]), slug: z.string().min(1).max(80).regex(/^[a-z0-9-]+$/).optional(), sort_order: z.number().int().min(0).max(10000).optional(), classification: z.string().max(100).optional().default("") })).handler(async ({ context, data }) => {
-  await assertAdmin(context.supabase, context.userId);
-  const row: any = { course_id: data.course_id, title: data.title, kind: data.kind, slug: data.slug || slugify(data.title), sort_order: data.sort_order ?? 0, classification: data.classification ?? "" };
-  if (data.id) row.id = data.id;
-  const { data: saved, error } = await supabaseAdmin.from("course_sections").upsert(row).select().single();
-  if (error) throw new Error(ERR);
-  return saved;
-});
+export const upsertSection = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .validator(
+    z.object({
+      id: z.string().uuid().optional(),
+      course_id: z.string().uuid(),
+      title: z.string().min(1).max(200),
+      kind: z.enum(["papers", "notes"]),
+      slug: z
+        .string()
+        .min(1)
+        .max(80)
+        .regex(/^[a-z0-9-]+$/)
+        .optional(),
+      sort_order: z.number().int().min(0).max(10000).optional(),
+      classification: z.string().max(100).optional(),
+    }),
+  )
+  .handler(async ({ context, data }) => {
+    await assertAdmin(context.supabase, context.userId);
+    // An update only writes the fields it was given, so reordering sections
+    // keeps each tier and changing a tier keeps the section's slug.
+    const row: any = data.id
+      ? {
+          id: data.id,
+          course_id: data.course_id,
+          title: data.title,
+          kind: data.kind,
+          ...(data.slug ? { slug: data.slug } : {}),
+          ...(data.sort_order !== undefined ? { sort_order: data.sort_order } : {}),
+          ...(data.classification !== undefined ? { classification: data.classification } : {}),
+        }
+      : {
+          course_id: data.course_id,
+          title: data.title,
+          kind: data.kind,
+          slug: data.slug || slugify(data.title),
+          sort_order: data.sort_order ?? 0,
+          classification: data.classification ?? "",
+        };
+    const { data: saved, error } = await supabaseAdmin
+      .from("course_sections")
+      .upsert(row)
+      .select()
+      .single();
+    if (error) throw new Error(ERR);
+    return saved;
+  });
 
 export const deleteSection = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).validator(z.object({ id: z.string().uuid() })).handler(async ({ context, data }) => {
   await assertAdmin(context.supabase, context.userId);

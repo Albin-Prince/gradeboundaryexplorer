@@ -120,19 +120,110 @@ function fmtNumber(value) {
   return value == null ? "—" : String(value);
 }
 
+const SCIENCE_TIERS = ["Foundation", "Double Higher", "Triple"];
+
+function isScienceSubject(subject) {
+  const lower = subject.toLowerCase();
+  if (lower.includes("computer science")) return false;
+  return /\b(biology|chemistry|physics|science)\b/.test(lower);
+}
+
+function isCombinedScience(subject) {
+  return /combined\s+science/i.test(subject);
+}
+
+function scienceTierFor(label, subject) {
+  const key = label.trim().toLowerCase();
+  if (key === "foundation" || key === "double foundation" || key === "triple foundation") {
+    return "Foundation";
+  }
+  if (key === "double higher") return "Double Higher";
+  if (key === "triple" || key === "triple higher") return "Triple";
+  if (key === "higher") return isCombinedScience(subject) ? "Double Higher" : "Triple";
+  return null;
+}
+
+/** The old boundary tier behind a science tier; null when the tier has no data. */
+function scienceDataTier(tier, subject) {
+  if (tier === "Foundation") return "Foundation";
+  if (tier === "Double Higher") return isCombinedScience(subject) ? "Higher" : null;
+  if (tier === "Triple") return isCombinedScience(subject) ? null : "Higher";
+  return null;
+}
+
+function sciencePaperTier(subject, paper) {
+  if (!isScienceSubject(subject)) return null;
+  const lower = ((paper.label ?? "") + " " + (paper.code ?? "")).toLowerCase();
+  const combined = isCombinedScience(subject);
+  if (lower.includes("foundation")) return "Foundation";
+  if (lower.includes("higher")) return combined ? "Double Higher" : "Triple";
+  if (/\b\d\s*f\b/.test(lower)) return "Foundation";
+  if (/\b\d\s*h\b/.test(lower)) return combined ? "Double Higher" : "Triple";
+  if (combined) return "Double Higher";
+  if (/foundation/i.test(subject) || /\([A-Z0-9]*F\)\s*$/i.test(subject)) return "Foundation";
+  return "Triple";
+}
+
+function scienceTierNote(tier, subject) {
+  if (isCombinedScience(subject)) {
+    if (tier === "Triple") {
+      return "Combined Science is a double award and has no Triple tier. Triple Science papers and boundaries are on the separate Biology, Chemistry and Physics pages.";
+    }
+    return "Combined Science grade boundaries are paired grades (9-9 to 1-1) and are not in the dataset yet.";
+  }
+  if (tier === "Double Higher") {
+    return "Double Higher is the Combined Science higher tier. This is a separate science subject, so its higher tier data sits under Triple.";
+  }
+  if (tier === "Triple") {
+    return "Triple is the separate science higher tier. This page holds the Foundation tier entry only.";
+  }
+  if (tier === "Foundation" && /\([A-Z0-9]*H\)\s*$/i.test(subject)) {
+    return "Foundation is the separate science foundation tier. This page holds the Triple tier entry only.";
+  }
+  return "No " + tier + " data is recorded for this subject yet.";
+}
+
+/** One line per science tier, saying which series it holds or why it has none. */
+function scienceTierSummary(subject, data) {
+  return (
+    '<section class="static-card static-section"><h2>Science tiers</h2>' +
+    SCIENCE_TIERS.map((tier) => {
+      const dataTier = data ? scienceDataTier(tier, subject) : null;
+      const count = dataTier ? Object.keys(data.years?.[dataTier] ?? {}).length : 0;
+      const status =
+        count > 0
+          ? count + " series recorded"
+          : "No " + tier + " grade boundaries yet. " + scienceTierNote(tier, subject);
+      return '<p class="static-muted"><strong>' + esc(tier) + "</strong> · " + esc(status) + "</p>";
+    }).join("") +
+    "</section>"
+  );
+}
+
 function latestSeries(board, subject) {
   const data = GCSE[board]?.[subject];
   if (!data) return null;
   const tiers = Array.isArray(data.tiers) ? data.tiers : [];
-  const tier = tiers.includes("Higher") ? "Higher" : tiers[0];
-  const years = Object.keys(data.years?.[tier] ?? {})
+  const dataTier = tiers.includes("Higher") ? "Higher" : tiers[0];
+  const years = Object.keys(data.years?.[dataTier] ?? {})
     .map(Number)
     .filter(Number.isFinite)
     .sort((a, b) => b - a);
   const latest = years[0];
-  if (!tier || latest == null) return null;
-  const maxMark = data.year_max?.[tier]?.[String(latest)] ?? data.max_mark?.[tier] ?? 0;
-  return { data, tier, years, latest, maxMark, boundaries: data.years[tier][String(latest)] ?? {} };
+  if (!dataTier || latest == null) return null;
+  const maxMark = data.year_max?.[dataTier]?.[String(latest)] ?? data.max_mark?.[dataTier] ?? 0;
+  const tier = isScienceSubject(subject)
+    ? (scienceTierFor(dataTier, subject) ?? dataTier)
+    : dataTier;
+  return {
+    data,
+    tier,
+    dataTier,
+    years,
+    latest,
+    maxMark,
+    boundaries: data.years[dataTier][String(latest)] ?? {},
+  };
 }
 
 function gradeForMark(mark, boundaries) {
@@ -604,8 +695,9 @@ function subjectPage(board, subject) {
         toolsCard() +
         "</div>" +
         '<section class="static-card static-section"><h2>Boundaries by year</h2><p class="static-muted">The lowest mark that earned each grade in every published series. A dash means the grade was not awarded on that tier.</p>' +
-        seriesTable(latest.data, latest.tier, board) +
+        seriesTable(latest.data, latest.dataTier, board) +
         "</section>" +
+        (isScienceSubject(subject) ? scienceTierSummary(subject, latest.data) : "") +
         faqHtml,
     }),
   };
@@ -630,25 +722,37 @@ function paperOnlySubjectPage(board, subject) {
         "</a>"
       : "—";
   let documents = 0;
+  const paperRow = (paper) => {
+    documents += Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er));
+    return (
+      "<tr><td>" +
+      esc(paper.label) +
+      "</td><td>" +
+      docLink(paper.qp, "Question paper") +
+      "</td><td>" +
+      docLink(paper.ms, "Mark scheme") +
+      "</td><td>" +
+      docLink(paper.er, "Examiner report") +
+      "</td></tr>"
+    );
+  };
   const seriesHtml = entry.papers
     .map((series, index) => {
-      const rows = series.papers
-        .map((paper) => {
-          documents +=
-            Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er));
-          return (
-            "<tr><td>" +
-            esc(paper.label) +
-            "</td><td>" +
-            docLink(paper.qp, "Question paper") +
-            "</td><td>" +
-            docLink(paper.ms, "Mark scheme") +
-            "</td><td>" +
-            docLink(paper.er, "Examiner report") +
-            "</td></tr>"
-          );
-        })
-        .join("");
+      const rows = isScienceSubject(subject)
+        ? SCIENCE_TIERS.map((tier) => {
+            const papers = series.papers.filter(
+              (paper) => sciencePaperTier(subject, paper) === tier,
+            );
+            return (
+              '<tr><th colspan="4">' +
+              esc(tier) +
+              "</th></tr>" +
+              (papers.length > 0
+                ? papers.map(paperRow).join("")
+                : '<tr><td colspan="4">No ' + esc(tier) + " papers for this series yet.</td></tr>")
+            );
+          }).join("")
+        : series.papers.map(paperRow).join("");
       return (
         "<details" +
         (index === 0 ? " open" : "") +
@@ -715,6 +819,7 @@ function paperOnlySubjectPage(board, subject) {
         '" target="_blank" rel="noopener noreferrer">' +
         esc(board) +
         "’s grade boundaries page</a>.</p></div>" +
+        (isScienceSubject(subject) ? scienceTierSummary(subject, null) : "") +
         '<section class="static-card static-section"><h2>Past papers, mark schemes and examiner reports</h2>' +
         seriesHtml +
         "</section>",
@@ -841,7 +946,7 @@ function predictorPage() {
   const mark = latest ? Math.round(latest.maxMark * 0.59) : 0;
   const grade = latest ? gradeForMark(mark, latest.boundaries) : "—";
   const years = latest
-    ? Object.keys(latest.data.years?.[latest.tier] ?? {})
+    ? Object.keys(latest.data.years?.[latest.dataTier] ?? {})
         .map(Number)
         .sort((a, b) => b - a)
     : [];
@@ -883,7 +988,9 @@ function predictorPage() {
               '<tr><td class="static-num">' +
               year +
               "</td><td>" +
-              esc(gradeForMark(mark, latest?.data.years?.[latest.tier]?.[String(year)] ?? {})) +
+              esc(
+                gradeForMark(mark, latest?.data.years?.[latest?.dataTier]?.[String(year)] ?? {}),
+              ) +
               "</td></tr>",
           )
           .join("") +

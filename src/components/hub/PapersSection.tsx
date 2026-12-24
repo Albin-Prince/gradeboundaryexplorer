@@ -12,6 +12,7 @@ import {
   type PaperEntry,
   type SubjectPapers,
 } from "@/lib/papers";
+import { isScienceCourse, sciencePaperGroups } from "@/lib/science-tiers";
 import { lastViewedBase } from "@/lib/viewer-memory";
 import MISSING_RESOURCES_RAW from "@/data/missing-paper-resources.json";
 
@@ -66,6 +67,7 @@ export function PapersSection({
   backPath: string;
 }) {
   const displaySubject = subjectName ?? subject;
+  const science = isScienceCourse(subject);
   const missingResource = MISSING_RESOURCES[board]?.[subject];
   const fetchPapers = useServerFn(getSubjectPapers);
   const [data, setData] = useState<SubjectPapers | null>(null);
@@ -204,6 +206,12 @@ export function PapersSection({
               are the public copies.
             </p>
           )}
+          {science && (
+            <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
+              Papers are grouped by tier: Foundation, Double Higher and Triple. A tier with no
+              papers for a series says so.
+            </p>
+          )}
         </div>
         <a
           href={data.page}
@@ -224,6 +232,40 @@ export function PapersSection({
           // History option reports. The header keeps one quick report link.
           const rows = row.papers.filter((paper) => paper.qp || paper.ms || paper.er);
           const report = seriesHeaderReport(row);
+          const tierGroups = science ? sciencePaperGroups(subject, rows) : null;
+          const renderPaper = (paper: PaperEntry) => {
+            const base = baseOf(displaySubject, row.label, paper.label);
+            const isLast = base === lastBase;
+            return (
+              <li
+                key={paper.code + "|" + paper.label}
+                className="flex flex-col gap-2 px-4 py-2.5 transition-colors hover:bg-[#f8fafc]/70 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className="text-sm font-medium text-foreground">{paper.label}</span>
+                  {isLast && (
+                    <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
+                      Last opened
+                    </span>
+                  )}
+                </span>
+                <span className="flex flex-wrap gap-1.5">
+                  {ROW_DOCS.filter((doc) => Boolean(paper[doc.key])).map((doc) => (
+                    <DocLink
+                      key={doc.key}
+                      paper={paper}
+                      docKey={doc.key}
+                      label={doc.label}
+                      short={doc.short}
+                      board={board}
+                      base={base}
+                      backPath={backPath}
+                    />
+                  ))}
+                </span>
+              </li>
+            );
+          };
           return (
             <div
               key={row.id}
@@ -271,48 +313,43 @@ export function PapersSection({
                 )}
               </div>
 
-              {expanded && (
-                <ul className="divide-y divide-border border-t border-border">
-                  {paperRows.length === 0 && (
-                    <li className="px-4 py-3 text-sm text-muted-foreground">
-                      No question paper or mark scheme published for this series.
-                    </li>
-                  )}
-                  {rows.map((paper) => {
-                    const base = baseOf(displaySubject, row.label, paper.label);
-                    const isLast = base === lastBase;
-                    return (
-                      <li
-                        key={paper.code + "|" + paper.label}
-                        className="flex flex-col gap-2 px-4 py-2.5 transition-colors hover:bg-[#f8fafc]/70 sm:flex-row sm:items-center sm:justify-between"
-                      >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <span className="text-sm font-medium text-foreground">{paper.label}</span>
-                          {isLast && (
-                            <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
-                              Last opened
-                            </span>
-                          )}
-                        </span>
-                        <span className="flex flex-wrap gap-1.5">
-                          {ROW_DOCS.filter((doc) => Boolean(paper[doc.key])).map((doc) => (
-                            <DocLink
-                              key={doc.key}
-                              paper={paper}
-                              docKey={doc.key}
-                              label={doc.label}
-                              short={doc.short}
-                              board={board}
-                              base={base}
-                              backPath={backPath}
-                            />
-                          ))}
-                        </span>
+              {expanded &&
+                (tierGroups && rows.length > 0 ? (
+                  <div className="border-t border-border">
+                    {tierGroups.map((group) => (
+                      <div key={group.tier} className="border-b border-border last:border-b-0">
+                        <div className="flex items-center justify-between gap-2 bg-[#f8fafc]/70 px-4 py-1.5">
+                          <h4 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                            {group.tier}
+                          </h4>
+                          <span className="font-mono-num text-[11px] text-muted-foreground">
+                            {group.papers.length === 0
+                              ? "No data yet"
+                              : `${group.papers.length} paper${group.papers.length === 1 ? "" : "s"}`}
+                          </span>
+                        </div>
+                        {group.papers.length === 0 ? (
+                          <p className="px-4 py-3 text-sm text-muted-foreground">
+                            No {group.tier} papers for this series yet.
+                          </p>
+                        ) : (
+                          <ul className="divide-y divide-border border-t border-border">
+                            {group.papers.map(renderPaper)}
+                          </ul>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="divide-y divide-border border-t border-border">
+                    {paperRows.length === 0 && (
+                      <li className="px-4 py-3 text-sm text-muted-foreground">
+                        No question paper or mark scheme published for this series.
                       </li>
-                    );
-                  })}
-                </ul>
-              )}
+                    )}
+                    {rows.map(renderPaper)}
+                  </ul>
+                ))}
             </div>
           );
         })}

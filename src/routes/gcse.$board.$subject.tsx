@@ -2,6 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
 import { gradesFor, type SubjectData } from "@/lib/grade-utils";
+import {
+  SCIENCE_TIERS,
+  gcseScienceTier,
+  isScienceCourse,
+  scienceBoundaryData,
+  scienceQueryTier,
+  scienceTierGapNote,
+} from "@/lib/science-tiers";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { PaperOnlyHub } from "@/components/hub/PaperOnlyHub";
 import { PapersSection } from "@/components/hub/PapersSection";
@@ -91,19 +99,34 @@ function BoundaryHubPage({
   const name = subjectLabel(board, subject);
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const optionList = optionLabels(data);
-  const selectedOption = search.option && data.options?.[search.option] ? search.option : undefined;
+  const science = isScienceCourse(subject);
+  // Science pages show the boundary rows under Foundation, Double Higher and
+  // Triple; a tier with no rows stays in the list and gets an empty state.
+  const view = science ? scienceBoundaryData(data, subject) : data;
+  const optionList = optionLabels(view);
+  const selectedOption = search.option && view.options?.[search.option] ? search.option : undefined;
   // A published route belongs to exactly one tier, so the route wins over the
   // ?tier= parameter (otherwise the page could label a route row "Higher").
-  const routeTier = selectedOption ? data.options?.[selectedOption]?.tier : undefined;
+  const routeTier = selectedOption ? view.options?.[selectedOption]?.tier : undefined;
+  const defaultTierName = science
+    ? (gcseScienceTier(defaultTier(data), subject) ?? SCIENCE_TIERS[0])
+    : defaultTier(view);
   const tier =
     routeTier ??
-    (search.tier && data.tiers.includes(search.tier) ? search.tier : defaultTier(data));
-  const years = sortedYears(data, tier, selectedOption);
+    (science
+      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      : search.tier && view.tiers.includes(search.tier)
+        ? search.tier
+        : defaultTierName);
+  const years = sortedYears(view, tier, selectedOption);
   const latest = years[0];
-  const source = boundarySource(data, tier, selectedOption);
-  const maxMark = source.maxMark ?? data.max_mark?.[tier];
-  const tiers = data.tiers ?? [];
+  const hasBoundaries = years.length > 0;
+  const source = boundarySource(view, tier, selectedOption);
+  const maxMark = source.maxMark ?? view.max_mark?.[tier];
+  const tiers = view.tiers ?? [];
+  const tiersWithData = tiers.filter(
+    (option) => sortedYears(view, option, selectedOption).length > 0,
+  );
   const successors = selectedOption ? [] : successorSubjects(board, subject);
   const gaps = seriesGaps(board, subject, data);
   const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
@@ -114,7 +137,7 @@ function BoundaryHubPage({
   const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
     `Boundary correction: ${board} GCSE ${name} (${tier})`,
   )}`;
-  const awarded = availableGrades("GCSE", data, tier, selectedOption);
+  const awarded = availableGrades("GCSE", view, tier, selectedOption);
   const unawarded = gradesFor("GCSE").filter((grade) => !awarded.includes(grade));
   const unawardedLabel =
     unawarded.length > 1
@@ -122,7 +145,7 @@ function BoundaryHubPage({
       : unawarded[0];
   // "Higher tier is marked out of 210" is only true for the latest series when
   // the specification changed total; name the series instead of generalising.
-  const yearTotals = selectedOption ? {} : (data.year_max?.[tier] ?? {});
+  const yearTotals = selectedOption ? {} : (view.year_max?.[tier] ?? {});
   const otherTotals = [
     ...new Set(
       years
@@ -163,7 +186,9 @@ function BoundaryHubPage({
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {latest != null
                   ? `Every published series from ${years[years.length - 1]} to ${latest}, sourced from ${board} and checked against the official documents.`
-                  : "Grade boundaries will appear here once the board publishes them."}
+                  : science
+                    ? `No ${tier} grade boundaries for ${board} GCSE ${name} yet. Pick another tier to see the boundaries we hold.`
+                    : "Grade boundaries will appear here once the board publishes them."}
                 {maxMark
                   ? ` The ${latest ?? "latest"} series is marked out of ${maxMark}${
                       otherTotals.length > 0
@@ -202,7 +227,7 @@ function BoundaryHubPage({
                       className={`btn btn-sm ${active ? "btn-primary" : "btn-outline"}`}
                       aria-current={active ? "page" : undefined}
                     >
-                      {option} tier
+                      {science ? option : `${option} tier`}
                     </Link>
                   );
                 })}
@@ -231,7 +256,7 @@ function BoundaryHubPage({
                 className="rounded-full border border-input bg-background px-3 py-1.5 text-sm font-medium outline-none focus:border-primary"
               >
                 <option value="">Default route (middle of the range)</option>
-                {commonOptionLabels(data).map((label) => (
+                {commonOptionLabels(view).map((label) => (
                   <option key={label} value={label}>
                     {label}
                   </option>
@@ -268,42 +293,62 @@ function BoundaryHubPage({
                 <h2 id="boundaries-heading" className="section-title">
                   Boundaries by year
                 </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Source:{" "}
-                  <a
-                    href={sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-foreground underline underline-offset-2"
-                  >
-                    {sourceLabel} ↗
-                  </a>{" "}
-                  · Checked {DATA_CHECKED} ·{" "}
-                  <a
-                    href={reportHref}
-                    className="font-medium text-foreground underline underline-offset-2"
-                  >
-                    Report an error
-                  </a>
-                </p>
+                {!science || hasBoundaries ? (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Source:{" "}
+                    <a
+                      href={sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-foreground underline underline-offset-2"
+                    >
+                      {sourceLabel} ↗
+                    </a>{" "}
+                    · Checked {DATA_CHECKED} ·{" "}
+                    <a
+                      href={reportHref}
+                      className="font-medium text-foreground underline underline-offset-2"
+                    >
+                      Report an error
+                    </a>
+                  </p>
+                ) : null}
               </div>
-              <Link
-                to="/gcse/$board/$subject/calculator"
-                params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                search={{ tier, mark: undefined, option: selectedOption }}
-                className="link-accent text-sm"
-              >
-                Open the full calculator →
-              </Link>
+              {!science || hasBoundaries ? (
+                <Link
+                  to="/gcse/$board/$subject/calculator"
+                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                  search={{ tier, mark: undefined, option: selectedOption }}
+                  className="link-accent text-sm"
+                >
+                  Open the full calculator →
+                </Link>
+              ) : null}
             </div>
 
-            <BoundariesTable
-              qual="GCSE"
-              board={board}
-              data={data}
-              tier={tier}
-              option={selectedOption}
-            />
+            {science && !hasBoundaries ? (
+              <div className="rounded-xl border border-dashed border-border bg-card p-5">
+                <p className="text-sm font-semibold text-foreground">
+                  No {tier} grade boundaries yet
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {scienceTierGapNote(tier, subject)}
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {tiersWithData.length > 0
+                    ? `Tiers with boundaries recorded: ${tiersWithData.join(", ")}.`
+                    : "No tier has boundaries recorded for this subject yet."}
+                </p>
+              </div>
+            ) : (
+              <BoundariesTable
+                qual="GCSE"
+                board={board}
+                data={view}
+                tier={tier}
+                option={selectedOption}
+              />
+            )}
 
             {unawarded.length > 0 && (
               <p className="mt-2 text-xs text-muted-foreground">
@@ -312,7 +357,7 @@ function BoundaryHubPage({
               </p>
             )}
 
-            {!selectedOption && gaps.length > 0 && (
+            {!selectedOption && hasBoundaries && gaps.length > 0 && (
               <div className="mt-3 rounded-xl border border-dashed border-border px-4 py-3 text-xs">
                 <p className="font-semibold">Series with no overall boundary</p>
                 <ul className="mt-1 space-y-1 text-muted-foreground">
@@ -345,14 +390,16 @@ function BoundaryHubPage({
                 .
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
-                <Link
-                  to="/gcse/$board/$subject/calculator"
-                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                  search={{ tier, mark: undefined, option: selectedOption }}
-                  className="btn btn-primary btn-sm"
-                >
-                  Open the calculator
-                </Link>
+                {!science || hasBoundaries ? (
+                  <Link
+                    to="/gcse/$board/$subject/calculator"
+                    params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                    search={{ tier, mark: undefined, option: selectedOption }}
+                    className="btn btn-primary btn-sm"
+                  >
+                    Open the calculator
+                  </Link>
+                ) : null}
                 <Link to="/explorer" className="btn btn-outline btn-sm">
                   Compare boundaries
                 </Link>
@@ -361,7 +408,18 @@ function BoundaryHubPage({
           </section>
 
           <aside className="order-1 lg:order-2 lg:sticky lg:top-24">
-            <GradeCalculator qual="GCSE" data={data} tier={tier} option={selectedOption} />
+            {science && !hasBoundaries ? (
+              <div className="card-panel p-5">
+                <h2 className="text-sm font-extrabold uppercase tracking-wide text-muted-foreground">
+                  No {tier} boundaries for the calculator yet
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {scienceTierGapNote(tier, subject)} The calculator needs boundaries for this tier.
+                </p>
+              </div>
+            ) : (
+              <GradeCalculator qual="GCSE" data={view} tier={tier} option={selectedOption} />
+            )}
             <div className="card-panel mt-4 p-5">
               <h2 className="text-sm font-extrabold uppercase tracking-wide text-muted-foreground">
                 At a glance

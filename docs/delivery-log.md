@@ -986,3 +986,80 @@ no redirects and no broken links.
 explorer comparison are still not implemented. OCR J250 2018, 2020 and 2021
 publish question papers only; the legacy 2016-2017 J260 rows are left out; OCR
 erratum rows stay as separate question-paper rows as on the other OCR pages.
+
+## 2026-12-24 - Science revision tiers: Foundation, Double Higher and Triple
+
+**What changed.** Science courses in the revision library now use three tiers:
+Foundation, Double Higher and Triple. `src/lib/science-tiers.ts` holds the tier
+list, detects science courses (not Computer Science), maps old labels
+(`Double Foundation` to Foundation, `Higher` to Double Higher, `Triple Higher`
+to Triple) and orders paper subgroups. On the public course page, every science
+course shows the three tier headings in that order, even before a tier has a
+section (the empty tier says "No sections published for this tier yet."). On the
+public past-papers page for a science course, each series shows Foundation,
+Double Higher and Triple in that order: old subgroup names are renamed, two old
+labels for the same tier keep all their rows together, a missing tier gets an
+empty subgroup, and other subgroup titles stay after the tiers. A series with no
+tier subgroup is left unchanged. In the admin course editor the classification
+presets are the three tiers and each existing section has a tier selector that
+saves through `upsertSection`. `upsertSection` now only writes the fields an
+update supplies, so reordering sections keeps every tier and changing a tier
+keeps the section's slug. No database rows were changed.
+
+**Verified.** `npx vitest run src/lib/science-tiers.test.ts`, `npx tsc --noEmit`
+and `npx eslint` on the changed files passed. In the preview at 127.0.0.1:5000,
+`/courses/physics/` shows the Foundation, Double Higher and Triple headings (the
+two existing sections stay under Triple) and `/courses/physics/past-papers/`
+shows the three tier headings for June 2024, 2023, 2022 and 2019.
+
+**Not covered.** The admin tier selector was not viewed signed in. The GCSE
+science subject pages are covered in the next entry.
+
+## 2026-12-24 - GCSE science subject pages: Foundation, Double Higher and Triple
+
+**What changed.** Every GCSE science subject page now uses the three science
+tiers for its grade boundaries and its paper list. `src/lib/science-tiers.ts`
+gained the GCSE helpers: separate sciences (Biology, Chemistry, Physics) map
+the old `Higher` rows to `Triple`, Combined Science (the double award) maps
+`Higher` rows to `Double Higher`, and `Foundation` stays `Foundation`. Old
+`?tier=Higher` links still work and open the matching new tier. On a science
+hub the tier buttons are Foundation, Double Higher and Triple. A tier with no
+  rows shows "No {tier} grade boundaries yet", one line that says why (for
+  example, Double Higher is the Combined Science higher tier, or a Higher-only
+  OCR page that holds the Triple entry only), and which tiers do have data; the
+  mark-to-grade calculator and calculator links are replaced by an empty
+  calculator note. Paper series on science pages are grouped
+under Foundation, Double Higher and Triple, and a tier with no papers says "No
+{tier} papers for this series yet." The Combined Science pages show three tier
+cards (Foundation and Double Higher: paired grades are not in the dataset yet;
+Triple: Combined Science has no Triple tier) and their papers are grouped the
+same way. The science calculator page has the three tier buttons and the same
+empty state. Non-science subjects are unchanged. The build-time static HTML
+fallback in `scripts/static-content.mjs` uses the same tiers, tier notes and
+paper grouping. No boundary data was added or changed.
+
+**Verified.** `npx vitest run src/lib/science-tiers.test.ts` (16 tests),
+`npx tsc --noEmit` and `npx eslint` on the new and ported tier files passed;
+five files carried over from before this change still carry their existing
+lint errors, with no new errors added. A static-page smoke test confirmed the
+tier summary and grouped paper lists. In the preview
+at 127.0.0.1:5000: `/gcse/aqa/biology/` opens on Triple with Foundation, Double
+Higher and Triple buttons; Double Higher shows the empty state and the note
+that Foundation and Triple have data; June 2025 papers are grouped Foundation
+(2 papers), Double Higher (no papers yet) and Triple (2 papers).
+`/gcse/aqa/combined-science-trilogy/` and
+`/gcse/edexcel/combined-science-1sc0/` show the three tier boundary cards and
+papers grouped Foundation, Double Higher and Triple (Triple says no papers yet).
+`/gcse/ocr/biology-a-gateway-science-j247f/` opens on Foundation,
+`/gcse/ocr/biology-a-gateway-science-j247h/` opens on Triple,
+`/gcse/edexcel/biology-foundation-1f-2f/` splits 1F under Foundation and 1H
+under Triple, and the AQA Biology calculator shows the empty state for Double
+Higher and the calculator for Triple. `/gcse/aqa/biology/?tier=Higher` opens on
+Triple, and `/gcse/aqa/mathematics/` still shows Foundation and Higher. No
+console errors.
+
+**Not covered.** The admin course tier selector was not viewed signed in.
+Paired-grade Combined Science boundaries (9-9 to 1-1) are still not in the
+dataset. Board, explorer, predictor and mock-tracker pickers still read the raw
+Foundation/Higher tier names, and index pages still count subjects without
+tiers.

@@ -1,5 +1,6 @@
 import { PapersSection } from "@/components/hub/PapersSection";
 import { subjectLabel } from "@/lib/catalog";
+import { SCIENCE_TIERS, isScienceCourse, scienceTierGapNote } from "@/lib/science-tiers";
 import { boardSlug } from "@/lib/subject-urls";
 
 const BOARD_SOURCES: Record<string, string> = {
@@ -93,6 +94,29 @@ export function PaperOnlyHub({
               </a>
               . The paper archive below is grouped by exam series.
             </p>
+            {isScienceCourse(subject) && (
+              <div className="mt-4 border-t border-border pt-4">
+                <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Grade boundaries by tier
+                </h3>
+                <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                  {SCIENCE_TIERS.map((tier) => (
+                    <div
+                      key={tier}
+                      className="rounded-md border border-dashed border-border bg-background px-3 py-2.5"
+                    >
+                      <p className="text-sm font-semibold text-foreground">{tier}</p>
+                      <p className="mt-1 text-xs font-medium text-muted-foreground">
+                        No {tier} grade boundaries yet
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                        {scienceTierGapNote(tier, subject)}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
 
           <PapersSection board={board} subject={subject} subjectName={name} backPath={backPath} />

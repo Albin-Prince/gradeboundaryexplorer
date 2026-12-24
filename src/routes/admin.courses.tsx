@@ -56,6 +56,7 @@ import {
   syncGoogleDoc,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
+import { SCIENCE_TIERS } from "@/lib/science-tiers";
 import {
   fetchNoteContentFromServer,
   updateNoteContentOnServer,
@@ -479,16 +480,14 @@ function CourseEditor({ courseId }: { courseId: string }) {
             <input
               list="classification-presets"
               className={inp}
-              placeholder="e.g. Foundation, Higher, Triple (leave blank for none)"
+              placeholder="e.g. Foundation, Double Higher, Triple (leave blank for none)"
               value={adding.classification}
               onChange={(e) => setAdding({ ...adding, classification: e.target.value })}
             />
             <datalist id="classification-presets">
-              <option value="Foundation" />
-              <option value="Higher" />
-              <option value="Double Foundation" />
-              <option value="Double Higher" />
-              <option value="Triple" />
+              {SCIENCE_TIERS.map((tier) => (
+                <option key={tier} value={tier} />
+              ))}
             </datalist>
           </div>
           <div className="flex gap-2">
@@ -514,6 +513,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
             {sections.map((s) => (
               <SortableSectionItem
                 key={s.id}
+                courseId={courseId}
                 section={s}
                 openSectionId={openSectionId}
                 setOpenSectionId={setOpenSectionId}
@@ -530,10 +530,48 @@ function CourseEditor({ courseId }: { courseId: string }) {
   );
 }
 
-function SortableSectionItem({ section: s, openSectionId, setOpenSectionId, removeSection }: any) {
+function SortableSectionItem({
+  courseId,
+  section: s,
+  openSectionId,
+  setOpenSectionId,
+  removeSection,
+}: any) {
+  const qc = useQueryClient();
+  const upSection = useServerFn(upsertSection);
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: s.id,
   });
+  const savedTier = (s.classification ?? "").trim();
+  const [tier, setTier] = useState(savedTier);
+  useEffect(() => {
+    setTier(savedTier);
+  }, [savedTier]);
+  const tierOptions =
+    !tier || SCIENCE_TIERS.some((option) => option === tier)
+      ? [...SCIENCE_TIERS]
+      : [...SCIENCE_TIERS, tier];
+
+  async function saveTier(value: string) {
+    setTier(value);
+    try {
+      await upSection({
+        data: {
+          id: s.id,
+          course_id: courseId,
+          title: s.title,
+          kind: s.kind,
+          sort_order: s.sort_order,
+          classification: value,
+        },
+      });
+      qc.invalidateQueries({ queryKey: ["admin-course", courseId] });
+    } catch (e) {
+      setTier(savedTier);
+      const message = e && typeof e === "object" && "message" in e ? String(e.message) : "";
+      toast.error(message || "Failed to save tier");
+    }
+  }
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -570,13 +608,23 @@ function SortableSectionItem({ section: s, openSectionId, setOpenSectionId, remo
             <NotebookPen className="h-4 w-4 text-green-500" />
           )}
           <span className="text-sm font-medium">{s.title}</span>
-          {s.classification && (
-            <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
-              {s.classification}
-            </span>
-          )}
           <span className="text-xs text-[var(--text-muted)]">· {s.kind}</span>
         </button>
+        <select
+          value={tier}
+          onClick={(event) => event.stopPropagation()}
+          onChange={(event) => void saveTier(event.target.value)}
+          aria-label={`Tier for ${s.title}`}
+          title="Tier"
+          className="shrink-0 rounded border border-[var(--border)] bg-[var(--card-bg)] px-1.5 py-0.5 text-xs"
+        >
+          <option value="">No tier</option>
+          {tierOptions.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
         <button
           onClick={() => removeSection(s.id)}
           className="text-xs text-red-500 hover:underline"

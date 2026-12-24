@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getSectionPublic } from "@/lib/courses.functions";
 import { PapersView } from "@/components/courses/PapersView";
 import { NotesView } from "@/components/courses/NotesView";
+import { isScienceCourse, sciencePaperSubgroups } from "@/lib/science-tiers";
 
 export const Route = createFileRoute("/courses/$slug/$section")({
   head: () => ({ meta: [{ title: "Revision notes — Grade Explorer" }] }),
@@ -31,6 +32,15 @@ function SectionPage() {
     );
 
   const { course, section: sec, groups, nodes }: any = q.data;
+  const paperGroups =
+    groups && isScienceCourse(course.title)
+      ? groups.map(
+          (group: { id: string; subgroups: Parameters<typeof sciencePaperSubgroups>[1] }) => ({
+            ...group,
+            subgroups: sciencePaperSubgroups(group.id, group.subgroups),
+          }),
+        )
+      : groups;
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div className="text-sm text-[var(--text-muted)]">
@@ -48,7 +58,11 @@ function SectionPage() {
         <h1 className="text-3xl font-bold">{sec.title}</h1>
       </header>
 
-      {sec.kind === "papers" ? <PapersView groups={groups} /> : <NotesView nodes={nodes} />}
+      {sec.kind === "papers" ? (
+        <PapersView groups={paperGroups ?? []} />
+      ) : (
+        <NotesView nodes={nodes} />
+      )}
     </div>
   );
 }
