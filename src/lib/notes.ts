@@ -345,7 +345,7 @@ function normalizePosix(input: string): string[] {
 /**
  * Resolve an image path in a markdown file to a repo-root path.
  * "images/..." and "/images/..." are repo-root paths; other relative paths resolve
- * against the note file's folder (so ../../../../images/... works too).
+ * against the note file's folder (so ../../../images/... works too).
  */
 export function resolveRepoImagePath(src: string, noteFile: string): string | null {
   const raw = src.trim().replace(/^<|>$/g, "");

@@ -11,7 +11,8 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "node scripts/build-catalog.mjs && vite build && node scripts/generate-notes-static.mjs && node scripts/emit-static-html.mjs",
+    "build": "node scripts/sync-notes-course-map.mjs && node scripts/build-catalog.mjs && vite build && node scripts/generate-notes-static.mjs && node scripts/emit-static-html.mjs",
+    "notes:sync": "node scripts/sync-notes-course-map.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",

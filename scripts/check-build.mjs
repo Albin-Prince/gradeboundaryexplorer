@@ -182,6 +182,18 @@ if (
 ) {
   failures.push("_routes.json does not exclude the static first note from the worker");
 }
+try {
+  const notesStatic = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
+  );
+  for (const notePath of Object.keys(notesStatic?.pages ?? {})) {
+    if (!routeConfig.exclude?.includes(notePath)) {
+      failures.push(`_routes.json does not exclude static note page ${notePath}`);
+    }
+  }
+} catch {
+  failures.push("missing scripts/.cache/notes-static.json for static note routes check");
+}
 if (
   routeConfig.exclude?.includes("/api/notes") ||
   routeConfig.exclude?.includes("/api/note-image")

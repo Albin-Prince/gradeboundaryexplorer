@@ -99,9 +99,18 @@ if (fs.existsSync(routesFile)) {
     const notesStatic = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
     );
+    let skippedNotes = 0;
     for (const notePath of Object.keys(notesStatic?.pages ?? {})) {
-      if (config.exclude.length >= 95) break;
+      if (config.exclude.length >= 95) {
+        skippedNotes += 1;
+        continue;
+      }
       if (!config.exclude.includes(notePath)) config.exclude.push(notePath);
+    }
+    if (skippedNotes > 0) {
+      console.warn(
+        `[static] warning: ${skippedNotes} static note path(s) could not be excluded in _routes.json (Cloudflare 100-rule limit); those pages will render through the worker shell.`,
+      );
     }
   } catch {
     // No static notes in this build.

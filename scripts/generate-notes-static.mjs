@@ -25,7 +25,7 @@ await build({
   outfile: LIB_FILE,
   logLevel: "error",
 });
-const { renderNoteMarkdown, extractNoteDescription, sanitizeMarkdownSource } = await import(
+const { renderNoteMarkdown, extractNoteDescription } = await import(
   `${pathToFileURL(LIB_FILE).href}?t=${Date.now()}`
 );
 
@@ -40,6 +40,17 @@ function esc(value) {
 
 function topicBase(course) {
   return `/courses/${course.courseSlug}/${course.sectionSlug}`;
+}
+
+function clipDescription(value, max = 160) {
+  const text = String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  const clipped = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut;
+  return `${clipped.replace(/[\s,.;:—-]+$/, "")}…`;
 }
 
 function qualificationLabel(course) {
@@ -69,7 +80,7 @@ function buildListPage(course) {
   return {
     kind: "list",
     title,
-    description: description.slice(0, 160),
+    description: clipDescription(description),
     eyebrow: "Revision notes",
     h1: course.sectionTitle,
     lede: `Free ${label} revision notes${spec}, written for students.`,
@@ -94,17 +105,17 @@ function buildTopicPage(course, topic, index) {
   const label = qualificationLabel(course) || course.courseTitle;
   const spec = course.manifest.spec ? ` (${course.manifest.spec})` : "";
   const raw = fs.readFileSync(topic.markdownPath, "utf8");
-  const rendered = renderNoteMarkdown(sanitizeMarkdownSource(raw), topic.file, {
+  const rendered = renderNoteMarkdown(raw, topic.file, {
     mathOutput: "mathml",
   });
   const summary = topic.description || extractNoteDescription(raw, 120);
   const codePrefix = topic.specCode ? `${topic.specCode} ` : "";
   const title = `${codePrefix}${topic.title} — ${label} revision notes | Grade Explorer`;
-  const description = (
+  const description = clipDescription(
     summary
       ? `${topic.title}${topic.specCode ? ` (${topic.specCode})` : ""}: ${summary}`
-      : `Free ${label} revision notes${spec} for ${topic.title}: clear explanations, key facts and exam tips.`
-  ).slice(0, 160);
+      : `Free ${label} revision notes${spec} for ${topic.title}: clear explanations, key facts and exam tips.`,
+  );
 
   const tocItems = rendered.headings
     .map(
@@ -157,7 +168,6 @@ function buildTopicPage(course, topic, index) {
       { name: topic.title, path: `${base}/${topic.slug}` },
     ],
     main,
-    wordCount: raw.split(/\s+/).filter(Boolean).length,
   };
 }
 

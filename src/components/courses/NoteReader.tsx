@@ -230,7 +230,7 @@ function NoteError({
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
         <div className="min-w-0">
           <h2 className="font-serif-display text-lg font-semibold text-foreground">
-            {missing ? "This note has not been published yet" : "This note could not be loaded"}
+            {missing ? "Note not available yet" : "This note could not be loaded"}
           </h2>
           <p className="mt-1 break-words text-sm text-muted-foreground">{message}</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -491,11 +491,7 @@ export function NoteReader({
 
           <Pager courseSlug={courseSlug} sectionSlug={sectionSlug} prev={prev} next={next} />
 
-          <article
-            className="card-panel mt-4 min-w-0 p-4 sm:p-6 md:p-8"
-            data-note-status={noteQuery.status}
-            data-note-fetch={noteQuery.fetchStatus}
-          >
+          <article className="card-panel mt-4 min-w-0 p-4 sm:p-6 md:p-8">
             {notePending && <LoadingNote />}
             {(noteFailed || unexpectedState) && (
               <NoteError
