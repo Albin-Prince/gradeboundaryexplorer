@@ -172,7 +172,7 @@ export type PinnedSubject = {
   created_at?: string | null;
 };
 
-type AddMockInput = {
+export type AddMockInput = {
   qual: string;
   board: string;
   subject: string;
@@ -185,7 +185,7 @@ type AddMockInput = {
   notes?: string;
 };
 
-type AddMockFn = (args: { data: AddMockInput }) => Promise<unknown>;
+export type AddMockFn = (args: { data: AddMockInput }) => Promise<unknown>;
 
 type PaperPoint = { mark: number; max: number; percent: number };
 
@@ -600,13 +600,14 @@ export function AddMockForm({
             htmlFor="mock-name"
             className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
           >
-            Mock or paper name
+            Series / paper
           </label>
           <input
             id="mock-name"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             maxLength={50}
+            placeholder="e.g. June 2025 Paper 1"
             className={INPUT}
           />
         </div>
@@ -1221,7 +1222,7 @@ export function EditResultDialog({
               htmlFor="edit-result-name"
               className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
             >
-              Name
+              {test ? "Test name" : "Series / paper"}
             </label>
             <input
               id="edit-result-name"
@@ -1617,6 +1618,32 @@ function MockSubjectSection({
   const grades = gradesFor(first.qual).filter(
     (grade) => latestBoundaries[grade] != null && Number(latestBoundaries[grade]) >= 0,
   );
+  // Next published grade above the latest result. "U" sits below the lowest
+  // grade, so its next step is that lowest grade. The top grade has no next.
+  const gradeIndex = grades.indexOf(latestGrade);
+  const nextGrade =
+    gradeIndex > 0
+      ? grades[gradeIndex - 1]
+      : gradeIndex === -1 && grades.length > 0
+        ? grades[grades.length - 1]
+        : null;
+  const nextBoundary = nextGrade != null ? Number(latestBoundaries[nextGrade]) : NaN;
+  const nextPercent =
+    nextGrade != null && Number.isFinite(nextBoundary) && latestMax > 0
+      ? Math.round((nextBoundary / latestMax) * 100)
+      : null;
+  const nextMarksNeeded =
+    nextGrade != null &&
+    Number.isFinite(nextBoundary) &&
+    subjData &&
+    boundaryYear != null &&
+    latestMax > 0
+      ? Math.max(0, nextBoundary - Math.round(scaledLatest))
+      : null;
+  const nextMarksOnPaper =
+    nextMarksNeeded != null && latestMax > 0
+      ? Math.max(0, Math.ceil((nextMarksNeeded / latestMax) * latestTotal.max - 1e-9))
+      : null;
   const activeGrade = grades.includes(selectedGrade)
     ? selectedGrade
     : grades.includes(latestGrade)
@@ -1733,8 +1760,45 @@ function MockSubjectSection({
               ? ` On track for grade ${targetGrade}.`
               : ` ${toTarget} points below grade ${targetGrade}.`
             : ""}
+          {nextGrade && nextMarksNeeded != null && nextMarksNeeded > 0
+            ? ` ${nextMarksNeeded} marks needed for grade ${nextGrade}.`
+            : ""}
         </span>
       </div>
+
+      {nextGrade && nextMarksNeeded != null && nextPercent != null ? (
+        <div className="px-5 pt-3 sm:px-6">
+          <p className="rounded-lg border border-[var(--border)] bg-[var(--table-head-bg)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+            {nextMarksNeeded <= 0 ? (
+              <>
+                Latest result meets the grade {nextGrade} boundary ({nextBoundary}/{latestMax}).
+              </>
+            ) : (
+              <>
+                <strong className="font-semibold text-[var(--text-main)]">
+                  {nextMarksNeeded} more {nextMarksNeeded === 1 ? "mark" : "marks"}
+                </strong>{" "}
+                on the {latestMax}-mark total needed for grade {nextGrade} — boundary {nextBoundary}
+                /{latestMax} ({nextPercent}%).
+                {latestTotal.max !== latestMax && nextMarksOnPaper != null ? (
+                  <>
+                    {" "}
+                    That is about {nextMarksOnPaper} more{" "}
+                    {nextMarksOnPaper === 1 ? "mark" : "marks"} on this {latestTotal.max}-mark{" "}
+                    {latestKind.toLowerCase()}.
+                  </>
+                ) : null}
+              </>
+            )}
+          </p>
+        </div>
+      ) : grades.length > 0 && latestGrade === grades[0] ? (
+        <div className="px-5 pt-3 sm:px-6">
+          <p className="rounded-lg border border-[var(--border)] bg-[var(--table-head-bg)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
+            Top grade reached — the latest result is at grade {latestGrade}.
+          </p>
+        </div>
+      ) : null}
 
       {targetGrade && targetPercent != null && toTarget != null ? (
         <div className="px-5 pt-3 sm:px-6">

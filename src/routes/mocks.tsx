@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Undo2, WifiOff, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { DATA, GRADE_COLORS, gradeForMark } from "@/lib/grade-utils";
+import { DATA } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
 import {
   displayTier,
@@ -17,6 +17,7 @@ import { checkSuspended } from "@/lib/admin-users.functions";
 import { getTermsStatus } from "@/lib/terms.functions";
 import { rememberTermsNext } from "@/lib/terms";
 import { pageHead } from "@/lib/seo";
+import { WeakTopicsPanel } from "@/components/topics/WeakTopicsPanel";
 import { academicYearOf, isTestEntry } from "@/lib/mocks-utils";
 import {
   listPinned,
@@ -38,9 +39,24 @@ import {
   MocksSkeleton,
   OnboardingChecklist,
   TestProgress,
+  type AddMockFn,
+  type AddMockInput,
   type MockEntry,
   type PinnedSubject,
 } from "@/components/mocks/tracker";
+import {
+  clearGuestTracker,
+  createGuestMock,
+  createGuestPin,
+  guestHasData,
+  loadGuestTracker,
+  removeGuestMock,
+  removeGuestPin,
+  saveGuestTracker,
+  syncGuestToAccount,
+  updateGuestMock,
+  type GuestMockInput,
+} from "@/lib/mocks-guest";
 
 function toMarkRecord(value: unknown): Record<string, number> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
@@ -65,9 +81,9 @@ export const Route = createFileRoute("/mocks")({
 function MocksPage() {
   const session = useSession();
   // `undefined` is "still asking Supabase", not "signed out". Rendering the
-  // sample dashboard here is what used to flash for returning users.
+  // guest tracker here is what used to flash for returning users.
   if (session === undefined) return <MocksSkeleton />;
-  if (!session) return <SignedOutMocks />;
+  if (!session) return <MocksTracker mode="guest" />;
   return <SignedInMocks />;
 }
 
@@ -144,145 +160,11 @@ function SignedInMocks() {
     );
   }
   if (terms.data && !terms.data.accepted) return <MocksSkeleton />;
-  return <MocksTracker />;
+  return <MocksTracker mode="account" />;
 }
 
-const SAMPLE_MARKS = [142, 166, 192];
-
-const SAMPLE_TESTS = [
-  { name: "Algebra test", topic: "Quadratics and factorising", mark: 34, max: 40 },
-  { name: "Trigonometry test", topic: "Sine and cosine rules", mark: 21, max: 30 },
-  { name: "Probability test", topic: "Tree diagrams", mark: 18, max: 25 },
-];
-
-function SignedOutMocks() {
-  const maths = DATA.GCSE?.AQA?.Mathematics;
-  const years = maths ? Object.keys(maths.years.Higher ?? {}).sort() : [];
-  const latestYear = years[years.length - 1] ?? "2026";
-  const boundaries = (maths?.years.Higher?.[latestYear] ?? {}) as Record<string, number | null>;
-  const maxMark = maths?.max_mark.Higher ?? 240;
-
-  return (
-    <div className="pb-20">
-      <section className="hero-surface">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <p className="eyebrow">Academic Progress Ledger</p>
-          <h1 className="mt-3">My progress</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Record full mocks, single papers, and class tests by subject. Inspect percentages and
-            compare your latest score against published exam board boundaries.
-          </p>
-        </div>
-      </section>
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        <section className="card-panel overflow-hidden">
-          <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-[#f8fafc] px-5 py-4 sm:px-6">
-            <div>
-              <h2 className="font-serif-display text-lg font-semibold tracking-tight">
-                AQA GCSE Mathematics · Higher
-              </h2>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Sample ledger · {latestYear} boundaries ·{" "}
-                <span className="font-mono-num">out of {maxMark}</span>
-              </p>
-            </div>
-            <span className="chip font-mono uppercase tracking-wider">Sample</span>
-          </header>
-
-          <div>
-            <div className="flex items-center justify-between bg-muted/40 px-5 py-2.5 sm:px-6">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Mocks
-              </h3>
-              <span className="font-mono-num text-xs text-muted-foreground">
-                {SAMPLE_MARKS.length}
-              </span>
-            </div>
-            <ul>
-              {SAMPLE_MARKS.map((sample, index) => {
-                const grade = gradeForMark(sample, boundaries, "GCSE");
-                return (
-                  <li
-                    key={sample}
-                    className="flex items-center gap-3 border-t border-border px-5 py-3 sm:px-6"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-foreground">Mock {index + 1}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
-                        Full mock · <span className="font-mono-num">out of {maxMark}</span>
-                      </p>
-                    </div>
-                    <p className="font-mono-num shrink-0 text-sm">
-                      <span className="font-semibold">
-                        {sample}/{maxMark}
-                      </span>
-                      <span className="ml-2 text-muted-foreground">
-                        {Math.round((sample / maxMark) * 100)}%
-                      </span>
-                    </p>
-                    <span
-                      className="font-mono-num grid h-7 min-w-7 place-items-center rounded px-1.5 text-xs font-bold text-white"
-                      style={{ background: GRADE_COLORS[grade] ?? "var(--primary)" }}
-                    >
-                      {grade}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          <div className="border-t border-border">
-            <div className="flex items-center justify-between bg-muted/40 px-5 py-2.5 sm:px-6">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                Tests
-              </h3>
-              <span className="font-mono-num text-xs text-muted-foreground">
-                {SAMPLE_TESTS.length}
-              </span>
-            </div>
-            <ul>
-              {SAMPLE_TESTS.map((test) => (
-                <li
-                  key={test.name}
-                  className="flex items-center gap-3 border-t border-border px-5 py-3 sm:px-6"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-foreground">{test.name}</p>
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">{test.topic}</p>
-                  </div>
-                  <p className="font-mono-num shrink-0 text-sm">
-                    <span className="font-semibold">
-                      {test.mark}/{test.max}
-                    </span>
-                    <span className="ml-2 text-muted-foreground">
-                      {Math.round((test.mark / test.max) * 100)}%
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 border-t border-border px-5 py-4 sm:px-6">
-            <Link to="/auth/" search={{ next: "/mocks/" }} className="btn btn-primary btn-sm">
-              Sign in to save your progress
-            </Link>
-            <Link to="/predictor/" className="link-accent text-xs">
-              Calculate a grade first
-            </Link>
-          </div>
-          <p className="border-t border-border bg-[#f8fafc] px-5 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6">
-            An account is only required to persist personal mock records. Grade boundaries and the
-            calculator are open without sign-in.
-          </p>
-        </section>
-      </div>
-    </div>
-  );
-}
-
-function MocksTracker() {
+function MocksTracker({ mode }: { mode: "guest" | "account" }) {
+  const guest = mode === "guest";
   const qc = useQueryClient();
   const pinnedFn = useServerFn(listPinned);
   const mocksFn = useServerFn(listMocks);
@@ -292,8 +174,18 @@ function MocksTracker() {
   const editMockFn = useServerFn(updateMock);
   const rmMockFn = useServerFn(deleteMock);
 
-  const pinned = useQuery({ queryKey: ["pinned"], queryFn: () => pinnedFn() });
-  const mocks = useQuery({ queryKey: ["mocks"], queryFn: () => mocksFn() });
+  // Guest and account data use the same query keys' prefix, so every existing
+  // invalidation refreshes whichever store this page is currently reading.
+  const pinned = useQuery({
+    queryKey: guest ? ["pinned", "guest"] : ["pinned"],
+    queryFn: async (): Promise<PinnedSubject[]> =>
+      guest ? loadGuestTracker().pinned : ((await pinnedFn()) as unknown as PinnedSubject[]),
+  });
+  const mocks = useQuery({
+    queryKey: guest ? ["mocks", "guest"] : ["mocks"],
+    queryFn: async (): Promise<MockEntry[]> =>
+      guest ? loadGuestTracker().mocks : ((await mocksFn()) as unknown as MockEntry[]),
+  });
 
   // Pin form
   const [qual, setQual] = useState("");
@@ -320,12 +212,12 @@ function MocksTracker() {
       ? selectedTierName
       : "";
 
-  const allMocks = useMemo(() => (mocks.data ?? []) as unknown as MockEntry[], [mocks.data]);
+  const allMocks = useMemo<MockEntry[]>(() => mocks.data ?? [], [mocks.data]);
   const mockCount = allMocks.filter((entry) => !isTestEntry(entry)).length;
   const testCount = allMocks.filter(isTestEntry).length;
   const [logTab, setLogTab] = useState<"mock" | "test">("mock");
   const [showAllPins, setShowAllPins] = useState(false);
-  const pinList = (pinned.data ?? []) as unknown as PinnedSubject[];
+  const pinList = pinned.data ?? [];
   const visiblePins = showAllPins ? pinList : pinList.slice(0, 3);
 
   const logRef = useRef<HTMLElement | null>(null);
@@ -341,6 +233,16 @@ function MocksTracker() {
   const [isOffline, setIsOffline] = useState(
     () => typeof navigator !== "undefined" && navigator.onLine === false,
   );
+  const [syncNotice, setSyncNotice] = useState<{
+    tone: "working" | "ok" | "warn";
+    text: string;
+  } | null>(null);
+  const [syncNonce, setSyncNonce] = useState(0);
+  const syncRunning = useRef(false);
+  const accountPinsRef = useRef<PinnedSubject[]>([]);
+  const accountMocksRef = useRef<MockEntry[]>([]);
+  accountPinsRef.current = pinList;
+  accountMocksRef.current = allMocks;
 
   useEffect(() => {
     function updateOnline() {
@@ -378,6 +280,79 @@ function MocksTracker() {
     [allMocks],
   );
 
+  // When a signed-in tracker loads with locally saved guest data, upload the
+  // missing subjects and results once. Anything that fails stays in local
+  // storage so the retry button below can finish it later.
+  useEffect(() => {
+    if (guest || !pinned.isSuccess || !mocks.isSuccess) return;
+    if (syncRunning.current) return;
+    const stored = loadGuestTracker();
+    if (!guestHasData(stored)) return;
+    syncRunning.current = true;
+    let cancelled = false;
+    setSyncNotice({ tone: "working", text: "Syncing your saved guest subjects and results…" });
+    void syncGuestToAccount(
+      stored,
+      { pinned: accountPinsRef.current, mocks: accountMocksRef.current },
+      {
+        addPinned: (input) => addPinFn({ data: input }),
+        addMock: (input) => addMockFn({ data: input }),
+      },
+    )
+      .then(async (result) => {
+        if (cancelled) return;
+        const subjectWord = (count: number) => `${count} subject${count === 1 ? "" : "s"}`;
+        const resultWord = (count: number) => `${count} result${count === 1 ? "" : "s"}`;
+        if (guestHasData(result.remaining)) {
+          saveGuestTracker(result.remaining);
+          const left = result.remaining.pinned.length + result.remaining.mocks.length;
+          setSyncNotice({
+            tone: "warn",
+            text: `Synced ${subjectWord(result.syncedPins)} and ${resultWord(result.syncedMocks)}. ${left} item${left === 1 ? "" : "s"} could not sync and stay saved on this device.`,
+          });
+        } else {
+          clearGuestTracker();
+          const synced = result.syncedPins + result.syncedMocks;
+          setSyncNotice({
+            tone: "ok",
+            text:
+              synced === 0
+                ? "Your guest subjects and results were already in your account."
+                : `Synced ${subjectWord(result.syncedPins)} and ${resultWord(result.syncedMocks)} from this device to your account.`,
+          });
+        }
+        if (result.syncedPins > 0) void qc.invalidateQueries({ queryKey: ["pinned"] });
+        if (result.syncedMocks > 0) void qc.invalidateQueries({ queryKey: ["mocks"] });
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setSyncNotice({
+          tone: "warn",
+          text: "Your guest results could not sync yet. They stay saved on this device — try again.",
+        });
+      })
+      .finally(() => {
+        syncRunning.current = false;
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guest, pinned.isSuccess, mocks.isSuccess, syncNonce]);
+
+  // Guest saves go straight to localStorage; signed-in saves still use the
+  // existing Supabase server functions.
+  const saveMock: AddMockFn = async ({ data }) => {
+    if (!guest) return addMockFn({ data });
+    const { data: next, mock } = createGuestMock(loadGuestTracker(), data);
+    if (!saveGuestTracker(next)) {
+      throw new Error(
+        "Could not save this result on this device. Check browser storage and try again.",
+      );
+    }
+    return mock;
+  };
+
   // A failed request is not an empty tracker. Falling through would render
   // "No mocks yet" over data that is still safely stored on the account.
   if (pinned.isError || mocks.isError) {
@@ -408,13 +383,35 @@ function MocksTracker() {
     if (!qual || !board || !subject || !t) return;
     setPinError("");
     try {
-      await addPinFn({ data: { qual, board, subject, tier: t } });
+      if (guest) {
+        const created = createGuestPin(loadGuestTracker(), { qual, board, subject, tier: t });
+        if (created.created && !saveGuestTracker(created.data)) {
+          throw new Error("storage unavailable");
+        }
+      } else {
+        await addPinFn({ data: { qual, board, subject, tier: t } });
+      }
       setSubject("");
       setTier("");
-      qc.invalidateQueries({ queryKey: ["pinned"] });
+      void qc.invalidateQueries({ queryKey: ["pinned"] });
     } catch {
-      setPinError("Could not add this subject. Check your connection and try again.");
+      setPinError(
+        guest
+          ? "Could not save this subject on this device. Check browser storage and try again."
+          : "Could not add this subject. Check your connection and try again.",
+      );
     }
+  }
+
+  async function removePin(id: string) {
+    if (guest) {
+      if (!saveGuestTracker(removeGuestPin(loadGuestTracker(), id))) {
+        throw new Error("storage unavailable");
+      }
+    } else {
+      await rmPinFn({ data: { id } });
+    }
+    await qc.invalidateQueries({ queryKey: ["pinned"] });
   }
 
   /** Opens the log form on this subject and brings it into view. */
@@ -434,18 +431,35 @@ function MocksTracker() {
     let pinId = match?.id;
     if (!pinId) {
       try {
-        const created = await addPinFn({
-          data: {
+        if (guest) {
+          const created = createGuestPin(loadGuestTracker(), {
             qual: entry.qual,
             board: entry.board,
             subject: entry.subject,
             tier: entry.tier,
-          },
-        });
-        pinId = created?.id;
+          });
+          if (created.created && !saveGuestTracker(created.data)) {
+            throw new Error("storage unavailable");
+          }
+          pinId = created.pin.id;
+        } else {
+          const created = await addPinFn({
+            data: {
+              qual: entry.qual,
+              board: entry.board,
+              subject: entry.subject,
+              tier: entry.tier,
+            },
+          });
+          pinId = created?.id;
+        }
         await qc.invalidateQueries({ queryKey: ["pinned"] });
       } catch {
-        setLogError("That subject could not be pinned again. Refresh and try once more.");
+        setLogError(
+          guest
+            ? "That subject could not be saved on this device. Check browser storage and try again."
+            : "That subject could not be pinned again. Refresh and try once more.",
+        );
         return;
       }
     }
@@ -463,7 +477,15 @@ function MocksTracker() {
 
   async function confirmDelete(entry: MockEntry) {
     if (!entry.id) return;
-    await rmMockFn({ data: { id: entry.id } });
+    if (guest) {
+      if (!saveGuestTracker(removeGuestMock(loadGuestTracker(), entry.id))) {
+        throw new Error(
+          "Could not delete this result on this device. Check browser storage and try again.",
+        );
+      }
+    } else {
+      await rmMockFn({ data: { id: entry.id } });
+    }
     setLastDeleted(entry);
     setUndoError("");
     await qc.invalidateQueries({ queryKey: ["mocks"] });
@@ -472,29 +494,37 @@ function MocksTracker() {
   async function undoDelete() {
     if (!lastDeleted) return;
     setUndoError("");
+    const input: AddMockInput = {
+      qual: lastDeleted.qual,
+      board: lastDeleted.board,
+      subject: lastDeleted.subject,
+      tier: lastDeleted.tier,
+      mock_label: String(lastDeleted.mock_label ?? "Restored result").slice(0, 50),
+      mock_color:
+        typeof lastDeleted.mock_color === "string" &&
+        /^#[0-9a-fA-F]{6}$/.test(lastDeleted.mock_color)
+          ? lastDeleted.mock_color
+          : "#3b82f6",
+      mock_date: lastDeleted.mock_date,
+      marks: toMarkRecord(lastDeleted.marks),
+      max_marks: toMarkRecord(lastDeleted.max_marks),
+      notes: lastDeleted.notes ?? undefined,
+    };
     try {
-      await addMockFn({
-        data: {
-          qual: lastDeleted.qual,
-          board: lastDeleted.board,
-          subject: lastDeleted.subject,
-          tier: lastDeleted.tier,
-          mock_label: String(lastDeleted.mock_label ?? "Restored result").slice(0, 50),
-          mock_color:
-            typeof lastDeleted.mock_color === "string" &&
-            /^#[0-9a-fA-F]{6}$/.test(lastDeleted.mock_color)
-              ? lastDeleted.mock_color
-              : "#3b82f6",
-          mock_date: lastDeleted.mock_date,
-          marks: toMarkRecord(lastDeleted.marks),
-          max_marks: toMarkRecord(lastDeleted.max_marks),
-          notes: lastDeleted.notes ?? undefined,
-        },
-      });
+      if (guest) {
+        const created = createGuestMock(loadGuestTracker(), input);
+        if (!saveGuestTracker(created.data)) throw new Error("storage unavailable");
+      } else {
+        await addMockFn({ data: input });
+      }
       setLastDeleted(null);
       await qc.invalidateQueries({ queryKey: ["mocks"] });
     } catch {
-      setUndoError("Could not restore that result. Check your connection and try again.");
+      setUndoError(
+        guest
+          ? "Could not restore that result on this device. Check browser storage and try again."
+          : "Could not restore that result. Check your connection and try again.",
+      );
     }
   }
 
@@ -506,13 +536,29 @@ function MocksTracker() {
     notes?: string;
   }) {
     if (!editing?.id) return;
-    await editMockFn({
-      data: {
-        id: editing.id,
+    if (guest) {
+      const next = updateGuestMock(loadGuestTracker(), editing.id, {
+        mock_label: payload.mock_label,
         mock_color: editing.mock_color ?? "#3b82f6",
-        ...payload,
-      },
-    });
+        mock_date: payload.mock_date,
+        marks: payload.marks,
+        max_marks: payload.max_marks,
+        notes: payload.notes ?? null,
+      });
+      if (!saveGuestTracker(next)) {
+        throw new Error(
+          "Could not save these changes on this device. Check browser storage and try again.",
+        );
+      }
+    } else {
+      await editMockFn({
+        data: {
+          id: editing.id,
+          mock_color: editing.mock_color ?? "#3b82f6",
+          ...payload,
+        },
+      });
+    }
     await qc.invalidateQueries({ queryKey: ["mocks"] });
   }
 
@@ -529,6 +575,46 @@ function MocksTracker() {
         </div>
       </section>
       <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        {guest ? (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--table-head-bg)] px-4 py-3"
+          >
+            <p className="max-w-2xl text-xs leading-relaxed text-[var(--text-muted)]">
+              <strong className="font-semibold text-[var(--text-main)]">Guest mode.</strong> Your
+              subjects and results are saved in this browser only. Sign in to sync them to your
+              account and keep them across devices.
+            </p>
+            <Link to="/auth/" search={{ next: "/mocks/" }} className="btn btn-primary btn-sm">
+              Sign in to sync
+            </Link>
+          </div>
+        ) : null}
+        {syncNotice ? (
+          <div
+            role={syncNotice.tone === "warn" ? "alert" : "status"}
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+              syncNotice.tone === "ok"
+                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                : syncNotice.tone === "warn"
+                  ? "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                  : "border-[var(--border)] bg-[var(--table-head-bg)] text-[var(--text-muted)]"
+            }`}
+          >
+            <p>{syncNotice.text}</p>
+            {syncNotice.tone === "warn" ? (
+              <button
+                type="button"
+                onClick={() => {
+                  if (!syncRunning.current) setSyncNonce((value) => value + 1);
+                }}
+                className="rounded-lg border border-current px-3 py-1.5 text-xs font-semibold"
+              >
+                Try sync again
+              </button>
+            ) : null}
+          </div>
+        ) : null}
         <section className="card-panel p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -555,8 +641,7 @@ function MocksTracker() {
                       onClick={async () => {
                         setPinError("");
                         try {
-                          await rmPinFn({ data: { id: p.id } });
-                          qc.invalidateQueries({ queryKey: ["pinned"] });
+                          await removePin(p.id);
                         } catch {
                           setPinError(
                             "Could not stop tracking " +
@@ -640,7 +725,7 @@ function MocksTracker() {
             <button
               onClick={pin}
               disabled={!subject || (!tier && tiers.length > 1)}
-              className="h-10 self-end rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
+              className="h-11 self-end rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
             >
               Add subject
             </button>
@@ -669,7 +754,7 @@ function MocksTracker() {
               <button
                 onClick={() => setLogTab("mock")}
                 className={
-                  "rounded-md px-3 py-1.5 text-xs font-medium transition " +
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition sm:min-h-0 " +
                   (logTab === "mock"
                     ? "bg-[var(--card-bg)] text-[var(--text-main)] shadow-sm"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
@@ -680,7 +765,7 @@ function MocksTracker() {
               <button
                 onClick={() => setLogTab("test")}
                 className={
-                  "rounded-md px-3 py-1.5 text-xs font-medium transition " +
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition sm:min-h-0 " +
                   (logTab === "test"
                     ? "bg-[var(--card-bg)] text-[var(--text-main)] shadow-sm"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
@@ -703,8 +788,8 @@ function MocksTracker() {
               <AddMockForm
                 embedded
                 pinned={pinList}
-                onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
-                addMockFn={addMockFn}
+                onAdded={() => void qc.invalidateQueries({ queryKey: ["mocks"] })}
+                addMockFn={saveMock}
                 mockCount={mockCount}
                 presetPinId={presetPinId}
                 presetNonce={presetNonce}
@@ -714,8 +799,8 @@ function MocksTracker() {
               <AddTestForm
                 embedded
                 pinned={pinList}
-                onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
-                addMockFn={addMockFn}
+                onAdded={() => void qc.invalidateQueries({ queryKey: ["mocks"] })}
+                addMockFn={saveMock}
                 testCount={testCount}
                 presetPinId={presetPinId}
                 presetNonce={presetNonce}
@@ -731,8 +816,9 @@ function MocksTracker() {
             className="flex items-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-700 dark:text-amber-300"
           >
             <WifiOff className="h-4 w-4" />
-            You are offline. New results will fail to save until you reconnect — nothing is lost,
-            just try again once you are back online.
+            {guest
+              ? "You are offline. Guest results still save in this browser; sign in when you reconnect to sync them."
+              : "You are offline. New results will fail to save until you reconnect — nothing is lost, just try again once you are back online."}
           </p>
         ) : null}
 
@@ -773,6 +859,8 @@ function MocksTracker() {
           testCount={testCount}
         />
 
+        {allMocks.length > 0 ? <WeakTopicsPanel mocks={allMocks} limit={5} /> : null}
+
         {yearOptions.length > 1 ? (
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
@@ -801,8 +889,8 @@ function MocksTracker() {
 
         <BulkImport
           pinned={pinList}
-          addMockFn={addMockFn}
-          onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
+          addMockFn={saveMock}
+          onAdded={() => void qc.invalidateQueries({ queryKey: ["mocks"] })}
         />
 
         <MockProgress
