@@ -439,6 +439,22 @@ for (const hit of pearson) {
   }
 }
 
+// Edexcel publishes A-Level speaking materials as teacher/candidate booklets
+// (PDF in 2019, ZIP in 2023-2025). They are the Paper 3 question-paper
+// resource; Pearson tags the 2023-2025 files as Booklet or Exam-support, not
+// Question-paper, so the normal document-type filter used to drop them.
+function isPearsonSpeakingMaterial(hit) {
+  if (/\/secure\//i.test(hit.url)) return false;
+  const cats = hit.category ?? [];
+  const title = String(hit.title ?? "");
+  const file = decodeURIComponent(hit.url.split("/").pop() ?? "");
+  if (/\b8[a-z]{2}0\b/i.test(file) || /\(8[a-z]{2}0/i.test(title)) return false;
+  if (!cats.some((c) => c.startsWith("Pearson-UK:Unit/Paper-3"))) return false;
+  return /speaking materials|teacher\/examiner booklet|teacher and candidate booklet|speaking-materials/i.test(
+    `${title} ${file}`,
+  );
+}
+
 function pearsonCode(hit, cats, fileName) {
   const fileCode = fileName.match(/(9[a-z0-9]{3})[-_](\d{2}|\d[a-z])(?=[-_. ])/i);
   if (fileCode) {
@@ -454,7 +470,8 @@ function pearsonCode(hit, cats, fileName) {
   // or an AS paper, so trust a file only when it names a 9XXX specification
   // or its title says A Level.
   const fileSpec = fileName.match(/(9[a-z]{2}0)/i)?.[1].toLowerCase();
-  if (!fileSpec && !/\bA[\s-]?Level\b/i.test(String(hit.title ?? ""))) return null;
+  const speaking = isPearsonSpeakingMaterial(hit);
+  if (!fileSpec && !/\bA[\s-]?Level\b/i.test(String(hit.title ?? "")) && !speaking) return null;
   const spec = fileSpec ?? tags.map((tag) => specByTag.get(tag)).find(Boolean);
   if (!spec) return null;
   const unit = cats.find((c) => c.startsWith("Pearson-UK:Unit/"))?.split("/")[1] ?? "";
@@ -473,7 +490,8 @@ function pearsonCode(hit, cats, fileName) {
 
 const pearsonGroups = new Map();
 for (const hit of pearson) {
-  if (!/\.pdf$/i.test(hit.url)) continue;
+  const speaking = isPearsonSpeakingMaterial(hit);
+  if (!/\.pdf$/i.test(hit.url) && !speaking) continue;
   // Pearson keeps some newer examiner reports behind a teacher sign-in.
   // A 401 is not a useful past-paper link for a student, so leave it out.
   if (/\/secure\//i.test(hit.url)) continue;
@@ -491,7 +509,7 @@ for (const hit of pearson) {
         : /^examiner-report$/i.test(value)
           ? "er"
           : null;
-  const kind = type
+  let kind = type
     ? kindOf(type)
     : /^question paper\b/i.test(title)
       ? "qp"
@@ -500,6 +518,7 @@ for (const hit of pearson) {
         : /^examiner report\b/i.test(title)
           ? "er"
           : null;
+  if (speaking) kind = "qp";
   if (!kind) continue;
   // "Question paper and source booklet" is the real question paper for some
   // Business papers; a standalone source booklet is not.

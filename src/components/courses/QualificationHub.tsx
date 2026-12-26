@@ -68,8 +68,8 @@ export function QualificationHub() {
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             <span className="font-mono-num font-medium text-foreground">{subjectCount}</span> GCSE
             subject entries across {boards.length} awarding bodies — select a board, then your
-            specification. Combined Science (double award) has past papers in the library; its
-            paired-grade boundaries are not included yet.
+            specification. Combined Science (double award) pages show official paired-grade tables
+            (9-9 to 1-1) alongside their past papers.
           </p>
         </div>
       </section>

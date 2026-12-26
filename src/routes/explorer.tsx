@@ -463,8 +463,8 @@ function ExplorerPage() {
                 OCR.
               </p>
               <p className="mt-1 text-xs">
-                Combined Science is excluded because paired grades (9-9 … 1-1) require a distinct
-                schema.
+                Combined Science is excluded because paired grades (9-9 … 1-1) need two-grade
+                ladders; its subject pages show the official paired-grade tables.
               </p>
               <p className="mt-5">
                 <Link to="/gcse/" className="btn btn-primary btn-sm">
@@ -542,8 +542,8 @@ function ExplorerPage() {
 
             {isCombinedScience && (
               <div className="rounded-md border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
-                Combined Science is a double award: the board publishes one 9–1 ladder out of{" "}
-                {maxMark} for the two GCSEs, so paired grades (9-9 … 1-1) are not shown separately.
+                Combined Science is a double award: its official paired-grade boundaries (9-9 … 1-1)
+                are shown on its subject page and are not part of this single-grade explorer.
               </div>
             )}
             {routes.length > 0 && !selectedOption && (

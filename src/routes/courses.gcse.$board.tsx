@@ -22,7 +22,7 @@ export const Route = createFileRoute("/courses/gcse/$board")({
     const { board, subjects } = loaderData;
     return pageHead({
       title: `${board} GCSE past papers — boundaries, mark schemes and notes | Grade Explorer`,
-      description: `Grade boundaries, a mark-to-grade converter and public past papers for ${subjects.length} ${board} GCSE subjects where published publicly. Combined Science has past papers; its paired-grade boundaries are not included yet.`,
+      description: `Grade boundaries, a mark-to-grade converter and public past papers for ${subjects.length} ${board} GCSE subjects where published publicly. Combined Science pages show official paired 9-9 to 1-1 boundaries and past papers.`,
       path: `/courses/gcse/${boardSlug(board)}`,
     });
   },

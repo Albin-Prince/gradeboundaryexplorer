@@ -52,6 +52,122 @@ const MONTHS = {
   october: "October",
 };
 
+// OCR's J276 page now redirects to J277, but OCR still hosts these official
+// legacy PDFs. Keep the public archive in refresh runs; no other J276 files
+// remain on OCR's public site.
+const J276_LABELS = {
+  "J276/01": "Computer systems",
+  "J276/02": "Computational thinking, algorithms and programming",
+};
+const J276_LEGACY = [
+  [2018, "JUNE", "June 2018", "J276/01", "qp", "536751-question-paper-computer-systems.pdf"],
+  [
+    2018,
+    "JUNE",
+    "June 2018",
+    "J276/02",
+    "qp",
+    "536752-question-paper-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2018, "JUNE", "June 2018", "J276/01", "ms", "536755-mark-scheme-computer-systems.pdf"],
+  [
+    2018,
+    "JUNE",
+    "June 2018",
+    "J276/02",
+    "ms",
+    "536756-mark-scheme-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2018, "JUNE", "June 2018", "J276/01", "er", "538111-examiners-report-computer-systems.pdf"],
+  [
+    2018,
+    "JUNE",
+    "June 2018",
+    "J276/02",
+    "er",
+    "538112-examiners-report-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2019, "JUNE", "June 2019", "J276/01", "qp", "619639-question-paper-computer-systems.pdf"],
+  [
+    2019,
+    "JUNE",
+    "June 2019",
+    "J276/02",
+    "qp",
+    "619640-question-paper-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2019, "JUNE", "June 2019", "J276/01", "ms", "619991-mark-scheme-computer-systems.pdf"],
+  [
+    2019,
+    "JUNE",
+    "June 2019",
+    "J276/02",
+    "ms",
+    "619992-mark-scheme-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2019, "JUNE", "June 2019", "J276/01", "er", "622492-examiners-report-computer-systems.pdf"],
+  [
+    2019,
+    "JUNE",
+    "June 2019",
+    "J276/02",
+    "er",
+    "622493-examiners-report-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [
+    2020,
+    "NOVEMBER",
+    "November 2020",
+    "J276/01",
+    "er",
+    "650857-examiners-report-computer-systems.pdf",
+  ],
+  [
+    2020,
+    "NOVEMBER",
+    "November 2020",
+    "J276/02",
+    "er",
+    "650858-examiners-report-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [
+    2021,
+    "NOVEMBER",
+    "November 2021",
+    "J276/01",
+    "qp",
+    "667555-question-paper-computer-systems.pdf",
+  ],
+  [
+    2021,
+    "NOVEMBER",
+    "November 2021",
+    "J276/02",
+    "qp",
+    "667556-question-paper-computational-thinking-algorithms-and-programming.pdf",
+  ],
+  [2021, "NOVEMBER", "November 2021", "J276/01", "ms", "667557-mark-scheme-computer-systems.pdf"],
+  [
+    2021,
+    "NOVEMBER",
+    "November 2021",
+    "J276/02",
+    "ms",
+    "667558-mark-scheme-computational-thinking-algorithms-and-programming.pdf",
+  ],
+].map(([year, month, seriesLabel, unit, kind, file]) => ({
+  page: "https://www.ocr.org.uk/qualifications/gcse/computer-science-j276-from-2016/assessment/",
+  seriesId: `${year}-${month.toLowerCase()}`,
+  seriesLabel,
+  year,
+  month,
+  tier: null,
+  paper: J276_LABELS[unit],
+  unit,
+  kind,
+  url: `https://www.ocr.org.uk/Images/${file}`,
+}));
+
 function decode(text) {
   return text
     .replace(/&amp;/g, "&")
@@ -144,6 +260,12 @@ async function work(slug) {
     const res = await fetch(url, { headers: { "user-agent": UA } });
     if (!res.ok) throw new Error(String(res.status));
     const rows = parsePage(await res.text(), url);
+    if (
+      slug === "computer-science-j276-from-2016" &&
+      !rows.some((row) => row.unit?.startsWith("J276"))
+    ) {
+      rows.push(...J276_LEGACY);
+    }
     raw[slug] = { page: url, rows };
     done += 1;
     console.log("ok", slug, rows.length, `(${done}/${QUALS.length})`);

@@ -252,7 +252,7 @@ export function scienceTierGapNote(tier: string, subject: string): string {
     if (tier === "Triple") {
       return "Combined Science is a double award and has no Triple tier. Triple Science papers and boundaries are on the separate Biology, Chemistry and Physics pages.";
     }
-    return "Combined Science grade boundaries are paired grades (9-9 to 1-1) and are not in the dataset yet.";
+    return "Combined Science grade boundaries are paired grades (9-9 to 1-1). Its subject page shows the paired-grade tables, and the calculator supports single grades only.";
   }
   if (tier === "Double Higher") {
     return "Double Higher is the Combined Science higher tier. This is a separate science subject, so its higher tier data sits under Triple.";

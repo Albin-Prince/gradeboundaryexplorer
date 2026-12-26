@@ -347,7 +347,7 @@
         {
           "name": "Chinese",
           "slug": "chinese",
-          "count": 53,
+          "count": 56,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -403,7 +403,7 @@
         {
           "name": "French",
           "slug": "french",
-          "count": 62,
+          "count": 66,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -427,7 +427,7 @@
         {
           "name": "German",
           "slug": "german",
-          "count": 62,
+          "count": 66,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -467,7 +467,7 @@
         {
           "name": "Italian",
           "slug": "italian",
-          "count": 53,
+          "count": 57,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -571,7 +571,7 @@
         {
           "name": "Russian",
           "slug": "russian",
-          "count": 52,
+          "count": 56,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -579,7 +579,7 @@
         {
           "name": "Spanish",
           "slug": "spanish",
-          "count": 62,
+          "count": 66,
           "series": 8,
           "papers": 22,
           "specs": 1

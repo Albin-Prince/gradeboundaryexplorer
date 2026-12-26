@@ -66,8 +66,8 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
     const name = subjectLabel(board, subject);
     if (!data) {
       return pageHead({
-        title: `${board} GCSE ${name} past papers, mark schemes and examiner reports | Grade Explorer`,
-        description: `Official ${board} GCSE ${name} question papers, mark schemes and examiner reports by series. ${name} is a double award with paired grades (9-9 to 1-1), so its boundary tables are not shown yet.`,
+        title: `${board} GCSE ${name} grade boundaries and past papers | Grade Explorer`,
+        description: `Official ${board} GCSE ${name} paired-grade boundaries (9-9 to 1-1) for Foundation and Higher, plus question papers, mark schemes and examiner reports by series. The single-grade calculator is not offered for paired grades.`,
         path: `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`,
       });
     }

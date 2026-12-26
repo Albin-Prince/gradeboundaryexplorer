@@ -66,10 +66,19 @@ for (const series of seriesList) {
 }
 
 // A record can carry more than one series facet, so keep each URL once.
+// Public PDFs are the normal past papers. Pearson also publishes GCSE modern
+// language speaking materials as public ZIP files (teacher/candidate booklets
+// and cards) under /content/dam/pdf/; keep those too. Signed-in /secure/
+// copies are excluded, as are unrelated ZIPs.
 const rowsByUrl = new Map();
 for (const hit of hits) {
   if (!hit.url) continue;
-  if (!(hit.extension === "PDF" || /\.pdf$/i.test(hit.url))) continue;
+  const isPdf = hit.extension === "PDF" || /\.pdf$/i.test(hit.url);
+  const isSpeakingZip =
+    /\.zip$/i.test(hit.url) &&
+    /^\/content\/dam\/pdf\//i.test(hit.url) &&
+    /speaking|booklet|exam materials/i.test(`${hit.title ?? ""} ${hit.url}`);
+  if (!isPdf && !isSpeakingZip) continue;
   rowsByUrl.set(hit.url, {
     url: hit.url.startsWith("http") ? hit.url : "https://qualifications.pearson.com" + hit.url,
     title: hit.title,

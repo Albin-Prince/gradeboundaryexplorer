@@ -1,6 +1,6 @@
+import { DoubleAwardBoundaries } from "@/components/hub/DoubleAwardBoundaries";
 import { PapersSection } from "@/components/hub/PapersSection";
 import { subjectLabel } from "@/lib/catalog";
-import { SCIENCE_TIERS, isScienceCourse, scienceTierGapNote } from "@/lib/science-tiers";
 import { boardSlug } from "@/lib/subject-urls";
 
 const BOARD_SOURCES: Record<string, string> = {
@@ -13,10 +13,10 @@ const BOARD_SOURCES: Record<string, string> = {
 const REPORT_EMAIL = "albinprinceashok@gmail.com";
 
 /**
- * Hub page for a GCSE subject that has official past papers but no boundary
- * table. Combined Science is a double award marked with paired grades
- * (9-9 to 1-1), which the boundary dataset does not hold yet; the page shows
- * the paper archive and says plainly why the calculator is absent.
+ * Hub page for a GCSE subject that has official past papers but no single-grade
+ * boundary table. Combined Science is a double award marked with paired grades
+ * (9-9 to 1-1); the page shows its official paired-grade tables, the paper
+ * archive and says plainly why the mark-to-grade calculator is absent.
  */
 export function PaperOnlyHub({
   board,
@@ -63,11 +63,12 @@ export function PaperOnlyHub({
           </div>
 
           <h1 className="mt-3 max-w-4xl">
-            {board} GCSE {name} past papers
+            {board} GCSE {name} grade boundaries and past papers
           </h1>
           <p className="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Official {board} question papers, mark schemes and examiner reports for {name}. Every
-            link opens {board}&rsquo;s own PDF in the split-pane viewer.
+            Official {board} paired-grade boundaries (9-9 to 1-1), question papers, mark schemes and
+            examiner reports for {name}. Every paper link opens {board}&rsquo;s own PDF in the
+            split-pane viewer.
           </p>
         </div>
       </section>
@@ -75,12 +76,12 @@ export function PaperOnlyHub({
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
         <div className="space-y-8">
           <section className="card-panel border-l-4 border-primary p-5 sm:p-6">
-            <h2 className="section-title">About the boundaries for this subject</h2>
+            <h2 className="section-title">Grade boundaries for this subject</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {name} is a double award. {board} publishes its grade boundaries as paired grades
-              (9-9, 9-8 &hellip; 1-1), and paired-grade boundary tables are not in Grade Explorer
-              yet. This page lists the past papers instead of a boundary table or mark-to-grade
-              calculator.
+              (9-9, 9-8 &hellip; 1-1) for Foundation and Higher tiers. The official tables are shown
+              below. The mark-to-grade calculator is not offered for paired grades because one raw
+              mark maps to a pair of grades, not a single grade.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               The official grade boundaries are on{" "}
@@ -94,29 +95,14 @@ export function PaperOnlyHub({
               </a>
               . The paper archive below is grouped by exam series.
             </p>
-            {isScienceCourse(subject) && (
-              <div className="mt-4 border-t border-border pt-4">
-                <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                  Grade boundaries by tier
-                </h3>
-                <div className="mt-2 grid gap-2 sm:grid-cols-3">
-                  {SCIENCE_TIERS.map((tier) => (
-                    <div
-                      key={tier}
-                      className="rounded-md border border-dashed border-border bg-background px-3 py-2.5"
-                    >
-                      <p className="text-sm font-semibold text-foreground">{tier}</p>
-                      <p className="mt-1 text-xs font-medium text-muted-foreground">
-                        No {tier} grade boundaries yet
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                        {scienceTierGapNote(tier, subject)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+            <div className="mt-4 border-t border-border pt-4">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Paired grade boundaries by tier
+              </h3>
+              <div className="mt-3">
+                <DoubleAwardBoundaries board={board} subject={subject} />
               </div>
-            )}
+            </div>
           </section>
 
           <PapersSection board={board} subject={subject} subjectName={name} backPath={backPath} />

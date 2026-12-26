@@ -1,5 +1,5 @@
 {
-  "note": "Documented exceptions for the paper and boundary coverage audit. A missing paper document or boundary series fails data:verify unless a rule below matches it. 'not published by the board' records material the board does not publish publicly; 'outside bundled boundary dataset scope' records legacy or resit series outside the June-only boundary datasets; 'not a paper row' records report-only rows that are not exam papers.",
+  "note": "Documented exceptions for the paper and boundary coverage audit. A missing paper document or boundary series fails data:verify unless a rule below matches it. 'not published by the board' records material the board does not publish publicly; 'outside bundled boundary dataset scope' records legacy or resit series outside the June-only boundary datasets; 'not a paper row' records report-only rows that are not exam papers. Combined Science paired grades (9-9 to 1-1) are stored separately in src/data/double-award-grades.json and validated by the same audit.",
   "missingSubjects": [
     {
       "level": "GCSE",
@@ -119,13 +119,6 @@
       "subject": "Art & Design: Textile Design",
       "reason": "not published by the board",
       "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
-    },
-    {
-      "level": "GCSE",
-      "board": "OCR",
-      "subject": "Computer Science (J276)",
-      "reason": "not published by the board",
-      "note": "Legacy specification replaced by J277; OCR's J276 pages redirect to J277 and legacy papers are available only through Interchange or the OCR past-paper finder."
     }
   ],
   "paperOnlySubjects": [
@@ -133,31 +126,31 @@
       "level": "GCSE",
       "board": "AQA",
       "subject": "Combined Science: Trilogy",
-      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+      "note": "Double award with paired grades (9-9 to 1-1), stored in double-award-grades.json and shown on its subject page; excluded from the single-grade boundary table and calculator."
     },
     {
       "level": "GCSE",
       "board": "AQA",
       "subject": "Combined Science: Synergy",
-      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+      "note": "Double award with paired grades (9-9 to 1-1), stored in double-award-grades.json and shown on its subject page; excluded from the single-grade boundary table and calculator."
     },
     {
       "level": "GCSE",
       "board": "Edexcel",
       "subject": "Combined Science (1SC0)",
-      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+      "note": "Double award with paired grades (9-9 to 1-1), stored in double-award-grades.json and shown on its subject page; excluded from the single-grade boundary table and calculator."
     },
     {
       "level": "GCSE",
       "board": "OCR",
       "subject": "Combined Science A (Gateway Science) (J250)",
-      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+      "note": "Double award with paired grades (9-9 to 1-1), stored in double-award-grades.json and shown on its subject page; excluded from the single-grade boundary table and calculator."
     },
     {
       "level": "GCSE",
       "board": "OCR",
       "subject": "Combined Science B (Twenty First Century Science) (J260)",
-      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+      "note": "Double award with paired grades (9-9 to 1-1), stored in double-award-grades.json and shown on its subject page; excluded from the single-grade boundary table and calculator."
     }
   ],
   "paperRules": [
@@ -743,11 +736,10 @@
       "subject": "^(Arabic|Chinese|French|German|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Spanish|Turkish|Urdu) \\(",
       "code": "^Paper 2[FH]?$",
       "docs": [
-        "qp",
         "ms"
       ],
       "reason": "not published by the board",
-      "note": "Speaking tests are not published publicly; teacher-conducted speaking materials are secure."
+      "note": "Pearson publishes the speaking materials (teacher/candidate booklets and cards) as public ZIP files, which this site links as the question paper. It does not publish public mark schemes for the speaking test."
     },
     {
       "id": "edexcel-gcse-mfl-er",
@@ -972,14 +964,14 @@
       "id": "edexcel-al-mfl-speaking",
       "level": "AL",
       "board": "Edexcel",
-      "subject": "^(Chinese|French|German|Italian|Russian|Spanish)$",
+      "subject": "^(Chinese|Russian)$",
       "code": "^03$",
       "docs": [
-        "qp",
         "ms"
       ],
       "reason": "not published by the board",
-      "note": "Speaking examination is not publicly published; 2019 mark schemes for Chinese and Russian are also not public."
+      "note": "Pearson publishes the 2019 A-Level Paper 3 speaking materials booklets for all six languages and the mark schemes for French, German, Italian and Spanish. Only the June 2019 Chinese and Russian speaking mark schemes are not public (the other years' speaking materials and mark schemes are linked where public).",
+      "series": "^June 2019$"
     },
     {
       "id": "edexcel-al-drama-nea",
@@ -1380,6 +1372,44 @@
       ],
       "reason": "not published by the board",
       "note": "OCR lists only an examiner report for J625/01 in November 2025; no question paper or mark scheme is published for that component."
+    },
+    {
+      "id": "ocr-gcse-j276-nov2020-papers",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Computer Science \\(J276\\)$",
+      "series": "^November 2020$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR's current J276 page redirects to J277. The November 2020 question papers and mark schemes formerly hosted by OCR (IDs 642760-642763) now return HTTP 404; only the two examiner reports remain public."
+    },
+    {
+      "id": "ocr-gcse-j125-june2025-er",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Religious Studies \\(Short Course\\)$",
+      "series": "^June 2025$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR's J125 assessment page lists the June 2025 question paper and mark scheme only; no examiner report is listed."
+    },
+    {
+      "id": "ocr-gcse-j125-nov2025-papers",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Religious Studies \\(Short Course\\)$",
+      "series": "^November 2025$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR's J125 assessment page lists only the November 2025 examiner report; no question paper or mark scheme is public."
     }
   ],
   "coverageRules": [

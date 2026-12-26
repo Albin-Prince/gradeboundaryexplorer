@@ -53,7 +53,7 @@ const MAP = {
   J587: { only: "Physical Education" },
   J203: { only: "Psychology" },
   J625: { only: "Religious Studies" },
-  J125: { only: "Religious Studies" },
+  J125: { only: "Religious Studies (Short Course)" },
   J204: { only: "Business" },
 };
 

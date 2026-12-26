@@ -68,6 +68,28 @@ const PAPER_COUNTS = JSON.parse(
   fs.readFileSync(path.join(root, "src/data/paper-counts.json"), "utf8"),
 );
 const PAPERS = JSON.parse(fs.readFileSync(path.join(root, "src/data/papers.json"), "utf8"));
+const DOUBLE_AWARD = JSON.parse(
+  fs.readFileSync(path.join(root, "src/data/double-award-grades.json"), "utf8"),
+);
+const PAIR_GRADES = [
+  "9-9",
+  "9-8",
+  "8-8",
+  "8-7",
+  "7-7",
+  "7-6",
+  "6-6",
+  "6-5",
+  "5-5",
+  "5-4",
+  "4-4",
+  "4-3",
+  "3-3",
+  "3-2",
+  "2-2",
+  "2-1",
+  "1-1",
+];
 const CATALOG = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse-catalog.json"), "utf8"));
 const SUBJECT_LABELS = new Map();
 for (const board of CATALOG.boards ?? []) {
@@ -192,7 +214,7 @@ function scienceTierNote(tier, subject) {
     if (tier === "Triple") {
       return "Combined Science is a double award and has no Triple tier. Triple Science papers and boundaries are on the separate Biology, Chemistry and Physics pages.";
     }
-    return "Combined Science grade boundaries are paired grades (9-9 to 1-1) and are not in the dataset yet.";
+    return "Combined Science grade boundaries are paired grades (9-9 to 1-1), shown in the paired-grade tables on this page; the single-grade calculator does not apply.";
   }
   if (tier === "Double Higher") {
     return "Double Higher is the Combined Science higher tier. This is a separate science subject, so its higher tier data sits under Triple.";
@@ -554,7 +576,7 @@ function homePage() {
         '<li><a href="/courses/a-level/">A-Level past papers</a></li></ul>' +
         '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p></aside>' +
         "</div>" +
-        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">AQA, Edexcel and OCR GCSE subject entries in our dataset, with the published series we hold. Combined Science has past papers in the library; its paired-grade boundaries are not included yet.</p>' +
+        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">AQA, Edexcel and OCR GCSE subject entries in our dataset, with the published series we hold. Combined Science pages show paired 9-9 to 1-1 boundary tables alongside past papers.</p>' +
         boardCards() +
         "</section>" +
         '<section class="static-section"><h2>A-Level grade boundaries</h2><p class="static-muted">Compare AQA, Edexcel and OCR A-Level boundaries for June 2019 and 2022–2026, including published options and routes.</p>' +
@@ -589,14 +611,14 @@ function gcsePage() {
         GCSE_FIRST_YEAR +
         " to " +
         GCSE_LATEST_YEAR +
-        ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects. Combined Science has past papers; its paired-grade boundaries are not included yet.",
+        ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects. Combined Science pages show paired 9-9 to 1-1 boundary tables and past papers.",
       badges: [
         BOARDS.length + " exam boards",
         totalSubjects + " subject entries",
         GCSE_RANGE + " series",
       ],
       main:
-        '<p class="static-note">GCSE Combined Science has past papers in the library. Its paired-grade boundaries (9-9 to 1-1) need a different table and are not included yet.</p>' +
+        '<p class="static-note">GCSE Combined Science is a double award. Each Combined Science page shows its official paired-grade boundaries (9-9 to 1-1) for Foundation and Higher alongside its past papers. A single-grade calculator does not apply to paired grades.</p>' +
         boardCards(),
     }),
   };
@@ -774,10 +796,76 @@ function subjectPage(board, subject) {
   };
 }
 
+/** Official paired 9-9 to 1-1 boundary tables for a Combined Science subject. */
+function doubleAwardHtml(board, subject) {
+  const entry = DOUBLE_AWARD.boards?.[board]?.[subject];
+  if (!entry) return "";
+  return ["Foundation", "Higher"]
+    .map((tier) => {
+      const data = entry.tiers?.[tier];
+      if (!data) return "";
+      const years = Object.keys(data.years ?? {})
+        .map(Number)
+        .filter(Number.isFinite)
+        .sort((a, b) => b - a);
+      if (years.length === 0) return "";
+      const awarded = PAIR_GRADES.filter((grade) =>
+        years.some((year) => data.years[String(year)]?.[grade] != null),
+      );
+      const head =
+        "<tr><th>Grade</th>" +
+        years
+          .map(
+            (year) =>
+              "<th>" +
+              year +
+              (data.max_mark_by_year?.[String(year)] != null &&
+              data.max_mark_by_year[String(year)] !== data.max_mark
+                ? " /" + data.max_mark_by_year[String(year)]
+                : "") +
+              "</th>",
+          )
+          .join("") +
+        "</tr>";
+      const rows = awarded
+        .map(
+          (grade) =>
+            "<tr><th>" +
+            grade +
+            "</th>" +
+            years
+              .map((year) => "<td>" + fmtNumber(data.years[String(year)]?.[grade]) + "</td>")
+              .join("") +
+            "</tr>",
+        )
+        .join("");
+      const sources =
+        '<p class="static-muted">Official source: <a href="' +
+        esc(SOURCES[board] ?? SOURCES.AQA) +
+        '" target="_blank" rel="noopener noreferrer">' +
+        esc(board) +
+        " grade boundaries</a>.</p>";
+      return (
+        '<section class="static-card static-section"><h2>' +
+        esc(tier) +
+        " tier · Double award · Max " +
+        esc(data.max_mark) +
+        ' marks</h2><div class="static-scroll"><table class="static-table"><thead>' +
+        head +
+        "</thead><tbody>" +
+        rows +
+        "</tbody></table></div>" +
+        sources +
+        "</section>"
+      );
+    })
+    .join("");
+}
+
 /**
- * Static fallback for a subject with official papers but no boundary table
- * (Combined Science). Mirrors the client page: it explains the paired grades
- * and lists every question paper, mark scheme and examiner report by series.
+ * Static fallback for a subject with official papers and paired-grade boundary
+ * tables (Combined Science). Mirrors the client page: it shows the paired
+ * grades and lists every question paper, mark scheme and examiner report.
  */
 function paperOnlySubjectPage(board, subject) {
   const entry = PAPERS?.[board]?.[subject];
@@ -837,16 +925,13 @@ function paperOnlySubjectPage(board, subject) {
     })
     .join("");
   return {
-    title:
-      board + " GCSE " + name + " past papers, mark schemes and examiner reports | Grade Explorer",
+    title: board + " GCSE " + name + " grade boundaries and past papers | Grade Explorer",
     description:
       "Official " +
       board +
       " GCSE " +
       name +
-      " question papers, mark schemes and examiner reports grouped by series. " +
-      name +
-      " is a double award with paired grades (9-9 to 1-1), so its boundary tables are not shown yet.",
+      " paired-grade boundaries (9-9 to 1-1) for Foundation and Higher, plus question papers, mark schemes and examiner reports grouped by series.",
     canonical: pageUrl(path),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -862,7 +947,7 @@ function paperOnlySubjectPage(board, subject) {
         { label: name },
       ],
       eyebrow: "GCSE · " + board + " · Past papers",
-      h1: board + " GCSE " + name + " past papers",
+      h1: board + " GCSE " + name + " grade boundaries and past papers",
       lede:
         "Official " +
         board +
@@ -881,13 +966,16 @@ function paperOnlySubjectPage(board, subject) {
         esc(name) +
         " is a double award. " +
         esc(board) +
-        " publishes its grade boundaries as paired grades (9-9 to 1-1), and paired-grade boundary tables are not in Grade Explorer yet, so this page lists the past papers instead of a boundary table or calculator. The official boundaries are on <a href=" +
+        " publishes its grade boundaries as paired grades (9-9 to 1-1) for Foundation and Higher, shown below. The single-grade calculator is not offered because one raw mark maps to a pair of grades. The official boundaries are on <a href=" +
         '"' +
         esc(SOURCES[board] ?? SOURCES.AQA) +
         '" target="_blank" rel="noopener noreferrer">' +
         esc(board) +
         "’s grade boundaries page</a>.</p></div>" +
         (isScienceSubject(subject) ? scienceTierSummary(subject, null) : "") +
+        '<section class="static-section"><h2>Paired grade boundaries (9-9 to 1-1)</h2>' +
+        doubleAwardHtml(board, subject) +
+        "</section>" +
         '<section class="static-card static-section"><h2>Past papers, mark schemes and examiner reports</h2>' +
         seriesHtml +
         "</section>",
@@ -1120,7 +1208,7 @@ function coursesGcsePage() {
       ],
       eyebrow: "Past papers",
       h1: "GCSE past papers",
-      lede: "Pick a board, then your subject. Most subjects list boundaries and a mark converter; official papers and mark schemes are linked where we hold them. Combined Science lists its past papers while paired-grade boundaries are not shown yet.",
+      lede: "Pick a board, then your subject. Most subjects list boundaries and a mark converter; official papers and mark schemes are linked where we hold them. Combined Science pages show paired 9-9 to 1-1 boundaries alongside past papers.",
       badges: ["3 exam boards", "Official papers where published"],
       main: boardCards("/courses/gcse"),
     }),
@@ -1138,7 +1226,7 @@ function coursesBoardPage(board) {
           ? count + " papers · boundaries · converter"
           : "Boundaries · converter"
         : count > 0
-          ? count + " papers · paired-grade boundaries not shown yet"
+          ? count + " papers · paired-grade boundaries"
           : "No published papers yet";
       return (
         '<li><a href="' +

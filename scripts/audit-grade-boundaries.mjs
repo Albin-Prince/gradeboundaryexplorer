@@ -32,6 +32,8 @@ const MIN_SERIES = 3;
 const errors = [];
 const warnings = [];
 const report = [];
+const WRITE_GAPS = process.argv.includes("--gaps-csv");
+const gapRows = [];
 
 // The CSV is the source of truth for the bundled datasets, so the option column
 // is checked here as well: a row without a stable option label would silently
@@ -860,6 +862,22 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
       if (match) {
         docCounts.exempt += 1;
         exemptReasons.set(match.rule.id, (exemptReasons.get(match.rule.id) ?? 0) + 1);
+        gapRows.push({
+          gap_type: "document",
+          level,
+          board,
+          boundary_subject: "",
+          paper_subject: subject,
+          year: ctx.year,
+          series: ctx.series,
+          tier: "",
+          paper_code: ctx.code,
+          paper_label: ctx.label,
+          document: field,
+          rule_id: match.rule.id,
+          reason: match.rule.reason,
+          note: match.rule.note ?? "",
+        });
       } else {
         docCounts.unmatched += 1;
         unmatchedGaps.push(
@@ -905,6 +923,22 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
     if (match) {
       coverageCounts.exempt += 1;
       coverageReasons.set(match.rule.id, (coverageReasons.get(match.rule.id) ?? 0) + 1);
+      gapRows.push({
+        gap_type: "coverage",
+        level: ctx.level,
+        board: ctx.board,
+        boundary_subject: ctx.boundarySubject,
+        paper_subject: ctx.paperSubject,
+        year: ctx.year,
+        series: "",
+        tier: ctx.tier ?? "",
+        paper_code: "",
+        paper_label: "",
+        document: "",
+        rule_id: match.rule.id,
+        reason: match.rule.reason,
+        note: match.rule.note ?? "",
+      });
     } else {
       coverageCounts.unmatched += 1;
       errors.push("coverage: " + ctx.message);
@@ -1004,6 +1038,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
         })?.rule.reason === "not a paper row",
     );
   const isNonExamComponent = (level, board, subject, series, paper) =>
+    !paper.qp &&
     ["qp", "ms"].some((doc) => {
       const match = paperRuleMatch({
         level,
@@ -1074,12 +1109,154 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
           if (match) {
             componentCounts.exempt += 1;
             componentRuleUsage.set(match.rule.id, (componentRuleUsage.get(match.rule.id) ?? 0) + 1);
+            gapRows.push({
+              gap_type: "component",
+              level,
+              board,
+              boundary_subject: boundary,
+              paper_subject: paper,
+              year: String(year),
+              series: "",
+              tier,
+              paper_code: code,
+              paper_label: "",
+              document: "",
+              rule_id: match.rule.id,
+              reason: match.rule.reason,
+              note: match.rule.note ?? "",
+            });
           } else {
             componentCounts.unmatched += 1;
             errors.push(
               `component gap: ${level} ${board} ${boundary} -> ${paper} (${tier}) June ${year} is missing component ${code}`,
             );
           }
+        }
+      }
+    }
+  }
+
+  // Combined Science double awards publish paired grades (9-9 to 1-1), which
+  // do not fit the single-grade GCSE schema. They live in their own dataset;
+  // validate them here so missing tiers, years, grades or bad ladders fail.
+  const PAIR_GRADES = [
+    "9-9",
+    "9-8",
+    "8-8",
+    "8-7",
+    "7-7",
+    "7-6",
+    "6-6",
+    "6-5",
+    "5-5",
+    "5-4",
+    "4-4",
+    "4-3",
+    "3-3",
+    "3-2",
+    "2-2",
+    "2-1",
+    "1-1",
+  ];
+  const DOUBLE_AWARD_YEARS = ["2018", "2019", "2022", "2023", "2024", "2025", "2026"];
+  const doublePath = path.join(ROOT, "src/data/double-award-grades.json");
+  let pairedCount = 0;
+  let pairedTierSeries = 0;
+  if (!fs.existsSync(doublePath)) {
+    errors.push("double-award: missing src/data/double-award-grades.json");
+  } else {
+    const paired = JSON.parse(fs.readFileSync(doublePath, "utf8")).boards ?? {};
+    const pairKeys = new Set(PAIR_GRADES);
+    for (const entry of exceptions.paperOnlySubjects ?? []) {
+      const subject = paired[entry.board]?.[entry.subject];
+      if (!subject) {
+        errors.push(`double-award: missing paired boundaries for ${entry.board} ${entry.subject}`);
+        continue;
+      }
+      pairedCount += 1;
+      for (const tierName of ["Foundation", "Higher"]) {
+        const tier = subject.tiers?.[tierName];
+        if (!tier) {
+          errors.push(`double-award: ${entry.board} ${entry.subject} missing ${tierName} tier`);
+          continue;
+        }
+        const max = Number(tier.max_mark);
+        if (!Number.isFinite(max) || max <= 0) {
+          errors.push(`double-award: ${entry.board} ${entry.subject} ${tierName} bad max mark`);
+          continue;
+        }
+        const years = Object.keys(tier.years ?? {});
+        for (const year of DOUBLE_AWARD_YEARS) {
+          const ladder = tier.years?.[year];
+          if (!ladder) {
+            errors.push(
+              `double-award: ${entry.board} ${entry.subject} ${tierName} missing ${year}`,
+            );
+            continue;
+          }
+          pairedTierSeries += 1;
+          const keys = Object.keys(ladder);
+          const badKey = keys.find((key) => !pairKeys.has(key));
+          if (badKey) {
+            errors.push(
+              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} bad grade ${badKey}`,
+            );
+            continue;
+          }
+          const allowed =
+            tierName === "Foundation" ? PAIR_GRADES.slice(8) : PAIR_GRADES.slice(0, 13);
+          const outside = keys.find((key) => !allowed.includes(key));
+          if (outside) {
+            errors.push(
+              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} grade ${outside} outside tier ladder`,
+            );
+          }
+          const ordered = PAIR_GRADES.filter((grade) => keys.includes(grade));
+          let previous = Infinity;
+          for (const grade of ordered) {
+            const value = ladder[grade];
+            if (!Number.isInteger(value) || value < 0 || value > max) {
+              errors.push(
+                `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} ${grade}=${value} invalid`,
+              );
+            }
+            if (value > previous) {
+              errors.push(
+                `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} not descending at ${grade}`,
+              );
+            }
+            previous = value;
+          }
+          const required = tierName === "Foundation" ? PAIR_GRADES.slice(8) : null;
+          if (required) {
+            const missingGrade = required.find((grade) => !keys.includes(grade));
+            if (missingGrade) {
+              errors.push(
+                `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} missing grade ${missingGrade}`,
+              );
+            }
+          } else if (!keys.includes("4-3") || (keys.includes("3-3") && keys.length !== 13)) {
+            errors.push(
+              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} incomplete higher ladder`,
+            );
+          }
+        }
+        const extraYear = years.find((year) => !DOUBLE_AWARD_YEARS.includes(year));
+        if (extraYear) {
+          errors.push(
+            `double-award: ${entry.board} ${entry.subject} ${tierName} unexpected year ${extraYear}`,
+          );
+        }
+      }
+    }
+    for (const [board, subjects] of Object.entries(paired)) {
+      for (const subject of Object.keys(subjects ?? {})) {
+        if (
+          !(exceptions.paperOnlySubjects ?? []).some(
+            (e) => e.board === board && e.subject === subject,
+          )
+        ) {
+          errors.push(`double-award: unexpected subject ${board} ${subject}`);
         }
       }
     }
@@ -1097,9 +1274,13 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
     `components: ${componentCounts.exempt} missing-component exceptions, ${componentCounts.unmatched} unmatched`,
   );
   console.log(
+    `double-award: ${pairedCount} subjects, ${pairedTierSeries} tier-series paired-grade ladders validated`,
+  );
+  console.log(
     `exceptions: ${declaredMissing.size} missing subjects, ${declaredPaperOnly.size} paper-only subjects, ` +
       `${paperRules.length} paper rules, ${coverageRules.length} coverage rules, ${componentRules.length} component rules`,
   );
+  if (WRITE_GAPS) writeGapsCsv(gapRows, declaredMissing, declaredPaperOnly);
 }
 
 function boundaryDataFor(level, board, subject) {
@@ -1111,6 +1292,101 @@ function boundaryDataFor(level, board, subject) {
     cache.set(file, data);
   }
   return level === "GCSE" ? data.GCSE[board][subject] : data[board][subject];
+}
+
+function writeGapsCsv(gapRows, declaredMissing, declaredPaperOnly) {
+  for (const key of [...declaredMissing.keys()].sort()) {
+    const [level, board, subject] = key.split("|");
+    const item = declaredMissing.get(key);
+    gapRows.push({
+      gap_type: "missing_subject",
+      level,
+      board,
+      boundary_subject: subject,
+      paper_subject: "",
+      year: "",
+      series: "",
+      tier: "",
+      paper_code: "",
+      paper_label: "",
+      document: "",
+      rule_id: "",
+      reason: item.reason,
+      note: item.note,
+    });
+  }
+  for (const key of [...declaredPaperOnly.keys()].sort()) {
+    const [level, board, subject] = key.split("|");
+    const item = declaredPaperOnly.get(key);
+    gapRows.push({
+      gap_type: "paper_only_subject",
+      level,
+      board,
+      boundary_subject: "",
+      paper_subject: subject,
+      year: "",
+      series: "",
+      tier: "",
+      paper_code: "",
+      paper_label: "",
+      document: "",
+      rule_id: "",
+      reason: item.reason ?? "",
+      note: item.note,
+    });
+  }
+  const order = ["document", "coverage", "component", "missing_subject", "paper_only_subject"];
+  gapRows.sort(
+    (a, b) =>
+      order.indexOf(a.gap_type) - order.indexOf(b.gap_type) ||
+      [
+        a.level,
+        a.board,
+        a.paper_subject || a.boundary_subject,
+        a.year,
+        a.series,
+        a.tier,
+        a.paper_code,
+        a.document,
+      ]
+        .join("\u0000")
+        .localeCompare(
+          [
+            b.level,
+            b.board,
+            b.paper_subject || b.boundary_subject,
+            b.year,
+            b.series,
+            b.tier,
+            b.paper_code,
+            b.document,
+          ].join("\u0000"),
+        ),
+  );
+  const columns = [
+    "gap_type",
+    "level",
+    "board",
+    "boundary_subject",
+    "paper_subject",
+    "year",
+    "series",
+    "tier",
+    "paper_code",
+    "paper_label",
+    "document",
+    "rule_id",
+    "reason",
+    "note",
+  ];
+  const cell = (value) => {
+    const text = String(value ?? "");
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  };
+  const lines = [columns.join(",")];
+  for (const row of gapRows) lines.push(columns.map((column) => cell(row[column])).join(","));
+  fs.writeFileSync(path.join(ROOT, "docs/remaining-gaps.csv"), lines.join("\n") + "\n");
+  console.log(`wrote docs/remaining-gaps.csv (${gapRows.length} rows)`);
 }
 
 const metaPath = path.join(ROOT, "src/data/gcse-meta.json");
