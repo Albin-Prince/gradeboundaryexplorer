@@ -169,14 +169,16 @@ export function PdfPane({ src }: { src: string }) {
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#34383e]">
-      <div className="flex h-10 shrink-0 items-center gap-1 border-b border-border bg-card px-2 text-xs">
+    <div className="flex h-full min-h-0 w-full min-w-0 flex-col bg-[#34383e]">
+      {/* On phones every control is a 44px tap target and the row can scroll
+          sideways if a device is narrower still. Desktop keeps the compact row. */}
+      <div className="flex min-h-12 shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border bg-card px-1.5 text-xs sm:h-10 sm:min-h-0 sm:gap-1 sm:overflow-visible sm:px-2">
         <button
           type="button"
           onClick={() => jumpTo(page - 1)}
           disabled={page <= 1}
           aria-label="Previous page"
-          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40 sm:h-7 sm:w-7"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -191,26 +193,26 @@ export function PdfPane({ src }: { src: string }) {
             event.currentTarget.blur();
           }}
           onBlur={(event) => jumpTo(Number(event.currentTarget.value))}
-          className="h-7 w-10 rounded-md border border-border bg-background text-center font-semibold tabular-nums outline-none focus:border-primary"
+          className="h-11 w-11 shrink-0 rounded-md border border-border bg-background text-center font-semibold tabular-nums outline-none focus:border-primary sm:h-7 sm:w-10"
         />
-        <span className="tabular-nums text-muted-foreground">/ {numPages || "–"}</span>
+        <span className="shrink-0 tabular-nums text-muted-foreground">/ {numPages || "–"}</span>
         <button
           type="button"
           onClick={() => jumpTo(page + 1)}
           disabled={!numPages || page >= numPages}
           aria-label="Next page"
-          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40 sm:h-7 sm:w-7"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <span className="mx-1 h-4 w-px bg-border" aria-hidden="true" />
+        <span className="mx-0.5 h-4 w-px shrink-0 bg-border sm:mx-1" aria-hidden="true" />
 
         <button
           type="button"
           onClick={() => changeZoom(-ZOOM_STEP)}
           aria-label="Zoom out"
-          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:h-7 sm:w-7"
         >
           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -218,7 +220,7 @@ export function PdfPane({ src }: { src: string }) {
           type="button"
           onClick={() => changeZoom(ZOOM_STEP)}
           aria-label="Zoom in"
-          className="grid h-7 w-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:h-7 sm:w-7"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -229,7 +231,8 @@ export function PdfPane({ src }: { src: string }) {
             setZoom(1);
           }}
           title="Fit to width"
-          className="ml-0.5 rounded-md px-2 py-1 font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          aria-label="Fit to width"
+          className="ml-0.5 inline-flex min-h-11 shrink-0 items-center rounded-md px-2 font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:min-h-0 sm:py-1"
         >
           {Math.round(scale * 100)}%
         </button>
@@ -248,7 +251,7 @@ export function PdfPane({ src }: { src: string }) {
       <div
         ref={scroller}
         onScroll={updateFromScroll}
-        className="relative min-h-0 flex-1 overflow-auto overscroll-contain"
+        className="relative min-h-0 w-full flex-1 overflow-auto overscroll-contain"
       >
         {!pdf && !error && (
           <div className="absolute inset-0 grid place-items-center gap-2 text-sm text-white/70">
@@ -270,7 +273,7 @@ export function PdfPane({ src }: { src: string }) {
                 href={src}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary btn-sm mt-3"
+                className="btn btn-primary btn-sm mt-3 min-h-11 sm:min-h-0"
               >
                 Open the PDF
               </a>
@@ -279,7 +282,7 @@ export function PdfPane({ src }: { src: string }) {
         )}
 
         {pdf && (
-          <div className="mx-auto py-3" style={{ width: pageW }}>
+          <div className="mx-auto min-w-0 py-3" style={{ width: pageW }}>
             {Array.from({ length: numPages }, (_, index) => {
               const number = index + 1;
               const inRange = number >= visible.from && number <= visible.to;

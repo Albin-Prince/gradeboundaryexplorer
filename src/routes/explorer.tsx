@@ -375,7 +375,7 @@ function ExplorerPage() {
           </Field>
 
           <div className="col-span-full flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-xs font-medium text-foreground sm:min-h-0">
               <input
                 type="checkbox"
                 checked={showPct}
@@ -401,7 +401,7 @@ function ExplorerPage() {
             <button
               type="button"
               onClick={clearExample}
-              className="font-semibold underline underline-offset-2 hover:text-primary"
+              className="inline-flex min-h-11 items-center px-1 font-semibold underline underline-offset-2 hover:text-primary sm:min-h-0"
             >
               Clear selection
             </button>

@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
+import { OnboardingDialog } from "@/components/OnboardingDialog";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
@@ -170,6 +171,7 @@ function RootComponent() {
             <Outlet />
           </main>
           <SiteFooter />
+          <OnboardingDialog />
         </div>
       )}
     </QueryClientProvider>

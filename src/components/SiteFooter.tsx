@@ -24,6 +24,7 @@ const TOOLS = [
   { label: "Past papers & notes", to: "/courses/" },
   { label: "A-Level past papers", to: "/courses/a-level/" },
   { label: "My progress", to: "/mocks/" },
+  { label: "Study planner", to: "/planner/" },
 ] as const;
 
 type FooterPage = {

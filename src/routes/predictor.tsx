@@ -195,7 +195,7 @@ function Predictor() {
                 setMark("");
                 setIsExample(false);
               }}
-              className="font-semibold underline underline-offset-2 hover:text-primary"
+              className="inline-flex min-h-11 items-center px-1 font-semibold underline underline-offset-2 hover:text-primary sm:min-h-0"
             >
               Clear sample
             </button>

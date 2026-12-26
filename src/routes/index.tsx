@@ -6,6 +6,7 @@ import {
   ArrowRight,
   BookOpen,
   Calculator,
+  CalendarDays,
   Check,
   FileSpreadsheet,
   GraduationCap,
@@ -26,6 +27,9 @@ import { pageHead } from "@/lib/seo";
 import { DATA_CHECKED, SITE_NAME } from "@/lib/site";
 import { boardSlug, hubPath, subjectSlug } from "@/lib/subject-urls";
 import { SearchField } from "@/components/SubjectSearch";
+import { ExamCountdown } from "@/components/planner/ExamCountdown";
+import { YourSubjects } from "@/components/YourSubjects";
+import { prioritizeSubjects, useOnboardingProfile } from "@/lib/onboarding";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -56,6 +60,12 @@ const SECONDARY = [
     desc: "Record mocks, individual papers, and class tests by subject",
     to: "/mocks/",
     icon: LineChart,
+  },
+  {
+    title: "Study Planner",
+    desc: "Exam countdown and a week-by-week plan from your weak topics",
+    to: "/planner/",
+    icon: CalendarDays,
   },
 ] as const;
 
@@ -106,6 +116,8 @@ function HomePage() {
   const highlightTheme = boardTheme(highlight.board);
 
   const session = useSession();
+  const onboarding = useOnboardingProfile();
+  const popular = prioritizeSubjects(onboarding.profile, POPULAR);
   const pinnedFn = useServerFn(listPinned);
   const pinnedQuery = useQuery({
     queryKey: ["pinned"],
@@ -265,8 +277,12 @@ function HomePage() {
       </section>
 
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <YourSubjects />
+          <ExamCountdown />
+        </div>
         <nav aria-label="Study tools" className="relative z-10 -mt-5">
-          <ul className="grid gap-3 sm:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {SECONDARY.map((item) => {
               const Icon = item.icon;
               return (
@@ -439,37 +455,39 @@ function HomePage() {
             </p>
           </div>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {POPULAR.filter((item) => hasSubject(item.board, item.subject)).map((item) => {
-              const theme = boardTheme(item.board);
-              return (
-                <li key={item.board + item.subject}>
-                  <Link
-                    to="/gcse/$board/$subject/"
-                    params={{ board: boardSlug(item.board), subject: subjectSlug(item.subject) }}
-                    search={{ tier: undefined, option: undefined }}
-                    className="card-panel card-hover group flex items-center justify-between gap-3 px-4 py-3.5"
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#1e40af]">
-                        {subjectLabel(item.board, item.subject)}
-                      </span>
-                      <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#475569]">
-                        <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${theme.badge}`}
-                        >
-                          {item.board}
+            {popular
+              .filter((item) => hasSubject(item.board, item.subject))
+              .map((item) => {
+                const theme = boardTheme(item.board);
+                return (
+                  <li key={item.board + item.subject}>
+                    <Link
+                      to="/gcse/$board/$subject/"
+                      params={{ board: boardSlug(item.board), subject: subjectSlug(item.subject) }}
+                      search={{ tier: undefined, option: undefined }}
+                      className="card-panel card-hover group flex items-center justify-between gap-3 px-4 py-3.5"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#1e40af]">
+                          {subjectLabel(item.board, item.subject)}
                         </span>
-                        <span>GCSE</span>
+                        <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#475569]">
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${theme.badge}`}
+                          >
+                            {item.board}
+                          </span>
+                          <span>GCSE</span>
+                        </span>
                       </span>
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1e40af]"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              );
-            })}
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1e40af]"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
           </ul>
         </section>
 

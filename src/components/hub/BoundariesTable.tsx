@@ -92,7 +92,7 @@ export function BoundariesTable({ qual, board, data, tier, option }: Props) {
               type="button"
               onClick={() => setShowPct(false)}
               aria-pressed={!showPct}
-              className={`rounded px-2.5 py-1 font-semibold transition-colors ${
+              className={`min-h-11 min-w-11 rounded px-2.5 py-1 font-semibold transition-colors sm:min-h-0 sm:min-w-0 ${
                 !showPct ? "bg-[#0f172a] text-white" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -102,7 +102,7 @@ export function BoundariesTable({ qual, board, data, tier, option }: Props) {
               type="button"
               onClick={() => setShowPct(true)}
               aria-pressed={showPct}
-              className={`rounded px-2.5 py-1 font-semibold transition-colors ${
+              className={`min-h-11 min-w-11 rounded px-2.5 py-1 font-semibold transition-colors sm:min-h-0 sm:min-w-0 ${
                 showPct ? "bg-[#0f172a] text-white" : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -116,7 +116,7 @@ export function BoundariesTable({ qual, board, data, tier, option }: Props) {
               onClick={() => setShowDelta((v) => !v)}
               aria-pressed={showDelta}
               title="Toggle year-on-year change relative to the previous published series"
-              className={`rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`min-h-11 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
                 showDelta
                   ? "border-primary bg-accent text-primary"
                   : "border-border bg-white text-muted-foreground hover:text-foreground"
@@ -222,7 +222,7 @@ export function BoundariesTable({ qual, board, data, tier, option }: Props) {
                         target="_blank"
                         rel="noreferrer"
                         aria-label={seriesSourceLabel(board, year) + " PDF"}
-                        className="font-semibold text-primary underline-offset-2 hover:underline"
+                        className="inline-flex min-h-11 items-center px-1 font-semibold text-primary underline-offset-2 hover:underline sm:min-h-0"
                       >
                         PDF ↗
                       </a>

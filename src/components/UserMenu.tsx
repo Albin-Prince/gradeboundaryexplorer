@@ -162,7 +162,7 @@ export function UserMenu() {
         <Link
           to="/auth/"
           search={{ mode: "signup", next: nextPath }}
-          className="inline-flex h-9 items-center rounded-md bg-[#1e40af] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a]"
+          className="inline-flex h-11 items-center rounded-md bg-[#1e40af] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a] sm:h-9"
         >
           Register
         </Link>
@@ -191,7 +191,7 @@ export function UserMenu() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onTriggerKeyDown}
-        className="flex h-9 items-center gap-2 rounded-md border border-[#e2e8f0] bg-white pl-1.5 pr-2.5 text-sm font-semibold text-[#0f172a] transition-colors hover:bg-[#f8fafc]"
+        className="flex h-11 items-center gap-2 rounded-md border border-[#e2e8f0] bg-white pl-1.5 pr-2.5 text-sm font-semibold text-[#0f172a] transition-colors hover:bg-[#f8fafc] sm:h-9"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? MENU_ID : undefined}

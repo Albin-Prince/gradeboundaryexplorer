@@ -123,7 +123,7 @@ export function DoubleAwardBoundaries({ board, subject }: { board: string; subje
                               target="_blank"
                               rel="noreferrer"
                               aria-label={seriesSourceLabel(board, year) + " PDF"}
-                              className="font-semibold text-primary underline-offset-2 hover:underline"
+                              className="inline-flex min-h-11 items-center px-1 font-semibold text-primary underline-offset-2 hover:underline sm:min-h-0"
                             >
                               PDF ↗
                             </a>

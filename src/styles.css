@@ -351,3 +351,16 @@ details[open] .series-chevron {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Phone-first tap targets: keep controls at least 44px tall on narrow screens. */
+@media (max-width: 639px) {
+  .btn,
+  .btn-sm {
+    min-height: 2.75rem;
+  }
+  main select,
+  main input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  main summary {
+    min-height: 2.75rem;
+  }
+}

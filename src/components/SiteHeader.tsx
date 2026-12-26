@@ -18,6 +18,7 @@ const TOOLS = [
   { label: "Compare boundaries", to: "/explorer/", detail: "Boards, tiers and years side by side" },
   { label: "Grade calculator", to: "/predictor/", detail: "Turn a mark into a grade" },
   { label: "My progress", to: "/mocks/", detail: "Mocks, papers and tests" },
+  { label: "Study planner", to: "/planner/", detail: "Week-by-week plan and exam countdown" },
 ];
 
 export function SiteHeader() {
@@ -151,7 +152,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-md py-1"
+            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md py-1 sm:min-h-0"
             aria-label="Grade Explorer home"
           >
             <span className="grid h-8 w-8 place-items-center rounded-md bg-[#0f172a] text-white">
@@ -285,7 +286,7 @@ export function SiteHeader() {
                 event.currentTarget.focus();
                 setSearchOpen(true);
               }}
-              className="grid h-9 w-9 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] xl:hidden"
+              className="grid h-11 w-11 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] sm:h-9 sm:w-9 xl:hidden"
               aria-label="Search GCSE or A-Level subjects"
             >
               <Search className="h-[17px] w-[17px]" aria-hidden="true" />
@@ -295,7 +296,7 @@ export function SiteHeader() {
               ref={menuButtonRef}
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="grid h-9 w-9 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] lg:hidden"
+              className="grid h-11 w-11 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] sm:h-9 sm:w-9 lg:hidden"
               aria-expanded={open}
               aria-controls="site-mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -391,7 +392,7 @@ export function SiteHeader() {
                   to="/auth/"
                   search={{ next: nextPath }}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-semibold text-[#1e40af]"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e40af]"
                 >
                   Sign in or register
                 </Link>
