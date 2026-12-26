@@ -57,6 +57,22 @@ for (const course of courses) {
       `${course.repoPath}/manifest.json lists ${rawTopics} topics but ${course.topics.length} valid markdown files were found`,
     );
   }
+  for (const rawItem of Array.isArray(course.manifest.topics) ? course.manifest.topics : []) {
+    if (!rawItem || typeof rawItem !== "object") continue;
+    const label = String(rawItem.file ?? rawItem.title ?? "unnamed topic");
+    if (typeof rawItem.slug !== "string" || !rawItem.slug.trim()) {
+      failures.push(`manifest entry has no slug: ${label}`);
+    }
+    if (rawItem.specCode == null || !String(rawItem.specCode).trim()) {
+      failures.push(`manifest entry has no specCode: ${label}`);
+    }
+    if (typeof rawItem.tier !== "string" || !rawItem.tier.trim()) {
+      failures.push(`manifest entry has no tier: ${label}`);
+    }
+    if (typeof rawItem.title !== "string" || !rawItem.title.trim()) {
+      failures.push(`manifest entry has no title: ${label}`);
+    }
+  }
   for (const topic of course.topics) {
     topicCount += 1;
     const file = path.join(NOTES_ROOT, topic.file);

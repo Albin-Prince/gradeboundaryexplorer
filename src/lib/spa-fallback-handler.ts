@@ -22,6 +22,7 @@ const EXACT_ROUTES = new Set([
   "/courses/a-level",
   "/mocks",
   "/planner",
+  "/roadmap",
   "/auth",
   "/viewer",
   "/profile",

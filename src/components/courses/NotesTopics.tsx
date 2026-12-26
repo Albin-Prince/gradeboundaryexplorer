@@ -91,6 +91,11 @@ function TopicRow({
           <span className="block font-semibold leading-snug text-foreground group-hover:text-primary">
             {topic.title}
           </span>
+          {topic.tier && (
+            <span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-primary/80">
+              {topic.tier}
+            </span>
+          )}
           {topic.description && (
             <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">
               {topic.description}

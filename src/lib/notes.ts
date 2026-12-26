@@ -4,6 +4,12 @@ import katex from "katex";
 export const NOTES_REPO_OWNER = "Albin-Prince";
 export const NOTES_REPO_NAME = "gbe-notes";
 export const NOTES_REPO_BRANCH = "main";
+/**
+ * jsDelivr's @main branch cache can stay stale for up to 12 hours, even after a
+ * purge. The @latest alias follows HEAD when the repo has no releases and is
+ * purgeable, so files updated in place show up right away.
+ */
+export const NOTES_JSDELIVR_REF = "latest";
 export const NOTES_MANIFEST_FILE = "manifest.json";
 
 /** Browser, worker memory and edge cache lifetime for manifests and notes. */
@@ -26,6 +32,8 @@ export type NoteTopic = {
   /** URL-safe slug derived from the file name, used in /courses/$slug/$section/$topic */
   slug: string;
   description?: string;
+  /** Optional tier label from the manifest, e.g. "Combined and Separate" or "Separate only". */
+  tier?: string;
 };
 
 export type NotesManifest = {
@@ -122,7 +130,7 @@ export function normalizeNoteImagePath(input: string | null | undefined): string
 }
 
 export function jsDelivrUrl(repoPath: string, options: { commit?: string } = {}): string {
-  const ref = options.commit?.trim() ? options.commit.trim() : NOTES_REPO_BRANCH;
+  const ref = options.commit?.trim() ? options.commit.trim() : NOTES_JSDELIVR_REF;
   const safe = normalizeRepoFilePath(repoPath);
   if (!safe) throw new Error("Unsafe notes repo path");
   return `${NOTES_JSDELIVR_BASE}@${encodeURIComponent(ref)}/${safe}`;
@@ -205,12 +213,14 @@ export function parseNotesManifest(raw: unknown): NotesManifest {
     while (seen.has(unique)) unique = `${slug}-${n++}`;
     seen.add(unique);
     const description = typeof t.description === "string" ? t.description.trim() : undefined;
+    const tier = typeof t.tier === "string" ? t.tier.trim() : undefined;
     topics.push({
       specCode,
       title,
       file,
       slug: unique,
       ...(description ? { description } : {}),
+      ...(tier ? { tier } : {}),
     });
   }
   const str = (v: unknown) => (typeof v === "string" ? v : undefined);

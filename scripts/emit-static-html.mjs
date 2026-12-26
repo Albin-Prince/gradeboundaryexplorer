@@ -83,6 +83,7 @@ if (fs.existsSync(routesFile)) {
     "/gcse/*",
     "/mocks",
     "/planner",
+    "/roadmap",
     "/assets/*",
     "/data/*",
     "/sitemap.xml",

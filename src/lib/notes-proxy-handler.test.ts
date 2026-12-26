@@ -4,7 +4,7 @@ import notesProxy, { clearNotesMemoryCache } from "./notes-proxy-handler";
 import noteImageProxy from "./note-image-handler";
 
 const NOTE_FILE = "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md";
-const CDN = `https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/${NOTE_FILE}`;
+const CDN = `https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/${NOTE_FILE}`;
 const RAW = `https://raw.githubusercontent.com/Albin-Prince/gbe-notes/main/${NOTE_FILE}`;
 
 function event(url: string, init?: RequestInit) {

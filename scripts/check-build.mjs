@@ -201,6 +201,52 @@ if (
   failures.push("_routes.json must leave the notes API routes to the worker");
 }
 
+for (const [course, sampleNeedle] of [
+  ["edexcel-physics", "Motion and Forces"],
+  ["ocr-physics", "Global Challenges"],
+]) {
+  const list = read(`courses/${course}/study-notes/index.html`);
+  if (!list.includes("<h1>Study Notes</h1>")) {
+    failures.push(`${course} notes topic list has no visible H1`);
+  }
+  if (!list.includes(sampleNeedle)) {
+    failures.push(`${course} notes topic list is missing ${sampleNeedle}`);
+  }
+  if (!list.includes(`rel="canonical" href="${SITE_URL}/courses/${course}/study-notes/"`)) {
+    failures.push(`${course} notes topic list has the wrong canonical URL`);
+  }
+}
+
+const roadmap = read("roadmap/index.html");
+if (!roadmap.includes("Roadmap — every change to Grade Explorer")) {
+  failures.push("roadmap page has no static title");
+}
+if (!roadmap.includes("<h1>Roadmap</h1>")) failures.push("roadmap page has no visible H1");
+if (!roadmap.includes('data-roadmap-filter="feature"')) {
+  failures.push("roadmap page has no type filter buttons");
+}
+if (!roadmap.includes('data-roadmap-tag="notes"')) {
+  failures.push("roadmap page is missing its notes entries");
+}
+if (!roadmap.includes("Project template created")) {
+  failures.push("roadmap page is missing the first commit");
+}
+if (!roadmap.includes("Public roadmap page added")) {
+  failures.push("roadmap page is missing its newest entry");
+}
+if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
+  failures.push("roadmap page has the wrong canonical URL");
+}
+if (!roadmap.includes("application/ld+json")) {
+  failures.push("roadmap page has no structured data");
+}
+if (!roadmap.includes('href="/roadmap/"')) {
+  failures.push("roadmap page footer has no roadmap link");
+}
+if (!routeConfig.exclude?.includes("/roadmap")) {
+  failures.push("_routes.json does not exclude the static roadmap page from the worker");
+}
+
 const calculator = read("predictor/index.html");
 if (!calculator.includes("<h1>Grade calculator</h1>"))
   failures.push("calculator page has no visible H1");
@@ -258,6 +304,13 @@ if (!sitemap.includes("/courses/physics/study-notes/4.6.5-visible-light-and-lens
   failures.push("sitemap is missing the last Physics Waves note");
 }
 if (!sitemap.includes("/gcse/")) failures.push("sitemap is missing the GCSE board index");
+if (!sitemap.includes("/roadmap/")) failures.push("sitemap is missing the roadmap page");
+if (!sitemap.includes("/courses/edexcel-physics/study-notes/")) {
+  failures.push("sitemap is missing the Edexcel Physics notes topic list");
+}
+if (!sitemap.includes("/courses/ocr-physics/study-notes/")) {
+  failures.push("sitemap is missing the OCR Physics notes topic list");
+}
 
 if (failures.length > 0) {
   console.error("Build check failed:");

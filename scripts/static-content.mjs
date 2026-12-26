@@ -21,6 +21,12 @@ try {
 } catch {
   NOTES_STATIC_PAGES = {};
 }
+let ROADMAP = { updated: "", entries: [] };
+try {
+  ROADMAP = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/data/roadmap.json"), "utf8"));
+} catch {
+  ROADMAP = { updated: "", entries: [] };
+}
 const REVIEWED = DATA_CHECKED;
 const OG_IMAGE = SITE + "/og-default.png";
 
@@ -440,7 +446,8 @@ function footer() {
     '<li><a href="/predictor/">Grade calculator</a></li>' +
     '<li><a href="/courses/">Past papers &amp; notes</a></li>' +
     '<li><a href="/courses/a-level/">A-Level past papers</a></li>' +
-    '<li><a href="/mocks/">My progress</a></li></ul></div>' +
+    '<li><a href="/mocks/">My progress</a></li>' +
+    '<li><a href="/roadmap/">Roadmap</a></li></ul></div>' +
     '<div class="static-footer-col"><h2>Resources</h2><ul>' +
     '<li><a href="/gcse/">All GCSE boundaries</a></li>' +
     '<li><a href="/courses/gcse/">GCSE past papers</a></li>' +
@@ -1680,9 +1687,147 @@ function breadcrumbJson(items) {
   };
 }
 
+const ROADMAP_TAG_LABELS = {
+  feature: "Feature",
+  data: "Data",
+  fix: "Fix",
+  deploy: "Deploy",
+  database: "Database",
+  notes: "Notes",
+};
+const ROADMAP_TAG_ORDER = ["feature", "data", "fix", "deploy", "database", "notes"];
+function roadmapDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
+  if (!match) return String(value);
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+function roadmapPage() {
+  const rawEntries = Array.isArray(ROADMAP?.entries) ? ROADMAP.entries : [];
+  const entries = rawEntries
+    .map((entry, index) => ({ entry, index }))
+    .filter(
+      ({ entry }) => entry && ROADMAP_TAG_LABELS[entry.tag] && entry.title && entry.description,
+    )
+    .sort((a, b) =>
+      a.entry.date === b.entry.date
+        ? a.index - b.index
+        : String(b.entry.date).localeCompare(String(a.entry.date)),
+    )
+    .map(({ entry }) => entry);
+  const counts = { all: entries.length };
+  for (const tag of ROADMAP_TAG_ORDER) counts[tag] = 0;
+  for (const entry of entries) counts[entry.tag] += 1;
+  const filters =
+    '<div class="static-roadmap-filters" role="group" aria-label="Filter roadmap updates by type">' +
+    '<button type="button" class="static-roadmap-filter" data-roadmap-filter="all" aria-pressed="true">All updates <span>' +
+    counts.all +
+    "</span></button>" +
+    ROADMAP_TAG_ORDER.map(
+      (tag) =>
+        '<button type="button" class="static-roadmap-filter" data-roadmap-filter="' +
+        tag +
+        '" aria-pressed="false">' +
+        ROADMAP_TAG_LABELS[tag] +
+        " <span>" +
+        counts[tag] +
+        "</span></button>",
+    ).join("") +
+    "</div>";
+  const groups = [];
+  for (const entry of entries) {
+    const last = groups[groups.length - 1];
+    if (last && last.date === entry.date) last.entries.push(entry);
+    else groups.push({ date: entry.date, entries: [entry] });
+  }
+  const groupsHtml = groups
+    .map(
+      (group) =>
+        '<section class="static-roadmap-group"><h2>' +
+        esc(roadmapDate(group.date)) +
+        '</h2><ol class="static-roadmap-list">' +
+        group.entries
+          .map((entry) => {
+            const commits = Array.isArray(entry.commits)
+              ? entry.commits
+                  .filter(Boolean)
+                  .map(
+                    (hash) =>
+                      '<a href="https://github.com/Albin-Prince/gradeboundaryexplorer/commit/' +
+                      encodeURIComponent(hash) +
+                      '" rel="noreferrer">' +
+                      esc(String(hash).slice(0, 7)) +
+                      " ↗</a>",
+                  )
+                  .join(" ")
+              : "";
+            return (
+              '<li class="static-card static-roadmap-entry" data-roadmap-tag="' +
+              esc(entry.tag) +
+              '"><span class="static-roadmap-tag static-roadmap-tag-' +
+              esc(entry.tag) +
+              '">' +
+              esc(ROADMAP_TAG_LABELS[entry.tag]) +
+              "</span><h3>" +
+              esc(entry.title) +
+              "</h3><p>" +
+              esc(entry.description) +
+              "</p>" +
+              (commits ? '<p class="static-roadmap-commits">Commit ' + commits + "</p>" : "") +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ol></section>",
+    )
+    .join("");
+  const main =
+    '<div class="static-roadmap-wrap">' +
+    filters +
+    '<p class="static-muted">Showing <strong>' +
+    entries.length +
+    "</strong> updates, newest first. Use the buttons to filter by type.</p>" +
+    groupsHtml +
+    "</div>";
+  return {
+    title: "Roadmap — every change to Grade Explorer | Grade Explorer",
+    description:
+      "The public roadmap for Grade Explorer: every feature, data rebuild, fix, deploy, database change and set of revision notes from the first commit to now.",
+    canonical: pageUrl("/roadmap"),
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Roadmap — every change to Grade Explorer",
+        description:
+          "Every feature, data rebuild, fix, deploy, database change and set of revision notes from the first commit to now.",
+        url: pageUrl("/roadmap"),
+        dateModified: ROADMAP?.updated || undefined,
+      },
+      breadcrumbJson([
+        { name: "Home", path: "/" },
+        { name: "Roadmap", path: "/roadmap" },
+      ]),
+    ],
+    body: pageHtml({
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Roadmap" }],
+      eyebrow: "Public roadmap",
+      h1: "Roadmap",
+      lede: "Every change to Grade Explorer, from the first commit to today: new features, grade boundary and past-paper data, fixes, deploys, database changes and revision notes. The site stays free, with no paywall and no ads.",
+      main,
+    }),
+  };
+}
+
 function pageFor(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return homePage();
+  if (path === "/roadmap") return roadmapPage();
   if (path === "/gcse") return gcsePage();
   if (path === "/courses") return coursesPage();
   if (path === "/courses/gcse") return coursesGcsePage();
@@ -1881,6 +2026,24 @@ export const STATIC_CSS = [
   ".static-note-pager .static-note-pager-next{text-align:right;margin-left:auto}",
   "@media(max-width:860px){.static-note-layout{grid-template-columns:1fr}.static-note-toc{position:static;order:-1}}",
   "@media(max-width:520px){.static-note-article{padding:18px 16px}.static-note-pager a{max-width:none}}",
+  ".static-note-tier{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}",
+  ".static-roadmap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}",
+  ".static-roadmap-filter{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}",
+  ".static-roadmap-filter span{font-size:11px;opacity:.7}",
+  ".static-roadmap-filter[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}",
+  ".static-roadmap-group h2{font-family:'Newsreader',Georgia,serif;font-size:22px;margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}",
+  ".static-roadmap-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}",
+  ".static-roadmap-entry h3{margin:8px 0 4px;font-size:17px;line-height:1.35}",
+  ".static-roadmap-entry p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}",
+  ".static-roadmap-tag{display:inline-block;padding:3px 9px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1e40af;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}",
+  ".static-roadmap-tag-data{background:#f0fdfa;border-color:#99f6e4;color:#115e59}",
+  ".static-roadmap-tag-fix{background:#fffbeb;border-color:#fde68a;color:#92400e}",
+  ".static-roadmap-tag-deploy{background:#eef2ff;border-color:#c7d2fe;color:#3730a3}",
+  ".static-roadmap-tag-database{background:#f5f3ff;border-color:#ddd6fe;color:#5b21b6}",
+  ".static-roadmap-tag-notes{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}",
+  ".static-roadmap-entry p.static-roadmap-commits{margin-top:8px;font-size:12px}",
+  ".static-roadmap-commits a{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);text-decoration:none}",
+  "@media(max-width:520px){.static-roadmap-group h2{font-size:20px}}",
 ].join("");
 
 /** Static 404 document used by Cloudflare Pages for missing assets. */

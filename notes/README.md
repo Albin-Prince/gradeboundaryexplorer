@@ -23,19 +23,22 @@ images/<board>/<subject>/                     images used by those notes
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Physics",
-  "spec": "8463",
+  "spec": "8463 / 8464",
   "updated": "2026-12-26",
   "topics": [
     {
       "specCode": "4.5.1",
       "title": "Forces and Their Interactions",
-      "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md"
+      "slug": "4.5.1-forces-and-their-interactions",
+      "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md",
+      "tier": "Combined and Separate",
+      "description": "Scalars, vectors, contact and non-contact forces, gravity and resultant forces."
     }
   ]
 }
 ```
 
-Topic order in `manifest.json` is the order shown on the site. `file` is the repo-root path to the Markdown file. Optional `slug` and `description` fields override the generated URL slug and summary.
+Topic order in `manifest.json` is the order shown on the site. `file` is the repo-root path to the Markdown file. Each topic also carries `slug` (the URL segment), `specCode`, `tier` (for example `Combined and Separate` or `Separate only`) and a short `description`.
 
 ## Writing notes
 
@@ -46,27 +49,24 @@ Topic order in `manifest.json` is the order shown on the site. `file` is the rep
 
 ## What is here today
 
-All notes migrated from Supabase (26 December 2026) are AQA GCSE Physics (8463):
+GCSE Physics notes cover AQA, Edexcel and OCR Gateway A, for both Combined Science and Separate (Triple) Physics. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate Physics only are marked in the note and in the manifest.
 
-| Area | Specification codes | Status |
-| --- | --- | --- |
-| Forces | 4.5.1 – 4.5.7 | Included (8 topic notes; 4.5.6.1–4.5.6.4 grouped into two notes) |
-| Waves | 4.6.1 – 4.6.5 | Included (5 topic notes) |
-| Specification summary | 8463 | Included |
-| Energy, Electricity, Particle model of matter, Atomic structure, Magnetism and electromagnetism | AQA 4.1 – 4.4, 4.7 | No notes existed in Supabase; to be written |
-| Edexcel GCSE Physics (1PH0) | All areas | No notes existed in Supabase; to be written |
-| OCR GCSE Physics A (J249) / B (J259) | All areas | No notes existed in Supabase; to be written |
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/physics/`) | Separate Physics 8463 · Combined Science: Trilogy 8464 (physics 6.1–6.7) | 27 | Specification summary, Energy 4.1, Electricity 4.2, Particle model 4.3, Atomic structure 4.4, Forces 4.5, Waves 4.6, Magnetism and electromagnetism 4.7, Space physics 4.8 (Separate only). The original 14 Forces and Waves notes from Supabase are kept and extended. |
+| **Edexcel** (`gcse/edexcel/physics/`) | Separate Physics 1PH0 · Combined Science 1SC0 | 15 | Topics 1–15 in order. Topics 7 (Astronomy) and 11 (Static electricity) are Separate only; Physics-only (P) statements inside shared topics are labelled. |
+| **OCR Gateway A** (`gcse/ocr/physics/`) | Separate Physics A J249 · Combined Science A J250 | 8 | Topics P1–P8 of J249, mapped to J250 P1–P6. Separate-only content (for example P1.3 pressure, P5.3 wave interaction, P6.2 uses and hazards, P8.3 Beyond Earth) is labelled. |
 
-The AQA, Edexcel and OCR specification topic lists were checked against the Supabase export: every existing note is present above, and nothing was dropped. New topics can be added with a Markdown file and a manifest entry.
+OCR Twenty First Century Physics B (J259) and Combined Science B (J260) use a different chapter structure and are not included yet. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/physics/` and is linked with a relative path.
 
 ## Caching and updates
 
-The site caches manifests and notes for about 10 minutes in its Cloudflare worker, at the edge and in the browser. jsDelivr can cache files for hours, so every push to `main` runs `.github/workflows/purge-jsdelivr.yml`, which calls the jsDelivr purge API for each changed Markdown, manifest or image file. Changes then appear as soon as the site cache expires.
+The site fetches files through jsDelivr at `@latest` and falls back to raw GitHub at `@main`. `@main` on jsDelivr can serve an old copy of a changed file for up to 12 hours even after a purge, so the site uses `@latest`, which follows HEAD and supports purging. The site caches manifests and notes for about 10 minutes in its Cloudflare worker, at the edge and in the browser. Every push to `main` runs `.github/workflows/purge-jsdelivr.yml`, which calls the jsDelivr purge API for each changed Markdown, manifest or image file on both `@latest` and `@main`. Changes then appear as soon as the site cache expires.
 
 You can also purge a single file by hand:
 
 ```
-https://purge.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/gcse/aqa/physics/4.5.1-forces-and-their-interactions.md
+https://purge.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/gcse/aqa/physics/4.5.1-forces-and-their-interactions.md
 ```
 
 ## License

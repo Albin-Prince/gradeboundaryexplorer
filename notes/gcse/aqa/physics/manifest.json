@@ -3,78 +3,224 @@
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Physics",
-  "spec": "8463",
+  "spec": "8463 / 8464",
   "updated": "2026-12-26",
   "topics": [
     {
       "specCode": "8463",
       "title": "Specification Summary",
-      "file": "gcse/aqa/physics/8463-specification-summary.md"
+      "slug": "8463-specification-summary",
+      "file": "gcse/aqa/physics/8463-specification-summary.md",
+      "tier": "Combined and Separate",
+      "description": "Overview of AQA GCSE Physics papers, topics and required practicals."
+    },
+    {
+      "specCode": "4.1.1 & 4.1.2",
+      "title": "Energy Stores, Transfers and Conservation",
+      "slug": "4.1.1-4.1.2-energy-stores-transfers-and-conservation",
+      "file": "gcse/aqa/physics/4.1.1-4.1.2-energy-stores-transfers-and-conservation.md",
+      "tier": "Combined and Separate",
+      "description": "Energy stores, transfers, calculations, specific heat capacity, conservation and efficiency."
+    },
+    {
+      "specCode": "4.1.3",
+      "title": "National and Global Energy Resources",
+      "slug": "4.1.3-national-and-global-energy-resources",
+      "file": "gcse/aqa/physics/4.1.3-national-and-global-energy-resources.md",
+      "tier": "Combined and Separate",
+      "description": "Renewable and non-renewable energy resources, their advantages, disadvantages and use."
+    },
+    {
+      "specCode": "4.2.1",
+      "title": "Current, Potential Difference and Resistance",
+      "slug": "4.2.1-current-potential-difference-and-resistance",
+      "file": "gcse/aqa/physics/4.2.1-current-potential-difference-and-resistance.md",
+      "tier": "Combined and Separate",
+      "description": "Circuit symbols, charge, current, potential difference, resistance, I–V graphs and resistors."
+    },
+    {
+      "specCode": "4.2.2",
+      "title": "Series and Parallel Circuits",
+      "slug": "4.2.2-series-and-parallel-circuits",
+      "file": "gcse/aqa/physics/4.2.2-series-and-parallel-circuits.md",
+      "tier": "Combined and Separate",
+      "description": "How current, potential difference and resistance behave in series and parallel circuits."
+    },
+    {
+      "specCode": "4.2.3",
+      "title": "Domestic Uses and Safety",
+      "slug": "4.2.3-domestic-uses-and-safety",
+      "file": "gcse/aqa/physics/4.2.3-domestic-uses-and-safety.md",
+      "tier": "Combined and Separate",
+      "description": "Direct and alternating current, mains electricity, plugs, fuses, earthing and safety."
+    },
+    {
+      "specCode": "4.2.4",
+      "title": "Energy Transfers",
+      "slug": "4.2.4-energy-transfers",
+      "file": "gcse/aqa/physics/4.2.4-energy-transfers.md",
+      "tier": "Combined and Separate",
+      "description": "Electrical power and energy transfers, everyday appliances and the National Grid."
+    },
+    {
+      "specCode": "4.2.5",
+      "title": "Static Electricity",
+      "slug": "4.2.5-static-electricity",
+      "file": "gcse/aqa/physics/4.2.5-static-electricity.md",
+      "tier": "Separate only",
+      "description": "Static charge, charging by friction, electric fields and their uses and hazards."
+    },
+    {
+      "specCode": "4.3",
+      "title": "Particle Model of Matter",
+      "slug": "4.3-particle-model-of-matter",
+      "file": "gcse/aqa/physics/4.3-particle-model-of-matter.md",
+      "tier": "Combined and Separate",
+      "description": "Density, states of matter, internal energy, specific heat capacity, latent heat and gas pressure."
+    },
+    {
+      "specCode": "4.4.1 & 4.4.2",
+      "title": "Atoms, Isotopes and Nuclear Radiation",
+      "slug": "4.4.1-4.4.2-atoms-isotopes-and-nuclear-radiation",
+      "file": "gcse/aqa/physics/4.4.1-4.4.2-atoms-isotopes-and-nuclear-radiation.md",
+      "tier": "Combined and Separate",
+      "description": "Atomic structure, isotopes, the nuclear model, radioactive decay, half-life and nuclear equations."
+    },
+    {
+      "specCode": "4.4.3 & 4.4.4",
+      "title": "Radioactive Hazards, Uses, Fission and Fusion",
+      "slug": "4.4.3-4.4.4-radioactive-hazards-uses-fission-and-fusion",
+      "file": "gcse/aqa/physics/4.4.3-4.4.4-radioactive-hazards-uses-fission-and-fusion.md",
+      "tier": "Separate only",
+      "description": "Background radiation, uses and hazards of radiation, nuclear fission and nuclear fusion."
     },
     {
       "specCode": "4.5.1",
       "title": "Forces and Their Interactions",
-      "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md"
+      "slug": "4.5.1-forces-and-their-interactions",
+      "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md",
+      "tier": "Combined and Separate",
+      "description": "Scalars, vectors, contact and non-contact forces, gravity and resultant forces."
     },
     {
       "specCode": "4.5.2",
       "title": "Work Done and Energy Transfer",
-      "file": "gcse/aqa/physics/4.5.2-work-done-and-energy-transfer.md"
+      "slug": "4.5.2-work-done-and-energy-transfer",
+      "file": "gcse/aqa/physics/4.5.2-work-done-and-energy-transfer.md",
+      "tier": "Combined and Separate",
+      "description": "Work done by a force and energy transfer, including the equation W = F s."
     },
     {
       "specCode": "4.5.3",
       "title": "Forces and Elasticity",
-      "file": "gcse/aqa/physics/4.5.3-forces-and-elasticity.md"
+      "slug": "4.5.3-forces-and-elasticity",
+      "file": "gcse/aqa/physics/4.5.3-forces-and-elasticity.md",
+      "tier": "Combined and Separate",
+      "description": "Hooke's law, spring constant, elastic deformation and elastic potential energy."
     },
     {
       "specCode": "4.5.4",
       "title": "Moments, Levers and Gears",
-      "file": "gcse/aqa/physics/4.5.4-moments-levers-and-gears.md"
+      "slug": "4.5.4-moments-levers-and-gears",
+      "file": "gcse/aqa/physics/4.5.4-moments-levers-and-gears.md",
+      "tier": "Separate only",
+      "description": "Moments, the principle of moments, levers and gears as force multipliers."
     },
     {
       "specCode": "4.5.5",
       "title": "Pressure and Pressure Differences in Fluids",
-      "file": "gcse/aqa/physics/4.5.5-pressure-and-pressure-differences-in-fluids.md"
+      "slug": "4.5.5-pressure-and-pressure-differences-in-fluids",
+      "file": "gcse/aqa/physics/4.5.5-pressure-and-pressure-differences-in-fluids.md",
+      "tier": "Separate only",
+      "description": "Pressure in fluids, atmospheric pressure, upthrust and floating or sinking."
     },
     {
       "specCode": "4.5.6.1 & 4.5.6.2",
       "title": "Linear Motion and Motion Graphs",
-      "file": "gcse/aqa/physics/4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs.md"
+      "slug": "4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs",
+      "file": "gcse/aqa/physics/4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs.md",
+      "tier": "Combined and Separate",
+      "description": "Distance, displacement, speed, velocity, acceleration and motion graphs."
     },
     {
       "specCode": "4.5.6.3 & 4.5.6.4",
       "title": "Newton's Laws and Stopping Distances",
-      "file": "gcse/aqa/physics/4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances.md"
+      "slug": "4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances",
+      "file": "gcse/aqa/physics/4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances.md",
+      "tier": "Combined and Separate",
+      "description": "Newton's three laws, resultant force, stopping distances and reaction time."
     },
     {
       "specCode": "4.5.7",
       "title": "Momentum",
-      "file": "gcse/aqa/physics/4.5.7-momentum.md"
+      "slug": "4.5.7-momentum",
+      "file": "gcse/aqa/physics/4.5.7-momentum.md",
+      "tier": "Combined and Separate (HT)",
+      "description": "Momentum, conservation of momentum and changes in momentum (Higher tier)."
     },
     {
       "specCode": "4.6.1",
       "title": "Wave Properties",
-      "file": "gcse/aqa/physics/4.6.1-wave-properties.md"
+      "slug": "4.6.1-wave-properties",
+      "file": "gcse/aqa/physics/4.6.1-wave-properties.md",
+      "tier": "Combined and Separate",
+      "description": "Transverse and longitudinal waves, wave measurements, the wave equation and wave behaviour."
     },
     {
       "specCode": "4.6.2",
       "title": "Reflection and Refraction",
-      "file": "gcse/aqa/physics/4.6.2-reflection-and-refraction.md"
+      "slug": "4.6.2-reflection-and-refraction",
+      "file": "gcse/aqa/physics/4.6.2-reflection-and-refraction.md",
+      "tier": "Separate only",
+      "description": "Reflection, refraction, ray diagrams and required practical work with waves."
     },
     {
       "specCode": "4.6.3",
       "title": "Sound and Seismic Waves",
-      "file": "gcse/aqa/physics/4.6.3-sound-and-seismic-waves.md"
+      "slug": "4.6.3-sound-and-seismic-waves",
+      "file": "gcse/aqa/physics/4.6.3-sound-and-seismic-waves.md",
+      "tier": "Separate only",
+      "description": "Sound waves, ultrasound, seismic waves and waves used for detection and exploration."
     },
     {
       "specCode": "4.6.4",
       "title": "The Electromagnetic Spectrum",
-      "file": "gcse/aqa/physics/4.6.4-the-electromagnetic-spectrum.md"
+      "slug": "4.6.4-the-electromagnetic-spectrum",
+      "file": "gcse/aqa/physics/4.6.4-the-electromagnetic-spectrum.md",
+      "tier": "Combined and Separate",
+      "description": "The electromagnetic spectrum, uses and hazards, and black body radiation."
     },
     {
       "specCode": "4.6.5",
       "title": "Visible Light and Lenses",
-      "file": "gcse/aqa/physics/4.6.5-visible-light-and-lenses.md"
+      "slug": "4.6.5-visible-light-and-lenses",
+      "file": "gcse/aqa/physics/4.6.5-visible-light-and-lenses.md",
+      "tier": "Separate only",
+      "description": "Visible light, colour, lenses, ray diagrams and images."
+    },
+    {
+      "specCode": "4.7.1 & 4.7.2",
+      "title": "Magnetism and the Motor Effect",
+      "slug": "4.7.1-4.7.2-magnetism-and-the-motor-effect",
+      "file": "gcse/aqa/physics/4.7.1-4.7.2-magnetism-and-the-motor-effect.md",
+      "tier": "Combined and Separate",
+      "description": "Poles, magnetic fields, electromagnetism, Fleming's left-hand rule, motors and loudspeakers."
+    },
+    {
+      "specCode": "4.7.3",
+      "title": "Induced Potential, Transformers and the National Grid",
+      "slug": "4.7.3-induced-potential-transformers-and-the-national-grid",
+      "file": "gcse/aqa/physics/4.7.3-induced-potential-transformers-and-the-national-grid.md",
+      "tier": "Separate only",
+      "description": "The generator effect, alternators, microphones, transformers and the National Grid."
+    },
+    {
+      "specCode": "4.8",
+      "title": "Space Physics",
+      "slug": "4.8-space-physics",
+      "file": "gcse/aqa/physics/4.8-space-physics.md",
+      "tier": "Separate only",
+      "description": "The solar system, life cycle of stars, orbital motion, satellites and red-shift."
     }
   ]
 }

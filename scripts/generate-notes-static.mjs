@@ -69,7 +69,7 @@ function buildListPage(course) {
   const items = course.topics
     .map(
       (topic) =>
-        `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}</span></a></li>`,
+        `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}${topic.tier ? `<span class="static-note-tier">${esc(topic.tier)}</span>` : ""}</span></a></li>`,
     )
     .join("");
   const main =

@@ -1,9 +1,23 @@
 {
   "courses": [
     {
+      "courseSlug": "edexcel-physics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Physics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/physics"
+    },
+    {
+      "courseSlug": "ocr-physics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Physics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/physics"
+    },
+    {
       "courseSlug": "physics",
       "sectionSlug": "study-notes",
-      "courseTitle": "Physics",
+      "courseTitle": "AQA GCSE Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/physics"
     }

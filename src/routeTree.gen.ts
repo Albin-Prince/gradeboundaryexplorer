@@ -17,6 +17,7 @@ import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as MocksRouteImport } from './routes/mocks'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as PredictorRouteImport } from './routes/predictor'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -81,6 +82,11 @@ const PlannerRoute = PlannerRouteImport.update({
 const PredictorRoute = PredictorRouteImport.update({
   id: '/predictor',
   path: '/predictor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ViewerRoute = ViewerRouteImport.update({
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/mocks': typeof MocksRoute
   '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
+  '/roadmap': typeof RoadmapRoute
   '/viewer': typeof ViewerRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -258,6 +265,7 @@ export interface FileRoutesByTo {
   '/mocks': typeof MocksRoute
   '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
+  '/roadmap': typeof RoadmapRoute
   '/viewer': typeof ViewerRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -290,6 +298,7 @@ export interface FileRoutesById {
   '/mocks': typeof MocksRoute
   '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
+  '/roadmap': typeof RoadmapRoute
   '/viewer': typeof ViewerRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
@@ -327,6 +336,7 @@ export interface FileRouteTypes {
     | '/mocks'
     | '/planner'
     | '/predictor'
+    | '/roadmap'
     | '/viewer'
     | '/profile'
     | '/admin/analytics'
@@ -361,6 +371,7 @@ export interface FileRouteTypes {
     | '/mocks'
     | '/planner'
     | '/predictor'
+    | '/roadmap'
     | '/viewer'
     | '/profile'
     | '/admin/analytics'
@@ -392,6 +403,7 @@ export interface FileRouteTypes {
     | '/mocks'
     | '/planner'
     | '/predictor'
+    | '/roadmap'
     | '/viewer'
     | '/_authenticated/profile'
     | '/admin/analytics'
@@ -429,6 +441,7 @@ export interface RootRouteChildren {
   MocksRoute: typeof MocksRoute
   PlannerRoute: typeof PlannerRoute
   PredictorRoute: typeof PredictorRoute
+  RoadmapRoute: typeof RoadmapRoute
   ViewerRoute: typeof ViewerRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       path: '/predictor'
       fullPath: '/predictor'
       preLoaderRoute: typeof PredictorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/viewer': {
@@ -790,6 +810,7 @@ const rootRouteChildren: RootRouteChildren = {
   MocksRoute: MocksRoute,
   PlannerRoute: PlannerRoute,
   PredictorRoute: PredictorRoute,
+  RoadmapRoute: RoadmapRoute,
   ViewerRoute: ViewerRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminCoursesRoute: AdminCoursesRoute,

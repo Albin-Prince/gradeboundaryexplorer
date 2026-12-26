@@ -76,6 +76,7 @@ export function loadNoteCourses() {
         file,
         slug,
         description: typeof item.description === "string" ? item.description.trim() : "",
+        tier: typeof item.tier === "string" ? item.tier.trim() : "",
         markdownPath,
       });
     }

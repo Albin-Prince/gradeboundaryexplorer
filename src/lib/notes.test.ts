@@ -23,7 +23,7 @@ import {
 } from "./notes";
 
 const NOTE_FILE = "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md";
-const CDN_NOTE = `https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/${NOTE_FILE}`;
+const CDN_NOTE = `https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/${NOTE_FILE}`;
 const RAW_NOTE = `https://raw.githubusercontent.com/Albin-Prince/gbe-notes/main/${NOTE_FILE}`;
 
 function response(status: number, body: BodyInit = "", headers: Record<string, string> = {}) {
@@ -34,10 +34,10 @@ describe("gbe-notes URLs and paths", () => {
   it("builds jsDelivr URLs for notes, manifests and images", () => {
     expect(jsDelivrUrl(NOTE_FILE)).toBe(CDN_NOTE);
     expect(jsDelivrUrl("gcse/aqa/physics/manifest.json")).toBe(
-      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/gcse/aqa/physics/manifest.json",
+      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/gcse/aqa/physics/manifest.json",
     );
     expect(jsDelivrUrl("images/aqa/physics/ray.png")).toBe(
-      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/images/aqa/physics/ray.png",
+      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/images/aqa/physics/ray.png",
     );
   });
 
@@ -322,13 +322,13 @@ describe("markdown cleaning and rendering", () => {
 
     const rewritten = rewriteRelativeImages(md, NOTE_FILE);
     const cdnImage =
-      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/images/aqa/physics/ray.png";
+      "https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/images/aqa/physics/ray.png";
     expect(rewritten).toContain(`![Ray](${cdnImage})`);
     expect(rewritten).toContain(
-      "![Lens](https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/images/aqa/physics/lens.png)",
+      "![Lens](https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/images/aqa/physics/lens.png)",
     );
     expect(rewritten).toContain(
-      "![Same folder](https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/gcse/aqa/physics/diagram.png)",
+      "![Same folder](https://cdn.jsdelivr.net/gh/Albin-Prince/gbe-notes@latest/gcse/aqa/physics/diagram.png)",
     );
     expect(rewritten).toContain("![Remote](https://cdn.example.com/a.png)");
     expect(rewritten).toContain("![Unsafe](../../../../etc/passwd.png)");
