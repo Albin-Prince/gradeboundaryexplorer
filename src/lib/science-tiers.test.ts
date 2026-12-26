@@ -3,16 +3,24 @@ import { describe, expect, it } from "vitest";
 import type { SubjectData } from "./grade-utils";
 import {
   SCIENCE_TIERS,
+  canonicalTierKey,
+  displayTier,
   gcseSciencePaperTier,
   gcseScienceTier,
   isCombinedScience,
+  isGcseScience,
   isScienceCourse,
   scienceBoundaryData,
+  scienceDefaultTier,
   sciencePaperGroups,
   sciencePaperSubgroups,
   scienceQueryTier,
   scienceTier,
+  scienceTierChoices,
   scienceTierGapNote,
+  scienceTierKey,
+  scienceTiersWithData,
+  tierBoundaryData,
   tierLabel,
 } from "./science-tiers";
 
@@ -224,5 +232,63 @@ describe("GCSE science subject pages", () => {
     expect(scienceTierGapNote("Triple", "Biology A (Gateway Science) (J247F)")).toContain(
       "Foundation tier entry only",
     );
+  });
+});
+
+describe("tier names on explorer, predictor and mocks", () => {
+  const aqaBiology: SubjectData = {
+    tiers: ["Foundation", "Higher"],
+    max_mark: { Foundation: 200, Higher: 200 },
+    years: {
+      Foundation: { "2025": { "7": 110 } },
+      Higher: { "2025": { "7": 120 } },
+    },
+  };
+
+  it("only renames GCSE science subjects", () => {
+    expect(isGcseScience("GCSE", "Biology")).toBe(true);
+    expect(isGcseScience("GCSE", "Combined Science: Trilogy")).toBe(true);
+    expect(isGcseScience("A-Level", "Biology")).toBe(false);
+    expect(isGcseScience("GCSE", "Computer Science (8525)")).toBe(false);
+    expect(displayTier("GCSE", "Biology", "Higher")).toBe("Triple");
+    expect(displayTier("GCSE", "Biology", "Foundation")).toBe("Foundation");
+    expect(displayTier("GCSE", "Biology", "Double Higher")).toBe("Double Higher");
+    expect(displayTier("GCSE", "Combined Science (1SC0)", "Higher")).toBe("Double Higher");
+    expect(displayTier("GCSE", "Mathematics", "Higher")).toBe("Higher");
+    expect(displayTier("A-Level", "Biology", "Overall")).toBe("Overall");
+  });
+
+  it("offers three tiers with data kept under the stored keys", () => {
+    const view = tierBoundaryData("GCSE", "Biology", aqaBiology);
+    expect(view?.tiers).toEqual(["Foundation", "Double Higher", "Triple"]);
+    expect(view?.years["Double Higher"]).toEqual({});
+    expect(view?.years.Triple["2025"]["7"]).toBe(120);
+    expect(tierBoundaryData("A-Level", "Biology", aqaBiology)).toBe(aqaBiology);
+    expect(scienceTierKey("Foundation", "Biology")).toBe("Foundation");
+    expect(scienceTierKey("Double Higher", "Biology")).toBe("Double Higher");
+    expect(scienceTierKey("Triple", "Biology")).toBe("Higher");
+    expect(scienceTierKey("Triple", "Combined Science (1SC0)")).toBe("Triple");
+    expect(canonicalTierKey("GCSE", "Biology", "Triple")).toBe("Higher");
+    expect(canonicalTierKey("GCSE", "Biology", "Higher")).toBe("Higher");
+    expect(canonicalTierKey("GCSE", "Mathematics", "Triple")).toBe("Triple");
+  });
+
+  it("maps defaults, data tiers and mock picker choices", () => {
+    expect(scienceDefaultTier("Higher", "Biology")).toBe("Triple");
+    expect(scienceDefaultTier("Foundation", "Biology")).toBe("Foundation");
+    expect(scienceDefaultTier("Higher", "Combined Science (1SC0)")).toBe("Double Higher");
+    const view = tierBoundaryData("GCSE", "Biology", aqaBiology);
+    expect(scienceTiersWithData(view)).toEqual(["Foundation", "Triple"]);
+    expect(scienceTiersWithData(null)).toEqual([]);
+    expect(scienceTierChoices("Biology")).toEqual([
+      { value: "Foundation", label: "Foundation" },
+      { value: "Double Higher", label: "Double Higher" },
+      { value: "Higher", label: "Triple" },
+    ]);
+    expect(scienceTierChoices("Combined Science (1SC0)")).toEqual([
+      { value: "Foundation", label: "Foundation" },
+      { value: "Higher", label: "Double Higher" },
+      { value: "Triple", label: "Triple" },
+    ]);
   });
 });

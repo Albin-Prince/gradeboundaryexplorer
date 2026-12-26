@@ -15,13 +15,39 @@ const req = createRequire(import.meta.url);
 const pdfjs = req("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js");
 const WRITE = process.argv.includes("--write");
 
-function parseCsv(text) { const rows=[];let row=[];let f="";let q=false;
-  for(let i=0;i<text.length;i++){const ch=text[i];
-    if(q){if(ch==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}
-    else if(ch==='"')q=true; else if(ch===","){row.push(f);f="";}
-    else if(ch==="\n"){row.push(f);rows.push(row);row=[];f="";}else if(ch!=="\r")f+=ch;}
-  if(f||row.length){row.push(f);rows.push(row);} return rows; }
-const toCsv = (c) => c.map((v) => /[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v).join(",");
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let f = "";
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          f += '"';
+          i++;
+        } else q = false;
+      } else f += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") {
+      row.push(f);
+      f = "";
+    } else if (ch === "\n") {
+      row.push(f);
+      rows.push(row);
+      row = [];
+      f = "";
+    } else if (ch !== "\r") f += ch;
+  }
+  if (f || row.length) {
+    row.push(f);
+    rows.push(row);
+  }
+  return rows;
+}
+const toCsv = (c) =>
+  c.map((v) => (/[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v)).join(",");
 
 const cache = ".cache/aqa-gcse-June-2019.pdf";
 const doc = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(cache)) }).promise;
@@ -32,11 +58,17 @@ for (let p = 1; p <= doc.numPages && !found; p++) {
   for (const it of (await page.getTextContent()).items) {
     if (!it.str.trim()) continue;
     let row = byY.find((r) => Math.abs(r.y - it.transform[5]) <= 2.5);
-    if (!row) { row = { y: it.transform[5], items: [] }; byY.push(row); }
+    if (!row) {
+      row = { y: it.transform[5], items: [] };
+      byY.push(row);
+    }
     row.items.push({ s: it.str.trim(), x: it.transform[4] });
   }
   for (const row of byY) {
-    const line = row.items.sort((a, b) => a.x - b.x).map((i) => i.s).join(" ");
+    const line = row.items
+      .sort((a, b) => a.x - b.x)
+      .map((i) => i.s)
+      .join(" ");
     const m = line.match(/^8585 FOOD PREPARATION AND NUTRITION (\d{3})((?: \d{1,3}){9})$/);
     if (m) found = { line, max: Number(m[1]), values: m[2].trim().split(/ +/).map(Number) };
   }
@@ -52,7 +84,9 @@ let repaired = 0;
 for (const r of rows.slice(1)) {
   if (r.length < 10) continue;
   if (r[0] === "AQA" && /^8585[FH]$/.test(r[2])) {
-    console.log("repair " + r[2] + " \"" + r[3] + "\" -> 8585 / FOOD PREPARATION AND NUTRITION (" + r[5] + ")");
+    console.log(
+      "repair " + r[2] + ' "' + r[3] + '" -> 8585 / FOOD PREPARATION AND NUTRITION (' + r[5] + ")",
+    );
     r[2] = "8585";
     r[3] = "FOOD PREPARATION AND NUTRITION";
     r[4] = "none";
@@ -65,7 +99,20 @@ console.log("June 2019 row present: " + exists);
 if (WRITE) {
   let data = rows;
   if (!exists) {
-    data = [...rows, ["AQA", "Food Preparation & Nutrition", "8585", "FOOD PREPARATION AND NUTRITION", "none", "June 2019", String(found.max), ...grades, ""]];
+    data = [
+      ...rows,
+      [
+        "AQA",
+        "Food Preparation & Nutrition",
+        "8585",
+        "FOOD PREPARATION AND NUTRITION",
+        "none",
+        "June 2019",
+        String(found.max),
+        ...grades,
+        "",
+      ],
+    ];
   }
   fs.writeFileSync(csvPath, data.map(toCsv).join("\n") + "\n");
   console.log("written: repaired " + repaired + ", added 2019 " + (exists ? 0 : 1));

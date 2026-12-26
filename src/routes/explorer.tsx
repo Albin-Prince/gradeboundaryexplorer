@@ -1,5 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Download } from "lucide-react";
+
+import { boardTheme } from "@/lib/board-theme";
+import { subjectLabel } from "@/lib/catalog";
+import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 import {
   DATA,
   GRADE_COLORS,
@@ -7,15 +12,33 @@ import {
   PREDICTION_YEAR,
   gradesFor,
   predict,
+  rescaleYears,
 } from "@/lib/grade-utils";
-import GCSE_META from "@/data/gcse-meta.json";
-import { subjectLabel } from "@/lib/catalog";
+import { downloadTextFile } from "@/lib/mocks-utils";
+import { pageHead } from "@/lib/seo";
+import { DATA_CHECKED, SITE_NAME } from "@/lib/site";
+import {
+  isGcseScience,
+  scienceDefaultTier,
+  scienceQueryTier,
+  scienceTierGapNote,
+  scienceTiersWithData,
+  tierBoundaryData,
+} from "@/lib/science-tiers";
+import { boundarySource, defaultTier, optionLabels } from "@/lib/subjects";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
-import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 
-const OPTION_AGGREGATES = new Set<string>(GCSE_META.optionAggregateSubjects ?? []);
+type ExplorerSearch = {
+  qual?: string;
+  board?: string;
+  subject?: string;
+  tier?: string;
+  option?: string;
+};
 
-const DATA_CHECKED = "26 November 2026";
+function searchText(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() !== "" ? value : undefined;
+}
 
 const BOARD_SOURCES: Record<string, string> = {
   AQA: "https://www.aqa.org.uk/exams-administration/results-days/grade-boundaries",
@@ -27,64 +50,169 @@ const BOARD_SOURCES: Record<string, string> = {
 const REPORT_EMAIL = "albinprinceashok@gmail.com";
 
 export const Route = createFileRoute("/explorer")({
-  head: () => ({
-    meta: [
-      { title: "Compare grade boundaries — Grade Explorer" },
-      {
-        name: "description",
-        content:
-          "Compare verified AQA, Edexcel and OCR GCSE grade boundaries side by side, for every subject, tier and published series.",
-      },
-    ],
-  }),
-  validateSearch: (search: Record<string, unknown>): { qual?: string } => ({
-    qual: typeof search.qual === "string" ? search.qual : undefined,
+  head: () =>
+    pageHead({
+      title: `Compare grade boundaries — GCSE & A-Level | ${SITE_NAME}`,
+      description:
+        "Compare AQA, Edexcel and OCR GCSE and A-Level grade boundaries side by side. Pick a qualification, board and subject to see published series, routes and projections.",
+      path: "/explorer",
+    }),
+  validateSearch: (search: Record<string, unknown>): ExplorerSearch => ({
+    qual: searchText(search.qual),
+    board: searchText(search.board),
+    subject: searchText(search.subject),
+    tier: searchText(search.tier),
+    option: searchText(search.option),
   }),
   component: ExplorerPage,
 });
 
-function ExplorerPage() {
-  const { qual: qualParam } = Route.useSearch();
-  const initialQual = qualParam && DATA[qualParam] ? qualParam : "GCSE";
-  const initialSubject = DATA[initialQual]?.AQA?.Mathematics ? "Mathematics" : "";
-  const initialTier = initialSubject
-    ? (DATA[initialQual]?.AQA?.[initialSubject]?.tiers[0] ?? "")
+type Selection = {
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+  option: string;
+};
+
+/** Resolve URL search params to real dataset keys, falling back to the worked example. */
+function resolveSelection(search: ExplorerSearch): Selection {
+  const qual = search.qual && DATA[search.qual] ? search.qual : "GCSE";
+  const boards = Object.keys(DATA[qual] ?? {}).sort();
+  const board =
+    search.board && DATA[qual]?.[search.board]
+      ? search.board
+      : DATA[qual]?.AQA
+        ? "AQA"
+        : (boards[0] ?? "");
+  const subject =
+    board && search.subject && DATA[qual]?.[board]?.[search.subject]
+      ? search.subject
+      : board && DATA[qual]?.[board]?.Mathematics
+        ? "Mathematics"
+        : "";
+  const subjData = qual && board && subject ? (DATA[qual]?.[board]?.[subject] ?? null) : null;
+  const science = isGcseScience(qual, subject);
+  const view = tierBoundaryData(qual, subject, subjData);
+  const tiers = view?.tiers ?? [];
+  const option = search.option && subjData?.options?.[search.option] ? search.option : "";
+  const routeTier = option ? view?.options?.[option]?.tier : undefined;
+  const defaultTierName = subjData
+    ? science
+      ? scienceDefaultTier(defaultTier(subjData), subject)
+      : defaultTier(subjData)
     : "";
-  const [qual, setQual] = useState(initialQual);
-  const [board, setBoard] = useState(initialQual ? "AQA" : "");
-  const [subject, setSubject] = useState(initialSubject);
-  const [tier, setTier] = useState(initialTier);
+  const tier =
+    routeTier ??
+    (science
+      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      : search.tier && tiers.includes(search.tier)
+        ? search.tier
+        : defaultTierName);
+  return { qual, board, subject, tier, option };
+}
+
+function selectionKey(search: ExplorerSearch): string {
+  return [search.qual, search.board, search.subject, search.tier, search.option]
+    .map((value) => value ?? "")
+    .join("\u0000");
+}
+
+function ExplorerPage() {
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const urlQual = search.qual;
+  const urlBoard = search.board;
+  const urlSubject = search.subject;
+  const urlTier = search.tier;
+  const urlOption = search.option;
+  // A bare /explorer visit loads the worked example; any query selection is
+  // the visitor's own choice and is not labelled as an example.
+  const hasSelectionParam = Boolean(urlQual || urlBoard || urlSubject || urlTier || urlOption);
+  const initial = resolveSelection(search);
+  const [qual, setQual] = useState(initial.qual);
+  const [board, setBoard] = useState(initial.board);
+  const [subject, setSubject] = useState(initial.subject);
+  const [tier, setTier] = useState(initial.tier);
+  const [option, setOption] = useState(initial.option);
   const [showPct, setShowPct] = useState(false);
-  const [isExample, setIsExample] = useState(true);
+  const [isExample, setIsExample] = useState(!hasSelectionParam);
+  const ownSearch = useRef<string | null>(null);
+
+  useEffect(() => {
+    const params: ExplorerSearch = {
+      qual: urlQual,
+      board: urlBoard,
+      subject: urlSubject,
+      tier: urlTier,
+      option: urlOption,
+    };
+    const key = selectionKey(params);
+    if (ownSearch.current === key) {
+      ownSearch.current = null;
+      return;
+    }
+    const next = resolveSelection(params);
+    setQual(next.qual);
+    setBoard(next.board);
+    setSubject(next.subject);
+    setTier(next.tier);
+    setOption(next.option);
+    setIsExample(!hasSelectionParam);
+  }, [urlQual, urlBoard, urlSubject, urlTier, urlOption, hasSelectionParam]);
+
+  const syncUrl = (next: Selection) => {
+    const params: ExplorerSearch = {
+      qual: next.qual || undefined,
+      board: next.board || undefined,
+      subject: next.subject || undefined,
+      tier: next.tier || undefined,
+      option: next.option || undefined,
+    };
+    ownSearch.current = selectionKey(params);
+    void navigate({ to: "/explorer/", search: params, replace: true, resetScroll: false });
+  };
 
   const quals = Object.keys(DATA);
   const boards = qual && DATA[qual] ? Object.keys(DATA[qual]).sort() : [];
   const subjects =
     qual && board && DATA[qual]?.[board] ? Object.keys(DATA[qual][board]).sort() : [];
   const subjData = qual && board && subject ? (DATA[qual]?.[board]?.[subject] ?? null) : null;
-  const tiers = subjData ? subjData.tiers : [];
+  const science = isGcseScience(qual, subject);
+  const view = tierBoundaryData(qual, subject, subjData);
+  const tiers = view ? view.tiers : [];
 
   const chooseQual = (value: string) => {
     setQual(value);
     setBoard("");
     setSubject("");
     setTier("");
+    setOption("");
     setIsExample(false);
+    syncUrl({ qual: value, board: "", subject: "", tier: "", option: "" });
   };
 
   const chooseBoard = (value: string) => {
     setBoard(value);
     setSubject("");
     setTier("");
+    setOption("");
     setIsExample(false);
+    syncUrl({ qual, board: value, subject: "", tier: "", option: "" });
   };
 
   const chooseSubject = (value: string) => {
     setSubject(value);
     const next = DATA[qual]?.[board]?.[value];
-    const nextTiers = next?.tiers ?? [];
-    setTier(nextTiers.includes("Higher") ? "Higher" : (nextTiers[0] ?? ""));
+    const nextTier = next
+      ? isGcseScience(qual, value)
+        ? scienceDefaultTier(defaultTier(next), value)
+        : defaultTier(next)
+      : "";
+    setTier(nextTier);
+    setOption("");
     setIsExample(false);
+    syncUrl({ qual, board, subject: value, tier: nextTier, option: "" });
   };
 
   const clearExample = () => {
@@ -92,13 +220,37 @@ function ExplorerPage() {
     setBoard("");
     setSubject("");
     setTier("");
+    setOption("");
     setIsExample(false);
+    syncUrl({ qual: "", board: "", subject: "", tier: "", option: "" });
   };
 
-  const showing = Boolean(subjData && tier && subjData.years[tier]);
+  const routes = subjData ? optionLabels(subjData) : [];
+  const selectedOption = option && subjData?.options?.[option] ? option : "";
+  const routeTier = selectedOption ? view?.options?.[selectedOption]?.tier : undefined;
+  const effectiveTier = routeTier || tier;
+  const source =
+    view && effectiveTier ? boundarySource(view, effectiveTier, selectedOption || undefined) : null;
+  const showing = Boolean(source && Object.keys(source.years).length > 0);
+  const scienceGap = Boolean(science && subjData && effectiveTier && !showing);
+  const tiersWithData = science && view ? scienceTiersWithData(view) : [];
   const gradeOrder = qual ? gradesFor(qual) : [];
-  const yearsData = showing ? subjData!.years[tier] : null;
-  const maxMark = showing ? subjData!.max_mark[tier] : 0;
+  const rawYears = showing ? source!.years : null;
+  const maxMark = showing ? (source!.maxMark ?? 0) : 0;
+  const yearMax = source?.yearMax;
+  const yearsData = useMemo(
+    () => (rawYears ? rescaleYears(rawYears, maxMark, yearMax) : null),
+    [rawYears, maxMark, yearMax],
+  );
+  const convertedYears = useMemo(
+    () =>
+      rawYears && yearMax
+        ? Object.keys(rawYears)
+            .filter((year) => yearMax[year] != null && yearMax[year] !== maxMark)
+            .sort()
+        : [],
+    [rawYears, maxMark, yearMax],
+  );
   const pred = useMemo(
     () => (yearsData ? predict(yearsData, { maxMark }) : null),
     [yearsData, maxMark],
@@ -117,7 +269,6 @@ function ExplorerPage() {
         .length
     : 0;
   const isCombinedScience = subject.includes("Combined Science");
-  const variesByOption = OPTION_AGGREGATES.has(`${board}::${subject}`);
   const sourceUrl = BOARD_SOURCES[board] ?? BOARD_SOURCES.AQA;
   const name = qual === "GCSE" && board && subject ? subjectLabel(board, subject) : subject;
   const subjectOptions = Object.fromEntries(
@@ -126,6 +277,7 @@ function ExplorerPage() {
   const reportHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(
     `Boundary correction: ${board} ${qual} ${name}`,
   )}`;
+  const theme = boardTheme(board);
 
   const fmt = (value: number | null | undefined) => {
     if (value == null) return "—";
@@ -133,23 +285,48 @@ function ExplorerPage() {
     return `${Math.round((value / maxMark) * 100)}%`;
   };
 
+  const exportCsv = () => {
+    if (!yearsData || sortedYears.length === 0) return;
+    const header = ["Series", "MaxMark", ...gradeOrder];
+    const rows = sortedYears.map((year) => {
+      const marks = yearsData[String(year)] ?? {};
+      return [
+        String(year),
+        String(maxMark || ""),
+        ...gradeOrder.map((g) => (marks[g] == null ? "" : String(marks[g]))),
+      ];
+    });
+    const csv = [header, ...rows]
+      .map((line) => line.map((cell) => `"${cell.replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+    const slug = `${board}-${qual}-${name}`.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    downloadTextFile(`${slug}-boundaries.csv`, csv, "text/csv;charset=utf-8");
+  };
+
   return (
     <div>
       <section className="hero-surface">
-        <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
-          <span className="eyebrow">Compare</span>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Compare grade boundaries
-          </h1>
-          <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            AQA, Edexcel and OCR — every subject, every tier and every published June series, side
-            by side.
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
+            <span aria-hidden="true"> / </span>
+            <span className="font-medium text-foreground">Boundary explorer</span>
+          </nav>
+
+          <p className="eyebrow mt-4">Cross-Board Analysis</p>
+          <h1 className="mt-3">Compare grade boundaries</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Compare AQA, Pearson Edexcel, and OCR GCSE and A-Level boundaries side by side. Select a
+            qualification, awarding body, and specification to inspect historical series, routes,
+            and projections.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
-        <section className="card-panel relative z-10 -mt-6 mb-6 grid gap-4 p-5 md:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6">
+        <section className="card-panel relative z-10 -mt-5 mb-6 grid gap-3 p-4 sm:p-5 md:grid-cols-3 lg:grid-cols-5">
           <Field label="Qualification">
             <Select value={qual} onChange={chooseQual} options={quals} />
           </Field>
@@ -167,50 +344,79 @@ function ExplorerPage() {
           </Field>
           <Field label="Tier">
             <Select
-              value={tier}
+              value={
+                selectedOption && routeTier && !tiers.includes(routeTier) ? tier : effectiveTier
+              }
               onChange={(value) => {
                 setTier(value);
+                setOption("");
                 setIsExample(false);
+                syncUrl({ qual, board, subject, tier: value, option: "" });
               }}
               options={tiers}
-              disabled={!subject}
+              disabled={!subject || tiers.length <= 1}
             />
           </Field>
-          <label className="col-span-full mt-1 inline-flex cursor-pointer items-center gap-2 text-sm">
-            <input
-              type="checkbox"
-              checked={showPct}
-              onChange={(event) => setShowPct(event.target.checked)}
+          <Field label="Route / Option">
+            <Select
+              value={selectedOption}
+              onChange={(value) => {
+                setOption(value);
+                setIsExample(false);
+                syncUrl({ qual, board, subject, tier, option: value });
+              }}
+              options={routes}
+              placeholder={routes.length > 0 ? "Default route (mid-range)" : "No routes"}
+              disabled={!subjData || routes.length === 0}
             />
-            Show as % of max mark
-          </label>
+          </Field>
+
+          <div className="col-span-full flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-foreground">
+              <input
+                type="checkbox"
+                checked={showPct}
+                onChange={(event) => setShowPct(event.target.checked)}
+                className="h-4 w-4 rounded border-input accent-primary"
+              />
+              Display values as % of maximum mark
+            </label>
+            <p className="text-xs text-muted-foreground">
+              Routes correspond to exam board option codes (e.g. History or RS). Unselected routes
+              default to the median published option.
+            </p>
+          </div>
         </section>
 
         {isExample && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-blue-200 bg-accent px-4 py-2.5 text-xs text-accent-foreground">
             <span>
-              <strong>Example loaded:</strong> AQA GCSE Mathematics · Higher · latest series.
+              <strong>Sample specification loaded:</strong> {board} {qual} {name}
+              {qual === "GCSE" && effectiveTier ? ` · ${effectiveTier} tier` : ""}
+              {selectedOption ? ` · route ${selectedOption}` : ""}
             </span>
             <button
               type="button"
               onClick={clearExample}
-              className="font-semibold text-foreground underline underline-offset-2"
+              className="font-semibold underline underline-offset-2 hover:text-primary"
             >
-              Clear example
+              Clear selection
             </button>
           </div>
         )}
 
-        <div className="mb-4 rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm text-[var(--text-muted)]">
-          GCSE boundaries are imported from official AQA, Edexcel and OCR documents (June series)
-          and checked {DATA_CHECKED}.{" "}
+        <div className="mb-6 rounded-md border border-border bg-card px-4 py-2.5 text-xs text-muted-foreground">
+          {qual === "A-Level"
+            ? "A-Level boundaries transcribed from official AQA, Edexcel and OCR June documents"
+            : "GCSE boundaries transcribed from official AQA, Edexcel and OCR June documents"}{" "}
+          · Checked {DATA_CHECKED}.{" "}
           <a
             href={sourceUrl}
             target="_blank"
             rel="noreferrer"
-            className="font-medium text-foreground underline underline-offset-2"
+            className="font-semibold text-primary underline-offset-2 hover:underline"
           >
-            Open the {board || "board"} source ↗
+            Official {board || "board"} source ↗
           </a>
           {board && subject ? (
             <>
@@ -218,7 +424,7 @@ function ExplorerPage() {
               ·{" "}
               <a
                 href={reportHref}
-                className="font-medium text-foreground underline underline-offset-2"
+                className="font-semibold text-foreground underline-offset-2 hover:text-primary hover:underline"
               >
                 Report an error
               </a>
@@ -227,68 +433,133 @@ function ExplorerPage() {
         </div>
 
         {!showing ? (
-          <div className="mt-20 text-center text-[var(--text-muted)]">
-            <h2 className="text-2xl font-semibold text-[var(--text-main)]">
-              Select options above to begin
-            </h2>
-            <p className="mt-2">
-              GCSE covers every published June series from {GCSE_YEAR_RANGE} (2020 and 2021 were
-              cancelled), with AQA, Edexcel and OCR all included.
-            </p>
-            <p className="mt-1">
-              Combined Science is not included yet: it is a double award with paired grades, so it
-              needs a different table from the single-grade subjects shown here.
-            </p>
-            <p className="mt-4">
-              <Link to="/gcse" className="font-medium text-foreground underline underline-offset-2">
-                Browse every subject by board
-              </Link>
-            </p>
-          </div>
-        ) : (
-          <>
-            <h2 className="mb-1 text-2xl font-bold">
-              {name}{" "}
-              <span className="font-normal text-[var(--text-muted)]">
-                ({board} {tier})
-              </span>
-            </h2>
-            {qual === "GCSE" && board && subject ? (
-              <p className="mb-2 text-sm">
-                <Link
-                  to="/gcse/$board/$subject"
-                  params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
-                  search={{ tier: undefined, option: undefined }}
-                  className="font-medium text-foreground underline underline-offset-2"
-                >
-                  Open the full subject page
+          scienceGap ? (
+            <div className="card-panel mt-10 p-10 text-center text-muted-foreground">
+              <h2 className="font-serif-display text-2xl font-semibold text-foreground">
+                No {effectiveTier} grade boundaries yet
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm">
+                {scienceTierGapNote(effectiveTier, subject)}
+              </p>
+              <p className="mt-1 text-xs">
+                {tiersWithData.length > 0
+                  ? `Tiers with boundaries recorded: ${tiersWithData.join(", ")}.`
+                  : "No tier has boundaries recorded for this subject yet."}
+              </p>
+              <p className="mt-5">
+                <Link to="/gcse/" className="btn btn-primary btn-sm">
+                  Browse every subject by board
                 </Link>
               </p>
-            ) : null}
-            <p className="mb-4 text-sm text-[var(--text-muted)]">
-              {gradeSeries} series available · max mark {maxMark} · grades 9–1
-            </p>
+            </div>
+          ) : (
+            <div className="card-panel mt-10 p-10 text-center text-muted-foreground">
+              <h2 className="font-serif-display text-2xl font-semibold text-foreground">
+                Select specification parameters above
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm">
+                GCSE covers published June series from {GCSE_YEAR_RANGE} (2020 and 2021 examinations
+                were cancelled). A-Level covers June 2019 and 2022–2026 across AQA, Edexcel, and
+                OCR.
+              </p>
+              <p className="mt-1 text-xs">
+                Combined Science is excluded because paired grades (9-9 … 1-1) require a distinct
+                schema.
+              </p>
+              <p className="mt-5">
+                <Link to="/gcse/" className="btn btn-primary btn-sm">
+                  Browse every subject by board
+                </Link>
+              </p>
+            </div>
+          )
+        ) : (
+          <div className="space-y-6">
+            <div
+              className={`card-panel border-l-4 ${theme.borderAccent} flex flex-wrap items-start justify-between gap-4 p-5`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${theme.badge}`}
+                  >
+                    {board} {qual}
+                  </span>
+                  {effectiveTier && effectiveTier !== "Overall" ? (
+                    <span className="chip font-mono-num">
+                      {qual === "GCSE" ? `${effectiveTier} tier` : effectiveTier}
+                    </span>
+                  ) : null}
+                  <span className="chip font-mono-num">{gradeSeries} series</span>
+                  <span className="chip font-mono-num">Max {maxMark} marks</span>
+                </div>
+                <h2 className="font-serif-display mt-2.5 text-2xl font-semibold text-foreground">
+                  {name}
+                </h2>
+                {selectedOption ? (
+                  <p className="mt-1 break-words font-mono text-xs text-muted-foreground">
+                    Route: <span className="font-semibold text-foreground">{selectedOption}</span>
+                  </p>
+                ) : null}
+                {convertedYears.length > 0 && (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    {convertedYears.map((year) => `${year} (out of ${yearMax?.[year]})`).join(", ")}{" "}
+                    {convertedYears.length === 1 ? "was" : "were"} marked on a different total and{" "}
+                    {convertedYears.length === 1 ? "is" : "are"} scaled to /{maxMark}.
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {qual === "GCSE" && board && subject ? (
+                  <Link
+                    to="/gcse/$board/$subject/"
+                    params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
+                    search={{
+                      tier: effectiveTier || undefined,
+                      option: selectedOption || undefined,
+                    }}
+                    className="btn btn-outline btn-sm"
+                  >
+                    Open full subject hub →
+                  </Link>
+                ) : null}
+                {qual === "A-Level" && board && subject ? (
+                  <Link
+                    to="/courses/a-level/$board/"
+                    params={{ board: board.toLowerCase() }}
+                    className="btn btn-outline btn-sm"
+                  >
+                    {board} A-Level papers →
+                  </Link>
+                ) : null}
+                <button type="button" onClick={exportCsv} className="btn btn-outline btn-sm">
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  Export CSV
+                </button>
+              </div>
+            </div>
 
             {isCombinedScience && (
-              <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+              <div className="rounded-md border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
                 Combined Science is a double award: the board publishes one 9–1 ladder out of{" "}
                 {maxMark} for the two GCSEs, so paired grades (9-9 … 1-1) are not shown separately.
               </div>
             )}
-            {variesByOption && (
-              <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                This subject is examined in several optional routes. The boundaries shown are a
-                published route near the middle of the range; individual options can differ by a few
-                marks.
+            {routes.length > 0 && !selectedOption && (
+              <div className="rounded-md border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
+                This specification is examined across {routes.length} published routes. The table
+                displays a median route; select your specific route code above for exact values.
               </div>
             )}
             {qual === "A-Level" && (
-              <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
-                <strong>A-Level grade boundaries are still being expanded.</strong> AQA covers 2019
-                and 2022–2025; Edexcel and OCR currently have 2019. Official A-Level past papers for
-                all three boards are in the{" "}
-                <Link to="/courses/a-level" className="font-semibold underline">
-                  paper library
+              <div className="rounded-md border border-border bg-card p-3.5 text-xs leading-relaxed text-muted-foreground">
+                <strong className="text-foreground">A-Level coverage:</strong> AQA, Edexcel and OCR
+                for June 2019 and 2022–2026. OCR Art and Design has no published 2022 overall
+                boundary, and OCR Law 2019 (H415) is stored separately from H418 (2022–2026).
+                Official past papers are indexed in the{" "}
+                <Link to="/courses/a-level/" className="font-semibold text-primary hover:underline">
+                  A-Level paper archive
                 </Link>
                 .
               </div>
@@ -296,77 +567,90 @@ function ExplorerPage() {
 
             {pred ? (
               <Card>
-                <h3 className="mt-0 mb-1 text-lg font-semibold">
-                  {PREDICTION_YEAR} boundary projection
-                </h3>
-                <p className="mb-4 text-sm text-[var(--text-muted)]">
-                  Least-squares trend across {sortedYears.length} series, weighted towards 2023 and
-                  later. A projection, not an official boundary.
-                </p>
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div>
+                    <h3 className="font-serif-display text-lg font-semibold text-foreground">
+                      {PREDICTION_YEAR} statistical boundary projection
+                    </h3>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Weighted least-squares trend across {sortedYears.length} series (emphasising
+                      2023+ cohorts). Analytical estimate only, not an official threshold.
+                    </p>
+                  </div>
+                </div>
                 <div
-                  className="mt-4 grid gap-3"
-                  style={{ gridTemplateColumns: "repeat(auto-fill, minmax(80px, 1fr))" }}
+                  className="mt-4 grid gap-2.5"
+                  style={{ gridTemplateColumns: "repeat(auto-fill, minmax(84px, 1fr))" }}
                 >
                   {gradeOrder.map((grade) => (
                     <div
                       key={grade}
-                      className="rounded-lg border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-center"
+                      className="rounded-md border border-border bg-[#f8fafc] p-3 text-center"
                     >
-                      <div
-                        className="mb-1 inline-block rounded-full px-3 py-1 text-sm font-bold text-white"
-                        style={{ background: GRADE_COLORS[grade] || "#718096" }}
+                      <span
+                        className="font-mono-num inline-flex h-6 min-w-7 items-center justify-center rounded px-2 text-xs font-bold text-white"
+                        style={{ background: GRADE_COLORS[grade] || "#475569" }}
                       >
                         {grade}
+                      </span>
+                      <div className="font-mono-num mt-2 text-lg font-semibold text-foreground">
+                        {fmt(pred[grade])}
                       </div>
-                      <div className="text-xl font-bold">{fmt(pred[grade])}</div>
                     </div>
                   ))}
                 </div>
               </Card>
             ) : (
               <Card>
-                <h3 className="mt-0 mb-1 text-lg font-semibold">
-                  {PREDICTION_YEAR} boundary projection
+                <h3 className="font-serif-display text-lg font-semibold text-foreground">
+                  {PREDICTION_YEAR} statistical boundary projection
                 </h3>
-                <p className="text-sm text-[var(--text-muted)]">
-                  Needs at least {MIN_PREDICTION_YEARS} published series — this subject has{" "}
-                  {gradeSeries}.
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Requires at least {MIN_PREDICTION_YEARS} published series for regression — this
+                  specification currently holds {gradeSeries}.
                 </p>
               </Card>
             )}
 
             <Card>
-              <h3 className="mt-0 mb-2 text-lg font-semibold">Historical boundaries</h3>
-              <p className="mb-3 text-sm text-[var(--text-muted)]">
-                Grade {gradeOrder[0]} is the top boundary. Max mark: <strong>{maxMark}</strong>.
-              </p>
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse">
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-serif-display text-lg font-semibold text-foreground">
+                  Historical boundaries
+                </h3>
+                <p className="font-mono-num text-xs text-muted-foreground">
+                  Grade {gradeOrder[0]} is highest · Max {maxMark} marks
+                </p>
+              </div>
+              <div className="overflow-x-auto rounded-md border border-border">
+                <table className="w-full border-collapse text-sm">
                   <thead>
-                    <tr>
-                      <th className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]">
+                    <tr className="border-b border-border bg-[#f1f5f9]">
+                      <th className="px-3.5 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                         Series
                       </th>
                       {gradeOrder.map((grade) => (
                         <th
                           key={grade}
-                          className="border-b-2 border-[var(--border)] bg-[var(--table-head-bg)] p-3 text-left text-sm font-medium text-[var(--text-muted)]"
+                          className="font-mono-num px-3.5 py-2.5 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
                         >
                           {grade}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="divide-y divide-border">
                     {sortedYears.map((year) => {
                       const marks = yearsData![String(year)];
                       return (
-                        <tr key={year}>
-                          <td className="border-b border-[var(--border)] p-3 font-semibold">
+                        <tr key={year} className="transition-colors hover:bg-muted/40">
+                          <td className="font-mono-num px-3.5 py-2.5 font-semibold text-foreground">
                             {year}
                           </td>
                           {gradeOrder.map((grade) => (
-                            <td key={grade} className="border-b border-[var(--border)] p-3 text-sm">
+                            <td
+                              key={grade}
+                              className="font-mono-num px-3.5 py-2.5 text-right text-muted-foreground"
+                            >
                               {marks?.[grade] != null ? fmt(marks[grade]) : "—"}
                             </td>
                           ))}
@@ -380,44 +664,48 @@ function ExplorerPage() {
 
             {pred && (
               <Card>
-                <h3 className="mt-0 mb-4 text-lg font-semibold">
-                  Projected {PREDICTION_YEAR} boundaries
-                </h3>
-                <div className="relative h-[280px] border-b-2 border-[var(--border)]">
+                <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-serif-display text-lg font-semibold text-foreground">
+                    Projected {PREDICTION_YEAR} grade distribution
+                  </h3>
+                  <span className="font-mono-num text-xs text-muted-foreground">
+                    Scaled to {maxMark} marks
+                  </span>
+                </div>
+                <div className="relative h-[260px] border-b border-border">
                   <div className="absolute inset-0 flex items-end justify-around pb-7">
                     {gradeOrder.map((grade) => {
                       const value = pred[grade];
                       const height =
-                        value != null && maxMark > 0 ? Math.round((value / maxMark) * 220) : 0;
-                      const barHeight = Math.max(4, Math.min(220, height));
+                        value != null && maxMark > 0 ? Math.round((value / maxMark) * 200) : 0;
+                      const barHeight = Math.max(4, Math.min(200, height));
                       return (
                         <div
                           key={grade}
                           className="flex flex-col items-center"
-                          style={{ width: "60px" }}
+                          style={{ width: "56px" }}
                         >
-                          <div className="text-xs font-semibold text-[var(--text-muted)]">
+                          <div className="font-mono-num text-xs font-semibold text-muted-foreground">
                             {fmt(value)}
                           </div>
                           <div
-                            className="mt-1 w-[70%] rounded-t transition-all duration-700"
+                            className="mt-1 w-[64%] rounded-t-sm transition-all duration-500"
                             style={{
                               height: `${barHeight}px`,
-                              background: GRADE_COLORS[grade] || "#6b7280",
+                              background: GRADE_COLORS[grade] || "#475569",
                             }}
                           />
-                          <div className="mt-1 text-sm font-bold">{grade}</div>
+                          <div className="font-mono-num mt-1.5 text-xs font-bold text-foreground">
+                            {grade}
+                          </div>
                         </div>
                       );
                     })}
                   </div>
                 </div>
-                <p className="mt-2 text-center text-xs text-[var(--text-muted)]">
-                  Height relative to max mark ({maxMark})
-                </p>
               </Card>
             )}
-          </>
+          </div>
         )}
       </div>
     </div>
@@ -426,12 +714,12 @@ function ExplorerPage() {
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div>
-      <label className="mb-2 block text-xs uppercase tracking-widest text-[var(--text-muted)]">
+    <label className="block">
+      <span className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
         {label}
-      </label>
+      </span>
       {children}
-    </div>
+    </label>
   );
 }
 
@@ -440,12 +728,14 @@ function Select({
   onChange,
   options,
   labels,
+  placeholder,
   disabled,
 }: {
   value: string;
   onChange: (value: string) => void;
   options: string[];
   labels?: Record<string, string>;
+  placeholder?: string;
   disabled?: boolean;
 }) {
   return (
@@ -453,9 +743,9 @@ function Select({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       disabled={disabled}
-      className="w-full cursor-pointer rounded-md border border-[var(--border)] bg-[var(--card-alt-bg)] p-3 text-sm outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-full cursor-pointer rounded-md border border-input bg-background px-3 py-2 text-sm font-medium text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50"
     >
-      <option value="">Select...</option>
+      <option value="">{placeholder ?? "Select..."}</option>
       {options.map((option) => (
         <option key={option} value={option}>
           {labels?.[option] ?? option}
@@ -466,9 +756,5 @@ function Select({
 }
 
 function Card({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mb-6 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-6 shadow">
-      {children}
-    </div>
-  );
+  return <div className="card-panel p-5 sm:p-6">{children}</div>;
 }

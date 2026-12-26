@@ -22,7 +22,11 @@ function splitRun(digits, count, max) {
       const v = Number(digits.slice(i, i + len));
       if (v > prev || v > max) continue;
       const rest = walk(i + len, k - 1, v);
-      if (rest) { const out = [v, ...rest]; memo.set(key, out); return out; }
+      if (rest) {
+        const out = [v, ...rest];
+        memo.set(key, out);
+        return out;
+      }
     }
     memo.set(key, null);
     return null;
@@ -77,8 +81,17 @@ for (const line of logical) {
   records.get(rec.code).push(rec);
 }
 
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-const rows = fs.readFileSync("data/grade-boundaries-gcse.csv", "utf8").trimEnd().split("\n").slice(1);
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const rows = fs
+  .readFileSync("data/grade-boundaries-gcse.csv", "utf8")
+  .trimEnd()
+  .split("\n")
+  .slice(1);
 const res = { checked: 0, exact: 0, mismatched: [], unmatched: [] };
 for (const line of rows) {
   const c = line.split(",");
@@ -88,21 +101,53 @@ for (const line of rows) {
   const base = c[2].replace(/[FH]$/, "");
   // Option-bearing subjects publish one record per option (8062BA, 8145AG),
   // so accept any code that starts with the qualification code.
-  const pool = [...records.values()].flat().filter((r) => r.max === Number(c[6]) && (r.code === c[2] || r.code.startsWith(base)));
+  const pool = [...records.values()]
+    .flat()
+    .filter((r) => r.max === Number(c[6]) && (r.code === c[2] || r.code.startsWith(base)));
   const cands = pool;
-  let best = null, bestScore = 99;
+  let best = null,
+    bestScore = 99;
   for (const r of cands) {
     const t = norm(r.title);
     const score = t === want ? 0 : t.includes(want) || want.includes(t) ? 1 : 3;
-    if (score < bestScore) { best = r; bestScore = score; }
+    if (score < bestScore) {
+      best = r;
+      bestScore = score;
+    }
   }
   const csv = c.slice(7, 16).map((v) => v.trim());
-  if (!best || bestScore > 1) { res.unmatched.push(c[2] + " " + c[3] + " (max " + c[6] + ")"); continue; }
+  if (!best || bestScore > 1) {
+    res.unmatched.push(c[2] + " " + c[3] + " (max " + c[6] + ")");
+    continue;
+  }
   const diff = csv.some((v, i) => (v === "" ? best.cells[i] !== "" : v !== best.cells[i]));
-  if (diff) res.mismatched.push(c[2] + " " + c[3] + " [pdf: " + best.title + "]\n  csv: " + csv.join(",") + "\n  pdf: " + best.cells.join(","));
+  if (diff)
+    res.mismatched.push(
+      c[2] +
+        " " +
+        c[3] +
+        " [pdf: " +
+        best.title +
+        "]\n  csv: " +
+        csv.join(",") +
+        "\n  pdf: " +
+        best.cells.join(","),
+    );
   else res.exact++;
 }
-console.log(board + " " + series + " — checked: " + res.checked + ", exact: " + res.exact + ", mismatched: " + res.mismatched.length + ", unmatched: " + res.unmatched.length);
+console.log(
+  board +
+    " " +
+    series +
+    " — checked: " +
+    res.checked +
+    ", exact: " +
+    res.exact +
+    ", mismatched: " +
+    res.mismatched.length +
+    ", unmatched: " +
+    res.unmatched.length,
+);
 if (res.mismatched.length) console.log("\nMISMATCHES\n" + res.mismatched.slice(0, 20).join("\n"));
 if (res.unmatched.length) console.log("\nUNMATCHED\n" + res.unmatched.slice(0, 10).join("\n"));
 process.exit(res.mismatched.length ? 1 : 0);

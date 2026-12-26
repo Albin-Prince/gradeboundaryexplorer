@@ -15,6 +15,22 @@ export function optionFromTitle(title, { board = "", subject = "" } = {}) {
     const history = value.match(/^HISTORY\s+([A-Z0-9]{1,4})\b/i);
     if (history) return history[1].toUpperCase();
   }
+  // Edexcel RS A/B (including Short Course) and Design & Technology print
+  // their route as the paper combination in trailing brackets: "1A 2C 3A",
+  // "1A, 2C & 3A", "01 & 03" or "02 1A". Normalise it to space-separated
+  // tokens so the same route reads the same in every series.
+  if (board === "Edexcel" && /^(RE|DT)$/i.test(subject)) {
+    const combo = value.match(/\(([^()]+)\)\s*$/);
+    if (combo) {
+      const tokens = combo[1]
+        .toUpperCase()
+        .split(/[\s,&]+/)
+        .filter(Boolean);
+      if (tokens.length >= 2 && tokens.every((token) => /^\d{1,2}[A-Z]?$/.test(token))) {
+        return tokens.join(" ");
+      }
+    }
+  }
   // Edexcel History prints its route as the paper combination in brackets.
   // Tier-only combinations ("1F 2F 3F", "01 02") are sat by everyone.
   if (board === "Edexcel" && /^history/i.test(subject)) {

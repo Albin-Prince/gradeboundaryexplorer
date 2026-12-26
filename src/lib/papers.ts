@@ -16,7 +16,8 @@ export function countDocuments(data: SubjectPapers | null): number {
     (total, series) =>
       total +
       series.papers.reduce(
-        (n, paper) => n + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
+        (n, paper) =>
+          n + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
         0,
       ),
     0,
@@ -58,22 +59,33 @@ export function docViewerLinks(
 }
 
 /**
- * Hosts whose PDFs the in-site viewer is willing to embed. Everything else is
- * rejected so a crafted link cannot turn our viewer into a window onto any site.
+ * Hosts and project paths whose PDFs the in-site viewer is willing to embed.
+ * Board domains are official exam-board sites; Sanity and Supabase are limited
+ * to the single projects that hold the site's own paper links. Everything else
+ * is rejected so a crafted link cannot turn the viewer into an open proxy.
  */
-const ALLOWED_HOSTS = [
-  /(^|\.)aqa\.org\.uk$/i,
-  /(^|\.)ocr\.org\.uk$/i,
-  /(^|\.)pearson\.com$/i,
-  /(^|\.)sanity\.io$/i,
-  /(^|\.)supabase\.co$/i,
-];
+const BOARD_HOSTS = [/(^|\.)aqa\.org\.uk$/i, /(^|\.)ocr\.org\.uk$/i, /(^|\.)pearson\.com$/i];
+const SANITY_HOST = "cdn.sanity.io";
+const SANITY_FILES_PREFIX = "/files/p28bar15/";
+const SUPABASE_HOST = "qvaeuzcnhlxelyfqxmqf.supabase.co";
+const SUPABASE_STORAGE_PREFIX = "/storage/v1/object/";
+const MAX_PDF_URL_LENGTH = 1000;
 
 export function isViewablePdf(url: string): boolean {
+  if (typeof url !== "string" || url.length === 0 || url.length > MAX_PDF_URL_LENGTH) return false;
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== "https:") return false;
-    return ALLOWED_HOSTS.some((pattern) => pattern.test(parsed.hostname));
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase();
+    if (BOARD_HOSTS.some((pattern) => pattern.test(host))) return true;
+    if (host === SANITY_HOST) {
+      return parsed.pathname.startsWith(SANITY_FILES_PREFIX) && /\.pdf$/i.test(parsed.pathname);
+    }
+    if (host === SUPABASE_HOST) {
+      return parsed.pathname.startsWith(SUPABASE_STORAGE_PREFIX);
+    }
+    return false;
   } catch {
     return false;
   }
@@ -81,6 +93,11 @@ export function isViewablePdf(url: string): boolean {
 
 /** Same-origin path only, so the back link cannot be used for an open redirect. */
 export function safeBackPath(path: string | undefined | null): string | null {
-  if (!path || !path.startsWith("/") || path.startsWith("//")) return null;
+  if (!path || path.length > 500 || !path.startsWith("/") || path.startsWith("//")) return null;
+  if (path.includes("\\")) return null;
+  for (let i = 0; i < path.length; i += 1) {
+    const code = path.charCodeAt(i);
+    if (code <= 0x1f || code === 0x7f) return null;
+  }
   return path;
 }

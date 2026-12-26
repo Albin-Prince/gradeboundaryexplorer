@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
+import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
@@ -79,27 +80,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Grade Explorer" },
-      {
-        name: "description",
-        content:
-          "Grade Explorer is a web application that visualizes grade boundaries for educational assessments.",
-      },
-      { name: "author", content: "Grade Explorer" },
-      { property: "og:title", content: "Grade Explorer" },
-      {
-        property: "og:description",
-        content:
-          "Grade Explorer is a web application that visualizes grade boundaries for educational assessments.",
-      },
+      { title: SITE_NAME },
+      { name: "description", content: SITE_DESCRIPTION },
+      { name: "author", content: SITE_NAME },
+      { name: "theme-color", content: "#0f172a" },
+      { property: "og:site_name", content: SITE_NAME },
+      { property: "og:title", content: SITE_NAME },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Grade Explorer" },
-      {
-        name: "twitter:description",
-        content:
-          "Grade Explorer is a web application that visualizes grade boundaries for educational assessments.",
-      },
+      { property: "og:url", content: `${SITE_URL}/` },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Grade Explorer — know the mark, know the grade" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_NAME },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
       {
@@ -139,6 +136,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Presence is only shown on the admin dashboard, so only that page opens the
+  // single shared realtime channel. Public pages do not connect to Realtime.
 
   // Note: session sync to an HttpOnly cookie must be handled server-side
   // (e.g. in a middleware or edge function). Writing auth tokens from client
@@ -146,7 +145,11 @@ function RootComponent() {
   // and on the request Authorization header carried by server functions.
 
   const chromeless =
-    pathname === "/auth" || pathname.startsWith("/admin") || pathname === "/viewer";
+    pathname === "/auth" ||
+    pathname === "/auth/" ||
+    pathname.startsWith("/admin") ||
+    pathname === "/viewer" ||
+    pathname === "/viewer/";
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -156,8 +159,14 @@ function RootComponent() {
         <Outlet />
       ) : (
         <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-[#0f172a] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-[#93c5fd]"
+          >
+            Skip to main content
+          </a>
           <SiteHeader />
-          <main className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             <Outlet />
           </main>
           <SiteFooter />

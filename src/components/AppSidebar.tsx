@@ -16,7 +16,7 @@ import {
   FileText,
   BookOpen,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/hooks/useSession";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
 import { isOwner } from "@/lib/admin-users.functions";
 
@@ -28,15 +28,23 @@ type NavItem = {
 };
 const NAV_PRIMARY: NavItem[] = [
   { label: "Home", to: "/", icon: Home },
-  { label: "Grade boundaries", to: "/gcse", icon: BarChart3 },
-  { label: "Grade calculator", to: "/predictor", icon: Sparkles },
-  { label: "Past papers", to: "/courses", icon: BookOpen },
-  { label: "My progress", to: "/mocks", icon: LineChart, authOnly: true },
+  { label: "Grade boundaries", to: "/gcse/", icon: BarChart3 },
+  { label: "Grade calculator", to: "/predictor/", icon: Sparkles },
+  { label: "Past papers", to: "/courses/", icon: BookOpen },
+  { label: "My progress", to: "/mocks/", icon: LineChart, authOnly: true },
 ];
+
+type SidebarPage = {
+  slug: string;
+  title: string;
+  placement: string;
+  sort_order: number | null;
+};
 
 export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const [session, setSession] = useState<any>(null);
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  const session = useSession();
   const [isAdminOrOwner, setIsAdminOrOwner] = useState(false);
 
   const listPages = useServerFn(listPagesPublic);
@@ -44,12 +52,6 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
   const checkOwner = useServerFn(isOwner);
 
   const pagesQ = useQuery({ queryKey: ["pages-nav"], queryFn: () => listPages() });
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
-    return () => data.subscription.unsubscribe();
-  }, []);
 
   useEffect(() => {
     if (!session) {
@@ -68,13 +70,14 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
     return () => {
       cancelled = true;
     };
-  }, [session]);
+  }, [session, checkAdmin, checkOwner]);
 
   // The public page list is best-effort: a failed request must not blank the
   // whole app, so keep the built-in navigation when the payload is not a list.
-  const sidebarPages = (Array.isArray(pagesQ.data) ? pagesQ.data : [])
-    .filter((p: any) => p.placement === "sidebar")
-    .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+  const pageRows = (Array.isArray(pagesQ.data) ? pagesQ.data : []) as unknown as SidebarPage[];
+  const sidebarPages = pageRows
+    .filter((p) => p.placement === "sidebar")
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
 
   const signedIn = !!session;
 
@@ -105,7 +108,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
         <ul className="space-y-1">
           {NAV_PRIMARY.map((item) => {
             if (item.authOnly && !signedIn) return null;
-            const active = pathname === item.to;
+            const active = path === (item.to.length > 1 ? item.to.replace(/\/+$/, "") : item.to);
             const Icon = item.icon;
             return (
               <li key={item.to}>
@@ -128,7 +131,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
           {isAdminOrOwner && (
             <li>
               <Link
-                to="/admin"
+                to="/admin/"
                 className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors hover:bg-[var(--sidebar-hover)] ${
                   pathname.startsWith("/admin") ? "bg-blue-600 text-white" : ""
                 } ${collapsed ? "justify-center" : ""}`}
@@ -149,12 +152,12 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
               </div>
             )}
             <ul className="space-y-1">
-              {sidebarPages.map((p: any) => {
-                const active = pathname === `/p/${p.slug}`;
+              {sidebarPages.map((p) => {
+                const active = path === `/p/${p.slug}`;
                 return (
                   <li key={p.slug}>
                     <Link
-                      to="/p/$slug"
+                      to="/p/$slug/"
                       params={{ slug: p.slug }}
                       className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
                         active ? "bg-blue-600 text-white" : "hover:bg-[var(--sidebar-hover)]"
@@ -176,7 +179,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
         {signedIn ? (
           <>
             <Link
-              to="/profile"
+              to="/profile/"
               className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-[var(--sidebar-hover)] ${
                 collapsed ? "justify-center" : ""
               }`}
@@ -187,6 +190,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
             </Link>
             <button
               onClick={async () => {
+                const { supabase } = await import("@/integrations/supabase/client");
                 await supabase.auth.signOut();
               }}
               className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-500 hover:bg-[var(--sidebar-hover)] ${
@@ -200,7 +204,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
           </>
         ) : (
           <Link
-            to="/auth"
+            to="/auth/"
             className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm hover:bg-[var(--sidebar-hover)] ${
               collapsed ? "justify-center" : ""
             }`}

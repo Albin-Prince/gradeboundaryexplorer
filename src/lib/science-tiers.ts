@@ -27,6 +27,62 @@ export function isCombinedScience(subject: string): boolean {
   return /combined\s+science/i.test(subject);
 }
 
+/** True for GCSE science subjects; A-Level sciences keep their Overall tier. */
+export function isGcseScience(qual: string, subject: string): boolean {
+  return qual === "GCSE" && isScienceCourse(subject);
+}
+
+/** Tier name shown in pickers and labels for a subject; non-science is unchanged. */
+export function displayTier(qual: string, subject: string, tier: string): string {
+  if (!isGcseScience(qual, subject)) return tier;
+  return gcseScienceTier(tier, subject) ?? tier;
+}
+
+/** Boundary data keyed under the three science tiers for a GCSE science subject. */
+export function tierBoundaryData(
+  qual: string,
+  subject: string,
+  data: SubjectData | null,
+): SubjectData | null {
+  if (!data || !isGcseScience(qual, subject)) return data;
+  return scienceBoundaryData(data, subject);
+}
+
+/** Map a subject's raw default tier to the tier shown on science pages. */
+export function scienceDefaultTier(rawDefault: string, subject: string): ScienceTier {
+  return gcseScienceTier(rawDefault, subject) ?? SCIENCE_TIERS[0];
+}
+
+/** Science tiers that have at least one boundary row in a re-keyed science view. */
+export function scienceTiersWithData(data: SubjectData | null): ScienceTier[] {
+  if (!data) return [];
+  return SCIENCE_TIERS.filter((tier) => Object.keys(data.years?.[tier] ?? {}).length > 0);
+}
+
+/** Stored values and shown labels for the mock-tracker science tier picker. */
+export function scienceTierChoices(subject: string): { value: string; label: ScienceTier }[] {
+  return SCIENCE_TIERS.map((tier) => ({ value: scienceTierKey(tier, subject), label: tier }));
+}
+
+/**
+ * The stored tier value for a science tier. Existing boundary rows sit under
+ * Foundation and Higher, so Triple keeps storing Higher; a tier with no rows
+ * stores its own name.
+ */
+export function scienceTierKey(tier: ScienceTier, subject: string): string {
+  if (tier === "Foundation") return "Foundation";
+  if (tier === "Double Higher") return isCombinedScience(subject) ? "Higher" : "Double Higher";
+  return isCombinedScience(subject) ? "Triple" : "Higher";
+}
+
+/** Map a tier typed or imported for a GCSE science subject to its stored key. */
+export function canonicalTierKey(qual: string, subject: string, tier: string): string {
+  const trimmed = tier.trim();
+  if (!isGcseScience(qual, subject)) return trimmed;
+  const match = SCIENCE_TIERS.find((item) => item.toLowerCase() === trimmed.toLowerCase());
+  return match ? scienceTierKey(match, subject) : trimmed;
+}
+
 /** The three tier name for a tier label, or null when it is not a tier. */
 export function scienceTier(label: string | null | undefined): ScienceTier | null {
   if (!label) return null;

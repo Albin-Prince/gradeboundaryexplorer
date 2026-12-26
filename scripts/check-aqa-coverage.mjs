@@ -6,10 +6,24 @@ const pdf = createRequire(import.meta.url)("pdf-parse");
 
 const manifest = [
   ...JSON.parse(fs.readFileSync("scripts/aqa-archive-june.json", "utf8")),
-  { series: "June 2026 exams", href: null, cache: ".cache/a8c1634eeced8e0ef79b2d179398dfd2414ee291.pdf" },
+  {
+    series: "June 2026 exams",
+    href: null,
+    cache: ".cache/a8c1634eeced8e0ef79b2d179398dfd2414ee291.pdf",
+  },
 ];
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-const csv = fs.readFileSync("data/grade-boundaries-gcse.csv", "utf8").trimEnd().split("\n").slice(1).map((l) => l.split(","));
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const csv = fs
+  .readFileSync("data/grade-boundaries-gcse.csv", "utf8")
+  .trimEnd()
+  .split("\n")
+  .slice(1)
+  .map((l) => l.split(","));
 
 for (const entry of manifest) {
   const series = entry.series.replace(/ exams$/, "");
@@ -30,10 +44,21 @@ for (const entry of manifest) {
     seen.add(key);
     const t = norm(r.title);
     const t2 = norm(r.title.replace(/^[A-Z]{1,3}/, ""));
-    const covered = rowTitles.has(t) || rowTitles.has(t2) || rowCodes.has(r.code) ||
+    const covered =
+      rowTitles.has(t) ||
+      rowTitles.has(t2) ||
+      rowCodes.has(r.code) ||
       rows.some((c) => norm(c[3]).includes(t) || t.includes(norm(c[3])));
     if (!covered) missing.push(r.code + " " + r.title + " (max " + r.max + ")");
   }
-  console.log(series + " — pdf subject rows: " + seen.size + ", csv rows: " + rows.length + ", missing from csv: " + missing.length);
+  console.log(
+    series +
+      " — pdf subject rows: " +
+      seen.size +
+      ", csv rows: " +
+      rows.length +
+      ", missing from csv: " +
+      missing.length,
+  );
   if (missing.length) console.log("  " + missing.slice(0, 12).join("\n  "));
 }

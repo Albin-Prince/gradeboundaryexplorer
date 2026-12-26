@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Loader2, Minus, Plus } from "lucide-react";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from "pdfjs-dist";
 
 import { recallPosition, rememberPosition } from "@/lib/viewer-memory";
 
@@ -16,7 +17,7 @@ const proxyUrl = (src: string) => `/api/paper?src=${encodeURIComponent(src)}`;
  * page it was left on for every question paper, mark scheme and examiner report.
  */
 export function PdfPane({ src }: { src: string }) {
-  const [pdf, setPdf] = useState<any>(null);
+  const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pageSize, setPageSize] = useState({ w: 0, h: 0 });
   const [width, setWidth] = useState(0);
@@ -41,7 +42,8 @@ export function PdfPane({ src }: { src: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    let doc: any = null;
+    let loadingTask: PDFDocumentLoadingTask | null = null;
+    let doc: PDFDocumentProxy | null = null;
     loadedRef.current = false;
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     latest.current = { page: 1, offset: 0 };
@@ -53,9 +55,13 @@ export function PdfPane({ src }: { src: string }) {
 
     (async () => {
       try {
-        const pdfjs: any = await import("pdfjs-dist");
+        const pdfjs: typeof import("pdfjs-dist") = await import("pdfjs-dist");
         pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-        doc = await pdfjs.getDocument({ url: proxyUrl(src) }).promise;
+        // Fetch one full response so /api/paper can cache the complete PDF at
+        // the Cloudflare edge and the browser can reuse it for seven days,
+        // instead of issuing many uncached Range requests per document.
+        loadingTask = pdfjs.getDocument({ url: proxyUrl(src), disableRange: true });
+        doc = await loadingTask.promise;
         if (cancelled) return;
         const first = await doc.getPage(1);
         const viewport = first.getViewport({ scale: 1 });
@@ -71,7 +77,8 @@ export function PdfPane({ src }: { src: string }) {
     return () => {
       cancelled = true;
       try {
-        doc?.destroy?.();
+        const task = loadingTask;
+        if (task) void task.destroy().catch(() => {});
       } catch {
         // already torn down
       }
@@ -299,12 +306,20 @@ export function PdfPane({ src }: { src: string }) {
   );
 }
 
-function PageCanvas({ pdf, pageNumber, scale }: { pdf: any; pageNumber: number; scale: number }) {
+function PageCanvas({
+  pdf,
+  pageNumber,
+  scale,
+}: {
+  pdf: PDFDocumentProxy;
+  pageNumber: number;
+  scale: number;
+}) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    let task: any = null;
+    let task: RenderTask | null = null;
 
     (async () => {
       const page = await pdf.getPage(pageNumber);

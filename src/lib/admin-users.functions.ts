@@ -1,11 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 const ERR_GENERIC = "Operation failed. Please try again.";
 const ERR_UNAUTHORIZED = "Unauthorized";
 
-async function checkOwner(supabase: any, userId: string): Promise<boolean> {
+async function checkOwner(supabase: SupabaseClient<Database>, userId: string): Promise<boolean> {
   const { data, error } = await supabase.rpc("is_owner", { _user_id: userId });
   if (error) {
     console.error("[admin-users] is_owner check failed", error);
@@ -14,7 +16,7 @@ async function checkOwner(supabase: any, userId: string): Promise<boolean> {
   return Boolean(data);
 }
 
-async function assertOwner(supabase: any, userId: string) {
+async function assertOwner(supabase: SupabaseClient<Database>, userId: string) {
   const ok = await checkOwner(supabase, userId);
   if (!ok) throw new Error(ERR_UNAUTHORIZED);
 }
@@ -32,45 +34,72 @@ export const listUsersWithRoles = createServerFn({ method: "GET" })
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
-    const { data: usersData, error: usersErr } = await supabaseAdmin.auth.admin.listUsers({
-      page: 1,
-      perPage: 200,
-    });
-    if (usersErr) {
-      console.error("[admin-users] listUsers failed", usersErr);
-      throw new Error(ERR_GENERIC);
+    // listUsers is paginated. Read every page so the owner view never stops
+    // silently at the first 200 accounts.
+    const allUsers: { id: string; email?: string | null; created_at: string }[] = [];
+    for (let page = 1; page <= 100; page += 1) {
+      const { data: usersData, error: usersErr } = await supabaseAdmin.auth.admin.listUsers({
+        page,
+        perPage: 1000,
+      });
+      if (usersErr) {
+        console.error("[admin-users] listUsers failed", usersErr);
+        throw new Error(ERR_GENERIC);
+      }
+      const pageUsers = usersData?.users ?? [];
+      allUsers.push(...pageUsers);
+      if (pageUsers.length < 1000) break;
     }
 
-    const { data: roles, error: rolesErr } = await supabaseAdmin
-      .from("user_roles")
-      .select("user_id, role");
-    if (rolesErr) {
-      console.error("[admin-users] roles fetch failed", rolesErr);
-      throw new Error(ERR_GENERIC);
+    const roles: { user_id: string; role: string }[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supabaseAdmin
+        .from("user_roles")
+        .select("user_id, role")
+        .order("user_id", { ascending: true })
+        .range(from, from + 999);
+      if (error) {
+        console.error("[admin-users] roles fetch failed", error);
+        throw new Error(ERR_GENERIC);
+      }
+      roles.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
     }
 
-    const { data: owners, error: ownersErr } = await supabaseAdmin
-      .from("app_owners")
-      .select("user_id");
-    if (ownersErr) {
-      console.error("[admin-users] owners fetch failed", ownersErr);
-      throw new Error(ERR_GENERIC);
+    const owners: { user_id: string }[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supabaseAdmin
+        .from("app_owners")
+        .select("user_id")
+        .order("user_id", { ascending: true })
+        .range(from, from + 999);
+      if (error) {
+        console.error("[admin-users] owners fetch failed", error);
+        throw new Error(ERR_GENERIC);
+      }
+      owners.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
     }
 
-    const { data: profiles, error: profilesErr } = await supabaseAdmin
-      .from("profiles")
-      .select("id, suspended_until");
-    if (profilesErr) {
-      console.error("[admin-users] profiles fetch failed", profilesErr);
-      throw new Error(ERR_GENERIC);
+    const profiles: { id: string; suspended_until: string | null }[] = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await supabaseAdmin
+        .from("profiles")
+        .select("id, suspended_until")
+        .order("id", { ascending: true })
+        .range(from, from + 999);
+      if (error) {
+        console.error("[admin-users] profiles fetch failed", error);
+        throw new Error(ERR_GENERIC);
+      }
+      profiles.push(...(data ?? []));
+      if (!data || data.length < 1000) break;
     }
-    const suspensionMap = new Map((profiles || []).map((p: any) => [p.id, p.suspended_until]));
+    const suspensionMap = new Map(profiles.map((p) => [p.id, p.suspended_until]));
 
-    const adminSet = new Set(
-      (roles || []).filter((r: any) => r.role === "admin").map((r: any) => r.user_id),
-    );
-    const ownerSet = new Set((owners || []).map((o: any) => o.user_id));
-    return usersData.users.map((u) => ({
+    const adminSet = new Set(roles.filter((r) => r.role === "admin").map((r) => r.user_id));
+    const ownerSet = new Set(owners.map((o) => o.user_id));
+    return allUsers.map((u) => ({
       id: u.id,
       email: u.email || "",
       created_at: u.created_at,
@@ -98,9 +127,7 @@ export const grantAdmin = createServerFn({ method: "POST" })
 
 export const suspendUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .validator(
-    z.object({ userId: z.string().uuid(), durationHours: z.number().min(1).max(87600) }),
-  )
+  .validator(z.object({ userId: z.string().uuid(), durationHours: z.number().min(1).max(87600) }))
   .handler(async ({ context, data }) => {
     await assertOwner(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

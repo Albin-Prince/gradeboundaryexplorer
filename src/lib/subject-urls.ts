@@ -18,7 +18,7 @@ export function subjectSlug(subject: string): string {
 }
 
 export function hubPath(board: string, subject: string, tier?: string): string {
-  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/`;
   return tier ? `${base}?tier=${encodeURIComponent(tier)}` : base;
 }
 
@@ -28,7 +28,7 @@ export function calculatorPath(
   mark?: number,
   tier?: string,
 ): string {
-  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/calculator`;
+  const base = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/calculator/`;
   const params = new URLSearchParams();
   if (mark != null) params.set("mark", String(mark));
   if (tier) params.set("tier", tier);

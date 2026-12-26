@@ -9,6 +9,12 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { SITE_URL } from "./site.config.js";
 
+/** Canonical page paths use a trailing slash because Cloudflare Pages redirects to one. */
+function pagePath(value: string): string {
+  const clean = value.replace(/^\/+|\/+$/g, "");
+  return clean ? `/${clean}/` : "/";
+}
+
 function slug(value: string): string {
   return value
     .toLowerCase()
@@ -26,8 +32,8 @@ function aLevelPages(): { path: string }[] {
     return Object.values(raw.boards ?? {}).flatMap((board) => {
       const base = `/courses/a-level/${slug(board.name)}`;
       return [
-        { path: base },
-        ...(board.subjects ?? []).map((subject) => ({ path: `${base}/${subject.slug}` })),
+        { path: pagePath(base) },
+        ...(board.subjects ?? []).map((subject) => ({ path: pagePath(`${base}/${subject.slug}`) })),
       ];
     });
   } catch {
@@ -54,12 +60,12 @@ function hubPages(): { path: string }[] {
       listed.set(board.name, [...new Set([...known, ...(board.subjects ?? [])])]);
     }
     return [
-      ...boards.map((board) => ({ path: `/gcse/${slug(board)}` })),
+      ...boards.map((board) => ({ path: pagePath(`/gcse/${slug(board)}`) })),
       ...boards.flatMap((board) =>
         (listed.get(board) ?? []).flatMap((subject) => {
           const base = `/gcse/${slug(board)}/${slug(subject)}`;
-          if (!raw.GCSE[board]?.[subject]) return [{ path: base }];
-          return [{ path: base }, { path: `${base}/calculator` }];
+          if (!raw.GCSE[board]?.[subject]) return [{ path: pagePath(base) }];
+          return [{ path: pagePath(base) }, { path: pagePath(`${base}/calculator`) }];
         }),
       ),
     ];
@@ -71,14 +77,16 @@ function hubPages(): { path: string }[] {
 export default defineConfig(() => {
   const pages = [
     { path: "/" },
-    { path: "/gcse" },
-    { path: "/explorer" },
-    { path: "/predictor" },
-    { path: "/courses" },
-    { path: "/mocks" },
-    { path: "/courses/gcse" },
-    ...["AQA", "Edexcel", "OCR"].map((board) => ({ path: `/courses/gcse/${slug(board)}` })),
-    { path: "/courses/a-level" },
+    { path: pagePath("/gcse") },
+    { path: pagePath("/explorer") },
+    { path: pagePath("/predictor") },
+    { path: pagePath("/courses") },
+    { path: pagePath("/mocks") },
+    { path: pagePath("/courses/gcse") },
+    ...["AQA", "Edexcel", "OCR"].map((board) => ({
+      path: pagePath(`/courses/gcse/${slug(board)}`),
+    })),
+    { path: pagePath("/courses/a-level") },
     ...aLevelPages(),
     ...hubPages(),
   ];
@@ -102,15 +110,36 @@ export default defineConfig(() => {
       // admin) never reached TanStack Start. Route that namespace explicitly.
       nitro({
         preset: "cloudflare-pages",
+        plugins: ["src/lib/nitro-security-plugin.ts"],
+        // Local workerd accepts dates up to 2026-11-30; keep the generated
+        // wrangler.json in line so `wrangler pages dev dist` needs no flag.
+        compatibilityDate: "2026-11-30",
         handlers: [
           { route: "/api/paper", handler: "src/lib/pdf-proxy-handler.ts" },
           { route: "/_serverFn/**", handler: "src/lib/server-fn-handler.ts" },
+          // Middleware runs before the route handlers. It returns a 404 for
+          // unknown paths and lets every real SPA route fall through to Nitro's
+          // renderer (and API/server functions to their own handlers).
+          { route: "/**", handler: "src/lib/spa-fallback-handler.ts", middleware: true },
         ],
       }),
       tailwindcss(),
       tsconfigPaths(),
       viteReact(),
     ],
+    build: {
+      rollupOptions: {
+        treeshake: {
+          // Data JSON has no side effects. Without this, the eager JSON.parse
+          // in every route module keeps the whole boundary dataset in the
+          // entry chunk even when only lazy route components use it.
+          moduleSideEffects(id) {
+            if (/[\\/]src[\\/]data[\\/][^?]*\.json(\?.*)?$/.test(id)) return false;
+            return true;
+          },
+        },
+      },
+    },
     server: {
       host: "0.0.0.0",
       port: 5000,

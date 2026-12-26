@@ -7,13 +7,39 @@ const req = createRequire(import.meta.url);
 const pdfjs = req("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js");
 const WRITE = process.argv.includes("--write");
 
-function parseCsv(text) { const rows=[];let row=[];let f="";let q=false;
-  for(let i=0;i<text.length;i++){const ch=text[i];
-    if(q){if(ch==="\""){if(text[i+1]==="\""){f+="\"";i++;}else q=false;}else f+=ch;}
-    else if(ch==="\"")q=true; else if(ch===","){row.push(f);f="";}
-    else if(ch==="\n"){row.push(f);rows.push(row);row=[];f="";}else if(ch!=="\r")f+=ch;}
-  if(f||row.length){row.push(f);rows.push(row);} return rows; }
-const toCsv = (c) => c.map((v) => /[",]/.test(v) ? "\"" + v.replace(/"/g,"\"\"") + "\"" : v).join(",");
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let f = "";
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          f += '"';
+          i++;
+        } else q = false;
+      } else f += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") {
+      row.push(f);
+      f = "";
+    } else if (ch === "\n") {
+      row.push(f);
+      rows.push(row);
+      row = [];
+      f = "";
+    } else if (ch !== "\r") f += ch;
+  }
+  if (f || row.length) {
+    row.push(f);
+    rows.push(row);
+  }
+  return rows;
+}
+const toCsv = (c) =>
+  c.map((v) => (/[",]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v)).join(",");
 
 const SERIES = [
   ["June 2022", ".cache/aqa-gcse-June-2022.pdf"],
@@ -35,21 +61,38 @@ for (const r of existing) {
   const key = r[2].replace(/[A-Z]+$/, "");
   if (!subjectByCode.has(key)) subjectByCode.set(key, r[1]);
 }
-const PRETTY = { MATHEMATICS: "Maths", "DESIGN AND TECHNOLOGY": "DT", "PHYSICAL EDUCATION": "PE",
-  "FOOD PREPARATION AND NUTRITION": "Food Prep", "CITIZENSHIP STUDIES": "Citizenship",
-  "RELIGIOUS STUDIES": "RE", "MEDIA STUDIES": "Media Studies", "ENGLISH LANGUAGE": "English Language",
-  "ENGLISH LITERATURE": "English Literature" };
+const PRETTY = {
+  MATHEMATICS: "Maths",
+  "DESIGN AND TECHNOLOGY": "DT",
+  "PHYSICAL EDUCATION": "PE",
+  "FOOD PREPARATION AND NUTRITION": "Food Prep",
+  "CITIZENSHIP STUDIES": "Citizenship",
+  "RELIGIOUS STUDIES": "RE",
+  "MEDIA STUDIES": "Media Studies",
+  "ENGLISH LANGUAGE": "English Language",
+  "ENGLISH LITERATURE": "English Literature",
+};
 const pretty = (t) => {
-  const base = t.replace(/\s*TIER\s+[FH]\s*$/, "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const base = t
+    .replace(/\s*TIER\s+[FH]\s*$/, "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim();
   if (PRETTY[base]) return PRETTY[base];
-  return base.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\bAnd\b/g, "and").replace(/\bOf\b/g, "of");
+  return base
+    .toLowerCase()
+    .replace(/\b[a-z]/g, (c) => c.toUpperCase())
+    .replace(/\bAnd\b/g, "and")
+    .replace(/\bOf\b/g, "of");
 };
 
 function headerFor(items) {
   const byY = [];
   for (const it of items) {
     let row = byY.find((r) => Math.abs(r.y - it.y) <= 2.5);
-    if (!row) { row = { y: it.y, items: [] }; byY.push(row); }
+    if (!row) {
+      row = { y: it.y, items: [] };
+      byY.push(row);
+    }
     row.items.push(it);
   }
   for (const row of byY) {
@@ -69,7 +112,9 @@ async function parsePdf(path) {
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p);
     const content = await page.getTextContent();
-    const items = content.items.map((it) => ({ str: it.str.trim(), x: it.transform[4], y: it.transform[5] })).filter((it) => it.str);
+    const items = content.items
+      .map((it) => ({ str: it.str.trim(), x: it.transform[4], y: it.transform[5] }))
+      .filter((it) => it.str);
     // The second worksheet repeats every entry with component codes; stop there.
     if (items.some((it) => /^\d{4}\/[A-Z0-9]+$/.test(it.str))) break;
     const header = headerFor(items) ?? lastHeader;
@@ -78,17 +123,26 @@ async function parsePdf(path) {
     const lines = [];
     for (const it of items) {
       let row = lines.find((r) => Math.abs(r.y - it.y) <= 2.5);
-      if (!row) { row = { y: it.y, items: [] }; lines.push(row); }
+      if (!row) {
+        row = { y: it.y, items: [] };
+        lines.push(row);
+      }
       row.items.push(it);
     }
     for (const row of lines) {
       row.items.sort((a, b) => a.x - b.x);
-      const codeItem = row.items.find((it) => it.x < 180 && /^(\d{4}[A-Z]{0,3}|\d{3}A\d{2})$/.test(it.str));
+      const codeItem = row.items.find(
+        (it) => it.x < 180 && /^(\d{4}[A-Z]{0,3}|\d{3}A\d{2})$/.test(it.str),
+      );
       if (!codeItem) continue;
       const raw = codeItem.str;
       if (raw.includes("/")) continue;
       if (/^846[45]/.test(raw)) continue;
-      const title = row.items.filter((it) => it !== codeItem && it.x >= 100 && it.x < 310).map((it) => it.str).join(" ").trim();
+      const title = row.items
+        .filter((it) => it !== codeItem && it.x >= 100 && it.x < 310)
+        .map((it) => it.str)
+        .join(" ")
+        .trim();
       if (!title) continue;
       if (/\d{2,}/.test(title) && !/^HISTORY A\d{2}$/.test(title)) continue;
       const code = /^\d{3}A\d{2}$/.test(raw) && /^HISTORY/i.test(title) ? "8145" : raw;
@@ -97,7 +151,10 @@ async function parsePdf(path) {
       let max = null;
       const cells = Array(9).fill("");
       for (const num of numbers) {
-        if (num.x < header["9"] - 15) { max = Number(num.str); continue; }
+        if (num.x < header["9"] - 15) {
+          max = Number(num.str);
+          continue;
+        }
         let best = null;
         for (const d of Object.keys(header)) {
           const delta = Math.abs(header[d] - num.x);
@@ -129,7 +186,10 @@ async function parsePdf(path) {
 
 const out = [];
 for (const [series, path] of SERIES) {
-  if (!fs.existsSync(path)) { console.log(series + ": missing " + path); continue; }
+  if (!fs.existsSync(path)) {
+    console.log(series + ": missing " + path);
+    continue;
+  }
   const parsed = await parsePdf(path);
   const mapped = parsed.map((r) => {
     const base = r.code.replace(/[A-Z]+$/, "");
@@ -139,11 +199,40 @@ for (const [series, path] of SERIES) {
   });
   const old = existing.filter((r) => r[0] === "AQA" && r[5] === series);
   const same = mapped.filter((r) => old.some((o) => o[2] === r.code && o[3] === r.title));
-  console.log(series + ": parsed " + mapped.length + " rows, " + new Set(mapped.map((r) => r.subject)).size + " subjects; " + old.length + " existing, " + same.length + " matched");
+  console.log(
+    series +
+      ": parsed " +
+      mapped.length +
+      " rows, " +
+      new Set(mapped.map((r) => r.subject)).size +
+      " subjects; " +
+      old.length +
+      " existing, " +
+      same.length +
+      " matched",
+  );
   const fresh = mapped.filter((r) => !old.some((o) => o[2] === r.code && o[3] === r.title));
-  if (fresh.length) console.log("  new rows: " + fresh.length + " -> " + fresh.slice(0, 8).map((r) => r.code + " " + r.title + " " + r.max + " " + r.cells.join(",")).join(" | "));
+  if (fresh.length)
+    console.log(
+      "  new rows: " +
+        fresh.length +
+        " -> " +
+        fresh
+          .slice(0, 8)
+          .map((r) => r.code + " " + r.title + " " + r.max + " " + r.cells.join(","))
+          .join(" | "),
+    );
   const lost = old.filter((o) => !mapped.some((r) => r.code === o[2] && r.title === o[3]));
-  if (lost.length) console.log("  existing not in PDF: " + lost.length + " -> " + lost.slice(0, 5).map((o) => o[2] + " " + o[3]).join(" | "));
+  if (lost.length)
+    console.log(
+      "  existing not in PDF: " +
+        lost.length +
+        " -> " +
+        lost
+          .slice(0, 5)
+          .map((o) => o[2] + " " + o[3])
+          .join(" | "),
+    );
   const byKey = new Map();
   for (const r of mapped) {
     const k = r.code + "|" + r.title;
@@ -151,14 +240,39 @@ for (const [series, path] of SERIES) {
     byKey.get(k).add(r.max + ":" + r.cells.join(","));
   }
   const dupes = [...byKey].filter(([, v]) => v.size > 1);
-  if (dupes.length) console.log("  conflicting rows: " + dupes.length + " -> " + dupes.slice(0, 4).map(([k, v]) => k + " :: " + [...v].join(" / ")).join(" | "));
-  if (process.argv.includes("--dump")) fs.writeFileSync(".cache/aqa-" + series.slice(-4) + ".json", JSON.stringify(mapped));
+  if (dupes.length)
+    console.log(
+      "  conflicting rows: " +
+        dupes.length +
+        " -> " +
+        dupes
+          .slice(0, 4)
+          .map(([k, v]) => k + " :: " + [...v].join(" / "))
+          .join(" | "),
+    );
+  if (process.argv.includes("--dump"))
+    fs.writeFileSync(".cache/aqa-" + series.slice(-4) + ".json", JSON.stringify(mapped));
   out.push(...mapped);
 }
 
 if (WRITE) {
   const kept = existing.filter((r) => !(r[0] === "AQA" && SERIES.some(([s]) => s === r[5])));
-  const added = out.map((r) => toCsv(["AQA", r.subject, r.code, r.title, r.tier, r.series, String(r.max), ...r.cells, optionFromTitle(r.title, { board: "AQA", subject: r.subject })]));
-  fs.writeFileSync(csvPath, [toCsv(header), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n");
+  const added = out.map((r) =>
+    toCsv([
+      "AQA",
+      r.subject,
+      r.code,
+      r.title,
+      r.tier,
+      r.series,
+      String(r.max),
+      ...r.cells,
+      optionFromTitle(r.title, { board: "AQA", subject: r.subject }),
+    ]),
+  );
+  fs.writeFileSync(
+    csvPath,
+    [toCsv(header), ...kept.map((r) => toCsv(r)), ...added].join("\n") + "\n",
+  );
   console.log("written " + added.length + " AQA rows for " + SERIES.length + " series");
 }

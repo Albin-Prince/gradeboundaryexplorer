@@ -8,11 +8,34 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { SITE_URL } from "../site.config.js";
+import { SITE_URL, DATA_CHECKED } from "../site.config.js";
 
 const SITE = SITE_URL;
-const REVIEWED = "26 November 2026";
+const REVIEWED = DATA_CHECKED;
 const OG_IMAGE = SITE + "/og-default.png";
+
+/** Cloudflare Pages serves every non-root page with a trailing slash. */
+function withSlash(value) {
+  const raw = String(value ?? "/");
+  const match = raw.match(/^([^?#]*)(.*)$/);
+  const base = match?.[1] || "/";
+  const rest = match?.[2] || "";
+  const clean = base.replace(/\/+$/, "") || "/";
+  return clean === "/" ? "/" + rest : clean + "/" + rest;
+}
+
+function pageUrl(path) {
+  return SITE + withSlash(path);
+}
+
+/** Make every same-origin page link match the canonical trailing-slash URL. */
+function normaliseInternalLinks(html) {
+  return html.replace(/href="(\/[^"#?]*)(\?[^"#]*)?"/g, (full, rawPath, query = "") => {
+    if (rawPath === "/" || rawPath.endsWith("/")) return full;
+    if (/\.[a-z0-9]+$/i.test(rawPath)) return full;
+    return 'href="' + withSlash(rawPath + query) + '"';
+  });
+}
 
 const root = process.cwd();
 const GCSE = JSON.parse(fs.readFileSync(path.join(root, "src/data/gcse.json"), "utf8")).GCSE;
@@ -244,7 +267,7 @@ function breadcrumbs(items) {
       .map((item, index) => {
         const label = esc(item.label);
         const node = item.href
-          ? '<a href="' + esc(item.href) + '">' + label + "</a>"
+          ? '<a href="' + esc(withSlash(item.href)) + '">' + label + "</a>"
           : "<span>" + label + "</span>";
         return index === 0 ? node : '<span aria-hidden="true">/</span>' + node;
       })
@@ -354,19 +377,49 @@ function sourceNote(board, subject, latestYear) {
 
 function header() {
   return (
-    '<div class="static-strip"><span><strong>June ' + GCSE_LATEST_YEAR + ' boundaries are in.</strong> Check your subject →</span></div>' +
+    '<a class="static-skip" href="#main-content">Skip to content</a>' +
+    '<div class="static-strip"><span><strong>June ' +
+    GCSE_LATEST_YEAR +
+    ' GCSE boundaries are in.</strong> Check what you needed for each grade. <a href="/gcse/">Check yours →</a></span></div>' +
     '<header class="static-header"><div class="static-header-inner">' +
     '<a class="static-brand" href="/"><span class="static-mark">G</span>Grade Explorer</a>' +
     '<nav class="static-nav" aria-label="Main">' +
-    '<a href="/gcse">Grade boundaries</a><a href="/courses/a-level">A-Level</a><a href="/explorer">Compare</a><a href="/predictor">Grade calculator</a><a href="/courses">Past papers</a>' +
+    '<a href="/gcse/">Grade boundaries</a><a href="/explorer/?qual=A-Level">A-Level boundaries</a><a href="/courses/">Past papers</a><a href="/explorer/">Compare</a><a href="/predictor/">Grade calculator</a>' +
     "</nav></div></header>"
   );
 }
 
 function footer() {
   return (
-    '<footer class="static-footer"><div class="static-wrap"><span>Grade Explorer · independent GCSE grade-boundary reference.</span>' +
-    '<span><a href="/gcse">Boundaries</a> · <a href="/courses/a-level">A-Level</a> · <a href="/predictor">Calculator</a> · <a href="/courses">Past papers</a></span></div></footer>'
+    '<footer class="static-footer"><div class="static-wrap"><div class="static-footer-grid">' +
+    '<div class="static-footer-brand"><a class="static-brand" href="/"><span class="static-mark">G</span>Grade Explorer</a>' +
+    '<p class="static-muted">GCSE and A-Level grade boundaries from AQA, Edexcel and OCR, past papers, a mark-to-grade calculator and mock tracking. Built for students, free to use.</p>' +
+    '<p class="static-muted">Independent study tool. Not endorsed by any exam board.</p></div>' +
+    '<div class="static-footer-col"><h2>Study tools</h2><ul>' +
+    '<li><a href="/gcse/">GCSE grade boundaries</a></li>' +
+    '<li><a href="/explorer/?qual=A-Level">A-Level grade boundaries</a></li>' +
+    '<li><a href="/explorer/">Compare boundaries</a></li>' +
+    '<li><a href="/predictor/">Grade calculator</a></li>' +
+    '<li><a href="/courses/">Past papers &amp; notes</a></li>' +
+    '<li><a href="/courses/a-level/">A-Level past papers</a></li>' +
+    '<li><a href="/mocks/">My progress</a></li></ul></div>' +
+    '<div class="static-footer-col"><h2>Resources</h2><ul>' +
+    '<li><a href="/gcse/">All GCSE boundaries</a></li>' +
+    '<li><a href="/courses/gcse/">GCSE past papers</a></li>' +
+    '<li><a href="/courses/a-level/">A-Level past papers</a></li>' +
+    '<li><a href="/p/report-a-bug-feedback/">Report a bug or feedback</a></li>' +
+    '<li><a href="/p/terms-and-privacy/">Terms &amp; privacy</a></li></ul></div>' +
+    '<div class="static-footer-col"><h2>Dashboard</h2><ul>' +
+    '<li><a href="/mocks/">My progress</a></li>' +
+    '<li><a href="/auth/">Log in</a></li>' +
+    '<li><a href="/auth/?mode=signup">Sign up free</a></li>' +
+    '<li><a href="/profile/">Profile</a></li></ul></div>' +
+    "</div>" +
+    '<div class="static-footer-bottom"><span>© ' +
+    new Date().getFullYear() +
+    " Grade Explorer. Boundaries are facts, sourced from the boards.</span>" +
+    "<span>Data for reference only — always check the official board document.</span></div>" +
+    "</div></footer>"
   );
 }
 
@@ -381,7 +434,7 @@ function pageHtml(options) {
     : "";
   return (
     header() +
-    '<main><section class="static-hero"><div class="static-wrap">' +
+    '<main id="main-content"><section class="static-hero"><div class="static-wrap">' +
     crumbs +
     eyebrow +
     "<h1>" +
@@ -402,19 +455,19 @@ function toolsCard(title) {
     esc(title ?? "Use the interactive tools") +
     "</h2>" +
     '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p>' +
-    '<div class="static-actions"><a class="static-btn static-primary" href="/explorer">Compare boundaries</a>' +
-    '<a class="static-btn" href="/predictor">Calculate my grade</a></div>' +
-    '<ul class="static-list"><li><a href="/gcse">Browse every subject</a></li><li><a href="/courses">Past papers and notes</a></li></ul></aside>'
+    '<div class="static-actions"><a class="static-btn static-primary" href="/explorer/">Compare boundaries</a>' +
+    '<a class="static-btn" href="/predictor/">Calculate my grade</a></div>' +
+    '<ul class="static-list"><li><a href="/gcse/">Browse GCSE subjects</a></li><li><a href="/explorer/?qual=A-Level">Browse A-Level boundaries</a></li><li><a href="/courses/">Past papers and notes</a></li></ul></aside>'
   );
 }
 
-function boardCards() {
+function boardCards(base = "/gcse") {
   return (
     '<div class="static-cards">' +
     BOARDS.map(
       (board) =>
-        '<a class="static-card static-board" href="/gcse/' +
-        slugify(board) +
+        '<a class="static-card static-board" href="' +
+        withSlash(base + "/" + slugify(board)) +
         '">' +
         '<span class="static-board-mark">' +
         esc(board[0]) +
@@ -433,7 +486,7 @@ function boardCards() {
 }
 
 function subjectCard(board, subject, latest) {
-  const href = "/gcse/" + slugify(board) + "/" + slugify(subject);
+  const href = withSlash("/gcse/" + slugify(board) + "/" + slugify(subject));
   const papers = PAPER_COUNTS[board + "|" + subject] ?? 0;
   const detail = latest
     ? latest.latest + " · " + latest.tier
@@ -453,31 +506,35 @@ function subjectCard(board, subject, latest) {
 
 function homePage() {
   const subjectCount = BOARDS.reduce(
-    (total, board) => total + listedSubjects(board).length,
+    (total, board) => total + Object.keys(GCSE[board] ?? {}).length,
     0,
   );
   const latest = latestSeries("AQA", "Mathematics");
   return {
-    title: "Grade Explorer — GCSE grade boundaries and a mark-to-grade calculator",
+    title: "Grade Explorer — GCSE and A-Level grade boundaries and a mark-to-grade calculator",
     description:
-      "Check AQA, Edexcel and OCR GCSE grade boundaries for every published series, compare boards side by side and turn a mock mark into a grade.",
-    canonical: SITE + "/",
+      "Check AQA, Edexcel and OCR GCSE and A-Level grade boundaries for published series, compare boards side by side and turn a mock mark into a grade.",
+    canonical: pageUrl("/"),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Grade Explorer",
-      url: SITE,
+      url: pageUrl("/"),
       potentialAction: {
         "@type": "SearchAction",
-        target: SITE + "/gcse?q={search_term_string}",
+        target: SITE + "/gcse/?q={search_term_string}",
         "query-input": "required name=search_term_string",
       },
     },
     body: pageHtml({
-      eyebrow: "Official board data · " + GCSE_RANGE,
+      eyebrow: "Official board data · GCSE " + GCSE_RANGE + " · A-Level 2019–2026",
       h1: "Know the mark. Know the grade.",
-      lede: "Real grade boundaries from AQA, Edexcel and OCR, the grade a mock mark would have earned in every published series, and a straight answer on what to aim for next.",
-      badges: [BOARDS.length + " exam boards", subjectCount + " GCSE subjects", GCSE_RANGE + " series"],
+      lede: "Real grade boundaries from AQA, Edexcel and OCR for GCSE and A-Level published series, the grade a mock mark would have earned, and a straight answer on what to aim for next.",
+      badges: [
+        BOARDS.length + " exam boards",
+        subjectCount + " GCSE subject entries",
+        "GCSE + A-Level",
+      ],
       main:
         '<div class="static-grid"><section class="static-card"><p class="static-eyebrow">Popular subjects</p>' +
         '<h2>AQA GCSE Mathematics</h2><p class="static-muted">Higher tier · ' +
@@ -486,24 +543,27 @@ function homePage() {
         esc(latest?.maxMark ?? "") +
         "</p>" +
         latestTable(latest) +
-        '<div class="static-actions"><a class="static-btn static-primary" href="/gcse/aqa/mathematics">See every AQA Maths series</a></div>' +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/gcse/aqa/mathematics/">See every AQA Maths series</a></div>' +
         sourceNote("AQA", "Mathematics", latest?.latest) +
         "</section>" +
         '<aside class="static-card"><h2>More tools</h2>' +
-        '<ul class="static-list"><li><a href="/explorer">Compare boundaries</a></li>' +
-        '<li><a href="/predictor">Grade calculator</a></li>' +
-        '<li><a href="/courses">Past papers and notes</a></li>' +
-        '<li><a href="/courses/a-level">A-Level past papers</a></li></ul>' +
+        '<ul class="static-list"><li><a href="/explorer/">Compare boundaries</a></li>' +
+        '<li><a href="/predictor/">Grade calculator</a></li>' +
+        '<li><a href="/explorer/?qual=A-Level">A-Level grade boundaries</a></li>' +
+        '<li><a href="/courses/">Past papers and notes</a></li>' +
+        '<li><a href="/courses/a-level/">A-Level past papers</a></li></ul>' +
         '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p></aside>' +
         "</div>" +
-        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">Every subject each board publishes, with the boundaries for every series.</p>' +
+        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">AQA, Edexcel and OCR GCSE subject entries in our dataset, with the published series we hold. Combined Science has past papers in the library; its paired-grade boundaries are not included yet.</p>' +
         boardCards() +
         "</section>" +
+        '<section class="static-section"><h2>A-Level grade boundaries</h2><p class="static-muted">Compare AQA, Edexcel and OCR A-Level boundaries for June 2019 and 2022–2026, including published options and routes.</p>' +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/explorer/?qual=A-Level">Compare A-Level boundaries</a><a class="static-btn" href="/courses/a-level/">A-Level past papers</a></div></section>' +
         '<section class="static-section"><h2>Popular subjects</h2><ul class="static-links">' +
-        '<li><a href="/gcse/aqa/mathematics">AQA GCSE Mathematics</a></li>' +
-        '<li><a href="/gcse/aqa/english-language">AQA GCSE English Language</a></li>' +
-        '<li><a href="/gcse/aqa/biology">AQA GCSE Biology</a></li>' +
-        '<li><a href="/gcse/ocr/computer-science-j277">OCR GCSE Computer Science (J277)</a></li>' +
+        '<li><a href="/gcse/aqa/mathematics/">AQA GCSE Mathematics</a></li>' +
+        '<li><a href="/gcse/aqa/english-language/">AQA GCSE English Language</a></li>' +
+        '<li><a href="/gcse/aqa/biology/">AQA GCSE Biology</a></li>' +
+        '<li><a href="/gcse/ocr/computer-science-j277/">OCR GCSE Computer Science (J277)</a></li>' +
         "</ul></section>",
     }),
   };
@@ -514,8 +574,8 @@ function gcsePage() {
   return {
     title: "GCSE grade boundaries by board and subject | Grade Explorer",
     description:
-      "Browse GCSE grade boundaries for AQA, Edexcel and OCR — every subject, every published June series, taken from the boards’ official documents.",
-    canonical: SITE + "/gcse",
+      "Browse GCSE grade boundaries for AQA, Edexcel and OCR subject entries in our dataset, taken from the boards’ official documents.",
+    canonical: pageUrl("/gcse"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "GCSE", path: "/gcse" },
@@ -524,9 +584,20 @@ function gcsePage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "GCSE" }],
       eyebrow: "GCSE",
       h1: "GCSE grade boundaries",
-      lede: "Every published June series from " + GCSE_FIRST_YEAR + " to " + GCSE_LATEST_YEAR + ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects.",
-      badges: [BOARDS.length + " exam boards", totalSubjects + " subjects", GCSE_RANGE + " series"],
-      main: boardCards(),
+      lede:
+        "Published June series from " +
+        GCSE_FIRST_YEAR +
+        " to " +
+        GCSE_LATEST_YEAR +
+        ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects. Combined Science has past papers; its paired-grade boundaries are not included yet.",
+      badges: [
+        BOARDS.length + " exam boards",
+        totalSubjects + " subject entries",
+        GCSE_RANGE + " series",
+      ],
+      main:
+        '<p class="static-note">GCSE Combined Science has past papers in the library. Its paired-grade boundaries (9-9 to 1-1) need a different table and are not included yet.</p>' +
+        boardCards(),
     }),
   };
 }
@@ -537,13 +608,13 @@ function boardPage(board) {
     .map((subject) => subjectCard(board, subject, latestSeries(board, subject)))
     .join("");
   return {
-    title: board + " GCSE grade boundaries — every subject | Grade Explorer",
+    title: board + " GCSE grade boundaries — subject list | Grade Explorer",
     description:
       board +
       " GCSE grade boundaries for " +
       subjects.length +
-      " subjects, every published series, plus a mark-to-grade calculator for each.",
-    canonical: SITE + "/gcse/" + slugify(board),
+      " subject entries in our dataset, with published series and a mark-to-grade calculator for each.",
+    canonical: pageUrl("/gcse/" + slugify(board)),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "GCSE", path: "/gcse" },
@@ -559,9 +630,9 @@ function boardPage(board) {
       h1: board + " GCSE grade boundaries",
       lede:
         subjects.length +
-        " subjects · boundaries for every series " +
+        " subject entries · boundaries for the series " +
         board +
-        " published. Pick a subject to see the marks and the grade calculator.",
+        " has published in our dataset. Pick a subject to see the marks and the grade calculator.",
       badges: ["Official board data", "Checked " + REVIEWED],
       main:
         '<div class="static-card"><h2>All ' +
@@ -641,8 +712,8 @@ function subjectPage(board, subject) {
       board +
       " GCSE " +
       name +
-      " grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.",
-    canonical: SITE + path,
+      " grade boundaries for published series, plus a free mark-to-grade calculator. Check what mark you need for each grade.",
+    canonical: pageUrl(path),
     jsonLd: [
       breadcrumbJson([
         { name: "Home", path: "/" },
@@ -688,13 +759,13 @@ function subjectPage(board, subject) {
         "</p>" +
         latestTable(latest) +
         '<div class="static-actions"><a class="static-btn static-primary" href="' +
-        esc(path + "/calculator") +
-        '">Open the calculator</a><a class="static-btn" href="/explorer">Compare boundaries</a></div>' +
+        esc(withSlash(path + "/calculator")) +
+        '">Open the calculator</a><a class="static-btn" href="/explorer/">Compare boundaries</a></div>' +
         sourceNote(board, subject, latest.latest) +
         "</section>" +
         toolsCard() +
         "</div>" +
-        '<section class="static-card static-section"><h2>Boundaries by year</h2><p class="static-muted">The lowest mark that earned each grade in every published series. A dash means the grade was not awarded on that tier.</p>' +
+        '<section class="static-card static-section"><h2>Boundaries by year</h2><p class="static-muted">The lowest mark that earned each grade in each published series we hold. A dash means the grade was not awarded on that tier.</p>' +
         seriesTable(latest.data, latest.dataTier, board) +
         "</section>" +
         (isScienceSubject(subject) ? scienceTierSummary(subject, latest.data) : "") +
@@ -715,11 +786,7 @@ function paperOnlySubjectPage(board, subject) {
   const name = subjectLabel(board, subject);
   const docLink = (url, label) =>
     url
-      ? '<a href="' +
-        esc(url) +
-        '" target="_blank" rel="noopener noreferrer">' +
-        label +
-        "</a>"
+      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>"
       : "—";
   let documents = 0;
   const paperRow = (paper) => {
@@ -780,7 +847,7 @@ function paperOnlySubjectPage(board, subject) {
       " question papers, mark schemes and examiner reports grouped by series. " +
       name +
       " is a double award with paired grades (9-9 to 1-1), so its boundary tables are not shown yet.",
-    canonical: SITE + path,
+    canonical: pageUrl(path),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "GCSE", path: "/gcse" },
@@ -814,7 +881,8 @@ function paperOnlySubjectPage(board, subject) {
         esc(name) +
         " is a double award. " +
         esc(board) +
-        " publishes its grade boundaries as paired grades (9-9 to 1-1), and paired-grade boundary tables are not in Grade Explorer yet, so this page lists the past papers instead of a boundary table or calculator. The official boundaries are on <a href=\"" +
+        " publishes its grade boundaries as paired grades (9-9 to 1-1), and paired-grade boundary tables are not in Grade Explorer yet, so this page lists the past papers instead of a boundary table or calculator. The official boundaries are on <a href=" +
+        '"' +
         esc(SOURCES[board] ?? SOURCES.AQA) +
         '" target="_blank" rel="noopener noreferrer">' +
         esc(board) +
@@ -841,8 +909,8 @@ function calculatorPage(board, subject) {
       board +
       " GCSE " +
       name +
-      " mock mark into a grade using real boundaries from every published series. Free, no account needed.",
-    canonical: SITE + path,
+      " mock mark into a grade using real boundaries from published series. Free, no account needed.",
+    canonical: pageUrl(path),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "GCSE", path: "/gcse" },
@@ -861,9 +929,9 @@ function calculatorPage(board, subject) {
       eyebrow: "Mark to grade",
       h1: board + " GCSE " + name + " grade calculator",
       lede:
-        "Put your raw mock mark in and see the grade it would have earned in every published " +
+        "Put your raw mock mark in and see the grade it would have earned in each published " +
         board +
-        " series. Boundaries move each year, so the same mark can be two grades apart.",
+        " series we hold. Boundaries move each year, so the same mark can be two grades apart.",
       badges: [latest.tier + " tier", "No account needed"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>Latest published boundaries</h2>' +
@@ -877,8 +945,8 @@ function calculatorPage(board, subject) {
         " in " +
         latest.latest +
         ".</p>" +
-        '<div class="static-actions"><a class="static-btn static-primary" href="/predictor">Open the interactive calculator</a><a class="static-btn" href="' +
-        esc("/gcse/" + slugify(board) + "/" + slugify(subject)) +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/predictor/">Open the interactive calculator</a><a class="static-btn" href="' +
+        esc(withSlash("/gcse/" + slugify(board) + "/" + slugify(subject))) +
         '">See every series</a></div>' +
         sourceNote(board, subject, latest.latest) +
         "</section>" +
@@ -896,10 +964,10 @@ function explorerPage() {
     { board: "OCR", latest: ocr },
   ].filter((row) => row.latest);
   return {
-    title: "Compare GCSE grade boundaries — Grade Explorer",
+    title: "Compare GCSE and A-Level grade boundaries — Grade Explorer",
     description:
-      "Compare verified AQA, Edexcel and OCR GCSE grade boundaries side by side, for every subject, tier and published series.",
-    canonical: SITE + "/explorer",
+      "Compare verified AQA, Edexcel and OCR GCSE and A-Level grade boundaries side by side for the subjects, tiers, routes and published series in our dataset.",
+    canonical: pageUrl("/explorer"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Compare boundaries", path: "/explorer" },
@@ -908,8 +976,8 @@ function explorerPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Compare boundaries" }],
       eyebrow: "Compare",
       h1: "Compare grade boundaries",
-      lede: "AQA, Edexcel and OCR — every subject, every tier and every published June series, side by side.",
-      badges: ["3 exam boards", GCSE_RANGE + " series"],
+      lede: "AQA, Edexcel and OCR — subjects, tiers, published routes and published June series in our dataset, side by side.",
+      badges: ["3 exam boards", "GCSE + A-Level"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>Example: GCSE Mathematics</h2><p class="static-muted">The same qualification can need a different mark from one board to the next. Pick any subject in the interactive explorer for the full table.</p>' +
         '<div class="static-scroll"><table class="static-table"><thead><tr><th>Board</th><th>Series</th>' +
@@ -934,7 +1002,7 @@ function explorerPage() {
               "</tr>",
           )
           .join("") +
-        '</tbody></table></div><div class="static-actions"><a class="static-btn static-primary" href="/explorer">Open the interactive compare tool</a><a class="static-btn" href="/gcse">Browse every subject</a></div></section>' +
+        '</tbody></table></div><div class="static-actions"><a class="static-btn static-primary" href="/explorer/">Open the interactive compare tool</a><a class="static-btn" href="/gcse/">Browse GCSE subjects</a></div></section>' +
         toolsCard("Need a single subject?") +
         "</div>",
     }),
@@ -953,8 +1021,10 @@ function predictorPage() {
   return {
     title: "Grade calculator — Grade Explorer",
     description:
-      "Enter your raw mock mark and see what grade it would have achieved in every published AQA, Edexcel and OCR series, plus a " + PREDICTION_YEAR + " projection.",
-    canonical: SITE + "/predictor",
+      "Enter your raw mock mark and see what grade it would have achieved in published AQA, Edexcel and OCR GCSE and A-Level series, plus a " +
+      PREDICTION_YEAR +
+      " projection.",
+    canonical: pageUrl("/predictor"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Grade calculator", path: "/predictor" },
@@ -963,7 +1033,7 @@ function predictorPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Grade calculator" }],
       eyebrow: "Mark to grade",
       h1: "Grade calculator",
-      lede: "Put your raw mock mark in and see the grade it would have earned in every published series. Boundaries move each year, so the same mark can be two grades apart.",
+      lede: "Put your raw mock mark in and see the grade it would have earned in each published series we hold. Boundaries move each year, so the same mark can be two grades apart.",
       badges: ["AQA · Edexcel · OCR", "No account needed"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>Worked example</h2><p class="static-muted">AQA GCSE Mathematics · ' +
@@ -978,7 +1048,7 @@ function predictorPage() {
         '</strong><span>would have been grade</span><strong class="static-grade">' +
         esc(grade) +
         "</strong></div>" +
-        '<p class="static-muted">The interactive calculator checks every published series and shows the trend, not just the latest year.</p><div class="static-actions"><a class="static-btn static-primary" href="/predictor">Open the interactive calculator</a><a class="static-btn" href="/explorer">Compare boundaries</a></div></section>' +
+        '<p class="static-muted">The interactive calculator checks each published series we hold and shows the trend, not just the latest year.</p><div class="static-actions"><a class="static-btn static-primary" href="/predictor/">Open the interactive calculator</a><a class="static-btn" href="/explorer/">Compare boundaries</a></div></section>' +
         toolsCard("Check a subject") +
         "</div>" +
         '<section class="static-card static-section"><h2>Same mark, different year</h2><div class="static-scroll"><table class="static-table"><thead><tr><th>Series</th><th>Grade</th></tr></thead><tbody>' +
@@ -1009,7 +1079,7 @@ function coursesPage() {
     title: "Past papers and revision notes — GCSE and A-Level | Grade Explorer",
     description:
       "Official GCSE and A-Level past papers, mark schemes and examiner reports across AQA, Edexcel and OCR, plus grade boundaries, mark converters and revision notes.",
-    canonical: SITE + "/courses",
+    canonical: pageUrl("/courses"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1021,8 +1091,8 @@ function coursesPage() {
       lede: "GCSE and A-Level subjects across AQA, Edexcel and OCR, with official past papers, mark schemes and grade boundaries.",
       badges: ["GCSE", "A-Level", "Official paper links"],
       main:
-        '<div class="static-cards"><a class="static-card static-board" href="/courses/gcse"><span class="static-board-mark">G</span><strong>GCSE</strong><span class="static-muted">AQA, Edexcel and OCR · boundaries, papers and the mark converter</span><span class="static-link">Browse GCSE subjects →</span></a>' +
-        '<a class="static-card static-board" href="/courses/a-level"><span class="static-board-mark">A</span><strong>A-Level</strong><span class="static-muted">' +
+        '<div class="static-cards"><a class="static-card static-board" href="/courses/gcse/"><span class="static-board-mark">G</span><strong>GCSE</strong><span class="static-muted">AQA, Edexcel and OCR · boundaries, papers and the mark converter</span><span class="static-link">Browse GCSE subjects →</span></a>' +
+        '<a class="static-card static-board" href="/courses/a-level/"><span class="static-board-mark">A</span><strong>A-Level</strong><span class="static-muted">' +
         subjects +
         " subjects · " +
         documents.toLocaleString("en-GB") +
@@ -1035,8 +1105,8 @@ function coursesGcsePage() {
   return {
     title: "GCSE past papers and revision notes | Grade Explorer",
     description:
-      "Every GCSE subject across AQA, Edexcel and OCR in one place: grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.",
-    canonical: SITE + "/courses/gcse",
+      "GCSE subjects in our dataset across AQA, Edexcel and OCR: grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.",
+    canonical: pageUrl("/courses/gcse"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1050,9 +1120,9 @@ function coursesGcsePage() {
       ],
       eyebrow: "Past papers",
       h1: "GCSE past papers",
-      lede: "Pick a board, then your subject. Every subject has boundaries and a mark converter; official papers and mark schemes are linked where we hold them.",
+      lede: "Pick a board, then your subject. Most subjects list boundaries and a mark converter; official papers and mark schemes are linked where we hold them. Combined Science lists its past papers while paired-grade boundaries are not shown yet.",
       badges: ["3 exam boards", "Official papers where published"],
-      main: boardCards(),
+      main: boardCards("/courses/gcse"),
     }),
   };
 }
@@ -1071,10 +1141,8 @@ function coursesBoardPage(board) {
           ? count + " papers · paired-grade boundaries not shown yet"
           : "No published papers yet";
       return (
-        '<li><a href="/gcse/' +
-        slugify(board) +
-        "/" +
-        slugify(subject) +
+        '<li><a href="' +
+        withSlash("/gcse/" + slugify(board) + "/" + slugify(subject)) +
         '"><strong>' +
         esc(subjectLabel(board, subject)) +
         "</strong><span>" +
@@ -1086,12 +1154,11 @@ function coursesBoardPage(board) {
   return {
     title: board + " GCSE past papers — boundaries, mark schemes and notes | Grade Explorer",
     description:
-      "All " +
       subjects.length +
       " " +
       board +
-      " GCSE subjects with grade boundaries and a mark-to-grade converter, plus official past papers, mark schemes and examiner reports where published publicly.",
-    canonical: SITE + "/courses/gcse/" + slugify(board),
+      " GCSE subject entries with grade boundaries and a mark-to-grade converter, plus official past papers, mark schemes and examiner reports where published publicly.",
+    canonical: pageUrl("/courses/gcse/" + slugify(board)),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1109,7 +1176,7 @@ function coursesBoardPage(board) {
       h1: board + " GCSE past papers",
       lede:
         subjects.length +
-        " subjects — grade boundaries and mark converter for every subject, plus official past papers, mark schemes and examiner reports where the board publishes them publicly.",
+        " subject entries — grade boundaries and a mark converter for most, plus official past papers, mark schemes and examiner reports where the board publishes them publicly.",
       badges: [subjects.length + " subjects", "Official papers where published"],
       main:
         '<div class="static-card"><h2>All ' +
@@ -1222,7 +1289,7 @@ function aLevelPage() {
       "A-Level past papers — question papers, mark schemes and examiner reports | Grade Explorer",
     description:
       "Official A-Level past papers for AQA, Edexcel and OCR: question papers, mark schemes and examiner reports grouped by subject and exam series.",
-    canonical: SITE + "/courses/a-level",
+    canonical: pageUrl("/courses/a-level"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1292,12 +1359,13 @@ function aLevelBoardPage(board) {
   return {
     title: board.name + " A-Level past papers — question papers and mark schemes | Grade Explorer",
     description:
-      "Every " +
       board.name +
-      " A-Level subject with official question papers, mark schemes and examiner reports, grouped by exam series and linked to " +
+      " A-Level past papers in our library: official question papers, mark schemes and examiner reports for " +
+      subjects.length +
+      " subjects, grouped by exam series and linked to " +
       board.name +
       " PDFs.",
-    canonical: SITE + "/courses/a-level/" + slugify(board.name),
+    canonical: pageUrl("/courses/a-level/" + slugify(board.name)),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1366,8 +1434,8 @@ function aLevelSubjectPage(board, subject) {
       subject.name +
       " past papers: question papers, mark schemes and examiner reports for " +
       subject.series +
-      " series, with direct PDF links.",
-    canonical: SITE + page,
+      " series in our paper library, with direct PDF links.",
+    canonical: pageUrl(page),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "Past papers", path: "/courses" },
@@ -1386,9 +1454,10 @@ function aLevelSubjectPage(board, subject) {
       eyebrow: "A-Level · " + board.name + " · " + subject.name,
       h1: subject.name + " A-Level past papers",
       lede:
-        "Every published " +
+        subject.series +
+        " published " +
         board.name +
-        " series for " +
+        " series in our paper library for " +
         subject.name +
         ", with the question paper, mark scheme and examiner report linked separately. Files open on " +
         board.name +
@@ -1427,7 +1496,7 @@ function mocksPage() {
     title: "My progress — mocks, papers and tests | Grade Explorer",
     description:
       "See how progress tracking works before you sign in: log full mocks, individual papers and tests, then compare percentages and grades across the year.",
-    canonical: SITE + "/mocks",
+    canonical: pageUrl("/mocks"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
       { name: "My progress", path: "/mocks" },
@@ -1439,7 +1508,9 @@ function mocksPage() {
       lede: "Track full mocks, single papers and class tests by subject. See the grade your latest mock would have earned, then check what you need next.",
       badges: ["Sample data", "Free account to save"],
       main:
-        '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · ' + GCSE_LATEST_YEAR + ' series · out of ' +
+        '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · ' +
+        GCSE_LATEST_YEAR +
+        " series · out of " +
         esc(latest?.maxMark ?? 240) +
         "</p>" +
         '<div class="static-scroll"><table class="static-table"><thead><tr><th>Mock</th><th>Mark</th><th>Grade</th></tr></thead><tbody>' +
@@ -1457,7 +1528,7 @@ function mocksPage() {
               "</span></td></tr>",
           )
           .join("") +
-        '</tbody></table></div><p class="static-muted">The live tracker keeps every subject you pin, stores each result, and charts the trend across the year.</p><div class="static-actions"><a class="static-btn static-primary" href="/auth">Sign in to save your progress</a><a class="static-btn" href="/predictor">Calculate a grade first</a></div></section>' +
+        '</tbody></table></div><p class="static-muted">The live tracker keeps the subjects you pin, stores each result, and charts the trend across the year.</p><div class="static-actions"><a class="static-btn static-primary" href="/auth/">Sign in to save your progress</a><a class="static-btn" href="/predictor/">Calculate a grade first</a></div></section>' +
         toolsCard("Try it without an account") +
         "</div>",
     }),
@@ -1472,7 +1543,7 @@ function breadcrumbJson(items) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: SITE + item.path,
+      item: pageUrl(item.path),
     })),
   };
 }
@@ -1522,7 +1593,7 @@ function pageFor(pathname) {
     return {
       title: "Revision notes — Grade Explorer",
       description: "Revision notes and paper sets in the Grade Explorer library.",
-      canonical: SITE + path,
+      canonical: pageUrl(path),
       jsonLd: breadcrumbJson([
         { name: "Home", path: "/" },
         { name: "Past papers", path: "/courses" },
@@ -1536,7 +1607,7 @@ function pageFor(pathname) {
         ],
         h1: "Revision notes",
         lede: "Notes and paper sets stored in the Grade Explorer revision library.",
-        main: '<div class="static-card"><p class="static-muted">This page is part of the revision library. Browse GCSE subjects for boundaries, the mark converter and official papers.</p><div class="static-actions"><a class="static-btn static-primary" href="/courses/gcse">Browse GCSE</a></div></div>',
+        main: '<div class="static-card"><p class="static-muted">This page is part of the revision library. Browse GCSE subjects for boundaries, the mark converter and official papers.</p><div class="static-actions"><a class="static-btn static-primary" href="/courses/gcse/">Browse GCSE</a></div></div>',
       }),
     };
   }
@@ -1544,59 +1615,94 @@ function pageFor(pathname) {
 }
 
 export const STATIC_CSS = [
-  ":root{--navy:#0b1437;--blue:#265bf6;--lime:#c9f24d;--ink:#0a0a0a;--muted:#5b6472;--line:#e5e8ef;--soft:#f5f8ff}",
+  ":root{--navy:#0f172a;--blue:#1e40af;--sky:#7dd3fc;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc}",
   "*{box-sizing:border-box}html{scroll-behavior:smooth}",
-  "body{margin:0;background:#fff;color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}",
-  ".static-strip{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:12.5px}.static-strip strong{color:var(--lime)}",
+  "body{margin:0;background:#f8fafc;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}",
+  ".static-skip{position:absolute;left:-9999px;top:0;z-index:100;background:#0f172a;color:#fff;padding:10px 14px;border-radius:0 0 6px 0;font-weight:600;text-decoration:none}.static-skip:focus{left:0}",
+  ".static-strip{background:var(--navy);color:#cbd5e1;text-align:center;padding:7px 16px;font-size:12px}.static-strip strong{color:#fff}.static-strip a{color:var(--sky);font-weight:600;text-decoration:none}.static-strip a:hover{text-decoration:underline}",
   ".static-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}",
-  ".static-header-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:72px;display:flex;align-items:center;gap:24px}",
-  ".static-brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.035em;text-decoration:none;font-size:18px}",
-  ".static-mark,.static-board-mark{display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:12px;font-weight:800}",
-  ".static-mark{width:36px;height:36px;font-size:18px}.static-nav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}",
-  ".static-nav a{padding:9px 12px;border-radius:999px;text-decoration:none;color:#323232;font-size:14.5px;font-weight:500}",
-  ".static-nav a:hover{background:#f5f5f5;color:#0a0a0a}.static-hero{background:linear-gradient(180deg,#f5f8ff 0%,#fff 100%);border-bottom:1px solid #eef1f7}",
-  ".static-wrap{max-width:1120px;margin:0 auto;padding:0 20px}.static-hero .static-wrap{padding-top:42px;padding-bottom:42px}",
+  ".static-header-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:24px}",
+  ".static-brand{display:flex;align-items:center;gap:10px;font-family:'Newsreader',Georgia,serif;font-weight:600;letter-spacing:-.02em;text-decoration:none;font-size:19px}",
+  ".static-mark,.static-board-mark{display:grid;place-items:center;background:var(--navy);color:#fff;border-radius:6px;font-weight:700}",
+  ".static-mark{width:32px;height:32px;font-size:16px}.static-nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}",
+  ".static-nav a{padding:7px 10px;border-radius:6px;text-decoration:none;color:#334155;font-size:14px;font-weight:500}",
+  ".static-nav a:hover{background:#f1f5f9;color:#0f172a}.static-hero{background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);border-bottom:1px solid var(--line)}",
+  ".static-wrap{max-width:1120px;margin:0 auto;padding:0 20px}.static-hero .static-wrap{padding-top:38px;padding-bottom:38px}",
   ".static-crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:12px}",
   ".static-crumbs a{text-decoration:none}.static-crumbs a:hover{color:var(--blue)}",
-  ".static-eyebrow{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:18px 0 0}",
-  "h1{font-size:clamp(30px,5vw,44px);line-height:1.07;letter-spacing:-.045em;margin:12px 0 0;max-width:900px}",
-  ".static-lede{max-width:740px;color:#4b5563;font-size:16px;line-height:1.7;margin:16px 0 0}",
-  ".static-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}",
-  ".static-badge{display:inline-flex;align-items:center;border:1px solid #dbe3f2;background:#fff;color:#334155;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:650}",
-  ".static-main{max-width:1120px;margin:0 auto;padding:36px 20px 64px;width:100%}",
+  ".static-eyebrow{color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;display:inline-block;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 0}",
+  "h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(30px,4.5vw,42px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:12px 0 0;max-width:900px}",
+  ".static-lede{max-width:740px;color:#475569;font-size:15.5px;line-height:1.65;margin:14px 0 0}",
+  ".static-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}",
+  ".static-badge{display:inline-flex;align-items:center;border:1px solid var(--line);background:#fff;color:#334155;border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500}",
+  ".static-main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;width:100%}",
   ".static-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}",
-  ".static-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:22px;box-shadow:0 1px 0 rgba(16,24,40,.02)}",
-  ".static-card h2{font-size:20px;letter-spacing:-.025em;margin:0 0 6px}",
-  ".static-muted{color:var(--muted);font-size:13px;line-height:1.65;margin:8px 0 0}",
-  ".static-section{margin-top:30px}.static-section h2{font-size:23px;letter-spacing:-.03em;margin:0 0 4px}",
-  ".static-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}",
-  ".static-table th,.static-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}",
-  ".static-table th{background:#f8fafc;color:var(--muted);font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:750}",
-  ".static-table td.static-num{font-variant-numeric:tabular-nums;font-weight:650}.static-scroll{overflow-x:auto;margin-top:4px}",
+  ".static-card{border:1px solid var(--line);border-radius:8px;background:#fff;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}",
+  ".static-card h2{font-family:'Newsreader',Georgia,serif;font-size:20px;letter-spacing:-.02em;margin:0 0 6px}",
+  ".static-muted{color:var(--muted);font-size:13px;line-height:1.6;margin:8px 0 0}",
+  ".static-section{margin-top:28px}.static-section h2{font-family:'Newsreader',Georgia,serif;font-size:22px;letter-spacing:-.02em;margin:0 0 4px}",
+  ".static-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}",
+  ".static-table th,.static-table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}",
+  ".static-table th{background:#f1f5f9;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}",
+  ".static-table td.static-num{font-variant-numeric:tabular-nums;font-weight:600}.static-scroll{overflow-x:auto;margin-top:4px}",
   ".static-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}",
-  ".static-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;text-decoration:none;background:#fff}",
+  ".static-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:6px;padding:9px 14px;font-size:13.5px;font-weight:600;text-decoration:none;background:#fff;color:#0f172a}",
   ".static-btn.static-primary{background:var(--blue);border-color:var(--blue);color:#fff}",
   ".static-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px;font-size:13.5px}",
   ".static-list a,.static-links a{text-decoration:none;color:var(--blue);font-weight:600}",
   ".static-source{border-top:1px solid var(--line);margin:18px 0 0;padding-top:12px;color:var(--muted);font-size:12px;line-height:1.6}.static-source a{color:var(--blue)}",
   ".static-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}",
-  ".static-board{display:flex;flex-direction:column;gap:5px;text-decoration:none}.static-board-mark{width:40px;height:40px;font-size:16px;margin-bottom:8px}",
-  ".static-board strong{font-size:18px}.static-link{color:var(--blue);font-size:13.5px;font-weight:750;margin-top:10px}",
+  ".static-board{display:flex;flex-direction:column;gap:5px;text-decoration:none}.static-board-mark{width:38px;height:38px;font-size:15px;margin-bottom:8px}",
+  ".static-board strong{font-size:18px}.static-link{color:var(--blue);font-size:13.5px;font-weight:600;margin-top:10px}",
   ".static-subjects{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
-  ".static-subjects a{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-decoration:none;font-size:13.5px}",
-  ".static-subjects a:hover{border-color:#cbd8f5;background:#f8faff}.static-subjects span{color:var(--muted);font-size:11.5px;white-space:nowrap}",
-  ".static-links{columns:2;margin:14px 0 0;padding-left:18px;line-height:2}.static-note{border:1px solid #fde68a;background:#fffbeb;color:#854d0e;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin-bottom:18px}",
-  ".static-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:18px;border-radius:14px;background:var(--soft)}",
-  ".static-result strong{font-size:26px;letter-spacing:-.03em}.static-result span{color:var(--muted);font-size:13px}",
-  ".static-result .static-grade{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--blue);color:#fff;font-size:24px}",
-  ".static-grade-pill{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-weight:800}",
-  "details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:700;font-size:14px}",
-  ".static-footer{border-top:1px solid var(--line);background:#fbfcff;color:var(--muted);font-size:12px}",
-  ".static-footer .static-wrap{padding:22px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.static-footer a{color:var(--blue);text-decoration:none}",
-  "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-nav{display:none}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}}",
+  ".static-subjects a{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:11px 13px;text-decoration:none;font-size:13.5px;background:#fff}",
+  ".static-subjects a:hover{border-color:#94a3b8;background:#f8fafc}.static-subjects span{color:var(--muted);font-size:11.5px;white-space:nowrap}",
+  ".static-links{columns:2;margin:14px 0 0;padding-left:18px;line-height:2}.static-note{border:1px solid #fde68a;background:#fffbeb;color:#854d0e;border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.6;margin-bottom:18px}",
+  ".static-result{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:16px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}",
+  ".static-result strong{font-size:24px;letter-spacing:-.02em}.static-result span{color:var(--muted);font-size:13px}",
+  ".static-result .static-grade{display:grid;place-items:center;width:48px;height:48px;border-radius:6px;background:var(--blue);color:#fff;font-size:22px}",
+  ".static-grade-pill{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:6px;background:var(--blue);color:#fff;font-weight:700}",
+  "details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;font-size:14px}",
+  ".static-footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}",
+  ".static-footer .static-wrap{padding:0 20px}.static-footer a{color:var(--blue);text-decoration:none}.static-footer a:hover{text-decoration:underline}",
+  ".static-footer-grid{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:28px;padding:36px 0 26px}.static-footer-brand .static-brand{color:var(--ink)}",
+  ".static-footer-col h2{font-size:13px;letter-spacing:-.01em;margin:0;color:var(--ink)}",
+  ".static-footer-col ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}",
+  ".static-footer-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}",
+  ".static-not-found{min-height:46vh;display:flex;flex-direction:column;justify-content:center;max-width:760px}",
+  "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-nav{display:none}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}.static-footer-grid{grid-template-columns:1fr 1fr;gap:22px}}",
   "@media(max-width:639px){.static-cards{grid-template-columns:1fr}}",
-  "@media(max-width:520px){h1{font-size:30px}.static-header-inner{gap:12px}.static-card{padding:18px}.static-table th,.static-table td{padding:9px 8px;font-size:12.5px}}",
+  "@media(max-width:520px){h1{font-size:30px}.static-header-inner{gap:12px}.static-card{padding:18px}.static-table th,.static-table td{padding:9px 8px;font-size:12.5px}.static-footer-grid{grid-template-columns:1fr}}",
 ].join("");
+
+/** Static 404 document used by Cloudflare Pages for missing assets. */
+export function notFoundPageHtml() {
+  const body =
+    header() +
+    '<main id="main-content" class="static-main static-not-found">' +
+    '<p class="static-eyebrow">404</p>' +
+    "<h1>Page not found</h1>" +
+    '<p class="static-lede">The page you are looking for does not exist or has been moved. Try one of the links below.</p>' +
+    '<div class="static-actions"><a class="static-btn static-primary" href="/">Go home</a>' +
+    '<a class="static-btn" href="/gcse/">GCSE boundaries</a>' +
+    '<a class="static-btn" href="/explorer/?qual=A-Level">A-Level boundaries</a>' +
+    '<a class="static-btn" href="/courses/">Past papers</a></div>' +
+    "</main>" +
+    footer();
+  return normaliseInternalLinks(
+    '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1" />\n' +
+      '<meta name="robots" content="noindex" />\n' +
+      "<title>Page not found — Grade Explorer</title>\n" +
+      '<meta name="description" content="The page you are looking for does not exist or has been moved." />\n' +
+      '<link rel="icon" href="/favicon.svg" type="image/svg+xml" />\n' +
+      "<style>" +
+      STATIC_CSS +
+      "</style>\n  </head>\n  <body>\n    " +
+      body +
+      "\n  </body>\n</html>\n",
+  );
+}
 
 export function buildStaticHtml(shell, pathname) {
   const page = pageFor(pathname);
@@ -1636,7 +1742,7 @@ export function buildStaticHtml(shell, pathname) {
     throw new Error("could not find #root in the shell for " + pathname);
   }
   html = html.replace('<div id="root"></div>', '<div id="root">' + page.body + "</div>");
-  return { html, page };
+  return { html: normaliseInternalLinks(html), page };
 }
 
 export { REVIEWED };

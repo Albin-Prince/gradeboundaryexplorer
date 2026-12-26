@@ -49,7 +49,9 @@ function linesOf(items) {
 const doc = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(PDF)) }).promise;
 const rows = [];
 for (let p = 1; p <= doc.numPages; p += 1) {
-  const lines = linesOf((await (await doc.getPage(p)).getTextContent({ disableCombineTextItems: true })).items);
+  const lines = linesOf(
+    (await (await doc.getPage(p)).getTextContent({ disableCombineTextItems: true })).items,
+  );
   const start = lines.findIndex((line) => /^GCSE Art and Design$/.test(line));
   if (start < 0) continue;
   let max = null;
@@ -84,13 +86,14 @@ const kept = lines.filter((line) => {
   const cells = line.split(",");
   return !(cells[0] === "OCR" && codes.has(cells[2]) && cells[5] === SERIES);
 });
-const added = rows.map(
-  (r) => ["OCR", "Art", r.code, "ART AND DESIGN", "none", SERIES, r.max, ...r.grades, ""].join(","),
+const added = rows.map((r) =>
+  ["OCR", "Art", r.code, "ART AND DESIGN", "none", SERIES, r.max, ...r.grades, ""].join(","),
 );
 const out = header + [...kept, ...added].join("\n") + "\n";
 
 console.log(SERIES + " Art rows: " + rows.length + " (max " + rows[0].max + ")");
-for (const r of rows) console.log("  " + r.code + " " + r.title + " -> " + [r.max, ...r.grades].join(" "));
+for (const r of rows)
+  console.log("  " + r.code + " " + r.title + " -> " + [r.max, ...r.grades].join(" "));
 console.log("replaced " + (lines.length - kept.length) + ", added " + added.length);
 if (WRITE) {
   fs.writeFileSync(csvPath, out);

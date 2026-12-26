@@ -5,6 +5,7 @@ import Link from "@tiptap/extension-link";
 import { DOMParser as ProseMirrorDOMParser } from "@tiptap/pm/model";
 import { useEffect, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { compressImageFile } from "@/lib/image-compress";
 import { toast } from "sonner";
 
 // Converts plain-text/markdown-ish pasted content into HTML so headings,
@@ -12,10 +13,7 @@ import { toast } from "sonner";
 // "**Exam Length:** ...", "- bullet") render as real formatted elements
 // instead of one unformatted block of text.
 function escapeHtml(s: string) {
-  return s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 function inlineFormat(s: string) {
@@ -170,7 +168,7 @@ export function RichTextEditor({
     if (incoming === lastEmittedRef.current) return;
     if (incoming === editor.getHTML()) return;
     lastEmittedRef.current = incoming;
-    editor.commands.setContent(incoming, { emitUpdate: false } as any);
+    editor.commands.setContent(incoming, { emitUpdate: false });
   }, [value, editor]);
 
   if (!editor)
@@ -185,10 +183,16 @@ export function RichTextEditor({
       toast.error("Image must be under 25 MB");
       return;
     }
-    const path = `notes/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    const { error } = await supabase.storage.from("page-assets").upload(path, file, {
+    const uploadFile = await compressImageFile(file);
+    if (uploadFile.size > 25 * 1024 * 1024) {
+      toast.error("Image must be under 25 MB");
+      return;
+    }
+    const path = `notes/${Date.now()}-${uploadFile.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const { error } = await supabase.storage.from("page-assets").upload(path, uploadFile, {
       cacheControl: "3600",
       upsert: false,
+      contentType: uploadFile.type || undefined,
     });
     if (error) {
       toast.error("Upload failed: " + error.message);
@@ -202,7 +206,7 @@ export function RichTextEditor({
 
   const btn =
     "rounded px-2 py-1 text-xs hover:bg-[var(--card-alt-bg)] border border-[var(--border)]";
-  const active = (k: string, opts?: any) =>
+  const active = (k: string, opts?: Record<string, unknown>) =>
     editor.isActive(k, opts) ? "bg-blue-600 text-white border-blue-600" : "";
 
   return (

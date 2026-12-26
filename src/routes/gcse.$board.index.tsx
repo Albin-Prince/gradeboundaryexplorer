@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Search } from "lucide-react";
 
-import { DATA, type SubjectData } from "@/lib/grade-utils";
 import PAPER_COUNTS from "@/data/paper-counts.json";
+import { boardTheme } from "@/lib/board-theme";
+import { DATA, type SubjectData } from "@/lib/grade-utils";
 import { isPaperOnly, listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
+import { pageHead } from "@/lib/seo";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
-import { SITE_URL } from "@/lib/site";
 
-const SITE = SITE_URL;
 const COUNTS = PAPER_COUNTS as Record<string, number>;
 
 export const Route = createFileRoute("/gcse/$board/")({
@@ -18,22 +18,19 @@ export const Route = createFileRoute("/gcse/$board/")({
     return { board, subjects: listSubjects(board) };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "GCSE grade boundaries | Grade Explorer" }] };
+    if (!loaderData) {
+      return pageHead({
+        title: "GCSE grade boundaries | Grade Explorer",
+        description: "Browse GCSE grade boundaries for AQA, Edexcel and OCR.",
+        path: "/gcse",
+      });
+    }
     const { board, subjects } = loaderData;
-    const title = `${board} GCSE grade boundaries — every subject | Grade Explorer`;
-    const description = `${board} GCSE grade boundaries for ${subjects.length} subjects, every published series, plus a mark-to-grade calculator for each.`;
-    const url = `${SITE}/gcse/${boardSlug(board)}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: url },
-      ],
-      links: [{ rel: "canonical", href: url }],
-    };
+    return pageHead({
+      title: `${board} GCSE grade boundaries — every subject | Grade Explorer`,
+      description: `${board} GCSE grade boundaries for ${subjects.length} subjects, with the published series we hold and a mark-to-grade calculator for each.`,
+      path: `/gcse/${boardSlug(board)}`,
+    });
   },
   component: BoardPage,
 });
@@ -52,6 +49,7 @@ function BoardPage() {
   const { board, subjects } = Route.useLoaderData();
   const others = listBoards().filter((name) => name !== board);
   const data = DATA.GCSE[board] ?? {};
+  const theme = boardTheme(board);
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
@@ -66,34 +64,38 @@ function BoardPage() {
   return (
     <div>
       <section className="hero-surface">
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
           <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
             <Link to="/" className="hover:text-primary">
               Home
             </Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/gcse" className="hover:text-primary">
+            <Link to="/gcse/" className="hover:text-primary">
               GCSE
             </Link>
             <span aria-hidden="true"> / </span>
             <span className="font-medium text-foreground">{board}</span>
           </nav>
 
-          <div className="mt-4">
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              {board} GCSE grade boundaries
-            </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {subjects.length} subjects · boundaries for every series {board} published
-            </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${theme.badge}`}>
+              {board}
+            </span>
+            <span className="text-xs text-muted-foreground">{theme.fullName}</span>
           </div>
+
+          <h1 className="mt-2">{board} GCSE grade boundaries</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            <span className="font-mono-num font-medium text-foreground">{subjects.length}</span>{" "}
+            subjects · published boundaries, mark calculators, and linked paper archives
+          </p>
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
           <h2 className="section-title">All {board} subjects</h2>
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-80">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
               aria-hidden="true"
@@ -102,15 +104,15 @@ function BoardPage() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Find a subject…"
+              placeholder={`Filter ${subjects.length} ${board} subjects…`}
               aria-label="Filter subjects"
-              className="w-full rounded-full border border-input bg-card py-2.5 pl-9 pr-4 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="w-full rounded-md border border-input bg-card py-2 pl-9 pr-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
             />
           </div>
         </div>
 
         {visible.length === 0 ? (
-          <p className="mt-6 rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground">
+          <p className="mt-6 rounded-md border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
             No {board} subject matches “{query}”.
           </p>
         ) : (
@@ -118,22 +120,26 @@ function BoardPage() {
             {visible.map((subject) => {
               const info = data[subject] ? summarise(data[subject]) : { series: 0, latest: null };
               const label = subjectLabel(board, subject);
+              const papers = COUNTS[`${board}|${subject}`] ?? 0;
               return (
                 <li key={subject}>
                   <Link
-                    to="/gcse/$board/$subject"
+                    to="/gcse/$board/$subject/"
                     params={{ board: boardSlug(board), subject: subjectSlug(subject) }}
                     search={{ tier: undefined, option: undefined }}
-                    className="group flex h-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3.5 transition-colors hover:border-primary/40 hover:bg-accent"
+                    className="card-panel card-hover group flex h-full items-center justify-between gap-3 px-4 py-3.5"
                   >
                     <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-snug">{label}</span>
-                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                      <span className="block text-sm font-semibold leading-snug text-foreground group-hover:text-primary">
+                        {label}
+                      </span>
+                      <span className="font-mono-num mt-1 block text-xs text-muted-foreground">
                         {info.series > 0
                           ? `${info.series} series · latest ${info.latest}`
                           : isPaperOnly(board, subject)
-                            ? `Past papers only${(COUNTS[`${board}|${subject}`] ?? 0) > 0 ? ` · ${COUNTS[`${board}|${subject}`]} docs` : ""}`
+                            ? "Past papers only"
                             : "No published series"}
+                        {papers > 0 ? ` · ${papers} docs` : ""}
                       </span>
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
@@ -144,30 +150,30 @@ function BoardPage() {
           </ul>
         )}
 
-        <section className="card-panel mt-10 flex flex-wrap items-center justify-between gap-4 p-6">
+        <section className="card-panel mt-10 flex flex-wrap items-center justify-between gap-4 p-5">
           <div>
-            <h2 className="text-lg font-extrabold">Other boards</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Compare the same subject across AQA, Edexcel and OCR.
+            <h2 className="font-serif-display text-lg font-semibold">Other awarding bodies</h2>
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Switch board or compare the same specification side by side.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {others.map((name) => (
               <Link
                 key={name}
-                to="/gcse/$board"
+                to="/gcse/$board/"
                 params={{ board: boardSlug(name) }}
                 className="btn btn-outline btn-sm"
               >
                 {name}
               </Link>
             ))}
-            <Link to="/explorer" className="btn btn-outline btn-sm">
+            <Link to="/explorer/" className="btn btn-primary btn-sm">
               Compare boundaries
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

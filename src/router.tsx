@@ -18,6 +18,10 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
+    // Canonical URLs, the sitemap and static files all use a trailing slash.
+    // Keep client-side links and navigations on the same URLs so a reload does
+    // not need a redirect.
+    trailingSlash: "always",
     // The PDF viewer keeps its own per-document position; letting the router
     // also restore the pane's scroll put a paper back on the previous document's
     // page (the tab switches reuse the same location key).

@@ -8,7 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { SITE_URL } from "../site.config.js";
+import { SITE_URL, DATA_CHECKED } from "../site.config.js";
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
@@ -46,6 +46,17 @@ if (!routeConfig.exclude?.includes("/assets/*"))
 if (!routeConfig.exclude?.includes("/data/*"))
   failures.push("_routes.json does not exclude paper data");
 
+const notFound = read("404.html");
+if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
+  failures.push("dist/404.html is missing or has no visible not-found content");
+}
+if (!notFound.includes('name="robots" content="noindex"')) {
+  failures.push("dist/404.html is not marked noindex");
+}
+if (!routeConfig.exclude?.includes("/404.html")) {
+  failures.push("_routes.json does not exclude /404.html from the worker");
+}
+
 const shell = read("index.html");
 if (shell.length < 300) failures.push("static shell dist/index.html is missing or truncated");
 if (!shell.includes('<div id="root">')) failures.push("static shell does not mount the app");
@@ -54,9 +65,7 @@ if (!shell.includes('name="description"')) failures.push("home page has no meta 
 if (!shell.includes(`rel="canonical" href="${SITE_URL}/"`)) {
   failures.push("home page has no canonical URL");
 }
-if (
-  !shell.includes(`property="og:image" content="${SITE_URL}/og-default.png"`)
-) {
+if (!shell.includes(`property="og:image" content="${SITE_URL}/og-default.png"`)) {
   failures.push("home page has no default social image");
 }
 if (!shell.includes("data-static-css")) failures.push("home page has no readable fallback styling");
@@ -66,17 +75,13 @@ if (hubShell.length < 300) failures.push("AQA maths hub was not emitted as stati
 if (!hubShell.includes("<h1>AQA GCSE Mathematics grade boundaries</h1>")) {
   failures.push("AQA maths hub has no visible H1");
 }
-if (
-  !hubShell.includes(
-    `rel="canonical" href="${SITE_URL}/gcse/aqa/mathematics"`,
-  )
-) {
+if (!hubShell.includes(`rel="canonical" href="${SITE_URL}/gcse/aqa/mathematics/"`)) {
   failures.push("AQA maths hub has the wrong canonical URL");
 }
 if (!hubShell.includes("application/ld+json"))
   failures.push("AQA maths hub has no structured data");
 if (!hubShell.includes("Boundaries by year")) failures.push("AQA maths hub has no boundary table");
-if (!hubShell.includes("Checked 26 November 2026"))
+if (!hubShell.includes(`Checked ${DATA_CHECKED}`))
   failures.push("AQA maths hub has no data check date");
 if (!hubShell.includes("Report an error")) failures.push("AQA maths hub has no error report link");
 
@@ -94,7 +99,8 @@ if (!gcseIndex.includes("<h1>GCSE grade boundaries</h1>")) {
 const aLevel = read("courses/a-level/index.html");
 if (!aLevel.includes("<h1>A-Level past papers</h1>"))
   failures.push("A-Level hub has no visible H1");
-if (!aLevel.includes('href="/courses/a-level/aqa"')) failures.push("A-Level hub has no board link");
+if (!aLevel.includes('href="/courses/a-level/aqa/"'))
+  failures.push("A-Level hub has no board link");
 const aLevelBoard = read("courses/a-level/aqa/index.html");
 if (!aLevelBoard.includes("<h1>AQA A-Level past papers</h1>"))
   failures.push("AQA A-Level board page has no visible H1");
@@ -111,10 +117,22 @@ if (!mocks.includes("Sample mocks")) failures.push("mocks page has no sample das
 if (!fs.existsSync(path.join(dist, "og-default.png")))
   failures.push("missing default social image dist/og-default.png");
 
-const staticPages = fs
+const distFiles = fs
   .readdirSync(dist, { recursive: true })
-  .filter((entry) => String(entry).endsWith("index.html")).length;
+  .map(String)
+  .filter((entry) => {
+    try {
+      return fs.statSync(path.join(dist, entry)).isFile();
+    } catch {
+      return false;
+    }
+  });
+const distFileCount = distFiles.length;
+const staticPages = distFiles.filter((entry) => entry.endsWith("index.html")).length;
 if (staticPages < 400) failures.push(`only ${staticPages} static pages were emitted`);
+if (distFileCount > 20000) {
+  failures.push(`dist has ${distFileCount} files; Cloudflare Pages allows 20,000`);
+}
 if (!routes.includes('"/gcse/*"'))
   failures.push("_routes.json does not exclude /gcse/* from the worker");
 
@@ -122,15 +140,20 @@ const robots = read("robots.txt");
 if (!robots.includes("Sitemap:")) failures.push("robots.txt does not point at the sitemap");
 
 const sitemap = read("sitemap.xml");
-const urls = (sitemap.match(/<loc>/g) ?? []).length;
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const urls = locs.length;
 if (urls < 400) failures.push(`sitemap has only ${urls} URLs`);
-if (!sitemap.includes("/courses/a-level/edexcel/mathematics<")) {
+const withoutSlash = locs.filter((loc) => loc !== `${SITE_URL}/` && !loc.endsWith("/"));
+if (withoutSlash.length > 0) {
+  failures.push(`sitemap has ${withoutSlash.length} non-root URLs without a trailing slash`);
+}
+if (!sitemap.includes("/courses/a-level/edexcel/mathematics/")) {
   failures.push("sitemap is missing an A-Level subject page");
 }
-if (!sitemap.includes("/gcse/aqa/mathematics<"))
+if (!sitemap.includes("/gcse/aqa/mathematics/"))
   failures.push("sitemap is missing the AQA maths hub");
-if (!sitemap.includes("/gcse/aqa<")) failures.push("sitemap is missing the AQA board index");
-if (!sitemap.includes("/gcse<")) failures.push("sitemap is missing the GCSE board index");
+if (!sitemap.includes("/gcse/aqa/")) failures.push("sitemap is missing the AQA board index");
+if (!sitemap.includes("/gcse/")) failures.push("sitemap is missing the GCSE board index");
 
 if (failures.length > 0) {
   console.error("Build check failed:");
@@ -138,4 +161,6 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Build check passed: worker, client bundle, robots and ${urls} sitemap URLs.`);
+console.log(
+  `Build check passed: worker, client bundle, 404 page, robots, ${distFileCount} files (limit 20,000) and ${urls} sitemap URLs.`,
+);

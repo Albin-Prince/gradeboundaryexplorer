@@ -1,11 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { getGDriveClient, getGDriveAccessToken } from "./gdrive-client";
 
 const ERR = "Operation failed. Please try again.";
 
-async function assertAdmin(supabaseClient: any, userId: string) {
+async function assertAdmin(supabaseClient: SupabaseClient<Database>, userId: string) {
   const { data, error } = await supabaseClient
     .from("user_roles")
     .select("role")
@@ -35,10 +37,7 @@ export const fetchNoteContentFromServer = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const fileId = resolveFileId(data.gdrive_file_id);
     const client = getGDriveClient();
-    const response = await client.files.get(
-      { fileId, alt: "media" },
-      { responseType: "text" },
-    );
+    const response = await client.files.get({ fileId, alt: "media" }, { responseType: "text" });
     return { content: (response.data as string) || "" };
   });
 

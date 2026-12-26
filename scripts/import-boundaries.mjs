@@ -14,8 +14,10 @@
  *  - OCR "Option components" rows are complementary (one covers 9-3, another
  *    5-1) and are merged per grade, not treated as competing rows;
  *  - exam boards publish many rows per subject when options exist (History,
- *    RE). Small option sets become subject variants such as "History (1A)";
- *    large sets are aggregated to the modal boundary and flagged in meta;
+ *    RE, Edexcel RS/DT). Every labelled route is kept under the subject in
+ *    the options map; the subject ladder is a published route near the middle
+ *    of the range and the set is flagged in meta; Edexcel History's 2022
+ *    History A/B routes belong to 1HI0 and stay under History;
  *  - every written row is validated (descending, within max mark).
  */
 import fs from "node:fs";
@@ -170,7 +172,16 @@ function enforceDescending(boundaries, label) {
     const value = boundaries[grade];
     if (value === null || value === undefined) continue;
     if (value > previous) {
-      warnings.push("clamped non-monotonic aggregate: " + label + " grade " + grade + " " + value + " -> " + previous);
+      warnings.push(
+        "clamped non-monotonic aggregate: " +
+          label +
+          " grade " +
+          grade +
+          " " +
+          value +
+          " -> " +
+          previous,
+      );
       boundaries[grade] = previous;
     }
     previous = boundaries[grade];
@@ -247,17 +258,20 @@ for (const cells of raw.slice(1)) {
       }
     }
   });
+  const isHistory2022Route = board === "Edexcel" && (code === "1HIA" || code === "1HIB");
   rows.push({
     board,
     code,
-    family: code.replace(/^(\d{4})[FH]$/, "$1"),
-    subject: SUBJECT_NAMES[cells[col.subject]] || titleCase(cells[col.subject] || ""),
-    title,
+    family: isHistory2022Route ? "1HI0" : code.replace(/^(\d{4})[FH]$/, "$1"),
+    subject: isHistory2022Route
+      ? "History"
+      : SUBJECT_NAMES[cells[col.subject]] || titleCase(cells[col.subject] || ""),
+    title: isHistory2022Route ? "History" : title,
     year: match[1],
     maxMark,
     tier: inferTier({ tier: cells[col.tier] }, { title, boundaries }, board),
     // The explicit column wins; older CSVs that predate it fall back to the title.
-    option: (col.option >= 0 ? (cells[col.option] || "").trim().toUpperCase() : ""),
+    option: col.option >= 0 ? (cells[col.option] || "").trim().toUpperCase() : "",
     boundaries,
   });
 }
@@ -291,10 +305,13 @@ for (const row of rows) {
   // MFL titles carry the tier plus papers ("French (Foundation) (1F 2F 3F 4F)");
   // the display name must not inherit whichever row happened to come first.
   const routeyTitle =
-    /history/i.test(row.subject) || (row.board === "Edexcel" && /^(French|German|Spanish)$/.test(row.subject));
-  const title = routeyTitle
-    ? row.title.replace(/(?:\s*\([^()]+\))+\s*$/, "").trim()
-    : row.title;
+    Boolean(row.option) ||
+    /history/i.test(row.subject) ||
+    (row.board === "Edexcel" && /^(French|German|Spanish)$/.test(row.subject));
+  // Strip only the final bracketed group (the route or paper combination):
+  // Edexcel prints "Religious Studies A (Short Course) (1A & 2C)" and the
+  // qualification name "(Short Course)" must survive.
+  const title = routeyTitle ? row.title.replace(/\s*\([^()]+\)\s*$/, "").trim() : row.title;
   names.set(key, { subject: row.subject, title: title || row.title, code: row.family });
 }
 // Two specifications can share a display title (OCR Art, for example). Suffix
@@ -310,13 +327,13 @@ for (const [key, value] of names) {
   const board = key.split("::")[0];
   value.board = board;
   if (titleUse.get(board + "::" + value.base) > 1) {
-    if (value.base === "Art & Design" && OCR_ART_NAMES[value.code]) value.base = "Art & Design: " + OCR_ART_NAMES[value.code];
+    if (value.base === "Art & Design" && OCR_ART_NAMES[value.code])
+      value.base = "Art & Design: " + OCR_ART_NAMES[value.code];
     else value.base = value.base + " (" + value.code + ")";
   }
 }
 
 const datasets = new Map();
-const variantCounts = new Map();
 const aggregated = [];
 const maxMarks = new Map();
 
@@ -332,7 +349,9 @@ function addEntry(board, subject, tier, year, maxMark, boundaries) {
   // A change of total is a published fact for this series, not a parse error:
   // the year keeps its own total and the table labels it.
   if (previous !== undefined && previous !== maxMark) {
-    retotalled.push(board + " " + subject + " " + tier + ": " + previous + " -> " + maxMark + " (" + year + ")");
+    retotalled.push(
+      board + " " + subject + " " + tier + ": " + previous + " -> " + maxMark + " (" + year + ")",
+    );
   }
   maxMarks.set(markKey, Math.max(previous || 0, maxMark));
   entry.max_mark[tier] = maxMarks.get(markKey);
@@ -353,7 +372,8 @@ function addOption(board, subject, label, tier, year, maxMark, boundaries) {
   const entry = datasets.get(board + "::" + subject);
   if (!entry) return;
   entry.options = entry.options || {};
-  const option = entry.options[label] || (entry.options[label] = { tier, max_mark: maxMark, years: {} });
+  const option =
+    entry.options[label] || (entry.options[label] = { tier, max_mark: maxMark, years: {} });
   option.tier = tier;
   option.max_mark = Math.max(option.max_mark || 0, maxMark);
   option.years[year] = boundaries;
@@ -368,54 +388,47 @@ for (const row of rows) {
 
 for (const [key, group] of groups) {
   const [board, family, tier, year] = key.split("::");
-  const baseName = names.get(board + "::" + family).base || names.get(board + "::" + family).subject;
+  const baseName =
+    names.get(board + "::" + family).base || names.get(board + "::" + family).subject;
 
   // Dedupe identical rows. Route-heavy subjects (more labels than the variant
-  // limit) must keep every route even when two routes share a boundary ladder -
-  // OCR prints BA and AA with the same numbers in some series - while small
-  // option sets that repeat one ladder ("Computer Science (8525)" A/B/C) still
-  // collapse to a single subject.
-  const routeLabels = new Set(group.map((row) => row.option || optionLabel(row.title) || ""));
-  const keepEveryRoute = routeLabels.size > MAX_VARIANTS;
+  // limit) and fully labelled groups keep every route even when two routes
+  // share a boundary ladder - OCR prints BA and AA with the same numbers in
+  // some series, and AQA RS prints two identical routes in 2019. Unlabelled
+  // repeats collapse to one ladder.
+  const groupLabelled = group.map((row) => ({
+    row,
+    label: row.option || optionLabel(row.title) || "",
+  }));
+  const groupLabels = new Set(groupLabelled.map((item) => item.label).filter(Boolean));
+  const allLabelled = groupLabelled.every((item) => item.label);
+  const keepEveryRoute = allLabelled || groupLabels.size > MAX_VARIANTS;
   const unique = new Map();
-  for (const row of group) {
+  for (const item of groupLabelled) {
     const signature = JSON.stringify(
-      keepEveryRoute ? [row.option || optionLabel(row.title) || "", row.boundaries] : row.boundaries,
+      keepEveryRoute ? [item.label, item.row.boundaries] : item.row.boundaries,
     );
-    if (!unique.has(signature)) unique.set(signature, row);
+    if (!unique.has(signature)) unique.set(signature, item.row);
   }
   const deduped = [...unique.values()];
   const labelled = deduped.map((row) => ({ row, label: row.option || optionLabel(row.title) }));
   const labels = new Set(labelled.map((item) => item.label).filter(Boolean));
-  const allLabelled = labelled.every((item) => item.label);
-
-  let variants = 1;
-  if (deduped.length > 1 && allLabelled && labels.size > 1) variants = labels.size;
-
-  if (variants > 1 && variants <= MAX_VARIANTS) {
-    const byLabel = new Map();
+  const boundaries = enforceDescending(
+    representativeBoundaries(deduped),
+    board + " " + baseName + " " + tier + " " + year,
+  );
+  addEntry(board, baseName, tier, year, deduped[0].maxMark, boundaries);
+  // Every labelled route is published under the subject, not split into thin
+  // one-series variants: a route set can change between series (AQA RS B,
+  // English Literature 2022, Edexcel History 2022) and the subject must keep
+  // one continuous year list.
+  if (deduped.length > 1 && allLabelled && labels.size > 1) {
     for (const item of labelled) {
-      if (!byLabel.has(item.label)) byLabel.set(item.label, []);
-      byLabel.get(item.label).push(item.row);
+      addOption(board, baseName, item.label, tier, year, item.row.maxMark, item.row.boundaries);
     }
-    for (const [label, groupRows] of byLabel) {
-      const subject = baseName + " (" + label + ")";
-      const boundaries = enforceDescending(representativeBoundaries(groupRows), board + " " + subject + " " + tier + " " + year);
-      addEntry(board, subject, tier, year, groupRows[0].maxMark, boundaries);
-    }
-    const countKey = board + "::" + family;
-    variantCounts.set(countKey, labels.size);
-  } else {
-    const boundaries = enforceDescending(representativeBoundaries(deduped), board + " " + baseName + " " + tier + " " + year);
-    addEntry(board, baseName, tier, year, deduped[0].maxMark, boundaries);
-    if (deduped.length > 1 && allLabelled && labels.size > MAX_VARIANTS) {
-      for (const item of labelled) {
-        addOption(board, baseName, item.label, tier, year, item.row.maxMark, item.row.boundaries);
-      }
-      aggregated.push({ board, subject: baseName, year, tier, options: labels.size });
-    } else if (deduped.length > 1) {
-      aggregated.push({ board, subject: baseName, year, tier, rows: deduped.length });
-    }
+    aggregated.push({ board, subject: baseName, year, tier, options: labels.size });
+  } else if (deduped.length > 1) {
+    aggregated.push({ board, subject: baseName, year, tier, rows: deduped.length });
   }
 }
 
@@ -460,10 +473,36 @@ for (const [board, subjectMap] of Object.entries(dataset.GCSE)) {
           const value = boundaries[grade];
           if (value === null || value === undefined) continue;
           if (value > entry.max_mark[tier]) {
-            errors.push("above max: " + board + " " + subject + " " + tier + " " + year + " " + grade + "=" + value + " > " + entry.max_mark[tier]);
+            errors.push(
+              "above max: " +
+                board +
+                " " +
+                subject +
+                " " +
+                tier +
+                " " +
+                year +
+                " " +
+                grade +
+                "=" +
+                value +
+                " > " +
+                entry.max_mark[tier],
+            );
           }
           if (value > previous) {
-            errors.push("not descending: " + board + " " + subject + " " + tier + " " + year + " grade " + grade);
+            errors.push(
+              "not descending: " +
+                board +
+                " " +
+                subject +
+                " " +
+                tier +
+                " " +
+                year +
+                " grade " +
+                grade,
+            );
           }
           previous = value;
         }
@@ -477,18 +516,22 @@ const boards = Object.keys(dataset.GCSE).sort();
 const allYears = new Set();
 for (const board of boards) {
   for (const entry of Object.values(dataset.GCSE[board])) {
-    for (const tier of entry.tiers) Object.keys(entry.years[tier]).forEach((y) => allYears.add(Number(y)));
+    for (const tier of entry.tiers)
+      Object.keys(entry.years[tier]).forEach((y) => allYears.add(Number(y)));
   }
 }
 const meta = {
   source: "data/grade-boundaries-gcse.csv",
-  provenance: "Official AQA, Edexcel and OCR grade-boundary PDFs (June series only). Rebuild with: npm run data:build",
+  provenance:
+    "Official AQA, Edexcel and OCR grade-boundary PDFs (June series only). Rebuild with: npm run data:build",
   boards,
   years: [...allYears].sort((a, b) => a - b),
   subjects: Object.values(dataset.GCSE).reduce((n, m) => n + Object.keys(m).length, 0),
   subjectYears,
   optionAggregates: aggregated.slice(0, 40),
-  optionAggregateSubjects: [...new Set(aggregated.map((item) => item.board + "::" + item.subject))].sort(),
+  optionAggregateSubjects: [
+    ...new Set(aggregated.map((item) => item.board + "::" + item.subject)),
+  ].sort(),
   skipped: { novemberSeries: skippedNovember, otherSeries: skippedOther },
   retotalled: retotalled.slice(0, 60),
   warnings: warnings.slice(0, 40),
@@ -499,8 +542,10 @@ fs.writeFileSync(META, JSON.stringify(meta, null, 2) + "\n");
 console.log("boards:", boards.join(", "));
 console.log("subjects:", meta.subjects, "subject-years:", subjectYears);
 console.log("years:", meta.years.join(", "));
-if (retotalled.length) console.log("re-totalled series:", retotalled.length, "-", retotalled.slice(0, 3).join(" | "));
-if (warnings.length) console.log("warnings:", warnings.length, "-", warnings.slice(0, 4).join(" | "));
+if (retotalled.length)
+  console.log("re-totalled series:", retotalled.length, "-", retotalled.slice(0, 3).join(" | "));
+if (warnings.length)
+  console.log("warnings:", warnings.length, "-", warnings.slice(0, 4).join(" | "));
 if (errors.length) {
   console.error("VALIDATION ERRORS:", errors.length);
   errors.slice(0, 10).forEach((e) => console.error("  " + e));

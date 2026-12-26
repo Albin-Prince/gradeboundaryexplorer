@@ -6,12 +6,15 @@ import {
   ALEVEL_BOARD_SOURCES,
   ALEVEL_REVIEWED,
   ALEVEL_REPORT_EMAIL,
+  aLevelBoundaryExplorerPath,
+  aLevelBoundarySubjects,
   loadALevelSubject,
   type ALevelDocumentKind,
   type ALevelPaper,
   type ALevelSubjectSummary,
   type ALevelSeries,
 } from "@/lib/a-level-papers";
+import { boardTheme } from "@/lib/board-theme";
 
 const DOCS: { key: ALevelDocumentKind; short: string; label: string }[] = [
   { key: "qp", short: "QP", label: "Question paper" },
@@ -32,6 +35,8 @@ export function ALevelSubjectPage({
     retry: false,
   });
   const data = query.data;
+  const theme = boardTheme(board);
+  const boundarySubjects = aLevelBoundarySubjects(board, subject.slug);
   const reportHref = `mailto:${ALEVEL_REPORT_EMAIL}?subject=${encodeURIComponent(
     `${board} A-Level ${subject.name} paper link correction`,
   )}`;
@@ -39,22 +44,22 @@ export function ALevelSubjectPage({
   return (
     <div>
       <section className="hero-surface">
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
           <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
             <Link to="/" className="hover:text-primary">
               Home
             </Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/courses" className="hover:text-primary">
+            <Link to="/courses/" className="hover:text-primary">
               Past papers
             </Link>
             <span aria-hidden="true"> / </span>
-            <Link to="/courses/a-level" className="hover:text-primary">
+            <Link to="/courses/a-level/" className="hover:text-primary">
               A-Level
             </Link>
             <span aria-hidden="true"> / </span>
             <Link
-              to="/courses/a-level/$board"
+              to="/courses/a-level/$board/"
               params={{ board: board.toLowerCase() }}
               className="hover:text-primary"
             >
@@ -64,118 +69,208 @@ export function ALevelSubjectPage({
             <span className="font-medium text-foreground">{subject.name}</span>
           </nav>
 
-          <p className="eyebrow mt-5">
-            A-Level · {board} · {subject.name}
-          </p>
-          <h1 className="mt-2">{subject.name} A-Level past papers</h1>
-          <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
-            Every published {board} series for {subject.name}, with the question paper, mark scheme
-            and examiner report linked separately. Files open on {board}’s own site.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <span className="chip">{subject.series} series</span>
-            <span className="chip">{subject.papers} papers</span>
-            <span className="chip">{subject.count.toLocaleString("en-GB")} PDFs</span>
-            <span className="chip">Checked {ALEVEL_REVIEWED}</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${theme.badge}`}>
+              {board} A-Level
+            </span>
+            <span className="chip font-mono-num">{subject.series} series</span>
+            <span className="chip font-mono-num">{subject.papers} papers</span>
+            <span className="chip font-mono-num">{subject.count.toLocaleString("en-GB")} PDFs</span>
           </div>
+
+          <h1 className="mt-3">{subject.name} A-Level past papers</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Official {board} examination series indexed for {subject.name}, separating question
+            papers, mark schemes, and examiner reports. Files open directly from {board}&rsquo;s
+            repository.
+          </p>
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to="/courses/a-level/$board"
-            params={{ board: board.toLowerCase() }}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-primary"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            All {board} A-Level subjects
-          </Link>
-          {data ? (
-            <a
-              href={board === "Edexcel" ? ALEVEL_BOARD_SOURCES[board] : data.page}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-accent inline-flex items-center gap-1.5 text-sm"
-            >
-              {board} official past papers
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          ) : null}
-        </div>
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+        <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+          {/* Save My Exams-style sticky left specification rail */}
+          <aside className="space-y-4 lg:sticky lg:top-20">
+            <div className={`card-panel border-l-4 ${theme.borderAccent} p-4`}>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                Specification
+              </p>
+              <p className="font-serif-display mt-1 text-lg font-semibold text-foreground">
+                {subject.name}
+              </p>
+              <dl className="mt-3 space-y-2 border-t border-border pt-3 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-muted-foreground">Board</dt>
+                  <dd className="font-semibold text-foreground">{board}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-muted-foreground">Series</dt>
+                  <dd className="font-mono-num font-semibold text-foreground">{subject.series}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-muted-foreground">Documents</dt>
+                  <dd className="font-mono-num font-semibold text-foreground">
+                    {subject.count.toLocaleString("en-GB")}
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2">
+                  <dt className="text-muted-foreground">Checked</dt>
+                  <dd className="font-mono-num text-foreground">{ALEVEL_REVIEWED}</dd>
+                </div>
+              </dl>
 
-        {query.isLoading ? (
-          <div className="mt-6 space-y-3" aria-busy="true" aria-label="Loading papers">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="h-20 animate-pulse rounded-2xl border border-border bg-muted/40"
-              />
-            ))}
-          </div>
-        ) : null}
-
-        {query.isError ? (
-          <div className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/5 p-6">
-            <h2 className="text-lg font-bold">The paper list could not be loaded</h2>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-              This is usually temporary. You can open {board}’s official assessment resources
-              directly, or refresh the page in a moment.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
-              <a
-                href={ALEVEL_BOARD_SOURCES[board]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-accent inline-flex items-center gap-1.5"
-              >
-                Open {board} resources
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a href={reportHref} className="text-muted-foreground hover:text-primary">
-                Report a missing link
-              </a>
+              <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                <Link
+                  to="/courses/a-level/$board/"
+                  params={{ board: board.toLowerCase() }}
+                  className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground hover:text-primary"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                  All {board} A-Level subjects
+                </Link>
+                {data ? (
+                  <a
+                    href={board === "Edexcel" ? ALEVEL_BOARD_SOURCES[board] : data.page}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 font-semibold text-primary hover:underline"
+                  >
+                    {board} official archive
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ) : null}
+              </div>
             </div>
-          </div>
-        ) : null}
 
-        {data ? (
-          <>
-            {data.specs.length > 1 ? (
-              <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span className="font-semibold uppercase tracking-[0.12em]">Specifications</span>
-                {data.specs.map((spec) => (
-                  <span key={spec.code} className="chip" title={spec.label}>
-                    {spec.code.toUpperCase()}
-                  </span>
+            {data && data.series.length > 1 ? (
+              <nav aria-label="Series navigation" className="card-panel hidden p-2 lg:block">
+                <p className="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Exam Series
+                </p>
+                <ul className="max-h-64 space-y-0.5 overflow-y-auto text-xs font-medium">
+                  {data.series.map((s) => (
+                    <li key={s.id}>
+                      <a
+                        href={`#series-${s.id}`}
+                        className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
+                      >
+                        <span className="truncate">{s.label}</span>
+                        <span className="font-mono-num text-[11px]">{s.papers.length}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ) : null}
+          </aside>
+
+          {/* Main content column */}
+          <div className="min-w-0 space-y-5">
+            {boundarySubjects.length > 0 ? (
+              <div className="card-panel border-l-4 border-l-[#1e40af] p-4 text-sm leading-6">
+                <p className="font-semibold text-foreground">A-Level grade boundaries</p>
+                <p className="mt-1 text-muted-foreground">
+                  {boundarySubjects.length === 1
+                    ? `Inspect ${board} A-Level ${boundarySubjects[0]} grade boundaries and projections in the explorer:`
+                    : `This subject's boundaries are published under several specification titles:`}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {boundarySubjects.map((name) => (
+                    <li key={name}>
+                      <a
+                        href={aLevelBoundaryExplorerPath(board, name)}
+                        className="btn btn-outline btn-sm"
+                      >
+                        {name} boundaries →
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {board === "Edexcel" && subject.slug === "product-design" ? (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Pearson lists the 9DT0 Product Design specification under “Design and
+                    Technology” in its grade-boundary tables.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
+
+            {query.isLoading ? (
+              <div className="space-y-3" aria-busy="true" aria-label="Loading papers">
+                {[0, 1, 2].map((item) => (
+                  <div
+                    key={item}
+                    className="h-16 animate-pulse rounded-lg border border-border bg-card"
+                  />
                 ))}
               </div>
             ) : null}
 
-            <div className="mt-5 space-y-3">
-              {data.series.map((series, index) => (
-                <SeriesCard
-                  key={series.id}
-                  series={series}
-                  board={board}
-                  subject={subject.name}
-                  defaultOpen={index === 0}
-                  showSpec={data.specs.length > 1}
-                />
-              ))}
-            </div>
+            {query.isError ? (
+              <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-6">
+                <h2 className="font-serif-display text-lg font-semibold">
+                  The paper list could not be loaded
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+                  This is usually temporary. You can open {board}&rsquo;s official assessment
+                  resources directly, or refresh the page in a moment.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3 text-sm font-semibold">
+                  <a
+                    href={ALEVEL_BOARD_SOURCES[board]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-accent inline-flex items-center gap-1.5"
+                  >
+                    Open {board} resources
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                  <a href={reportHref} className="text-muted-foreground hover:text-primary">
+                    Report a missing link
+                  </a>
+                </div>
+              </div>
+            ) : null}
 
-            <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-              Official links checked {ALEVEL_REVIEWED}. {board} publishes these documents; Grade
-              Explorer does not host or alter them. Spotted a broken or missing link?{" "}
-              <a href={reportHref} className="font-semibold text-primary hover:underline">
-                Tell us which subject and series
-              </a>
-              .
-            </p>
-          </>
-        ) : null}
-      </main>
+            {data ? (
+              <>
+                {data.specs.length > 1 ? (
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                    <span className="font-semibold uppercase tracking-wider">Specifications</span>
+                    {data.specs.map((spec) => (
+                      <span key={spec.code} className="chip font-mono" title={spec.label}>
+                        {spec.code.toUpperCase()}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="space-y-3">
+                  {data.series.map((series, index) => (
+                    <SeriesCard
+                      key={series.id}
+                      series={series}
+                      board={board}
+                      subject={subject.name}
+                      defaultOpen={index === 0}
+                      showSpec={data.specs.length > 1}
+                    />
+                  ))}
+                </div>
+
+                <p className="pt-2 text-xs leading-relaxed text-muted-foreground">
+                  Official links checked {ALEVEL_REVIEWED}. {board} publishes these documents; Grade
+                  Explorer does not host or alter them. Spotted a broken or missing link?{" "}
+                  <a href={reportHref} className="font-semibold text-primary hover:underline">
+                    Tell us which subject and series
+                  </a>
+                  .
+                </p>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -194,27 +289,35 @@ function SeriesCard({
   showSpec: boolean;
 }) {
   return (
-    <details open={defaultOpen} className="group card-panel overflow-hidden">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 px-4 py-3.5 transition-colors hover:bg-muted/40 [&::-webkit-details-marker]:hidden">
+    <details
+      id={`series-${series.id}`}
+      open={defaultOpen}
+      className="group card-panel scroll-mt-24 overflow-hidden"
+    >
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2.5 bg-[#f8fafc] px-4 py-3 transition-colors hover:bg-muted/60 [&::-webkit-details-marker]:hidden">
         <Chevron />
-        <span className="font-bold">{series.label}</span>
-        <span className="text-xs text-muted-foreground">
+        <span className="text-sm font-semibold text-foreground">{series.label}</span>
+        <span className="font-mono-num text-xs text-muted-foreground">
           {series.papers.length} paper{series.papers.length === 1 ? "" : "s"}
         </span>
-        {defaultOpen ? <span className="chip ml-auto">Latest</span> : null}
+        {defaultOpen ? (
+          <span className="ml-auto rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+            Latest
+          </span>
+        ) : null}
       </summary>
       <div className="border-t border-border">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left text-sm">
-            <thead className="bg-muted/50 text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+            <thead className="bg-[#f1f5f9] text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
-                <th scope="col" className="px-4 py-2.5 font-semibold">
+                <th scope="col" className="px-4 py-2 font-bold">
                   Paper
                 </th>
                 {DOCS.map((doc) => (
-                  <th key={doc.key} scope="col" className="px-3 py-2.5 font-semibold">
-                    {doc.short}
-                    <span className="ml-1 font-normal normal-case tracking-normal text-muted-foreground/80">
+                  <th key={doc.key} scope="col" className="px-3 py-2 font-bold">
+                    <span className="font-mono">{doc.short}</span>
+                    <span className="ml-1.5 font-normal normal-case tracking-normal text-muted-foreground">
                       {doc.label}
                     </span>
                   </th>
@@ -223,19 +326,22 @@ function SeriesCard({
             </thead>
             <tbody className="divide-y divide-border">
               {series.papers.map((paper) => (
-                <tr key={`${paper.spec}-${paper.code}`} className="align-middle">
-                  <th scope="row" className="px-4 py-3 font-medium">
+                <tr
+                  key={`${paper.spec}-${paper.code}`}
+                  className="align-middle transition-colors hover:bg-[#f8fafc]/60"
+                >
+                  <th scope="row" className="px-4 py-2.5 font-medium text-foreground">
                     <span className="flex flex-wrap items-center gap-2">
                       {paper.label}
                       {showSpec ? (
-                        <span className="rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                        <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-muted-foreground">
                           {paper.spec.toUpperCase()}
                         </span>
                       ) : null}
                     </span>
                   </th>
                   {DOCS.map((doc) => (
-                    <td key={doc.key} className="px-3 py-2.5">
+                    <td key={doc.key} className="px-3 py-2">
                       <DocLink
                         paper={paper}
                         docKey={doc.key}
@@ -293,7 +399,7 @@ function DocLink({
   if (!href) {
     return (
       <span
-        className="inline-flex rounded-full border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
+        className="inline-flex rounded-md border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
         title={`${board} has not published ${label.toLowerCase()} for ${subject} ${paper.label}, ${series}`}
       >
         —
@@ -307,9 +413,13 @@ function DocLink({
       rel="noopener noreferrer"
       title={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
       aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (opens PDF)`}
-      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-semibold transition-colors hover:border-primary hover:bg-accent hover:text-primary"
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+        docKey === "ms"
+          ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
+          : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"
+      }`}
     >
-      <FileText className="h-3 w-3" aria-hidden="true" />
+      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="hidden sm:inline">{label}</span>
       <span className="sm:hidden">{short}</span>
     </a>

@@ -1,6 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireActiveAccount, requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  requireActiveAccount,
+  requireSupabaseAuth,
+  requireTermsAccepted,
+} from "@/integrations/supabase/auth-middleware";
 
 // Bound the shape as well as each value: a record is user-controlled and must
 // not be able to grow without limit before it reaches Postgres.
@@ -13,7 +17,7 @@ function marksRecord(value: z.ZodNumber) {
 }
 
 export const listPinned = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireTermsAccepted])
   .handler(async ({ context }) => {
     const { supabase } = context;
     const { data, error } = await supabase
@@ -28,7 +32,7 @@ export const listPinned = createServerFn({ method: "GET" })
   });
 
 export const addPinned = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth, requireActiveAccount])
+  .middleware([requireSupabaseAuth, requireActiveAccount, requireTermsAccepted])
   .validator(
     z.object({
       qual: z.string().min(1).max(50),
@@ -52,7 +56,7 @@ export const addPinned = createServerFn({ method: "POST" })
   });
 
 export const removePinned = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth, requireActiveAccount])
+  .middleware([requireSupabaseAuth, requireActiveAccount, requireTermsAccepted])
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     const { supabase } = context;
@@ -65,7 +69,7 @@ export const removePinned = createServerFn({ method: "POST" })
   });
 
 export const listMocks = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireSupabaseAuth, requireTermsAccepted])
   .handler(async ({ context }) => {
     const { supabase } = context;
     const { data, error } = await supabase
@@ -80,7 +84,7 @@ export const listMocks = createServerFn({ method: "GET" })
   });
 
 export const addMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth, requireActiveAccount])
+  .middleware([requireSupabaseAuth, requireActiveAccount, requireTermsAccepted])
   .validator(
     z.object({
       qual: z.string().min(1).max(50),
@@ -110,7 +114,7 @@ export const addMock = createServerFn({ method: "POST" })
   });
 
 export const updateMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth, requireActiveAccount])
+  .middleware([requireSupabaseAuth, requireActiveAccount, requireTermsAccepted])
   .validator(
     z.object({
       id: z.string().uuid(),
@@ -140,7 +144,7 @@ export const updateMock = createServerFn({ method: "POST" })
   });
 
 export const deleteMock = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth, requireActiveAccount])
+  .middleware([requireSupabaseAuth, requireActiveAccount, requireTermsAccepted])
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ context, data }) => {
     const { supabase, userId } = context;

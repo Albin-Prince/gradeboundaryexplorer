@@ -474,7 +474,7 @@ function DocLink({
 
   return (
     <Link
-      to="/viewer"
+      to="/viewer/"
       search={{
         ...links,
         title: `${base} · ${label}`,

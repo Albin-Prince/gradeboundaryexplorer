@@ -365,10 +365,10 @@ children's accounts before a single account exists.
 
 | Task | Detail | DoD |
 | --- | --- | --- |
-| 0.1.1 A-Level rebuild | Import AQA/Edexcel/OCR 2019 and 2022-2026 from official PDFs into `src/data/a-level.json` via `scripts/import-a-level.mjs` | every row has board, spec, tier, series; `data:verify` green |
+| 0.1.1 A-Level rebuild (done 2026-12-21) | Import AQA/Edexcel/OCR 2019 and 2022-2026 from official PDFs into `src/data/a-level.json` via `scripts/import-a-level.mjs` | every row has board, spec, tier, series; `data:verify` green |
 | 0.1.2 Combined Science pairs | Publish 9-9 ... 1-1 ladders for AQA Trilogy and Edexcel Combined, replacing the single-ladder compromise | UI shows paired grades; old rows removed |
 | 0.1.3 Missing boards | WJEC/Eduqas, CCEA, OCR Cambridge Nationals, Pearson BTEC Tech Awards, Functional Skills, Edexcel International GCSE, CAIE IGCSE | coverage matrix page lists each with row counts |
-| 0.1.4 Option routes | History 1A-1F and RE routes selectable, not median-only | every published route appears in the dropdown |
+| 0.1.4 Option routes (done 2026-12-21) | History 1A-1F and RE routes selectable, not median-only | every published route appears in the dropdown |
 | 0.1.5 Provenance | `source` block per dataset: URL, page, retrieved date, checksum | every row traceable in one query |
 
 ### 0.2 Rendering and SEO foundation (W2, 2 days)

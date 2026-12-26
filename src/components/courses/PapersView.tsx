@@ -4,36 +4,59 @@ import { signPaperButton } from "@/lib/courses.functions";
 import { isViewablePdf } from "@/lib/papers";
 
 type PaperButton = { id: string; label: string; url?: string | null; storage_path?: string | null };
+type PaperRow = { id: string; title: string; buttons: PaperButton[] };
+type PaperSubgroup = { id: string; title: string; rows: PaperRow[] };
+type PaperGroup = { id: string; title: string; subgroups: PaperSubgroup[] };
 
 // Keep signed URLs in memory for their one-hour lifetime so reopening a paper
 // does not create another database + Storage operation.
 const signedUrlCache = new Map<string, { url: string; expiresAt: number }>();
 
-export function PapersView({ groups }: { groups: any[] }) {
-  if (!groups || groups.length === 0) return <p className="text-sm text-[var(--text-muted)]">No content yet.</p>;
+export function PapersView({ groups }: { groups?: PaperGroup[] | null }) {
+  if (!groups || groups.length === 0)
+    return <p className="text-sm text-[var(--text-muted)]">No content yet.</p>;
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {groups.map((g) => (
         <section key={g.id} className="space-y-4">
-          <h2 className="text-2xl font-bold text-[var(--text-main)]">{g.title}</h2>
-          {g.subgroups.map((s: any) => (
-            <div key={s.id} className="space-y-1">
-              <h3 className="text-lg font-semibold text-[var(--text-main)]">{s.title}</h3>
-              <div className="divide-y divide-[var(--border)] border-t border-[var(--border)]">
-                {s.rows.map((r: any) => (
-                  <div key={r.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                    <span className="text-sm text-[var(--text-main)]">{r.title}</span>
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                      {r.buttons.map((b: PaperButton, i: number) => (
-                        <span key={b.id} className="flex items-center gap-3">
-                          {i > 0 && <span className="text-[var(--text-muted)]">|</span>}
-                          <PaperLink button={b} />
-                        </span>
+          <h2 className="font-serif-display border-b border-border pb-2 text-2xl font-semibold text-foreground">
+            {g.title}
+          </h2>
+          {g.subgroups.length === 0 && (
+            <p className="py-3 text-sm text-muted-foreground">
+              No paper groups have been added here yet.
+            </p>
+          )}
+          {g.subgroups.map((s) => (
+            <div
+              key={s.id}
+              className="overflow-hidden rounded-lg border border-border bg-card shadow-[var(--shadow-card)]"
+            >
+              <div className="border-b border-border bg-[#f8fafc] px-4 py-2.5">
+                <h3 className="text-sm font-semibold text-foreground">{s.title}</h3>
+              </div>
+              <div className="divide-y divide-border">
+                {s.rows.map((r) => (
+                  <div
+                    key={r.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[#f8fafc]/60"
+                  >
+                    <span className="text-sm font-medium text-foreground">{r.title}</span>
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                      {r.buttons.length === 0 && (
+                        <span className="text-xs text-muted-foreground">No links yet</span>
+                      )}
+                      {r.buttons.map((b) => (
+                        <PaperLink key={b.id} button={b} />
                       ))}
                     </div>
                   </div>
                 ))}
-                {s.rows.length === 0 && <p className="py-3 text-sm text-[var(--text-muted)]">No papers.</p>}
+                {s.rows.length === 0 && (
+                  <p className="px-4 py-3 text-sm text-muted-foreground">
+                    No papers have been added to this group yet.
+                  </p>
+                )}
               </div>
             </div>
           ))}
@@ -46,7 +69,7 @@ export function PapersView({ groups }: { groups: any[] }) {
 /** Board PDFs open in our own viewer; anything else keeps its normal tab. */
 function viewerUrl(url: string, label: string) {
   if (!isViewablePdf(url)) return url;
-  return `/viewer?src=${encodeURIComponent(url)}&title=${encodeURIComponent(label)}`;
+  return `/viewer/?src=${encodeURIComponent(url)}&title=${encodeURIComponent(label)}`;
 }
 
 function PaperLink({ button }: { button: PaperButton }) {
@@ -83,7 +106,12 @@ function PaperLink({ button }: { button: PaperButton }) {
   }
 
   return (
-    <button type="button" onClick={openFile} disabled={loading || (!button.url && !button.storage_path)} className="font-medium text-green-500 hover:underline disabled:cursor-wait disabled:opacity-60">
+    <button
+      type="button"
+      onClick={openFile}
+      disabled={loading || (!button.url && !button.storage_path)}
+      className="inline-flex items-center rounded-md border border-border bg-white px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary disabled:cursor-wait disabled:opacity-60"
+    >
       {loading ? "Opening…" : button.label}
     </button>
   );

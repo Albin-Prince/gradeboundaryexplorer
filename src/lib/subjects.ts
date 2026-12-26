@@ -127,11 +127,28 @@ export function boundarySource(
   data: SubjectData,
   tier: string,
   option?: string,
-): { years: { [year: string]: Boundaries }; maxMark?: number; tier: string; option?: string } {
+): {
+  years: { [year: string]: Boundaries };
+  maxMark?: number;
+  tier: string;
+  option?: string;
+  yearMax?: { [year: string]: number };
+} {
   const route = option ? data.options?.[option] : undefined;
   if (route)
-    return { years: route.years, maxMark: route.max_mark, tier: route.tier || tier, option };
-  return { years: data.years?.[tier] ?? {}, maxMark: data.max_mark?.[tier], tier };
+    return {
+      years: route.years,
+      maxMark: route.max_mark,
+      tier: route.tier || tier,
+      option,
+      yearMax: route.year_max,
+    };
+  return {
+    years: data.years?.[tier] ?? {},
+    maxMark: data.max_mark?.[tier],
+    tier,
+    yearMax: data.year_max?.[tier],
+  };
 }
 
 /**
@@ -176,6 +193,6 @@ export function availableGrades(
 
 export function allHubPaths(): string[] {
   return listBoards().flatMap((board) =>
-    listSubjects(board).map((subject) => `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`),
+    listSubjects(board).map((subject) => `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/`),
   );
 }

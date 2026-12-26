@@ -32,7 +32,11 @@ function splitRun(digits, count, max) {
       const v = Number(digits.slice(i, i + len));
       if (v > prev || v > max) continue;
       const rest = walk(i + len, k - 1, v);
-      if (rest) { const out = [v, ...rest]; memo.set(key, out); return out; }
+      if (rest) {
+        const out = [v, ...rest];
+        memo.set(key, out);
+        return out;
+      }
     }
     memo.set(key, null);
     return null;
@@ -44,7 +48,11 @@ function parseFields(raw, max) {
   const parts = [];
   let i = 0;
   while (i < raw.length) {
-    if (raw.startsWith("n/a", i)) { parts.push(null); i += 3; continue; }
+    if (raw.startsWith("n/a", i)) {
+      parts.push(null);
+      i += 3;
+      continue;
+    }
     if (/\d/.test(raw[i])) {
       let d = "";
       while (i < raw.length && /\d/.test(raw[i])) d += raw[i++];
@@ -54,7 +62,10 @@ function parseFields(raw, max) {
     i += 1;
   }
   const optional = parts.filter((p) => p === null).length;
-  const digits = parts.filter((p) => p && p.digits).map((p) => p.digits).join("");
+  const digits = parts
+    .filter((p) => p && p.digits)
+    .map((p) => p.digits)
+    .join("");
   const needed = 10 - optional;
   if (needed < 1) return null;
   const values = splitRun(digits, needed, max);
@@ -62,7 +73,10 @@ function parseFields(raw, max) {
   const out = [];
   let k = 0;
   for (const part of parts) {
-    if (part === null) { out.push(null); continue; }
+    if (part === null) {
+      out.push(null);
+      continue;
+    }
     let taken = 0;
     while (taken < part.digits.length && k < values.length) {
       out.push(values[k]);
@@ -77,12 +91,20 @@ const records = [];
 let subject = null;
 for (let i = 0; i < lines.length; i++) {
   const line = lines[i].trim();
-  if (/^GCSE /.test(line)) { subject = line.replace(/^GCSE /, "").trim(); continue; }
+  if (/^GCSE /.test(line)) {
+    subject = line.replace(/^GCSE /, "").trim();
+    continue;
+  }
   const head = line.match(/^(J\d{3})([FH])?\s*$/);
   if (!head) continue;
   const [, base, tierSuffix] = head;
   let j = i + 1;
-  while (j < lines.length && !/^Overall/.test(lines[j].trim()) && !/^(J\d{3}|GCSE )/.test(lines[j].trim())) j++;
+  while (
+    j < lines.length &&
+    !/^Overall/.test(lines[j].trim()) &&
+    !/^(J\d{3}|GCSE )/.test(lines[j].trim())
+  )
+    j++;
   if (j >= lines.length || !/^Overall/.test(lines[j].trim())) continue;
   const overall = lines[j].trim().replace(/^Overall/, "");
   const maxMatch = overall.match(/^(\d{3})/);
@@ -99,7 +121,12 @@ for (let i = 0; i < lines.length; i++) {
     j++;
   }
   const fields = parseFields(raw.replace(/\s/g, ""), max);
-  if (!fields || fields.length !== 10) { console.warn("skip " + base + (tierSuffix ?? "") + " fields=" + (fields ? fields.length : "null")); continue; }
+  if (!fields || fields.length !== 10) {
+    console.warn(
+      "skip " + base + (tierSuffix ?? "") + " fields=" + (fields ? fields.length : "null"),
+    );
+    continue;
+  }
   records.push({ base, tier: tierSuffix ?? "", subject, max, grades: fields.slice(0, 9) });
 }
 
@@ -117,10 +144,17 @@ const lookup = (name) => {
   return csvSubjects.get(first) ?? null;
 };
 
-const existing = new Set(fs.readFileSync(CSV, "utf8").trimEnd().split("\n").slice(1).map((l) => {
-  const c = l.split(",");
-  return c[0] + "|" + c[1] + "|" + c[2] + "|" + c[4] + "|" + c[5];
-}));
+const existing = new Set(
+  fs
+    .readFileSync(CSV, "utf8")
+    .trimEnd()
+    .split("\n")
+    .slice(1)
+    .map((l) => {
+      const c = l.split(",");
+      return c[0] + "|" + c[1] + "|" + c[2] + "|" + c[4] + "|" + c[5];
+    }),
+);
 
 const rows = [];
 for (const r of records) {

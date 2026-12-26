@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -26,147 +26,64 @@ import {
 } from "lucide-react";
 import { DATA, GRADE_COLORS, gradeForMark, gradesFor } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
-import { boardSlug, hubPath, subjectSlug } from "@/lib/subject-urls";
+import {
+  canonicalTierKey,
+  displayTier,
+  isGcseScience,
+  scienceTierGapNote,
+  tierBoundaryData,
+} from "@/lib/science-tiers";
+import { hubPath, subjectSlug } from "@/lib/subject-urls";
 import { parseCsvLine, toResultsCsv } from "@/lib/mocks-csv";
-
-export { parseCsvLine, toResultsCsv };
-
-export const COLOR_PALETTE = [
-  "#3b82f6",
-  "#ef4444",
-  "#10b981",
-  "#f59e0b",
-  "#8b5cf6",
-  "#ec4899",
-  "#14b8a6",
-  "#f97316",
-  "#6366f1",
-  "#84cc16",
-  "#06b6d4",
-  "#a855f7",
-];
+import {
+  academicYearOf,
+  COLOR_PALETTE,
+  downloadTextFile,
+  isDuplicateLabel,
+  isFutureDate,
+  isTestEntry,
+  loadTargetGrade,
+  marksOf,
+  saveTargetGrade,
+  today,
+  trendPercents,
+  type ExistingResult,
+} from "@/lib/mocks-utils";
 
 const INPUT =
   "w-full rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2.5 text-sm text-[var(--text-main)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/10 disabled:opacity-50";
 
-/** Local helpers shared by the follow-up improvements (no schema changes). */
-export function isFutureDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  return value > today();
-}
-
-export function isDuplicateLabel(
-  entries: { mock_label?: string; mock_date?: string }[],
-  label: string,
-  date: string,
-  ignoreId?: string,
-): boolean {
-  const needle = label.trim().toLowerCase();
-  return entries.some(
-    (entry) =>
-      (entry as { id?: string }).id !== ignoreId &&
-      (entry.mock_label ?? "").trim().toLowerCase() === needle &&
-      (entry.mock_date ?? "") === date,
-  );
-}
-
-function targetStorageKey(first: {
-  qual: string;
-  board: string;
-  subject: string;
-  tier: string;
-}): string {
-  return `mock-target|${first.qual}|${first.board}|${first.subject}|${first.tier}`;
-}
-
-export function loadTargetGrade(first: {
-  qual: string;
-  board: string;
-  subject: string;
-  tier: string;
-}): string {
-  try {
-    return localStorage.getItem(targetStorageKey(first)) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-export function saveTargetGrade(
-  first: { qual: string; board: string; subject: string; tier: string },
-  grade: string,
-): void {
-  try {
-    if (grade) localStorage.setItem(targetStorageKey(first), grade);
-    else localStorage.removeItem(targetStorageKey(first));
-  } catch {
-    /* private mode — targets simply do not persist */
-  }
-}
-
-export function academicYearOf(date: string): string {
-  const year = Number((date ?? "").slice(0, 4));
-  if (!Number.isFinite(year)) return "Unknown";
-  const month = Number((date ?? "").slice(5, 7));
-  const start = month >= 9 ? year : year - 1;
-  return `${start}–${String(start + 1).slice(2)}`;
-}
-
-export function trendPercents(values: number[]): number[] {
-  if (values.length < 2) return values.slice();
-  const n = values.length;
-  const sumX = ((n - 1) * n) / 2;
-  const sumY = values.reduce((a, b) => a + b, 0);
-  const sumXY = values.reduce((a, b, i) => a + b * i, 0);
-  const sumXX = values.reduce((a, _b, i) => a + i * i, 0);
-  const denominator = n * sumXX - sumX * sumX;
-  if (denominator === 0) return values.slice();
-  const slope = (n * sumXY - sumX * sumY) / denominator;
-  const intercept = (sumY - slope * sumX) / n;
-  return values.map((_, i) => Math.max(0, Math.min(100, Math.round(intercept + slope * i))));
-}
-
-export function downloadTextFile(filename: string, text: string, mime = "text/csv"): void {
-  const blob = new Blob([text], { type: `${mime};charset=utf-8` });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export function subjectHubPath(board: string, subject: string): string {
-  try {
-    return hubPath(board, subject);
-  } catch {
-    return `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
-  }
+/** Boundary rows and the shown tier name for a saved subject or result. */
+function boundaryLookup(item: { qual: string; board: string; subject: string; tier: string }) {
+  const raw = DATA[item.qual]?.[item.board]?.[item.subject] ?? null;
+  return {
+    data: tierBoundaryData(item.qual, item.subject, raw),
+    tier: displayTier(item.qual, item.subject, item.tier),
+    science: isGcseScience(item.qual, item.subject),
+  };
 }
 
 /** Shared placeholder while the session or the saved results are still loading. */
 export function MocksSkeleton() {
   return (
     <div className="pb-24" aria-busy="true">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
-        <div className="h-8 w-44 rounded-md bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
-        <div className="mt-3 h-4 w-full max-w-xl rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
-      </div>
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-7 sm:px-6">
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <div className="h-4 w-36 rounded bg-muted motion-safe:animate-pulse" />
+          <div className="mt-3 h-9 w-48 rounded-md bg-muted motion-safe:animate-pulse" />
+          <div className="mt-3 h-4 w-full max-w-xl rounded bg-muted motion-safe:animate-pulse" />
+        </div>
+      </section>
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <span className="sr-only">Loading your saved results…</span>
         {[0, 1].map((index) => (
-          <section
-            key={index}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5"
-          >
-            <div className="h-4 w-48 rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
-            <div className="mt-3 h-3 w-64 rounded bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
-            <div className="mt-6 h-40 rounded-xl bg-[var(--table-head-bg)] motion-safe:animate-pulse" />
+          <section key={index} className="card-panel p-5">
+            <div className="h-4 w-48 rounded bg-muted motion-safe:animate-pulse" />
+            <div className="mt-3 h-3 w-64 rounded bg-muted motion-safe:animate-pulse" />
+            <div className="mt-6 h-40 rounded-md bg-muted motion-safe:animate-pulse" />
           </section>
         ))}
-      </main>
+      </div>
     </div>
   );
 }
@@ -186,18 +103,18 @@ export function MocksLoadError({
 }) {
   return (
     <div className="pb-24">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
-        <h1 className="text-[28px] font-bold tracking-tight sm:text-3xl">My progress</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Every mock, paper and test in one place — as a percentage, with the grade your latest mock
-          would have earned.
-        </p>
-      </div>
-      <main className="mx-auto w-full max-w-6xl px-4 py-7 sm:px-6">
-        <section
-          role="alert"
-          className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 sm:p-6"
-        >
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <p className="eyebrow">Academic Progress Ledger</p>
+          <h1 className="mt-3">My progress</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Every mock, single paper, and class test in one ledger — tracked as percentages against
+            published exam board grade boundaries.
+          </p>
+        </div>
+      </section>
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+        <section role="alert" className="card-panel p-5 sm:p-6">
           <div className="flex items-start gap-3">
             <AlertTriangle
               aria-hidden="true"
@@ -223,7 +140,7 @@ export function MocksLoadError({
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
@@ -231,37 +148,123 @@ export function MocksLoadError({
 type DraftPaper = { mark: number | ""; max: number | "" };
 type MockMode = "full" | "paper1" | "paper2" | "both";
 
-const blankPaper = (): DraftPaper => ({ mark: "", max: "" });
-const today = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export type MockEntry = {
+  id?: string;
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+  mock_label: string;
+  mock_color?: string | null;
+  mock_date: string;
+  marks?: unknown;
+  max_marks?: unknown;
+  notes?: string | null;
+  created_at?: string | null;
 };
+
+export type PinnedSubject = {
+  id: string;
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+  created_at?: string | null;
+};
+
+type AddMockInput = {
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+  mock_label: string;
+  mock_color: string;
+  mock_date: string;
+  marks: Record<string, number>;
+  max_marks: Record<string, number>;
+  notes?: string;
+};
+
+type AddMockFn = (args: { data: AddMockInput }) => Promise<unknown>;
+
+type PaperPoint = { mark: number; max: number; percent: number };
+
+type MockChartPoint = {
+  date: string;
+  dateLabel: string;
+  label: string;
+  kind: string;
+  percent: number;
+  mark: number;
+  maxMark: number;
+  color: string;
+  p1: PaperPoint | null;
+  p2: PaperPoint | null;
+};
+
+type GradeChartPoint = Pick<
+  MockChartPoint,
+  "date" | "dateLabel" | "label" | "mark" | "maxMark" | "percent" | "color"
+>;
+
+type PaperChartPoint = {
+  label: string;
+  dateLabel: string;
+  p1Percent: number | null;
+  p2Percent: number | null;
+  p1: PaperPoint | null;
+  p2: PaperPoint | null;
+};
+
+type TestChartPoint = {
+  date: string;
+  dateLabel: string;
+  label: string;
+  topic: string;
+  percent: number;
+  mark: number;
+  maxMark: number;
+  color: string;
+};
+
+type TooltipPayload<T> = {
+  active?: boolean;
+  payload?: ReadonlyArray<{ payload?: T }>;
+};
+
+type ChartDotProps = { cx?: number; cy?: number; index?: number };
+
+function errorMessage(error: unknown, fallback: string): string {
+  if (error && typeof error === "object" && "message" in error) {
+    const message = (error as { message?: unknown }).message;
+    if (typeof message === "string" && message) return message;
+  }
+  return fallback;
+}
+
+const blankPaper = (): DraftPaper => ({ mark: "", max: "" });
 
 function percentOf(mark: number, max: number): number {
   if (!Number.isFinite(mark) || !Number.isFinite(max) || max <= 0) return 0;
   return Math.max(0, Math.min(100, Math.round((mark / max) * 100)));
 }
 
-function overallOf(entry: any) {
-  const mark = Number(entry?.marks?.overall);
-  const max = Number(entry?.max_marks?.overall);
+function overallOf(entry: MockEntry) {
+  const mark = Number(marksOf(entry?.marks).overall);
+  const max = Number(marksOf(entry?.max_marks).overall);
   const safeMark = Number.isFinite(mark) ? mark : 0;
   const safeMax = Number.isFinite(max) && max > 0 ? max : 1;
   return { mark: safeMark, max: safeMax, percent: percentOf(safeMark, safeMax) };
 }
 
-export function isTestEntry(entry: any): boolean {
-  return Number(entry?.marks?.__test) === 1;
-}
-
-function paperScore(entry: any, key: "paper1" | "paper2") {
-  const mark = Number(entry?.marks?.[key]);
-  const max = Number(entry?.max_marks?.[key]);
+function paperScore(entry: MockEntry, key: "paper1" | "paper2") {
+  const mark = Number(marksOf(entry?.marks)[key]);
+  const max = Number(marksOf(entry?.max_marks)[key]);
   if (!Number.isFinite(mark) || !Number.isFinite(max) || max <= 0) return null;
   return { mark, max, percent: percentOf(mark, max) };
 }
 
-function entryKind(entry: any): string {
+function entryKind(entry: MockEntry): string {
   const p1 = paperScore(entry, "paper1");
   const p2 = paperScore(entry, "paper2");
   if (p1 && p2) return "Papers 1 + 2";
@@ -288,15 +291,15 @@ function formatLongDate(value: string): string {
   return formatDate(value, { day: "numeric", month: "short", year: "numeric" });
 }
 
-function groupBySubject(entries: any[]): [string, any[]][] {
-  const groups = new Map<string, any[]>();
+function groupBySubject(entries: MockEntry[]): [string, MockEntry[]][] {
+  const groups = new Map<string, MockEntry[]>();
   for (const entry of entries) {
     const key = `${entry.qual}|${entry.board}|${entry.subject}|${entry.tier}`;
     const list = groups.get(key);
     if (list) list.push(entry);
     else groups.set(key, [entry]);
   }
-  const latestDate = (list: any[]) =>
+  const latestDate = (list: MockEntry[]) =>
     list.reduce((latest, entry) => {
       const date = entry.mock_date ?? "";
       return date > latest ? date : latest;
@@ -305,9 +308,9 @@ function groupBySubject(entries: any[]): [string, any[]][] {
   return [...groups.entries()].sort((a, b) => latestDate(b[1]).localeCompare(latestDate(a[1])));
 }
 
-function groupLabel(list: any[]): string {
+function groupLabel(list: MockEntry[]): string {
   const first = list[0];
-  return `${subjectLabel(first.board, first.subject)} · ${first.qual} · ${first.tier}`;
+  return `${subjectLabel(first.board, first.subject)} · ${first.qual} · ${displayTier(first.qual, first.subject, first.tier)}`;
 }
 
 function SubjectPicker({
@@ -315,7 +318,7 @@ function SubjectPicker({
   value,
   onChange,
 }: {
-  groups: [string, any[]][];
+  groups: [string, MockEntry[]][];
   value: string;
   onChange: (value: string) => void;
 }) {
@@ -366,14 +369,14 @@ export function AddMockForm({
   presetNonce = 0,
   existing = [],
 }: {
-  pinned: any[];
+  pinned: PinnedSubject[];
   onAdded: () => void;
-  addMockFn: any;
+  addMockFn: AddMockFn;
   mockCount: number;
   embedded?: boolean;
   presetPinId?: string;
   presetNonce?: number;
-  existing?: any[];
+  existing?: ExistingResult[];
 }) {
   const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [label, setLabel] = useState("");
@@ -388,8 +391,11 @@ export function AddMockForm({
 
   const pin = pinned.find((item) => item.id === pinId) ?? pinned[0];
   const pinIdx = pin ? pinned.findIndex((item) => item.id === pin.id) : 0;
-  const subjData = pin ? DATA[pin.qual]?.[pin.board]?.[pin.subject] : null;
-  const maxMark = pin && subjData ? (subjData.max_mark[pin.tier] ?? 0) : 0;
+  const lookup = pin ? boundaryLookup(pin) : null;
+  const maxMark = lookup?.data ? (lookup.data.max_mark[lookup.tier] ?? 0) : 0;
+  const pinGap = Boolean(
+    pin && lookup?.science && Object.keys(lookup.data?.years?.[lookup.tier] ?? {}).length === 0,
+  );
 
   useEffect(() => {
     if (!pinned.some((item) => item.id === pinId)) setPinId(pinned[0]?.id ?? "");
@@ -524,8 +530,8 @@ export function AddMockForm({
       setP1(blankPaper());
       setP2(blankPaper());
       onAdded();
-    } catch (e: any) {
-      setErr(e.message || "Could not save this result.");
+    } catch (error: unknown) {
+      setErr(errorMessage(error, "Could not save this result."));
     } finally {
       setBusy(false);
     }
@@ -553,31 +559,51 @@ export function AddMockForm({
           </p>
         </>
       )}
+      {pinGap && pin && lookup ? (
+        <p
+          className={
+            (embedded ? "mb-3 " : "mt-3 ") +
+            "rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300"
+          }
+        >
+          No {lookup.tier} grade boundaries yet. {scienceTierGapNote(lookup.tier, pin.subject)}{" "}
+          Enter the marks yourself; the grade will show ?.
+        </p>
+      ) : null}
       <form
         onSubmit={submit}
         className={embedded ? "grid gap-3 md:grid-cols-4" : "mt-4 grid gap-3 md:grid-cols-4"}
       >
         <div className="md:col-span-2">
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="mock-subject"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Subject
           </label>
           <select
+            id="mock-subject"
             value={pin?.id ?? ""}
             onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
             {pinned.map((p) => (
               <option key={p.id} value={p.id}>
-                {subjectLabel(p.board, p.subject)} · {p.board} · {p.tier}
+                {subjectLabel(p.board, p.subject)} · {p.board} ·{" "}
+                {displayTier(p.qual, p.subject, p.tier)}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="mock-name"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Mock or paper name
           </label>
           <input
+            id="mock-name"
             value={label}
             onChange={(e) => setLabel(e.target.value)}
             maxLength={50}
@@ -585,10 +611,14 @@ export function AddMockForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="mock-date"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Date
           </label>
           <input
+            id="mock-date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -629,10 +659,14 @@ export function AddMockForm({
         {mode === "full" && (
           <>
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+              <label
+                htmlFor="mock-score"
+                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+              >
                 Score
               </label>
               <input
+                id="mock-score"
                 type="number"
                 min={0}
                 value={fullMark}
@@ -641,10 +675,14 @@ export function AddMockForm({
               />
             </div>
             <div>
-              <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+              <label
+                htmlFor="mock-max"
+                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+              >
                 Out of
               </label>
               <input
+                id="mock-max"
                 type="number"
                 min={1}
                 value={fullMax}
@@ -703,13 +741,18 @@ function PaperFields({
   paper: DraftPaper;
   onChange: (value: DraftPaper) => void;
 }) {
+  const id = useId();
   return (
     <>
       <div>
-        <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+        <label
+          htmlFor={`${id}-score`}
+          className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+        >
           {title} score
         </label>
         <input
+          id={`${id}-score`}
           type="number"
           min={0}
           value={paper.mark}
@@ -720,10 +763,14 @@ function PaperFields({
         />
       </div>
       <div>
-        <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+        <label
+          htmlFor={`${id}-max`}
+          className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+        >
           {title} out of
         </label>
         <input
+          id={`${id}-max`}
           type="number"
           min={1}
           value={paper.max}
@@ -747,14 +794,14 @@ export function AddTestForm({
   presetNonce = 0,
   existing = [],
 }: {
-  pinned: any[];
+  pinned: PinnedSubject[];
   onAdded: () => void;
-  addMockFn: any;
+  addMockFn: AddMockFn;
   testCount: number;
   embedded?: boolean;
   presetPinId?: string;
   presetNonce?: number;
-  existing?: any[];
+  existing?: ExistingResult[];
 }) {
   const [pinId, setPinId] = useState(presetPinId || pinned[0]?.id || "");
   const [name, setName] = useState("");
@@ -838,8 +885,8 @@ export function AddTestForm({
       setScore("");
       setMax("");
       onAdded();
-    } catch (e: any) {
-      setErr(e.message || "Could not save this test.");
+    } catch (error: unknown) {
+      setErr(errorMessage(error, "Could not save this test."));
     } finally {
       setBusy(false);
     }
@@ -868,26 +915,35 @@ export function AddTestForm({
         className={embedded ? "grid gap-3 md:grid-cols-4" : "mt-4 grid gap-3 md:grid-cols-4"}
       >
         <div className="md:col-span-2">
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-subject"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Subject
           </label>
           <select
+            id="test-subject"
             value={pin?.id ?? ""}
             onChange={(e) => setPinId(e.target.value)}
             className={INPUT}
           >
             {pinned.map((p) => (
               <option key={p.id} value={p.id}>
-                {subjectLabel(p.board, p.subject)} · {p.board} · {p.tier}
+                {subjectLabel(p.board, p.subject)} · {p.board} ·{" "}
+                {displayTier(p.qual, p.subject, p.tier)}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-name"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Test name
           </label>
           <input
+            id="test-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={50}
@@ -896,10 +952,14 @@ export function AddTestForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-date"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Date
           </label>
           <input
+            id="test-date"
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
@@ -907,10 +967,14 @@ export function AddTestForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-score"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Score
           </label>
           <input
+            id="test-score"
             type="number"
             min={0}
             value={score}
@@ -919,10 +983,14 @@ export function AddTestForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-max"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Out of
           </label>
           <input
+            id="test-max"
             type="number"
             min={1}
             value={max}
@@ -939,10 +1007,14 @@ export function AddTestForm({
           </span>
         </div>
         <div className="md:col-span-4">
-          <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+          <label
+            htmlFor="test-topic"
+            className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+          >
             Topic covered
           </label>
           <textarea
+            id="test-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
             maxLength={500}
@@ -981,9 +1053,9 @@ type EditPayload = {
   notes?: string;
 };
 
-function paperDraft(entry: any, key: string): DraftPaper {
-  const mark = Number(entry?.marks?.[key]);
-  const max = Number(entry?.max_marks?.[key]);
+function paperDraft(entry: MockEntry, key: string): DraftPaper {
+  const mark = Number(marksOf(entry?.marks)[key]);
+  const max = Number(marksOf(entry?.max_marks)[key]);
   return { mark: Number.isFinite(mark) ? mark : "", max: Number.isFinite(max) ? max : "" };
 }
 
@@ -1008,13 +1080,13 @@ export function EditResultDialog({
   onSave,
   existing = [],
 }: {
-  entry: any;
+  entry: MockEntry;
   onClose: () => void;
   onSave: (payload: EditPayload) => Promise<void>;
-  existing?: any[];
+  existing?: ExistingResult[];
 }) {
   const test = isTestEntry(entry);
-  const papers = Object.keys(entry?.marks || {})
+  const papers = Object.keys(marksOf(entry?.marks))
     .filter((key) => key.startsWith("paper"))
     .sort();
   const hasPapers = !test && papers.length > 0;
@@ -1077,8 +1149,8 @@ export function EditResultDialog({
     setBusy(true);
     setErr("");
     try {
-      const nextMarks: Record<string, number> = { ...(entry.marks || {}) };
-      const nextMax: Record<string, number> = { ...(entry.max_marks || {}) };
+      const nextMarks: Record<string, number> = { ...marksOf(entry.marks) };
+      const nextMax: Record<string, number> = { ...marksOf(entry.max_marks) };
       if (test) {
         nextMarks.overall = Number(score);
         nextMax.overall = Number(max);
@@ -1103,8 +1175,8 @@ export function EditResultDialog({
         notes: test ? topic.trim() : (entry.notes ?? undefined),
       });
       onClose();
-    } catch (error: any) {
-      setErr(error.message || "Could not save these changes.");
+    } catch (error: unknown) {
+      setErr(errorMessage(error, "Could not save these changes."));
     } finally {
       setBusy(false);
     }
@@ -1129,7 +1201,8 @@ export function EditResultDialog({
               {test ? "Edit test" : "Edit result"}
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-              {subjectLabel(entry.board, entry.subject)} · {entry.qual} · {entry.tier}
+              {subjectLabel(entry.board, entry.subject)} · {entry.qual} ·{" "}
+              {displayTier(entry.qual, entry.subject, entry.tier)}
             </p>
           </div>
           <button
@@ -1144,10 +1217,14 @@ export function EditResultDialog({
 
         <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+            <label
+              htmlFor="edit-result-name"
+              className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+            >
               Name
             </label>
             <input
+              id="edit-result-name"
               autoFocus
               value={label}
               onChange={(event) => setLabel(event.target.value)}
@@ -1156,10 +1233,14 @@ export function EditResultDialog({
             />
           </div>
           <div>
-            <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+            <label
+              htmlFor="edit-result-date"
+              className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+            >
               Date
             </label>
             <input
+              id="edit-result-date"
               type="date"
               value={date}
               onChange={(event) => setDate(event.target.value)}
@@ -1224,10 +1305,14 @@ export function EditResultDialog({
           ) : (
             <>
               <div>
-                <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+                <label
+                  htmlFor="edit-result-score"
+                  className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+                >
                   Score
                 </label>
                 <input
+                  id="edit-result-score"
                   type="number"
                   min={0}
                   value={score}
@@ -1238,10 +1323,14 @@ export function EditResultDialog({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+                <label
+                  htmlFor="edit-result-max"
+                  className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+                >
                   Out of
                 </label>
                 <input
+                  id="edit-result-max"
                   type="number"
                   min={1}
                   value={max}
@@ -1256,10 +1345,14 @@ export function EditResultDialog({
 
           {test ? (
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+              <label
+                htmlFor="edit-result-topic"
+                className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]"
+              >
                 Topic covered
               </label>
               <textarea
+                id="edit-result-topic"
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
                 maxLength={500}
@@ -1303,7 +1396,7 @@ export function ConfirmDeleteDialog({
   onClose,
   onDelete,
 }: {
-  entry: any;
+  entry: MockEntry;
   onClose: () => void;
   onDelete: () => Promise<void>;
 }) {
@@ -1318,8 +1411,8 @@ export function ConfirmDeleteDialog({
     try {
       await onDelete();
       onClose();
-    } catch (error: any) {
-      setErr(error.message || "Could not delete this result.");
+    } catch (error: unknown) {
+      setErr(errorMessage(error, "Could not delete this result."));
     } finally {
       setBusy(false);
     }
@@ -1380,10 +1473,10 @@ export function MockProgress({
   onLogResult,
   yearFilter = "all",
 }: {
-  mocks: any[];
-  onDelete: (entry: any) => void;
-  onEdit: (entry: any) => void;
-  onLogResult: (entry: any) => void;
+  mocks: MockEntry[];
+  onDelete: (entry: MockEntry) => void;
+  onEdit: (entry: MockEntry) => void;
+  onLogResult: (entry: MockEntry) => void;
   yearFilter?: string;
 }) {
   const entries = useMemo(
@@ -1444,24 +1537,26 @@ function MockSubjectSection({
   onEdit,
   onLogResult,
 }: {
-  entries: any[];
-  onDelete: (entry: any) => void;
-  onEdit: (entry: any) => void;
-  onLogResult: (entry: any) => void;
+  entries: MockEntry[];
+  onDelete: (entry: MockEntry) => void;
+  onEdit: (entry: MockEntry) => void;
+  onLogResult: (entry: MockEntry) => void;
 }) {
   const [showCompare, setShowCompare] = useState(false);
   const [selectedGrade, setSelectedGrade] = useState("");
   const [yearOverride, setYearOverride] = useState("");
   const first = entries[0];
-  const subjData = DATA[first.qual]?.[first.board]?.[first.subject];
-  const qualificationMax = subjData?.max_mark?.[first.tier] || 100;
+  const lookup = boundaryLookup(first);
+  const subjData = lookup.data;
+  const displayName = lookup.tier;
+  const qualificationMax = subjData?.max_mark?.[displayName] || 100;
   const [targetGrade, setTargetGrade] = useState(() => loadTargetGrade(first));
   const sorted = [...entries].sort((a, b) => {
     const byDate = (a.mock_date || "").localeCompare(b.mock_date || "");
     return byDate !== 0 ? byDate : (a.created_at || "").localeCompare(b.created_at || "");
   });
   const latest = sorted[sorted.length - 1];
-  const latestYears = Object.keys(subjData?.years?.[first.tier] ?? {})
+  const latestYears = Object.keys(subjData?.years?.[displayName] ?? {})
     .map(Number)
     .filter(Number.isFinite);
   const availableYears = [...latestYears].sort((a, b) => b - a);
@@ -1469,9 +1564,9 @@ function MockSubjectSection({
   const boundaryYear =
     yearOverride && latestYears.includes(Number(yearOverride)) ? Number(yearOverride) : latestYear;
   const latestBoundaries =
-    boundaryYear != null ? (subjData?.years?.[first.tier]?.[String(boundaryYear)] ?? {}) : {};
+    boundaryYear != null ? (subjData?.years?.[displayName]?.[String(boundaryYear)] ?? {}) : {};
   const latestMax =
-    (boundaryYear != null && subjData?.year_max?.[first.tier]?.[String(boundaryYear)]) ||
+    (boundaryYear != null && subjData?.year_max?.[displayName]?.[String(boundaryYear)]) ||
     qualificationMax;
   const latestTotal = overallOf(latest);
   const latestKind = entryKind(latest);
@@ -1487,7 +1582,10 @@ function MockSubjectSection({
       ? gradeForMark(Math.round(scaledLatest), latestBoundaries, first.qual)
       : "?";
   useEffect(() => {
-    saveTargetGrade(first, targetGrade);
+    saveTargetGrade(
+      { qual: first.qual, board: first.board, subject: first.subject, tier: first.tier },
+      targetGrade,
+    );
   }, [first.qual, first.board, first.subject, first.tier, targetGrade]);
   const targetBoundary = targetGrade ? Number(latestBoundaries[targetGrade]) : NaN;
   const targetPercent =
@@ -1552,9 +1650,15 @@ function MockSubjectSection({
             </button>
           </div>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
-            {first.board} · {first.qual} · {first.tier} · Best {best}% · Average {average}% ·{" "}
+            {first.board} · {first.qual} · {displayName} · Best {best}% · Average {average}% ·{" "}
             {chartData.length} {chartData.length === 1 ? "result" : "results"}
           </p>
+          {lookup.science && latestYears.length === 0 ? (
+            <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--text-muted)]">
+              No {displayName} grade boundaries yet.{" "}
+              {scienceTierGapNote(displayName, first.subject)}
+            </p>
+          ) : null}
         </div>
         <div className="flex items-center gap-3">
           <div className="text-right">
@@ -1568,11 +1672,13 @@ function MockSubjectSection({
                 {latestTotal.percent}%
               </span>
             </p>
-            <GradeBasis
-              year={boundaryYear}
-              estimated={latestIsEstimate}
-              subject={subjectLabel(first.board, first.subject)}
-            />
+            {boundaryYear != null ? (
+              <GradeBasis
+                year={boundaryYear}
+                estimated={latestIsEstimate}
+                subject={subjectLabel(first.board, first.subject)}
+              />
+            ) : null}
           </div>
           <span
             className="grid h-10 min-w-10 place-items-center rounded-full px-2 text-base font-bold text-white shadow-sm"
@@ -1736,8 +1842,9 @@ function MockSubjectSection({
                   stroke="#94a3b8"
                   strokeWidth={1.5}
                   isAnimationActive={false}
-                  dot={(props: any) => {
-                    const { cx, cy, index } = props;
+                  dot={(props: ChartDotProps) => {
+                    const { cx, cy } = props;
+                    const index = props.index ?? 0;
                     return (
                       <circle
                         key={String(chartData[index]?.date ?? index) + "-" + index}
@@ -1790,6 +1897,7 @@ function MockSubjectSection({
             <label className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
               Boundary for
               <select
+                aria-label="Boundary grade"
                 value={activeGrade}
                 onChange={(event) => setSelectedGrade(event.target.value)}
                 className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
@@ -1836,13 +1944,13 @@ function MockSubjectSection({
             .reverse()
             .map((m) => {
               const total = overallOf(m);
-              const paperKeys = Object.keys(m.marks || {})
+              const paperKeys = Object.keys(marksOf(m.marks))
                 .filter((key) => key.startsWith("paper"))
                 .sort();
               const paperDetail = paperKeys
                 .map((key) => {
-                  const mark = Number(m.marks?.[key]);
-                  const max = Number(m.max_marks?.[key]);
+                  const mark = Number(marksOf(m.marks)[key]);
+                  const max = Number(marksOf(m.max_marks)[key]);
                   return (
                     "P" +
                     key.replace("paper", "") +
@@ -1975,7 +2083,13 @@ export function OnboardingChecklist({
   );
 }
 
-export function SubjectExportButtons({ entries, filename }: { entries: any[]; filename: string }) {
+export function SubjectExportButtons({
+  entries,
+  filename,
+}: {
+  entries: MockEntry[];
+  filename: string;
+}) {
   return (
     <span className="inline-flex items-center gap-1">
       <button
@@ -2007,7 +2121,7 @@ export function ReviseLinks({
   subject: string;
   average: number;
 }) {
-  const hub = subjectHubPath(board, subject);
+  const hub = hubPath(board, subject);
   return (
     <div className="border-t border-[var(--border)] px-5 py-4 sm:px-6">
       <p className="text-xs leading-relaxed text-[var(--text-muted)]">
@@ -2033,8 +2147,8 @@ export function BulkImport({
   addMockFn,
   onAdded,
 }: {
-  pinned: any[];
-  addMockFn: any;
+  pinned: PinnedSubject[];
+  addMockFn: AddMockFn;
   onAdded: () => void;
 }) {
   const [busy, setBusy] = useState(false);
@@ -2107,7 +2221,9 @@ export function BulkImport({
         }
         const pin =
           qual && board && subject && tier
-            ? byPin.get(`${qual}|${board}|${subject}|${tier}`.toLowerCase())
+            ? byPin.get(
+                `${qual}|${board}|${subject}|${canonicalTierKey(qual, subject, tier)}`.toLowerCase(),
+              )
             : (pinned[0] ?? null);
         if (!pin) {
           errors.push(`Row ${index + 1}: subject not pinned.`);
@@ -2189,7 +2305,7 @@ export function BulkImport({
   );
 }
 
-function MockTooltip({ active, payload }: any) {
+function MockTooltip({ active, payload }: TooltipPayload<MockChartPoint>) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   if (!point) return null;
@@ -2227,7 +2343,7 @@ function GradeChart({
   maxMark,
   height = 150,
 }: {
-  data: any[];
+  data: GradeChartPoint[];
   grade: string;
   boundaryPercent: number;
   boundaryMark: number;
@@ -2295,8 +2411,9 @@ function GradeChart({
               stroke="#94a3b8"
               strokeWidth={1.5}
               isAnimationActive={false}
-              dot={(props: any) => {
-                const { cx, cy, index } = props;
+              dot={(props: ChartDotProps) => {
+                const { cx, cy } = props;
+                const index = props.index ?? 0;
                 return (
                   <circle
                     key={String(data[index]?.date ?? index) + "-" + index}
@@ -2318,7 +2435,19 @@ function GradeChart({
   );
 }
 
-function GradeTooltip({ active, payload, grade, boundaryPercent, boundaryMark, maxMark }: any) {
+function GradeTooltip({
+  active,
+  payload,
+  grade,
+  boundaryPercent,
+  boundaryMark,
+  maxMark,
+}: TooltipPayload<GradeChartPoint> & {
+  grade: string;
+  boundaryPercent: number;
+  boundaryMark: number;
+  maxMark: number;
+}) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   if (!point) return null;
@@ -2349,7 +2478,7 @@ function GradeTooltip({ active, payload, grade, boundaryPercent, boundaryMark, m
   );
 }
 
-function PaperComparison({ entries }: { entries: any[] }) {
+function PaperComparison({ entries }: { entries: MockEntry[] }) {
   const data = entries.map((entry) => {
     const p1 = paperScore(entry, "paper1");
     const p2 = paperScore(entry, "paper2");
@@ -2364,10 +2493,10 @@ function PaperComparison({ entries }: { entries: any[] }) {
   });
   const p1Values = data
     .map((point) => point.p1Percent)
-    .filter((value) => value != null) as number[];
+    .filter((value): value is number => value != null);
   const p2Values = data
     .map((point) => point.p2Percent)
-    .filter((value) => value != null) as number[];
+    .filter((value): value is number => value != null);
   const average = (values: number[]) =>
     values.length
       ? Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
@@ -2440,7 +2569,7 @@ function PaperComparison({ entries }: { entries: any[] }) {
   );
 }
 
-function PaperTooltip({ active, payload }: any) {
+function PaperTooltip({ active, payload }: TooltipPayload<PaperChartPoint>) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   if (!point) return null;
@@ -2469,10 +2598,10 @@ export function TestProgress({
   onLogResult,
   yearFilter = "all",
 }: {
-  mocks: any[];
-  onDelete: (entry: any) => void;
-  onEdit: (entry: any) => void;
-  onLogResult: (entry: any) => void;
+  mocks: MockEntry[];
+  onDelete: (entry: MockEntry) => void;
+  onEdit: (entry: MockEntry) => void;
+  onLogResult: (entry: MockEntry) => void;
   yearFilter?: string;
 }) {
   const tests = useMemo(
@@ -2535,10 +2664,10 @@ function TestSubjectSection({
   onEdit,
   onLogResult,
 }: {
-  entries: any[];
-  onDelete: (entry: any) => void;
-  onEdit: (entry: any) => void;
-  onLogResult: (entry: any) => void;
+  entries: MockEntry[];
+  onDelete: (entry: MockEntry) => void;
+  onEdit: (entry: MockEntry) => void;
+  onLogResult: (entry: MockEntry) => void;
 }) {
   const first = entries[0];
   const sorted = [...entries].sort((a, b) => {
@@ -2581,8 +2710,9 @@ function TestSubjectSection({
             </button>
           </div>
           <p className="mt-1 text-xs text-[var(--text-muted)]">
-            {first.board} · {first.qual} · {first.tier} · Best {best}% · Average {average}% ·{" "}
-            {chartData.length} {chartData.length === 1 ? "test" : "tests"}
+            {first.board} · {first.qual} · {displayTier(first.qual, first.subject, first.tier)} ·
+            Best {best}% · Average {average}% · {chartData.length}{" "}
+            {chartData.length === 1 ? "test" : "tests"}
           </p>
         </div>
         <div className="text-right">
@@ -2654,8 +2784,9 @@ function TestSubjectSection({
                   stroke="#94a3b8"
                   strokeWidth={1.5}
                   isAnimationActive={false}
-                  dot={(props: any) => {
-                    const { cx, cy, index } = props;
+                  dot={(props: ChartDotProps) => {
+                    const { cx, cy } = props;
+                    const index = props.index ?? 0;
                     return (
                       <circle
                         key={String(chartData[index]?.date ?? index) + "-" + index}
@@ -2735,7 +2866,7 @@ function TestSubjectSection({
   );
 }
 
-function TestTooltip({ active, payload }: any) {
+function TestTooltip({ active, payload }: TooltipPayload<TestChartPoint>) {
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   if (!point) return null;

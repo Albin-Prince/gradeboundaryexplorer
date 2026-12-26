@@ -12,7 +12,10 @@ const seen = new Set();
 const deduped = [];
 let dupes = 0;
 for (const line of data) {
-  if (seen.has(line)) { dupes++; continue; }
+  if (seen.has(line)) {
+    dupes++;
+    continue;
+  }
   seen.add(line);
   deduped.push(line);
 }
@@ -37,9 +40,15 @@ function toGrades(tokens, max) {
   let i = 0;
   const cells = {};
   while (i < tokens.length) {
-    if (tokens[i] === "-") { i++; continue; }
+    if (tokens[i] === "-") {
+      i++;
+      continue;
+    }
     let digits = tokens[i];
-    while (i + 1 < tokens.length && tokens[i + 1] !== "-") { digits += tokens[i + 1]; i++; }
+    while (i + 1 < tokens.length && tokens[i + 1] !== "-") {
+      digits += tokens[i + 1];
+      i++;
+    }
     i++;
     // split digit run into values matching remaining columns
     break;
@@ -57,20 +66,34 @@ for (const line of text.split(/\r?\n/)) {
   const values = [];
   let k = 0;
   for (const t of tokens) {
-    if (t === "-") { values.push(null); continue; }
+    if (t === "-") {
+      values.push(null);
+      continue;
+    }
     values.push(t === null ? null : t);
   }
   // rebuild: token stream alternates '-' and merged digit strings; resolve by
   // splitting the concatenated digits into the exact number of remaining slots
   const flat = [];
   let buffer = "";
-  const flush = () => { if (buffer) { flat.push({ merged: buffer }); buffer = ""; } };
+  const flush = () => {
+    if (buffer) {
+      flat.push({ merged: buffer });
+      buffer = "";
+    }
+  };
   for (const t of tokens) {
-    if (t === "-") { flush(); flat.push(null); } else buffer += t;
+    if (t === "-") {
+      flush();
+      flat.push(null);
+    } else buffer += t;
   }
   flush();
   const naCount = flat.filter((f) => f === null).length;
-  const digits = flat.filter((f) => f).map((f) => f.merged).join("");
+  const digits = flat
+    .filter((f) => f)
+    .map((f) => f.merged)
+    .join("");
   const need = cols.length - naCount;
   const memo = new Map();
   const walk = (idx, left, prev) => {
@@ -83,17 +106,27 @@ for (const line of text.split(/\r?\n/)) {
       const v = Number(digits.slice(idx, idx + len));
       if (v > prev || v > max) continue;
       const rest = walk(idx + len, left - 1, v);
-      if (rest) { const res = [v, ...rest]; memo.set(key, res); return res; }
+      if (rest) {
+        const res = [v, ...rest];
+        memo.set(key, res);
+        return res;
+      }
     }
     memo.set(key, null);
     return null;
   };
   const nums = walk(0, need, max);
-  if (!nums) { console.warn("could not split", rec.code, line.slice(0, 60)); continue; }
+  if (!nums) {
+    console.warn("could not split", rec.code, line.slice(0, 60));
+    continue;
+  }
   let n = 0;
   const cells = [];
   for (const f of flat) {
-    if (f === null) { cells.push(null); continue; }
+    if (f === null) {
+      cells.push(null);
+      continue;
+    }
     let taken = 0;
     while (taken < f.merged.length && n < nums.length) {
       cells.push(nums[n]);
@@ -109,16 +142,37 @@ for (const line of text.split(/\r?\n/)) {
     if (best[top] === undefined || v > best[top]) best[top] = v;
   });
   const tier = rec.code.endsWith("F") ? "F" : "H";
-  const row = ["AQA", "Combined Science", rec.code, "COMBINED SCI: TRILOGY TIER " + tier, tier, "June 2026", max];
+  const row = [
+    "AQA",
+    "Combined Science",
+    rec.code,
+    "COMBINED SCI: TRILOGY TIER " + tier,
+    tier,
+    "June 2026",
+    max,
+  ];
   for (let g = 9; g >= 1; g--) row.push(best[g] ?? "");
   rows.push(row.join(","));
 }
 
 const kept = deduped.filter((line) => {
   const c = line.split(",");
-  return !(c[0] === "AQA" && c[1] === "Combined Science" && c[2] && /^8464/.test(c[2]) && c[5] === "June 2026");
+  return !(
+    c[0] === "AQA" &&
+    c[1] === "Combined Science" &&
+    c[2] &&
+    /^8464/.test(c[2]) &&
+    c[5] === "June 2026"
+  );
 });
-console.log("removed duplicates:", dupes, "replaced AQA 8464 2026 rows:", deduped.length - kept.length, "new rows:", rows.length);
+console.log(
+  "removed duplicates:",
+  dupes,
+  "replaced AQA 8464 2026 rows:",
+  deduped.length - kept.length,
+  "new rows:",
+  rows.length,
+);
 for (const r of rows) console.log("  " + r);
 if (process.argv.includes("--write")) {
   fs.writeFileSync(CSV, [lines[0], ...kept, ...rows].join("\n") + "\n");

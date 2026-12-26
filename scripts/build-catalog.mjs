@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GCSE = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/gcse.json"), "utf8")).GCSE;
 const PAPERS = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/papers.json"), "utf8"));
+const A_LEVEL = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/a-level.json"), "utf8"));
 
 const GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 
@@ -149,8 +150,20 @@ const highlights = HIGHLIGHTS.map((pick) => {
   };
 });
 
+// The homepage only needs the number of A-Level subjects it covers. Keeping
+// the count in a tiny metadata file means the landing page does not download
+// the full boundary dataset.
+const aLevelSubjects = Object.values(A_LEVEL).reduce(
+  (total, subjects) => total + Object.keys(subjects ?? {}).length,
+  0,
+);
+
 const out = path.join(ROOT, "src/data");
 fs.writeFileSync(path.join(out, "gcse-catalog.json"), JSON.stringify({ boards }, null, 2) + "\n");
+fs.writeFileSync(
+  path.join(out, "a-level-meta.json"),
+  JSON.stringify({ subjects: aLevelSubjects }, null, 2) + "\n",
+);
 fs.writeFileSync(
   path.join(out, "home-highlights.json"),
   JSON.stringify(highlights, null, 2) + "\n",
@@ -161,6 +174,8 @@ console.log(
     " boards, " +
     boards.reduce((total, board) => total + board.subjects.length, 0) +
     " subjects, " +
+    aLevelSubjects +
+    " A-Level subjects, " +
     highlights.length +
     " homepage highlights",
 );

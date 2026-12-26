@@ -6,7 +6,10 @@ const pdf = createRequire(import.meta.url)("pdf-parse");
 
 const pdfPath = process.argv[2];
 const series = process.argv[3] ?? "June 2026";
-if (!pdfPath) { console.error("usage: node scripts/verify-edexcel.mjs <pdf> [series]"); process.exit(2); }
+if (!pdfPath) {
+  console.error("usage: node scripts/verify-edexcel.mjs <pdf> [series]");
+  process.exit(2);
+}
 const text = (await pdf(fs.readFileSync(pdfPath))).text;
 
 const rows = [];
@@ -28,7 +31,11 @@ for (const raw of text.split(/\r?\n/)) {
       const v = Number(run.slice(i, i + len));
       if (v > prev || v > max) continue;
       const rest = walk(i + len, v);
-      if (rest) { const out = [v, ...rest]; memo.set(key, out); return out; }
+      if (rest) {
+        const out = [v, ...rest];
+        memo.set(key, out);
+        return out;
+      }
     }
     memo.set(key, null);
     return null;
@@ -46,8 +53,17 @@ for (const raw of text.split(/\r?\n/)) {
   rows.push({ code, title, max, tier, cells });
 }
 
-const norm = (s) => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-const csv = fs.readFileSync("data/grade-boundaries-gcse.csv", "utf8").trimEnd().split("\n").slice(1);
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+const csv = fs
+  .readFileSync("data/grade-boundaries-gcse.csv", "utf8")
+  .trimEnd()
+  .split("\n")
+  .slice(1);
 const res = { checked: 0, exact: 0, mismatched: [], unmatched: [] };
 for (const line of csv) {
   const c = line.split(",");
@@ -56,18 +72,39 @@ for (const line of csv) {
   const want = norm(c[3]);
   const tier = c[4];
   const cands = rows.filter((r) => r.code === c[2] && r.max === Number(c[6]) && r.tier === tier);
-  let best = null, bestScore = 99;
+  let best = null,
+    bestScore = 99;
   for (const r of cands) {
     const t = norm(r.title).replace(/ (foundation|higher)$/, "");
     const score = t === want ? 0 : t.includes(want) || want.includes(t) ? 1 : 3;
-    if (score < bestScore) { best = r; bestScore = score; }
+    if (score < bestScore) {
+      best = r;
+      bestScore = score;
+    }
   }
-  if (!best || bestScore > 1) { res.unmatched.push(c[2] + " " + c[3] + " max " + c[6] + " tier " + tier); continue; }
+  if (!best || bestScore > 1) {
+    res.unmatched.push(c[2] + " " + c[3] + " max " + c[6] + " tier " + tier);
+    continue;
+  }
   const values = c.slice(7, 16).map((v) => v.trim());
   const diff = values.some((v, i) => (v === "" ? best.cells[i] !== "" : v !== best.cells[i]));
-  if (diff) res.mismatched.push(c[2] + " " + c[3] + "\n  csv: " + values.join(",") + "\n  pdf: " + best.cells.join(","));
+  if (diff)
+    res.mismatched.push(
+      c[2] + " " + c[3] + "\n  csv: " + values.join(",") + "\n  pdf: " + best.cells.join(","),
+    );
   else res.exact++;
 }
-console.log("Edexcel " + series + " — checked: " + res.checked + ", exact: " + res.exact + ", mismatched: " + res.mismatched.length + ", unmatched: " + res.unmatched.length);
+console.log(
+  "Edexcel " +
+    series +
+    " — checked: " +
+    res.checked +
+    ", exact: " +
+    res.exact +
+    ", mismatched: " +
+    res.mismatched.length +
+    ", unmatched: " +
+    res.unmatched.length,
+);
 if (res.mismatched.length) console.log("\n" + res.mismatched.slice(0, 15).join("\n"));
 if (res.unmatched.length) console.log("\nUNMATCHED\n" + res.unmatched.slice(0, 10).join("\n"));

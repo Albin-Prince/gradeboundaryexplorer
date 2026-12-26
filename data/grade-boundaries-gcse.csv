@@ -273,45 +273,6 @@ AQA,Statistics,8382F,STATISTICS TIER F,F,June 2019,160,,,,,93,81,58,36,14,
 AQA,Statistics,8382H,STATISTICS TIER H,H,June 2019,160,139,126,114,94,74,55,45,,,
 AQA,Urdu,8648F,URDU TIER F,F,June 2019,240,,,,,174,158,113,68,24,
 AQA,Urdu,8648H,URDU TIER H,H,June 2019,240,221,210,199,175,151,127,115,,,
-AQA,Art,8201,ART & DESIGN (ART CRAFT & DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Art,8202,ART & DESIGN (FINE ART),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Art,8203,ART & DESIGN (GRAPHIC COMM),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Art,8204,ART & DESIGN (TEXTILES DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Art,8205,ART & DESIGN (3D DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Art,8206,ART & DESIGN (PHOTOGRAPHY),none,June 2018,480,403,371,340,305,270,235,171,108,45,
-AQA,Biology,8461F,BIOLOGY TIER F,F,June 2018,200,,,,,121,107,80,53,26,
-AQA,Biology,8461H,BIOLOGY TIER H,H,June 2018,200,132,117,102,85,69,53,37,,,
-AQA,Chemistry,8462F,CHEMISTRY TIER F,F,June 2018,200,,,,,127,109,80,52,24,
-AQA,Chemistry,8462H,CHEMISTRY TIER H,H,June 2018,200,150,131,112,92,72,52,32,,,
-AQA,Citizenship,8100,CITIZENSHIP STUDIES,none,June 2018,160,133,121,109,94,79,64,47,30,14,
-AQA,Computer Science,8520,COMPUTER SCIENCE,none,June 2018,160,140,130,120,106,92,78,58,39,20,
-AQA,Dance,8236,DANCE,none,June 2018,400,324,297,270,238,207,176,129,82,36,
-AQA,Drama,8261,DRAMA,none,June 2018,200,173,160,148,131,114,98,73,48,24,
-AQA,English Language,8700,ENGLISH LANGUAGE,none,June 2018,160,128,118,108,97,86,76,56,36,16,
-AQA,English Literature,8702,ENGLISH LITERATURE,none,June 2018,160,135,120,106,91,76,61,45,29,14,
-AQA,Food Preparation & Nutrition,8585,FOOD PREPARATION AND NUTRITION,none,June 2018,200,173,158,144,127,110,94,71,48,25,
-AQA,French,8658F,FRENCH TIER F,F,June 2018,240,,,,,159,143,105,68,31,
-AQA,French,8658H,FRENCH TIER H,H,June 2018,240,201,176,152,132,112,92,72,,,
-AQA,Geography,8035,GEOGRAPHY,none,June 2018,252,183,163,144,125,107,89,65,42,19,
-AQA,German,8668F,GERMAN TIER F,F,June 2018,240,,,,,161,141,104,67,30,
-AQA,German,8668H,GERMAN TIER H,H,June 2018,240,201,179,158,135,112,89,66,,,
-AQA,History,8145,HISTORY HA,none,June 2018,168,110,97,85,73,61,50,36,22,8,HA
-AQA,History,8145,HISTORY HA,F,June 2018,168,113,100,88,76,65,54,38,23,8,HA
-AQA,History,8145,HISTORY HA,H,June 2018,168,121,106,92,80,68,57,40,24,8,HA
-AQA,Maths,8300F,MATHEMATICS TIER F,F,June 2018,240,,,,,161,125,92,59,27,
-AQA,Maths,8300H,MATHEMATICS TIER H,H,June 2018,240,201,169,138,107,77,47,32,,,
-AQA,Music,8271,MUSIC,none,June 2018,240,195,181,168,154,140,126,99,73,47,
-AQA,PE,8582,PHYSICAL EDUCATION,none,June 2018,260,197,184,171,155,139,124,93,62,31,
-AQA,Physics,8463F,PHYSICS TIER F,F,June 2018,200,,,,,123,107,80,53,27,
-AQA,Physics,8463H,PHYSICS TIER H,H,June 2018,200,135,119,103,85,68,51,34,,,
-AQA,RE,8061,ARELIGIOUS STUDIES (SC) OPTION A,none,June 2018,102,88,81,74,66,59,52,38,25,12,A
-AQA,RE,8061F,RELIGIOUS STUDIES (SC) OPTION F,F,June 2018,102,89,82,75,68,61,54,40,26,13,F
-AQA,RE,8062,AARELIGIOUS STUDIES A OPTION AA,none,June 2018,204,183,169,156,138,120,103,76,50,24,AA
-AQA,RE,8062F,ARELIGIOUS STUDIES A OPTION FA,F,June 2018,204,184,170,157,139,121,104,77,50,24,FA
-AQA,RE,8062H,ARELIGIOUS STUDIES A OPTION HA,H,June 2018,204,183,169,156,139,122,106,78,51,24,HA
-AQA,RE,8063,XARELIGIOUS STUDIES B OPTION XA,none,June 2018,204,181,166,151,133,115,98,71,45,19,XA
-AQA,Spanish,8698F,SPANISH TIER F,F,June 2018,240,,,,,159,140,102,65,28,
-AQA,Spanish,8698H,SPANISH TIER H,H,June 2018,240,198,172,146,126,106,86,66,,,
 AQA,English Language,8700,ENGLISH LANGUAGE,none,June 2017,160,123,113,104,93,82,72,53,34,16,
 AQA,English Literature,8702,ENGLISH LITERATURE,none,June 2017,160,141,127,114,98,82,66,49,32,16,
 AQA,Maths,8300F,MATHEMATICS (FOUNDATION),F,June 2017,240,,,,,156,124,91,59,27,
@@ -335,11 +296,11 @@ Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,199,
 Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2024,280,211,184,157,130,103,77,64,,,
 Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2024,150,119,105,91,76,61,47,34,21,8,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies (01 02),none,June 2024,160,134,124,115,100,85,71,51,32,13,
-Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2024,200,144,131,118,103,89,75,54,33,12,
-Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2024,200,141,129,117,103,89,76,54,33,12,
-Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2024,200,144,131,118,103,89,75,53,32,11,
-Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2024,200,141,129,117,103,89,76,55,34,13,
-Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2024,200,140,126,113,99,85,71,52,33,14,
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2024,200,144,131,118,103,89,75,54,33,12,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2024,200,141,129,117,103,89,76,54,33,12,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2024,200,144,131,118,103,89,75,53,32,11,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2024,200,141,129,117,103,89,76,55,34,13,02 1E
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2024,200,140,126,113,99,85,71,52,33,14,02 1F
 Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2024,240,200,188,176,160,144,128,96,64,32,
 Edexcel,English Language,1EN0,English Language (01 02),none,June 2024,160,132,123,114,104,94,84,64,45,26,
 Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2024,160,142,132,123,110,97,84,64,44,24,
@@ -451,46 +412,46 @@ Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2024,200,161,146,131,109,87
 Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,205,163,121,79,38,
 Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2024,280,254,236,219,189,159,130,115,,,
 Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2024,180,121,109,97,83,70,57,42,27,12,
-Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2024,204,146,133,121,107,93,80,57,34,11,
-Edexcel,RE,1RA0,Religious Studies A (1A 2C 4A),none,June 2024,204,149,136,124,111,98,85,60,35,11,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2024,204,139,126,114,99,84,70,49,28,8,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2024,204,142,129,117,103,89,75,52,30,8,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2024,204,147,134,122,107,92,77,55,34,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2024,204,150,137,125,111,97,84,60,36,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2024,204,147,134,122,103,85,67,47,28,9,
-Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2024,204,149,136,124,109,94,80,57,34,11,
-Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2024,204,140,127,115,99,83,67,48,29,10,
-Edexcel,RE,1RA0,Religious Studies A (1B 2F 4A),none,June 2024,204,143,130,118,103,88,74,52,31,10,
-Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2024,204,157,144,132,119,106,93,69,46,23,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2024,204,164,151,139,126,113,100,75,51,27,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2024,204,165,152,140,126,113,100,73,46,20,
-Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2024,204,156,143,131,117,103,90,67,45,23,
-Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2024,204,147,136,126,111,96,81,58,35,13,
-Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2024,204,131,120,110,97,84,71,51,31,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2024,204,152,141,131,116,102,88,63,38,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2024,204,145,134,124,109,94,80,57,35,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2024,204,144,133,123,110,97,84,61,38,16,
-Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2024,204,140,127,115,102,90,78,56,34,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2024,204,144,133,123,108,94,80,57,34,11,
-Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2024,204,148,137,127,115,103,92,65,38,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 3D),none,June 2024,204,149,138,128,114,101,88,63,38,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2024,204,149,138,128,116,105,94,67,40,13,
-Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2024,204,153,142,132,117,103,89,63,38,13,
-Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2024,204,154,145,136,125,114,103,74,46,18,
-Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2024,204,156,145,135,118,101,84,61,38,15,
-Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2024,204,160,149,139,125,111,98,72,46,20,
-Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2024,204,153,142,132,117,102,88,64,40,17,
-Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2024,204,152,141,131,119,108,97,70,44,18,
-Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2024,204,149,138,128,113,98,83,60,37,15,
-Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2024,204,153,142,132,120,108,97,71,45,20,
-Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2024,204,151,140,130,116,102,88,63,38,14,
-Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2024,204,155,144,134,123,112,102,74,46,19,
-Edexcel,RE,1RB0,Religious Studies B (1G 3C),none,June 2024,204,149,138,128,117,106,95,68,41,14,
-Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2024,204,147,136,126,112,98,85,60,36,12,
-Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2024,204,155,144,134,121,108,95,69,43,18,
-Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2024,204,148,137,127,113,100,87,64,41,18,
-Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2024,204,139,128,118,107,96,85,62,39,17,
-Edexcel,RE,1RB0,Religious Studies B (2G 3B),none,June 2024,204,147,136,126,113,100,87,63,39,16,
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2024,204,146,133,121,107,93,80,57,34,11,1A 2C 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 4A),none,June 2024,204,149,136,124,111,98,85,60,35,11,1A 2C 4A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2024,204,139,126,114,99,84,70,49,28,8,1A 2F 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2024,204,142,129,117,103,89,75,52,30,8,1A 2F 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2024,204,147,134,122,107,92,77,55,34,13,1B 2C 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2024,204,150,137,125,111,97,84,60,36,13,1B 2C 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2024,204,147,134,122,103,85,67,47,28,9,1B 2D 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2024,204,149,136,124,109,94,80,57,34,11,1B 2E 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2024,204,140,127,115,99,83,67,48,29,10,1B 2F 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 4A),none,June 2024,204,143,130,118,103,88,74,52,31,10,1B 2F 4A
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2024,204,157,144,132,119,106,93,69,46,23,1C 2A 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2024,204,164,151,139,126,113,100,75,51,27,1C 2B 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2024,204,165,152,140,126,113,100,73,46,20,1C 2B 4B
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2024,204,156,143,131,117,103,90,67,45,23,1C 2F 3C
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2024,204,147,136,126,111,96,81,58,35,13,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2024,204,131,120,110,97,84,71,51,31,12,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2024,204,152,141,131,116,102,88,63,38,13,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2024,204,145,134,124,109,94,80,57,35,13,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2024,204,144,133,123,110,97,84,61,38,16,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2024,204,140,127,115,102,90,78,56,34,12,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2024,204,144,133,123,108,94,80,57,34,11,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2024,204,148,137,127,115,103,92,65,38,12,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B 3D),none,June 2024,204,149,138,128,114,101,88,63,38,13,1B 3D
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2024,204,149,138,128,116,105,94,67,40,13,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2024,204,153,142,132,117,103,89,63,38,13,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2024,204,154,145,136,125,114,103,74,46,18,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2024,204,156,145,135,118,101,84,61,38,15,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2024,204,160,149,139,125,111,98,72,46,20,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2024,204,153,142,132,117,102,88,64,40,17,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2024,204,152,141,131,119,108,97,70,44,18,1E 3G
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2024,204,149,138,128,113,98,83,60,37,15,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2024,204,153,142,132,120,108,97,71,45,20,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2024,204,151,140,130,116,102,88,63,38,14,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2024,204,155,144,134,123,112,102,74,46,19,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (1G 3C),none,June 2024,204,149,138,128,117,106,95,68,41,14,1G 3C
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2024,204,147,136,126,112,98,85,60,36,12,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2024,204,155,144,134,121,108,95,69,43,18,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2024,204,148,137,127,113,100,87,64,41,18,2D 3B
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2024,204,139,128,118,107,96,85,62,39,17,2F 3B
+Edexcel,RE,1RB0,Religious Studies B (2G 3B),none,June 2024,204,147,136,126,113,100,87,63,39,16,2G 3B
 Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,155,124,93,62,31,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2024,280,228,191,154,134,114,94,84,,,
 Edexcel,Spanish,1SP0,Spanish (Foundation) (1F 2F 3F 4F),F,June 2024,280,,,,,192,166,130,94,58,
@@ -520,12 +481,12 @@ Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,199,
 Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2025,280,219,193,168,142,116,90,77,,,
 Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2025,150,124,109,94,79,64,49,36,23,10,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies (01 02),none,June 2025,160,136,127,118,104,90,77,57,37,17,
-Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2025,200,150,136,123,108,93,78,57,36,16,
-Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2025,200,149,136,123,108,93,79,58,37,16,
-Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2025,200,150,136,123,108,93,79,58,37,16,
-Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2025,200,149,135,122,107,92,78,57,36,16,
-Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2025,200,148,135,122,107,92,78,57,36,16,
-Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2025,200,146,132,119,104,89,75,54,33,13,
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2025,200,150,136,123,108,93,78,57,36,16,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2025,200,149,136,123,108,93,79,58,37,16,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2025,200,150,136,123,108,93,79,58,37,16,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2025,200,149,135,122,107,92,78,57,36,16,02 1D
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2025,200,148,135,122,107,92,78,57,36,16,02 1E
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2025,200,146,132,119,104,89,75,54,33,13,02 1F
 Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2025,240,200,188,176,160,144,128,96,64,32,
 Edexcel,English Language,1EN0,English Language (01 02),none,June 2025,160,131,123,115,105,95,86,66,46,26,
 Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2025,160,140,130,121,109,97,86,65,44,24,
@@ -665,42 +626,42 @@ Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2025,200,161,145,130,110,90
 Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,205,163,121,79,38,
 Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2025,280,258,242,226,194,163,132,116,,,
 Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2025,180,124,111,99,85,72,59,44,29,14,
-Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2025,204,145,131,118,105,92,79,56,34,12,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2025,204,137,124,111,96,82,68,48,28,8,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2025,204,141,128,116,102,88,75,52,30,8,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2025,204,151,138,125,111,97,84,60,36,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2025,204,154,141,128,114,101,88,63,38,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2025,204,151,138,125,108,92,76,54,32,10,
-Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2025,204,154,141,128,113,98,84,59,35,11,
-Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2025,204,143,130,118,103,88,73,51,30,9,
-Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2025,204,149,136,123,110,97,84,60,36,12,
-Edexcel,RE,1RA0,Religious Studies A (1C 2A 4B),none,June 2025,204,149,136,124,110,97,84,59,34,10,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2025,204,155,141,128,115,102,90,64,39,14,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2025,204,155,142,129,116,103,90,64,38,12,
-Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2025,204,147,134,121,107,93,80,57,34,11,
-Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2025,204,148,137,127,112,97,82,58,35,12,
-Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2025,204,135,124,114,102,90,79,57,36,15,
-Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2025,204,152,141,130,115,101,87,61,36,11,
-Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2025,204,144,133,123,109,95,81,58,35,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2025,204,143,132,122,109,96,84,60,37,14,
-Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2025,204,139,128,117,106,95,84,60,37,14,
-Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2025,204,142,131,121,107,94,81,58,35,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2025,204,149,138,127,114,102,90,63,37,11,
-Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2025,204,144,133,123,112,101,90,63,37,11,
-Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2025,204,143,133,124,110,96,82,59,36,13,
-Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2025,204,154,144,134,121,109,97,69,42,15,
-Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2025,204,144,133,123,108,93,78,56,34,12,
-Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2025,204,155,144,133,119,106,93,66,40,14,
-Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2025,204,147,136,126,111,97,83,60,37,15,
-Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2025,204,147,136,126,114,103,92,66,40,14,
-Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2025,204,146,135,125,111,97,84,61,38,15,
-Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2025,204,157,146,135,123,111,99,71,44,17,
-Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2025,204,146,135,125,111,97,84,60,37,14,
-Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2025,204,157,146,135,123,111,99,71,43,16,
-Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2025,204,145,134,124,109,95,81,58,35,13,
-Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2025,204,159,148,137,122,107,93,67,41,15,
-Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2025,204,151,140,130,115,101,87,63,40,17,
-Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2025,204,146,135,124,112,101,90,66,42,18,
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2025,204,145,131,118,105,92,79,56,34,12,1A 2C 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2025,204,137,124,111,96,82,68,48,28,8,1A 2F 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2025,204,141,128,116,102,88,75,52,30,8,1A 2F 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2025,204,151,138,125,111,97,84,60,36,13,1B 2C 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2025,204,154,141,128,114,101,88,63,38,13,1B 2C 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2025,204,151,138,125,108,92,76,54,32,10,1B 2D 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2025,204,154,141,128,113,98,84,59,35,11,1B 2E 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2025,204,143,130,118,103,88,73,51,30,9,1B 2F 3B
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2025,204,149,136,123,110,97,84,60,36,12,1C 2A 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 4B),none,June 2025,204,149,136,124,110,97,84,59,34,10,1C 2A 4B
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2025,204,155,141,128,115,102,90,64,39,14,1C 2B 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2025,204,155,142,129,116,103,90,64,38,12,1C 2B 4B
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2025,204,147,134,121,107,93,80,57,34,11,1C 2F 3C
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2025,204,148,137,127,112,97,82,58,35,12,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2025,204,135,124,114,102,90,79,57,36,15,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2025,204,152,141,130,115,101,87,61,36,11,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2025,204,144,133,123,109,95,81,58,35,13,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2025,204,143,132,122,109,96,84,60,37,14,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2025,204,139,128,117,106,95,84,60,37,14,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2025,204,142,131,121,107,94,81,58,35,12,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2025,204,149,138,127,114,102,90,63,37,11,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2025,204,144,133,123,112,101,90,63,37,11,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2025,204,143,133,124,110,96,82,59,36,13,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2025,204,154,144,134,121,109,97,69,42,15,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2025,204,144,133,123,108,93,78,56,34,12,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2025,204,155,144,133,119,106,93,66,40,14,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2025,204,147,136,126,111,97,83,60,37,15,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2025,204,147,136,126,114,103,92,66,40,14,1E 3G
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2025,204,146,135,125,111,97,84,61,38,15,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2025,204,157,146,135,123,111,99,71,44,17,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2025,204,146,135,125,111,97,84,60,37,14,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2025,204,157,146,135,123,111,99,71,43,16,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2025,204,145,134,124,109,95,81,58,35,13,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2025,204,159,148,137,122,107,93,67,41,15,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2025,204,151,140,130,115,101,87,63,40,17,2D 3B
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2025,204,146,135,124,112,101,90,66,42,18,2F 3B
 Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,155,124,93,62,31,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2025,280,234,203,173,146,120,94,81,,,
 Edexcel,Spanish,1SP0,Spanish (Foundation) (1F 2F 3F 4F),F,June 2025,280,,,,,189,166,127,88,50,
@@ -730,11 +691,11 @@ Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,215,
 Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2026,280,229,201,173,149,126,103,91,,,
 Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2026,150,118,103,88,74,60,46,33,20,8,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies (01 02),none,June 2026,160,135,125,115,101,88,75,55,36,17,
-Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2026,200,148,134,120,104,89,74,54,34,14,
-Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2026,200,149,135,122,107,92,77,56,35,15,
-Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2026,200,148,134,120,105,90,75,54,34,14,
-Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2026,200,147,133,119,104,89,74,53,33,13,
-Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2026,200,146,132,118,103,88,74,54,34,14,
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2026,200,148,134,120,104,89,74,54,34,14,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2026,200,149,135,122,107,92,77,56,35,15,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2026,200,148,134,120,105,90,75,54,34,14,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2026,200,147,133,119,104,89,74,53,33,13,02 1D
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2026,200,146,132,118,103,88,74,54,34,14,02 1F
 Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2026,240,200,188,177,162,147,132,100,68,36,
 Edexcel,English Language,1EN0,English Language (01 02),none,June 2026,160,132,123,115,105,96,87,67,47,27,
 Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2026,160,137,127,117,106,95,85,64,44,24,
@@ -870,41 +831,41 @@ Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2026,200,163,148,134,113,92
 Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,206,164,122,80,38,
 Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2026,280,250,233,216,186,156,126,111,,,
 Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2026,180,124,111,99,86,73,60,44,29,14,
-Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2026,204,146,133,120,104,88,72,51,30,10,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2026,204,142,129,116,100,84,68,48,28,9,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2026,204,146,133,120,104,88,73,51,30,9,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2026,204,149,136,123,107,91,76,55,34,14,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2026,204,150,137,124,109,94,79,57,35,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2026,204,150,136,123,108,93,79,57,35,13,
-Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2026,204,145,132,119,103,87,72,52,32,13,
-Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2026,204,152,139,126,110,95,80,58,36,14,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2026,204,153,140,127,112,97,83,60,37,14,
-Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2026,204,148,135,122,107,92,78,56,34,13,
-Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2026,204,147,137,127,112,97,83,59,35,12,
-Edexcel,RE,1RB0,Religious Studies B (1A 2D),none,June 2026,204,143,133,123,108,93,79,57,35,14,
-Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2026,204,140,129,119,107,95,83,60,37,15,
-Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2026,204,153,143,134,120,106,92,65,38,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2026,204,149,139,130,116,102,88,63,38,14,
-Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2026,204,147,137,127,114,101,88,63,39,15,
-Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2026,204,146,136,126,114,103,92,66,40,15,
-Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2026,204,148,138,128,115,102,89,63,38,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2026,204,148,138,128,116,105,94,66,39,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2026,204,150,140,130,118,106,95,67,39,12,
-Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2026,204,146,134,123,110,97,84,60,36,13,
-Edexcel,RE,1RB0,Religious Studies B (1C 2D),none,June 2026,204,145,134,124,110,96,83,60,37,14,
-Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2026,204,148,136,125,113,101,89,64,39,15,
-Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2026,204,146,135,125,110,96,82,58,35,12,
-Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2026,204,148,137,127,113,100,87,62,38,14,
-Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2026,204,147,137,127,113,99,86,62,38,15,
-Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2026,204,146,136,126,113,100,87,63,39,15,
-Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2026,204,148,138,128,116,104,92,67,42,17,
-Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2026,204,147,137,127,114,101,88,63,38,14,
-Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2026,204,149,139,129,117,105,93,67,41,16,
-Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2026,204,144,133,123,110,97,85,61,37,13,
-Edexcel,RE,1RB0,Religious Studies B (2B 3D),none,June 2026,204,145,135,125,110,96,82,59,36,14,
-Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2026,204,151,141,131,116,102,88,63,39,15,
-Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2026,204,147,137,127,112,98,84,61,39,17,
-Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2026,204,144,133,123,111,99,88,64,41,18,
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2026,204,146,133,120,104,88,72,51,30,10,1A 2C 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2026,204,142,129,116,100,84,68,48,28,9,1A 2F 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2026,204,146,133,120,104,88,73,51,30,9,1A 2F 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2026,204,149,136,123,107,91,76,55,34,14,1B 2C 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2026,204,150,137,124,109,94,79,57,35,13,1B 2C 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2026,204,150,136,123,108,93,79,57,35,13,1B 2E 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2026,204,145,132,119,103,87,72,52,32,13,1B 2F 3B
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2026,204,152,139,126,110,95,80,58,36,14,1C 2A 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2026,204,153,140,127,112,97,83,60,37,14,1C 2B 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2026,204,148,135,122,107,92,78,56,34,13,1C 2F 3C
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2026,204,147,137,127,112,97,83,59,35,12,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A 2D),none,June 2026,204,143,133,123,108,93,79,57,35,14,1A 2D
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2026,204,140,129,119,107,95,83,60,37,15,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2026,204,153,143,134,120,106,92,65,38,12,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2026,204,149,139,130,116,102,88,63,38,14,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2026,204,147,137,127,114,101,88,63,39,15,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2026,204,146,136,126,114,103,92,66,40,15,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2026,204,148,138,128,115,102,89,63,38,13,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2026,204,148,138,128,116,105,94,66,39,12,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2026,204,150,140,130,118,106,95,67,39,12,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2026,204,146,134,123,110,97,84,60,36,13,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C 2D),none,June 2026,204,145,134,124,110,96,83,60,37,14,1C 2D
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2026,204,148,136,125,113,101,89,64,39,15,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2026,204,146,135,125,110,96,82,58,35,12,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2026,204,148,137,127,113,100,87,62,38,14,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2026,204,147,137,127,113,99,86,62,38,15,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2026,204,146,136,126,113,100,87,63,39,15,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2026,204,148,138,128,116,104,92,67,42,17,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2026,204,147,137,127,114,101,88,63,38,14,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2026,204,149,139,129,117,105,93,67,41,16,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2026,204,144,133,123,110,97,85,61,37,13,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2B 3D),none,June 2026,204,145,135,125,110,96,82,59,36,14,2B 3D
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2026,204,151,141,131,116,102,88,63,39,15,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2026,204,147,137,127,112,98,84,61,39,17,2D 3B
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2026,204,144,133,123,111,99,88,64,41,18,2F 3B
 Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2026,280,,,,,174,138,102,66,31,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2026,280,239,210,182,155,128,101,87,,,
 Edexcel,Spanish,1SP1,Spanish (Foundation) (1F 2F 3F 4F),F,June 2026,200,,,,,152,141,100,60,20,
@@ -1200,8 +1161,6 @@ OCR,Chemistry B (Twenty First Century Science),J258F,CHEMISTRY B (TWENTY FIRST C
 OCR,Chemistry B (Twenty First Century Science),J258H,CHEMISTRY B (TWENTY FIRST CENTURY),H,June 2018,180,129,114,100,83,66,50,34,,,
 OCR,Citizenship Studies,J270,CITIZENSHIP STUDIES,none,June 2018,200,145,132,119,103,87,71,53,35,18,
 OCR,Classical Greek,J292,CLASSICAL GREEK,none,June 2018,200,172,150,128,118,109,100,83,66,49,
-OCR,Classical Greek,J292F,CLASSICAL GREEK,F,June 2018,200,170,146,123,114,105,97,80,63,47,
-OCR,Classical Greek,J292H,CLASSICAL GREEK,H,June 2018,200,169,146,124,114,105,96,79,63,47,
 OCR,Computer Science,J276,COMPUTER SCIENCE,none,June 2018,160,136,123,111,97,83,69,52,35,19,
 OCR,Drama,J316,DRAMA,none,June 2018,200,171,161,152,137,122,107,81,55,29,
 OCR,English Language,J351,ENGLISH LANGUAGE,none,June 2018,160,129,117,105,92,79,67,50,33,16,
@@ -1212,8 +1171,6 @@ OCR,Geography B (Geography for Enquiring Minds),J384,GEOGRAPHY B (GEOGRAPHY FOR 
 OCR,History A (Explaining the Modern World),J410,HISTORY A (EXPLAINING THE MODERN WORLD),none,June 2018,210,172,156,140,124,108,92,66,40,15,
 OCR,History B (Schools History Project),J411,HISTORY B (SCHOOLS HISTORY PROJECT),none,June 2018,210,167,150,134,116,99,82,58,35,12,
 OCR,Latin,J282,LATIN,none,June 2018,200,173,153,134,118,102,86,66,46,26,
-OCR,Latin,J282F,LATIN,F,June 2018,200,173,153,134,118,102,86,66,46,26,
-OCR,Latin,J282H,LATIN,H,June 2018,200,173,153,134,118,102,86,66,46,26,
 OCR,Maths,J560F,MATHEMATICS,F,June 2018,300,,,,,187,146,105,64,24,
 OCR,Maths,J560H,MATHEMATICS,H,June 2018,300,256,210,164,129,94,60,43,,,
 OCR,Music,J536,MUSIC,none,June 2018,200,173,163,153,141,130,119,94,69,44,
@@ -1338,65 +1295,65 @@ Edexcel,PE,1PE0,"Physical Education (01, 02, 03 & 04)",none,June 2018,350,270,25
 Edexcel,PE,3PE0,Physical Education (Short Course) (01 & 02),none,June 2018,175,142,130,118,107,96,86,65,45,25,
 Edexcel,Physics,1PH0,Physics (Foundation) (1F & 2F),F,June 2018,200,,,,,116,95,70,45,20,
 Edexcel,Physics,1PH0,Physics (Higher) (1H & 2H),H,June 2018,200,153,134,115,93,72,51,30,,,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 3A)",none,June 2018,204,140,128,116,102,88,75,54,34,14,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 3A)",none,June 2018,204,136,124,112,98,84,71,52,33,14,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 4A)",none,June 2018,204,137,127,117,104,91,79,58,37,16,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 3B)",none,June 2018,204,146,134,122,107,93,79,58,37,16,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 4A)",none,June 2018,204,148,136,124,110,97,84,61,39,17,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 3B)",none,June 2018,204,144,132,120,105,91,77,56,36,16,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2E & 4A)",none,June 2018,204,146,134,122,108,95,82,60,38,17,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 3B)",none,June 2018,204,142,130,118,103,89,75,55,35,16,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 4A)",none,June 2018,204,144,132,120,106,93,80,59,38,17,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 3C)",none,June 2018,204,149,137,125,110,95,81,59,38,17,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 4B)",none,June 2018,204,147,135,123,108,93,79,58,37,16,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 3C)",none,June 2018,204,150,138,126,111,97,83,61,39,17,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 4B)",none,June 2018,204,148,136,124,109,95,81,59,37,16,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 3C)",none,June 2018,204,146,134,122,107,93,79,58,37,17,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 4B)",none,June 2018,204,144,132,120,105,91,77,56,36,16,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 03),none,June 2018,102,68,62,56,50,45,40,29,18,7,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 04),none,June 2018,102,69,63,57,51,45,40,29,18,7,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 03),none,June 2018,102,69,63,57,51,45,39,28,18,8,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 04),none,June 2018,102,70,64,58,51,45,39,28,18,8,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (03 & 04),none,June 2018,102,69,63,57,51,45,40,29,18,8,
-Edexcel,RE,1RB0,Religious Studies B (1A & 2C),none,June 2018,204,140,128,117,105,93,81,58,36,14,
-Edexcel,RE,1RB0,Religious Studies B (1A & 2F),none,June 2018,204,129,119,109,96,83,70,51,32,14,
-Edexcel,RE,1RB0,Religious Studies B (1A & 3C),none,June 2018,204,133,123,114,100,87,74,54,34,15,
-Edexcel,RE,1RB0,Religious Studies B (1A & 3F),none,June 2018,204,134,123,112,99,87,75,54,33,13,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2C),none,June 2018,204,141,130,120,107,94,82,59,37,15,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2D),none,June 2018,204,141,129,118,104,90,76,55,35,15,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2E),none,June 2018,204,135,124,114,101,88,76,56,36,17,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2F),none,June 2018,204,139,125,112,98,84,71,52,33,15,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2G),none,June 2018,204,136,126,117,103,90,77,56,36,16,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3C),none,June 2018,204,134,125,117,103,89,75,55,35,16,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3D),none,June 2018,204,136,124,113,101,89,77,57,37,17,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3F),none,June 2018,204,135,125,115,102,89,76,55,34,14,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3G),none,June 2018,204,142,130,119,107,95,83,60,38,16,
-Edexcel,RE,1RB0,Religious Studies B (1C & 2B),none,June 2018,204,143,132,122,110,98,86,62,38,14,
-Edexcel,RE,1RB0,Religious Studies B (1C & 2F),none,June 2018,204,134,124,115,101,88,75,54,34,14,
-Edexcel,RE,1RB0,Religious Studies B (1C & 3B),none,June 2018,204,143,132,121,108,96,84,60,37,14,
-Edexcel,RE,1RB0,Religious Studies B (1D & 2B),none,June 2018,204,138,129,120,106,92,79,58,37,16,
-Edexcel,RE,1RB0,Religious Studies B (1D & 3B),none,June 2018,204,136,127,119,105,91,77,56,36,16,
-Edexcel,RE,1RB0,Religious Studies B (1E & 2B),none,June 2018,204,147,135,123,111,99,88,64,40,16,
-Edexcel,RE,1RB0,Religious Studies B (1E & 3G),none,June 2018,204,148,135,123,111,100,89,65,41,17,
-Edexcel,RE,1RB0,Religious Studies B (1F & 2B),none,June 2018,204,142,131,120,107,95,83,60,38,16,
-Edexcel,RE,1RB0,Religious Studies B (1F & 3B),none,June 2018,204,140,129,119,106,93,81,59,37,16,
-Edexcel,RE,1RB0,Religious Studies B (1G & 2B),none,June 2018,204,148,136,124,112,100,89,64,39,15,
-Edexcel,RE,1RB0,Religious Studies B (1G & 3B),none,June 2018,204,146,134,123,111,99,87,63,39,15,
-Edexcel,RE,1RB0,Religious Studies B (2B & 3C),none,June 2018,204,136,127,118,104,90,77,56,35,15,
-Edexcel,RE,1RB0,Religious Studies B (2B & 3G),none,June 2018,204,144,132,120,108,96,85,61,38,15,
-Edexcel,RE,1RB0,Religious Studies B (2C & 3B),none,June 2018,204,141,130,120,107,94,82,59,36,14,
-Edexcel,RE,1RB0,Religious Studies B (2D & 3B),none,June 2018,204,135,126,118,104,90,76,55,34,14,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2C),none,June 2018,102,64,59,54,49,44,40,29,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2C),none,June 2018,102,65,60,55,50,45,40,30,20,10,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2D),none,June 2018,102,67,62,57,51,46,41,30,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2E),none,June 2018,102,67,62,57,51,46,41,30,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2F),none,June 2018,102,69,64,59,54,49,44,33,22,11,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2G),none,June 2018,102,65,60,55,50,45,40,29,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1C & 2B),none,June 2018,102,67,62,57,51,46,41,30,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1D & 2B),none,June 2018,102,67,62,57,52,47,42,31,20,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1E & 2B),none,June 2018,102,67,62,57,52,47,42,31,20,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1F & 2B),none,June 2018,102,72,67,62,56,50,45,33,22,11,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1G & 2B),none,June 2018,102,68,63,58,53,48,44,32,20,9,
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 3A)",none,June 2018,204,140,128,116,102,88,75,54,34,14,1A 2C 3A
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 3A)",none,June 2018,204,136,124,112,98,84,71,52,33,14,1A 2F 3A
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 4A)",none,June 2018,204,137,127,117,104,91,79,58,37,16,1A 2F 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 3B)",none,June 2018,204,146,134,122,107,93,79,58,37,16,1B 2C 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 4A)",none,June 2018,204,148,136,124,110,97,84,61,39,17,1B 2C 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 3B)",none,June 2018,204,144,132,120,105,91,77,56,36,16,1B 2D 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2E & 4A)",none,June 2018,204,146,134,122,108,95,82,60,38,17,1B 2E 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 3B)",none,June 2018,204,142,130,118,103,89,75,55,35,16,1B 2F 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 4A)",none,June 2018,204,144,132,120,106,93,80,59,38,17,1B 2F 4A
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 3C)",none,June 2018,204,149,137,125,110,95,81,59,38,17,1C 2A 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 4B)",none,June 2018,204,147,135,123,108,93,79,58,37,16,1C 2A 4B
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 3C)",none,June 2018,204,150,138,126,111,97,83,61,39,17,1C 2B 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 4B)",none,June 2018,204,148,136,124,109,95,81,59,37,16,1C 2B 4B
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 3C)",none,June 2018,204,146,134,122,107,93,79,58,37,17,1C 2F 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 4B)",none,June 2018,204,144,132,120,105,91,77,56,36,16,1C 2F 4B
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 03),none,June 2018,102,68,62,56,50,45,40,29,18,7,01 03
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 04),none,June 2018,102,69,63,57,51,45,40,29,18,7,01 04
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 03),none,June 2018,102,69,63,57,51,45,39,28,18,8,02 03
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 04),none,June 2018,102,70,64,58,51,45,39,28,18,8,02 04
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (03 & 04),none,June 2018,102,69,63,57,51,45,40,29,18,8,03 04
+Edexcel,RE,1RB0,Religious Studies B (1A & 2C),none,June 2018,204,140,128,117,105,93,81,58,36,14,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A & 2F),none,June 2018,204,129,119,109,96,83,70,51,32,14,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1A & 3C),none,June 2018,204,133,123,114,100,87,74,54,34,15,1A 3C
+Edexcel,RE,1RB0,Religious Studies B (1A & 3F),none,June 2018,204,134,123,112,99,87,75,54,33,13,1A 3F
+Edexcel,RE,1RB0,Religious Studies B (1B & 2C),none,June 2018,204,141,130,120,107,94,82,59,37,15,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B & 2D),none,June 2018,204,141,129,118,104,90,76,55,35,15,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B & 2E),none,June 2018,204,135,124,114,101,88,76,56,36,17,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B & 2F),none,June 2018,204,139,125,112,98,84,71,52,33,15,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B & 2G),none,June 2018,204,136,126,117,103,90,77,56,36,16,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B & 3C),none,June 2018,204,134,125,117,103,89,75,55,35,16,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B & 3D),none,June 2018,204,136,124,113,101,89,77,57,37,17,1B 3D
+Edexcel,RE,1RB0,Religious Studies B (1B & 3F),none,June 2018,204,135,125,115,102,89,76,55,34,14,1B 3F
+Edexcel,RE,1RB0,Religious Studies B (1B & 3G),none,June 2018,204,142,130,119,107,95,83,60,38,16,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C & 2B),none,June 2018,204,143,132,122,110,98,86,62,38,14,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C & 2F),none,June 2018,204,134,124,115,101,88,75,54,34,14,1C 2F
+Edexcel,RE,1RB0,Religious Studies B (1C & 3B),none,June 2018,204,143,132,121,108,96,84,60,37,14,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D & 2B),none,June 2018,204,138,129,120,106,92,79,58,37,16,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D & 3B),none,June 2018,204,136,127,119,105,91,77,56,36,16,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1E & 2B),none,June 2018,204,147,135,123,111,99,88,64,40,16,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1E & 3G),none,June 2018,204,148,135,123,111,100,89,65,41,17,1E 3G
+Edexcel,RE,1RB0,Religious Studies B (1F & 2B),none,June 2018,204,142,131,120,107,95,83,60,38,16,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F & 3B),none,June 2018,204,140,129,119,106,93,81,59,37,16,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G & 2B),none,June 2018,204,148,136,124,112,100,89,64,39,15,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G & 3B),none,June 2018,204,146,134,123,111,99,87,63,39,15,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (2B & 3C),none,June 2018,204,136,127,118,104,90,77,56,35,15,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2B & 3G),none,June 2018,204,144,132,120,108,96,85,61,38,15,2B 3G
+Edexcel,RE,1RB0,Religious Studies B (2C & 3B),none,June 2018,204,141,130,120,107,94,82,59,36,14,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D & 3B),none,June 2018,204,135,126,118,104,90,76,55,34,14,2D 3B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2C),none,June 2018,102,64,59,54,49,44,40,29,19,9,1A 2C
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2C),none,June 2018,102,65,60,55,50,45,40,30,20,10,1B 2C
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2D),none,June 2018,102,67,62,57,51,46,41,30,19,9,1B 2D
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2E),none,June 2018,102,67,62,57,51,46,41,30,19,9,1B 2E
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2F),none,June 2018,102,69,64,59,54,49,44,33,22,11,1B 2F
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2G),none,June 2018,102,65,60,55,50,45,40,29,19,9,1B 2G
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1C & 2B),none,June 2018,102,67,62,57,51,46,41,30,19,9,1C 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1D & 2B),none,June 2018,102,67,62,57,52,47,42,31,20,9,1D 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1E & 2B),none,June 2018,102,67,62,57,52,47,42,31,20,9,1E 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1F & 2B),none,June 2018,102,72,67,62,56,50,45,33,22,11,1F 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1G & 2B),none,June 2018,102,68,63,58,53,48,44,32,20,9,1G 2B
 Edexcel,Spanish,1SP0,"Spanish (Foundation) (1F, 2F, 3F & 4F)",F,June 2018,280,,,,,179,151,110,70,30,
 Edexcel,Spanish,1SP0,"Spanish (Higher) (1H, 2H, 3H & 4H)",H,June 2018,280,231,195,160,135,110,86,62,,,
 Edexcel,Art,1TE0,Textile Design (01 & 02),none,June 2018,180,147,134,122,105,88,71,50,30,10,
@@ -1424,12 +1381,12 @@ Edexcel,Chinese,1CN0,"Chinese (Foundation) (1F, 2FC, 3F & 4F)",F,June 2019,280,,
 Edexcel,Chinese,1CN0,"Chinese (Higher) (1F, 2FM, 3F & 4F)",H,June 2019,280,197,171,145,119,93,68,55,,,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies (01 & 02),none,June 2019,160,126,114,102,88,74,60,42,25,8,
 Edexcel,Computer Science,1CP1,Computer Science (01 & 02),none,June 2019,160,109,94,80,68,56,45,33,21,10,
-Edexcel,DT,1DT0,Design and Technology (02 & 1A),none,June 2019,200,147,134,121,107,93,79,58,37,16,
-Edexcel,DT,1DT0,Design and Technology (02 & 1B),none,June 2019,200,142,132,123,109,95,82,60,39,18,
-Edexcel,DT,1DT0,Design and Technology (02 & 1C),none,June 2019,200,147,134,121,107,94,81,60,40,20,
-Edexcel,DT,1DT0,Design and Technology (02 & 1D),none,June 2019,200,150,137,124,110,96,83,61,39,18,
-Edexcel,DT,1DT0,Design and Technology (02 & 1E),none,June 2019,200,150,136,122,108,95,82,61,40,20,
-Edexcel,DT,1DT0,Design and Technology (02 & 1F),none,June 2019,200,148,134,120,105,91,77,57,37,18,
+Edexcel,DT,1DT0,Design and Technology (02 & 1A),none,June 2019,200,147,134,121,107,93,79,58,37,16,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 & 1B),none,June 2019,200,142,132,123,109,95,82,60,39,18,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 & 1C),none,June 2019,200,147,134,121,107,94,81,60,40,20,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 & 1D),none,June 2019,200,150,137,124,110,96,83,61,39,18,02 1D
+Edexcel,DT,1DT0,Design and Technology (02 & 1E),none,June 2019,200,150,136,122,108,95,82,61,40,20,02 1E
+Edexcel,DT,1DT0,Design and Technology (02 & 1F),none,June 2019,200,148,134,120,105,91,77,57,37,18,02 1F
 Edexcel,Drama,1DR0,Drama (02 & 03),none,June 2019,240,196,183,172,156,140,124,92,60,28,
 Edexcel,Drama,1DR0,"Drama (01T, 02 & 03)",none,June 2019,240,196,183,172,156,140,124,92,60,28,
 Edexcel,Drama,1DR0,"Drama (01, 02T & 03)",none,June 2019,240,196,183,172,156,140,124,92,60,28,
@@ -1600,67 +1557,67 @@ Edexcel,PE,3PE0,Physical Education (Short Course) (01 & 02T),none,June 2019,175,
 Edexcel,Physics,1PH0,Physics (Foundation) (1F & 2F),F,June 2019,200,,,,,130,106,78,51,24,
 Edexcel,Physics,1PH0,Physics (Higher) (1H & 2H),H,June 2019,200,154,137,121,98,75,53,42,,,
 Edexcel,Psychology,1PS0,Psychology (01 & 02),none,June 2019,180,121,108,96,84,73,62,46,30,14,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 3A)",none,June 2019,204,135,124,113,100,87,74,53,33,13,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 4A)",none,June 2019,204,140,129,118,106,94,83,61,39,17,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 3A)",none,June 2019,204,131,120,109,96,83,70,51,32,13,
-Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 4A)",none,June 2019,204,133,123,114,102,90,79,58,37,17,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 3B)",none,June 2019,204,140,129,118,103,89,75,54,33,12,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 4A)",none,June 2019,204,142,131,120,107,94,81,59,37,15,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 3B)",none,June 2019,204,138,127,116,101,87,73,52,32,12,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 4A)",none,June 2019,204,140,129,118,105,92,79,57,36,15,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2E & 4A)",none,June 2019,204,140,129,118,105,92,79,57,36,15,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 3B)",none,June 2019,204,136,125,114,99,85,71,51,31,12,
-Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 4A)",none,June 2019,204,138,127,116,103,90,77,56,35,15,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 3C)",none,June 2019,204,153,142,131,116,101,87,65,44,23,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 3C)",none,June 2019,204,154,143,132,117,103,89,67,45,23,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 4B)",none,June 2019,204,150,139,128,113,99,85,63,41,20,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2D & 3C)",none,June 2019,204,152,141,130,115,101,87,65,44,23,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 3C)",none,June 2019,204,150,139,128,113,99,85,64,43,23,
-Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 4B)",none,June 2019,204,146,135,124,109,95,81,60,40,20,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 03),none,June 2019,102,68,62,56,51,46,41,29,18,7,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 04),none,June 2019,102,69,63,57,51,45,40,29,18,7,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 03),none,June 2019,102,69,63,57,51,45,40,29,18,8,
-Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 04),none,June 2019,102,72,65,58,51,45,39,28,18,8,
-Edexcel,RE,1RB0,Religious Studies B (1A & 2C),none,June 2019,204,129,118,108,96,84,73,52,31,10,
-Edexcel,RE,1RB0,Religious Studies B (1A & 2F),none,June 2019,204,131,120,110,99,88,77,55,34,13,
-Edexcel,RE,1RB0,Religious Studies B (1A & 3E),none,June 2019,204,127,116,106,94,82,71,51,31,12,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2C),none,June 2019,204,138,127,117,104,92,80,59,38,18,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2D),none,June 2019,204,141,130,120,106,92,78,58,38,18,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2E),none,June 2019,204,137,126,116,103,90,78,58,39,20,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2F),none,June 2019,204,139,129,119,107,95,84,63,42,21,
-Edexcel,RE,1RB0,Religious Studies B (1B & 2G),none,June 2019,204,140,129,119,105,92,79,59,39,19,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3C),none,June 2019,204,140,129,119,105,91,77,57,38,19,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3F),none,June 2019,204,138,127,117,104,91,78,57,37,17,
-Edexcel,RE,1RB0,Religious Studies B (1B & 3G),none,June 2019,204,142,131,121,109,97,85,63,41,19,
-Edexcel,RE,1RB0,Religious Studies B (1C & 2A),none,June 2019,204,138,127,117,106,95,84,62,40,19,
-Edexcel,RE,1RB0,Religious Studies B (1C & 2B),none,June 2019,204,142,133,124,111,98,86,64,42,20,
-Edexcel,RE,1RB0,Religious Studies B (1C & 3B),none,June 2019,204,150,138,126,113,101,89,66,43,20,
-Edexcel,RE,1RB0,Religious Studies B (1D & 2B),none,June 2019,204,150,139,129,114,100,86,66,46,26,
-Edexcel,RE,1RB0,Religious Studies B (1D & 3B),none,June 2019,204,152,141,131,117,103,89,68,47,26,
-Edexcel,RE,1RB0,Religious Studies B (1E & 2B),none,June 2019,204,146,135,125,112,100,88,65,42,19,
-Edexcel,RE,1RB0,Religious Studies B (1E & 3G),none,June 2019,204,144,133,123,111,100,89,65,41,17,
-Edexcel,RE,1RB0,Religious Studies B (1F & 2B),none,June 2019,204,143,132,122,109,96,83,61,40,19,
-Edexcel,RE,1RB0,Religious Studies B (1F & 3B),none,June 2019,204,145,134,124,111,98,86,63,41,19,
-Edexcel,RE,1RB0,Religious Studies B (1G & 2B),none,June 2019,204,147,136,126,113,101,89,65,41,18,
-Edexcel,RE,1RB0,Religious Studies B (1G & 2C),none,June 2019,204,141,130,120,108,96,85,61,38,15,
-Edexcel,RE,1RB0,Religious Studies B (1G & 3B),none,June 2019,204,149,138,128,116,104,92,67,42,18,
-Edexcel,RE,1RB0,Religious Studies B (2B & 3C),none,June 2019,204,141,130,120,105,91,77,57,37,18,
-Edexcel,RE,1RB0,Religious Studies B (2B & 3G),none,June 2019,204,143,132,122,109,97,85,62,40,18,
-Edexcel,RE,1RB0,Religious Studies B (2C & 3B),none,June 2019,204,141,130,120,107,95,83,61,39,17,
-Edexcel,RE,1RB0,Religious Studies B (2D & 3B),none,June 2019,204,144,133,123,109,95,81,59,38,17,
-Edexcel,RE,1RB0,Religious Studies B (2F & 3B),none,June 2019,204,143,132,122,110,98,87,64,42,20,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2C),none,June 2019,102,64,59,54,49,44,40,29,18,7,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2F),none,June 2019,102,68,63,58,53,48,44,32,20,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2C),none,June 2019,102,68,63,58,52,46,41,30,19,8,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2D),none,June 2019,102,71,66,61,55,49,43,32,21,10,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2E),none,June 2019,102,70,65,60,54,48,42,31,20,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2F),none,June 2019,102,72,67,62,56,50,45,33,21,10,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2G),none,June 2019,102,68,63,58,52,46,41,30,19,9,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1C & 2B),none,June 2019,102,69,64,59,54,50,46,35,24,13,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1D & 2E),none,June 2019,102,66,61,56,51,46,41,30,19,8,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1E & 2B),none,June 2019,102,66,61,56,50,45,40,29,18,8,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1F & 2B),none,June 2019,102,72,67,62,56,50,45,32,20,8,
-Edexcel,RE,3RB0,Religious Studies B (Short Course) (1G & 2B),none,June 2019,102,68,63,58,53,48,44,32,20,9,
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 3A)",none,June 2019,204,135,124,113,100,87,74,53,33,13,1A 2C 3A
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2C & 4A)",none,June 2019,204,140,129,118,106,94,83,61,39,17,1A 2C 4A
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 3A)",none,June 2019,204,131,120,109,96,83,70,51,32,13,1A 2F 3A
+Edexcel,RE,1RA0,"Religious Studies A (1A, 2F & 4A)",none,June 2019,204,133,123,114,102,90,79,58,37,17,1A 2F 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 3B)",none,June 2019,204,140,129,118,103,89,75,54,33,12,1B 2C 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2C & 4A)",none,June 2019,204,142,131,120,107,94,81,59,37,15,1B 2C 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 3B)",none,June 2019,204,138,127,116,101,87,73,52,32,12,1B 2D 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2D & 4A)",none,June 2019,204,140,129,118,105,92,79,57,36,15,1B 2D 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2E & 4A)",none,June 2019,204,140,129,118,105,92,79,57,36,15,1B 2E 4A
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 3B)",none,June 2019,204,136,125,114,99,85,71,51,31,12,1B 2F 3B
+Edexcel,RE,1RA0,"Religious Studies A (1B, 2F & 4A)",none,June 2019,204,138,127,116,103,90,77,56,35,15,1B 2F 4A
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2A & 3C)",none,June 2019,204,153,142,131,116,101,87,65,44,23,1C 2A 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 3C)",none,June 2019,204,154,143,132,117,103,89,67,45,23,1C 2B 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2B & 4B)",none,June 2019,204,150,139,128,113,99,85,63,41,20,1C 2B 4B
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2D & 3C)",none,June 2019,204,152,141,130,115,101,87,65,44,23,1C 2D 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 3C)",none,June 2019,204,150,139,128,113,99,85,64,43,23,1C 2F 3C
+Edexcel,RE,1RA0,"Religious Studies A (1C, 2F & 4B)",none,June 2019,204,146,135,124,109,95,81,60,40,20,1C 2F 4B
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 03),none,June 2019,102,68,62,56,51,46,41,29,18,7,01 03
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (01 & 04),none,June 2019,102,69,63,57,51,45,40,29,18,7,01 04
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 03),none,June 2019,102,69,63,57,51,45,40,29,18,8,02 03
+Edexcel,RE,3RA0,Religious Studies A (Short Course) (02 & 04),none,June 2019,102,72,65,58,51,45,39,28,18,8,02 04
+Edexcel,RE,1RB0,Religious Studies B (1A & 2C),none,June 2019,204,129,118,108,96,84,73,52,31,10,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A & 2F),none,June 2019,204,131,120,110,99,88,77,55,34,13,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1A & 3E),none,June 2019,204,127,116,106,94,82,71,51,31,12,1A 3E
+Edexcel,RE,1RB0,Religious Studies B (1B & 2C),none,June 2019,204,138,127,117,104,92,80,59,38,18,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B & 2D),none,June 2019,204,141,130,120,106,92,78,58,38,18,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B & 2E),none,June 2019,204,137,126,116,103,90,78,58,39,20,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B & 2F),none,June 2019,204,139,129,119,107,95,84,63,42,21,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B & 2G),none,June 2019,204,140,129,119,105,92,79,59,39,19,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B & 3C),none,June 2019,204,140,129,119,105,91,77,57,38,19,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B & 3F),none,June 2019,204,138,127,117,104,91,78,57,37,17,1B 3F
+Edexcel,RE,1RB0,Religious Studies B (1B & 3G),none,June 2019,204,142,131,121,109,97,85,63,41,19,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C & 2A),none,June 2019,204,138,127,117,106,95,84,62,40,19,1C 2A
+Edexcel,RE,1RB0,Religious Studies B (1C & 2B),none,June 2019,204,142,133,124,111,98,86,64,42,20,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C & 3B),none,June 2019,204,150,138,126,113,101,89,66,43,20,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D & 2B),none,June 2019,204,150,139,129,114,100,86,66,46,26,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D & 3B),none,June 2019,204,152,141,131,117,103,89,68,47,26,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1E & 2B),none,June 2019,204,146,135,125,112,100,88,65,42,19,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1E & 3G),none,June 2019,204,144,133,123,111,100,89,65,41,17,1E 3G
+Edexcel,RE,1RB0,Religious Studies B (1F & 2B),none,June 2019,204,143,132,122,109,96,83,61,40,19,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F & 3B),none,June 2019,204,145,134,124,111,98,86,63,41,19,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G & 2B),none,June 2019,204,147,136,126,113,101,89,65,41,18,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G & 2C),none,June 2019,204,141,130,120,108,96,85,61,38,15,1G 2C
+Edexcel,RE,1RB0,Religious Studies B (1G & 3B),none,June 2019,204,149,138,128,116,104,92,67,42,18,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (2B & 3C),none,June 2019,204,141,130,120,105,91,77,57,37,18,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2B & 3G),none,June 2019,204,143,132,122,109,97,85,62,40,18,2B 3G
+Edexcel,RE,1RB0,Religious Studies B (2C & 3B),none,June 2019,204,141,130,120,107,95,83,61,39,17,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D & 3B),none,June 2019,204,144,133,123,109,95,81,59,38,17,2D 3B
+Edexcel,RE,1RB0,Religious Studies B (2F & 3B),none,June 2019,204,143,132,122,110,98,87,64,42,20,2F 3B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2C),none,June 2019,102,64,59,54,49,44,40,29,18,7,1A 2C
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1A & 2F),none,June 2019,102,68,63,58,53,48,44,32,20,9,1A 2F
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2C),none,June 2019,102,68,63,58,52,46,41,30,19,8,1B 2C
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2D),none,June 2019,102,71,66,61,55,49,43,32,21,10,1B 2D
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2E),none,June 2019,102,70,65,60,54,48,42,31,20,9,1B 2E
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2F),none,June 2019,102,72,67,62,56,50,45,33,21,10,1B 2F
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1B & 2G),none,June 2019,102,68,63,58,52,46,41,30,19,9,1B 2G
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1C & 2B),none,June 2019,102,69,64,59,54,50,46,35,24,13,1C 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1D & 2E),none,June 2019,102,66,61,56,51,46,41,30,19,8,1D 2E
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1E & 2B),none,June 2019,102,66,61,56,50,45,40,29,18,8,1E 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1F & 2B),none,June 2019,102,72,67,62,56,50,45,32,20,8,1F 2B
+Edexcel,RE,3RB0,Religious Studies B (Short Course) (1G & 2B),none,June 2019,102,68,63,58,53,48,44,32,20,9,1G 2B
 Edexcel,Russian,1RU0,"Russian (Foundation) (1F, 2F, 3F & 4F)",F,June 2019,280,,,,,160,127,94,61,28,
 Edexcel,Russian,1RU0,"Russian (Higher) (1H, 2H, 3H & 4H)",H,June 2019,280,229,192,156,135,114,93,82,,,
 Edexcel,Spanish,1SP0,"Spanish (Foundation) (1F, 2F, 3F & 4F)",F,June 2019,280,,,,,184,155,114,73,33,
@@ -1693,13 +1650,13 @@ Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,180,
 Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2022,280,216,185,154,123,92,62,47,,,
 Edexcel,Computer Science,1CP2,Computer Science,none,June 2022,150,123,107,92,76,60,45,32,19,7,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies,none,June 2022,160,117,105,94,79,64,50,35,21,7,
-Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2022,200,143,128,113,97,81,65,47,29,12,
-Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2022,200,138,125,113,97,81,65,47,29,12,
-Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2022,200,143,128,113,97,81,65,48,31,15,
-Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2022,200,143,128,113,97,81,65,48,31,14,
-Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2022,200,143,128,113,97,81,65,48,31,15,
-Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2022,200,138,122,107,91,75,59,43,27,12,
-Edexcel,DT,1DT0,Design and Technology (02T 1B),none,June 2022,200,138,125,113,97,81,65,47,29,12,
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2022,200,143,128,113,97,81,65,47,29,12,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2022,200,138,125,113,97,81,65,47,29,12,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2022,200,143,128,113,97,81,65,48,31,15,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2022,200,143,128,113,97,81,65,48,31,14,02 1D
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2022,200,143,128,113,97,81,65,48,31,15,02 1E
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2022,200,138,122,107,91,75,59,43,27,12,02 1F
+Edexcel,DT,1DT0,Design and Technology (02T 1B),none,June 2022,200,138,125,113,97,81,65,47,29,12,02T 1B
 Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2022,150,118,110,103,92,81,71,53,35,18,
 Edexcel,Drama,1DR0,Drama (01T 02 03),none,June 2022,150,118,110,103,92,81,71,53,35,18,
 Edexcel,Drama,1DR0,Drama (01T 02T 03),none,June 2022,150,118,110,103,92,81,71,53,35,18,
@@ -1716,119 +1673,119 @@ Edexcel,Greek,1GK0,Greek (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,237,189,
 Edexcel,Greek,1GK0,Greek (Higher) (1H 2H 3H 4H),H,June 2022,280,240,222,204,186,169,152,143,,,
 Edexcel,Gujarati,1GU0,Gujarati (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,146,117,88,59,30,
 Edexcel,Gujarati,1GU0,Gujarati (Higher) (1H 2H 3H 4H),H,June 2022,280,213,193,173,152,131,110,99,,,
-Edexcel,History A,1HIA,History A (B1 10 30),none,June 2022,132,106,96,87,77,67,57,42,27,12,B1 10 30
-Edexcel,History A,1HIA,History A (B2 10 30),none,June 2022,132,107,98,89,78,68,58,42,27,12,B2 10 30
-Edexcel,History A,1HIA,History A (B3 10 30),none,June 2022,132,107,98,90,78,67,56,41,26,12,B3 10 30
-Edexcel,History A,1HIA,History A (B4 10 30),none,June 2022,132,107,97,87,77,67,58,42,27,12,B4 10 30
-Edexcel,History A,1HIA,History A (B1 11 30),none,June 2022,132,107,98,89,78,68,58,43,28,14,B1 11 30
-Edexcel,History A,1HIA,History A (B2 11 30),none,June 2022,132,108,99,91,80,69,59,44,29,14,B2 11 30
-Edexcel,History A,1HIA,History A (B3 11 30),none,June 2022,132,108,100,92,80,68,57,42,28,14,B3 11 30
-Edexcel,History A,1HIA,History A (B4 11 30),none,June 2022,132,108,98,89,79,69,59,44,29,14,B4 11 30
-Edexcel,History A,1HIA,History A (B1 12 30),none,June 2022,132,108,98,89,78,67,57,42,27,13,B1 12 30
-Edexcel,History A,1HIA,History A (B2 12 30),none,June 2022,132,109,100,91,80,69,58,43,28,13,B2 12 30
-Edexcel,History A,1HIA,History A (B4 12 30),none,June 2022,132,109,99,89,78,68,58,43,28,13,B4 12 30
-Edexcel,History A,1HIA,History A (B1 10 31),none,June 2022,132,108,96,87,76,65,55,39,24,9,B1 10 31
-Edexcel,History A,1HIA,History A (B2 10 31),none,June 2022,132,109,99,89,78,67,56,40,24,9,B2 10 31
-Edexcel,History A,1HIA,History A (B3 10 31),none,June 2022,132,109,99,90,78,66,54,39,24,9,B3 10 31
-Edexcel,History A,1HIA,History A (B4 10 31),none,June 2022,132,109,98,87,76,66,56,40,24,9,B4 10 31
-Edexcel,History A,1HIA,History A (B1 11 31),none,June 2022,132,109,99,89,78,67,56,41,26,11,B1 11 31
-Edexcel,History A,1HIA,History A (B2 11 31),none,June 2022,132,110,100,91,79,68,57,41,26,11,B2 11 31
-Edexcel,History A,1HIA,History A (B3 11 31),none,June 2022,132,110,101,92,79,67,55,40,25,11,B3 11 31
-Edexcel,History A,1HIA,History A (B4 11 31),none,June 2022,132,110,100,89,78,67,57,41,26,11,B4 11 31
-Edexcel,History A,1HIA,History A (B1 12 31),none,June 2022,132,110,99,89,77,66,55,40,25,10,B1 12 31
-Edexcel,History A,1HIA,History A (B2 12 31),none,June 2022,132,111,101,91,79,67,56,40,25,10,B2 12 31
-Edexcel,History A,1HIA,History A (B3 12 31),none,June 2022,132,111,101,92,79,66,54,39,24,10,B3 12 31
-Edexcel,History A,1HIA,History A (B4 12 31),none,June 2022,132,111,100,89,78,67,56,40,25,10,B4 12 31
-Edexcel,History A,1HIA,History A (B4 10 32),none,June 2022,132,109,98,88,78,68,58,42,27,12,B4 10 32
-Edexcel,History A,1HIA,History A (B1 11 32),none,June 2022,132,109,99,90,79,68,58,43,28,14,B1 11 32
-Edexcel,History A,1HIA,History A (B3 11 32),none,June 2022,132,110,101,93,81,69,57,42,28,14,B3 11 32
-Edexcel,History A,1HIA,History A (B4 11 32),none,June 2022,132,110,100,90,79,69,59,44,29,14,B4 11 32
-Edexcel,History A,1HIA,History A (B1 10 33),none,June 2022,132,105,95,85,74,63,53,38,24,10,B1 10 33
-Edexcel,History A,1HIA,History A (B2 10 33),none,June 2022,132,106,96,87,76,65,54,39,24,10,B2 10 33
-Edexcel,History A,1HIA,History A (B3 10 33),none,June 2022,132,106,97,88,76,64,52,38,24,10,B3 10 33
-Edexcel,History A,1HIA,History A (B4 10 33),none,June 2022,132,106,95,85,74,64,54,39,24,10,B4 10 33
-Edexcel,History A,1HIA,History A (B1 11 33),none,June 2022,132,106,96,87,76,65,54,40,26,12,B1 11 33
-Edexcel,History A,1HIA,History A (B2 11 33),none,June 2022,132,107,98,89,77,66,55,40,26,12,B2 11 33
-Edexcel,History A,1HIA,History A (B3 11 33),none,June 2022,132,107,98,90,77,65,53,39,25,12,B3 11 33
-Edexcel,History A,1HIA,History A (B4 11 33),none,June 2022,132,107,97,87,76,65,55,40,26,12,B4 11 33
-Edexcel,History A,1HIA,History A (B1 12 33),none,June 2022,132,107,97,87,75,64,53,39,25,11,B1 12 33
-Edexcel,History A,1HIA,History A (B4 12 33),none,June 2022,132,108,97,87,76,65,54,39,25,11,B4 12 33
-Edexcel,History A,1HIA,History A (P3 10 30),none,June 2022,132,106,96,86,76,66,56,41,26,11,P3 10 30
-Edexcel,History A,1HIA,History A (P4 10 30),none,June 2022,132,107,97,87,76,65,54,40,26,12,P4 10 30
-Edexcel,History A,1HIA,History A (P3 11 30),none,June 2022,132,107,97,88,77,67,57,42,27,13,P3 11 30
-Edexcel,History A,1HIA,History A (P4 11 30),none,June 2022,132,108,98,89,77,66,55,41,27,14,P4 11 30
-Edexcel,History A,1HIA,History A (P2 12 30),none,June 2022,132,109,99,89,78,67,56,41,27,13,P2 12 30
-Edexcel,History A,1HIA,History A (P4 12 30),none,June 2022,132,109,99,89,77,65,54,40,26,13,P4 12 30
-Edexcel,History A,1HIA,History A (P2 10 31),none,June 2022,132,109,98,87,76,65,54,39,24,9,P2 10 31
-Edexcel,History A,1HIA,History A (P3 10 31),none,June 2022,132,108,97,86,75,64,54,38,23,8,P3 10 31
-Edexcel,History A,1HIA,History A (P4 10 31),none,June 2022,132,109,98,87,75,63,52,37,23,9,P4 10 31
-Edexcel,History A,1HIA,History A (P5 10 31),none,June 2022,132,108,97,86,75,64,54,39,24,9,P5 10 31
-Edexcel,History A,1HIA,History A (P1 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,11,P1 11 31
-Edexcel,History A,1HIA,History A (P2 11 31),none,June 2022,132,110,99,89,77,66,55,40,25,11,P2 11 31
-Edexcel,History A,1HIA,History A (P3 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,10,P3 11 31
-Edexcel,History A,1HIA,History A (P4 11 31),none,June 2022,132,110,101,89,77,65,53,39,25,11,P4 11 31
-Edexcel,History A,1HIA,History A (P5 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,11,P5 11 31
-Edexcel,History A,1HIA,History A (P1 12 31),none,June 2022,132,110,99,88,76,65,54,39,24,10,P1 12 31
-Edexcel,History A,1HIA,History A (P3 12 31),none,June 2022,132,110,99,88,76,65,54,39,24,9,P3 12 31
-Edexcel,History A,1HIA,History A (P4 12 31),none,June 2022,132,111,100,89,76,64,52,38,24,10,P4 12 31
-Edexcel,History A,1HIA,History A (P3 10 32),none,June 2022,132,108,97,87,76,66,56,41,26,11,P3 10 32
-Edexcel,History A,1HIA,History A (P4 10 32),none,June 2022,132,109,98,88,76,65,54,40,26,12,P4 10 32
-Edexcel,History A,1HIA,History A (P3 11 32),none,June 2022,132,109,99,89,78,67,57,42,27,13,P3 11 32
-Edexcel,History A,1HIA,History A (P4 11 32),none,June 2022,132,110,100,90,78,66,55,41,27,14,P4 11 32
-Edexcel,History A,1HIA,History A (P2 12 32),none,June 2022,132,111,100,90,78,67,56,41,27,13,P2 12 32
-Edexcel,History A,1HIA,History A (P2 10 33),none,June 2022,132,106,95,85,74,63,52,38,24,10,P2 10 33
-Edexcel,History A,1HIA,History A (P3 10 33),none,June 2022,132,105,94,84,73,62,52,37,23,9,P3 10 33
-Edexcel,History A,1HIA,History A (P4 10 33),none,June 2022,132,106,95,85,73,61,50,36,23,10,P4 10 33
-Edexcel,History A,1HIA,History A (P5 10 33),none,June 2022,132,105,94,84,73,62,52,38,24,10,P5 10 33
-Edexcel,History A,1HIA,History A (P1 11 33),none,June 2022,132,106,96,86,75,64,53,39,25,12,P1 11 33
-Edexcel,History A,1HIA,History A (P3 11 33),none,June 2022,132,106,96,86,75,64,53,39,25,11,P3 11 33
-Edexcel,History A,1HIA,History A (P4 11 33),none,June 2022,132,107,97,87,75,63,51,38,25,12,P4 11 33
-Edexcel,History A,1HIA,History A (P1 12 33),none,June 2022,132,107,96,86,74,63,52,38,24,11,P1 12 33
-Edexcel,History A,1HIA,History A (B1 13 31),none,June 2022,132,109,99,90,78,66,55,40,25,10,B1 13 31
-Edexcel,History A,1HIA,History A (B4 13 31),none,June 2022,132,110,100,90,78,67,56,40,25,10,B4 13 31
-Edexcel,History A,1HIA,History A (P4 13 31),none,June 2022,132,110,100,90,77,64,52,38,24,10,P4 13 31
-Edexcel,History A,1HIA,History A (P5 13 32),none,June 2022,132,109,99,90,78,67,56,41,27,13,P5 13 32
-Edexcel,History A,1HIA,History A (P5 13 33),none,June 2022,132,106,96,87,75,63,52,38,24,11,P5 13 33
-Edexcel,History B,1HIB,History B (B1 P1 30),none,June 2022,116,92,84,76,66,57,48,36,24,12,B1 P1 30
-Edexcel,History B,1HIB,History B (B1 P3 30),none,June 2022,116,92,84,76,66,57,48,35,23,11,B1 P3 30
-Edexcel,History B,1HIB,History B (B1 P4 30),none,June 2022,116,93,85,77,66,56,46,34,23,12,B1 P4 30
-Edexcel,History B,1HIB,History B (B2 P3 30),none,June 2022,116,93,85,78,68,58,49,36,23,11,B2 P3 30
-Edexcel,History B,1HIB,History B (B2 P4 30),none,June 2022,116,94,86,79,68,57,47,35,23,12,B2 P4 30
-Edexcel,History B,1HIB,History B (B3 P2 30),none,June 2022,116,94,87,80,69,58,47,35,23,12,B3 P2 30
-Edexcel,History B,1HIB,History B (B3 P4 30),none,June 2022,116,94,87,80,68,56,45,34,23,12,B3 P4 30
-Edexcel,History B,1HIB,History B (B4 P1 30),none,June 2022,116,93,84,76,67,58,49,36,24,12,B4 P1 30
-Edexcel,History B,1HIB,History B (B4 P4 30),none,June 2022,116,94,85,77,67,57,47,35,23,12,B4 P4 30
-Edexcel,History B,1HIB,History B (B1 P1 31),none,June 2022,116,94,85,76,66,56,46,33,21,9,B1 P1 31
-Edexcel,History B,1HIB,History B (B1 P2 31),none,June 2022,116,95,86,77,66,56,46,33,21,9,B1 P2 31
-Edexcel,History B,1HIB,History B (B1 P3 31),none,June 2022,116,94,85,76,66,56,46,33,20,8,B1 P3 31
-Edexcel,History B,1HIB,History B (B1 P4 31),none,June 2022,116,95,86,77,66,55,44,32,20,9,B1 P4 31
-Edexcel,History B,1HIB,History B (B1 P5 31),none,June 2022,116,94,85,76,66,56,46,33,21,9,B1 P5 31
-Edexcel,History B,1HIB,History B (B2 P3 31),none,June 2022,116,95,86,78,67,57,47,34,21,8,B2 P3 31
-Edexcel,History B,1HIB,History B (B2 P4 31),none,June 2022,116,96,87,79,67,56,45,33,21,9,B2 P4 31
-Edexcel,History B,1HIB,History B (B3 P3 31),none,June 2022,116,95,87,79,67,56,45,32,20,8,B3 P3 31
-Edexcel,History B,1HIB,History B (B3 P4 31),none,June 2022,116,96,88,80,67,55,43,31,20,9,B3 P4 31
-Edexcel,History B,1HIB,History B (B3 P5 31),none,June 2022,116,95,87,79,67,56,45,33,21,9,B3 P5 31
-Edexcel,History B,1HIB,History B (B4 P1 31),none,June 2022,116,95,85,76,66,56,47,34,21,9,B4 P1 31
-Edexcel,History B,1HIB,History B (B4 P2 31),none,June 2022,116,96,86,77,67,57,47,34,21,9,B4 P2 31
-Edexcel,History B,1HIB,History B (B4 P3 31),none,June 2022,116,95,85,76,66,56,47,34,21,8,B4 P3 31
-Edexcel,History B,1HIB,History B (B4 P4 31),none,June 2022,116,96,86,77,66,55,45,33,21,9,B4 P4 31
-Edexcel,History B,1HIB,History B (B4 P5 31),none,June 2022,116,95,85,76,66,56,47,34,21,9,B4 P5 31
-Edexcel,History B,1HIB,History B (B1 P3 32),none,June 2022,116,94,85,77,67,57,48,35,23,11,B1 P3 32
-Edexcel,History B,1HIB,History B (B1 P4 32),none,June 2022,116,95,86,78,67,56,46,34,23,12,B1 P4 32
-Edexcel,History B,1HIB,History B (B4 P4 32),none,June 2022,116,96,87,78,67,57,47,35,23,12,B4 P4 32
-Edexcel,History B,1HIB,History B (B1 P3 33),none,June 2022,116,91,82,74,64,54,44,32,20,9,B1 P3 33
-Edexcel,History B,1HIB,History B (B1 P4 33),none,June 2022,116,92,83,75,64,53,42,31,20,10,B1 P4 33
-Edexcel,History B,1HIB,History B (B1 P5 33),none,June 2022,116,91,82,74,64,54,44,32,21,10,B1 P5 33
-Edexcel,History B,1HIB,History B (B2 P1 33),none,June 2022,116,92,84,76,65,55,45,33,21,10,B2 P1 33
-Edexcel,History B,1HIB,History B (B2 P3 33),none,June 2022,116,92,84,76,65,55,45,33,21,9,B2 P3 33
-Edexcel,History B,1HIB,History B (B2 P4 33),none,June 2022,116,93,85,77,65,54,43,32,21,10,B2 P4 33
-Edexcel,History B,1HIB,History B (B2 P5 33),none,June 2022,116,92,84,76,65,55,45,33,21,10,B2 P5 33
-Edexcel,History B,1HIB,History B (B3 P3 33),none,June 2022,116,92,84,77,65,54,43,31,20,9,B3 P3 33
-Edexcel,History B,1HIB,History B (B3 P4 33),none,June 2022,116,93,85,78,65,53,41,30,20,10,B3 P4 33
-Edexcel,History B,1HIB,History B (B3 P5 33),none,June 2022,116,92,84,77,65,54,43,32,21,10,B3 P5 33
-Edexcel,History B,1HIB,History B (B4 P2 33),none,June 2022,116,93,84,75,65,55,45,33,21,10,B4 P2 33
-Edexcel,History B,1HIB,History B (B4 P3 33),none,June 2022,116,92,83,74,64,54,45,33,21,9,B4 P3 33
-Edexcel,History B,1HIB,History B (B4 P4 33),none,June 2022,116,93,84,75,64,53,43,32,21,10,B4 P4 33
+Edexcel,History A,1HIA,History A (B1 10 30),none,June 2022,132,106,96,87,77,67,57,42,27,12,1HIA B1 10 30
+Edexcel,History A,1HIA,History A (B2 10 30),none,June 2022,132,107,98,89,78,68,58,42,27,12,1HIA B2 10 30
+Edexcel,History A,1HIA,History A (B3 10 30),none,June 2022,132,107,98,90,78,67,56,41,26,12,1HIA B3 10 30
+Edexcel,History A,1HIA,History A (B4 10 30),none,June 2022,132,107,97,87,77,67,58,42,27,12,1HIA B4 10 30
+Edexcel,History A,1HIA,History A (B1 11 30),none,June 2022,132,107,98,89,78,68,58,43,28,14,1HIA B1 11 30
+Edexcel,History A,1HIA,History A (B2 11 30),none,June 2022,132,108,99,91,80,69,59,44,29,14,1HIA B2 11 30
+Edexcel,History A,1HIA,History A (B3 11 30),none,June 2022,132,108,100,92,80,68,57,42,28,14,1HIA B3 11 30
+Edexcel,History A,1HIA,History A (B4 11 30),none,June 2022,132,108,98,89,79,69,59,44,29,14,1HIA B4 11 30
+Edexcel,History A,1HIA,History A (B1 12 30),none,June 2022,132,108,98,89,78,67,57,42,27,13,1HIA B1 12 30
+Edexcel,History A,1HIA,History A (B2 12 30),none,June 2022,132,109,100,91,80,69,58,43,28,13,1HIA B2 12 30
+Edexcel,History A,1HIA,History A (B4 12 30),none,June 2022,132,109,99,89,78,68,58,43,28,13,1HIA B4 12 30
+Edexcel,History A,1HIA,History A (B1 10 31),none,June 2022,132,108,96,87,76,65,55,39,24,9,1HIA B1 10 31
+Edexcel,History A,1HIA,History A (B2 10 31),none,June 2022,132,109,99,89,78,67,56,40,24,9,1HIA B2 10 31
+Edexcel,History A,1HIA,History A (B3 10 31),none,June 2022,132,109,99,90,78,66,54,39,24,9,1HIA B3 10 31
+Edexcel,History A,1HIA,History A (B4 10 31),none,June 2022,132,109,98,87,76,66,56,40,24,9,1HIA B4 10 31
+Edexcel,History A,1HIA,History A (B1 11 31),none,June 2022,132,109,99,89,78,67,56,41,26,11,1HIA B1 11 31
+Edexcel,History A,1HIA,History A (B2 11 31),none,June 2022,132,110,100,91,79,68,57,41,26,11,1HIA B2 11 31
+Edexcel,History A,1HIA,History A (B3 11 31),none,June 2022,132,110,101,92,79,67,55,40,25,11,1HIA B3 11 31
+Edexcel,History A,1HIA,History A (B4 11 31),none,June 2022,132,110,100,89,78,67,57,41,26,11,1HIA B4 11 31
+Edexcel,History A,1HIA,History A (B1 12 31),none,June 2022,132,110,99,89,77,66,55,40,25,10,1HIA B1 12 31
+Edexcel,History A,1HIA,History A (B2 12 31),none,June 2022,132,111,101,91,79,67,56,40,25,10,1HIA B2 12 31
+Edexcel,History A,1HIA,History A (B3 12 31),none,June 2022,132,111,101,92,79,66,54,39,24,10,1HIA B3 12 31
+Edexcel,History A,1HIA,History A (B4 12 31),none,June 2022,132,111,100,89,78,67,56,40,25,10,1HIA B4 12 31
+Edexcel,History A,1HIA,History A (B4 10 32),none,June 2022,132,109,98,88,78,68,58,42,27,12,1HIA B4 10 32
+Edexcel,History A,1HIA,History A (B1 11 32),none,June 2022,132,109,99,90,79,68,58,43,28,14,1HIA B1 11 32
+Edexcel,History A,1HIA,History A (B3 11 32),none,June 2022,132,110,101,93,81,69,57,42,28,14,1HIA B3 11 32
+Edexcel,History A,1HIA,History A (B4 11 32),none,June 2022,132,110,100,90,79,69,59,44,29,14,1HIA B4 11 32
+Edexcel,History A,1HIA,History A (B1 10 33),none,June 2022,132,105,95,85,74,63,53,38,24,10,1HIA B1 10 33
+Edexcel,History A,1HIA,History A (B2 10 33),none,June 2022,132,106,96,87,76,65,54,39,24,10,1HIA B2 10 33
+Edexcel,History A,1HIA,History A (B3 10 33),none,June 2022,132,106,97,88,76,64,52,38,24,10,1HIA B3 10 33
+Edexcel,History A,1HIA,History A (B4 10 33),none,June 2022,132,106,95,85,74,64,54,39,24,10,1HIA B4 10 33
+Edexcel,History A,1HIA,History A (B1 11 33),none,June 2022,132,106,96,87,76,65,54,40,26,12,1HIA B1 11 33
+Edexcel,History A,1HIA,History A (B2 11 33),none,June 2022,132,107,98,89,77,66,55,40,26,12,1HIA B2 11 33
+Edexcel,History A,1HIA,History A (B3 11 33),none,June 2022,132,107,98,90,77,65,53,39,25,12,1HIA B3 11 33
+Edexcel,History A,1HIA,History A (B4 11 33),none,June 2022,132,107,97,87,76,65,55,40,26,12,1HIA B4 11 33
+Edexcel,History A,1HIA,History A (B1 12 33),none,June 2022,132,107,97,87,75,64,53,39,25,11,1HIA B1 12 33
+Edexcel,History A,1HIA,History A (B4 12 33),none,June 2022,132,108,97,87,76,65,54,39,25,11,1HIA B4 12 33
+Edexcel,History A,1HIA,History A (P3 10 30),none,June 2022,132,106,96,86,76,66,56,41,26,11,1HIA P3 10 30
+Edexcel,History A,1HIA,History A (P4 10 30),none,June 2022,132,107,97,87,76,65,54,40,26,12,1HIA P4 10 30
+Edexcel,History A,1HIA,History A (P3 11 30),none,June 2022,132,107,97,88,77,67,57,42,27,13,1HIA P3 11 30
+Edexcel,History A,1HIA,History A (P4 11 30),none,June 2022,132,108,98,89,77,66,55,41,27,14,1HIA P4 11 30
+Edexcel,History A,1HIA,History A (P2 12 30),none,June 2022,132,109,99,89,78,67,56,41,27,13,1HIA P2 12 30
+Edexcel,History A,1HIA,History A (P4 12 30),none,June 2022,132,109,99,89,77,65,54,40,26,13,1HIA P4 12 30
+Edexcel,History A,1HIA,History A (P2 10 31),none,June 2022,132,109,98,87,76,65,54,39,24,9,1HIA P2 10 31
+Edexcel,History A,1HIA,History A (P3 10 31),none,June 2022,132,108,97,86,75,64,54,38,23,8,1HIA P3 10 31
+Edexcel,History A,1HIA,History A (P4 10 31),none,June 2022,132,109,98,87,75,63,52,37,23,9,1HIA P4 10 31
+Edexcel,History A,1HIA,History A (P5 10 31),none,June 2022,132,108,97,86,75,64,54,39,24,9,1HIA P5 10 31
+Edexcel,History A,1HIA,History A (P1 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,11,1HIA P1 11 31
+Edexcel,History A,1HIA,History A (P2 11 31),none,June 2022,132,110,99,89,77,66,55,40,25,11,1HIA P2 11 31
+Edexcel,History A,1HIA,History A (P3 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,10,1HIA P3 11 31
+Edexcel,History A,1HIA,History A (P4 11 31),none,June 2022,132,110,101,89,77,65,53,39,25,11,1HIA P4 11 31
+Edexcel,History A,1HIA,History A (P5 11 31),none,June 2022,132,109,98,88,77,66,55,40,25,11,1HIA P5 11 31
+Edexcel,History A,1HIA,History A (P1 12 31),none,June 2022,132,110,99,88,76,65,54,39,24,10,1HIA P1 12 31
+Edexcel,History A,1HIA,History A (P3 12 31),none,June 2022,132,110,99,88,76,65,54,39,24,9,1HIA P3 12 31
+Edexcel,History A,1HIA,History A (P4 12 31),none,June 2022,132,111,100,89,76,64,52,38,24,10,1HIA P4 12 31
+Edexcel,History A,1HIA,History A (P3 10 32),none,June 2022,132,108,97,87,76,66,56,41,26,11,1HIA P3 10 32
+Edexcel,History A,1HIA,History A (P4 10 32),none,June 2022,132,109,98,88,76,65,54,40,26,12,1HIA P4 10 32
+Edexcel,History A,1HIA,History A (P3 11 32),none,June 2022,132,109,99,89,78,67,57,42,27,13,1HIA P3 11 32
+Edexcel,History A,1HIA,History A (P4 11 32),none,June 2022,132,110,100,90,78,66,55,41,27,14,1HIA P4 11 32
+Edexcel,History A,1HIA,History A (P2 12 32),none,June 2022,132,111,100,90,78,67,56,41,27,13,1HIA P2 12 32
+Edexcel,History A,1HIA,History A (P2 10 33),none,June 2022,132,106,95,85,74,63,52,38,24,10,1HIA P2 10 33
+Edexcel,History A,1HIA,History A (P3 10 33),none,June 2022,132,105,94,84,73,62,52,37,23,9,1HIA P3 10 33
+Edexcel,History A,1HIA,History A (P4 10 33),none,June 2022,132,106,95,85,73,61,50,36,23,10,1HIA P4 10 33
+Edexcel,History A,1HIA,History A (P5 10 33),none,June 2022,132,105,94,84,73,62,52,38,24,10,1HIA P5 10 33
+Edexcel,History A,1HIA,History A (P1 11 33),none,June 2022,132,106,96,86,75,64,53,39,25,12,1HIA P1 11 33
+Edexcel,History A,1HIA,History A (P3 11 33),none,June 2022,132,106,96,86,75,64,53,39,25,11,1HIA P3 11 33
+Edexcel,History A,1HIA,History A (P4 11 33),none,June 2022,132,107,97,87,75,63,51,38,25,12,1HIA P4 11 33
+Edexcel,History A,1HIA,History A (P1 12 33),none,June 2022,132,107,96,86,74,63,52,38,24,11,1HIA P1 12 33
+Edexcel,History A,1HIA,History A (B1 13 31),none,June 2022,132,109,99,90,78,66,55,40,25,10,1HIA B1 13 31
+Edexcel,History A,1HIA,History A (B4 13 31),none,June 2022,132,110,100,90,78,67,56,40,25,10,1HIA B4 13 31
+Edexcel,History A,1HIA,History A (P4 13 31),none,June 2022,132,110,100,90,77,64,52,38,24,10,1HIA P4 13 31
+Edexcel,History A,1HIA,History A (P5 13 32),none,June 2022,132,109,99,90,78,67,56,41,27,13,1HIA P5 13 32
+Edexcel,History A,1HIA,History A (P5 13 33),none,June 2022,132,106,96,87,75,63,52,38,24,11,1HIA P5 13 33
+Edexcel,History B,1HIB,History B (B1 P1 30),none,June 2022,116,92,84,76,66,57,48,36,24,12,1HIB B1 P1 30
+Edexcel,History B,1HIB,History B (B1 P3 30),none,June 2022,116,92,84,76,66,57,48,35,23,11,1HIB B1 P3 30
+Edexcel,History B,1HIB,History B (B1 P4 30),none,June 2022,116,93,85,77,66,56,46,34,23,12,1HIB B1 P4 30
+Edexcel,History B,1HIB,History B (B2 P3 30),none,June 2022,116,93,85,78,68,58,49,36,23,11,1HIB B2 P3 30
+Edexcel,History B,1HIB,History B (B2 P4 30),none,June 2022,116,94,86,79,68,57,47,35,23,12,1HIB B2 P4 30
+Edexcel,History B,1HIB,History B (B3 P2 30),none,June 2022,116,94,87,80,69,58,47,35,23,12,1HIB B3 P2 30
+Edexcel,History B,1HIB,History B (B3 P4 30),none,June 2022,116,94,87,80,68,56,45,34,23,12,1HIB B3 P4 30
+Edexcel,History B,1HIB,History B (B4 P1 30),none,June 2022,116,93,84,76,67,58,49,36,24,12,1HIB B4 P1 30
+Edexcel,History B,1HIB,History B (B4 P4 30),none,June 2022,116,94,85,77,67,57,47,35,23,12,1HIB B4 P4 30
+Edexcel,History B,1HIB,History B (B1 P1 31),none,June 2022,116,94,85,76,66,56,46,33,21,9,1HIB B1 P1 31
+Edexcel,History B,1HIB,History B (B1 P2 31),none,June 2022,116,95,86,77,66,56,46,33,21,9,1HIB B1 P2 31
+Edexcel,History B,1HIB,History B (B1 P3 31),none,June 2022,116,94,85,76,66,56,46,33,20,8,1HIB B1 P3 31
+Edexcel,History B,1HIB,History B (B1 P4 31),none,June 2022,116,95,86,77,66,55,44,32,20,9,1HIB B1 P4 31
+Edexcel,History B,1HIB,History B (B1 P5 31),none,June 2022,116,94,85,76,66,56,46,33,21,9,1HIB B1 P5 31
+Edexcel,History B,1HIB,History B (B2 P3 31),none,June 2022,116,95,86,78,67,57,47,34,21,8,1HIB B2 P3 31
+Edexcel,History B,1HIB,History B (B2 P4 31),none,June 2022,116,96,87,79,67,56,45,33,21,9,1HIB B2 P4 31
+Edexcel,History B,1HIB,History B (B3 P3 31),none,June 2022,116,95,87,79,67,56,45,32,20,8,1HIB B3 P3 31
+Edexcel,History B,1HIB,History B (B3 P4 31),none,June 2022,116,96,88,80,67,55,43,31,20,9,1HIB B3 P4 31
+Edexcel,History B,1HIB,History B (B3 P5 31),none,June 2022,116,95,87,79,67,56,45,33,21,9,1HIB B3 P5 31
+Edexcel,History B,1HIB,History B (B4 P1 31),none,June 2022,116,95,85,76,66,56,47,34,21,9,1HIB B4 P1 31
+Edexcel,History B,1HIB,History B (B4 P2 31),none,June 2022,116,96,86,77,67,57,47,34,21,9,1HIB B4 P2 31
+Edexcel,History B,1HIB,History B (B4 P3 31),none,June 2022,116,95,85,76,66,56,47,34,21,8,1HIB B4 P3 31
+Edexcel,History B,1HIB,History B (B4 P4 31),none,June 2022,116,96,86,77,66,55,45,33,21,9,1HIB B4 P4 31
+Edexcel,History B,1HIB,History B (B4 P5 31),none,June 2022,116,95,85,76,66,56,47,34,21,9,1HIB B4 P5 31
+Edexcel,History B,1HIB,History B (B1 P3 32),none,June 2022,116,94,85,77,67,57,48,35,23,11,1HIB B1 P3 32
+Edexcel,History B,1HIB,History B (B1 P4 32),none,June 2022,116,95,86,78,67,56,46,34,23,12,1HIB B1 P4 32
+Edexcel,History B,1HIB,History B (B4 P4 32),none,June 2022,116,96,87,78,67,57,47,35,23,12,1HIB B4 P4 32
+Edexcel,History B,1HIB,History B (B1 P3 33),none,June 2022,116,91,82,74,64,54,44,32,20,9,1HIB B1 P3 33
+Edexcel,History B,1HIB,History B (B1 P4 33),none,June 2022,116,92,83,75,64,53,42,31,20,10,1HIB B1 P4 33
+Edexcel,History B,1HIB,History B (B1 P5 33),none,June 2022,116,91,82,74,64,54,44,32,21,10,1HIB B1 P5 33
+Edexcel,History B,1HIB,History B (B2 P1 33),none,June 2022,116,92,84,76,65,55,45,33,21,10,1HIB B2 P1 33
+Edexcel,History B,1HIB,History B (B2 P3 33),none,June 2022,116,92,84,76,65,55,45,33,21,9,1HIB B2 P3 33
+Edexcel,History B,1HIB,History B (B2 P4 33),none,June 2022,116,93,85,77,65,54,43,32,21,10,1HIB B2 P4 33
+Edexcel,History B,1HIB,History B (B2 P5 33),none,June 2022,116,92,84,76,65,55,45,33,21,10,1HIB B2 P5 33
+Edexcel,History B,1HIB,History B (B3 P3 33),none,June 2022,116,92,84,77,65,54,43,31,20,9,1HIB B3 P3 33
+Edexcel,History B,1HIB,History B (B3 P4 33),none,June 2022,116,93,85,78,65,53,41,30,20,10,1HIB B3 P4 33
+Edexcel,History B,1HIB,History B (B3 P5 33),none,June 2022,116,92,84,77,65,54,43,32,21,10,1HIB B3 P5 33
+Edexcel,History B,1HIB,History B (B4 P2 33),none,June 2022,116,93,84,75,65,55,45,33,21,10,1HIB B4 P2 33
+Edexcel,History B,1HIB,History B (B4 P3 33),none,June 2022,116,92,83,74,64,54,45,33,21,9,1HIB B4 P3 33
+Edexcel,History B,1HIB,History B (B4 P4 33),none,June 2022,116,93,84,75,64,53,43,32,21,10,1HIB B4 P4 33
 Edexcel,Italian,1IN0,Italian (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,209,167,125,83,42,
 Edexcel,Italian,1IN0,Italian (Higher) (1H 2H 3H 4H),H,June 2022,280,259,234,210,180,150,121,106,,,
 Edexcel,Japanese,1JA0,Japanese (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,169,135,101,67,34,
@@ -1845,56 +1802,56 @@ Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2022,200,156,138,121,99,78,
 Edexcel,Portuguese,1PG0,guese (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,154,127,95,63,32,
 Edexcel,Portuguese,1PG0,guese (Higher) (1H 2H 3H 4H),H,June 2022,280,232,209,186,157,128,100,86,,,
 Edexcel,Psychology,1PS0,Psychology,none,June 2022,180,110,99,87,75,63,52,38,24,10,
-Edexcel,RE,1RA0,gious Studies A (1A 2C 3A),none,June 2022,204,138,127,116,102,89,76,54,33,12,
-Edexcel,RE,1RA0,gious Studies A (1A 2F 3A),none,June 2022,204,135,123,112,97,82,67,48,29,11,
-Edexcel,RE,1RA0,gious Studies A (1A 2F 4A),none,June 2022,204,136,124,113,99,85,72,52,32,12,
-Edexcel,RE,1RA0,gious Studies A (1B 2C 3B),none,June 2022,204,143,131,120,107,94,81,58,35,13,
-Edexcel,RE,1RA0,gious Studies A (1B 2C 4A),none,June 2022,204,143,131,120,107,94,81,58,35,13,
-Edexcel,RE,1RA0,gious Studies A (1B 2E 4A),none,June 2022,204,140,128,117,104,91,78,56,34,12,
-Edexcel,RE,1RA0,gious Studies A (1B 2F 3B),none,June 2022,204,139,127,116,101,86,72,52,32,12,
-Edexcel,RE,1RA0,gious Studies A (1C 2A 3C),none,June 2022,204,150,138,127,114,101,89,64,39,14,
-Edexcel,RE,1RA0,gious Studies A (1C 2B 3C),none,June 2022,204,151,139,128,115,102,90,64,39,14,
-Edexcel,RE,1RA0,gious Studies A (1C 2B 4B),none,June 2022,204,152,140,129,116,103,91,65,39,14,
-Edexcel,RE,1RA0,gious Studies A (1C 2F 3C),none,June 2022,204,150,138,127,113,99,85,61,37,14,
-Edexcel,RE,3RA0,gious Studies A (Short Course) (01 04),none,June 2022,102,72,67,62,57,52,47,35,23,12,
-Edexcel,RE,3RA0,gious Studies A (Short Course) (02 03),none,June 2022,102,68,65,62,59,56,53,39,25,12,
-Edexcel,RE,3RA0,gious Studies A (Short Course) (02 04),none,June 2022,102,70,66,62,58,54,51,38,25,12,
-Edexcel,RE,1RB0,gious Studies B (1A 2C),none,June 2022,204,135,125,115,102,89,76,55,34,13,
-Edexcel,RE,1RB0,gious Studies B (1A 2F),none,June 2022,204,130,120,110,98,86,75,55,35,15,
-Edexcel,RE,1RB0,gious Studies B (1A 3F),none,June 2022,204,130,120,110,97,84,72,52,32,13,
-Edexcel,RE,1RB0,gious Studies B (1B 2C),none,June 2022,204,145,135,125,111,97,83,61,39,18,
-Edexcel,RE,1RB0,gious Studies B (1B 2D),none,June 2022,204,145,135,125,110,96,82,60,38,17,
-Edexcel,RE,1RB0,gious Studies B (1B 2E),none,June 2022,204,149,139,129,115,102,89,66,44,22,
-Edexcel,RE,1RB0,gious Studies B (1B 2F),none,June 2022,204,139,129,120,107,94,82,61,40,20,
-Edexcel,RE,1RB0,gious Studies B (1B 2G),none,June 2022,204,143,133,123,110,97,84,62,41,20,
-Edexcel,RE,1RB0,gious Studies B (1B 3C),none,June 2022,204,142,132,122,108,95,82,61,40,20,
-Edexcel,RE,1RB0,gious Studies B (1B 3D),none,June 2022,204,142,132,122,108,95,82,61,40,20,
-Edexcel,RE,1RB0,gious Studies B (1B 3F),none,June 2022,204,140,130,120,106,92,79,58,38,18,
-Edexcel,RE,1RB0,gious Studies B (1B 3G),none,June 2022,204,146,136,126,112,98,85,62,40,18,
-Edexcel,RE,1RB0,gious Studies B (1C 2B),none,June 2022,204,141,131,122,109,96,83,60,37,15,
-Edexcel,RE,1RB0,gious Studies B (1C 3B),none,June 2022,204,153,143,134,120,106,92,67,43,19,
-Edexcel,RE,1RB0,gious Studies B (1D 2B),none,June 2022,204,145,135,125,111,97,84,61,38,16,
-Edexcel,RE,1RB0,gious Studies B (1D 3B),none,June 2022,204,157,147,137,122,107,93,68,44,20,
-Edexcel,RE,1RB0,gious Studies B (1E 2B),none,June 2022,204,143,133,123,110,97,85,62,39,17,
-Edexcel,RE,1RB0,gious Studies B (1F 2B),none,June 2022,204,137,127,117,104,92,80,58,37,16,
-Edexcel,RE,1RB0,gious Studies B (1F 3B),none,June 2022,204,149,139,129,115,102,89,66,43,20,
-Edexcel,RE,1RB0,gious Studies B (1G 2B),none,June 2022,204,144,134,124,111,99,87,64,41,18,
-Edexcel,RE,1RB0,gious Studies B (1G 3B),none,June 2022,204,156,146,136,122,109,96,71,46,22,
-Edexcel,RE,1RB0,gious Studies B (2B 3C),none,June 2022,204,137,127,117,104,92,80,58,37,16,
-Edexcel,RE,1RB0,gious Studies B (2B 3F),none,June 2022,204,135,125,115,102,89,77,56,35,14,
-Edexcel,RE,1RB0,gious Studies B (2C 3B),none,June 2022,204,152,142,132,118,104,90,66,42,18,
-Edexcel,RE,1RB0,gious Studies B (2D 3B),none,June 2022,204,152,142,132,117,103,89,65,41,17,
-Edexcel,RE,1RB0,gious Studies B (2D 3F),none,June 2022,204,139,129,119,105,91,77,56,35,15,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1A 2C),none,June 2022,102,68,63,59,53,48,43,32,21,11,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1A 2F),none,June 2022,102,64,59,55,50,45,40,30,20,10,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2C),none,June 2022,102,73,68,64,58,52,46,35,24,14,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2E),none,June 2022,102,68,63,59,53,48,43,32,21,11,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2F),none,June 2022,102,69,64,60,54,48,43,33,23,13,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2G),none,June 2022,102,68,63,59,53,48,43,32,21,11,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1C 2B),none,June 2022,102,65,60,56,51,46,41,30,19,8,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1E 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1F 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,
-Edexcel,RE,3RB0,gious Studies B (Short Course) (1G 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,
+Edexcel,RE,1RA0,gious Studies A (1A 2C 3A),none,June 2022,204,138,127,116,102,89,76,54,33,12,1A 2C 3A
+Edexcel,RE,1RA0,gious Studies A (1A 2F 3A),none,June 2022,204,135,123,112,97,82,67,48,29,11,1A 2F 3A
+Edexcel,RE,1RA0,gious Studies A (1A 2F 4A),none,June 2022,204,136,124,113,99,85,72,52,32,12,1A 2F 4A
+Edexcel,RE,1RA0,gious Studies A (1B 2C 3B),none,June 2022,204,143,131,120,107,94,81,58,35,13,1B 2C 3B
+Edexcel,RE,1RA0,gious Studies A (1B 2C 4A),none,June 2022,204,143,131,120,107,94,81,58,35,13,1B 2C 4A
+Edexcel,RE,1RA0,gious Studies A (1B 2E 4A),none,June 2022,204,140,128,117,104,91,78,56,34,12,1B 2E 4A
+Edexcel,RE,1RA0,gious Studies A (1B 2F 3B),none,June 2022,204,139,127,116,101,86,72,52,32,12,1B 2F 3B
+Edexcel,RE,1RA0,gious Studies A (1C 2A 3C),none,June 2022,204,150,138,127,114,101,89,64,39,14,1C 2A 3C
+Edexcel,RE,1RA0,gious Studies A (1C 2B 3C),none,June 2022,204,151,139,128,115,102,90,64,39,14,1C 2B 3C
+Edexcel,RE,1RA0,gious Studies A (1C 2B 4B),none,June 2022,204,152,140,129,116,103,91,65,39,14,1C 2B 4B
+Edexcel,RE,1RA0,gious Studies A (1C 2F 3C),none,June 2022,204,150,138,127,113,99,85,61,37,14,1C 2F 3C
+Edexcel,RE,3RA0,gious Studies A (Short Course) (01 04),none,June 2022,102,72,67,62,57,52,47,35,23,12,01 04
+Edexcel,RE,3RA0,gious Studies A (Short Course) (02 03),none,June 2022,102,68,65,62,59,56,53,39,25,12,02 03
+Edexcel,RE,3RA0,gious Studies A (Short Course) (02 04),none,June 2022,102,70,66,62,58,54,51,38,25,12,02 04
+Edexcel,RE,1RB0,gious Studies B (1A 2C),none,June 2022,204,135,125,115,102,89,76,55,34,13,1A 2C
+Edexcel,RE,1RB0,gious Studies B (1A 2F),none,June 2022,204,130,120,110,98,86,75,55,35,15,1A 2F
+Edexcel,RE,1RB0,gious Studies B (1A 3F),none,June 2022,204,130,120,110,97,84,72,52,32,13,1A 3F
+Edexcel,RE,1RB0,gious Studies B (1B 2C),none,June 2022,204,145,135,125,111,97,83,61,39,18,1B 2C
+Edexcel,RE,1RB0,gious Studies B (1B 2D),none,June 2022,204,145,135,125,110,96,82,60,38,17,1B 2D
+Edexcel,RE,1RB0,gious Studies B (1B 2E),none,June 2022,204,149,139,129,115,102,89,66,44,22,1B 2E
+Edexcel,RE,1RB0,gious Studies B (1B 2F),none,June 2022,204,139,129,120,107,94,82,61,40,20,1B 2F
+Edexcel,RE,1RB0,gious Studies B (1B 2G),none,June 2022,204,143,133,123,110,97,84,62,41,20,1B 2G
+Edexcel,RE,1RB0,gious Studies B (1B 3C),none,June 2022,204,142,132,122,108,95,82,61,40,20,1B 3C
+Edexcel,RE,1RB0,gious Studies B (1B 3D),none,June 2022,204,142,132,122,108,95,82,61,40,20,1B 3D
+Edexcel,RE,1RB0,gious Studies B (1B 3F),none,June 2022,204,140,130,120,106,92,79,58,38,18,1B 3F
+Edexcel,RE,1RB0,gious Studies B (1B 3G),none,June 2022,204,146,136,126,112,98,85,62,40,18,1B 3G
+Edexcel,RE,1RB0,gious Studies B (1C 2B),none,June 2022,204,141,131,122,109,96,83,60,37,15,1C 2B
+Edexcel,RE,1RB0,gious Studies B (1C 3B),none,June 2022,204,153,143,134,120,106,92,67,43,19,1C 3B
+Edexcel,RE,1RB0,gious Studies B (1D 2B),none,June 2022,204,145,135,125,111,97,84,61,38,16,1D 2B
+Edexcel,RE,1RB0,gious Studies B (1D 3B),none,June 2022,204,157,147,137,122,107,93,68,44,20,1D 3B
+Edexcel,RE,1RB0,gious Studies B (1E 2B),none,June 2022,204,143,133,123,110,97,85,62,39,17,1E 2B
+Edexcel,RE,1RB0,gious Studies B (1F 2B),none,June 2022,204,137,127,117,104,92,80,58,37,16,1F 2B
+Edexcel,RE,1RB0,gious Studies B (1F 3B),none,June 2022,204,149,139,129,115,102,89,66,43,20,1F 3B
+Edexcel,RE,1RB0,gious Studies B (1G 2B),none,June 2022,204,144,134,124,111,99,87,64,41,18,1G 2B
+Edexcel,RE,1RB0,gious Studies B (1G 3B),none,June 2022,204,156,146,136,122,109,96,71,46,22,1G 3B
+Edexcel,RE,1RB0,gious Studies B (2B 3C),none,June 2022,204,137,127,117,104,92,80,58,37,16,2B 3C
+Edexcel,RE,1RB0,gious Studies B (2B 3F),none,June 2022,204,135,125,115,102,89,77,56,35,14,2B 3F
+Edexcel,RE,1RB0,gious Studies B (2C 3B),none,June 2022,204,152,142,132,118,104,90,66,42,18,2C 3B
+Edexcel,RE,1RB0,gious Studies B (2D 3B),none,June 2022,204,152,142,132,117,103,89,65,41,17,2D 3B
+Edexcel,RE,1RB0,gious Studies B (2D 3F),none,June 2022,204,139,129,119,105,91,77,56,35,15,2D 3F
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1A 2C),none,June 2022,102,68,63,59,53,48,43,32,21,11,1A 2C
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1A 2F),none,June 2022,102,64,59,55,50,45,40,30,20,10,1A 2F
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2C),none,June 2022,102,73,68,64,58,52,46,35,24,14,1B 2C
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2E),none,June 2022,102,68,63,59,53,48,43,32,21,11,1B 2E
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2F),none,June 2022,102,69,64,60,54,48,43,33,23,13,1B 2F
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1B 2G),none,June 2022,102,68,63,59,53,48,43,32,21,11,1B 2G
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1C 2B),none,June 2022,102,65,60,56,51,46,41,30,19,8,1C 2B
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1E 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,1E 2B
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1F 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,1F 2B
+Edexcel,RE,3RB0,gious Studies B (Short Course) (1G 2B),none,June 2022,102,64,59,55,50,46,42,31,20,9,1G 2B
 Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,141,118,88,59,30,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2022,280,235,194,154,126,98,71,57,,,
 Edexcel,Spanish,1SP0,Spanish (Foundation) (1F 2F 3F 4F),F,June 2022,280,,,,,173,151,109,68,27,
@@ -1929,12 +1886,12 @@ Edexcel,Chinese,1CN0,Chinese (Foundation) (1F 2F 3F 4F),F,June 2023,280,,,,,200,
 Edexcel,Chinese,1CN0,Chinese (Higher) (1H 2H 3H 4H),H,June 2023,280,225,189,154,128,102,77,64,,,
 Edexcel,Computer Science,1CP2,Computer Science (01 02),none,June 2023,150,127,112,97,80,64,48,34,20,7,
 Edexcel,Citizenship Studies,1CS0,Citizenship Studies (01 02),none,June 2023,160,129,118,108,95,82,69,51,33,16,
-Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2023,200,144,130,117,102,87,72,52,32,12,
-Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2023,200,141,129,117,102,87,73,52,32,12,
-Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2023,200,143,129,116,101,86,71,51,31,11,
-Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2023,200,143,129,116,101,86,71,51,31,11,
-Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2023,200,146,132,119,104,89,74,53,33,13,
-Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2023,200,141,127,113,98,84,70,50,30,11,
+Edexcel,DT,1DT0,Design and Technology (02 1A),none,June 2023,200,144,130,117,102,87,72,52,32,12,02 1A
+Edexcel,DT,1DT0,Design and Technology (02 1B),none,June 2023,200,141,129,117,102,87,73,52,32,12,02 1B
+Edexcel,DT,1DT0,Design and Technology (02 1C),none,June 2023,200,143,129,116,101,86,71,51,31,11,02 1C
+Edexcel,DT,1DT0,Design and Technology (02 1D),none,June 2023,200,143,129,116,101,86,71,51,31,11,02 1D
+Edexcel,DT,1DT0,Design and Technology (02 1E),none,June 2023,200,146,132,119,104,89,74,53,33,13,02 1E
+Edexcel,DT,1DT0,Design and Technology (02 1F),none,June 2023,200,141,127,113,98,84,70,50,30,11,02 1F
 Edexcel,Drama,1DR0,Drama (01 02 03),none,June 2023,240,197,185,173,156,140,124,91,59,27,
 Edexcel,English Language,1EN0,English Language (01 02),none,June 2023,160,131,122,113,102,91,80,58,36,15,
 Edexcel,English Language,1EN2,English Language 2.0 (01 02),none,June 2023,160,134,123,113,99,86,73,52,31,10,
@@ -2108,47 +2065,47 @@ Edexcel,Physics,1PH0,Physics (Higher) (1H 2H),H,June 2023,200,163,147,131,111,92
 Edexcel,Portuguese,1PG0,Portuguese (Foundation) (1F 2F 3F 4F),F,June 2023,280,,,,,180,151,113,75,38,
 Edexcel,Portuguese,1PG0,Portuguese (Higher) (1H 2H 3H 4H),H,June 2023,280,257,241,225,191,157,124,107,,,
 Edexcel,Psychology,1PS0,Psychology (01 02),none,June 2023,180,114,102,90,78,66,54,39,24,10,
-Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2023,204,141,130,119,105,91,78,56,34,12,
-Edexcel,RE,1RA0,Religious Studies A (1A 2D 4A),none,June 2023,204,145,134,123,110,97,85,61,37,14,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2023,204,136,125,114,99,85,71,50,30,10,
-Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2023,204,139,128,117,103,90,77,55,33,11,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2023,204,146,135,124,111,98,85,61,37,14,
-Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2023,204,146,135,124,111,98,85,61,37,14,
-Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2023,204,147,136,125,112,99,86,62,38,15,
-Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2023,204,146,135,124,111,98,85,61,37,14,
-Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2023,204,141,130,119,105,91,78,56,34,12,
-Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2023,204,154,143,132,118,105,92,69,46,23,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2023,204,158,147,136,122,109,96,72,48,24,
-Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2023,204,158,147,136,122,109,96,71,46,22,
-Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2023,204,152,141,130,116,102,88,66,44,22,
-Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2023,204,137,128,120,107,95,83,59,35,12,
-Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2023,204,131,122,114,103,92,82,60,38,17,
-Edexcel,RE,1RB0,Religious Studies B (1A 3F),none,June 2023,204,129,120,112,99,86,74,53,32,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2023,204,145,136,128,115,103,91,64,38,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2023,204,144,135,127,113,99,86,61,37,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2023,204,137,128,120,108,96,84,61,38,16,
-Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2023,204,137,129,122,111,100,90,65,41,17,
-Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2023,204,147,138,130,116,102,88,62,37,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2023,204,144,135,127,112,98,84,60,36,12,
-Edexcel,RE,1RB0,Religious Studies B (1B 3D),none,June 2023,204,146,137,129,118,107,97,69,41,13,
-Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2023,204,144,135,127,115,103,92,66,40,14,
-Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2023,204,140,131,123,110,98,86,61,36,11,
-Edexcel,RE,1RB0,Religious Studies B (1C 2F),none,June 2023,204,141,132,124,113,102,92,67,42,17,
-Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2023,204,152,144,137,125,114,103,74,45,17,
-Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2023,204,145,136,128,114,101,88,64,40,16,
-Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2023,204,159,150,142,129,117,105,77,49,22,
-Edexcel,RE,1RB0,Religious Studies B (1D 3C),none,June 2023,204,151,142,134,118,103,88,64,40,17,
-Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2023,204,144,135,127,115,103,92,66,41,16,
-Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2023,204,150,141,133,122,111,100,73,46,19,
-Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2023,204,137,128,120,107,94,82,59,36,14,
-Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2023,204,151,142,134,122,110,99,72,46,20,
-Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2023,204,143,134,126,114,102,90,65,40,15,
-Edexcel,RE,1RB0,Religious Studies B (1G 2C),none,June 2023,204,150,141,133,121,109,97,70,43,16,
-Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2023,204,157,148,140,129,118,107,78,49,21,
-Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2023,204,137,128,120,105,90,76,54,32,11,
-Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2023,204,152,143,135,123,111,100,72,44,17,
-Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2023,204,151,142,134,121,108,95,69,43,18,
-Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2023,204,146,137,129,119,109,99,73,47,22,
+Edexcel,RE,1RA0,Religious Studies A (1A 2C 3A),none,June 2023,204,141,130,119,105,91,78,56,34,12,1A 2C 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2D 4A),none,June 2023,204,145,134,123,110,97,85,61,37,14,1A 2D 4A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 3A),none,June 2023,204,136,125,114,99,85,71,50,30,10,1A 2F 3A
+Edexcel,RE,1RA0,Religious Studies A (1A 2F 4A),none,June 2023,204,139,128,117,103,90,77,55,33,11,1A 2F 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 3B),none,June 2023,204,146,135,124,111,98,85,61,37,14,1B 2C 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2C 4A),none,June 2023,204,146,135,124,111,98,85,61,37,14,1B 2C 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2D 3B),none,June 2023,204,147,136,125,112,99,86,62,38,15,1B 2D 3B
+Edexcel,RE,1RA0,Religious Studies A (1B 2E 4A),none,June 2023,204,146,135,124,111,98,85,61,37,14,1B 2E 4A
+Edexcel,RE,1RA0,Religious Studies A (1B 2F 3B),none,June 2023,204,141,130,119,105,91,78,56,34,12,1B 2F 3B
+Edexcel,RE,1RA0,Religious Studies A (1C 2A 3C),none,June 2023,204,154,143,132,118,105,92,69,46,23,1C 2A 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 3C),none,June 2023,204,158,147,136,122,109,96,72,48,24,1C 2B 3C
+Edexcel,RE,1RA0,Religious Studies A (1C 2B 4B),none,June 2023,204,158,147,136,122,109,96,71,46,22,1C 2B 4B
+Edexcel,RE,1RA0,Religious Studies A (1C 2F 3C),none,June 2023,204,152,141,130,116,102,88,66,44,22,1C 2F 3C
+Edexcel,RE,1RB0,Religious Studies B (1A 2C),none,June 2023,204,137,128,120,107,95,83,59,35,12,1A 2C
+Edexcel,RE,1RB0,Religious Studies B (1A 2F),none,June 2023,204,131,122,114,103,92,82,60,38,17,1A 2F
+Edexcel,RE,1RB0,Religious Studies B (1A 3F),none,June 2023,204,129,120,112,99,86,74,53,32,12,1A 3F
+Edexcel,RE,1RB0,Religious Studies B (1B 2C),none,June 2023,204,145,136,128,115,103,91,64,38,12,1B 2C
+Edexcel,RE,1RB0,Religious Studies B (1B 2D),none,June 2023,204,144,135,127,113,99,86,61,37,13,1B 2D
+Edexcel,RE,1RB0,Religious Studies B (1B 2E),none,June 2023,204,137,128,120,108,96,84,61,38,16,1B 2E
+Edexcel,RE,1RB0,Religious Studies B (1B 2F),none,June 2023,204,137,129,122,111,100,90,65,41,17,1B 2F
+Edexcel,RE,1RB0,Religious Studies B (1B 2G),none,June 2023,204,147,138,130,116,102,88,62,37,12,1B 2G
+Edexcel,RE,1RB0,Religious Studies B (1B 3C),none,June 2023,204,144,135,127,112,98,84,60,36,12,1B 3C
+Edexcel,RE,1RB0,Religious Studies B (1B 3D),none,June 2023,204,146,137,129,118,107,97,69,41,13,1B 3D
+Edexcel,RE,1RB0,Religious Studies B (1B 3G),none,June 2023,204,144,135,127,115,103,92,66,40,14,1B 3G
+Edexcel,RE,1RB0,Religious Studies B (1C 2B),none,June 2023,204,140,131,123,110,98,86,61,36,11,1C 2B
+Edexcel,RE,1RB0,Religious Studies B (1C 2F),none,June 2023,204,141,132,124,113,102,92,67,42,17,1C 2F
+Edexcel,RE,1RB0,Religious Studies B (1C 3B),none,June 2023,204,152,144,137,125,114,103,74,45,17,1C 3B
+Edexcel,RE,1RB0,Religious Studies B (1D 2B),none,June 2023,204,145,136,128,114,101,88,64,40,16,1D 2B
+Edexcel,RE,1RB0,Religious Studies B (1D 3B),none,June 2023,204,159,150,142,129,117,105,77,49,22,1D 3B
+Edexcel,RE,1RB0,Religious Studies B (1D 3C),none,June 2023,204,151,142,134,118,103,88,64,40,17,1D 3C
+Edexcel,RE,1RB0,Religious Studies B (1E 2B),none,June 2023,204,144,135,127,115,103,92,66,41,16,1E 2B
+Edexcel,RE,1RB0,Religious Studies B (1E 3G),none,June 2023,204,150,141,133,122,111,100,73,46,19,1E 3G
+Edexcel,RE,1RB0,Religious Studies B (1F 2B),none,June 2023,204,137,128,120,107,94,82,59,36,14,1F 2B
+Edexcel,RE,1RB0,Religious Studies B (1F 3B),none,June 2023,204,151,142,134,122,110,99,72,46,20,1F 3B
+Edexcel,RE,1RB0,Religious Studies B (1G 2B),none,June 2023,204,143,134,126,114,102,90,65,40,15,1G 2B
+Edexcel,RE,1RB0,Religious Studies B (1G 2C),none,June 2023,204,150,141,133,121,109,97,70,43,16,1G 2C
+Edexcel,RE,1RB0,Religious Studies B (1G 3B),none,June 2023,204,157,148,140,129,118,107,78,49,21,1G 3B
+Edexcel,RE,1RB0,Religious Studies B (2B 3C),none,June 2023,204,137,128,120,105,90,76,54,32,11,2B 3C
+Edexcel,RE,1RB0,Religious Studies B (2C 3B),none,June 2023,204,152,143,135,123,111,100,72,44,17,2C 3B
+Edexcel,RE,1RB0,Religious Studies B (2D 3B),none,June 2023,204,151,142,134,121,108,95,69,43,18,2D 3B
+Edexcel,RE,1RB0,Religious Studies B (2F 3B),none,June 2023,204,146,137,129,119,109,99,73,47,22,2F 3B
 Edexcel,Russian,1RU0,Russian (Foundation) (1F 2F 3F 4F),F,June 2023,280,,,,,155,124,93,62,31,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2H 3H 4H),H,June 2023,280,234,194,154,133,113,93,83,,,
 Edexcel,Russian,1RU0,Russian (Higher) (1H 2HT 3H 4H),H,June 2023,280,234,194,154,133,113,93,83,,,
@@ -3310,3 +3267,209 @@ OCR,Art,J172,ART AND DESIGN,none,June 2022,120,112,104,96,85,74,64,46,29,12,
 OCR,Art,J173,ART AND DESIGN,none,June 2022,120,112,104,96,85,74,64,46,29,12,
 OCR,Art,J174,ART AND DESIGN,none,June 2022,120,112,104,96,85,74,64,46,29,12,
 OCR,Art,J175,ART AND DESIGN,none,June 2022,120,112,104,96,85,74,64,46,29,12,
+AQA,Art,8201,ART & DESIGN (ART CRAFT & DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Art,8202,ART & DESIGN (FINE ART),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Art,8203,ART & DESIGN (GRAPHIC COMM),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Art,8204,ART & DESIGN (TEXTILES DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Art,8205,ART & DESIGN (3D DESIGN),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Art,8206,ART & DESIGN (PHOTOGRAPHY),none,June 2018,480,403,371,340,305,270,235,171,108,45,
+AQA,Biology,8461F,BIOLOGY TIER F,F,June 2018,200,,,,,121,107,80,53,26,
+AQA,Biology,8461H,BIOLOGY TIER H,H,June 2018,200,132,117,102,85,69,53,37,,,
+AQA,Chemistry,8462F,CHEMISTRY TIER F,F,June 2018,200,,,,,127,109,80,52,24,
+AQA,Chemistry,8462H,CHEMISTRY TIER H,H,June 2018,200,150,131,112,92,72,52,32,,,
+AQA,Citizenship,8100,CITIZENSHIP STUDIES,none,June 2018,160,133,121,109,94,79,64,47,30,14,
+AQA,Computer Science,8520,COMPUTER SCIENCE,none,June 2018,160,140,130,120,106,92,78,58,39,20,
+AQA,Dance,8236,DANCE,none,June 2018,400,324,297,270,238,207,176,129,82,36,
+AQA,Drama,8261,DRAMA,none,June 2018,200,173,160,148,131,114,98,73,48,24,
+AQA,English Language,8700,ENGLISH LANGUAGE,none,June 2018,160,128,118,108,97,86,76,56,36,16,
+AQA,English Literature,8702,ENGLISH LITERATURE,none,June 2018,160,135,120,106,91,76,61,45,29,14,
+AQA,Food Preparation & Nutrition,8585,FOOD PREPARATION AND NUTRITION,none,June 2018,200,173,158,144,127,110,94,71,48,25,
+AQA,French,8658F,FRENCH TIER F,F,June 2018,240,,,,,159,143,105,68,31,
+AQA,French,8658H,FRENCH TIER H,H,June 2018,240,201,176,152,132,112,92,72,,,
+AQA,Geography,8035,GEOGRAPHY,none,June 2018,252,183,163,144,125,107,89,65,42,19,
+AQA,German,8668F,GERMAN TIER F,F,June 2018,240,,,,,161,141,104,67,30,
+AQA,German,8668H,GERMAN TIER H,H,June 2018,240,201,179,158,135,112,89,66,,,
+AQA,History,8145,HISTORY AA,none,June 2018,168,110,97,85,73,61,50,36,22,8,AA
+AQA,History,8145,HISTORY AB,none,June 2018,168,112,100,88,76,64,53,38,23,8,AB
+AQA,History,8145,HISTORY AC,none,June 2018,168,110,98,86,74,62,51,36,22,8,AC
+AQA,History,8145,HISTORY AG,none,June 2018,168,108,96,84,71,59,47,34,21,8,AG
+AQA,History,8145,HISTORY BA,none,June 2018,168,114,101,89,77,66,55,39,23,8,BA
+AQA,History,8145,HISTORY BC,none,June 2018,168,111,100,90,78,67,56,40,24,8,BC
+AQA,History,8145,HISTORY BD,none,June 2018,168,115,103,91,79,67,56,40,24,8,BD
+AQA,History,8145,HISTORY BG,none,June 2018,168,112,100,88,76,64,52,37,22,8,BG
+AQA,History,8145,HISTORY BJ,none,June 2018,168,117,105,93,80,67,55,39,23,8,BJ
+AQA,History,8145,HISTORY BL,none,June 2018,168,118,106,94,81,68,56,40,24,8,BL
+AQA,History,8145,HISTORY CA,none,June 2018,168,113,101,89,77,65,53,38,23,8,CA
+AQA,History,8145,HISTORY CB,none,June 2018,168,116,104,92,80,68,56,40,24,8,CB
+AQA,History,8145,HISTORY CC,none,June 2018,168,112,101,90,78,66,54,38,23,8,CC
+AQA,History,8145,HISTORY CD,none,June 2018,168,115,103,91,78,66,54,38,23,8,CD
+AQA,History,8145,HISTORY CM,none,June 2018,168,119,107,95,81,67,54,38,23,8,CM
+AQA,History,8145,HISTORY DA,none,June 2018,168,107,98,89,77,66,55,39,23,8,DA
+AQA,History,8145,HISTORY DB,none,June 2018,168,116,104,92,80,69,58,41,24,8,DB
+AQA,History,8145,HISTORY DC,none,June 2018,168,114,102,90,78,67,56,40,24,8,DC
+AQA,History,8145,HISTORY DJ,none,June 2018,168,117,105,93,80,67,55,39,23,8,DJ
+AQA,History,8145,HISTORY EC,none,June 2018,168,108,96,84,73,62,51,36,22,8,EC
+AQA,History,8145,HISTORY EH,none,June 2018,168,107,95,83,71,59,47,34,21,8,EH
+AQA,History,8145,HISTORY EJ,none,June 2018,168,111,99,87,74,62,50,36,22,8,EJ
+AQA,History,8145,HISTORY FA,none,June 2018,168,113,100,88,76,65,54,38,23,8,FA
+AQA,History,8145,HISTORY FB,none,June 2018,168,115,103,91,79,68,57,40,24,8,FB
+AQA,History,8145,HISTORY FC,none,June 2018,168,112,100,89,77,66,55,39,23,8,FC
+AQA,History,8145,HISTORY FD,none,June 2018,168,114,102,90,78,66,55,39,23,8,FD
+AQA,History,8145,HISTORY FE,none,June 2018,168,110,98,86,74,62,50,36,22,8,FE
+AQA,History,8145,HISTORY FG,none,June 2018,168,112,99,87,75,63,51,36,22,8,FG
+AQA,History,8145,HISTORY FJ,none,June 2018,168,116,104,92,79,66,54,38,23,8,FJ
+AQA,History,8145,HISTORY FL,none,June 2018,168,117,105,93,80,67,55,39,23,8,FL
+AQA,History,8145,HISTORY FM,none,June 2018,168,118,106,94,81,68,55,39,23,8,FM
+AQA,History,8145,HISTORY GA,none,June 2018,168,117,104,92,81,70,59,42,25,8,GA
+AQA,History,8145,HISTORY GB,none,June 2018,168,119,107,95,84,73,62,44,26,8,GB
+AQA,History,8145,HISTORY GC,none,June 2018,168,118,105,93,82,71,60,42,25,8,GC
+AQA,History,8145,HISTORY GD,none,June 2018,168,118,106,94,82,71,60,42,25,8,GD
+AQA,History,8145,HISTORY GE,none,June 2018,168,115,102,90,78,66,55,39,23,8,GE
+AQA,History,8145,HISTORY GF,none,June 2018,168,117,105,93,81,69,58,41,24,8,GF
+AQA,History,8145,HISTORY GG,none,June 2018,168,116,103,91,79,67,56,40,24,8,GG
+AQA,History,8145,HISTORY GH,none,June 2018,168,116,104,92,80,68,56,40,24,8,GH
+AQA,History,8145,HISTORY GJ,none,June 2018,168,119,107,96,83,71,59,42,25,8,GJ
+AQA,History,8145,HISTORY GK,none,June 2018,168,123,111,99,86,74,62,44,26,8,GK
+AQA,History,8145,HISTORY GL,none,June 2018,168,121,109,97,84,72,60,42,25,8,GL
+AQA,History,8145,HISTORY GM,none,June 2018,168,122,110,98,85,72,60,42,25,8,GM
+AQA,History,8145,HISTORY HA,none,June 2018,168,121,106,92,80,68,57,40,24,8,HA
+AQA,History,8145,HISTORY HB,none,June 2018,168,119,107,95,83,71,60,42,25,8,HB
+AQA,History,8145,HISTORY HC,none,June 2018,168,117,105,93,81,69,58,41,24,8,HC
+AQA,History,8145,HISTORY HD,none,June 2018,168,118,106,94,82,70,58,41,24,8,HD
+AQA,History,8145,HISTORY HE,none,June 2018,168,114,102,90,77,65,53,38,23,8,HE
+AQA,History,8145,HISTORY HF,none,June 2018,168,117,105,93,80,68,56,40,24,8,HF
+AQA,History,8145,HISTORY HG,none,June 2018,168,115,103,91,78,66,54,38,23,8,HG
+AQA,History,8145,HISTORY HH,none,June 2018,168,116,104,92,79,66,54,38,23,8,HH
+AQA,History,8145,HISTORY HJ,none,June 2018,168,120,108,96,83,70,57,40,24,8,HJ
+AQA,History,8145,HISTORY HK,none,June 2018,168,123,111,99,86,73,60,42,25,8,HK
+AQA,History,8145,HISTORY HL,none,June 2018,168,121,109,97,84,71,58,41,24,8,HL
+AQA,History,8145,HISTORY HM,none,June 2018,168,122,110,98,84,71,58,41,24,8,HM
+AQA,History,8145,HISTORY JA,none,June 2018,168,116,104,92,81,70,59,42,25,8,JA
+AQA,History,8145,HISTORY JB,none,June 2018,168,119,107,95,84,73,62,44,26,8,JB
+AQA,History,8145,HISTORY JC,none,June 2018,168,116,104,93,82,71,60,42,25,8,JC
+AQA,History,8145,HISTORY JD,none,June 2018,168,118,106,94,82,71,60,42,25,8,JD
+AQA,History,8145,HISTORY JE,none,June 2018,168,114,102,90,78,66,55,39,23,8,JE
+AQA,History,8145,HISTORY JF,none,June 2018,168,117,105,93,81,69,58,41,24,8,JF
+AQA,History,8145,HISTORY JG,none,June 2018,168,115,103,91,79,67,56,40,24,8,JG
+AQA,History,8145,HISTORY JJ,none,June 2018,168,120,108,96,83,71,59,42,25,8,JJ
+AQA,History,8145,HISTORY JK,none,June 2018,168,123,111,99,86,74,62,44,26,8,JK
+AQA,History,8145,HISTORY JL,none,June 2018,168,121,109,97,84,72,60,42,25,8,JL
+AQA,History,8145,HISTORY JM,none,June 2018,168,122,110,98,85,72,60,42,25,8,JM
+AQA,History,8145,HISTORY KA,none,June 2018,168,110,98,86,75,64,54,38,23,8,KA
+AQA,History,8145,HISTORY KC,none,June 2018,168,111,99,87,76,65,55,39,23,8,KC
+AQA,History,8145,HISTORY KG,none,June 2018,168,109,97,85,73,62,51,36,22,8,KG
+AQA,History,8145,HISTORY KH,none,June 2018,168,110,98,86,74,62,51,36,22,8,KH
+AQA,History,8145,HISTORY LA,none,June 2018,168,113,101,89,77,66,55,39,23,8,LA
+AQA,History,8145,HISTORY LB,none,June 2018,168,116,104,92,80,69,58,41,24,8,LB
+AQA,History,8145,HISTORY LC,none,June 2018,168,114,102,90,78,67,56,40,24,8,LC
+AQA,History,8145,HISTORY LG,none,June 2018,168,112,100,88,76,64,52,37,22,8,LG
+AQA,History,8145,HISTORY LJ,none,June 2018,168,117,105,93,80,67,55,39,23,8,LJ
+AQA,History,8145,HISTORY LL,none,June 2018,168,118,106,94,81,68,56,40,24,8,LL
+AQA,History,8145,HISTORY MA,none,June 2018,168,117,105,93,82,71,60,42,25,8,MA
+AQA,History,8145,HISTORY MB,none,June 2018,168,120,108,96,85,74,63,44,26,8,MB
+AQA,History,8145,HISTORY MC,none,June 2018,168,118,106,94,83,72,61,43,25,8,MC
+AQA,History,8145,HISTORY ME,none,June 2018,168,115,103,91,79,67,56,40,24,8,ME
+AQA,History,8145,HISTORY MF,none,June 2018,168,118,106,94,82,70,59,42,25,8,MF
+AQA,History,8145,HISTORY MG,none,June 2018,168,116,104,92,80,68,57,40,24,8,MG
+AQA,History,8145,HISTORY MJ,none,June 2018,168,121,109,97,84,72,60,42,25,8,MJ
+AQA,History,8145,HISTORY MK,none,June 2018,168,124,112,100,87,75,63,44,26,8,MK
+AQA,History,8145,HISTORY ML,none,June 2018,168,122,110,98,85,73,61,43,25,8,ML
+AQA,History,8145,HISTORY NA,none,June 2018,168,117,105,93,81,69,58,41,24,8,NA
+AQA,History,8145,HISTORY NC,none,June 2018,168,118,106,94,82,70,59,42,25,8,NC
+AQA,History,8145,HISTORY ND,none,June 2018,168,119,107,95,83,71,59,42,25,8,ND
+AQA,History,8145,HISTORY NE,none,June 2018,168,115,103,91,78,66,54,38,23,8,NE
+AQA,History,8145,HISTORY NG,none,June 2018,168,116,104,92,79,67,55,39,23,8,NG
+AQA,History,8145,HISTORY NH,none,June 2018,168,117,105,93,80,67,55,39,23,8,NH
+AQA,History,8145,HISTORY NK,none,June 2018,168,124,112,100,87,74,61,43,25,8,NK
+AQA,History,8145,HISTORY NL,none,June 2018,168,122,110,98,85,72,59,42,25,8,NL
+AQA,History,8145,HISTORY NM,none,June 2018,168,123,111,99,85,72,59,42,25,8,NM
+AQA,History,8145,HISTORY OA,none,June 2018,168,117,105,93,82,71,60,42,25,8,OA
+AQA,History,8145,HISTORY OB,none,June 2018,168,120,108,96,85,74,63,44,26,8,OB
+AQA,History,8145,HISTORY OG,none,June 2018,168,116,104,92,80,68,57,40,24,8,OG
+AQA,History,8145,HISTORY OJ,none,June 2018,168,121,109,97,84,72,60,42,25,8,OJ
+AQA,History,8145,HISTORY OL,none,June 2018,168,122,110,98,85,73,61,43,25,8,OL
+AQA,History,8145,HISTORY PA,none,June 2018,168,111,99,87,76,65,55,39,23,8,PA
+AQA,History,8145,HISTORY PK,none,June 2018,168,118,106,94,82,70,58,41,24,8,PK
+AQA,History,8145,HISTORY QA,none,June 2018,168,109,96,84,73,62,51,36,22,8,QA
+AQA,History,8145,HISTORY QC,none,June 2018,168,107,96,85,74,63,52,37,22,8,QC
+AQA,History,8145,HISTORY QD,none,June 2018,168,110,98,86,74,63,52,37,22,8,QD
+AQA,History,8145,HISTORY QE,none,June 2018,168,106,94,82,70,58,47,34,21,8,QE
+AQA,History,8145,HISTORY QF,none,June 2018,168,109,97,85,73,61,50,36,22,8,QF
+AQA,History,8145,HISTORY QG,none,June 2018,168,107,95,83,71,59,48,34,21,8,QG
+AQA,History,8145,HISTORY QJ,none,June 2018,168,112,100,88,75,63,51,36,22,8,QJ
+AQA,History,8145,HISTORY QL,none,June 2018,168,113,101,89,76,64,52,37,22,8,QL
+AQA,History,8145,HISTORY RA,none,June 2018,168,114,101,88,77,66,56,40,24,8,RA
+AQA,History,8145,HISTORY RB,none,June 2018,168,115,103,91,80,69,59,42,25,8,RB
+AQA,History,8145,HISTORY RC,none,June 2018,168,114,101,89,78,67,57,40,24,8,RC
+AQA,History,8145,HISTORY RD,none,June 2018,168,114,102,90,79,68,57,40,24,8,RD
+AQA,History,8145,HISTORY RE,none,June 2018,168,111,98,86,74,63,52,37,22,8,RE
+AQA,History,8145,HISTORY RG,none,June 2018,168,111,99,87,75,64,53,38,23,8,RG
+AQA,History,8145,HISTORY RH,none,June 2018,168,112,100,88,76,64,53,38,23,8,RH
+AQA,History,8145,HISTORY RJ,none,June 2018,168,116,104,92,80,68,56,40,24,8,RJ
+AQA,History,8145,HISTORY RK,none,June 2018,168,119,107,95,83,71,59,42,25,8,RK
+AQA,History,8145,HISTORY RL,none,June 2018,168,117,105,93,81,69,57,40,24,8,RL
+AQA,History,8145,HISTORY RM,none,June 2018,168,118,106,94,81,69,57,40,24,8,RM
+AQA,History,8145,HISTORY SA,none,June 2018,168,113,100,88,76,65,54,38,23,8,SA
+AQA,History,8145,HISTORY SC,none,June 2018,168,113,101,89,77,66,55,39,23,8,SC
+AQA,History,8145,HISTORY SD,none,June 2018,168,114,102,90,78,66,55,39,23,8,SD
+AQA,History,8145,HISTORY SE,none,June 2018,168,110,98,86,74,62,50,36,22,8,SE
+AQA,History,8145,HISTORY SF,none,June 2018,168,113,101,89,77,65,53,38,23,8,SF
+AQA,History,8145,HISTORY SG,none,June 2018,168,114,100,87,75,63,51,36,22,8,SG
+AQA,History,8145,HISTORY SH,none,June 2018,168,112,100,88,75,63,51,36,22,8,SH
+AQA,History,8145,HISTORY SJ,none,June 2018,168,116,104,92,79,66,54,38,23,8,SJ
+AQA,History,8145,HISTORY SK,none,June 2018,168,119,107,95,82,69,57,40,24,8,SK
+AQA,History,8145,HISTORY SL,none,June 2018,168,117,105,93,80,67,55,39,23,8,SL
+AQA,History,8145,HISTORY SM,none,June 2018,168,118,106,94,81,68,55,39,23,8,SM
+AQA,History,8145,HISTORY TA,none,June 2018,168,111,99,88,77,66,56,40,24,8,TA
+AQA,History,8145,HISTORY TB,none,June 2018,168,115,103,91,80,69,59,42,25,8,TB
+AQA,History,8145,HISTORY TC,none,June 2018,168,113,101,89,78,67,57,40,24,8,TC
+AQA,History,8145,HISTORY TD,none,June 2018,168,114,102,90,79,68,57,40,24,8,TD
+AQA,History,8145,HISTORY TE,none,June 2018,168,110,98,86,74,63,52,37,22,8,TE
+AQA,History,8145,HISTORY TF,none,June 2018,168,113,101,89,77,66,55,39,23,8,TF
+AQA,History,8145,HISTORY TG,none,June 2018,168,111,99,87,75,64,53,38,23,8,TG
+AQA,History,8145,HISTORY TH,none,June 2018,168,112,100,88,76,64,53,38,23,8,TH
+AQA,History,8145,HISTORY TJ,none,June 2018,168,116,104,92,80,68,56,40,24,8,TJ
+AQA,History,8145,HISTORY TK,none,June 2018,168,119,107,95,83,71,59,42,25,8,TK
+AQA,History,8145,HISTORY TL,none,June 2018,168,117,105,93,81,69,57,40,24,8,TL
+AQA,History,8145,HISTORY TM,none,June 2018,168,118,106,94,81,69,57,40,24,8,TM
+AQA,History,8145,HISTORY UH,none,June 2018,168,106,94,82,70,59,48,34,21,8,UH
+AQA,History,8145,HISTORY UJ,none,June 2018,168,110,98,86,74,62,51,36,22,8,UJ
+AQA,History,8145,HISTORY UL,none,June 2018,168,111,99,87,75,63,52,37,22,8,UL
+AQA,Maths,8300F,MATHEMATICS TIER F,F,June 2018,240,,,,,161,125,92,59,27,
+AQA,Maths,8300H,MATHEMATICS TIER H,H,June 2018,240,201,169,138,107,77,47,32,,,
+AQA,Music,8271,MUSIC,none,June 2018,240,195,181,168,154,140,126,99,73,47,
+AQA,PE,8582,PHYSICAL EDUCATION,none,June 2018,260,197,184,171,155,139,124,93,62,31,
+AQA,Physics,8463F,PHYSICS TIER F,F,June 2018,200,,,,,123,107,80,53,27,
+AQA,Physics,8463H,PHYSICS TIER H,H,June 2018,200,135,119,103,85,68,51,34,,,
+AQA,RE,8061,RELIGIOUS STUDIES (SC) OPTION A,none,June 2018,102,88,81,74,66,59,52,38,25,12,A
+AQA,RE,8061,RELIGIOUS STUDIES (SC) OPTION B,none,June 2018,102,87,80,73,66,59,53,39,25,11,B
+AQA,RE,8061,RELIGIOUS STUDIES (SC) OPTION D,none,June 2018,102,90,83,76,68,61,54,39,25,11,D
+AQA,RE,8061,RELIGIOUS STUDIES (SC) OPTION E,none,June 2018,102,90,83,76,69,62,55,41,27,13,E
+AQA,RE,8061,RELIGIOUS STUDIES (SC) OPTION F,none,June 2018,102,89,82,75,68,61,54,40,26,13,F
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION AA,none,June 2018,204,183,169,156,138,120,103,76,50,24,AA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION BA,none,June 2018,204,181,167,154,137,120,104,77,50,24,BA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION BB,none,June 2018,204,181,167,154,135,116,98,73,48,24,BB
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION CA,none,June 2018,204,177,163,150,132,115,98,73,48,24,CA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION DA,none,June 2018,204,184,170,157,139,121,103,76,50,24,DA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION EA,none,June 2018,204,179,165,152,134,116,98,73,48,24,EA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION FA,none,June 2018,204,184,170,157,139,121,104,77,50,24,FA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION HA,none,June 2018,204,183,169,156,139,122,106,78,51,24,HA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION JA,none,June 2018,204,178,164,151,134,117,101,75,49,24,JA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION JB,none,June 2018,204,178,164,151,132,113,95,71,47,24,JB
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION LA,none,June 2018,204,176,161,147,132,117,102,76,50,24,LA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION MA,none,June 2018,204,180,167,154,138,122,107,79,51,24,MA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION MB,none,June 2018,204,181,167,154,136,118,101,75,49,24,MB
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION NA,none,June 2018,204,177,163,149,133,117,102,76,50,24,NA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION NB,none,June 2018,204,176,162,149,131,113,96,72,48,24,NB
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION OA,none,June 2018,204,184,169,154,138,123,108,80,52,24,OA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION PA,none,June 2018,204,177,163,150,133,117,101,75,49,24,PA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION QA,none,June 2018,204,172,158,145,128,112,96,72,48,24,QA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION RA,none,June 2018,204,177,163,150,134,118,102,76,50,24,RA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION SA,none,June 2018,204,178,165,152,135,118,101,75,49,24,SA
+AQA,RE,8062,RELIGIOUS STUDIES A OPTION TA,none,June 2018,204,184,170,157,140,123,107,79,51,24,TA
+AQA,RE,8063,RELIGIOUS STUDIES B OPTION XA,none,June 2018,204,181,166,151,133,115,98,71,45,19,XA
+AQA,RE,8063,RELIGIOUS STUDIES B OPTION XB,none,June 2018,204,185,169,154,135,116,98,71,45,19,XB
+AQA,RE,8063,RELIGIOUS STUDIES B OPTION YA,none,June 2018,204,183,167,152,133,115,97,71,45,19,YA
+AQA,RE,8063,RELIGIOUS STUDIES B OPTION YB,none,June 2018,204,184,169,155,135,116,97,71,45,19,YB
+AQA,Spanish,8698F,SPANISH TIER F,F,June 2018,240,,,,,159,140,102,65,28,
+AQA,Spanish,8698H,SPANISH TIER H,H,June 2018,240,198,172,146,126,106,86,66,,,

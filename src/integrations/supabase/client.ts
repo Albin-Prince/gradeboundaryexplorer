@@ -43,7 +43,9 @@ function createSupabaseClient() {
         const storedUrl = parsed?.currentSession?.user?.aud;
         const currentUrl = new URL(SUPABASE_URL).hostname;
         if (storedUrl && storedUrl !== "authenticated" && !storedUrl.includes(currentUrl)) {
-          console.warn("[Supabase] Stale session detected for different project. Clearing auth tokens.");
+          console.warn(
+            "[Supabase] Stale session detected for different project. Clearing auth tokens.",
+          );
           localStorage.removeItem("supabase.auth.token");
           const keys = Object.keys(localStorage).filter((k) => k.startsWith("supabase."));
           for (const k of keys) localStorage.removeItem(k);

@@ -1,12 +1,23 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Undo2, WifiOff, X } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DATA, GRADE_COLORS, gradeForMark } from "@/lib/grade-utils";
 import { subjectLabel } from "@/lib/catalog";
+import {
+  displayTier,
+  isGcseScience,
+  scienceTierChoices,
+  scienceTierGapNote,
+  tierBoundaryData,
+} from "@/lib/science-tiers";
 import { useSession } from "@/hooks/useSession";
 import { checkSuspended } from "@/lib/admin-users.functions";
+import { getTermsStatus } from "@/lib/terms.functions";
+import { rememberTermsNext } from "@/lib/terms";
+import { pageHead } from "@/lib/seo";
+import { academicYearOf, isTestEntry } from "@/lib/mocks-utils";
 import {
   listPinned,
   addPinned,
@@ -27,21 +38,27 @@ import {
   MocksSkeleton,
   OnboardingChecklist,
   TestProgress,
-  academicYearOf,
-  isTestEntry,
+  type MockEntry,
+  type PinnedSubject,
 } from "@/components/mocks/tracker";
 
+function toMarkRecord(value: unknown): Record<string, number> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const out: Record<string, number> = {};
+  for (const [key, raw] of Object.entries(value)) {
+    if (typeof raw === "number" && Number.isFinite(raw)) out[key] = raw;
+  }
+  return out;
+}
+
 export const Route = createFileRoute("/mocks")({
-  head: () => ({
-    meta: [
-      { title: "My progress — mocks, papers and tests | Grade Explorer" },
-      {
-        name: "description",
-        content:
-          "Track full mocks, individual papers and class tests by subject. See percentages, compare Paper 1 with Paper 2, and check the grade your latest mock would have earned against real boundaries.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "My progress — mocks, papers and tests | Grade Explorer",
+      description:
+        "Track full mocks, individual papers and class tests by subject. See percentages, compare Paper 1 with Paper 2, and check the grade your latest mock would have earned against real boundaries.",
+      path: "/mocks",
+    }),
   component: MocksPage,
 });
 
@@ -55,13 +72,32 @@ function MocksPage() {
 }
 
 function SignedInMocks() {
+  const navigate = useNavigate();
   const check = useServerFn(checkSuspended);
+  const termsFn = useServerFn(getTermsStatus);
   const status = useQuery({
     queryKey: ["suspension"],
     queryFn: () => check(),
     retry: false,
     staleTime: 30_000,
   });
+  const terms = useQuery({
+    queryKey: ["terms-status"],
+    queryFn: () => termsFn(),
+    retry: false,
+    staleTime: 30_000,
+  });
+
+  useEffect(() => {
+    if (!status.data || status.data.suspended) return;
+    if (terms.data && !terms.data.accepted) {
+      if (typeof window !== "undefined") {
+        rememberTermsNext(window.location.pathname + window.location.search + window.location.hash);
+      }
+      navigate({ to: "/p/$slug/", params: { slug: "terms-and-privacy" }, replace: true });
+    }
+  }, [status.data, terms.data, navigate]);
+
   if (status.isPending) return <MocksSkeleton />;
   if (status.data?.suspended) {
     const until = status.data.suspendedUntil
@@ -86,6 +122,28 @@ function SignedInMocks() {
       </div>
     );
   }
+  if (terms.isPending) return <MocksSkeleton />;
+  if (terms.isError) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6">
+        <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6">
+          <h1 className="text-xl font-bold tracking-tight">We could not check your terms status</h1>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            Your saved work is safe. Check your connection and try again before opening your
+            tracker.
+          </p>
+          <button
+            type="button"
+            onClick={() => terms.refetch()}
+            className="btn btn-primary mt-5 inline-flex"
+          >
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
+  if (terms.data && !terms.data.accepted) return <MocksSkeleton />;
   return <MocksTracker />;
 }
 
@@ -105,36 +163,38 @@ function SignedOutMocks() {
   const maxMark = maths?.max_mark.Higher ?? 240;
 
   return (
-    <div className="pb-24">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
-        <h1 className="text-[28px] font-bold tracking-tight sm:text-3xl">My progress</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Track full mocks, single papers and class tests by subject. See the grade your latest mock
-          would have earned, then check what you need next.
-        </p>
-      </div>
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-7 sm:px-6">
-        <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]">
-          <header className="flex flex-wrap items-start justify-between gap-4 px-5 pt-5 sm:px-6">
+    <div className="pb-20">
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <p className="eyebrow">Academic Progress Ledger</p>
+          <h1 className="mt-3">My progress</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Record full mocks, single papers, and class tests by subject. Inspect percentages and
+            compare your latest score against published exam board boundaries.
+          </p>
+        </div>
+      </section>
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        <section className="card-panel overflow-hidden">
+          <header className="flex flex-wrap items-start justify-between gap-4 border-b border-border bg-[#f8fafc] px-5 py-4 sm:px-6">
             <div>
-              <h2 className="text-base font-semibold tracking-tight">
+              <h2 className="font-serif-display text-lg font-semibold tracking-tight">
                 AQA GCSE Mathematics · Higher
               </h2>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Sample data · {latestYear} boundaries · out of {maxMark}
+                Sample ledger · {latestYear} boundaries ·{" "}
+                <span className="font-mono-num">out of {maxMark}</span>
               </p>
             </div>
-            <span className="rounded-full bg-[var(--table-head-bg)] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-              Sample
-            </span>
+            <span className="chip font-mono uppercase tracking-wider">Sample</span>
           </header>
 
-          <div className="mt-5 border-t border-[var(--border)]">
-            <div className="flex items-center justify-between px-5 py-3 sm:px-6">
-              <h3 className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+          <div>
+            <div className="flex items-center justify-between bg-muted/40 px-5 py-2.5 sm:px-6">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Mocks
               </h3>
-              <span className="text-[11px] tabular-nums text-muted-foreground">
+              <span className="font-mono-num text-xs text-muted-foreground">
                 {SAMPLE_MARKS.length}
               </span>
             </div>
@@ -144,24 +204,24 @@ function SignedOutMocks() {
                 return (
                   <li
                     key={sample}
-                    className="flex items-center gap-3 border-t border-[var(--border)] px-5 py-3 sm:px-6"
+                    className="flex items-center gap-3 border-t border-border px-5 py-3 sm:px-6"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium">Mock {index + 1}</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">
-                        Full mock · out of {maxMark}
+                      <p className="text-sm font-medium text-foreground">Mock {index + 1}</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">
+                        Full mock · <span className="font-mono-num">out of {maxMark}</span>
                       </p>
                     </div>
-                    <p className="shrink-0 text-sm tabular-nums">
+                    <p className="font-mono-num shrink-0 text-sm">
                       <span className="font-semibold">
                         {sample}/{maxMark}
                       </span>
-                      <span className="ml-1.5 text-muted-foreground">
+                      <span className="ml-2 text-muted-foreground">
                         {Math.round((sample / maxMark) * 100)}%
                       </span>
                     </p>
                     <span
-                      className="grid h-8 min-w-8 place-items-center rounded-full px-1.5 text-xs font-bold text-white"
+                      className="font-mono-num grid h-7 min-w-7 place-items-center rounded px-1.5 text-xs font-bold text-white"
                       style={{ background: GRADE_COLORS[grade] ?? "var(--primary)" }}
                     >
                       {grade}
@@ -172,12 +232,12 @@ function SignedOutMocks() {
             </ul>
           </div>
 
-          <div className="border-t border-[var(--border)]">
-            <div className="flex items-center justify-between px-5 py-3 sm:px-6">
-              <h3 className="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">
+          <div className="border-t border-border">
+            <div className="flex items-center justify-between bg-muted/40 px-5 py-2.5 sm:px-6">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Tests
               </h3>
-              <span className="text-[11px] tabular-nums text-muted-foreground">
+              <span className="font-mono-num text-xs text-muted-foreground">
                 {SAMPLE_TESTS.length}
               </span>
             </div>
@@ -185,19 +245,17 @@ function SignedOutMocks() {
               {SAMPLE_TESTS.map((test) => (
                 <li
                   key={test.name}
-                  className="flex items-center gap-3 border-t border-[var(--border)] px-5 py-3 sm:px-6"
+                  className="flex items-center gap-3 border-t border-border px-5 py-3 sm:px-6"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{test.name}</p>
-                    <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                      {test.topic}
-                    </p>
+                    <p className="text-sm font-medium text-foreground">{test.name}</p>
+                    <p className="mt-0.5 truncate text-xs text-muted-foreground">{test.topic}</p>
                   </div>
-                  <p className="shrink-0 text-sm tabular-nums">
+                  <p className="font-mono-num shrink-0 text-sm">
                     <span className="font-semibold">
                       {test.mark}/{test.max}
                     </span>
-                    <span className="ml-1.5 text-muted-foreground">
+                    <span className="ml-2 text-muted-foreground">
                       {Math.round((test.mark / test.max) * 100)}%
                     </span>
                   </p>
@@ -206,27 +264,20 @@ function SignedOutMocks() {
             </ul>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] px-5 py-4 sm:px-6">
-            <Link
-              to="/auth"
-              search={{ next: "/mocks" }}
-              className="inline-flex items-center justify-center rounded-lg bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
-            >
+          <div className="flex flex-wrap items-center gap-3 border-t border-border px-5 py-4 sm:px-6">
+            <Link to="/auth/" search={{ next: "/mocks/" }} className="btn btn-primary btn-sm">
               Sign in to save your progress
             </Link>
-            <Link
-              to="/predictor"
-              className="text-xs font-medium text-muted-foreground underline-offset-4 hover:text-[var(--text-main)] hover:underline"
-            >
+            <Link to="/predictor/" className="link-accent text-xs">
               Calculate a grade first
             </Link>
           </div>
-          <p className="border-t border-[var(--border)] px-5 py-3 text-[11px] leading-relaxed text-muted-foreground sm:px-6">
-            An account is only needed to save your own results. Boundaries and the calculator are
-            free without one.
+          <p className="border-t border-border bg-[#f8fafc] px-5 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6">
+            An account is only required to persist personal mock records. Grade boundaries and the
+            calculator are open without sign-in.
           </p>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
@@ -256,14 +307,25 @@ function MocksTracker() {
     subjects.map((item) => [item, qual === "GCSE" ? subjectLabel(board, item) : item]),
   );
   const subjData = qual && board && subject ? DATA[qual][board][subject] : null;
-  const tiers = subjData ? subjData.tiers : [];
+  const science = Boolean(subjData && isGcseScience(qual, subject));
+  const choices = science ? scienceTierChoices(subject) : [];
+  const tiers = subjData ? (science ? choices.map((choice) => choice.value) : subjData.tiers) : [];
+  const tierLabels = science
+    ? Object.fromEntries(choices.map((choice) => [choice.value, choice.label]))
+    : undefined;
+  const view = subjData ? tierBoundaryData(qual, subject, subjData) : null;
+  const selectedTierName = science && tier ? displayTier(qual, subject, tier) : "";
+  const pinTierGap =
+    science && tier && view && Object.keys(view.years?.[selectedTierName] ?? {}).length === 0
+      ? selectedTierName
+      : "";
 
-  const allMocks = mocks.data || [];
+  const allMocks = useMemo(() => (mocks.data ?? []) as unknown as MockEntry[], [mocks.data]);
   const mockCount = allMocks.filter((entry) => !isTestEntry(entry)).length;
   const testCount = allMocks.filter(isTestEntry).length;
   const [logTab, setLogTab] = useState<"mock" | "test">("mock");
   const [showAllPins, setShowAllPins] = useState(false);
-  const pinList: any[] = pinned.data ?? [];
+  const pinList = (pinned.data ?? []) as unknown as PinnedSubject[];
   const visiblePins = showAllPins ? pinList : pinList.slice(0, 3);
 
   const logRef = useRef<HTMLElement | null>(null);
@@ -271,10 +333,10 @@ function MocksTracker() {
   const [presetNonce, setPresetNonce] = useState(0);
   const [logError, setLogError] = useState("");
   const [pinError, setPinError] = useState("");
-  const [editing, setEditing] = useState<any | null>(null);
-  const [deleting, setDeleting] = useState<any | null>(null);
+  const [editing, setEditing] = useState<MockEntry | null>(null);
+  const [deleting, setDeleting] = useState<MockEntry | null>(null);
   const [yearFilter, setYearFilter] = useState("all");
-  const [lastDeleted, setLastDeleted] = useState<any | null>(null);
+  const [lastDeleted, setLastDeleted] = useState<MockEntry | null>(null);
   const [undoError, setUndoError] = useState("");
   const [isOffline, setIsOffline] = useState(
     () => typeof navigator !== "undefined" && navigator.onLine === false,
@@ -308,7 +370,7 @@ function MocksTracker() {
   }, [allMocks]);
   const existingKeys = useMemo(
     () =>
-      allMocks.map((entry: any) => ({
+      allMocks.map((entry) => ({
         id: entry.id,
         mock_label: entry.mock_label,
         mock_date: entry.mock_date,
@@ -356,14 +418,14 @@ function MocksTracker() {
   }
 
   /** Opens the log form on this subject and brings it into view. */
-  async function startLog(entry: any, tab: "mock" | "test") {
+  async function startLog(entry: MockEntry, tab: "mock" | "test") {
     setLogTab(tab);
     // Results outlive pins: a saved subject can be removed from the pin list
     // while its results remain. In that case pin it again first, otherwise the
     // form would keep an unrelated default subject selected and save the new
     // result against the wrong subject.
     const match = pinList.find(
-      (item: any) =>
+      (item) =>
         item.qual === entry.qual &&
         item.board === entry.board &&
         item.subject === entry.subject &&
@@ -399,7 +461,8 @@ function MocksTracker() {
     });
   }
 
-  async function confirmDelete(entry: any) {
+  async function confirmDelete(entry: MockEntry) {
+    if (!entry.id) return;
     await rmMockFn({ data: { id: entry.id } });
     setLastDeleted(entry);
     setUndoError("");
@@ -423,8 +486,8 @@ function MocksTracker() {
               ? lastDeleted.mock_color
               : "#3b82f6",
           mock_date: lastDeleted.mock_date,
-          marks: lastDeleted.marks,
-          max_marks: lastDeleted.max_marks,
+          marks: toMarkRecord(lastDeleted.marks),
+          max_marks: toMarkRecord(lastDeleted.max_marks),
           notes: lastDeleted.notes ?? undefined,
         },
       });
@@ -442,7 +505,7 @@ function MocksTracker() {
     max_marks: Record<string, number>;
     notes?: string;
   }) {
-    if (!editing) return;
+    if (!editing?.id) return;
     await editMockFn({
       data: {
         id: editing.id,
@@ -454,16 +517,19 @@ function MocksTracker() {
   }
 
   return (
-    <div className="pb-24">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-8 sm:px-6">
-        <h1 className="text-[28px] font-bold tracking-tight sm:text-3xl">My progress</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Every mock, paper and test in one place — as a percentage, with the grade your latest mock
-          would have earned.
-        </p>
-      </div>
-      <main className="mx-auto w-full max-w-6xl space-y-6 px-4 py-7 sm:px-6">
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 sm:p-5">
+    <div className="pb-20">
+      <section className="hero-surface">
+        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <p className="eyebrow">Academic Progress Ledger</p>
+          <h1 className="mt-3">My progress</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Every mock, single paper, and class test in one ledger — tracked as percentages against
+            published exam board grade boundaries.
+          </p>
+        </div>
+      </section>
+      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        <section className="card-panel p-4 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-sm font-semibold">Subjects</h2>
@@ -473,15 +539,17 @@ function MocksTracker() {
             </div>
             {pinList.length ? (
               <ul className="flex flex-wrap gap-1.5">
-                {visiblePins.map((p: any) => (
+                {visiblePins.map((p) => (
                   <li
                     key={p.id}
                     className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] py-1 pl-2.5 pr-1 text-[11px]"
-                    title={p.board + " · " + p.qual + " · " + p.tier}
+                    title={
+                      p.board + " · " + p.qual + " · " + displayTier(p.qual, p.subject, p.tier)
+                    }
                   >
                     <span className="font-medium">{subjectLabel(p.board, p.subject)}</span>
                     <span className="text-[var(--text-muted)]">
-                      · {p.board} · {p.tier}
+                      · {p.board} · {displayTier(p.qual, p.subject, p.tier)}
                     </span>
                     <button
                       onClick={async () => {
@@ -566,6 +634,7 @@ function MocksTracker() {
               value={tier}
               onChange={setTier}
               options={tiers}
+              labels={tierLabels}
               disabled={!subjData || tiers.length <= 1}
             />
             <button
@@ -576,6 +645,12 @@ function MocksTracker() {
               Add subject
             </button>
           </div>
+          {pinTierGap ? (
+            <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+              No {pinTierGap} grade boundaries yet. {scienceTierGapNote(pinTierGap, subject)} You
+              can still add this subject; mock grades will show ? until boundaries are added.
+            </p>
+          ) : null}
         </section>
 
         <section
@@ -627,7 +702,7 @@ function MocksTracker() {
             {logTab === "mock" ? (
               <AddMockForm
                 embedded
-                pinned={pinned.data || []}
+                pinned={pinList}
                 onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
                 addMockFn={addMockFn}
                 mockCount={mockCount}
@@ -638,7 +713,7 @@ function MocksTracker() {
             ) : (
               <AddTestForm
                 embedded
-                pinned={pinned.data || []}
+                pinned={pinList}
                 onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
                 addMockFn={addMockFn}
                 testCount={testCount}
@@ -725,7 +800,7 @@ function MocksTracker() {
         ) : null}
 
         <BulkImport
-          pinned={pinned.data || []}
+          pinned={pinList}
           addMockFn={addMockFn}
           onAdded={() => qc.invalidateQueries({ queryKey: ["mocks"] })}
         />
@@ -744,7 +819,7 @@ function MocksTracker() {
           onEdit={(entry) => setEditing(entry)}
           onLogResult={(entry) => startLog(entry, "test")}
         />
-      </main>
+      </div>
 
       {editing ? (
         <EditResultDialog
@@ -783,10 +858,14 @@ function Sel({
   labels?: Record<string, string>;
   disabled?: boolean;
 }) {
+  const id = useId();
   return (
     <div>
-      <label className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">{label}</label>
+      <label htmlFor={id} className="mb-1 block text-[11px] font-medium text-[var(--text-muted)]">
+        {label}
+      </label>
       <select
+        id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}

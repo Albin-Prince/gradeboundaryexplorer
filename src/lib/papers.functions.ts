@@ -3,7 +3,10 @@ import { z } from "zod";
 import PAPERS from "@/data/papers.json";
 import type { SubjectPapers } from "./papers";
 
-const DATA = PAPERS as Record<string, Record<string, { page: string; papers: SubjectPapers["papers"] }>>;
+const DATA = PAPERS as Record<
+  string,
+  Record<string, { page: string; papers: SubjectPapers["papers"] }>
+>;
 
 /**
  * Returns the official paper links for one subject. Keeping the dataset behind a

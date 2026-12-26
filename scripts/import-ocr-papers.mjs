@@ -189,7 +189,11 @@ for (const [slug, page] of Object.entries(raw)) {
     }
     if (mapping.all) {
       const tierLabel = row.tier ? ` (${row.tier})` : "";
-      addRow(mapping.all, page.page, row, unit, `${row.paper}${tierLabel}`);
+      const label = `${row.paper}${tierLabel}`.replace(
+        /\bcombined science\b/gi,
+        "Combined Science",
+      );
+      addRow(mapping.all, page.page, row, unit, label);
     }
   }
 }

@@ -6,6 +6,8 @@ export type OptionData = {
   tier: string;
   max_mark: number;
   years: { [year: string]: Boundaries };
+  /** Series marked on their own total (AQA Art & Design 2022 route rows are out of 96). */
+  year_max?: { [year: string]: number };
 };
 export type SubjectData = {
   tiers: string[];
@@ -21,9 +23,9 @@ export type Dataset = {
 };
 
 /**
- * GCSE is rebuilt from official AQA / Edexcel / OCR PDFs (see
- * scripts/import-boundaries.mjs); A-Level still comes from the curated
- * legacy files (see scripts/import-a-level.mjs).
+ * GCSE and A-Level are both rebuilt from the boards' official grade-boundary
+ * PDFs (see scripts/import-boundaries.mjs and scripts/import-a-level.mjs).
+ * GCSE nests boards under a "GCSE" key; a-level.json is a flat board map.
  */
 export const DATA: Dataset = {
   GCSE: (GCSE_RAW as unknown as Dataset).GCSE,
@@ -55,11 +57,33 @@ function latestPublishedYear(dataset: Dataset): number {
 export const PREDICTION_YEAR = latestPublishedYear(DATA) + 1;
 export const MIN_PREDICTION_YEARS = 3;
 
+// Every swatch is at least 4.5:1 against white, so grade labels stay readable
+// at the small sizes used in badges, bars and chart tiles.
 export const GRADE_COLORS: Record<string, string> = {
-  "9": "#16a34a", "8": "#22c55e", "7": "#15803d", "6": "#0ea5e9", "5": "#3b82f6",
-  "4": "#8b5cf6", "3": "#f59e0b", "2": "#ea580c", "1": "#dc2626",
-  "A*": "#16a34a", A: "#15803d", B: "#0ea5e9", C: "#3b82f6", D: "#f59e0b", E: "#ea580c", U: "#6b7280",
+  "9": "#166534",
+  "8": "#15803d",
+  "7": "#4d7c0f",
+  "6": "#0369a1",
+  "5": "#1d4ed8",
+  "4": "#6d28d9",
+  "3": "#b45309",
+  "2": "#c2410c",
+  "1": "#b91c1c",
+  "A*": "#166534",
+  A: "#15803d",
+  B: "#0369a1",
+  C: "#1d4ed8",
+  D: "#b45309",
+  E: "#c2410c",
+  U: "#4b5563",
 };
+
+/** Clamp a user-entered mark into 0..maxMark. Invalid input becomes 0. */
+export function clampMark(mark: number, maxMark: number): number {
+  if (!Number.isFinite(mark)) return 0;
+  const limit = Number.isFinite(maxMark) && maxMark > 0 ? maxMark : 0;
+  return Math.min(limit, Math.max(0, mark));
+}
 
 export function gradesFor(qual: string): string[] {
   return qual === "GCSE" ? GCSE_GRADES : A_GRADES;
@@ -73,10 +97,55 @@ export function gradeForMark(mark: number, boundaries: Boundaries, qual: string)
   return "U";
 }
 
+/**
+ * Convert each series to one common total before comparing years or drawing a
+ * trend. AQA Art & Design 2022 was marked out of 96 while every other series
+ * is out of 480; projecting raw 2022 marks against 480 would read the whole
+ * ladder as a collapse. Series already on the common total are returned as-is.
+ */
+export function rescaleYears(
+  years: { [year: string]: Boundaries } | null | undefined,
+  maxMark: number,
+  yearMax?: { [year: string]: number },
+): { [year: string]: Boundaries } {
+  if (!years) return {};
+  const out: { [year: string]: Boundaries } = {};
+  for (const [year, boundaries] of Object.entries(years)) {
+    const seriesMax = Number(yearMax?.[year] ?? maxMark);
+    if (!maxMark || !seriesMax || seriesMax === maxMark) {
+      out[year] = boundaries;
+      continue;
+    }
+    const scaled: Boundaries = {};
+    for (const [grade, value] of Object.entries(boundaries)) {
+      scaled[grade] = value == null ? null : Math.round((value / seriesMax) * maxMark);
+    }
+    out[year] = scaled;
+  }
+  return out;
+}
+
 export type PredictOptions = { maxMark?: number; targetYear?: number; minYears?: number };
 
-/** 9 (top) … 1, then A* (top) … E; unknown keys last so they never clamp real grades. */
-const GRADE_ORDER = ["9", "8", "7", "6", "5", "4", "3", "2", "1", "A*", "A", "B", "C", "D", "E"];
+/** 9 (top) … 1, then A* (top) … E, then U; unknown keys sort last and are never clamped. */
+const GRADE_ORDER = [
+  "9",
+  "8",
+  "7",
+  "6",
+  "5",
+  "4",
+  "3",
+  "2",
+  "1",
+  "A*",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "U",
+];
 
 function gradeRank(grade: string): number {
   const index = GRADE_ORDER.indexOf(grade);
@@ -104,9 +173,7 @@ export function predict(
   const latest = yearsObj[String(validYears[validYears.length - 1])] ?? {};
   // Grades must be walked from the top of the ladder down: the descending
   // clamp below only makes sense in that order (JSON keys sort 1..9).
-  const grades = Object.keys(latest).sort(
-    (a, b) => gradeRank(a) - gradeRank(b),
-  );
+  const grades = Object.keys(latest).sort((a, b) => gradeRank(a) - gradeRank(b));
   const result: Boundaries = {};
   let previous = Infinity;
 
@@ -138,15 +205,21 @@ export function predict(
     let value: number | null = Math.round(slope * targetYear + intercept);
     if (maxMark && maxMark > 0) value = Math.max(0, Math.min(maxMark, value));
     else value = Math.max(0, value);
-    if (value > previous) value = previous;
+    // U is the floor of the ladder, so it clamps to E. Unknown keys are kept
+    // in range but never clamped against (or allowed to move) the real ladder.
+    if (gradeRank(grade) < GRADE_ORDER.length) {
+      if (value > previous) value = previous;
+      previous = value;
+    }
     result[grade] = value;
-    previous = value;
   }
   return result;
 }
 
 export function dataCoverage(qual: string, board: string, subject: string, tier: string) {
   const years = DATA[qual]?.[board]?.[subject]?.years?.[tier] ?? {};
-  const list = Object.keys(years).map(Number).sort((a, b) => a - b);
+  const list = Object.keys(years)
+    .map(Number)
+    .sort((a, b) => a - b);
   return { years: list, latest: list[list.length - 1] };
 }

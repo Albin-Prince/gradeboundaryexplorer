@@ -1,27 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { QualificationHub } from "@/components/courses/QualificationHub";
-import { SITE_URL } from "@/lib/site";
-
-const SITE = SITE_URL;
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/courses/gcse/")({
-  head: () => {
-    const title = "GCSE past papers and notes — every subject and board | Grade Explorer";
-    const description =
-      "Every GCSE subject across AQA, Edexcel and OCR in one place: grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.";
-    const url = `${SITE}/courses/gcse`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: url },
-      ],
-      links: [{ rel: "canonical", href: url }],
-    };
-  },
+  head: () =>
+    pageHead({
+      title: "GCSE past papers and notes — AQA, Edexcel and OCR | Grade Explorer",
+      description:
+        "GCSE grade boundaries, mark-to-grade converters and official past papers for AQA, Edexcel and OCR subjects. Combined Science past papers are included; paired-grade boundaries and 2026 GCSE papers are not included yet.",
+      path: "/courses/gcse",
+    }),
   component: QualificationHub,
 });

@@ -1,33 +1,42 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
 import { checkSuspended } from "@/lib/admin-users.functions";
 import { getTermsStatus } from "@/lib/terms.functions";
 import { rememberTermsNext, TERMS_KEY, TERMS_VERSION } from "@/lib/terms";
 
 let verifiedTermsFor: string | null = null;
 
+function isRedirectError(error: unknown): boolean {
+  return (
+    error instanceof Response ||
+    (typeof error === "object" && error !== null && "isRedirect" in error)
+  );
+}
+
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async ({ location }) => {
     let user;
 
-    // 1. Authenticate user session safely
+    // 1. Authenticate user session safely. Load the client only when a
+    // protected route is visited, not on every public page.
+    const { supabase } = await import("@/integrations/supabase/client");
+    const returnPath = `${location.pathname}${location.searchStr}${location.hash}`;
     try {
       const { data, error } = await supabase.auth.getUser();
       if (error || !data.user) {
-        throw redirect({ to: "/auth" });
+        throw redirect({ to: "/auth/", search: { next: returnPath } });
       }
       user = data.user;
-    } catch (e: any) {
+    } catch (e) {
       // If it's a TanStack Router redirect, let it execute!
-      if (e instanceof Response || (e && typeof e === 'object' && 'isRedirect' in e)) throw e;
+      if (isRedirectError(e)) throw e;
 
       // Stale JWT or general auth error — sign out and force re-login
       console.error("[auth] session invalid, signing out", e);
       if (typeof window !== "undefined") {
         await supabase.auth.signOut();
       }
-      throw redirect({ to: "/auth" });
+      throw redirect({ to: "/auth/", search: { next: returnPath } });
     }
 
     // 2. Check if user is suspended
@@ -42,13 +51,16 @@ export const Route = createFileRoute("/_authenticated")({
             })
           : "an unknown date";
         throw redirect({
-          to: "/auth",
-          search: { suspended: `Account suspended until ${until}` } as any,
+          to: "/auth/",
+          search: {
+            suspended: `Account suspended until ${until}`,
+            next: returnPath,
+          },
         });
       }
-    } catch (e: any) {
+    } catch (e) {
       // Always bubble up router redirects
-      if (e instanceof Response || (e && typeof e === 'object' && 'isRedirect' in e)) throw e;
+      if (isRedirectError(e)) throw e;
       console.error("[auth] error checking suspension status", e);
     }
 
@@ -73,7 +85,7 @@ export const Route = createFileRoute("/_authenticated")({
       if (typeof window !== "undefined") {
         rememberTermsNext(`${location.pathname}${location.searchStr}${location.hash}`);
       }
-      throw redirect({ to: "/p/$slug", params: { slug: "terms-and-privacy" } });
+      throw redirect({ to: "/p/$slug/", params: { slug: "terms-and-privacy" } });
     }
 
     return { user };

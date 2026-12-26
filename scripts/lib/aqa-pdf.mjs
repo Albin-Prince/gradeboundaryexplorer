@@ -12,7 +12,11 @@ export function splitRun(digits, count, max) {
       const v = Number(digits.slice(i, i + len));
       if (v > prev || v > max) continue;
       const rest = walk(i + len, k - 1, v);
-      if (rest) { const out = [v, ...rest]; memo.set(key, out); return out; }
+      if (rest) {
+        const out = [v, ...rest];
+        memo.set(key, out);
+        return out;
+      }
     }
     memo.set(key, null);
     return null;
@@ -66,7 +70,11 @@ export function parseRecords(text) {
     const line = raw.trim();
     if (!line) continue;
     if (/^[0-9]{4}[A-Z0-9\/]*[A-Z]/.test(line)) logical.push(line);
-    else if (logical.length && (isCodeOnly(logical[logical.length - 1]) || /^[-0-9\s]+$/.test(line))) logical[logical.length - 1] += line;
+    else if (
+      logical.length &&
+      (isCodeOnly(logical[logical.length - 1]) || /^[-0-9\s]+$/.test(line))
+    )
+      logical[logical.length - 1] += line;
     else if (/^[0-9]{4}/.test(line)) logical.push(line);
   }
   const records = new Map();

@@ -2,12 +2,19 @@ import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { recordVisit } from "@/lib/analytics.functions";
+import { isAdminAnalyticsPath, isBotUserAgent } from "@/lib/analytics-filter";
 
 // Keep analytics off the critical rendering path. A visit is only recorded once
 // per browser session (persisted in sessionStorage so a reload isn't double
 // counted), and the server never needs to resolve a Supabase auth token just to
 // record an anonymous page view.
 const STORAGE_KEY = "gradeexplorer_recorded_paths";
+
+function isBot(): boolean {
+  if (typeof navigator === "undefined") return false;
+  if (navigator.webdriver) return true;
+  return isBotUserAgent(navigator.userAgent);
+}
 
 function recordedPaths(): Set<string> {
   if (typeof window === "undefined") return new Set();
@@ -33,13 +40,18 @@ export function VisitTracker() {
 
   useEffect(() => {
     if (!pathname) return;
+    // Strip query/hash and ignore anything that is not a plain in-app pathname.
+    const clean = pathname.split(/[?#]/)[0].slice(0, 200);
+    if (!clean.startsWith("/") || clean.startsWith("//") || /[\s<>"'\\]/.test(clean)) return;
+    // Do not count admin screens or automated traffic.
+    if (isAdminAnalyticsPath(clean) || isBot()) return;
     const paths = recordedPaths();
-    if (paths.has(pathname)) return;
-    paths.add(pathname);
+    if (paths.has(clean)) return;
+    paths.add(clean);
     saveRecordedPaths(paths);
 
     // Fire-and-forget: navigation/rendering never waits for analytics.
-    void record({ data: { path: pathname } }).catch(() => {
+    void record({ data: { path: clean } }).catch(() => {
       // Best effort only. Never affect the page if analytics fails.
     });
   }, [pathname, record]);

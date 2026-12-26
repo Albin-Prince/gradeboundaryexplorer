@@ -1,17 +1,120 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { getPagePublic, listPagesPublic } from "@/lib/pages.functions";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { getPagePublic } from "@/lib/pages.functions";
 import { useSession } from "@/hooks/useSession";
 import { acceptTerms, getTermsStatus } from "@/lib/terms.functions";
 import { hasLocalTermsAcceptance, takeTermsNext, TERMS_KEY, TERMS_VERSION } from "@/lib/terms";
-import { useState, useRef, useEffect } from "react";
+import { pageHead } from "@/lib/seo";
+import { useState, useRef, useEffect, type ReactNode } from "react";
+
+type PageFile = {
+  id: string;
+  name: string;
+  mime: string;
+  storage_path: string;
+  is_image: boolean;
+  url?: string;
+};
+
+type PageData = {
+  id?: string;
+  slug: string;
+  title: string;
+  text: string;
+  files?: PageFile[];
+};
 
 export const Route = createFileRoute("/p/$slug")({
-  head: () => ({ meta: [{ title: "Page — Grade Explorer" }] }),
+  head: ({ params }) => {
+    const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "page";
+    return pageHead({
+      title: "Page — Grade Explorer",
+      description: "Read information, guidance and policies from Grade Explorer.",
+      path: `/p/${slug}`,
+      ogType: "article",
+    });
+  },
   component: PageView,
 });
+
+function errorText(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (
+    error &&
+    typeof error === "object" &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    return error.message;
+  }
+  return "";
+}
+
+function isNotFoundError(error: unknown): boolean {
+  return /(^|\b)not found\b/i.test(errorText(error));
+}
+
+function setMetaContent(selector: string, content: string): () => void {
+  const node = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!node) return () => undefined;
+  const previous = node.getAttribute("content");
+  node.setAttribute("content", content);
+  return () => {
+    if (previous == null) node.removeAttribute("content");
+    else node.setAttribute("content", previous);
+  };
+}
+
+/** Plain-text body with safe http(s) URLs turned into clickable links. */
+function LinkedText({ text }: { text: string }) {
+  const nodes: ReactNode[] = [];
+  const pattern = /https?:\/\/[^\s<>"'`]+/gi;
+  let last = 0;
+  let match: RegExpExecArray | null;
+  let index = 0;
+  while ((match = pattern.exec(text)) !== null) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    let url = match[0];
+    let trailing = "";
+    const punctuation = /[.,;:!?]+$/.exec(url);
+    if (punctuation) {
+      trailing = punctuation[0];
+      url = url.slice(0, -trailing.length);
+    }
+    while (url.endsWith(")") && (url.match(/\(/g)?.length ?? 0) < (url.match(/\)/g)?.length ?? 0)) {
+      trailing = `)${trailing}`;
+      url = url.slice(0, -1);
+    }
+    let safe = false;
+    try {
+      const parsed = new URL(url);
+      safe = parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch {
+      safe = false;
+    }
+    if (safe) {
+      nodes.push(
+        <a
+          key={`link-${index}`}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="break-words font-medium text-primary underline underline-offset-2"
+        >
+          {url}
+        </a>,
+      );
+      if (trailing) nodes.push(trailing);
+    } else {
+      nodes.push(match[0]);
+    }
+    last = match.index + match[0].length;
+    index += 1;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+}
 const DETAILED_TERMS = `Terms of Service and Privacy Policy for Grade Boundary Explorer
 Last Updated: November 2026
 
@@ -59,30 +162,59 @@ We reserve the right to revise or update this document at any time as our featur
 function PageView() {
   const { slug } = Route.useParams();
   const getFn = useServerFn(getPagePublic);
-  const listFn = useServerFn(listPagesPublic);
   const page = useQuery({
     queryKey: ["page", slug],
     queryFn: () => getFn({ data: { slug } }),
     retry: false,
   });
-  // Reuse the same navigation cache as the global sidebar/footer.
-  const all = useQuery({ queryKey: ["pages-nav"], queryFn: () => listFn() });
 
-  const pageTitle = (page.data as any)?.title as string | undefined;
+  const isTermsPage = slug === "terms-and-privacy";
+  const loadedPage = page.data as unknown as PageData | null | undefined;
+  const pageTitle = loadedPage?.title;
+  const pageDescription = loadedPage?.text?.replace(/\s+/g, " ").trim().slice(0, 155);
+  const pageLoadFailed = page.isError && !isNotFoundError(page.error) && !isTermsPage;
+  const pageMissing = !page.isLoading && !loadedPage && !isTermsPage && !pageLoadFailed;
+
   useEffect(() => {
     if (!pageTitle) return;
-    const previous = document.title;
+    const previousTitle = document.title;
     document.title = pageTitle + " — Grade Explorer";
+    const restoreDescription = pageDescription
+      ? setMetaContent('meta[name="description"]', pageDescription)
+      : () => undefined;
+    const restoreOgTitle = setMetaContent(
+      'meta[property="og:title"]',
+      pageTitle + " — Grade Explorer",
+    );
+    const restoreOgDescription = pageDescription
+      ? setMetaContent('meta[property="og:description"]', pageDescription)
+      : () => undefined;
     return () => {
-      document.title = previous;
+      document.title = previousTitle;
+      restoreDescription();
+      restoreOgTitle();
+      restoreOgDescription();
     };
-  }, [pageTitle]);
-  const isTermsPage = slug === "terms-and-privacy";
+  }, [pageTitle, pageDescription]);
+
+  useEffect(() => {
+    if (!pageMissing) return;
+    const previousTitle = document.title;
+    document.title = "Page not found — Grade Explorer";
+    const robots = document.createElement("meta");
+    robots.setAttribute("name", "robots");
+    robots.setAttribute("content", "noindex");
+    document.head.appendChild(robots);
+    return () => {
+      document.title = previousTitle;
+      robots.remove();
+    };
+  }, [pageMissing]);
   const [scrolledToBottom, setScrolledToBottom] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const [nextPath, setNextPath] = useState("/mocks");
+  const [nextPath, setNextPath] = useState("/mocks/");
   const contentRef = useRef<HTMLDivElement>(null);
   const session = useSession();
   const getStatus = useServerFn(getTermsStatus);
@@ -142,7 +274,9 @@ function PageView() {
       setAccepted(true);
     } catch (error) {
       setSaveError(
-        error instanceof Error ? error.message : "We could not save your acceptance. Please try again.",
+        error instanceof Error
+          ? error.message
+          : "We could not save your acceptance. Please try again.",
       );
     } finally {
       setSaving(false);
@@ -156,13 +290,44 @@ function PageView() {
       </div>
     );
 
-  let p = page.data as any;
+  let p = loadedPage;
 
   // Fall back to the embedded terms text if the database row is missing so a
   // user can always accept the terms and continue (otherwise they are stuck in
   // a redirect loop from the authenticated layout).
   if (!p && isTermsPage) {
     p = { title: "Terms & Conditions", slug: "terms-and-privacy", text: DETAILED_TERMS, files: [] };
+  }
+
+  if (!p && pageLoadFailed) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="max-w-md text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Could not load
+          </p>
+          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">
+            This page could not be loaded
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Check your connection and try again in a moment.
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => void page.refetch()}
+              disabled={page.isFetching}
+              className="btn btn-primary"
+            >
+              {page.isFetching ? "Trying again…" : "Try again"}
+            </button>
+            <Link to="/" className="btn btn-outline">
+              Back to Grade Explorer
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (!p) {
@@ -183,12 +348,13 @@ function PageView() {
   }
 
   const pageText = p.text;
+  const files = p.files ?? [];
+  const imageFiles = files.filter((f) => f.is_image);
+  const downloadFiles = files.filter((f) => !f.is_image);
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-24 pt-12 sm:px-6">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-        {isTermsPage ? "Policy" : "About Grade Explorer"}
-      </p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{p.title}</h1>
+      <p className="eyebrow">{isTermsPage ? "Policy" : "About Grade Explorer"}</p>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{p.title}</h1>
 
       {isTermsPage && !accepted ? (
         <div className="mt-8 space-y-4">
@@ -228,7 +394,7 @@ function PageView() {
         <div className="mt-8">
           {pageText ? (
             <div className="whitespace-pre-wrap text-[15px] leading-7 text-foreground/90">
-              {pageText}
+              <LinkedText text={pageText} />
             </div>
           ) : null}
           {isTermsPage && accepted ? (
@@ -245,38 +411,34 @@ function PageView() {
         </div>
       )}
 
-      {p.files?.some((f: any) => f.is_image) ? (
+      {imageFiles.length > 0 ? (
         <section className="mt-10 grid gap-4 md:grid-cols-2">
-          {p.files
-            .filter((f: any) => f.is_image)
-            .map((f: any) => (
-              <img
-                key={f.id}
-                src={f.url}
-                alt={f.name}
-                className="w-full rounded-xl border border-border bg-card"
-              />
-            ))}
+          {imageFiles.map((f) => (
+            <img
+              key={f.id}
+              src={f.url}
+              alt={f.name}
+              className="w-full rounded-xl border border-border bg-card"
+            />
+          ))}
         </section>
       ) : null}
 
-      {p.files?.some((f: any) => !f.is_image) ? (
+      {downloadFiles.length > 0 ? (
         <section className="mt-10">
           <h2 className="text-lg font-semibold">Downloads</h2>
           <ul className="mt-3 space-y-2">
-            {p.files
-              .filter((f: any) => !f.is_image)
-              .map((f: any) => (
-                <li key={f.id}>
-                  <a
-                    href={f.url}
-                    download={f.name}
-                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/40"
-                  >
-                    Download {f.name}
-                  </a>
-                </li>
-              ))}
+            {downloadFiles.map((f) => (
+              <li key={f.id}>
+                <a
+                  href={f.url}
+                  download={f.name}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/40"
+                >
+                  Download {f.name}
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
       ) : null}

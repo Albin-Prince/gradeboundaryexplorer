@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 
 const ERR_GENERIC = "Operation failed. Please try again.";
 const ERR_UNAUTHORIZED = "Unauthorized";
@@ -10,7 +12,7 @@ const ERR_UNAUTHORIZED = "Unauthorized";
  * account menu does not pull the Supabase client (and every page function) into
  * the first client bundle just to decide whether to show an Admin link.
  */
-export async function assertAdmin(supabaseClient: any, userId: string) {
+export async function assertAdmin(supabaseClient: SupabaseClient<Database>, userId: string) {
   const { data, error } = await supabaseClient
     .from("user_roles")
     .select("role")

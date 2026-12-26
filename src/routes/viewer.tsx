@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Columns2, Download, ExternalLink, FileWarning, Square } from "lucide-react";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 
 import { isViewablePdf, safeBackPath } from "@/lib/papers";
 import { PdfPane } from "@/components/viewer/PdfPane";
 import { recallView, rememberView } from "@/lib/viewer-memory";
+import { pageHead } from "@/lib/seo";
 
 const DOCS = [
   { key: "qp", label: "Question paper", short: "Paper" },
@@ -41,12 +42,14 @@ export const Route = createFileRoute("/viewer")({
     doc: clamp(search.doc),
     split: clamp(search.split),
   }),
-  head: () => ({
-    meta: [
-      { title: "Past paper | Grade Explorer" },
-      { name: "robots", content: "noindex" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: "Past paper viewer | Grade Explorer",
+      description:
+        "View a past paper, mark scheme or examiner report in the browser, and download the PDF if you need it.",
+      path: "/viewer",
+      noindex: true,
+    }),
   component: ViewerPage,
 });
 
@@ -58,6 +61,16 @@ function hostOf(url: string): string {
   }
 }
 
+function downloadNameFor(value: string | undefined): string {
+  const stem = (value ?? "")
+    .trim()
+    .replace(/\.pdf$/i, "")
+    .replace(/[^A-Za-z0-9._-]+/g, "-")
+    .replace(/^[-.]+|[-.]+$/g, "")
+    .slice(0, 100);
+  return `${stem || "paper"}.pdf`;
+}
+
 function ViewerPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/viewer" });
@@ -66,9 +79,15 @@ function ViewerPage() {
   // Every document belonging to this paper, already checked against the board allowlist.
   const docs = useMemo(() => {
     const list: { key: DocKey; label: string; short: string; url: string }[] = [];
+    const urls: Record<DocKey, string | undefined> = {
+      qp: search.qp,
+      ms: search.ms,
+      er: search.er,
+    };
     for (const doc of DOCS) {
-      const url = search[doc.key];
-      if (url && isViewablePdf(url)) list.push({ key: doc.key, label: doc.label, short: doc.short, url });
+      const url = urls[doc.key];
+      if (url && isViewablePdf(url))
+        list.push({ key: doc.key, label: doc.label, short: doc.short, url });
     }
     return list;
   }, [search.qp, search.ms, search.er]);
@@ -81,24 +100,45 @@ function ViewerPage() {
   const src = active?.url ?? search.src;
   const allowed = src ? isViewablePdf(src) : false;
   const label = active ? active.label : null;
-  const heading = search.base ? (label ? `${search.base} · ${label}` : search.base) : (search.title ?? "Past paper");
+  const heading = search.base
+    ? label
+      ? `${search.base} · ${label}`
+      : search.base
+    : (search.title ?? "Past paper");
 
   const companionKey = docs.find((doc) => doc.key === search.split && doc.key !== active?.key)?.key;
   const companion = docs.find((doc) => doc.key === companionKey);
   const host = src ? hostOf(src) : "";
+  const downloadName = downloadNameFor(search.title || heading || src);
+  const downloadHref = src
+    ? `/api/paper?src=${encodeURIComponent(src)}&download=1&filename=${encodeURIComponent(downloadName)}`
+    : "";
 
-  const withSearch = (next: Partial<ViewerSearch>) => ({
-    src: search.src,
-    title: search.title,
-    base: search.base,
-    back: search.back,
-    qp: search.qp,
-    ms: search.ms,
-    er: search.er,
-    doc: search.doc,
-    split: search.split,
-    ...next,
-  });
+  const withSearch = useCallback(
+    (next: Partial<ViewerSearch>) => ({
+      src: search.src,
+      title: search.title,
+      base: search.base,
+      back: search.back,
+      qp: search.qp,
+      ms: search.ms,
+      er: search.er,
+      doc: search.doc,
+      split: search.split,
+      ...next,
+    }),
+    [
+      search.src,
+      search.title,
+      search.base,
+      search.back,
+      search.qp,
+      search.ms,
+      search.er,
+      search.doc,
+      search.split,
+    ],
+  );
 
   // Remember what this paper was left on, and reopen it the same way.
   const restored = useRef(false);
@@ -110,16 +150,16 @@ function ViewerPage() {
     if (!memory?.split) return;
     if (!docs.some((doc) => doc.key === memory.split) || memory.split === active?.key) return;
     navigate({
-      to: "/viewer",
-      search: withSearch({ split: memory.split }) as any,
+      to: "/viewer/",
+      search: withSearch({ split: memory.split }),
       replace: true,
     });
-  }, [search.base, search.split]);
+  }, [search.base, search.split, docs, active?.key, navigate, withSearch]);
 
   useEffect(() => {
     if (!search.base || !active) return;
     rememberView(search.base, active.key, companion?.key);
-  }, [search.base, active?.key, companion?.key]);
+  }, [search.base, active, companion?.key]);
 
   if (!src || !allowed) {
     return (
@@ -130,15 +170,15 @@ function ViewerPage() {
           </span>
           <h1 className="mt-4 text-xl font-extrabold">This paper cannot be shown here</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The viewer only embeds PDFs that the exam boards publish themselves. This link is missing or
-            does not come from an official board site.
+            The viewer only embeds PDFs that the exam boards publish themselves. This link is
+            missing or does not come from an official board site.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Link to="/gcse" className="btn btn-primary btn-sm">
+            <Link to="/gcse/" className="btn btn-primary btn-sm">
               Browse grade boundaries
             </Link>
             {backPath && (
-              <Link to={backPath as any} className="btn btn-outline btn-sm">
+              <Link to={backPath as "/gcse/"} className="btn btn-outline btn-sm">
                 Go back
               </Link>
             )}
@@ -150,12 +190,12 @@ function ViewerPage() {
 
   const toggleSplit = () => {
     if (companion) {
-      navigate({ to: "/viewer", search: withSearch({ split: undefined }) as any, replace: true });
+      navigate({ to: "/viewer/", search: withSearch({ split: undefined }), replace: true });
       return;
     }
     const next = docs.find((doc) => doc.key !== active?.key);
     if (!next) return;
-    navigate({ to: "/viewer", search: withSearch({ split: next.key }) as any, replace: true });
+    navigate({ to: "/viewer/", search: withSearch({ split: next.key }), replace: true });
   };
 
   return (
@@ -163,37 +203,39 @@ function ViewerPage() {
       <header className="flex items-center gap-3 border-b border-border bg-card px-3 py-2.5 sm:px-4">
         {backPath ? (
           <Link
-            to={backPath as any}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-muted"
+            to={backPath as "/gcse/"}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-muted"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Back</span>
           </Link>
         ) : (
-          <Link to="/" className="text-sm font-extrabold">
+          <Link to="/" className="font-serif-display text-base font-semibold">
             Grade Explorer
           </Link>
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{heading}</p>
-          <p className="truncate text-[11px] text-muted-foreground">PDF served by {host}</p>
+          <p className="truncate text-sm font-semibold text-foreground">{heading}</p>
+          <p className="font-mono truncate text-[11px] text-muted-foreground">
+            PDF served by {host}
+          </p>
         </div>
 
         <a
           href={src}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-3 py-1.5 text-xs font-bold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-[#1e3a8a]"
         >
           <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Open in new tab</span>
           <span className="sm:hidden">Open</span>
         </a>
         <a
-          href={src}
-          download
-          className="hidden shrink-0 items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-muted sm:inline-flex"
+          href={downloadHref}
+          download={downloadName}
+          className="hidden shrink-0 items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold transition-colors hover:bg-muted sm:inline-flex"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           Download
@@ -201,8 +243,8 @@ function ViewerPage() {
       </header>
 
       {docs.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-border bg-background px-3 py-2 sm:px-4">
-          <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full bg-muted p-1">
+        <div className="flex flex-wrap items-center gap-2 border-b border-border bg-[#f8fafc] px-3 py-2 sm:px-4">
+          <div className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-md border border-border bg-muted p-0.5">
             {docs.map((doc) => {
               const isActive = doc.key === active?.key;
               // Keep the split open, but never show the same document twice.
@@ -214,12 +256,12 @@ function ViewerPage() {
               return (
                 <Link
                   key={doc.key}
-                  to="/viewer"
-                  search={withSearch({ src: doc.url, doc: doc.key, split: nextSplit }) as any}
+                  to="/viewer/"
+                  search={withSearch({ src: doc.url, doc: doc.key, split: nextSplit })}
                   replace
-                  className={`inline-flex shrink-0 items-center rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`inline-flex shrink-0 items-center rounded px-3 py-1 text-xs font-semibold transition-colors ${
                     isActive
-                      ? "bg-card text-foreground shadow-[var(--shadow-card)]"
+                      ? "bg-card text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                   aria-current={isActive ? "page" : undefined}
@@ -236,10 +278,10 @@ function ViewerPage() {
               type="button"
               onClick={toggleSplit}
               aria-pressed={Boolean(companion)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 companion
                   ? "border-primary bg-accent text-primary"
-                  : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
+                  : "border-border bg-white text-muted-foreground hover:bg-muted hover:text-foreground"
               }`}
             >
               {companion ? (
@@ -258,12 +300,12 @@ function ViewerPage() {
                 value={companion.key}
                 onChange={(event) =>
                   navigate({
-                    to: "/viewer",
-                    search: withSearch({ split: event.target.value }) as any,
+                    to: "/viewer/",
+                    search: withSearch({ split: event.target.value }),
                     replace: true,
                   })
                 }
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground outline-none focus:border-primary"
+                className="rounded-md border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground outline-none focus:border-primary"
               >
                 {docs
                   .filter((doc) => doc.key !== active?.key)

@@ -2,6 +2,7 @@ import { createMiddleware } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
+import { TERMS_VERSION } from "@/lib/terms";
 
 function getCookieValue(request: Request, name: string): string | null {
   const cookie = request.headers.get("cookie");
@@ -31,6 +32,37 @@ export const requireActiveAccount = createMiddleware({ type: "function" }).serve
     }
     if (data?.suspended_until && new Date(data.suspended_until) > new Date()) {
       throw new Error("Your account is suspended. Contact support if you think this is a mistake.");
+    }
+    return next();
+  },
+);
+
+/**
+ * Signed-in users must accept the current terms before using saved features.
+ * Keeps the same fail-open behaviour as getTermsStatus if the terms columns
+ * have not been migrated yet.
+ */
+export const requireTermsAccepted = createMiddleware({ type: "function" }).server(
+  async ({ next, context }) => {
+    const { supabase, userId } = context as unknown as {
+      supabase: SupabaseClient<Database>;
+      userId: string;
+    };
+    const { data, error } = await supabase
+      .from("profiles")
+      .select("terms_accepted_at, terms_version")
+      .eq("id", userId)
+      .maybeSingle();
+    if (error) {
+      const missingColumns =
+        (error as { code?: string }).code === "42703" ||
+        /terms_accepted_at|terms_version/.test(error.message);
+      if (missingColumns) return next();
+      console.error("[auth] terms check failed", error);
+      throw new Error("Operation failed. Please try again.");
+    }
+    if (!data?.terms_accepted_at || data.terms_version !== TERMS_VERSION) {
+      throw new Error("Please accept the Terms of Service and Privacy Policy to continue.");
     }
     return next();
   },

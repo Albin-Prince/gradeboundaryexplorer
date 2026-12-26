@@ -11,9 +11,7 @@ export async function fetchGDocContent(sourceUrl: string): Promise<string> {
   const response = await fetch(exportUrl, { redirect: "follow" });
 
   if (!response.ok) {
-    throw new Error(
-      `Failed to fetch Google Doc: ${response.status} ${response.statusText}`,
-    );
+    throw new Error(`Failed to fetch Google Doc: ${response.status} ${response.statusText}`);
   }
 
   const html = await response.text();

@@ -1,12 +1,68 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
 import { SCIENCE_TIERS, isScienceCourse, tierLabel } from "@/lib/science-tiers";
+import { pageHead } from "@/lib/seo";
+
+type CourseSection = {
+  id: string;
+  slug: string;
+  title: string;
+  kind: string;
+  sort_order: number;
+  classification: string | null;
+};
+
+type CourseData = {
+  id: string;
+  slug: string;
+  title: string;
+  exam_board: string;
+  qualification: string | null;
+  sections: CourseSection[];
+};
+
+function errorText(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (
+    error &&
+    typeof error === "object" &&
+    "message" in error &&
+    typeof error.message === "string"
+  ) {
+    return error.message;
+  }
+  return "";
+}
+
+function isNotFoundError(error: unknown): boolean {
+  return /(^|\b)not found\b/i.test(errorText(error));
+}
+
+function setMetaContent(selector: string, content: string): () => void {
+  const node = document.head.querySelector<HTMLMetaElement>(selector);
+  if (!node) return () => undefined;
+  const previous = node.getAttribute("content");
+  node.setAttribute("content", content);
+  return () => {
+    if (previous == null) node.removeAttribute("content");
+    else node.setAttribute("content", previous);
+  };
+}
 
 export const Route = createFileRoute("/courses/$slug/")({
-  head: () => ({ meta: [{ title: "Revision notes — Grade Explorer" }] }),
+  head: ({ params }) => {
+    const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "course";
+    return pageHead({
+      title: "Past papers and revision notes — Grade Explorer",
+      description:
+        "Past papers, mark schemes and revision notes for this course in the Grade Explorer revision library.",
+      path: `/courses/${slug}`,
+    });
+  },
   component: CoursePage,
 });
 
@@ -19,30 +75,76 @@ function CoursePage() {
     retry: false,
   });
 
+  const c = q.data as unknown as CourseData | undefined;
+  const courseTitle = c?.title;
+  const courseBoard = c?.exam_board;
+  const loadFailed = q.isError && !isNotFoundError(q.error) && !c;
+
+  useEffect(() => {
+    if (!courseTitle) return;
+    const previousTitle = document.title;
+    const title = `${courseTitle}${courseBoard ? ` (${courseBoard})` : ""} — past papers and revision notes | Grade Explorer`;
+    document.title = title;
+    const description = `${courseTitle}${courseBoard ? ` from ${courseBoard}` : ""}: past papers, mark schemes and revision notes on Grade Explorer.`;
+    const restoreDescription = setMetaContent('meta[name="description"]', description);
+    const restoreOgTitle = setMetaContent('meta[property="og:title"]', title);
+    const restoreOgDescription = setMetaContent('meta[property="og:description"]', description);
+    return () => {
+      document.title = previousTitle;
+      restoreDescription();
+      restoreOgTitle();
+      restoreOgDescription();
+    };
+  }, [courseTitle, courseBoard]);
+
   if (q.isLoading) return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
-  if (q.isError || !q.data)
+  if (loadFailed) {
     return (
       <div className="p-6">
-        <h1 className="text-xl font-bold">Revision notes not found</h1>
-        <Link to="/courses" className="text-blue-500 hover:underline">
+        <h1 className="text-xl font-bold">Course could not be loaded</h1>
+        <p className="mt-2 max-w-xl text-sm text-[var(--text-muted)]">
+          Check your connection and try again in a moment.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          <button
+            type="button"
+            onClick={() => void q.refetch()}
+            disabled={q.isFetching}
+            className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white disabled:opacity-50"
+          >
+            {q.isFetching ? "Trying again…" : "Try again"}
+          </button>
+          <Link to="/courses/" className="py-2 text-blue-500 hover:underline">
+            ← All past papers and notes
+          </Link>
+        </div>
+      </div>
+    );
+  }
+  if (!c) {
+    return (
+      <div className="p-6">
+        <h1 className="text-xl font-bold">Course not found</h1>
+        <p className="mt-2 text-sm text-[var(--text-muted)]">
+          This course may have moved or been removed.
+        </p>
+        <Link to="/courses/" className="mt-3 inline-block text-blue-500 hover:underline">
           ← All past papers and notes
         </Link>
       </div>
     );
+  }
+  const sections = c.sections || [];
 
-  const c: any = q.data;
-  const sections: any[] = c.sections || [];
-
-  const unclassified = sections.filter((s) => !s.classification?.trim());
   const science = isScienceCourse(c.title);
-  const classGroups: Record<string, any[]> = {};
+  const classGroups: Record<string, CourseSection[]> = {};
   for (const section of sections) {
     const raw = (section.classification ?? "").trim();
     if (!raw) continue;
     const key = tierLabel(raw, science);
-    if (!classGroups[key]) classGroups[key] = [];
-    classGroups[key].push(section);
+    (classGroups[key] ??= []).push(section);
   }
+  const unclassified = sections.filter((s) => !s.classification?.trim());
   const foundNames = Object.keys(classGroups);
   // Every science course shows the three science tiers, even before a tier
   // has its first section.
@@ -55,73 +157,75 @@ function CoursePage() {
   const hasClassification = classNames.length > 0;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 p-6">
-      <div className="text-sm text-[var(--text-muted)]">
-        <Link to="/courses" className="hover:underline">
-          Past papers
-        </Link>
-        {c.qualification && (
-          <>
-            <span className="mx-2">/</span>
-            <span>{c.qualification}</span>
-          </>
-        )}
-        <span className="mx-2">/</span>
-        <span>{c.title}</span>
-      </div>
-      <header>
-        <h1 className="text-3xl font-bold">{c.title}</h1>
-        <div className="mt-1 flex flex-wrap items-center gap-2">
-          {c.qualification && (
-            <span className="rounded bg-blue-600/10 px-2 py-0.5 text-xs font-semibold text-blue-500">
-              {c.qualification}
-            </span>
-          )}
-          {c.exam_board && <span className="text-sm text-[var(--text-muted)]">{c.exam_board}</span>}
+    <div>
+      <section className="hero-surface">
+        <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+            <Link to="/courses/" className="hover:text-primary">
+              Past papers
+            </Link>
+            {c.qualification && (
+              <>
+                <span aria-hidden="true"> / </span>
+                <span>{c.qualification}</span>
+              </>
+            )}
+            <span aria-hidden="true"> / </span>
+            <span className="font-medium text-foreground">{c.title}</span>
+          </nav>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {c.qualification && <span className="eyebrow">{c.qualification}</span>}
+            {c.exam_board && <span className="chip">{c.exam_board}</span>}
+          </div>
+          <h1 className="mt-3">{c.title}</h1>
         </div>
-      </header>
+      </section>
 
-      {sections.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)]">No sections yet.</p>
-      ) : hasClassification ? (
-        <div className="space-y-8">
-          {classNames.map((cls) => (
-            <section key={cls}>
-              <h2 className="mb-3 text-lg font-bold">{cls}</h2>
-              {classGroups[cls]?.length ? (
-                <SectionGrid sections={classGroups[cls]} courseSlug={c.slug} />
-              ) : (
-                <p className="text-sm text-[var(--text-muted)]">
-                  No sections published for this tier yet.
-                </p>
-              )}
-            </section>
-          ))}
-          {unclassified.length > 0 && (
-            <section>
-              <h2 className="mb-3 text-lg font-bold">General</h2>
-              <SectionGrid sections={unclassified} courseSlug={c.slug} />
-            </section>
-          )}
-        </div>
-      ) : (
-        <SectionGrid sections={sections} courseSlug={c.slug} />
-      )}
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+        {sections.length === 0 ? (
+          <p className="rounded-md border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
+            No sections published yet.
+          </p>
+        ) : hasClassification ? (
+          <div className="space-y-8">
+            {classNames.map((cls) => (
+              <section key={cls}>
+                <h2 className="font-serif-display mb-3 text-xl font-semibold">{cls}</h2>
+                {classGroups[cls]?.length ? (
+                  <SectionGrid sections={classGroups[cls]} courseSlug={c.slug} />
+                ) : (
+                  <p className="rounded-md border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
+                    No sections published for this tier yet.
+                  </p>
+                )}
+              </section>
+            ))}
+            {unclassified.length > 0 && (
+              <section>
+                <h2 className="font-serif-display mb-3 text-xl font-semibold">General</h2>
+                <SectionGrid sections={unclassified} courseSlug={c.slug} />
+              </section>
+            )}
+          </div>
+        ) : (
+          <SectionGrid sections={sections} courseSlug={c.slug} />
+        )}
+      </div>
     </div>
   );
 }
 
-function SectionGrid({ sections, courseSlug }: { sections: any[]; courseSlug: string }) {
+function SectionGrid({ sections, courseSlug }: { sections: CourseSection[]; courseSlug: string }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {sections.map((s: any) => (
+    <div className="grid gap-3.5 sm:grid-cols-2">
+      {sections.map((s) => (
         <Link
           key={s.id}
-          to="/courses/$slug/$section"
+          to="/courses/$slug/$section/"
           params={{ slug: courseSlug, section: s.slug }}
-          className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-5 transition-colors hover:border-blue-500 hover:bg-[var(--card-alt-bg)]"
+          className="card-panel card-hover group flex items-start gap-3.5 p-5"
         >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-blue-600/10 text-blue-500">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border bg-[#eff6ff] text-primary">
             {s.kind === "papers" ? (
               <FileText className="h-5 w-5" />
             ) : (
@@ -129,8 +233,10 @@ function SectionGrid({ sections, courseSlug }: { sections: any[]; courseSlug: st
             )}
           </span>
           <div>
-            <div className="text-base font-semibold">{s.title}</div>
-            <div className="mt-0.5 text-xs capitalize text-[var(--text-muted)]">{s.kind}</div>
+            <div className="text-base font-semibold text-foreground group-hover:text-primary">
+              {s.title}
+            </div>
+            <div className="mt-0.5 text-xs capitalize text-muted-foreground">{s.kind}</div>
           </div>
         </Link>
       ))}

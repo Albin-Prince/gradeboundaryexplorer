@@ -6,8 +6,12 @@ describe("canonical site origin", () => {
     expect(SITE_URL).toBe("https://gradeboundaryexplorer.pages.dev");
   });
 
-  it("builds absolute canonical URLs", () => {
-    expect(canonicalUrl("/gcse")).toBe(`${SITE_URL}/gcse`);
-    expect(canonicalUrl("gcse")).toBe(`${SITE_URL}/gcse`);
+  it("builds absolute canonical URLs with a trailing slash", () => {
+    expect(canonicalUrl("/gcse")).toBe(`${SITE_URL}/gcse/`);
+    expect(canonicalUrl("gcse")).toBe(`${SITE_URL}/gcse/`);
+    expect(canonicalUrl("/gcse/aqa/mathematics/?tier=Higher")).toBe(
+      `${SITE_URL}/gcse/aqa/mathematics/`,
+    );
+    expect(canonicalUrl("/")).toBe(`${SITE_URL}/`);
   });
 });

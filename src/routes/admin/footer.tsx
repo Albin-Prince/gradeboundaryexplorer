@@ -1,15 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import {
-  isAdmin as isAdminFn,
-  listPagesAdmin,
-  upsertPage,
-  deletePage,
-} from "@/lib/pages.functions";
+import { useAdminAccess } from "@/hooks/useAdminAccess";
+import { toast } from "sonner";
+import { listPagesAdmin, upsertPage, deletePage } from "@/lib/pages.functions";
+import { invalidatePagesNav } from "@/lib/pages-nav";
 
 interface Page {
   id?: string;
@@ -24,44 +21,20 @@ interface Page {
 const FOOTER_COLUMNS = ["Resources", "Dashboard", "Company", "Subjects"] as const;
 
 export const Route = createFileRoute("/admin/footer")({
-  head: () => ({ meta: [{ title: "Edit Footer Pages — Grade Explorer" }] }),
+  head: () => ({
+    meta: [
+      { title: "Edit Footer Pages — Grade Explorer" },
+      { name: "description", content: "Grade Explorer footer pages administration." },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: FooterAdminPage,
 });
 
 function FooterAdminPage() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [checking, setChecking] = useState(true);
-  const [admin, setAdmin] = useState(false);
-  const isAdminCall = useServerFn(isAdminFn);
+  const { session, checking, admin, checkAdmin } = useAdminAccess();
 
-  async function checkAdmin() {
-    try {
-      const result = await isAdminCall();
-      setAdmin(!!result?.isAdmin);
-    } catch {
-      setAdmin(false);
-    }
-  }
-
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      if (data.session) void checkAdmin();
-      setChecking(false);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      if (nextSession) void checkAdmin();
-      else setAdmin(false);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-
-  if (checking) return <CenteredMessage>Loading...</CenteredMessage>;
+  if (checking || session === undefined) return <CenteredMessage>Loading...</CenteredMessage>;
   if (!session) return <AdminLogin onSignedIn={checkAdmin} />;
   if (!admin) {
     return (
@@ -115,7 +88,11 @@ function FooterEditor() {
         },
       });
       await qc.invalidateQueries({ queryKey: ["admin-footer-pages"] });
+      await invalidatePagesNav(qc);
       setEditing(null);
+      toast.success("Footer page saved");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not save the footer page.");
     } finally {
       setSaving(false);
     }
@@ -123,8 +100,14 @@ function FooterEditor() {
 
   async function remove(page: Page) {
     if (!page.id || !confirm(`Delete “${page.title}”?`)) return;
-    await deleteFn({ data: { id: page.id } });
-    await qc.invalidateQueries({ queryKey: ["admin-footer-pages"] });
+    try {
+      await deleteFn({ data: { id: page.id } });
+      await qc.invalidateQueries({ queryKey: ["admin-footer-pages"] });
+      await invalidatePagesNav(qc);
+      toast.success("Footer page deleted");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Could not delete the footer page.");
+    }
   }
 
   return (
@@ -132,7 +115,7 @@ function FooterEditor() {
       <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card-bg)] p-4">
         <div className="flex items-center gap-4">
           <Link
-            to="/admin"
+            to="/admin/"
             className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium text-[var(--text-main)] shadow-sm transition hover:bg-[var(--bg)] hover:shadow"
             aria-label="Back to admin dashboard"
           >
@@ -140,7 +123,7 @@ function FooterEditor() {
             <span>Back to Admin</span>
           </Link>
           <Link
-            to="/admin/analytics"
+            to="/admin/analytics/"
             className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
           >
             <span aria-hidden="true">📊</span>
@@ -227,15 +210,12 @@ function FooterEditor() {
                 <select
                   value={editing.footer_column ?? "Resources"}
                   onChange={(e) =>
-                setEditing({
-                  ...editing,
-                  footer_column: e.target.value as
-                    | "Resources"
-                    | "Dashboard"
-                    | "Company"
-                    | "Subjects",
-                })
-              }
+                    setEditing({
+                      ...editing,
+                      footer_column: e.target.value as
+                        "Resources" | "Dashboard" | "Company" | "Subjects",
+                    })
+                  }
                   className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
                 >
                   {FOOTER_COLUMNS.map((column) => (
@@ -292,7 +272,7 @@ function FooterEditor() {
               </div>
               <div className="flex gap-3">
                 <Link
-                  to="/p/$slug"
+                  to="/p/$slug/"
                   params={{ slug: page.slug ?? "" }}
                   className="text-sm text-blue-500 hover:underline"
                 >
@@ -351,23 +331,43 @@ function AdminLogin({ onSignedIn }: { onSignedIn: () => Promise<void> }) {
           <span>Back to site</span>
         </Link>
         <h1 className="text-2xl font-bold">Admin sign in</h1>
-        <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          type="email"
-          placeholder="Email"
-          required
-          className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
-        />
-        <input
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          type="password"
-          placeholder="Password"
-          required
-          className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
-        />
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        <div>
+          <label htmlFor="admin-footer-email" className="mb-1 block text-sm font-medium">
+            Email
+          </label>
+          <input
+            id="admin-footer-email"
+            name="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            type="email"
+            placeholder="Email"
+            required
+            className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
+        </div>
+        <div>
+          <label htmlFor="admin-footer-password" className="mb-1 block text-sm font-medium">
+            Password
+          </label>
+          <input
+            id="admin-footer-password"
+            name="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            type="password"
+            placeholder="Password"
+            required
+            className="w-full rounded border border-[var(--border)] bg-[var(--card-bg)] p-3"
+          />
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-red-500">
+            {error}
+          </p>
+        )}
         <button
           disabled={busy}
           className="w-full rounded bg-blue-600 p-3 font-semibold text-white disabled:opacity-50"

@@ -4,6 +4,7 @@ Allow: /
 # Private surfaces
 Disallow: /admin
 Disallow: /auth
-Disallow: /my-grades
+Disallow: /profile
+Disallow: /viewer
 
 Sitemap: https://gradeboundaryexplorer.pages.dev/sitemap.xml

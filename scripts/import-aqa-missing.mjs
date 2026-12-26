@@ -17,22 +17,27 @@ const series = [
 const NAMES = {
   "ENGLISH LANGUAGE": "English Language",
   "ENGLISH LITERATURE": "English Literature",
-  "MATHEMATICS": "Maths",
+  MATHEMATICS: "Maths",
   "DESIGN AND TECHNOLOGY": "DT",
   "PHYSICAL EDUCATION": "PE",
   "FOOD PREPARATION AND NUTRITION": "Food Prep",
   "CITIZENSHIP STUDIES": "Citizenship",
   "MEDIA STUDIES": "Media Studies",
   "RELIGIOUS STUDIES": "RE",
-  "SCIENCE": "Science",
-  "STATISTICS": "Statistics",
+  SCIENCE: "Science",
+  STATISTICS: "Statistics",
 };
 const titleCase = (s) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
 const csvPath = "data/grade-boundaries-gcse.csv";
 const lines = fs.readFileSync(csvPath, "utf8").trimEnd().split("\n");
 const header = lines[0];
-const existing = new Set(lines.slice(1).map((l) => { const c = l.split(","); return [c[0], c[2], c[4], c[5]].join("|"); }));
+const existing = new Set(
+  lines.slice(1).map((l) => {
+    const c = l.split(",");
+    return [c[0], c[2], c[4], c[5]].join("|");
+  }),
+);
 const added = [];
 const skipped = [];
 
@@ -60,10 +65,25 @@ for (const s of series) {
     const base = title.replace(/ TIER [FH]$/, "").trim();
     if (!base) continue;
     let subject = NAMES[base] ?? titleCase(base);
-    subject = subject.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
-    if (!subject || subject.length > 28) { skipped.push(r.code + " " + r.title); continue; }
+    subject = subject
+      .replace(/\s*\([^)]*\)\s*/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!subject || subject.length > 28) {
+      skipped.push(r.code + " " + r.title);
+      continue;
+    }
     if (existing.has(["AQA", code, tier, s.name].join("|"))) continue;
-    const row = ["AQA", subject, code, title, tier, s.name, String(r.max), ...r.cells.map((v) => v ?? "")].join(",");
+    const row = [
+      "AQA",
+      subject,
+      code,
+      title,
+      tier,
+      s.name,
+      String(r.max),
+      ...r.cells.map((v) => v ?? ""),
+    ].join(",");
     added.push(row);
     existing.add(["AQA", code, tier, s.name].join("|"));
   }
@@ -71,7 +91,8 @@ for (const s of series) {
 
 console.log("would add " + added.length + " rows");
 console.log(added.slice(0, 10).join("\n"));
-if (skipped.length) console.log("skipped " + skipped.length + ": " + skipped.slice(0, 6).join(" | "));
+if (skipped.length)
+  console.log("skipped " + skipped.length + ": " + skipped.slice(0, 6).join(" | "));
 if (WRITE && added.length) {
   fs.writeFileSync(csvPath, [header, ...lines.slice(1), ...added].join("\n") + "\n");
   console.log("written");

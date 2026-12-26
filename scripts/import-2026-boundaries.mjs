@@ -18,7 +18,7 @@ const SOURCES = [
   {
     board: "AQA",
     url: "https://www.aqa.org.uk/files/QHo9jKqPL0pZ5xdB09S2Ww/a8c1634eeced8e0ef79b2d179398dfd2414ee291.pdf",
-    subjects: { "8652": "French", "8662": "German", "8692": "Spanish" },
+    subjects: { 8652: "French", 8662: "German", 8692: "Spanish" },
   },
 ];
 
@@ -90,10 +90,12 @@ async function pdfText(url) {
 
 const lines = fs.readFileSync(CSV, "utf8").trimEnd().split("\n");
 const header = lines[0];
-const seen = new Set(lines.slice(1).map((line) => {
-  const cells = line.split(",");
-  return cells[0] + "|" + cells[2] + "|" + cells[5];
-}));
+const seen = new Set(
+  lines.slice(1).map((line) => {
+    const cells = line.split(",");
+    return cells[0] + "|" + cells[2] + "|" + cells[5];
+  }),
+);
 
 const added = [];
 for (const source of SOURCES) {
@@ -108,7 +110,9 @@ for (const source of SOURCES) {
       }
       if (seen.has(source.board + "|" + code + "|" + SERIES)) continue;
       const title = parsed.title.includes(",") ? '"' + parsed.title + '"' : parsed.title;
-      added.push([source.board, subject, code, title, tier, SERIES, parsed.max, ...parsed.cells].join(","));
+      added.push(
+        [source.board, subject, code, title, tier, SERIES, parsed.max, ...parsed.cells].join(","),
+      );
     }
   }
 }
