@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
+import { ArrowLeft, ExternalLink, FileText, Headphones } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 
 import {
   ALEVEL_BOARD_SOURCES,
@@ -15,7 +16,9 @@ import {
   type ALevelSeries,
 } from "@/lib/a-level-papers";
 import { boardTheme } from "@/lib/board-theme";
-import { isZipDocument } from "@/lib/papers";
+import { isZipDocument, materialLinkKind, materialLinks, type MaterialLink } from "@/lib/papers";
+import { getPaperTopic, splitTopics, topicOverridesFromRows } from "@/lib/topics";
+import { listPaperTopics } from "@/lib/topics.functions";
 
 const DOCS: { key: ALevelDocumentKind; short: string; label: string }[] = [
   { key: "qp", short: "QP", label: "Question paper" },
@@ -41,6 +44,14 @@ export function ALevelSubjectPage({
   const reportHref = `mailto:${ALEVEL_REPORT_EMAIL}?subject=${encodeURIComponent(
     `${board} A-Level ${subject.name} paper link correction`,
   )}`;
+  const fetchTopicOverrides = useServerFn(listPaperTopics);
+  const topicQuery = useQuery({
+    queryKey: ["paper-topics"],
+    queryFn: () => fetchTopicOverrides(),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+  const topicOverrides = topicOverridesFromRows(topicQuery.data?.rows ?? []);
 
   return (
     <div>
@@ -255,6 +266,7 @@ export function ALevelSubjectPage({
                       subject={subject.name}
                       defaultOpen={index === 0}
                       showSpec={data.specs.length > 1}
+                      topicOverrides={topicOverrides}
                     />
                   ))}
                 </div>
@@ -282,12 +294,14 @@ function SeriesCard({
   subject,
   defaultOpen,
   showSpec,
+  topicOverrides,
 }: {
   series: ALevelSeries;
   board: string;
   subject: string;
   defaultOpen: boolean;
   showSpec: boolean;
+  topicOverrides: Record<string, string>;
 }) {
   return (
     <details
@@ -326,36 +340,86 @@ function SeriesCard({
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {series.papers.map((paper) => (
-                <tr
-                  key={`${paper.spec}-${paper.code}`}
-                  className="align-middle transition-colors hover:bg-[#f8fafc]/60"
-                >
-                  <th scope="row" className="px-4 py-2.5 font-medium text-foreground">
-                    <span className="flex flex-wrap items-center gap-2">
-                      {paper.label}
-                      {showSpec ? (
-                        <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-muted-foreground">
-                          {paper.spec.toUpperCase()}
-                        </span>
+              {series.papers.map((paper) => {
+                const topicText =
+                  getPaperTopic({
+                    qual: "A-Level",
+                    board,
+                    subject,
+                    code: paper.code,
+                    label: paper.label,
+                    seriesId: series.id,
+                    overrides: topicOverrides,
+                  }) ??
+                  paper.topic ??
+                  null;
+                const topicList = topicText ? splitTopics(topicText) : [];
+                const extras = materialLinks(paper);
+                return (
+                  <tr
+                    key={`${paper.spec}-${paper.code}`}
+                    className="align-middle transition-colors hover:bg-[#f8fafc]/60"
+                  >
+                    <th scope="row" className="px-4 py-2.5 font-medium text-foreground">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {paper.label}
+                        {showSpec ? (
+                          <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-muted-foreground">
+                            {paper.spec.toUpperCase()}
+                          </span>
+                        ) : null}
+                      </div>
+                      {topicList.length > 0 ? (
+                        <div
+                          className="mt-1.5 flex flex-wrap gap-1 font-normal"
+                          title={topicList.join("; ")}
+                        >
+                          {topicList.slice(0, 3).map((topic) => (
+                            <span
+                              key={topic}
+                              className="rounded border border-border bg-muted/60 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground"
+                            >
+                              {topic}
+                            </span>
+                          ))}
+                          {topicList.length > 3 ? (
+                            <span className="px-1 py-0.5 text-[10px] text-muted-foreground">
+                              +{topicList.length - 3} more
+                            </span>
+                          ) : null}
+                        </div>
                       ) : null}
-                    </span>
-                  </th>
-                  {DOCS.map((doc) => (
-                    <td key={doc.key} className="px-3 py-2">
-                      <DocLink
-                        paper={paper}
-                        docKey={doc.key}
-                        short={doc.short}
-                        label={doc.label}
-                        board={board}
-                        subject={subject}
-                        series={series.label}
-                      />
-                    </td>
-                  ))}
-                </tr>
-              ))}
+                      {extras.length > 0 ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {extras.map((link) => (
+                            <MaterialDocLink
+                              key={link.key}
+                              link={link}
+                              board={board}
+                              subject={subject}
+                              paperLabel={paper.label}
+                              series={series.label}
+                            />
+                          ))}
+                        </div>
+                      ) : null}
+                    </th>
+                    {DOCS.map((doc) => (
+                      <td key={doc.key} className="px-3 py-2">
+                        <DocLink
+                          paper={paper}
+                          docKey={doc.key}
+                          short={doc.short}
+                          label={doc.label}
+                          board={board}
+                          subject={subject}
+                          series={series.label}
+                        />
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -376,6 +440,41 @@ function Chevron() {
     >
       <path d="m5 7.5 5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+/** Official language materials: direct links only, never the PDF viewer. */
+function MaterialDocLink({
+  link,
+  board,
+  subject,
+  paperLabel,
+  series,
+}: {
+  link: MaterialLink;
+  board: string;
+  subject: string;
+  paperLabel: string;
+  series: string;
+}) {
+  const kind = materialLinkKind(link.url);
+  const isZip = kind === "zip";
+  return (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`${link.label} — ${board} A-Level ${subject}, ${paperLabel}, ${series}`}
+      aria-label={`${link.label} — ${board} A-Level ${subject}, ${paperLabel}, ${series} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
+    >
+      {link.key === "audio" ? (
+        <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      ) : (
+        <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      )}
+      <span>{link.label}</span>
+    </a>
   );
 }
 
@@ -415,7 +514,7 @@ function DocLink({
       rel="noopener noreferrer"
       title={`${label}${zip ? " (ZIP download)" : ""} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
       aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+      className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
         docKey === "ms"
           ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
           : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"

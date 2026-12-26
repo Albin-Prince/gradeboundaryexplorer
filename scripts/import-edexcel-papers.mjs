@@ -8,6 +8,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import {
+  GCSE_LANGUAGE_SPECS,
+  collectGcseLanguageMaterials,
+  loadSupplementalGcseRecords,
+  normalizeComponent,
+  pickLanguageMaterials,
+} from "./apply-gcse-language-materials.mjs";
+
 const ROOT = process.cwd();
 const RAW = path.join(ROOT, "scripts", ".cache", "pearson-papers-raw.json");
 const OUT = path.join(ROOT, "scripts", ".cache", "edexcel-papers.json");
@@ -159,31 +167,6 @@ function documentType(record) {
   return null;
 }
 
-// Pearson publishes GCSE modern-language speaking materials as public ZIPs
-// (teacher/candidate booklets and cards). They are the Paper 2F/2H question
-// paper resources for the speaking test; mark schemes are not included.
-function speakingPaperLabel(record) {
-  if (!/\.zip$/i.test(record.url)) return null;
-  if (!/\/content\/dam\/pdf\//i.test(record.url) || /\/secure\//i.test(record.url)) return null;
-  const title = String(record.title ?? "");
-  if (!/speaking|booklet|exam materials/i.test(`${title} ${record.url}`)) return null;
-  if (/modified|listening/i.test(title)) return null;
-  const unit = lastPart(category(record, "Pearson-UK:Unit/"));
-  const match =
-    unit.match(/^Paper-(1[FH]|2[FH])$/i) ??
-    title.match(/\bPaper\s+(1[FH]|2[FH])\b/i) ??
-    record.url.match(/[-_](1[FH]|2[FH])(?=[-_.])/i);
-  return match ? `Paper ${match[1].toUpperCase()}` : null;
-}
-
-function speakingPriority(record) {
-  return /exam materials|exam-materials|speaking materials|teacher and candidate booklet|speaking assessment/i.test(
-    `${record.title ?? ""} ${record.url}`,
-  )
-    ? 2
-    : 1;
-}
-
 function examSeries(record) {
   const raw = lastPart(category(record, "Pearson-UK:Exam-Series/"));
   const match = raw.match(/^(January|June|November)-((?:19|20)\d{2})$/i);
@@ -285,6 +268,60 @@ function sortPapers(a, b) {
   return a.label.localeCompare(b.label, "en-GB", { numeric: true, sensitivity: "base" });
 }
 
+/**
+ * Attaches official language materials to language rows and recreates rows that
+ * exist only because of a speaking-material ZIP (for example a Paper 2 row with
+ * no public question-paper PDF).
+ */
+function attachLanguageMaterials(output, buckets) {
+  const languageSubjects = new Set(Object.values(GCSE_LANGUAGE_SPECS));
+  const materials = ["speaking", "audio", "transcript", "script"];
+  for (const [subject, entry] of Object.entries(output.Edexcel)) {
+    if (!languageSubjects.has(subject)) continue;
+    for (const series of entry.papers) {
+      for (const paper of series.papers) {
+        const component = normalizeComponent(paper.code) ?? normalizeComponent(paper.label);
+        const picked = pickLanguageMaterials(buckets, subject, series.id, component);
+        for (const material of materials) {
+          if (picked[material]) paper[material] = picked[material];
+        }
+      }
+    }
+    for (const key of buckets.keys()) {
+      const [keySubject, seriesId, component, material] = key.split("|");
+      if (keySubject !== subject || material !== "speaking") continue;
+      const series = entry.papers.find((item) => item.id === seriesId);
+      if (!series) continue;
+      const exists = series.papers.some(
+        (paper) =>
+          (normalizeComponent(paper.code) ?? normalizeComponent(paper.label)) === component,
+      );
+      if (exists) continue;
+      const picked = pickLanguageMaterials(buckets, subject, seriesId, component);
+      const row = { code: component, label: component, qp: null, ms: null, er: null };
+      for (const item of materials) {
+        if (picked[item]) row[item] = picked[item];
+      }
+      series.papers.push(row);
+      series.papers.sort(sortPapers);
+    }
+  }
+}
+
+function countLanguageMaterials(output) {
+  let total = 0;
+  for (const entry of Object.values(output.Edexcel ?? {})) {
+    for (const series of entry.papers) {
+      for (const paper of series.papers) {
+        for (const material of ["speaking", "audio", "transcript", "script"]) {
+          if (paper[material]) total += 1;
+        }
+      }
+    }
+  }
+  return total;
+}
+
 function main() {
   if (!fs.existsSync(RAW)) {
     console.error("Missing", RAW, "- run scripts/scrape-pearson-papers.mjs first.");
@@ -292,13 +329,18 @@ function main() {
   }
 
   const raw = JSON.parse(fs.readFileSync(RAW, "utf8"));
+  // Pearson's supplementary GCSE export holds the language ZIP/audio records
+  // (speaking packs and listening recordings) that the core index can drop.
+  const materialBuckets = collectGcseLanguageMaterials([
+    ...raw,
+    ...loadSupplementalGcseRecords(ROOT),
+  ]);
   const bySubject = new Map();
   let considered = 0;
   let imported = 0;
 
   for (const record of raw) {
-    const speakingLabel = speakingPaperLabel(record);
-    const type = speakingLabel ? "qp" : documentType(record);
+    const type = documentType(record);
     if (!type) continue;
     const series = examSeries(record);
     if (!series || series.year < FIRST_YEAR) continue;
@@ -330,8 +372,7 @@ function main() {
       if (!seriesMap.has(series.id)) seriesMap.set(series.id, { series, papers: new Map() });
       const group = seriesMap.get(series.id);
       const urlCode = legacyHistory ? null : urlPaperCode(record.url);
-      const urlLabel =
-        speakingLabel ?? (urlCode ? labelFromCode(urlCode, rawSubject === "History") : null);
+      const urlLabel = urlCode ? labelFromCode(urlCode, rawSubject === "History") : null;
       const label = urlLabel || paperLabel || "Whole course";
       const key = legacyTag ? `History ${legacyTag}: ${label}` : label;
       const duplicate = [...group.papers.values()].some((paper) => paper[type] === record.url);
@@ -340,15 +381,7 @@ function main() {
         group.papers.set(key, { code: key, label: key, qp: null, ms: null, er: null });
       }
       const paper = group.papers.get(key);
-      if (speakingLabel) {
-        const priority = speakingPriority(record);
-        if (!paper.qp || priority > (paper.qpPriority ?? 0)) {
-          paper.qp = record.url;
-          paper.qpPriority = priority;
-        }
-      } else if (!paper[type]) {
-        paper[type] = record.url;
-      }
+      if (!paper[type]) paper[type] = record.url;
       imported += 1;
     }
   }
@@ -408,6 +441,8 @@ function main() {
     output.Edexcel[subject] = { page: PAGE, papers: series };
   }
 
+  attachLanguageMaterials(output, materialBuckets);
+
   fs.writeFileSync(OUT, JSON.stringify(output));
   const subjects = Object.keys(output.Edexcel);
   const documents = Object.values(output.Edexcel).reduce(
@@ -437,6 +472,8 @@ function main() {
     subjects.length,
     "documents",
     documents,
+    "language materials",
+    countLanguageMaterials(output),
     "bytes",
     fs.statSync(OUT).size,
   );

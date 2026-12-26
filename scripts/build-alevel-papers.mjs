@@ -1,6 +1,7 @@
 // Builds the A-Level paper library from the three official board scrapes.
 // Output is one JSON file per board/subject so the client only fetches the
 // subject a student opened, plus a small index used by the hub and sitemap.
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -182,7 +183,18 @@ function finishStore(store) {
       year: entry.year,
       month: entry.month,
       papers: [...entry.papers.values()]
-        .filter((paper) => paper.qp || paper.ms || paper.er)
+        // Keep material-only rows too; apply-alevel-language-materials.mjs
+        // fills audio/transcript/speaking/script after the core build.
+        .filter(
+          (paper) =>
+            paper.qp ||
+            paper.ms ||
+            paper.er ||
+            paper.audio ||
+            paper.transcript ||
+            paper.speaking ||
+            paper.script,
+        )
         .sort(
           (a, b) =>
             String(a.spec).localeCompare(String(b.spec), undefined, { numeric: true }) ||
@@ -722,7 +734,16 @@ for (const board of Object.values(index.boards)) {
 }
 fs.writeFileSync(INDEX, JSON.stringify(index, null, 2));
 console.log("wrote", written, "subject pages and", INDEX);
-for (const [board, value] of Object.entries(index.boards)) {
+
+// Attach official A-Level language materials and refresh the counts/index for
+// those language subjects. The script is deterministic and idempotent.
+const languageMaterials = path.join(ROOT, "scripts", "apply-alevel-language-materials.mjs");
+if (fs.existsSync(languageMaterials)) {
+  execFileSync(process.execPath, [languageMaterials], { cwd: ROOT, stdio: "inherit" });
+}
+
+const finalIndex = JSON.parse(fs.readFileSync(INDEX, "utf8"));
+for (const [board, value] of Object.entries(finalIndex.boards)) {
   console.log(
     board,
     value.subjects.length,

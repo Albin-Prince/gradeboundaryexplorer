@@ -1,0 +1,896 @@
+[
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR0)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2018, June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR0)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2018, June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 16
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR0)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 28 listening/speaking rows.",
+    "count": 28
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN0)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2018, June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN0)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2018, June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 16
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN0)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 28 listening/speaking rows.",
+    "count": 28
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP0)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2018, June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP0)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2018, June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 16
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP0)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 28 listening/speaking rows.",
+    "count": 28
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Arabic (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2019, June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 4
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Arabic (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 14
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Arabic (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 24 listening/speaking rows.",
+    "count": 24
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Chinese (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2019, June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 3
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Chinese (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 13
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Chinese (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 23 listening/speaking rows.",
+    "count": 23
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Greek (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 4
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Greek (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 12
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Greek (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 22 listening/speaking rows.",
+    "count": 22
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Italian (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 5
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Italian (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 13
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Italian (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 23 listening/speaking rows.",
+    "count": 23
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Japanese (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 4
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Japanese (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 12
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Japanese (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 22 listening/speaking rows.",
+    "count": 22
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Russian (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 6
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Russian (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for June 2019, November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 14
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Russian (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 24 listening/speaking rows.",
+    "count": 24
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Urdu (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for June 2019, November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 6
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Urdu (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening transcripts for June 2019 only; no transcript is listed in its public index for November 2020, November 2021, June 2022, June 2023, June 2024, June 2025. Published transcripts are linked as transcript.",
+    "count": 12
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Urdu (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 24 listening/speaking rows.",
+    "count": 24
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Gujarati (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 2
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Gujarati (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 10
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Gujarati (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 18 listening/speaking rows.",
+    "count": 18
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Persian (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 2
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Persian (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 10
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Persian (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 18 listening/speaking rows.",
+    "count": 18
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Portuguese (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 3
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Portuguese (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 11
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Portuguese (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 19 listening/speaking rows.",
+    "count": 19
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Turkish (Foundation) (1F 2F 3F 4F)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Pearson publishes listening recordings (ZIP archives of MP3 files) for June 2022, June 2023, June 2024, June 2025. No recording is listed in Pearson's public exam-materials index for November 2020, November 2021. Published recordings are linked as audio.",
+    "count": 4
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Turkish (Foundation) (1F 2F 3F 4F)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish listening transcripts for this subject in its public exam-materials index; no transcript exists for November 2020, November 2021, June 2022, June 2023, June 2024, June 2025.",
+    "count": 12
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Turkish (Foundation) (1F 2F 3F 4F)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Pearson does not publish standalone teacher scripts for this subject in its public exam-materials index. Teacher-facing content is published inside the speaking materials packs where available; no script exists for 20 listening/speaking rows.",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Biblical Hebrew (01 02)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Classical language: Pearson's GCSE Biblical Hebrew specification has no listening or speaking assessment. Pearson publishes question papers, mark schemes and examiner reports only, so no speaking materials (ZIP) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Biblical Hebrew (01 02)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Classical language: Pearson's GCSE Biblical Hebrew specification has no listening or speaking assessment. Pearson publishes question papers, mark schemes and examiner reports only, so no listening audio (MP3) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Biblical Hebrew (01 02)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Classical language: Pearson's GCSE Biblical Hebrew specification has no listening or speaking assessment. Pearson publishes question papers, mark schemes and examiner reports only, so no listening transcript exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Biblical Hebrew (01 02)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Classical language: Pearson's GCSE Biblical Hebrew specification has no listening or speaking assessment. Pearson publishes question papers, mark schemes and examiner reports only, so no teacher script exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR1)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR1)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening audio (MP3) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR1)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening transcript link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "French (1FR1)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN1)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN1)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening audio (MP3) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN1)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening transcript link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "German (1GN1)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP1)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP1)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening audio (MP3) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP1)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public listening transcript link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "Edexcel",
+    "subject": "Spanish (1SP1)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "First examined June 2026. Pearson's index lists 2026 files only behind secure Edexcel Online login, and this site has no public past-paper series for this specification yet. No public teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Italian",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 10 of the 12 listening rows; no transcript is published for LF (June 2025, November 2021). Published transcripts are linked as transcript.",
+    "count": 2
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Italian",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Italian",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Bengali",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 11 of the 12 listening rows; no transcript is published for LF (November 2020). Published transcripts are linked as transcript.",
+    "count": 1
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Bengali",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Bengali",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Urdu",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 10 of the 11 listening rows; no transcript is published for LF (June 2025). Published transcripts are linked as transcript.",
+    "count": 1
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Urdu",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Urdu",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 19 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 19
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Chinese (Spoken Mandarin)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Chinese (Spoken Mandarin)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Modern Hebrew",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 11 of the 12 listening rows; no transcript is published for LF (June 2025). Published transcripts are linked as transcript.",
+    "count": 1
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Modern Hebrew",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Modern Hebrew",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Panjabi",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 9 of the 12 listening rows; no transcript is published for LF (June 2025, November 2020); LH (June 2025). Published transcripts are linked as transcript.",
+    "count": 3
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Panjabi",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Panjabi",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Polish",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "AQA publishes listening transcripts on its public assessment-resources pages for 10 of the 12 listening rows; no transcript is published for LF (June 2025); LH (June 2025). Published transcripts are linked as transcript.",
+    "count": 2
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Polish",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "AQA does not publish speaking materials or teacher booklets publicly; speaking tests use teacher-conducted materials on secure AQA centre services, so no speaking ZIP exists for the 8 speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 8
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Polish",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "AQA does not publish separate teacher scripts for listening or speaking on its public assessment-resources pages (listening transcripts are linked separately), so no script exists for the 20 listening and speaking rows across the 6 indexed series (November 2020 to June 2025).",
+    "count": 20
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8652)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8652)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8662)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8662)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8692)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no speaking materials (ZIP) link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8692)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Sample set 1 listening audio (MP3) and transcripts are linked on this site. AQA publishes speaking sample materials as PDFs and does not publish a public speaking materials ZIP or teacher script for this specification, so no teacher script link is attached."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8658)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public speaking materials (ZIP) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8658)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening audio (MP3) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8658)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening transcript link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "French (8658)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public teacher script link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8668)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public speaking materials (ZIP) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8668)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening audio (MP3) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8668)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening transcript link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "German (8668)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public teacher script link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8698)",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public speaking materials (ZIP) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8698)",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening audio (MP3) link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8698)",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public listening transcript link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "AQA",
+    "subject": "Spanish (8698)",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Legacy specification. AQA removed legacy past papers and materials from its public website on 1 December 2026; they remain only on secure Centre Services, so no public teacher script link exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Classical Greek",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no speaking materials (ZIP) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Classical Greek",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no listening audio (MP3) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Classical Greek",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no listening transcript exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Classical Greek",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no teacher script exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Latin",
+    "material": "speaking",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no speaking materials (ZIP) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Latin",
+    "material": "audio",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no listening audio (MP3) exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Latin",
+    "material": "transcript",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no listening transcript exists."
+  },
+  {
+    "level": "GCSE",
+    "board": "OCR",
+    "subject": "Latin",
+    "material": "script",
+    "reason": "not published by the board",
+    "note": "Classical language: OCR's GCSE specification assesses translation, comprehension, literature and culture with no listening or speaking component. OCR publishes question papers, mark schemes and examiner reports only, so no teacher script exists."
+  }
+]

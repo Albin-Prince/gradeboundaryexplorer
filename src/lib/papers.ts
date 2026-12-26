@@ -1,6 +1,28 @@
-export type PaperDocLinks = { qp: string | null; ms: string | null; er: string | null };
-export type PaperDocKey = keyof PaperDocLinks;
-export type PaperEntry = PaperDocLinks & { code: string; label: string };
+export type PaperDocKey = "qp" | "ms" | "er";
+
+/** Extra official language materials published beside a paper row. */
+export const PAPER_MATERIAL_DOCS = [
+  { key: "audio", label: "Listening audio (MP3)", short: "Audio" },
+  { key: "transcript", label: "Transcript", short: "Transcript" },
+  { key: "speaking", label: "Speaking materials (ZIP)", short: "Speaking ZIP" },
+  { key: "script", label: "Teacher script", short: "Script" },
+] as const;
+export type MaterialDocKey = (typeof PAPER_MATERIAL_DOCS)[number]["key"];
+export type MaterialDocLinks = { [K in MaterialDocKey]?: string | null };
+
+export type PaperDocLinks = {
+  qp: string | null;
+  ms: string | null;
+  er: string | null;
+} & MaterialDocLinks;
+export type PaperEntry = PaperDocLinks & {
+  code: string;
+  label: string;
+  /** Primary topic, taken from the board specification topic list. */
+  topic?: string | null;
+  /** Question-level topics when question data exists, keyed by question number. */
+  questionTopics?: Record<string, string> | null;
+};
 export type PaperSeries = {
   id: string;
   label: string;
@@ -13,14 +35,18 @@ export type SubjectPapers = { board: string; subject: string; page: string; pape
 export function countDocuments(data: SubjectPapers | null): number {
   if (!data) return 0;
   return data.papers.reduce(
-    (total, series) =>
-      total +
-      series.papers.reduce(
-        (n, paper) =>
-          n + Number(Boolean(paper.qp)) + Number(Boolean(paper.ms)) + Number(Boolean(paper.er)),
-        0,
-      ),
+    (total, series) => total + series.papers.reduce((n, paper) => n + documentCount(paper), 0),
     0,
+  );
+}
+
+/** Number of present documents on one paper row, including language materials. */
+export function documentCount(paper: PaperDocLinks): number {
+  return (
+    Number(Boolean(paper.qp)) +
+    Number(Boolean(paper.ms)) +
+    Number(Boolean(paper.er)) +
+    PAPER_MATERIAL_DOCS.reduce((n, doc) => n + Number(Boolean(paper[doc.key])), 0)
   );
 }
 
@@ -107,13 +133,64 @@ export function isZipDocument(url: string): boolean {
   }
 }
 
-export type DocumentLinkKind = "viewer" | "zip" | "direct";
+/** Official board audio files, such as Edexcel MFL listening recordings. */
+export function isAudioDocument(url: string): boolean {
+  if (typeof url !== "string" || url.length === 0 || url.length > MAX_PDF_URL_LENGTH) return false;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase();
+    const boardAudio =
+      BOARD_HOSTS.some((pattern) => pattern.test(host)) && /\.(mp3|m4a)$/i.test(parsed.pathname);
+    const sanityAudio =
+      host === SANITY_HOST &&
+      parsed.pathname.startsWith(SANITY_FILES_PREFIX) &&
+      /\.(mp3|m4a)$/i.test(parsed.pathname);
+    return boardAudio || sanityAudio;
+  } catch {
+    return false;
+  }
+}
 
-/** PDFs use the in-site viewer; ZIP archives and other links open directly. */
+export type DocumentLinkKind = "viewer" | "zip" | "audio" | "direct";
+
+/** PDFs use the in-site viewer; audio, ZIP archives and other links open directly. */
 export function documentLinkKind(url: string): DocumentLinkKind {
   if (isViewablePdf(url)) return "viewer";
   if (isZipDocument(url)) return "zip";
+  if (isAudioDocument(url)) return "audio";
   return "direct";
+}
+
+/** Materials always open directly; none of them may enter the PDF viewer. */
+export function materialLinkKind(url: string): "zip" | "audio" | "direct" {
+  if (isZipDocument(url)) return "zip";
+  if (isAudioDocument(url)) return "audio";
+  return "direct";
+}
+
+export function materialLabel(key: MaterialDocKey, url: string): string {
+  if (key === "audio") {
+    return isZipDocument(url) ? "Listening audio (ZIP)" : "Listening audio (MP3)";
+  }
+  if (key === "transcript") return "Transcript";
+  if (key === "speaking") {
+    return isZipDocument(url) ? "Speaking materials (ZIP)" : "Speaking materials";
+  }
+  return "Teacher script";
+}
+
+export type MaterialLink = { key: MaterialDocKey; label: string; url: string };
+
+/** Labelled official material links present on a paper row. */
+export function materialLinks(paper: PaperDocLinks): MaterialLink[] {
+  const links: MaterialLink[] = [];
+  for (const doc of PAPER_MATERIAL_DOCS) {
+    const url = paper[doc.key];
+    if (url) links.push({ key: doc.key, label: materialLabel(doc.key, url), url });
+  }
+  return links;
 }
 
 /** Same-origin path only, so the back link cannot be used for an open redirect. */

@@ -22,7 +22,7 @@
         {
           "name": "Bengali",
           "slug": "bengali",
-          "count": 30,
+          "count": 39,
           "series": 5,
           "papers": 15,
           "specs": 1
@@ -142,7 +142,7 @@
         {
           "name": "French",
           "slug": "french",
-          "count": 40,
+          "count": 56,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -166,7 +166,7 @@
         {
           "name": "German",
           "slug": "german",
-          "count": 40,
+          "count": 55,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -206,7 +206,7 @@
         {
           "name": "Modern Hebrew",
           "slug": "modern-hebrew",
-          "count": 30,
+          "count": 40,
           "series": 5,
           "papers": 15,
           "specs": 1
@@ -222,7 +222,7 @@
         {
           "name": "Panjabi",
           "slug": "panjabi",
-          "count": 47,
+          "count": 57,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -254,7 +254,7 @@
         {
           "name": "Polish",
           "slug": "polish",
-          "count": 47,
+          "count": 59,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -294,7 +294,7 @@
         {
           "name": "Spanish",
           "slug": "spanish",
-          "count": 39,
+          "count": 54,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -307,7 +307,7 @@
         {
           "name": "Arabic",
           "slug": "arabic",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -347,7 +347,7 @@
         {
           "name": "Chinese",
           "slug": "chinese",
-          "count": 56,
+          "count": 64,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -403,7 +403,7 @@
         {
           "name": "French",
           "slug": "french",
-          "count": 66,
+          "count": 75,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -427,7 +427,7 @@
         {
           "name": "German",
           "slug": "german",
-          "count": 66,
+          "count": 74,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -435,7 +435,7 @@
         {
           "name": "Greek",
           "slug": "greek",
-          "count": 45,
+          "count": 50,
           "series": 5,
           "papers": 15,
           "specs": 1
@@ -443,7 +443,7 @@
         {
           "name": "Gujarati",
           "slug": "gujarati",
-          "count": 36,
+          "count": 40,
           "series": 4,
           "papers": 12,
           "specs": 1
@@ -467,7 +467,7 @@
         {
           "name": "Italian",
           "slug": "italian",
-          "count": 57,
+          "count": 64,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -475,7 +475,7 @@
         {
           "name": "Japanese",
           "slug": "japanese",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -507,7 +507,7 @@
         {
           "name": "Persian",
           "slug": "persian",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -539,7 +539,7 @@
         {
           "name": "Portuguese",
           "slug": "portuguese",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -571,7 +571,7 @@
         {
           "name": "Russian",
           "slug": "russian",
-          "count": 56,
+          "count": 63,
           "series": 7,
           "papers": 19,
           "specs": 1
@@ -579,7 +579,7 @@
         {
           "name": "Spanish",
           "slug": "spanish",
-          "count": 66,
+          "count": 75,
           "series": 8,
           "papers": 22,
           "specs": 1
@@ -595,7 +595,7 @@
         {
           "name": "Turkish",
           "slug": "turkish",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -603,7 +603,7 @@
         {
           "name": "Urdu",
           "slug": "urdu",
-          "count": 54,
+          "count": 60,
           "series": 6,
           "papers": 18,
           "specs": 1

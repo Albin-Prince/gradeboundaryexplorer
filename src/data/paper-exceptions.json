@@ -11,13 +11,6 @@
     {
       "level": "GCSE",
       "board": "AQA",
-      "subject": "French (8652)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
-    },
-    {
-      "level": "GCSE",
-      "board": "AQA",
       "subject": "French (8658)",
       "reason": "not published by the board",
       "note": "AQA removed legacy 8658 past papers from its public website on 1 December 2026; they remain only on secure Centre Services."
@@ -25,23 +18,9 @@
     {
       "level": "GCSE",
       "board": "AQA",
-      "subject": "German (8662)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
-    },
-    {
-      "level": "GCSE",
-      "board": "AQA",
       "subject": "German (8668)",
       "reason": "not published by the board",
       "note": "AQA removed legacy 8668 past papers from its public website on 1 December 2026; they remain only on secure Centre Services."
-    },
-    {
-      "level": "GCSE",
-      "board": "AQA",
-      "subject": "Spanish (8692)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
     },
     {
       "level": "GCSE",
@@ -736,10 +715,11 @@
       "subject": "^(Arabic|Chinese|French|German|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Spanish|Turkish|Urdu) \\(",
       "code": "^Paper 2[FH]?$",
       "docs": [
+        "qp",
         "ms"
       ],
       "reason": "not published by the board",
-      "note": "Pearson publishes the speaking materials (teacher/candidate booklets and cards) as public ZIP files, which this site links as the question paper. It does not publish public mark schemes for the speaking test."
+      "note": "Pearson publishes the speaking test as teacher/candidate speaking materials (public ZIP packs), linked separately in the Speaking materials (ZIP) field. It does not publish a separate question paper PDF or mark scheme for the speaking test."
     },
     {
       "id": "edexcel-gcse-mfl-er",
@@ -959,6 +939,19 @@
       ],
       "reason": "not published by the board",
       "note": "Practical endorsement is teacher-assessed NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-mfl-speaking-materials",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^(Chinese|French|German|Italian|Russian|Spanish)$",
+      "code": "^03$",
+      "series": "^June 202[345]$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson publishes Paper 3 speaking materials as public ZIP packs (teacher and candidate booklets), linked separately in the Speaking materials (ZIP) field. It does not publish a separate question paper PDF for these rows."
     },
     {
       "id": "edexcel-al-mfl-speaking",
@@ -1396,6 +1389,45 @@
       ],
       "reason": "not published by the board",
       "note": "OCR's J125 assessment page lists only the November 2025 examiner report; no question paper or mark scheme is public."
+    },
+    {
+      "id": "aqa-gcse-sample-er-8652",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^French \\(8652\\)$",
+      "series": "^Sample set 1$",
+      "code": "^L[FH]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes sample question papers and mark schemes for Paper 1 Listening, but no examiner report is published for sample assessment materials."
+    },
+    {
+      "id": "aqa-gcse-sample-er-8662",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^German \\(8662\\)$",
+      "series": "^Sample set 1$",
+      "code": "^L[FH]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes sample question papers and mark schemes for Paper 1 Listening, but no examiner report is published for sample assessment materials."
+    },
+    {
+      "id": "aqa-gcse-sample-er-8692",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Spanish \\(8692\\)$",
+      "series": "^Sample set 1$",
+      "code": "^L[FH]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes sample question papers and mark schemes for Paper 1 Listening, but no examiner report is published for sample assessment materials."
     }
   ],
   "coverageRules": [

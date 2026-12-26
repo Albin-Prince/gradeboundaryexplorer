@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, FileText, RotateCw } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronDown, FileText, Headphones, RotateCw } from "lucide-react";
 
 import { useServerFn } from "@tanstack/react-start";
 import { getSubjectPapers } from "@/lib/papers.functions";
@@ -8,11 +9,16 @@ import {
   countDocuments,
   docViewerLinks,
   documentLinkKind,
+  materialLinkKind,
+  materialLinks,
   seriesHeaderReport,
+  type MaterialLink,
   type PaperDocKey,
   type PaperEntry,
   type SubjectPapers,
 } from "@/lib/papers";
+import { getPaperTopic, splitTopics, topicOverridesFromRows } from "@/lib/topics";
+import { listPaperTopics } from "@/lib/topics.functions";
 import { isScienceCourse, sciencePaperGroups, scienceTiersFor } from "@/lib/science-tiers";
 import { lastViewedBase } from "@/lib/viewer-memory";
 import MISSING_RESOURCES_RAW from "@/data/missing-paper-resources.json";
@@ -80,6 +86,17 @@ export function PapersSection({
         : `${groupTiers.slice(0, -1).join(", ")} and ${groupTiers[groupTiers.length - 1]}`;
   const missingResource = MISSING_RESOURCES[board]?.[subject];
   const fetchPapers = useServerFn(getSubjectPapers);
+  const fetchTopics = useServerFn(listPaperTopics);
+  const topicsQuery = useQuery({
+    queryKey: ["paper-topics"],
+    queryFn: () => fetchTopics(),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
+  });
+  const topicOverrides = useMemo(
+    () => topicOverridesFromRows(topicsQuery.data?.rows ?? []),
+    [topicsQuery.data],
+  );
   const [data, setData] = useState<SubjectPapers | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [attempt, setAttempt] = useState(0);
@@ -208,7 +225,8 @@ export function PapersSection({
             </span>{" "}
             official {board} documents across{" "}
             <span className="font-mono-num font-medium text-foreground">{data.papers.length}</span>{" "}
-            series, opened directly in the split-pane PDF viewer.
+            series. PDFs open in the split-pane viewer; listening audio, transcripts, speaking packs
+            and teacher scripts open directly.
           </p>
           {board === "Edexcel" && (
             <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
@@ -236,29 +254,66 @@ export function PapersSection({
       <div className="mt-4 space-y-2.5">
         {series.map((row, index) => {
           const expanded = open.includes(row.id);
-          const paperRows = row.papers.filter((paper) => paper.qp || paper.ms);
+          const paperRows = row.papers.filter(
+            (paper) => paper.qp || paper.ms || materialLinks(paper).length > 0,
+          );
           // Every report is listed on its own row, including report-only rows
           // such as the Edexcel Maths Chief examiner report and the extra AQA
           // History option reports. The header keeps one quick report link.
-          const rows = row.papers.filter((paper) => paper.qp || paper.ms || paper.er);
+          const rows = row.papers.filter(
+            (paper) => paper.qp || paper.ms || paper.er || materialLinks(paper).length > 0,
+          );
           const report = seriesHeaderReport(row);
           const tierGroups = science ? sciencePaperGroups(subject, rows, groupTiers) : null;
           const renderPaper = (paper: PaperEntry) => {
             const base = baseOf(displaySubject, row.label, paper.label);
             const isLast = base === lastBase;
+            const topicText =
+              getPaperTopic({
+                qual: "GCSE",
+                board,
+                subject,
+                code: paper.code,
+                label: paper.label,
+                seriesId: row.id,
+                overrides: topicOverrides,
+              }) ??
+              paper.topic ??
+              null;
+            const topicList = topicText ? splitTopics(topicText) : [];
+            const extras = materialLinks(paper);
             return (
               <li
                 key={paper.code + "|" + paper.label}
                 className="flex flex-col gap-2 px-4 py-2.5 transition-colors hover:bg-[#f8fafc]/70 sm:flex-row sm:items-center sm:justify-between"
               >
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="text-sm font-medium text-foreground">{paper.label}</span>
-                  {isLast && (
-                    <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
-                      Last opened
+                <div className="min-w-0 flex-1">
+                  <span className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className="text-sm font-medium text-foreground">{paper.label}</span>
+                    {isLast && (
+                      <span className="rounded border border-teal-200 bg-teal-50 px-1.5 py-0.5 text-[10px] font-semibold text-teal-800">
+                        Last opened
+                      </span>
+                    )}
+                  </span>
+                  {topicList.length > 0 ? (
+                    <span className="mt-1.5 flex flex-wrap gap-1" title={topicList.join("; ")}>
+                      {topicList.slice(0, 3).map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded border border-[#e2e8f0] bg-[#f8fafc] px-1.5 py-0.5 text-[10px] font-medium text-[#475569]"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                      {topicList.length > 3 ? (
+                        <span className="px-1 py-0.5 text-[10px] text-[#64748b]">
+                          +{topicList.length - 3} more
+                        </span>
+                      ) : null}
                     </span>
-                  )}
-                </span>
+                  ) : null}
+                </div>
                 <span className="flex flex-wrap gap-1.5">
                   {ROW_DOCS.filter((doc) => Boolean(paper[doc.key])).map((doc) => (
                     <DocLink
@@ -271,6 +326,9 @@ export function PapersSection({
                       base={base}
                       backPath={backPath}
                     />
+                  ))}
+                  {extras.map((link) => (
+                    <MaterialDocLink key={link.key} link={link} base={base} />
                   ))}
                 </span>
               </li>
@@ -286,7 +344,7 @@ export function PapersSection({
                   type="button"
                   onClick={() => toggle(row.id)}
                   aria-expanded={expanded}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 py-1 text-left transition-colors hover:text-primary"
+                  className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 py-1 text-left transition-colors hover:text-primary sm:min-h-0"
                 >
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
@@ -451,6 +509,30 @@ function MissingPapersContent({
   );
 }
 
+/** Language materials always open directly and never enter the PDF viewer. */
+function MaterialDocLink({ link, base }: { link: MaterialLink; base: string }) {
+  const kind = materialLinkKind(link.url);
+  const isZip = kind === "zip";
+  const title = `${link.label} — ${base}`;
+  return (
+    <a
+      href={link.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
+      title={title}
+      aria-label={`${link.label} — ${base} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
+    >
+      {link.key === "audio" ? (
+        <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      ) : (
+        <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      )}
+      <span>{link.label}</span>
+    </a>
+  );
+}
+
 function DocLink({
   paper,
   docKey,
@@ -484,7 +566,7 @@ function DocLink({
 
   const kind = documentLinkKind(links.src);
   const zip = kind === "zip";
-  const className = `inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+  const className = `inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
     emphasis
       ? "border-primary/30 bg-accent text-primary hover:border-primary"
       : docKey === "ms"

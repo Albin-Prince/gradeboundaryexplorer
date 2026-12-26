@@ -1,0 +1,811 @@
+{
+  "note": "Documented gaps for A-Level language materials that the boards do not publish publicly. Materials are attached to the matching series and component row; official HTTPS links only.",
+  "linkNotes": [
+    "Edexcel A-Level Chinese Paper 1 publishes separate Mandarin and Cantonese recordings; the audio field links the Mandarin recording.",
+    "Edexcel Paper 3 speaking materials are linked in the speaking field as ZIP packs for 2023-2025; earlier candidate booklets remain linked under QP as published.",
+    "AQA publishes Paper 3 speaking candidate materials as PDF cards rather than ZIP packs; where a per-series candidate material PDF exists it is linked in the speaking field."
+  ],
+  "exceptions": [
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Bengali",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["November 2020 Paper 3"],
+      "note": "AQA's public assessment-resources page does not list a listening recording (MP3 or tracked ZIP) for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Bengali",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 15,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Bengali",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA publishes no speaking materials for this specification on its public assessment-resources page."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Biblical Hebrew",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA's public assessment-resources page for this specification lists no listening audio; the specification has no public listening recording."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Biblical Hebrew",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 12,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Biblical Hebrew",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA publishes no speaking materials for this specification on its public assessment-resources page."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Biblical Hebrew",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA's public assessment-resources page for this specification lists no listening transcript."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "French",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 16,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "German",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 16,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "German",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2025 Paper 3"],
+      "note": "AQA publishes Paper 3 speaking candidate materials as PDF cards for the June series where available (linked here). No candidate material is published for these rows, and AQA does not publish per-series speaking ZIP packs."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Modern Hebrew",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 15,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Modern Hebrew",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA publishes no speaking materials for this specification on its public assessment-resources page."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Panjabi",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["November 2020 Paper 3"],
+      "note": "AQA's public assessment-resources page does not list a listening recording (MP3 or tracked ZIP) for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Panjabi",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Panjabi",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA publishes no speaking materials for this specification on its public assessment-resources page."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Panjabi",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2023 Paper 3"],
+      "note": "AQA's public assessment-resources page does not list a listening transcript for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Polish",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Polish",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "AQA publishes no speaking materials for this specification on its public assessment-resources page."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Spanish",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 16,
+      "note": "AQA publishes teacher notes and guidance for some series, but no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "AQA",
+      "subject": "Spanish",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2025 Paper 3"],
+      "note": "AQA publishes Paper 3 speaking candidate materials as PDF cards for the June series where available (linked here). No candidate material is published for these rows, and AQA does not publish per-series speaking ZIP packs."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Arabic",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Arabic",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Arabic",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Chinese",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 19,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Chinese",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 2,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Chinese",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "French",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2019 Paper 1"],
+      "note": "Pearson does not list a public MP3 or recording ZIP for these Paper 1 rows in its public exam-materials index. Where a recording is published, this page links the official MP3 (or the official recording ZIP pack when no MP3 is published). For June 2019 Pearson publishes only WAV exemplar recordings, which are not linked in the MP3 audio field."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "French",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 22,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "French",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 3,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3", "June 2018 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "French",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "German",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2019 Paper 1"],
+      "note": "Pearson does not list a public MP3 or recording ZIP for these Paper 1 rows in its public exam-materials index. Where a recording is published, this page links the official MP3 (or the official recording ZIP pack when no MP3 is published). For June 2019 Pearson publishes only WAV exemplar recordings, which are not linked in the MP3 audio field."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "German",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 22,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "German",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 3,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3", "June 2018 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "German",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 7,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1",
+        "June 2018 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Greek",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 15,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Greek",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Greek",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 5,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Gujarati",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 12,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Gujarati",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Gujarati",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 4,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Italian",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2019 Paper 1"],
+      "note": "Pearson does not list a public MP3 or recording ZIP for these Paper 1 rows in its public exam-materials index. Where a recording is published, this page links the official MP3 (or the official recording ZIP pack when no MP3 is published). For June 2019 Pearson publishes only WAV exemplar recordings, which are not linked in the MP3 audio field."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Italian",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 19,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Italian",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 2,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Italian",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Japanese",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Japanese",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Japanese",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Persian",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Persian",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Persian",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Portuguese",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Portuguese",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Portuguese",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Russian",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2019 Paper 1"],
+      "note": "Pearson does not list a public MP3 or recording ZIP for these Paper 1 rows in its public exam-materials index. Where a recording is published, this page links the official MP3 (or the official recording ZIP pack when no MP3 is published). For June 2019 Pearson publishes only WAV exemplar recordings, which are not linked in the MP3 audio field."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Russian",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 19,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Russian",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 2,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Russian",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Spanish",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 1,
+      "missingSeries": ["June 2019 Paper 1"],
+      "note": "Pearson does not list a public MP3 or recording ZIP for these Paper 1 rows in its public exam-materials index. Where a recording is published, this page links the official MP3 (or the official recording ZIP pack when no MP3 is published). For June 2019 Pearson publishes only WAV exemplar recordings, which are not linked in the MP3 audio field."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Spanish",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 22,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Spanish",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 3,
+      "missingSeries": ["June 2022 Paper 3", "June 2019 Paper 3", "June 2018 Paper 3"],
+      "note": "Pearson publishes this Paper 3 speaking material as a ZIP pack for 2023-2025 (linked here). For earlier series the candidate booklet is published as a PDF question paper (linked under QP), and no separate speaking-materials ZIP is published."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Spanish",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 1",
+        "June 2024 Paper 1",
+        "June 2023 Paper 1",
+        "June 2022 Paper 1",
+        "November 2021 Paper 1",
+        "October 2020 Paper 1"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Turkish",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Turkish",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Turkish",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Urdu",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 18,
+      "note": "Pearson publishes no teacher scripts publicly for this specification."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Urdu",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "Pearson publishes no speaking materials for this specification in its public exam-materials index."
+    },
+    {
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "Urdu",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 6,
+      "missingSeries": [
+        "June 2025 Paper 3",
+        "June 2024 Paper 3",
+        "June 2023 Paper 3",
+        "June 2022 Paper 3",
+        "November 2021 Paper 3",
+        "October 2020 Paper 3"
+      ],
+      "note": "Pearson publishes listening transcripts for only part of this specification's public series; no transcript is listed in its public exam-materials index for these rows."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Classical Greek",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Classical Greek",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Classical Greek",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Classical Greek",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Latin",
+      "material": "audio",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Latin",
+      "material": "script",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Latin",
+      "material": "speaking",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    },
+    {
+      "level": "AL",
+      "board": "OCR",
+      "subject": "Latin",
+      "material": "transcript",
+      "reason": "not published by the board",
+      "missingRows": 0,
+      "note": "OCR's classical language specifications have no listening or speaking assessment; OCR publishes no listening audio, transcripts, speaking materials or teacher scripts for this subject."
+    }
+  ]
+}

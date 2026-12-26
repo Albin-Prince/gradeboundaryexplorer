@@ -4,8 +4,11 @@ import PAPERS from "@/data/papers.json";
 import {
   documentLinkKind,
   docViewerLinks,
+  isAudioDocument,
   isViewablePdf,
   isZipDocument,
+  materialLinkKind,
+  materialLinks,
   seriesHeaderReport,
   type PaperEntry,
   type PaperSeries,
@@ -102,16 +105,58 @@ describe("series-header examiner report", () => {
 });
 
 describe("document link policy", () => {
-  it("opens public MFL speaking-material ZIPs directly instead of the PDF viewer", () => {
+  it("keeps MFL speaking materials separate from QP and opens them directly", () => {
     const series = seriesOf("Edexcel", "Spanish (1SP0)", "2025-jun");
     const paper = paperOf(series, "Paper 2F");
-    expect(paper.qp).toMatch(/\.zip$/i);
-    expect(isZipDocument(paper.qp!)).toBe(true);
-    expect(isViewablePdf(paper.qp!)).toBe(false);
-    expect(documentLinkKind(paper.qp!)).toBe("zip");
+    expect(paper.qp).toBeNull();
+    expect(paper.speaking).toMatch(/\.zip$/i);
+    expect(isZipDocument(paper.speaking!)).toBe(true);
+    expect(isViewablePdf(paper.speaking!)).toBe(false);
+    expect(materialLinkKind(paper.speaking!)).toBe("zip");
+    expect(materialLinks(paper)).toContainEqual({
+      key: "speaking",
+      label: "Speaking materials (ZIP)",
+      url: paper.speaking,
+    });
     expect(paper.er).toMatch(/\.pdf$/i);
     expect(documentLinkKind(paper.er!)).toBe("viewer");
     expect(isViewablePdf(paper.er!)).toBe(true);
+  });
+
+  it("labels and opens language audio and transcripts as direct material links", () => {
+    const series = seriesOf("AQA", "Italian", "2025-jun");
+    const paper = paperOf(series, "LF");
+    expect(paper.audio).toMatch(/\.mp3$/i);
+    expect(isAudioDocument(paper.audio!)).toBe(true);
+    expect(isViewablePdf(paper.audio!)).toBe(false);
+    expect(documentLinkKind(paper.audio!)).toBe("audio");
+    expect(materialLinkKind(paper.audio!)).toBe("audio");
+    const links = materialLinks(paper);
+    expect(links.find((link) => link.key === "audio")).toEqual({
+      key: "audio",
+      label: "Listening audio (MP3)",
+      url: paper.audio,
+    });
+    const higher = paperOf(series, "LH");
+    const transcript = materialLinks(higher).find((link) => link.key === "transcript");
+    expect(transcript?.label).toBe("Transcript");
+    expect(materialLinkKind(transcript!.url)).toBe("direct");
+    // PDF transcripts stay out of the viewer URL policy: only QP/MS/ER can be
+    // passed to docViewerLinks, and material links always render as direct anchors.
+    expect("transcript" in (docViewerLinks(higher, "qp") ?? {})).toBe(false);
+  });
+
+  it("attaches Edexcel listening packs as audio on the matching component row", () => {
+    const series = seriesOf("Edexcel", "French (1FR0)", "2025-jun");
+    const paper = paperOf(series, "Paper 1F");
+    expect(paper.audio).toMatch(/\.zip$/i);
+    expect(isZipDocument(paper.audio!)).toBe(true);
+    expect(materialLinkKind(paper.audio!)).toBe("zip");
+    expect(materialLinks(paper)).toContainEqual({
+      key: "audio",
+      label: "Listening audio (ZIP)",
+      url: paper.audio,
+    });
   });
 
   it("keeps only https PDFs on board hosts in the viewer", () => {
@@ -128,5 +173,7 @@ describe("document link policy", () => {
     expect(isZipDocument("https://example.test/file.zip")).toBe(false);
     expect(isViewablePdf("https://example.test/file.pdf")).toBe(false);
     expect(documentLinkKind("https://example.test/file.zip")).toBe("direct");
+    expect(isAudioDocument("https://example.test/file.mp3")).toBe(false);
+    expect(isAudioDocument("http://qualifications.pearson.com/file.mp3")).toBe(false);
   });
 });

@@ -4,6 +4,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { attachAqaLanguageMaterials } from "./apply-gcse-language-materials.mjs";
+
 const RAW = path.join(process.cwd(), "scripts", ".cache", "aqa-papers-raw.json");
 const OUT = path.join(process.cwd(), "scripts", ".cache", "aqa-papers.json");
 
@@ -258,9 +260,19 @@ for (const [spec, entry] of Object.entries(raw)) {
   };
 }
 
+// Attach AQA's public listening MP3s and transcripts to the language rows so a
+// rebuild from the raw scrape keeps them (the PDF-only scraper omits them).
+const languageMaterials = attachAqaLanguageMaterials(out);
 fs.writeFileSync(OUT, JSON.stringify(out));
 const subjects = Object.keys(out.AQA).length;
 console.log("subjects:", subjects, "documents:", docCount);
+console.log(
+  "language materials:",
+  "audio",
+  languageMaterials.audio,
+  "transcript",
+  languageMaterials.transcript,
+);
 console.log("bytes:", fs.statSync(OUT).size);
 console.log(
   "missing subjects:",

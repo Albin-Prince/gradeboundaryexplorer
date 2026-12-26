@@ -10,6 +10,12 @@ export type ALevelPaper = {
   qp: string | null;
   ms: string | null;
   er: string | null;
+  audio?: string | null;
+  transcript?: string | null;
+  speaking?: string | null;
+  script?: string | null;
+  topic?: string | null;
+  questionTopics?: Record<string, string> | null;
 };
 
 export type ALevelSeries = {

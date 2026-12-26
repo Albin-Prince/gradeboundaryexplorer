@@ -59,6 +59,10 @@ const missingSet = new Map(
 );
 
 const papersAl = { AQA: {}, Edexcel: {}, OCR: {} };
+const MATERIAL_FIELDS = ["audio", "transcript", "speaking", "script"];
+const materialCounts = { GCSE: {}, AL: {} };
+const materialSubjectRows = [];
+let corePresent = 0;
 for (const board of Object.keys(alIndex)) {
   for (const item of alIndex[board].subjects) {
     const page = readJson(`public/data/a-level/${board.toLowerCase()}/${item.slug}.json`);
@@ -73,6 +77,39 @@ for (const board of Object.keys(alIndex)) {
   }
 }
 
+function collectMaterials(level, data) {
+  for (const board of ["AQA", "Edexcel", "OCR"]) {
+    const totals = { audio: 0, transcript: 0, speaking: 0, script: 0, rows: 0 };
+    for (const [subject, entry] of Object.entries(data[board] ?? {})) {
+      let subjectRows = 0;
+      for (const series of entry?.papers ?? []) {
+        for (const row of series.papers ?? []) {
+          corePresent +=
+            Number(Boolean(row.qp)) + Number(Boolean(row.ms)) + Number(Boolean(row.er));
+          let hit = false;
+          for (const field of MATERIAL_FIELDS) {
+            if (row[field]) {
+              totals[field] += 1;
+              hit = true;
+            }
+          }
+          if (hit) subjectRows += 1;
+        }
+      }
+      if (subjectRows > 0) {
+        totals.rows += subjectRows;
+        materialSubjectRows.push({ level, board, subject, rows: subjectRows });
+      }
+    }
+    materialCounts[level][board] = totals;
+  }
+}
+collectMaterials("GCSE", papersGcse);
+collectMaterials("AL", papersAl);
+const materialExceptions = [
+  ...readJson("src/data/materials-exceptions-gcse.json"),
+  ...(readJson("src/data/materials-exceptions-alevel.json").exceptions ?? []),
+];
 const ALIAS = {
   "AL|AQA|D&T: Fashion and Textiles": "Design and Technology",
   "AL|AQA|D&T: Product Design": "Design and Technology",
@@ -214,10 +251,48 @@ const esc = (v) =>
     .replace(/\n+/g, " ");
 const table = (headers, rows) =>
   [
-    "| " + headers.join(" | ") + " |",
-    "| " + headers.map((_, i) => (i === 0 ? "---" : "---")).join(" | ") + " |",
-    ...rows.map((r) => "| " + r.map((c) => esc(c)).join(" | ") + " |"),
+    "|" + headers.join(" | ") + "|",
+    "|" + headers.map((_, i) => (i === 0 ? "---" : "---")).join(" | ") + "|",
+    ...rows.map((r) => "|" + r.map((c) => esc(c)).join(" | ") + "|"),
   ].join("\n");
+
+const materialTable = table(
+  [
+    "Level",
+    "Board",
+    "Rows with materials",
+    "Audio",
+    "Transcripts",
+    "Speaking packs",
+    "Teacher scripts",
+  ],
+  ["GCSE", "AL"].flatMap((level) =>
+    ["AQA", "Edexcel", "OCR"].map((board) => {
+      const c = materialCounts[level][board];
+      return [
+        level === "AL" ? "A-Level" : "GCSE",
+        board,
+        fmt(c.rows),
+        fmt(c.audio),
+        fmt(c.transcript),
+        fmt(c.speaking),
+        fmt(c.script),
+      ];
+    }),
+  ),
+);
+const materialExceptionTable = table(
+  ["Level", "Board", "Subject", "Material", "Reason", "Count", "Note"],
+  materialExceptions.map((item) => [
+    item.level === "AL" ? "A-Level" : "GCSE",
+    item.board,
+    item.subject,
+    item.material,
+    item.reason,
+    item.count ?? item.missingRows ?? "—",
+    item.note,
+  ]),
+);
 
 /* ---------- board summary ---------- */
 const summaryRows = [];
@@ -753,7 +828,7 @@ Generated on 26 December 2026 from \`src/data/gcse.json\`, \`src/data/a-level.js
 ## Definitions
 
 - **Boundary sheets**: one published boundary ladder for a subject, tier/option route and series in the generated JSON. **Boundary grades** counts every non-empty threshold in those ladders.
-- **Papers**: paper/component rows on the public paper page, excluding rows recorded as non-paper rows (for example report-only rows). **QP**, **MS** and **ER** count rows with a question paper, mark scheme and examiner report link. Nine ER links on report-only rows are excluded here; the audit's present-document count includes them (${fmt(18623)} present documents in total). Of those, 156 Edexcel speaking-material links are ZIP archives (138 GCSE, 18 A-Level) recorded as QP; they open as direct ZIP downloads, not in the PDF viewer. The other 5 added A-Level speaking documents are PDFs.
+- **Papers**: paper/component rows on the public paper page, excluding rows recorded as non-paper rows (for example report-only rows). **QP**, **MS** and **ER** count rows with a question paper, mark scheme and examiner report link. Nine ER links on report-only rows are excluded here; the audit's present-document count includes them (${fmt(corePresent)} present core documents in total). Official language materials (audio, transcripts, speaking packs and teacher scripts) are stored in separate fields and counted in the [Language materials](#language-materials) section below. They open directly and never use the PDF viewer.
 - **Boundary series** is the years present in the boundary dataset. **Paper series** counts series rows on the paper page (June, November or January). Not every boundary subject has a public paper page: ${fmt(totals.missing.GCSE + totals.missing.AL)} boundary subjects are recorded as missing subjects because the board does not publish their papers publicly (${fmt(totals.missing.GCSE)} GCSE, ${fmt(totals.missing.AL)} A-Level).
 - **Core components**: for each subject tier, the exam components present in the three most recent June series with boundaries must also appear in older June series. Non-paper rows and non-exam components (NEA, speaking, endorsement, practical) are excluded. A missing component fails \`data:verify\` unless a narrow component rule explains it.
 - Remaining gaps are recorded as exceptions: board non-publication (\`not published by the board\`), outside the bundled boundary scope, a non-paper row, a component code change, or an option not offered in that series. None are failed downloads.
@@ -767,7 +842,7 @@ Current GCSE and A-Level subject/specification lists on AQA, Pearson Edexcel and
 - **OCR GCSE Religious Studies (Short Course) J125** had no boundary subject row. Added June 2018, 2019 and 2022–2026 paired with J625's separate rows (max 126; 7 boundary sheets, 63 grades); fixed the paper importer mapping so J125 papers sit under \`Religious Studies (Short Course)\` instead of sharing the J625 subject name.
 - **OCR GCSE Computer Science J276** was listed as a missing subject even though OCR still publishes legacy papers. Added 18 official documents across June 2018, June 2019, November 2020 and November 2021; removed J276 from the missing-subject list and added the subject to the catalogue and paper pages.
 - **AQA GCSE 2018 boundaries**: replaced the stale 2018 source URL with the current official \`AQA-GCSE-RF-GDE-BDY-JUN-2018.PDF\`.
-- **Edexcel GCSE and A-Level Modern Foreign Languages speaking materials**: Pearson publishes speaking-material ZIPs/booklets as public files under exam materials. These were not imported before. Extended the Pearson scraper/importer and A-Level builder; added **${fmt(138)} GCSE** and **${fmt(23)} A-Level** question-paper documents (161 in total). Public speaking ZIPs (156 links: 138 GCSE, 18 A-Level) are recorded as \`qp\` and open as direct ZIP downloads, not in the PDF viewer; the other 5 added A-Level speaking documents are PDFs. Speaking mark schemes remain non-public and are documented.
+- **Edexcel GCSE and A-Level Modern Foreign Languages speaking materials**: Pearson publishes speaking-material ZIPs/booklets as public files under exam materials. Extended the Pearson scraper/importer and A-Level builder; added **${fmt(138)} GCSE** and **${fmt(23)} A-Level** speaking-material documents. The public speaking ZIPs (156 links: 138 GCSE, 18 A-Level) are stored in the separate \`speaking\` field and open as direct ZIP downloads, not in the PDF viewer; the other 5 added A-Level speaking documents are PDFs. Speaking mark schemes remain non-public and are documented.
 - **New specifications with no published boundaries or papers yet** are documented, not invented: AQA A-Level Business (7138) and OCR A-Level Business (H436), Psychology (H569) and Sociology (H583). All three boards' current specifications that have published boundaries and papers are represented. AQA GCSE French 8652, German 8662 and Spanish 8692 and Edexcel GCSE French 1FR1, German 1GN1 and Spanish 1SP1 have public 2026 boundaries but their 2026 written papers are not public yet; OCR GCSE Art & Design is NEA only.
 
 All ${fmt(totals.missing.GCSE + totals.missing.AL)} remaining missing-subject entries were rechecked against the boards' sites and the reasons are still true (see the table at the end of this report). OCR Computer Science J276 was removed from that list in this pass.
@@ -834,6 +909,23 @@ The component audit compares exam components, per tier, with the three most rece
 
 ${componentTable}
 
+## Language materials
+
+Official AQA, Edexcel and OCR language materials are linked on the matching series and component row as separate labelled links: **Listening audio (MP3)** for direct MP3 recordings, **Listening audio (ZIP)** for ZIP packs of MP3 recordings, **Transcript**, **Speaking materials (ZIP)**, **Speaking materials** (where the board publishes a PDF) and **Teacher script**. Speaking materials are no longer stored as question papers: the Edexcel GCSE speaking packs (138 rows) and the A-Level Paper 3 speaking packs (28 rows, including 18 moved from QP) now sit in the speaking field. AQA listening MP3s/transcripts and speaking cards are linked from AQA's public assessment pages. The current AQA GCSE French 8652, German 8662 and Spanish 8692 specifications (first examined June 2026) carry their official Paper 1 Listening sample-set MP3s, transcripts, question papers and mark schemes on a Sample set 1 series row. Materials open directly and are never sent to the PDF viewer.
+
+${materialTable}
+
+### Language material exceptions
+
+Every material the board does not publish is recorded with a reason in \`src/data/materials-exceptions-gcse.json\` and \`src/data/materials-exceptions-alevel.json\`, and \`npm run data:verify\` validates every material URL and exception entry. Totals: **${fmt(materialExceptions.length)} documented material exceptions**. AQA GCSE French 8652, German 8662 and Spanish 8692 publish sample-set listening materials only; June 2026 written papers are not public yet, so their Paper 1 Listening sample-set MP3s and transcripts are linked on a Sample set 1 series row and the missing June 2026 papers remain documented. Legacy 8658, 8668 and 8698 were removed from AQA's public site. OCR Classical Greek and Latin have no listening or speaking materials. Pearson does not publish public transcripts or teacher scripts for most Edexcel language specifications; teacher-facing content is inside the speaking material packs where published.
+
+<details>
+<summary>All ${fmt(materialExceptions.length)} language material exceptions</summary>
+
+${materialExceptionTable}
+
+</details>
+
 ## Per-subject coverage tables
 ${subjectTables()}
 
@@ -857,8 +949,7 @@ ${coverageTable}
 
 ## Previous passes
 
-The first pass added the Edexcel GCSE English Language 2.0 (\`1EN2\`) June 2022 boundary row, recovered hundreds of official AQA/Edexcel/OCR paper links through parser and importer fixes, corrected OCR A-Level mislabelled January 2024 papers, removed OCR supplementary non-paper rows, and created the exception registry. The exact first-pass recovered-URL list is preserved in git history. The second pass (this report) added J125 and J276, recovered Edexcel MFL speaking materials, added paired-grade tables, and rechecked the exception sample, 25 boundary rows and every built subject page. A follow-up check fixed ZIP link handling, corrected report subject matching and series counts, tightened paired-grade validation, and removed one unused rule.
-`;
+The first pass added the Edexcel GCSE English Language 2.0 (\`1EN2\`) June 2022 boundary row, recovered hundreds of official AQA/Edexcel/OCR paper links through parser and importer fixes, corrected OCR A-Level mislabelled January 2024 papers, removed OCR supplementary non-paper rows, and created the exception registry. The exact first-pass recovered-URL list is preserved in git history. The second pass (this report) added J125 and J276, recovered Edexcel MFL speaking materials, added paired-grade tables, and rechecked the exception sample, 25 boundary rows and every built subject page. A follow-up check fixed ZIP link handling, corrected report subject matching and series counts, tightened paired-grade validation, and removed one unused rule. The current pass added separate language material fields and links for GCSE and A-Level languages, the language material exception registry, validation of material URLs in \`data:verify\`, topic seeds, and the five new study features.`;
 
 fs.writeFileSync("docs/coverage-report.md", report);
 console.log("wrote docs/coverage-report.md", report.length, "chars");

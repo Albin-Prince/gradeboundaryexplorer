@@ -1277,6 +1277,101 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
     `exceptions: ${declaredMissing.size} missing subjects, ${declaredPaperOnly.size} paper-only subjects, ` +
       `${paperRules.length} paper rules, ${coverageRules.length} coverage rules, ${componentRules.length} component rules`,
   );
+  // Language materials (audio, transcript, speaking packs, teacher scripts) are
+  // separate link fields on language paper rows. Validate every URL is official
+  // board HTTPS and open directly, and require the material exception files.
+  const MATERIAL_FIELDS = ["audio", "transcript", "speaking", "script"];
+  const MATERIAL_LEVEL_HOSTS = [
+    /(^|\.)aqa\.org\.uk$/i,
+    /(^|\.)ocr\.org\.uk$/i,
+    /(^|\.)pearson\.com$/i,
+  ];
+  const officialMaterialUrl = (url) => {
+    if (typeof url !== "string" || !url || url.length > 1000) return false;
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== "https:" || parsed.username || parsed.password) return false;
+      if (/\/secure\//i.test(parsed.pathname)) return false;
+      if (!/\.(mp3|m4a|pdf|zip)$/i.test(parsed.pathname)) return false;
+      const host = parsed.hostname.toLowerCase();
+      if (host === "cdn.sanity.io") return parsed.pathname.startsWith("/files/p28bar15/");
+      return MATERIAL_LEVEL_HOSTS.some((pattern) => pattern.test(host));
+    } catch {
+      return false;
+    }
+  };
+  const materialCounts = {
+    audio: 0,
+    transcript: 0,
+    speaking: 0,
+    script: 0,
+  };
+  const checkMaterials = (level, board, subject, papers) => {
+    for (const series of papers ?? []) {
+      for (const row of series.papers ?? []) {
+        for (const field of MATERIAL_FIELDS) {
+          const value = row[field];
+          if (!value) continue;
+          if (!officialMaterialUrl(value)) {
+            errors.push(
+              `materials: ${level} ${board} ${subject} ${series.label ?? ""} ${row.code ?? ""} has an invalid ${field} link`,
+            );
+            continue;
+          }
+          materialCounts[field] += 1;
+        }
+      }
+    }
+  };
+  for (const [board, subjects] of Object.entries(paperData.GCSE)) {
+    for (const [subject, entry] of Object.entries(subjects)) {
+      checkMaterials("GCSE", board, subject, entry.papers);
+    }
+  }
+  for (const [board, subjects] of Object.entries(paperData.AL)) {
+    for (const [subject, entry] of Object.entries(subjects)) {
+      checkMaterials("AL", board, subject, entry.papers);
+    }
+  }
+  let documentedMaterials = 0;
+  for (const rel of [
+    "src/data/materials-exceptions-gcse.json",
+    "src/data/materials-exceptions-alevel.json",
+  ]) {
+    const file = path.join(ROOT, rel);
+    if (!fs.existsSync(file)) {
+      errors.push(`materials: missing ${rel}`);
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+      const list = Array.isArray(parsed) ? parsed : parsed.exceptions;
+      if (!Array.isArray(list)) {
+        errors.push(`materials: ${rel} must list exceptions`);
+        continue;
+      }
+      for (const item of list) {
+        documentedMaterials += 1;
+        if (!item.reason || !item.note) {
+          errors.push(`materials: ${rel} entry without reason or note`);
+        }
+        if (
+          item.reason !== "not published by the board" &&
+          item.reason !== "outside bundled paper series scope"
+        ) {
+          errors.push(`materials: ${rel} has bad reason: ${item.reason ?? ""}`);
+        }
+      }
+    } catch {
+      errors.push(`materials: ${rel} is not valid JSON`);
+    }
+  }
+  console.log(
+    `language materials: ${materialCounts.audio} audio, ${materialCounts.transcript} transcripts, ` +
+      `${materialCounts.speaking} speaking packs, ${materialCounts.script} teacher scripts; ` +
+      `${documentedMaterials} documented exceptions`,
+  );
+
   if (WRITE_GAPS) writeGapsCsv(gapRows, declaredMissing, declaredPaperOnly);
 }
 
