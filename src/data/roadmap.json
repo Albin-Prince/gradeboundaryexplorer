@@ -3,21 +3,36 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "tag": "notes",
+      "title": "Notes and roadmap quality pass",
+      "description": "Added key terms, worked examples, exam tips and common mistakes to the existing AQA Forces and Waves notes, and completed a worked example for the radioactivity note. Added order and path fields to every Physics manifest, fixed a stray formula line, and linked the remaining meaningful commits in this roadmap."
+    },
+    {
+      "date": "2026-12-26",
       "tag": "feature",
       "title": "Public roadmap page added",
-      "description": "Added /roadmap/, a static page that lists every change from the first commit, newest first, with filters by type, its own title, description, canonical URL and sitemap entry, and a link in the footer."
+      "description": "Added /roadmap/, a static page that lists every change from the first commit, newest first, with filters by type, its own title, description, canonical URL and sitemap entry, and a link in the footer.",
+      "commits": [
+        "6b83fd8"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "notes",
       "title": "GCSE Physics notes completed for AQA, Edexcel and OCR",
-      "description": "Filled gbe-notes for Combined Science and Separate Physics: 27 AQA notes, 15 Edexcel notes and 8 OCR Gateway A notes. Existing AQA Forces and Waves notes were extended, not rewritten; new notes include KaTeX equations, worked examples, exam tips, common mistakes and original diagrams."
+      "description": "Filled gbe-notes for Combined Science and Separate Physics: 27 AQA notes, 15 Edexcel notes and 8 OCR Gateway A notes. Existing AQA Forces and Waves notes were extended, not rewritten, with tier notes, key terms, worked examples, exam tips, common mistakes and KaTeX equations; new notes include worked examples, exam tips, common mistakes and original diagrams.",
+      "commits": [
+        "6b83fd8"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "deploy",
       "title": "All-board Physics notes and roadmap deployed",
-      "description": "Deployed the new notes, Edexcel and OCR Physics course pages, static note pages and roadmap to Cloudflare Pages, then checked the note pages, loading, error and retry, table of contents and 390 px phone layout live."
+      "description": "Deployed the new notes, Edexcel and OCR Physics course pages, static note pages and roadmap to Cloudflare Pages, then checked the note pages, loading, error and retry, table of contents and 390 px phone layout live.",
+      "commits": [
+        "6b83fd8"
+      ]
     },
     {
       "date": "2026-12-26",
@@ -42,7 +57,10 @@
       "tag": "notes",
       "title": "Revision notes moved out of Supabase to gbe-notes",
       "description": "Moved the 14 existing AQA GCSE Physics notes into the public MIT-licensed Albin-Prince/gbe-notes repo as Markdown with a subject manifest. The site reads jsDelivr first, falls back to raw GitHub, caches in the Nitro worker, and shows loading, error and retry states.",
-      "commits": ["7ffe106", "88e3461"]
+      "commits": [
+        "7ffe106",
+        "88e3461"
+      ]
     },
     {
       "date": "2026-12-26",
@@ -55,70 +73,95 @@
       "tag": "deploy",
       "title": "Five feature releases deployed as 29007ea8",
       "description": "Deployed audio and language materials, the mock tracker, topic tags and weak topics, the study planner and exam countdown, and phone-first speed fixes with onboarding.",
-      "commits": ["9e9fdfc", "28c26b9", "79c02f9", "1e7669f", "bde2c5c"]
+      "commits": [
+        "9e9fdfc",
+        "28c26b9",
+        "79c02f9",
+        "1e7669f",
+        "bde2c5c"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "feature",
       "title": "Audio, transcripts and speaking packs for languages",
       "description": "Added direct links to 328 official listening audio files, 128 transcripts and 166 speaking packs for modern language qualifications.",
-      "commits": ["9e9fdfc"]
+      "commits": [
+        "9e9fdfc"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "feature",
       "title": "Mock tracker with chart and guest sync",
       "description": "Students can log mocks, papers and tests per subject, see percentages and a grade chart, and keep tracking as a guest before signing in to sync to their account.",
-      "commits": ["28c26b9"]
+      "commits": [
+        "28c26b9"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "feature",
       "title": "Topic tags and weak-topic ranking",
       "description": "Added seeded paper topic tags, an admin topic editor and weak-topic ranking from the paper topics table, so students can see which topics to revise first.",
-      "commits": ["79c02f9"]
+      "commits": [
+        "79c02f9"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "feature",
       "title": "Study planner and exam countdown",
       "description": "Added a week-by-week revision planner built from exam dates, weekly study hours, mock results and weak topics, working without an account and syncing when signed in.",
-      "commits": ["1e7669f"]
+      "commits": [
+        "1e7669f"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Phone-first speed fixes and first-visit onboarding",
       "description": "Cut worker and Supabase calls for public pages, added edge caching for paper PDFs, a static 404 page and a short first-visit onboarding flow on phones.",
-      "commits": ["bde2c5c"]
+      "commits": [
+        "bde2c5c"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Double Higher removed from separate science pages",
       "description": "Separate GCSE Biology, Chemistry and Physics pages now show only Foundation and Higher. Combined Science keeps its double-award tiers and paired-grade tables.",
-      "commits": ["05e8eb6"]
+      "commits": [
+        "05e8eb6"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "data",
       "title": "Second audit: paired Combined Science grades and ZIP fixes",
       "description": "Added paired Combined Science grades (9-9 to 1-1), fixed ZIP paper links and tightened the coverage report checks.",
-      "commits": ["73ae8a1", "872c5e1"]
+      "commits": [
+        "73ae8a1",
+        "872c5e1"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "data",
       "title": "Coverage audit fills grade boundary and paper gaps",
       "description": "Audited the grade boundary and past-paper library, filled missing coverage and added the data needed for the coverage report.",
-      "commits": ["b3da0d0"]
+      "commits": [
+        "b3da0d0"
+      ]
     },
     {
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Performance: edge-cached PDFs and lower worker usage",
       "description": "Cached paper PDFs at the Cloudflare edge and reduced worker and Supabase requests so the free limits last longer.",
-      "commits": ["2acc6d9"]
+      "commits": [
+        "2acc6d9"
+      ]
     },
     {
       "date": "2026-12-25",
@@ -131,20 +174,26 @@
       "tag": "feature",
       "title": "Science tiers across the library and tools",
       "description": "Rolled out Foundation, Double Higher and Triple tiers across the revision library, admin, science subject pages, grade boundary explorer, predictor and mock tracker.",
-      "commits": ["cdf1b6f"]
+      "commits": [
+        "cdf1b6f"
+      ]
     },
     {
       "date": "2026-12-23",
       "tag": "fix",
       "title": "Examiner report pairing fixed",
       "description": "Made every GCSE examiner report clickable, opened series-header reports with their own paper, added Combined Science papers and a regression test for the pairing.",
-      "commits": ["ecb5b83", "fd90d0c", "753dd0d"]
+      "commits": [
+        "ecb5b83",
+        "fd90d0c",
+        "753dd0d"
+      ]
     },
     {
       "date": "2026-12-22",
       "tag": "data",
       "title": "Past-paper library rebuilt with refresh-papers.mjs",
-      "description": "Added one command to fetch, import and validate every GCSE and A-Level paper link. The rebuilt library has 122 GCSE subjects, 8,800 documents and 109 A-Level pages, with 17,221 links checked. Review defects in the paper link coverage and refresh script were fixed at the same time."
+      "description": "Added one command to fetch, import and validate every GCSE and A-Level paper link, and fixed review defects in the paper link coverage and refresh script. The rebuilt library covers 122 GCSE subjects, 8,800 documents and 109 A-Level pages, with 17,221 links checked."
     },
     {
       "date": "2026-12-21",
@@ -157,14 +206,20 @@
       "tag": "fix",
       "title": "Tracker reliability follow-ups and CSV import review",
       "description": "Added visible failure states for every tracker change, undo delete, validation, exam year and target grade, trends, CSV export and import, and revision links. Reviewed the CSV import with parser tests.",
-      "commits": ["ff1ae71", "eff891d", "33ef672"]
+      "commits": [
+        "ff1ae71",
+        "eff891d",
+        "33ef672"
+      ]
     },
     {
       "date": "2026-11-28",
       "tag": "fix",
       "title": "Auth flow, tracker editing and production setup fixed",
       "description": "Fixed the sign-in flow, editing saved mock records and the production environment setup.",
-      "commits": ["13a3ad9"]
+      "commits": [
+        "13a3ad9"
+      ]
     },
     {
       "date": "2026-11-28",
@@ -177,322 +232,671 @@
       "tag": "feature",
       "title": "PDF reader remembers the exact page",
       "description": "Streamed PDFs through a safe proxy with byte ranges, added page and scroll memory per document, page controls, zoom and fit-to-width.",
-      "commits": ["e2f156b"]
+      "commits": [
+        "e2f156b"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "data",
       "title": "Edexcel GCSE past papers added",
       "description": "Added official Pearson Edexcel GCSE past papers, mark schemes and examiner reports for every public subject.",
-      "commits": ["b762f64"]
+      "commits": [
+        "b762f64"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "feature",
       "title": "Per-subject mock and test trackers",
       "description": "Added per-subject mock and test tracking with subject and grade selectors, charts and a simple form for adding results.",
-      "commits": ["7961df1", "77891a2", "10c8a60"]
+      "commits": [
+        "7961df1",
+        "77891a2",
+        "10c8a60"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "fix",
       "title": "Tracker made reliable for returning students",
       "description": "Kept form selections stable, showed all tracked results, fixed editing and added a retryable error state instead of an empty chart.",
-      "commits": ["66240e0", "dce12f4", "1471b0d", "3aafd25"]
+      "commits": [
+        "66240e0",
+        "dce12f4",
+        "1471b0d",
+        "3aafd25"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "data",
       "title": "Official resources for new language specifications",
       "description": "Added official links for the new French, German and Spanish specifications.",
-      "commits": ["f99c4f7"]
+      "commits": [
+        "f99c4f7"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "fix",
       "title": "Homepage cleanup, source links, bundle split and crawler access",
       "description": "Finished boundary source links, cleaned up the homepage, split the client bundle, and let search engines crawl past-paper pages.",
-      "commits": ["bb4ff78", "06695a4", "7290af2"]
+      "commits": [
+        "bb4ff78",
+        "06695a4",
+        "7290af2"
+      ]
     },
     {
       "date": "2026-11-27",
       "tag": "fix",
       "title": "Mock chart improvements and sign-in cleanup",
       "description": "Improved mock charts, logging and subject names, and removed the Apple and Microsoft sign-in options.",
-      "commits": ["0be842b", "5a2f2ba"]
+      "commits": [
+        "0be842b",
+        "5a2f2ba"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "data",
       "title": "Official AQA and OCR GCSE past papers imported",
       "description": "Harvested official AQA and OCR question papers, mark schemes and examiner reports (4,877 documents) and served each subject's list from the worker.",
-      "commits": ["005b4b5", "235ffb9", "625516b"]
+      "commits": [
+        "005b4b5",
+        "235ffb9",
+        "625516b"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "feature",
       "title": "Paper viewer with mark scheme and examiner report tabs",
       "description": "Put question paper, mark scheme and examiner report together in one viewer with a linkable split view and per-paper view memory.",
-      "commits": ["29f3d56", "6da9a3b"]
+      "commits": [
+        "29f3d56",
+        "6da9a3b"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "feature",
       "title": "A-Level past papers for every subject",
       "description": "Added A-Level library pages for AQA, Edexcel and OCR: 118 subject pages and 7,675 official documents.",
-      "commits": ["5d1d80f", "6ab8843"]
+      "commits": [
+        "5d1d80f",
+        "6ab8843"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "feature",
       "title": "Qualification hubs and board-first GCSE courses",
       "description": "Replaced the dead GCSE link with qualification hubs, added board-first GCSE subject pages and simplified the main navigation.",
-      "commits": ["1d0541c", "cd7f0cc"]
+      "commits": [
+        "1d0541c",
+        "cd7f0cc"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "feature",
       "title": "Site redesign and one light theme",
       "description": "Rebuilt the header, footer and cards around one light study theme, made predictor bars comparable across series, and renamed tools around the student's task.",
-      "commits": ["6f99de3", "269c803", "356f255", "b24198e", "f9afa05"]
+      "commits": [
+        "6f99de3",
+        "269c803",
+        "356f255",
+        "b24198e",
+        "f9afa05"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "fix",
       "title": "Owner access, Google sign-in and server functions repaired",
       "description": "Repaired owner admin access from app_owners, let Google accounts and expired sessions into admin, attached the Supabase token to server functions again, and fixed the client boot crash.",
-      "commits": ["b0ae8af", "26fcae8", "ed4d34f", "a4d1dbc"]
+      "commits": [
+        "b0ae8af",
+        "26fcae8",
+        "ed4d34f",
+        "a4d1dbc"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "fix",
       "title": "Typing freeze fixed and predictor chart simplified",
       "description": "Stopped the app root nesting a second HTML document, which froze inputs; replaced the heavy recharts chart with plain bars.",
-      "commits": ["75e02e4"]
+      "commits": [
+        "75e02e4"
+      ]
     },
     {
       "date": "2026-11-26",
       "tag": "feature",
       "title": "Board index pages and CSV shape guard",
       "description": "Added /gcse and /gcse/<board> static index pages and made data:verify reject malformed CSV rows.",
-      "commits": ["9c461db"]
+      "commits": [
+        "9c461db"
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "tag": "fix",
+      "title": "Grade calculator compares against each series' own total",
+      "description": "Changed the predictor so each mark is compared with the total for that exam series, not a single fixed total.",
+      "commits": [
+        "a18a3cb"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "fix",
       "title": "Supabase connectivity restored",
       "description": "Server functions were returning the app HTML; routed /_serverFn/** to the Start handler, added CSRF protection, exposed runtime environment variables and served sitemap and pages.json correctly.",
-      "commits": ["8de5ee7"]
+      "commits": [
+        "8de5ee7"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "data",
       "title": "AQA grade boundaries rebuilt from official PDFs",
       "description": "Imported AQA June 2017 and 2018, rebuilt 2022–2026 from PDF columns, restored missing subjects and fixed damaged titles such as Food Preparation and Nutrition 2019.",
-      "commits": ["d181dba", "e5e9b36", "f204937", "5c9b294", "72d2250"]
+      "commits": [
+        "d181dba",
+        "e5e9b36",
+        "f204937",
+        "5c9b294",
+        "72d2250"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "data",
       "title": "Edexcel grade boundaries rebuilt from Pearson PDFs",
       "description": "Rebuilt 2024–2026 and the archive series from 2018–2023, recovered subjects and archive files, and cleanly labelled each History and option route.",
-      "commits": ["1949d2e", "8b55f0f", "bf4f813", "e5e9b36"]
+      "commits": [
+        "1949d2e",
+        "8b55f0f",
+        "bf4f813",
+        "e5e9b36"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "data",
       "title": "OCR boundaries rebuilt and OCR History A routes added",
       "description": "Rebuilt OCR lines from glyph runs, re-imported June 2026 with corrected tiers, added OCR History A option routes, and filled OCR Art 2022 and unpublished-series notes.",
-      "commits": ["8cd3605", "6d1a8b7", "1fee035", "72d2250", "3e0cff9"]
+      "commits": [
+        "8cd3605",
+        "6d1a8b7",
+        "1fee035",
+        "72d2250",
+        "3e0cff9"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "data",
       "title": "Route picker and explicit Option column",
       "description": "Recorded each published route for History and Religious Studies, added the route picker on subject and calculator pages, and added an Option column with audit checks.",
-      "commits": ["88d90cb", "6ba7dbb", "01adcdb"]
+      "commits": [
+        "88d90cb",
+        "6ba7dbb",
+        "01adcdb"
+      ]
     },
     {
       "date": "2026-11-25",
       "tag": "data",
       "title": "Full grade-table refresh removes rescaled numbers",
       "description": "Re-downloaded every source PDF, kept each series' published total, removed rescaled numbers and dropped the unverified Edexcel November 2021 rows.",
-      "commits": ["4377d42"]
+      "commits": [
+        "4377d42"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "tag": "data",
+      "title": "June 2026 boundaries verified across AQA, Edexcel and OCR",
+      "description": "Cross-checked June 2026 rows against official PDFs, filled missing AQA subjects, fixed combined science paired-grade rows and parsed wrapped OCR rows. Added OCR Gateway and Twenty First Century June 2026 boundaries and recorded the archive links and layout constraints.",
+      "commits": [
+        "476480c",
+        "533b196",
+        "481aa16",
+        "c7fdb02",
+        "6ec8bf4",
+        "f9c6b04",
+        "a8407e6",
+        "cfd44ab"
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "tag": "fix",
+      "title": "Explorer coverage note corrected and scratch files removed",
+      "description": "Corrected the explorer's series coverage note and removed scratch importer, checker and stray script files.",
+      "commits": [
+        "d35fac6",
+        "4e5bc7b",
+        "5314e35",
+        "f9ac414"
+      ]
     },
     {
       "date": "2026-11-24",
       "tag": "data",
       "title": "GCSE boundaries rebuilt for AQA, Edexcel and OCR",
       "description": "Rebuilt the main GCSE grade-boundary dataset for all three boards from official PDFs.",
-      "commits": ["a832e60"]
+      "commits": [
+        "a832e60"
+      ]
     },
     {
       "date": "2026-11-24",
       "tag": "feature",
       "title": "Subject hubs, mark-to-grade calculator, sitemap and build check",
       "description": "Added subject pages, standalone calculator pages, the first sitemap and robots files, and the build check that fails on a broken deploy.",
-      "commits": ["fef3299", "b85a679"]
+      "commits": [
+        "fef3299",
+        "b85a679"
+      ]
     },
     {
       "date": "2026-11-24",
       "tag": "feature",
       "title": "Public pages served as static HTML",
       "description": "Generated real HTML for public routes at build time and excluded them from the worker, so page views skip the worker.",
-      "commits": ["3d4d094"]
+      "commits": [
+        "3d4d094"
+      ]
     },
     {
       "date": "2026-11-24",
       "tag": "feature",
       "title": "Product plan and delivery plan written",
       "description": "Wrote the phased plan for a free, student-only grade boundaries and notes hub with official paper links.",
-      "commits": ["de542e0", "94bf65b", "e4f492c", "8f27fe6"]
+      "commits": [
+        "de542e0",
+        "94bf65b",
+        "e4f492c",
+        "8f27fe6",
+        "3af385c",
+        "9b57682"
+      ]
     },
     {
       "date": "2026-11-24",
       "tag": "data",
       "title": "AQA June 2026 language boundaries added",
       "description": "Harvested AQA June 2026 language boundaries from the official PDF.",
-      "commits": ["c9d8d26"]
+      "commits": [
+        "c9d8d26"
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "tag": "fix",
+      "title": "Harvested source PDFs kept out of Git",
+      "description": "Stopped large harvested boundary source PDFs from being committed to the repository.",
+      "commits": [
+        "cc276d3"
+      ]
     },
     {
       "date": "2026-10-18",
       "tag": "fix",
       "title": "Security, UX and build reliability hardened",
       "description": "Hardened the app across security, user experience and build reliability.",
-      "commits": ["a2ec74e"]
+      "commits": [
+        "a2ec74e"
+      ]
     },
     {
       "date": "2026-09-11",
       "tag": "data",
       "title": "Grade boundary source registry and audit script",
       "description": "Added a registry of official source documents and an audit script to check grade-boundary data against them.",
-      "commits": ["445354d", "6033ff5", "4f4fd9a"]
+      "commits": [
+        "445354d",
+        "6033ff5",
+        "4f4fd9a"
+      ]
     },
     {
       "date": "2026-09-11",
       "tag": "data",
       "title": "Verified 2019 and 2020 boundaries and Double Science explorer",
       "description": "Verified 2019 and 2020 board boundaries, imported corrections, added the double-award Combined Science scale and built a Double Science explorer view.",
-      "commits": ["e552938", "daab53e", "534ba65", "a5ef402", "8b321a3", "1489d35"]
+      "commits": [
+        "e552938",
+        "daab53e",
+        "534ba65",
+        "a5ef402",
+        "8b321a3",
+        "1489d35",
+        "fa39411",
+        "df3bc3a",
+        "2ce1c72",
+        "7f5090b",
+        "835a3a9"
+      ]
     },
     {
       "date": "2026-09-11",
       "tag": "data",
       "title": "2026 grade-boundary dataset imported",
       "description": "Imported the 2026 grade-boundary dataset for the explorer.",
-      "commits": ["73001bd"]
+      "commits": [
+        "73001bd"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "tag": "fix",
+      "title": "Outdated November 2020 boundary imports removed",
+      "description": "Removed obsolete November 2020 boundary, correction and double science data imports that no longer matched the verified dataset.",
+      "commits": [
+        "c541eb3",
+        "07089ba",
+        "d6ce840",
+        "20c91cb"
+      ]
     },
     {
       "date": "2026-09-10",
       "tag": "feature",
       "title": "Visitor analytics dashboard and admin footer editor",
       "description": "Added Cloudflare visitor metadata, an admin analytics dashboard with charts, and a dedicated admin editor for footer pages.",
-      "commits": ["d661cf4", "8f133ca", "314efe1", "c8bd5e7", "c7d79d0", "761d3ff", "e72c4fd"]
+      "commits": [
+        "d661cf4",
+        "8f133ca",
+        "314efe1",
+        "c8bd5e7",
+        "c7d79d0",
+        "761d3ff",
+        "e72c4fd"
+      ]
     },
     {
       "date": "2026-09-10",
       "tag": "feature",
       "title": "Courses page redesigned as a subject dashboard",
       "description": "Rebuilt the courses page around qualification, exam board and subject choices.",
-      "commits": ["81cf2a4"]
+      "commits": [
+        "81cf2a4"
+      ]
     },
     {
       "date": "2026-09-10",
       "tag": "fix",
       "title": "Performance pass on visits, files and database lookups",
       "description": "Made visit tracking fire-and-forget and deduplicated, signed stored files only on demand, cached signed URLs and pages, parallelised asset signing and added database indexes.",
-      "commits": ["7c0d0cc", "c266293", "d3e1282", "593b7d0", "08025c6", "f7371c7", "b3f1716", "63c2c6b"]
+      "commits": [
+        "7c0d0cc",
+        "c266293",
+        "d3e1282",
+        "593b7d0",
+        "08025c6",
+        "f7371c7",
+        "b3f1716",
+        "63c2c6b",
+        "3fc6e08",
+        "125bbaa"
+      ]
     },
     {
       "date": "2026-09-10",
       "tag": "fix",
       "title": "Lovable and Replit scaffolding removed",
       "description": "Removed unused Lovable and Replit configuration, dependencies, branding, auth code and lockfiles; replaced the Vite config with a standard TanStack Start setup.",
-      "commits": ["9e183fe", "66ad57c", "5bfd60f", "8d6861f", "6595bae"]
+      "commits": [
+        "9e183fe",
+        "66ad57c",
+        "5bfd60f",
+        "8d6861f",
+        "6595bae",
+        "cad1be9",
+        "7f57f77",
+        "1bbba22",
+        "1d92a4c",
+        "5390637",
+        "1b92ff4",
+        "0bf750f",
+        "e54a088",
+        "074cedd",
+        "73ef51c",
+        "577edc7",
+        "ee9213c",
+        "0298f2b",
+        "17ec0eb",
+        "2441b7d",
+        "4b2e5e9",
+        "907205d",
+        "9f80fe4",
+        "ad6bc08",
+        "7faa112",
+        "23eae76"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "tag": "fix",
+      "title": "Admin navigation polish",
+      "description": "Added an analytics shortcut to the admin header and polished the admin back buttons.",
+      "commits": [
+        "b2341f4",
+        "aacfecf"
+      ]
+    },
+    {
+      "date": "2026-09-09",
+      "tag": "fix",
+      "title": "Server entry restored and unused wrapper removed",
+      "description": "Restored the required server entry point and removed an unused server wrapper.",
+      "commits": [
+        "7b9cae7",
+        "220082d"
+      ]
     },
     {
       "date": "2026-06-14",
       "tag": "feature",
       "title": "Live Google Docs notes and Cloudflare environment setup",
-      "description": "Rendered live Google Docs content in course notes, fixed admin note saving and file uploads, and added the Supabase environment variables for Cloudflare Pages.",
-      "commits": ["16ab7b9", "24340c9", "b01be9c", "84e675e", "2d1f12a", "8f67158"]
+      "description": "Connected course notes to Google Docs and added the Supabase environment variables for Cloudflare Pages. Fixed course note saving and Google Drive uploads, improved new unit creation and added a workflow to publish changes to the live site.",
+      "commits": [
+        "16ab7b9",
+        "24340c9",
+        "b01be9c",
+        "84e675e",
+        "2d1f12a",
+        "8f67158",
+        "cc6c3a3",
+        "ddf4218",
+        "43ea50f",
+        "c1e84fa",
+        "593a974",
+        "0900495"
+      ]
     },
     {
       "date": "2026-06-13",
       "tag": "feature",
       "title": "Google Drive notes integration and admin course editor",
       "description": "Added Google Drive content publishing, drag-and-drop course sections, course classifications, custom dialogs for course editing, error handling and a pnpm switch. Expanded the Terms and Privacy page.",
-      "commits": ["72caea9", "49f0fcc", "620e7b0", "91c7bca", "6abcb90", "cf82e5a", "8e5da8d"]
+      "commits": [
+        "72caea9",
+        "49f0fcc",
+        "620e7b0",
+        "91c7bca",
+        "6abcb90",
+        "cf82e5a",
+        "8e5da8d"
+      ]
+    },
+    {
+      "date": "2026-06-13",
+      "tag": "fix",
+      "title": "Admin note dialogs, toasts and data refresh improved",
+      "description": "Improved admin data refresh, note adding and error handling, and switched to a simpler overlay with toast notifications. Fixed admin data access with the service role and added an image showing the service role key setup.",
+      "commits": [
+        "e617204",
+        "2481c8b",
+        "b3b4a91",
+        "79c30f6",
+        "338f40f",
+        "1a17a1f",
+        "7803634",
+        "0f94689",
+        "7f77a3f",
+        "452016e"
+      ]
     },
     {
       "date": "2026-06-12",
       "tag": "fix",
       "title": "Google Docs formatting preserved and note errors fixed",
       "description": "Preserved Google Docs formatting and highlighting in the notes viewer, and fixed failures when deleting content and loading notes.",
-      "commits": ["42a4b57", "ba7be03", "5ffd649", "1a5af37", "8d4ea4e"]
+      "commits": [
+        "42a4b57",
+        "ba7be03",
+        "5ffd649",
+        "1a5af37",
+        "8d4ea4e",
+        "3943e31"
+      ]
     },
     {
       "date": "2026-06-11",
       "tag": "fix",
       "title": "Auth session fixes and Google Docs sync",
       "description": "Fixed stale sessions, Google sign-in and admin access after the project migration; added Google Docs sync for course notes and the related database columns.",
-      "commits": ["d8bd395", "5df5cf7", "92070d2", "baf8d84", "3926de7"]
+      "commits": [
+        "d8bd395",
+        "5df5cf7",
+        "92070d2",
+        "baf8d84",
+        "3926de7"
+      ]
+    },
+    {
+      "date": "2026-06-11",
+      "tag": "fix",
+      "title": "Admin panel item deletion fixed",
+      "description": "Fixed the admin panel so individual items could be deleted reliably.",
+      "commits": [
+        "62028e9"
+      ]
     },
     {
       "date": "2026-06-10",
       "tag": "feature",
       "title": "Homepage redesign, user management and deployment prep",
-      "description": "Added user suspension and unban, the initial database schema, homepage hero and feature cards, chart fixes, formatting repairs and the first Cloudflare Pages deployment setup.",
-      "commits": ["29c916c", "ee67805", "0cb91bd", "11f3fd9", "6fd89eb", "4a835b2", "96dffeb"]
+      "description": "Redesigned the homepage hero and feature cards, added user suspension and the initial database schema, and set up the first Cloudflare Pages deployment. Fixed admin access, authentication providers, the mock bar chart layout and route splitting.",
+      "commits": [
+        "29c916c",
+        "ee67805",
+        "0cb91bd",
+        "11f3fd9",
+        "6fd89eb",
+        "4a835b2",
+        "96dffeb",
+        "bef0db4",
+        "7d31af3",
+        "0bb6378",
+        "f9b8cb2",
+        "0df8ec1",
+        "6a5836c",
+        "28a5369",
+        "be573d9",
+        "545e422",
+        "6a927b3",
+        "fff6f04"
+      ]
     },
     {
       "date": "2026-06-09",
       "tag": "feature",
       "title": "Terms and conditions flow and admin backend fixes",
       "description": "Added the Terms and Conditions acceptance flow for new and existing sign-ups, split the course layout, and applied backend and editor fixes.",
-      "commits": ["8e0e3a2", "d1e5a2c", "6c21dbd", "e4d0e0e", "4c3e78b"]
+      "commits": [
+        "8e0e3a2",
+        "d1e5a2c",
+        "6c21dbd",
+        "e4d0e0e",
+        "4c3e78b"
+      ]
     },
     {
       "date": "2026-06-08",
       "tag": "fix",
       "title": "Security fixes and course admin CRUD",
       "description": "Fixed security findings, added admin CRUD for courses, and fixed bugs in the predictor, custom pages, mock logs and notes viewer.",
-      "commits": ["13808a6", "efd1754", "d925183"]
+      "commits": [
+        "13808a6",
+        "efd1754",
+        "d925183",
+        "784432f",
+        "f6139f7",
+        "ffe907b"
+      ]
     },
     {
       "date": "2026-06-07",
       "tag": "fix",
       "title": "Auth and ownership security fixed; org dashboard added",
       "description": "Fixed authentication and ownership checks, and added an organisation dashboard with routing.",
-      "commits": ["d96e369", "5e99a70"]
+      "commits": [
+        "d96e369",
+        "5e99a70"
+      ]
     },
     {
       "date": "2026-06-06",
       "tag": "feature",
       "title": "Owner admin panel, profile menu and deployment config",
       "description": "Added the owner admin panel, hid the admin link from non-owners, added sign out and a profile menu, removed test credentials, and fixed Cloudflare/Vite routing configuration.",
-      "commits": ["74e9b73", "fed256d", "748e8c9", "a61b105"]
+      "commits": [
+        "74e9b73",
+        "fed256d",
+        "748e8c9",
+        "a61b105",
+        "5bd3695"
+      ]
     },
     {
       "date": "2026-06-05",
       "tag": "feature",
       "title": "Authentication, routes and database added",
       "description": "Added admin login and pages, full authentication, app routes and the Supabase database.",
-      "commits": ["016381d", "b90921d", "a1b41ce"]
+      "commits": [
+        "016381d",
+        "b90921d",
+        "a1b41ce"
+      ]
     },
     {
       "date": "2026-06-04",
       "tag": "feature",
       "title": "First working Grade Boundary Explorer built",
       "description": "Built the first working Grade Boundary Exploder, rewrote the sidebar index in CSS and started the admin pages in the original Lovable project.",
-      "commits": ["aab637e", "8363239", "b90921d"]
+      "commits": [
+        "aab637e",
+        "8363239",
+        "b90921d"
+      ]
     },
     {
       "date": "2025-01-01",
       "tag": "feature",
       "title": "Project template created",
       "description": "The first commit in the repository: the TanStack Start template that became Grade Boundary Explorer.",
-      "commits": ["f319173"]
+      "commits": [
+        "f319173"
+      ]
     }
   ]
 }

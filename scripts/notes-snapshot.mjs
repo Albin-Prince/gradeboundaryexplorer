@@ -53,7 +53,8 @@ export function loadNoteCourses() {
     const seen = new Set();
     const topics = [];
     for (const item of manifest?.topics ?? []) {
-      const file = safeRepoPath(String(item?.file ?? "").replace(/^\.\//, ""));
+      const rawPath = item?.file ?? item?.path ?? "";
+      const file = safeRepoPath(String(rawPath).replace(/^\.\//, ""));
       if (!file || !file.endsWith(".md") || !file.startsWith(`${repoPath}/`)) continue;
       const title = typeof item.title === "string" ? item.title.trim() : "";
       if (!title) continue;

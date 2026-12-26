@@ -57,9 +57,10 @@ for (const course of courses) {
       `${course.repoPath}/manifest.json lists ${rawTopics} topics but ${course.topics.length} valid markdown files were found`,
     );
   }
-  for (const rawItem of Array.isArray(course.manifest.topics) ? course.manifest.topics : []) {
+  const rawItems = Array.isArray(course.manifest.topics) ? course.manifest.topics : [];
+  for (const [index, rawItem] of rawItems.entries()) {
     if (!rawItem || typeof rawItem !== "object") continue;
-    const label = String(rawItem.file ?? rawItem.title ?? "unnamed topic");
+    const label = String(rawItem.file ?? rawItem.path ?? rawItem.title ?? "unnamed topic");
     if (typeof rawItem.slug !== "string" || !rawItem.slug.trim()) {
       failures.push(`manifest entry has no slug: ${label}`);
     }
@@ -71,6 +72,18 @@ for (const course of courses) {
     }
     if (typeof rawItem.title !== "string" || !rawItem.title.trim()) {
       failures.push(`manifest entry has no title: ${label}`);
+    }
+    if (!Number.isInteger(rawItem.order) || rawItem.order < 1) {
+      failures.push(`manifest entry has no valid order: ${label}`);
+    } else if (rawItem.order !== index + 1) {
+      failures.push(
+        `manifest entry order should be ${index + 1} but is ${rawItem.order}: ${label}`,
+      );
+    }
+    if (typeof rawItem.path !== "string" || !rawItem.path.trim()) {
+      failures.push(`manifest entry has no path: ${label}`);
+    } else if (rawItem.file && rawItem.path !== rawItem.file) {
+      failures.push(`manifest entry path and file differ: ${label}`);
     }
   }
   for (const topic of course.topics) {

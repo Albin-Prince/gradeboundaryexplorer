@@ -10,7 +10,9 @@
       "specCode": "P1",
       "title": "Matter",
       "slug": "p1-matter",
+      "order": 1,
       "file": "gcse/ocr/physics/p1-matter.md",
+      "path": "gcse/ocr/physics/p1-matter.md",
       "tier": "Combined and Separate",
       "description": "Particle model, states of matter, changes of state, density and pressure."
     },
@@ -18,7 +20,9 @@
       "specCode": "P2",
       "title": "Forces",
       "slug": "p2-forces",
+      "order": 2,
       "file": "gcse/ocr/physics/p2-forces.md",
+      "path": "gcse/ocr/physics/p2-forces.md",
       "tier": "Combined and Separate",
       "description": "Motion, graphs, Newton's laws, forces in action, moments and pressure."
     },
@@ -26,7 +30,9 @@
       "specCode": "P3",
       "title": "Electricity",
       "slug": "p3-electricity",
+      "order": 3,
       "file": "gcse/ocr/physics/p3-electricity.md",
+      "path": "gcse/ocr/physics/p3-electricity.md",
       "tier": "Combined and Separate",
       "description": "Static charge, electric fields, charge, current, potential difference and circuits."
     },
@@ -34,7 +40,9 @@
       "specCode": "P4",
       "title": "Magnetism and Magnetic Fields",
       "slug": "p4-magnetism-and-magnetic-fields",
+      "order": 4,
       "file": "gcse/ocr/physics/p4-magnetism-and-magnetic-fields.md",
+      "path": "gcse/ocr/physics/p4-magnetism-and-magnetic-fields.md",
       "tier": "Combined and Separate",
       "description": "Magnets, magnetic fields, electromagnetism, motors, induction and transformers."
     },
@@ -42,7 +50,9 @@
       "specCode": "P5",
       "title": "Waves in Matter",
       "slug": "p5-waves-in-matter",
+      "order": 5,
       "file": "gcse/ocr/physics/p5-waves-in-matter.md",
+      "path": "gcse/ocr/physics/p5-waves-in-matter.md",
       "tier": "Combined and Separate",
       "description": "Wave behaviour, the electromagnetic spectrum, refraction, lenses and colour."
     },
@@ -50,7 +60,9 @@
       "specCode": "P6",
       "title": "Radioactivity",
       "slug": "p6-radioactivity",
+      "order": 6,
       "file": "gcse/ocr/physics/p6-radioactivity.md",
+      "path": "gcse/ocr/physics/p6-radioactivity.md",
       "tier": "Combined and Separate",
       "description": "Radioactive emissions, decay, half-life, uses, hazards, fission and fusion."
     },
@@ -58,7 +70,9 @@
       "specCode": "P7",
       "title": "Energy",
       "slug": "p7-energy",
+      "order": 7,
       "file": "gcse/ocr/physics/p7-energy.md",
+      "path": "gcse/ocr/physics/p7-energy.md",
       "tier": "Combined and Separate",
       "description": "Work done, power, efficiency, energy resources and energy calculations."
     },
@@ -66,7 +80,9 @@
       "specCode": "P8",
       "title": "Global Challenges",
       "slug": "p8-global-challenges",
+      "order": 8,
       "file": "gcse/ocr/physics/p8-global-challenges.md",
+      "path": "gcse/ocr/physics/p8-global-challenges.md",
       "tier": "Combined and Separate",
       "description": "Forces on the move, powering Earth, energy resources, the solar system and red-shift."
     }

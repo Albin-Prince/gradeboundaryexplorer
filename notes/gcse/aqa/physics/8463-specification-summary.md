@@ -222,3 +222,21 @@ May draw on foundational content from Topics 4.1 & 4.2
 ### 4.8.2 Red-Shift
 
 - There is an observed increase in the wavelength of light from distant galaxies (red-shift). The further away a galaxy, the faster it recedes. This provides evidence that the universe is expanding and supports the Big Bang Theory.
+
+## Exam tips
+
+- Paper 1 covers topics 4.1 to 4.4. Paper 2 covers topics 4.5 to 4.8 and may also use ideas from 4.1 and 4.2.
+- Check whether an equation is one you must recall or one given on the equation sheet. Write the equation, substitute values with units and give the answer with a unit.
+- Convert units before calculating: $\text{cm}$ to $\text{m}$, $\text{g}$ to $\text{kg}$, minutes to seconds and $\text{kW}$ to $\text{W}$.
+- For Required Practicals, revise the independent variable, dependent variable, control variables, main sources of error and how to reduce them.
+- Read the command word: "describe" asks what happens, "explain" asks why, and "evaluate" asks you to weigh evidence and give a judgement.
+- Show your working even if the final answer is wrong. Marks are often given for the correct equation and substitution.
+
+## Common mistakes
+
+- Confusing mass ($\text{kg}$) with weight ($\text{N}$), or speed with velocity.
+- Substituting values without converting units, such as using $\text{cm}$ when the equation needs $\text{m}$.
+- Giving a numerical answer without a unit, or leaving out the direction when a vector is asked for.
+- Confusing energy stores with energy resources.
+- Mixing up transverse and longitudinal waves, or P-waves and S-waves.
+- Thinking a resultant force is needed to keep an object moving at a constant velocity.

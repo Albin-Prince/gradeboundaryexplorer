@@ -196,8 +196,9 @@ export function parseNotesManifest(raw: unknown): NotesManifest {
   for (const item of obj.topics) {
     if (!item || typeof item !== "object") continue;
     const t = item as Record<string, unknown>;
-    const rawFile =
-      typeof t.file === "string" ? t.file.replace(/^\.\//, "").replace(/^\/+/, "") : "";
+    const fileValue =
+      typeof t.file === "string" ? t.file : typeof t.path === "string" ? t.path : "";
+    const rawFile = fileValue.replace(/^\.\//, "").replace(/^\/+/, "");
     const file = normalizeRepoFilePath(rawFile);
     if (!file || !file.endsWith(".md")) continue;
     const title = typeof t.title === "string" ? t.title.trim() : "";

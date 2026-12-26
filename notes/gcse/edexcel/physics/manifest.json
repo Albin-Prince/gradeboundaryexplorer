@@ -10,7 +10,9 @@
       "specCode": "Topic 1",
       "title": "Key Concepts of Physics",
       "slug": "1-key-concepts-of-physics",
+      "order": 1,
       "file": "gcse/edexcel/physics/1-key-concepts-of-physics.md",
+      "path": "gcse/edexcel/physics/1-key-concepts-of-physics.md",
       "tier": "Combined and Separate",
       "description": "Units, SI prefixes, scalars and vectors, significant figures and practical skills."
     },
@@ -18,7 +20,9 @@
       "specCode": "Topic 2",
       "title": "Motion and Forces",
       "slug": "2-motion-and-forces",
+      "order": 2,
       "file": "gcse/edexcel/physics/2-motion-and-forces.md",
+      "path": "gcse/edexcel/physics/2-motion-and-forces.md",
       "tier": "Combined and Separate",
       "description": "Motion, graphs, acceleration, Newton's laws, momentum and stopping distances."
     },
@@ -26,7 +30,9 @@
       "specCode": "Topic 3",
       "title": "Conservation of Energy",
       "slug": "3-conservation-of-energy",
+      "order": 3,
       "file": "gcse/edexcel/physics/3-conservation-of-energy.md",
+      "path": "gcse/edexcel/physics/3-conservation-of-energy.md",
       "tier": "Combined and Separate",
       "description": "Energy stores and transfers, efficiency, power and energy resources."
     },
@@ -34,7 +40,9 @@
       "specCode": "Topic 4",
       "title": "Waves",
       "slug": "4-waves",
+      "order": 4,
       "file": "gcse/edexcel/physics/4-waves.md",
+      "path": "gcse/edexcel/physics/4-waves.md",
       "tier": "Combined and Separate",
       "description": "Transverse and longitudinal waves, the wave equation, reflection and refraction."
     },
@@ -42,7 +50,9 @@
       "specCode": "Topic 5",
       "title": "Light and the Electromagnetic Spectrum",
       "slug": "5-light-and-the-electromagnetic-spectrum",
+      "order": 5,
       "file": "gcse/edexcel/physics/5-light-and-the-electromagnetic-spectrum.md",
+      "path": "gcse/edexcel/physics/5-light-and-the-electromagnetic-spectrum.md",
       "tier": "Combined and Separate",
       "description": "Reflection, refraction, lenses, colour, the electromagnetic spectrum and black body radiation."
     },
@@ -50,7 +60,9 @@
       "specCode": "Topic 6",
       "title": "Radioactivity",
       "slug": "6-radioactivity",
+      "order": 6,
       "file": "gcse/edexcel/physics/6-radioactivity.md",
+      "path": "gcse/edexcel/physics/6-radioactivity.md",
       "tier": "Combined and Separate",
       "description": "Atoms, radioactive decay, nuclear equations, half-life, hazards, uses, fission and fusion."
     },
@@ -58,7 +70,9 @@
       "specCode": "Topic 7",
       "title": "Astronomy",
       "slug": "7-astronomy",
+      "order": 7,
       "file": "gcse/edexcel/physics/7-astronomy.md",
+      "path": "gcse/edexcel/physics/7-astronomy.md",
       "tier": "Separate only",
       "description": "The solar system, gravity and orbits, the life cycle of stars, red-shift and the Big Bang."
     },
@@ -66,7 +80,9 @@
       "specCode": "Topic 8",
       "title": "Energy – Forces Doing Work",
       "slug": "8-energy-forces-doing-work",
+      "order": 8,
       "file": "gcse/edexcel/physics/8-energy-forces-doing-work.md",
+      "path": "gcse/edexcel/physics/8-energy-forces-doing-work.md",
       "tier": "Combined and Separate",
       "description": "Work done, power, gravitational potential energy, kinetic energy and efficiency."
     },
@@ -74,7 +90,9 @@
       "specCode": "Topic 9",
       "title": "Forces and Their Effects",
       "slug": "9-forces-and-their-effects",
+      "order": 9,
       "file": "gcse/edexcel/physics/9-forces-and-their-effects.md",
+      "path": "gcse/edexcel/physics/9-forces-and-their-effects.md",
       "tier": "Combined and Separate",
       "description": "Vectors, moments, levers and gears, centre of gravity and pressure in fluids."
     },
@@ -82,7 +100,9 @@
       "specCode": "Topic 10",
       "title": "Electricity and Circuits",
       "slug": "10-electricity-and-circuits",
+      "order": 10,
       "file": "gcse/edexcel/physics/10-electricity-and-circuits.md",
+      "path": "gcse/edexcel/physics/10-electricity-and-circuits.md",
       "tier": "Combined and Separate",
       "description": "Charge, current, potential difference, resistance, circuits, mains electricity and safety."
     },
@@ -90,7 +110,9 @@
       "specCode": "Topic 11",
       "title": "Static Electricity",
       "slug": "11-static-electricity",
+      "order": 11,
       "file": "gcse/edexcel/physics/11-static-electricity.md",
+      "path": "gcse/edexcel/physics/11-static-electricity.md",
       "tier": "Separate only",
       "description": "Static charge, electric fields, sparking, uses and hazards."
     },
@@ -98,7 +120,9 @@
       "specCode": "Topic 12",
       "title": "Magnetism and the Motor Effect",
       "slug": "12-magnetism-and-the-motor-effect",
+      "order": 12,
       "file": "gcse/edexcel/physics/12-magnetism-and-the-motor-effect.md",
+      "path": "gcse/edexcel/physics/12-magnetism-and-the-motor-effect.md",
       "tier": "Combined and Separate",
       "description": "Magnetic fields, electromagnetism, the motor effect and electric motors."
     },
@@ -106,7 +130,9 @@
       "specCode": "Topic 13",
       "title": "Electromagnetic Induction",
       "slug": "13-electromagnetic-induction",
+      "order": 13,
       "file": "gcse/edexcel/physics/13-electromagnetic-induction.md",
+      "path": "gcse/edexcel/physics/13-electromagnetic-induction.md",
       "tier": "Combined and Separate",
       "description": "The generator effect, transformers, microphones, loudspeakers and the National Grid."
     },
@@ -114,7 +140,9 @@
       "specCode": "Topic 14",
       "title": "Particle Model",
       "slug": "14-particle-model",
+      "order": 14,
       "file": "gcse/edexcel/physics/14-particle-model.md",
+      "path": "gcse/edexcel/physics/14-particle-model.md",
       "tier": "Combined and Separate",
       "description": "Particle model, density, states of matter, internal energy, specific heat and latent heat."
     },
@@ -122,7 +150,9 @@
       "specCode": "Topic 15",
       "title": "Forces and Matter",
       "slug": "15-forces-and-matter",
+      "order": 15,
       "file": "gcse/edexcel/physics/15-forces-and-matter.md",
+      "path": "gcse/edexcel/physics/15-forces-and-matter.md",
       "tier": "Combined and Separate",
       "description": "Hooke's law, elastic deformation, elastic potential energy, pressure and upthrust."
     }
