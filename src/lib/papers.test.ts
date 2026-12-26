@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import PAPERS from "@/data/papers.json";
-import { docViewerLinks, seriesHeaderReport, type PaperEntry, type PaperSeries } from "./papers";
+import {
+  documentLinkKind,
+  docViewerLinks,
+  isViewablePdf,
+  isZipDocument,
+  seriesHeaderReport,
+  type PaperEntry,
+  type PaperSeries,
+} from "./papers";
 
 type GcsePapers = Record<string, Record<string, { papers: PaperSeries[] }>>;
 const DATA = PAPERS as unknown as GcsePapers;
@@ -90,5 +98,35 @@ describe("series-header examiner report", () => {
   it("returns nothing when the series has no examiner report", () => {
     const papers = [row("1AA", { qp: "https://example.test/1aa-qp.pdf" })];
     expect(headerLinks(rows(papers))).toBeNull();
+  });
+});
+
+describe("document link policy", () => {
+  it("opens public MFL speaking-material ZIPs directly instead of the PDF viewer", () => {
+    const series = seriesOf("Edexcel", "Spanish (1SP0)", "2025-jun");
+    const paper = paperOf(series, "Paper 2F");
+    expect(paper.qp).toMatch(/\.zip$/i);
+    expect(isZipDocument(paper.qp!)).toBe(true);
+    expect(isViewablePdf(paper.qp!)).toBe(false);
+    expect(documentLinkKind(paper.qp!)).toBe("zip");
+    expect(paper.er).toMatch(/\.pdf$/i);
+    expect(documentLinkKind(paper.er!)).toBe("viewer");
+    expect(isViewablePdf(paper.er!)).toBe(true);
+  });
+
+  it("keeps only https PDFs on board hosts in the viewer", () => {
+    expect(
+      isViewablePdf(
+        "https://www.ocr.org.uk/Images/500699-new-gcse-9-1-grade-boundaries-june-2018.pdf",
+      ),
+    ).toBe(true);
+    expect(
+      isZipDocument(
+        "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2016/Exam-materials/1sp0-2f-speaking-materials-2506.zip",
+      ),
+    ).toBe(true);
+    expect(isZipDocument("https://example.test/file.zip")).toBe(false);
+    expect(isViewablePdf("https://example.test/file.pdf")).toBe(false);
+    expect(documentLinkKind("https://example.test/file.zip")).toBe("direct");
   });
 });

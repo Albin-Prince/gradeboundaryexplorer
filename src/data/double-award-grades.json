@@ -1,6 +1,26 @@
 {
   "source": "Official AQA, Pearson Edexcel and OCR GCSE grade-boundary PDFs, June series only.",
   "note": "Paired grades 9-9 to 1-1 for Combined Science double awards. Each grade value is the lowest total mark for that pair; \"-\" means the tier does not award that pair.",
+  "grade_order": [
+    "9-9",
+    "9-8",
+    "8-8",
+    "8-7",
+    "7-7",
+    "7-6",
+    "6-6",
+    "6-5",
+    "5-5",
+    "5-4",
+    "4-4",
+    "4-3",
+    "3-3",
+    "3-2",
+    "2-2",
+    "2-1",
+    "1-1"
+  ],
+  "tiers": ["Foundation", "Higher"],
   "boards": {
     "AQA": {
       "Combined Science: Trilogy": {

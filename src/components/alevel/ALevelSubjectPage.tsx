@@ -15,6 +15,7 @@ import {
   type ALevelSeries,
 } from "@/lib/a-level-papers";
 import { boardTheme } from "@/lib/board-theme";
+import { isZipDocument } from "@/lib/papers";
 
 const DOCS: { key: ALevelDocumentKind; short: string; label: string }[] = [
   { key: "qp", short: "QP", label: "Question paper" },
@@ -406,13 +407,14 @@ function DocLink({
       </span>
     );
   }
+  const zip = isZipDocument(href);
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      title={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
-      aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (opens PDF)`}
+      title={`${label}${zip ? " (ZIP download)" : ""} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
+      aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
       className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
         docKey === "ms"
           ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
@@ -420,8 +422,14 @@ function DocLink({
       }`}
     >
       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-      <span className="hidden sm:inline">{label}</span>
-      <span className="sm:hidden">{short}</span>
+      <span className="hidden sm:inline">
+        {label}
+        {zip ? " (ZIP)" : ""}
+      </span>
+      <span className="sm:hidden">
+        {short}
+        {zip ? " ZIP" : ""}
+      </span>
     </a>
   );
 }

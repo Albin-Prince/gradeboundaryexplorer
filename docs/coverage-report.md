@@ -1,11 +1,11 @@
 # Grade boundary and paper coverage report
 
-Generated on 26 December 2026 from `src/data/gcse.json`, `src/data/a-level.json`, `src/data/papers.json`, the A-Level paper pages, `src/data/paper-exceptions.json`, `src/data/missing-paper-resources.json` and `src/data/double-award-grades.json`. Boundary validation, paper-gap matching, coverage matching, component matching, paired-grade validation and exception totals are checked by `npm run data:verify`; per-subject tables are counted from the same data files. The exact list of every remaining gap is in [`remaining-gaps.csv`](remaining-gaps.csv).
+Generated on 26 December 2026 from `src/data/gcse.json`, `src/data/a-level.json`, `src/data/papers.json`, the A-Level paper pages, `src/data/paper-exceptions.json`, `src/data/missing-paper-resources.json` and `src/data/double-award-grades.json` and `docs/coverage-evidence.json` (sample, boundary spot-check and site-check evidence). Boundary validation, paper-gap matching, coverage matching, component matching, paired-grade validation and exception totals are checked by `npm run data:verify`; per-subject tables are counted from the same data files. The exact list of every remaining gap is in [`remaining-gaps.csv`](remaining-gaps.csv).
 
 ## Definitions
 
 - **Boundary sheets**: one published boundary ladder for a subject, tier/option route and series in the generated JSON. **Boundary grades** counts every non-empty threshold in those ladders.
-- **Papers**: paper/component rows on the public paper page, excluding rows recorded as non-paper rows (for example report-only rows). **QP**, **MS** and **ER** count rows with a question paper, mark scheme and examiner report link. Nine ER links on report-only rows are excluded here; the audit's present-document count includes them (18,623 present documents in total).
+- **Papers**: paper/component rows on the public paper page, excluding rows recorded as non-paper rows (for example report-only rows). **QP**, **MS** and **ER** count rows with a question paper, mark scheme and examiner report link. Nine ER links on report-only rows are excluded here; the audit's present-document count includes them (18,623 present documents in total). Of those, 156 Edexcel speaking-material links are ZIP archives (138 GCSE, 18 A-Level) recorded as QP; they open as direct ZIP downloads, not in the PDF viewer. The other 5 added A-Level speaking documents are PDFs.
 - **Boundary series** is the years present in the boundary dataset. **Paper series** counts series rows on the paper page (June, November or January). Not every boundary subject has a public paper page: 17 boundary subjects are recorded as missing subjects because the board does not publish their papers publicly (17 GCSE, 0 A-Level).
 - **Core components**: for each subject tier, the exam components present in the three most recent June series with boundaries must also appear in older June series. Non-paper rows and non-exam components (NEA, speaking, endorsement, practical) are excluded. A missing component fails `data:verify` unless a narrow component rule explains it.
 - Remaining gaps are recorded as exceptions: board non-publication (`not published by the board`), outside the bundled boundary scope, a non-paper row, a component code change, or an option not offered in that series. None are failed downloads.
@@ -19,7 +19,7 @@ Current GCSE and A-Level subject/specification lists on AQA, Pearson Edexcel and
 - **OCR GCSE Religious Studies (Short Course) J125** had no boundary subject row. Added June 2018, 2019 and 2022–2026 paired with J625's separate rows (max 126; 7 boundary sheets, 63 grades); fixed the paper importer mapping so J125 papers sit under `Religious Studies (Short Course)` instead of sharing the J625 subject name.
 - **OCR GCSE Computer Science J276** was listed as a missing subject even though OCR still publishes legacy papers. Added 18 official documents across June 2018, June 2019, November 2020 and November 2021; removed J276 from the missing-subject list and added the subject to the catalogue and paper pages.
 - **AQA GCSE 2018 boundaries**: replaced the stale 2018 source URL with the current official `AQA-GCSE-RF-GDE-BDY-JUN-2018.PDF`.
-- **Edexcel GCSE and A-Level Modern Foreign Languages speaking materials**: Pearson publishes speaking-material ZIPs/booklets as public files under exam materials. These were not imported before. Extended the Pearson scraper/importer and A-Level builder; added **138 GCSE** and **23 A-Level** question-paper documents (161 in total). Public speaking ZIPs are recorded as `qp`; speaking mark schemes remain non-public and are documented.
+- **Edexcel GCSE and A-Level Modern Foreign Languages speaking materials**: Pearson publishes speaking-material ZIPs/booklets as public files under exam materials. These were not imported before. Extended the Pearson scraper/importer and A-Level builder; added **138 GCSE** and **23 A-Level** question-paper documents (161 in total). Public speaking ZIPs (156 links: 138 GCSE, 18 A-Level) are recorded as `qp` and open as direct ZIP downloads, not in the PDF viewer; the other 5 added A-Level speaking documents are PDFs. Speaking mark schemes remain non-public and are documented.
 - **New specifications with no published boundaries or papers yet** are documented, not invented: AQA A-Level Business (7138) and OCR A-Level Business (H436), Psychology (H569) and Sociology (H583). All three boards' current specifications that have published boundaries and papers are represented. AQA GCSE French 8652, German 8662 and Spanish 8692 and Edexcel GCSE French 1FR1, German 1GN1 and Spanish 1SP1 have public 2026 boundaries but their 2026 written papers are not public yet; OCR GCSE Art & Design is NEA only.
 
 All 17 remaining missing-subject entries were rechecked against the boards' sites and the reasons are still true (see the table at the end of this report). OCR Computer Science J276 was removed from that list in this pass.
@@ -28,7 +28,7 @@ All 17 remaining missing-subject entries were rechecked against the boards' site
 
 - GCSE boundary data has 141 subjects, **181 tier entries** and **882 option routes**; every tier and option route has at least one non-empty grade ladder.
 - A-Level boundary data has 117 subjects, **117 tiers** and **396 option routes**; every tier and route has at least one non-empty ladder.
-- **Combined Science paired grades**: the 5 Combined Science paper-only subjects (AQA Trilogy and Synergy, Edexcel 1SC0, OCR J250 and J260) publish paired grades 9-9 to 1-1 for Foundation and Higher. The single-grade schema cannot hold two-grade ladders, so the official tables are stored separately in `src/data/double-award-grades.json`: **5 subjects, 10 tiers, 70 tier-series ladders, 740 thresholds**, covering 2018–2019 and 2022–2026 (Higher also has the extra 13-grade 2018 ladder). `DoubleAwardBoundaries` shows Foundation and Higher tables on each subject page, with source PDFs, and the static HTML fallback includes the same tables. A paired-grade mark-to-grade calculator is deliberately not offered: one raw mark maps to a two-grade outcome, so the single-grade calculator and trend schema do not apply. `npm run data:verify` validates every paired subject, tier, year, grade key, ladder order and max mark.
+- **Combined Science paired grades**: the 5 Combined Science paper-only subjects (AQA Trilogy and Synergy, Edexcel 1SC0, OCR J250 and J260) publish paired grades. Foundation ladders run from 5-5 to 1-1 (9 grades). Higher ladders run from 9-9 to 4-3 (12 grades); the 2018 Higher ladders also list 3-3 (13 grades). The single-grade schema cannot hold two-grade ladders, so the official tables are stored separately in `src/data/double-award-grades.json`: **5 subjects, 10 tiers, 70 tier-series ladders, 740 thresholds**, covering 2018–2019 and 2022–2026. The shared grade order and tier list live in the same JSON file. `DoubleAwardBoundaries` shows Foundation and Higher tables on each subject page, with source PDFs, and the static HTML fallback includes the same tables. A paired-grade mark-to-grade calculator is deliberately not offered: one raw mark maps to a two-grade outcome, so the single-grade calculator and trend schema do not apply. `npm run data:verify` validates every paired subject, tier, year, grade key, ladder order and max mark.
 
 ### 3. Exception sample (30 items)
 
@@ -107,7 +107,7 @@ A deterministic random sample (seed `20261226`) of 30 items was drawn from the r
 
 - Built static HTML checked for every page: **141 GCSE boundary pages**, **5 Combined Science paired-grade pages**, **109 A-Level paper pages**, plus board/catalogue links. All have an H1, canonical URL, visible content and boundary/paper data; 141 GCSE static fallbacks contain a real threshold from the data; 5 paired pages contain both Foundation and Higher paired tables (9-9 to 1-1) and paper links. **124 GCSE boundary subjects have public papers**; the other **17** are documented missing subjects with boundaries and no-paper notes.
 - **Headless browser check of the built site** (real client hydration, every subject page, every tier and a first/last option-route sample for every subject with routes; A-Level explorer boundary pages and A-Level paper pages): **745/745 passed, 0 failed** (gcse-options: 26/26; gcse-core: 327/327; al-core: 234/234; al-options: 49/49; al-papers: 109/109). All 26 sampled GCSE option routes passed. Every checked page rendered boundary numbers, tiers and paper links; **no empty pages, error pages or hidden boundary rows were found**. A-Level paper pages are shared where boards publish one paper page for several specifications (for example Edexcel Art & Design and Biology), and all 117 A-Level boundary subjects map to a paper page or a documented exception.
-- **Live site**: after deploy, `https://gradeboundaryexplorer.pages.dev` is checked for the new J125/J276 subjects, paired-grade tables, Edexcel speaking QPs and updated counts (see deploy note in the final report).
+- **Live site**: checked on 26 December 2026 at `https://gradeboundaryexplorer.pages.dev`. The J125 page returns HTTP 200 with the 2025 Higher thresholds, the J276 page returns HTTP 200 with its legacy series, the AQA Combined Science: Trilogy page contains both paired-grade tables, and the hydrated Edexcel Spanish 1SP0 page shows four speaking-material ZIP links. PDFs open in the viewer; ZIP archives open directly as labelled ZIP downloads.
 
 ### 6. Fixed in this pass
 
@@ -118,8 +118,10 @@ A deterministic random sample (seed `20261226`) of 30 items was drawn from the r
 5. Added and validated paired 9-9 to 1-1 tables for all 5 Combined Science subjects, shown on their pages with Foundation/Higher tables and static fallback content.
 6. Extended the data audit with paired-grade validation, a `--gaps-csv` exporter, and corrected non-exam component detection when a public question paper exists.
 7. Updated stale "paired boundaries not included yet" wording across UI, static HTML, README and this report; added `docs/remaining-gaps.csv`.
+8. Fixed document-link handling: only https board PDFs open in the PDF viewer; the 156 Edexcel speaking-material ZIP archives (138 GCSE, 18 A-Level) open directly and are labelled "(ZIP)" in buttons and accessible names.
+9. Tightened paired-grade validation to require the exact Foundation (5-5 to 1-1) and Higher (9-9 to 4-3; 2018 also 3-3) grade sets, moved the shared grade order and tier list into the paired-grade JSON, removed one unused OCR exception rule (paper rules 104 → 103), and made this report reproducible with `npm run report:coverage` and committed evidence.
 
-After fixes, the audit reports: **6,905 paper rows** across 258 boundary subjects, **18,623 documents present**, **2,119 missing documents all covered (0 unmatched)**, **476 coverage exceptions**, **43 component exceptions**, **17 missing subjects**, **5 paper-only subjects**, **104 paper rules**, **18 coverage rules** and **14 component rules**. All boundary datasets validate.
+After fixes, the audit reports: **6,905 paper rows** across 258 boundary subjects, **18,623 documents present**, **2,119 missing documents all covered (0 unmatched)**, **476 coverage exceptions**, **43 component exceptions**, **17 missing subjects**, **5 paper-only subjects**, **103 paper rules**, **18 coverage rules** and **14 component rules**. All boundary datasets validate.
 
 ## Board summary
 
@@ -138,7 +140,7 @@ Across both levels: 2,119 missing document links (QP/MS/ER) are covered by docum
 
 ## Combined Science double awards (paired 9-9 to 1-1 boundaries)
 
-These 5 Double Science qualifications publish paired grades (9-9 … 1-1), which the nine-column single-grade boundary schema cannot hold. Instead of flattening them into a wrong ladder, their official paired-grade tables are stored separately in `src/data/double-award-grades.json` and shown on each subject page next to the paper archive. No paired-grade calculator is offered because one raw mark maps to a pair of grades.
+These 5 Double Science qualifications publish paired grades, which the nine-column single-grade boundary schema cannot hold. Foundation ladders run from 5-5 to 1-1; Higher ladders run from 9-9 to 4-3, and the 2018 Higher ladders also list 3-3. Instead of flattening them into a wrong ladder, their official paired-grade tables are stored separately in `src/data/double-award-grades.json` and shown on each subject page next to the paper archive. No paired-grade calculator is offered because one raw mark maps to a pair of grades.
 
 | Board | Subject | Tiers and max marks | Years | Tiers | Ladders | Thresholds | Page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -150,11 +152,11 @@ These 5 Double Science qualifications publish paired grades (9-9 … 1-1), which
 
 | Level | Board | Subject | Papers | QP | MS | ER | Missing docs (covered) | Paper series | Paired grade years |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GCSE | AQA | Combined Science: Trilogy | 87 | 86 | 85 | 73 | 17 | 2018–2025 (8) | 2018–2019, 2022–2026 (7) |
-| GCSE | AQA | Combined Science: Synergy | 52 | 50 | 52 | 36 | 18 | 2018–2025 (8) | 2018–2019, 2022–2026 (7) |
-| GCSE | Edexcel | Combined Science (1SC0) | 72 | 72 | 72 | 72 | 0 | 2020–2025 (6) | 2018–2019, 2022–2026 (7) |
-| GCSE | OCR | Combined Science A (Gateway Science) (J250) | 96 | 96 | 96 | 77 | 19 | 2018–2025 (8) | 2018–2019, 2022–2026 (7) |
-| GCSE | OCR | Combined Science B (Twenty First Century Science) (J260) | 64 | 64 | 64 | 48 | 16 | 2018–2025 (8) | 2018–2019, 2022–2026 (7) |
+| GCSE | AQA | Combined Science: Trilogy | 87 | 86 | 85 | 73 | 17 | 8 (2018–2025) | 2018–2019, 2022–2026 (7) |
+| GCSE | AQA | Combined Science: Synergy | 52 | 50 | 52 | 36 | 18 | 8 (2018–2025) | 2018–2019, 2022–2026 (7) |
+| GCSE | Edexcel | Combined Science (1SC0) | 72 | 72 | 72 | 72 | 0 | 6 (2020–2025) | 2018–2019, 2022–2026 (7) |
+| GCSE | OCR | Combined Science A (Gateway Science) (J250) | 96 | 96 | 96 | 77 | 19 | 8 (2018–2025) | 2018–2019, 2022–2026 (7) |
+| GCSE | OCR | Combined Science B (Twenty First Century Science) (J260) | 64 | 64 | 64 | 48 | 16 | 8 (2018–2025) | 2018–2019, 2022–2026 (7) |
 
 ## Component completeness
 
@@ -186,113 +188,113 @@ The component audit compares exam components, per tier, with the three most rece
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Art & Design (3D Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Art & Design (Art Craft & Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Art & Design (Fine Art) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Art & Design (Graphic Comm) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Art & Design (Photography) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Art & Design (Textiles Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2022–2025 (4) | 5 | 2 | 0 | 3 | 10 |  |
-| Bengali | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 36 | 44 | 32 | 20 |  |
-| Biology | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2018, 2020–2025 (7) | 25 | 25 | 25 | 21 | 4 |  |
-| Business | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 12 | 12 | 12 | 8 | 4 |  |
-| Chemistry | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2018–2025 (8) | 31 | 30 | 30 | 26 | 7 |  |
-| Chinese (Spoken Mandarin) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 37 | 44 | 32 | 19 |  |
-| Citizenship Studies | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 12 | 12 | 12 | 8 | 4 |  |
-| Computer Science (8520) | Overall | 2018–2019 (2) | 2 | 18 | 2020–2025 (6) | 20 | 18 | 18 | 18 | 6 | No public paper page — not published by the board |
-| Computer Science (8525) | Overall + 3 option routes | 2022–2026 (5) | 20 | 180 | 2020–2025 (6) | 20 | 18 | 18 | 18 | 6 |  |
-| Dance | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 10 | 6 | 6 | 8 | 10 |  |
-| Design & Technology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 10 | 6 | 6 | 9 | 9 |  |
-| Drama | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 14 | 6 | 6 | 12 | 18 |  |
-| Economics | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 12 | 12 | 12 | 7 | 5 |  |
-| Engineering | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 10 | 6 | 6 | 7 | 11 |  |
-| English Language | Overall | 2017–2019, 2022–2026 (8) | 8 | 72 | 2020–2025 (6) | 27 | 19 | 20 | 27 | 15 |  |
-| English Literature | Overall + 3 option routes | 2017–2019, 2022–2026 (8) | 11 | 99 | 2020–2025 (6) | 16 | 16 | 16 | 16 | 0 |  |
-| Food Preparation & Nutrition | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2019–2025 (7) | 11 | 6 | 7 | 8 | 12 |  |
+| Art & Design (3D Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Art & Design (Art Craft & Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Art & Design (Fine Art) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Art & Design (Graphic Comm) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Art & Design (Photography) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Art & Design (Textiles Design) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 4 (2022–2025) | 5 | 2 | 0 | 3 | 10 |  |
+| Bengali | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 36 | 44 | 32 | 20 |  |
+| Biology | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 7 (2018, 2020–2025) | 25 | 25 | 25 | 21 | 4 |  |
+| Business | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 12 | 12 | 12 | 8 | 4 |  |
+| Chemistry | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 9 (2018–2025) | 31 | 30 | 30 | 26 | 7 |  |
+| Chinese (Spoken Mandarin) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 37 | 44 | 32 | 19 |  |
+| Citizenship Studies | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 12 | 12 | 12 | 8 | 4 |  |
+| Computer Science (8520) | Overall | 2018–2019 (2) | 2 | 18 | — | — | — | — | — | 0 | No public paper page — not published by the board |
+| Computer Science (8525) | Overall + 3 option routes | 2022–2026 (5) | 20 | 180 | 6 (2020–2025) | 20 | 18 | 18 | 18 | 6 |  |
+| Dance | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 10 | 6 | 6 | 8 | 10 |  |
+| Design & Technology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 10 | 6 | 6 | 9 | 9 |  |
+| Drama | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 14 | 6 | 6 | 12 | 18 |  |
+| Economics | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 12 | 12 | 12 | 7 | 5 |  |
+| Engineering | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 10 | 6 | 6 | 7 | 11 |  |
+| English Language | Overall | 2017–2019, 2022–2026 (8) | 8 | 72 | 10 (2020–2025) | 27 | 19 | 20 | 27 | 15 |  |
+| English Literature | Overall + 3 option routes | 2017–2019, 2022–2026 (8) | 11 | 99 | 6 (2020–2025) | 16 | 16 | 16 | 16 | 0 |  |
+| Food Preparation & Nutrition | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 7 (2019–2025) | 11 | 6 | 7 | 8 | 12 |  |
 | French (8652) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | French (8658) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | — | — | — | — | — | 0 | No public paper page — not published by the board |
-| Geography | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
+| Geography | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
 | German (8662) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | German (8668) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | — | — | — | — | — | 0 | No public paper page — not published by the board |
-| History | Overall + 234 option routes | 2018–2019, 2022–2026 (7) | 954 | 8,586 | 2020–2025 (6) | 95 | 95 | 95 | 67 | 28 |  |
-| Italian | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 36 | 44 | 33 | 21 |  |
-| Mathematics | Foundation, Higher | 2017–2019, 2022–2026 (8) | 16 | 96 | 2017–2025 (9) | 95 | 95 | 95 | 95 | 0 |  |
-| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 16 | 11 | 12 | 12 | 13 |  |
-| Modern Hebrew | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 35 | 44 | 16 | 37 |  |
-| Music | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 15 | 7 | 6 | 12 | 20 |  |
-| Panjabi | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 36 | 43 | 32 | 21 |  |
-| Physical Education | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2020–2025 (6) | 16 | 12 | 12 | 12 | 12 |  |
-| Physics | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2018–2025 (8) | 29 | 29 | 29 | 25 | 4 |  |
-| Polish | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 44 | 36 | 44 | 38 | 14 |  |
-| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 12 | 12 | 12 | 8 | 4 |  |
-| Religious Studies (Short Course) | Overall + 6 option routes | 2018–2019, 2022–2026 (7) | 46 | 414 | 2020–2025 (6) | 29 | 29 | 29 | 22 | 7 |  |
-| Religious Studies A | Overall + 29 option routes | 2018–2019, 2022–2026 (7) | 169 | 1,521 | 2020–2025 (6) | 53 | 53 | 53 | 42 | 11 |  |
-| Religious Studies B | Overall + 4 option routes | 2018–2019, 2022–2026 (7) | 32 | 288 | 2020–2025 (6) | 28 | 28 | 28 | 20 | 8 |  |
-| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2020–2025 (6) | 12 | 12 | 12 | 7 | 5 |  |
+| History | Overall + 234 option routes | 2018–2019, 2022–2026 (7) | 954 | 8,586 | 6 (2020–2025) | 95 | 95 | 95 | 67 | 28 |  |
+| Italian | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 36 | 44 | 33 | 21 |  |
+| Mathematics | Foundation, Higher | 2017–2019, 2022–2026 (8) | 16 | 96 | 16 (2017–2025) | 95 | 95 | 95 | 95 | 0 |  |
+| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 16 | 11 | 12 | 12 | 13 |  |
+| Modern Hebrew | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 35 | 44 | 16 | 37 |  |
+| Music | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 15 | 7 | 6 | 12 | 20 |  |
+| Panjabi | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 36 | 43 | 32 | 21 |  |
+| Physical Education | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2020–2025) | 16 | 12 | 12 | 12 | 12 |  |
+| Physics | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 8 (2018–2025) | 29 | 29 | 29 | 25 | 4 |  |
+| Polish | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 44 | 36 | 44 | 38 | 14 |  |
+| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 12 | 12 | 12 | 8 | 4 |  |
+| Religious Studies (Short Course) | Overall + 6 option routes | 2018–2019, 2022–2026 (7) | 46 | 414 | 6 (2020–2025) | 29 | 29 | 29 | 22 | 7 |  |
+| Religious Studies A | Overall + 29 option routes | 2018–2019, 2022–2026 (7) | 169 | 1,521 | 6 (2020–2025) | 53 | 53 | 53 | 42 | 11 |  |
+| Religious Studies B | Overall + 4 option routes | 2018–2019, 2022–2026 (7) | 32 | 288 | 6 (2020–2025) | 28 | 28 | 28 | 20 | 8 |  |
+| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 54 | 6 (2020–2025) | 12 | 12 | 12 | 7 | 5 |  |
 | Spanish (8692) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | Spanish (8698) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | — | — | — | — | — | 0 | No public paper page — not published by the board |
-| Statistics | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 28 | 27 | 25 | 19 | 13 |  |
-| Urdu | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2020–2025 (6) | 41 | 33 | 41 | 32 | 17 |  |
+| Statistics | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 28 | 27 | 25 | 19 | 13 |  |
+| Urdu | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 6 (2020–2025) | 41 | 33 | 41 | 32 | 17 |  |
 
 ## GCSE — Edexcel
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Arabic (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 52 | 52 | 42 | 51 | 11 |  |
-| Art & Design: 3D Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Art & Design: Fine Art (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Art & Design: Graphic Communication (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Art & Design: Photography (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Art & Design: Textile Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Art, Craft & Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 13 | 7 | 0 | 11 | 21 |  |
-| Astronomy (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2019–2025 (7) | 14 | 14 | 14 | 14 | 0 |  |
-| Biblical Hebrew (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 2020, 2022–2025 (5) | 10 | 10 | 10 | 10 | 0 |  |
-| Biology (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2020–2025 (6) | 24 | 24 | 24 | 24 | 0 |  |
-| Business (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2019–2025 (7) | 14 | 14 | 14 | 14 | 0 |  |
-| Chemistry (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2020–2025 (6) | 24 | 24 | 24 | 24 | 0 |  |
-| Chinese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 49 | 49 | 39 | 49 | 10 |  |
-| Citizenship Studies (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 16 | 16 | 16 | 16 | 0 |  |
-| Computer Science (01 & 02) | Overall | 2018–2019 (2) | 2 | 18 | 2017, 2021 (2) | 3 | 3 | 3 | 2 | 1 |  |
-| Computer Science (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 2022–2025 (4) | 8 | 8 | 8 | 8 | 0 |  |
-| Design & Technology | Overall + 7 option routes | 2019, 2022–2026 (6) | 41 | 369 | 2019–2025 (7) | 47 | 42 | 42 | 37 | 22 |  |
-| Drama (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 24 | 11 | 12 | 24 | 25 |  |
-| English Language (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2017–2025 (9) | 43 | 32 | 32 | 43 | 22 |  |
-| English Language 2.0 (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 2022–2025 (4) | 22 | 16 | 16 | 22 | 12 |  |
-| English Literature (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2017–2025 (9) | 20 | 20 | 20 | 20 | 0 |  |
-| French (1FR0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 2018–2025 (8) | 60 | 60 | 48 | 60 | 12 |  |
-| French (1FR1) | Foundation, Higher | 2026 (1) | 2 | 12 | 2018–2025 (8) | 60 | 60 | 48 | 60 | 12 | No public paper page — not published by the board |
-| Geography A (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 24 | 24 | 24 | 24 | 0 |  |
-| Geography B (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 24 | 24 | 24 | 24 | 0 |  |
-| German (1GN0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 2018–2025 (8) | 60 | 60 | 48 | 60 | 12 |  |
-| German (1GN1) | Foundation, Higher | 2026 (1) | 2 | 12 | 2018–2025 (8) | 60 | 60 | 48 | 60 | 12 | No public paper page — not published by the board |
-| Greek (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 46 | 46 | 36 | 46 | 10 |  |
-| Gujarati (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 2020–2025 (6) | 38 | 38 | 30 | 38 | 8 |  |
-| History | Overall + 507 option routes | 2018–2019, 2022–2026 (7) | 772 | 6,948 | 2017–2025 (9) | 146 | 145 | 145 | 146 | 2 |  |
-| Italian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 49 | 49 | 39 | 49 | 10 |  |
-| Japanese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 46 | 46 | 36 | 46 | 10 |  |
-| Mathematics (Foundation) (1F 2F 3F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2017–2025 (9) | 72 | 72 | 72 | 72 | 6 |  |
-| Music (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 20 | 9 | 8 | 20 | 23 |  |
-| Persian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 2020–2025 (6) | 38 | 38 | 29 | 38 | 9 |  |
-| Physical Education (01 02 03 04) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 2018–2025 (8) | 28 | 16 | 16 | 28 | 24 |  |
-| Physical Education (Short Course) (01 & 02) | Overall | 2018–2019, 2022 (3) | 3 | 27 | 2018–2020, 2022 (4) | 5 | 4 | 4 | 5 | 2 |  |
-| Physics (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 2020–2025 (6) | 24 | 24 | 24 | 24 | 0 |  |
-| Portuguese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 2020–2025 (6) | 41 | 41 | 33 | 37 | 12 |  |
-| Psychology (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 2019–2025 (7) | 14 | 14 | 14 | 14 | 0 |  |
-| Religious Studies A | Overall + 19 option routes | 2018–2019, 2022–2026 (7) | 100 | 900 | 2018–2025 (8) | 99 | 99 | 99 | 96 | 3 |  |
-| Religious Studies A (Short Course) | Overall + 5 option routes | 2018–2019, 2022 (3) | 15 | 135 | 2018–2020, 2022 (4) | 14 | 14 | 14 | 14 | 0 |  |
-| Religious Studies B | Overall + 40 option routes | 2018–2019, 2022–2026 (7) | 191 | 1,719 | 2018–2025 (8) | 131 | 128 | 130 | 122 | 13 |  |
-| Religious Studies B (Short Course) | Overall + 13 option routes | 2018–2019, 2022 (3) | 36 | 324 | 2018–2022 (5) | 54 | 54 | 54 | 49 | 5 |  |
-| Russian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 52 | 52 | 42 | 52 | 10 |  |
-| Spanish (1SP0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 2018–2025 (8) | 60 | 60 | 46 | 60 | 14 |  |
-| Spanish (1SP1) | Foundation, Higher | 2026 (1) | 2 | 12 | 2018–2025 (8) | 60 | 60 | 46 | 60 | 14 | No public paper page — not published by the board |
-| Statistics (Foundation) (1F 2F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 28 | 28 | 28 | 28 | 0 |  |
-| Turkish (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 2020–2025 (6) | 44 | 44 | 36 | 44 | 8 |  |
-| Urdu (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 2019–2025 (7) | 52 | 52 | 42 | 49 | 13 |  |
+| Arabic (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 52 | 52 | 42 | 51 | 11 |  |
+| Art & Design: 3D Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Art & Design: Fine Art (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Art & Design: Graphic Communication (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Art & Design: Photography (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Art & Design: Textile Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Art, Craft & Design (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 13 | 7 | 0 | 11 | 21 |  |
+| Astronomy (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 7 (2019–2025) | 14 | 14 | 14 | 14 | 0 |  |
+| Biblical Hebrew (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 5 (2020, 2022–2025) | 10 | 10 | 10 | 10 | 0 |  |
+| Biology (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 6 (2020–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Business (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 7 (2019–2025) | 14 | 14 | 14 | 14 | 0 |  |
+| Chemistry (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 6 (2020–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Chinese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 49 | 49 | 39 | 49 | 10 |  |
+| Citizenship Studies (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 16 | 16 | 16 | 16 | 0 |  |
+| Computer Science (01 & 02) | Overall | 2018–2019 (2) | 2 | 18 | 2 (2017, 2021) | 3 | 3 | 3 | 2 | 1 |  |
+| Computer Science (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 4 (2022–2025) | 8 | 8 | 8 | 8 | 0 |  |
+| Design & Technology | Overall + 7 option routes | 2019, 2022–2026 (6) | 41 | 369 | 7 (2019–2025) | 47 | 42 | 42 | 37 | 22 |  |
+| Drama (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 24 | 11 | 12 | 24 | 25 |  |
+| English Language (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 16 (2017–2025) | 43 | 32 | 32 | 43 | 22 |  |
+| English Language 2.0 (01 02) | Overall | 2022–2026 (5) | 5 | 45 | 8 (2022–2025) | 22 | 16 | 16 | 22 | 12 |  |
+| English Literature (01 02) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 9 (2017–2025) | 20 | 20 | 20 | 20 | 0 |  |
+| French (1FR0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 8 (2018–2025) | 60 | 60 | 48 | 60 | 12 |  |
+| French (1FR1) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
+| Geography A (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Geography B (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| German (1GN0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 8 (2018–2025) | 60 | 60 | 48 | 60 | 12 |  |
+| German (1GN1) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
+| Greek (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 46 | 46 | 36 | 46 | 10 |  |
+| Gujarati (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 6 (2020–2025) | 38 | 38 | 30 | 38 | 8 |  |
+| History | Overall + 507 option routes | 2018–2019, 2022–2026 (7) | 772 | 6,948 | 9 (2017–2025) | 146 | 145 | 145 | 146 | 2 |  |
+| Italian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 49 | 49 | 39 | 49 | 10 |  |
+| Japanese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 46 | 46 | 36 | 46 | 10 |  |
+| Mathematics (Foundation) (1F 2F 3F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 14 (2017–2025) | 72 | 72 | 72 | 72 | 6 |  |
+| Music (01 02 03) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 20 | 9 | 8 | 20 | 23 |  |
+| Persian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 6 (2020–2025) | 38 | 38 | 29 | 38 | 9 |  |
+| Physical Education (01 02 03 04) | Overall | 2018–2019, 2022–2026 (7) | 7 | 63 | 8 (2018–2025) | 28 | 16 | 16 | 28 | 24 |  |
+| Physical Education (Short Course) (01 & 02) | Overall | 2018–2019, 2022 (3) | 3 | 27 | 4 (2018–2020, 2022) | 5 | 4 | 4 | 5 | 2 |  |
+| Physics (Foundation) (1F 2F) | Foundation, Higher | 2018–2019, 2022–2026 (7) | 14 | 84 | 6 (2020–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Portuguese (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 6 (2020–2025) | 41 | 41 | 33 | 37 | 12 |  |
+| Psychology (01 02) | Overall | 2019, 2022–2026 (6) | 6 | 54 | 7 (2019–2025) | 14 | 14 | 14 | 14 | 0 |  |
+| Religious Studies A | Overall + 19 option routes | 2018–2019, 2022–2026 (7) | 100 | 900 | 8 (2018–2025) | 99 | 99 | 99 | 96 | 3 |  |
+| Religious Studies A (Short Course) | Overall + 5 option routes | 2018–2019, 2022 (3) | 15 | 135 | 4 (2018–2020, 2022) | 14 | 14 | 14 | 14 | 0 |  |
+| Religious Studies B | Overall + 40 option routes | 2018–2019, 2022–2026 (7) | 191 | 1,719 | 8 (2018–2025) | 131 | 128 | 130 | 122 | 13 |  |
+| Religious Studies B (Short Course) | Overall + 13 option routes | 2018–2019, 2022 (3) | 36 | 324 | 5 (2018–2022) | 54 | 54 | 54 | 49 | 5 |  |
+| Russian (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 52 | 52 | 42 | 52 | 10 |  |
+| Spanish (1SP0) | Foundation, Higher | 2018–2019, 2022–2025 (6) | 12 | 72 | 8 (2018–2025) | 60 | 60 | 46 | 60 | 14 |  |
+| Spanish (1SP1) | Foundation, Higher | 2026 (1) | 2 | 12 | — | — | — | — | — | 0 | No public paper page — not published by the board |
+| Statistics (Foundation) (1F 2F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 28 | 28 | 28 | 28 | 0 |  |
+| Turkish (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2022–2026 (5) | 10 | 60 | 6 (2020–2025) | 44 | 44 | 36 | 44 | 8 |  |
+| Urdu (Foundation) (1F 2F 3F 4F) | Foundation, Higher | 2019, 2022–2026 (6) | 12 | 72 | 7 (2019–2025) | 52 | 52 | 42 | 49 | 13 |  |
 
 ## GCSE — OCR
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ancient History | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 14 | 14 | 14 | 10 | 4 |  |
+| Ancient History | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 14 | 14 | 14 | 10 | 4 |  |
 | Art & Design: 3D Design | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | Art & Design: Art, Craft & Design | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | Art & Design: Critical & Contextual Studies | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
@@ -300,175 +302,175 @@ The component audit compares exam components, per tier, with the three most rece
 | Art & Design: Graphic Communication | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | Art & Design: Photography | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
 | Art & Design: Textile Design | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | — | — | — | — | — | 0 | No public paper page — not published by the board |
-| Biology A (Gateway Science) (J247F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Biology A (Gateway Science) (J247H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 14 | 2 |  |
-| Biology B (Twenty First Century Science) (J257F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Biology B (Twenty First Century Science) (J257H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Business | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| Chemistry A (Gateway Science) (J248F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Chemistry A (Gateway Science) (J248H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 14 | 2 |  |
-| Chemistry B (Twenty First Century Science) (J258F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Chemistry B (Twenty First Century Science) (J258H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Citizenship Studies | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Classical Civilisation | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 25 | 25 | 25 | 20 | 5 |  |
-| Classical Greek | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 30 | 30 | 30 | 23 | 7 |  |
-| Computer Science (J276) | Higher | 2018–2019 (2) | 2 | 18 | 2018–2021 (4) | 8 | 6 | 6 | 6 | 6 |  |
-| Computer Science (J277) | Higher | 2022–2026 (5) | 5 | 45 | 2022–2025 (4) | 8 | 8 | 8 | 8 | 0 |  |
-| Design & Technology | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 5 | 5 | 5 | 4 | 1 |  |
-| Drama | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 9 | 5 | 5 | 8 | 9 |  |
-| Economics | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| English Language | Higher | 2017–2019, 2022–2026 (8) | 8 | 72 | 2021–2025 (5) | 17 | 16 | 16 | 17 | 2 |  |
-| English Literature | Higher | 2017–2019, 2022–2026 (8) | 8 | 72 | 2021–2025 (5) | 14 | 14 | 14 | 10 | 4 |  |
-| Food Preparation & Nutrition | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 5 | 5 | 5 | 4 | 1 |  |
-| Geography A (Geographical Themes) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Geography B (Geography for Enquiring Minds) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| History A | Higher + 12 option routes | 2018–2019, 2022–2026 (7) | 54 | 486 | 2021–2025 (5) | 57 | 57 | 57 | 36 | 21 |  |
-| History B | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 71 | 71 | 71 | 43 | 28 |  |
-| Latin | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 30 | 30 | 30 | 24 | 6 |  |
-| Mathematics (J560F) | Foundation | 2017–2019, 2022–2026 (8) | 8 | 40 | 2017–2025 (9) | 45 | 45 | 45 | 39 | 10 |  |
-| Mathematics (J560H) | Higher | 2017–2019, 2022–2026 (8) | 8 | 56 | 2017–2025 (9) | 45 | 45 | 45 | 39 | 10 |  |
-| Media Studies | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2023–2025 (3) | 6 | 6 | 6 | 6 | 0 |  |
-| Music | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 5 | 5 | 5 | 4 | 1 |  |
-| Physical Education | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| Physics A (Gateway Science) (J249F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Physics A (Gateway Science) (J249H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 14 | 2 |  |
-| Physics B (Twenty First Century Science) (J259F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Physics B (Twenty First Century Science) (J259H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 2018–2025 (8) | 16 | 16 | 16 | 12 | 4 |  |
-| Psychology | Higher | 2019, 2022–2026 (6) | 6 | 54 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| Religious Studies | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 39 | 39 | 39 | 28 | 11 |  |
-| Religious Studies (Short Course) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 2021–2025 (5) | 6 | 5 | 5 | 4 | 4 |  |
+| Biology A (Gateway Science) (J247F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Biology A (Gateway Science) (J247H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 14 | 2 |  |
+| Biology B (Twenty First Century Science) (J257F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Biology B (Twenty First Century Science) (J257H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Business | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| Chemistry A (Gateway Science) (J248F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Chemistry A (Gateway Science) (J248H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 14 | 2 |  |
+| Chemistry B (Twenty First Century Science) (J258F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Chemistry B (Twenty First Century Science) (J258H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Citizenship Studies | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Classical Civilisation | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 25 | 25 | 25 | 20 | 5 |  |
+| Classical Greek | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 30 | 30 | 30 | 23 | 7 |  |
+| Computer Science (J276) | Higher | 2018–2019 (2) | 2 | 18 | 4 (2018–2021) | 8 | 6 | 6 | 6 | 6 |  |
+| Computer Science (J277) | Higher | 2022–2026 (5) | 5 | 45 | 4 (2022–2025) | 8 | 8 | 8 | 8 | 0 |  |
+| Design & Technology | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 5 | 5 | 5 | 4 | 1 |  |
+| Drama | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 9 | 5 | 5 | 8 | 9 |  |
+| Economics | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| English Language | Higher | 2017–2019, 2022–2026 (8) | 8 | 72 | 8 (2021–2025) | 17 | 16 | 16 | 17 | 2 |  |
+| English Literature | Higher | 2017–2019, 2022–2026 (8) | 8 | 72 | 5 (2021–2025) | 14 | 14 | 14 | 10 | 4 |  |
+| Food Preparation & Nutrition | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 5 | 5 | 5 | 4 | 1 |  |
+| Geography A (Geographical Themes) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Geography B (Geography for Enquiring Minds) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| History A | Higher + 12 option routes | 2018–2019, 2022–2026 (7) | 54 | 486 | 5 (2021–2025) | 57 | 57 | 57 | 36 | 21 |  |
+| History B | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 71 | 71 | 71 | 43 | 28 |  |
+| Latin | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 30 | 30 | 30 | 24 | 6 |  |
+| Mathematics (J560F) | Foundation | 2017–2019, 2022–2026 (8) | 8 | 40 | 15 (2017–2025) | 45 | 45 | 45 | 39 | 10 |  |
+| Mathematics (J560H) | Higher | 2017–2019, 2022–2026 (8) | 8 | 56 | 15 (2017–2025) | 45 | 45 | 45 | 39 | 10 |  |
+| Media Studies | Higher | 2019, 2022–2026 (6) | 6 | 54 | 3 (2023–2025) | 6 | 6 | 6 | 6 | 0 |  |
+| Music | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 5 | 5 | 5 | 4 | 1 |  |
+| Physical Education | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| Physics A (Gateway Science) (J249F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Physics A (Gateway Science) (J249H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 14 | 2 |  |
+| Physics B (Twenty First Century Science) (J259F) | Foundation | 2018–2019, 2022–2026 (7) | 7 | 35 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Physics B (Twenty First Century Science) (J259H) | Higher | 2018–2019, 2022–2026 (7) | 7 | 49 | 8 (2018–2025) | 16 | 16 | 16 | 12 | 4 |  |
+| Psychology | Higher | 2019, 2022–2026 (6) | 6 | 54 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| Religious Studies | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 5 (2021–2025) | 39 | 39 | 39 | 28 | 11 |  |
+| Religious Studies (Short Course) | Higher | 2018–2019, 2022–2026 (7) | 7 | 63 | 6 (2021–2025) | 6 | 5 | 5 | 4 | 4 |  |
 
 ## AL — AQA
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Accounting | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 12 | 12 | 12 | 8 | 4 |  |
-| Art & Design | Overall + 6 option routes | 2019, 2022–2026 (6) | 42 | 252 | 2022–2023, 2025 (3) | 19 | 6 | 0 | 13 | 38 |  |
-| Bengali | Overall | 2022–2026 (5) | 5 | 30 | 2020, 2022–2025 (5) | 15 | 15 | 15 | 0 | 15 |  |
-| Biblical Hebrew | Overall | 2022–2026 (5) | 5 | 30 | 2022–2025 (4) | 12 | 12 | 12 | 0 | 12 |  |
-| Biology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 23 | 23 | 23 | 23 | 0 |  |
-| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 18 | 18 | 18 | 15 | 3 |  |
-| Chemistry | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 27 | 0 |  |
-| Computer Science | Overall + 5 option routes | 2019, 2022–2026 (6) | 31 | 186 | 2020–2025 (6) | 16 | 12 | 12 | 13 | 11 |  |
-| D&T: Fashion and Textiles | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 32 | 24 | 24 | 24 | 24 |  |
-| D&T: Product Design | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 32 | 24 | 24 | 24 | 24 |  |
-| Dance | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020, 2022–2025 (5) | 9 | 6 | 7 | 8 | 6 |  |
-| Drama and Theatre | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 14 | 6 | 6 | 12 | 18 |  |
-| Economics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 18 | 18 | 18 | 14 | 4 |  |
-| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 16 | 12 | 12 | 12 | 12 |  |
-| English Language and Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 22 | 18 | 18 | 16 | 14 |  |
-| English Literature A | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2020–2025 (6) | 16 | 12 | 12 | 10 | 14 |  |
-| English Literature B | Overall + 4 option routes | 2019, 2022–2026 (6) | 30 | 180 | 2020–2025 (6) | 28 | 24 | 24 | 20 | 16 |  |
-| Environmental Science | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 12 | 12 | 12 | 8 | 4 |  |
-| French | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2020–2025 (6) | 16 | 12 | 16 | 12 | 8 |  |
-| Further Mathematics | Overall + 3 option routes | 2019, 2022–2026 (6) | 24 | 144 | 2019–2025 (7) | 35 | 35 | 34 | 25 | 11 |  |
-| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 16 | 12 | 12 | 14 | 10 |  |
-| German | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2020–2025 (6) | 16 | 12 | 16 | 12 | 8 |  |
-| History | Overall + 99 option routes | 2019, 2022–2026 (6) | 539 | 3,234 | 2020–2025 (6) | 175 | 171 | 171 | 102 | 81 |  |
-| Law | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2020–2025 (6) | 24 | 24 | 24 | 16 | 8 |  |
-| Mathematics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 24 | 24 | 24 | 24 | 0 |  |
-| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 16 | 12 | 12 | 12 | 12 |  |
-| Modern Hebrew | Overall | 2022–2026 (5) | 5 | 30 | 2021–2025 (5) | 15 | 15 | 15 | 0 | 15 |  |
-| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020, 2022–2025 (5) | 13 | 5 | 5 | 12 | 17 |  |
-| Panjabi | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 17 | 18 | 12 | 7 |  |
-| Philosophy | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 12 | 12 | 12 | 7 | 5 |  |
-| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 16 | 12 | 12 | 12 | 12 |  |
-| Physics | Overall + 5 option routes | 2019, 2022–2026 (6) | 36 | 216 | 2017–2025 (9) | 72 | 72 | 72 | 62 | 10 |  |
-| Polish | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 11 | 7 |  |
-| Politics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 18 | 17 | 18 | 12 | 7 |  |
-| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 19 | 18 | 18 | 18 | 3 |  |
-| Religious Studies | Overall + 5 option routes | 2019, 2022–2026 (6) | 36 | 216 | 2020–2025 (6) | 36 | 36 | 36 | 14 | 22 |  |
-| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2020–2025 (6) | 18 | 18 | 18 | 17 | 1 |  |
-| Spanish | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2020–2025 (6) | 16 | 12 | 16 | 11 | 9 |  |
+| Accounting | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 12 | 12 | 12 | 8 | 4 |  |
+| Art & Design | Overall + 6 option routes | 2019, 2022–2026 (6) | 42 | 252 | 3 (2022–2023, 2025) | 19 | 6 | 0 | 13 | 38 |  |
+| Bengali | Overall | 2022–2026 (5) | 5 | 30 | 5 (2020, 2022–2025) | 15 | 15 | 15 | 0 | 15 |  |
+| Biblical Hebrew | Overall | 2022–2026 (5) | 5 | 30 | 4 (2022–2025) | 12 | 12 | 12 | 0 | 12 |  |
+| Biology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 23 | 23 | 23 | 23 | 0 |  |
+| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 18 | 18 | 18 | 15 | 3 |  |
+| Chemistry | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 27 | 0 |  |
+| Computer Science | Overall + 5 option routes | 2019, 2022–2026 (6) | 31 | 186 | 6 (2020–2025) | 16 | 12 | 12 | 13 | 11 |  |
+| D&T: Fashion and Textiles | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 32 | 24 | 24 | 24 | 24 |  |
+| D&T: Product Design | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 32 | 24 | 24 | 24 | 24 |  |
+| Dance | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2020, 2022–2025) | 9 | 6 | 7 | 8 | 6 |  |
+| Drama and Theatre | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 14 | 6 | 6 | 12 | 18 |  |
+| Economics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 18 | 18 | 18 | 14 | 4 |  |
+| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 16 | 12 | 12 | 12 | 12 |  |
+| English Language and Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 22 | 18 | 18 | 16 | 14 |  |
+| English Literature A | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 6 (2020–2025) | 16 | 12 | 12 | 10 | 14 |  |
+| English Literature B | Overall + 4 option routes | 2019, 2022–2026 (6) | 30 | 180 | 6 (2020–2025) | 28 | 24 | 24 | 20 | 16 |  |
+| Environmental Science | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 12 | 12 | 12 | 8 | 4 |  |
+| French | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 6 (2020–2025) | 16 | 12 | 16 | 12 | 8 |  |
+| Further Mathematics | Overall + 3 option routes | 2019, 2022–2026 (6) | 24 | 144 | 7 (2019–2025) | 35 | 35 | 34 | 25 | 11 |  |
+| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 16 | 12 | 12 | 14 | 10 |  |
+| German | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 6 (2020–2025) | 16 | 12 | 16 | 12 | 8 |  |
+| History | Overall + 99 option routes | 2019, 2022–2026 (6) | 539 | 3,234 | 6 (2020–2025) | 175 | 171 | 171 | 102 | 81 |  |
+| Law | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 6 (2020–2025) | 24 | 24 | 24 | 16 | 8 |  |
+| Mathematics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 16 | 12 | 12 | 12 | 12 |  |
+| Modern Hebrew | Overall | 2022–2026 (5) | 5 | 30 | 5 (2021–2025) | 15 | 15 | 15 | 0 | 15 |  |
+| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2020, 2022–2025) | 13 | 5 | 5 | 12 | 17 |  |
+| Panjabi | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 17 | 18 | 12 | 7 |  |
+| Philosophy | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 12 | 12 | 12 | 7 | 5 |  |
+| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 16 | 12 | 12 | 12 | 12 |  |
+| Physics | Overall + 5 option routes | 2019, 2022–2026 (6) | 36 | 216 | 9 (2017–2025) | 72 | 72 | 72 | 62 | 10 |  |
+| Polish | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 11 | 7 |  |
+| Politics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 18 | 17 | 18 | 12 | 7 |  |
+| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 19 | 18 | 18 | 18 | 3 |  |
+| Religious Studies | Overall + 5 option routes | 2019, 2022–2026 (6) | 36 | 216 | 6 (2020–2025) | 36 | 36 | 36 | 14 | 22 |  |
+| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 6 (2020–2025) | 18 | 18 | 18 | 17 | 1 |  |
+| Spanish | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 6 (2020–2025) | 16 | 12 | 16 | 11 | 9 |  |
 
 ## AL — Edexcel
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Arabic | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
-| Art and Design (3D Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Art and Design (Art, Craft and Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Art and Design (Fine Art) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Art and Design (Graphic Communication) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Art and Design (Photography) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Art and Design (Textile Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 15 | 7 | 0 | 10 | 28 |  |
-| Biology A (Salters Nuffield) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 58 | 54 | 54 | 58 | 8 |  |
-| Biology B | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 58 | 54 | 54 | 58 | 8 |  |
-| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 27 | 0 |  |
-| Chemistry | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 29 | 27 | 27 | 29 | 4 |  |
-| Chinese | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 19 | 19 | 18 | 19 | 1 |  |
-| Design and Technology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 12 | 7 | 7 | 12 | 10 |  |
-| Drama and Theatre | Overall + 3 option routes | 2019, 2022–2026 (6) | 9 | 54 | 2018–2025 (8) | 18 | 8 | 8 | 18 | 20 |  |
-| Economics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 27 | 0 |  |
-| Economics B | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 27 | 0 |  |
-| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 26 | 18 | 18 | 26 | 16 |  |
-| English Language & Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 35 | 27 | 27 | 35 | 16 |  |
-| English Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 34 | 27 | 27 | 34 | 14 |  |
-| French | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 22 | 22 | 22 | 22 | 0 |  |
-| Further Mathematics | Overall + 10 option routes | 2019, 2022–2026 (6) | 66 | 396 | 2019–2025 (7) | 70 | 70 | 70 | 69 | 1 |  |
-| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 30 | 24 | 24 | 30 | 12 |  |
-| German | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 22 | 22 | 22 | 22 | 0 |  |
-| Greek | Overall | 2022–2026 (5) | 5 | 30 | 2020, 2022–2025 (5) | 15 | 15 | 15 | 15 | 0 |  |
-| Gujarati | Overall | 2022–2026 (5) | 5 | 30 | 2022–2025 (4) | 12 | 12 | 12 | 12 | 0 |  |
-| History | Overall + 96 option routes | 2019, 2022–2026 (6) | 441 | 2,646 | 2017–2025 (9) | 237 | 230 | 230 | 237 | 14 |  |
-| History of Art | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 14 | 14 | 12 | 14 | 2 |  |
-| Italian | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 19 | 19 | 19 | 19 | 0 |  |
-| Japanese | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
-| Mathematics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 31 | 31 | 31 | 31 | 0 |  |
-| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 21 | 11 | 8 | 20 | 24 |  |
-| Music Technology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 24 | 14 | 14 | 24 | 20 |  |
-| Persian | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
-| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 28 | 16 | 16 | 28 | 24 |  |
-| Physics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 29 | 27 | 27 | 29 | 4 |  |
-| Politics | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 2019–2025 (7) | 28 | 28 | 28 | 28 | 0 |  |
-| Portuguese | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
-| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 27 | 0 |  |
-| Religious Studies | Overall + 12 option routes | 2019, 2022–2026 (6) | 64 | 384 | 2018–2025 (8) | 65 | 65 | 65 | 63 | 2 |  |
-| Russian | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 19 | 19 | 18 | 19 | 1 |  |
-| Spanish | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 22 | 22 | 22 | 22 | 0 |  |
-| Statistics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2019–2025 (7) | 21 | 21 | 21 | 21 | 0 |  |
-| Turkish | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
-| Urdu | Overall | 2022–2026 (5) | 5 | 30 | 2020–2025 (6) | 18 | 18 | 18 | 18 | 0 |  |
+| Arabic | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
+| Art and Design (3D Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Art and Design (Art, Craft and Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Art and Design (Fine Art) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Art and Design (Graphic Communication) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Art and Design (Photography) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Art and Design (Textile Design) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 15 | 7 | 0 | 10 | 28 |  |
+| Biology A (Salters Nuffield) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 58 | 54 | 54 | 58 | 8 |  |
+| Biology B | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 58 | 54 | 54 | 58 | 8 |  |
+| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 27 | 0 |  |
+| Chemistry | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 29 | 27 | 27 | 29 | 4 |  |
+| Chinese | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 19 | 19 | 18 | 19 | 1 |  |
+| Design and Technology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 12 | 7 | 7 | 12 | 10 |  |
+| Drama and Theatre | Overall + 3 option routes | 2019, 2022–2026 (6) | 9 | 54 | 8 (2018–2025) | 18 | 8 | 8 | 18 | 20 |  |
+| Economics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 27 | 0 |  |
+| Economics B | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 27 | 0 |  |
+| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 26 | 18 | 18 | 26 | 16 |  |
+| English Language & Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 35 | 27 | 27 | 35 | 16 |  |
+| English Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 34 | 27 | 27 | 34 | 14 |  |
+| French | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 22 | 22 | 22 | 22 | 0 |  |
+| Further Mathematics | Overall + 10 option routes | 2019, 2022–2026 (6) | 66 | 396 | 7 (2019–2025) | 70 | 70 | 70 | 69 | 1 |  |
+| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 30 | 24 | 24 | 30 | 12 |  |
+| German | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 22 | 22 | 22 | 22 | 0 |  |
+| Greek | Overall | 2022–2026 (5) | 5 | 30 | 5 (2020, 2022–2025) | 15 | 15 | 15 | 15 | 0 |  |
+| Gujarati | Overall | 2022–2026 (5) | 5 | 30 | 4 (2022–2025) | 12 | 12 | 12 | 12 | 0 |  |
+| History | Overall + 96 option routes | 2019, 2022–2026 (6) | 441 | 2,646 | 9 (2017–2025) | 237 | 230 | 230 | 237 | 14 |  |
+| History of Art | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 14 | 14 | 12 | 14 | 2 |  |
+| Italian | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 19 | 19 | 19 | 19 | 0 |  |
+| Japanese | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
+| Mathematics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 31 | 31 | 31 | 31 | 0 |  |
+| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2018–2025) | 21 | 11 | 8 | 20 | 24 |  |
+| Music Technology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 24 | 14 | 14 | 24 | 20 |  |
+| Persian | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
+| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 28 | 16 | 16 | 28 | 24 |  |
+| Physics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 29 | 27 | 27 | 29 | 4 |  |
+| Politics | Overall + 2 option routes | 2019, 2022–2026 (6) | 18 | 108 | 7 (2019–2025) | 28 | 28 | 28 | 28 | 0 |  |
+| Portuguese | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
+| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 27 | 0 |  |
+| Religious Studies | Overall + 12 option routes | 2019, 2022–2026 (6) | 64 | 384 | 8 (2018–2025) | 65 | 65 | 65 | 63 | 2 |  |
+| Russian | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 19 | 19 | 18 | 19 | 1 |  |
+| Spanish | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 22 | 22 | 22 | 22 | 0 |  |
+| Statistics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 7 (2019–2025) | 21 | 21 | 21 | 21 | 0 |  |
+| Turkish | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
+| Urdu | Overall | 2022–2026 (5) | 5 | 30 | 6 (2020–2025) | 18 | 18 | 18 | 18 | 0 |  |
 
 ## AL — OCR
 
 | Subject | Tiers | Boundary series | Boundary sheets | Boundary grades | Paper series | Papers | QP | MS | ER | Missing docs (covered) | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Ancient History | Overall + 9 option routes | 2019, 2022–2026 (6) | 33 | 198 | 2021–2025 (5) | 30 | 30 | 30 | 24 | 6 |  |
-| Art and Design | Overall | 2019, 2023–2026 (5) | 5 | 30 | 2019 (1) | 1 | 1 | 0 | 0 | 2 |  |
-| Biology A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 23 | 4 |  |
-| Biology B (Advancing Biology) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 18 | 9 |  |
-| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Chemistry A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 24 | 3 |  |
-| Chemistry B (Salters) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 24 | 3 |  |
-| Classical Civilisation | Overall + 16 option routes | 2019, 2022–2026 (6) | 102 | 612 | 2021–2025 (5) | 45 | 45 | 45 | 36 | 9 |  |
-| Classical Greek | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 20 | 20 | 20 | 16 | 4 |  |
-| Computer Science | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 10 | 10 | 10 | 10 | 0 |  |
-| Design and Technology | Overall + 3 option routes | 2019, 2022–2026 (6) | 24 | 144 | 2021–2025 (5) | 30 | 30 | 30 | 15 | 15 |  |
-| Drama and Theatre | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2022–2025 (4) | 34 | 30 | 30 | 20 | 22 |  |
-| Economics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| English Language and Literature (EMC) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| English Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 14 | 10 | 10 | 14 | 8 |  |
-| Film Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 10 | 10 | 10 | 8 | 2 |  |
-| Further Mathematics A | Overall + 6 option routes | 2019, 2022–2026 (6) | 42 | 252 | 2019–2025 (7) | 42 | 42 | 42 | 32 | 10 |  |
-| Further Mathematics B (MEI) | Overall + 30 option routes | 2019, 2022–2026 (6) | 161 | 966 | 2019–2025 (7) | 62 | 62 | 61 | 40 | 23 |  |
-| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Geology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| History A | Overall + 69 option routes | 2019, 2022–2026 (6) | 75 | 450 | 2018, 2021–2025 (6) | 298 | 294 | 294 | 160 | 146 |  |
-| Latin | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 20 | 20 | 20 | 16 | 4 |  |
-| Law (H415) | Overall | 2019 (1) | 1 | 6 | 2022–2025 (4) | 16 | 16 | 16 | 16 | 0 |  |
-| Law (H418) | Overall + 2 option routes | 2022–2026 (5) | 11 | 66 | 2022–2025 (4) | 16 | 16 | 16 | 16 | 0 |  |
-| Mathematics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 24 | 24 | 23 | 24 | 1 |  |
-| Mathematics B (MEI) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2018–2025 (8) | 24 | 24 | 24 | 24 | 0 |  |
-| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2023–2025 (3) | 6 | 6 | 6 | 6 | 0 |  |
-| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 5 | 5 | 5 | 4 | 1 |  |
-| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Physics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 24 | 3 |  |
-| Physics B (Advancing Physics) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2017–2025 (9) | 27 | 27 | 27 | 21 | 6 |  |
-| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
-| Religious Studies | Overall + 1 option routes | 2019, 2022–2026 (6) | 7 | 42 | 2021–2025 (5) | 34 | 34 | 34 | 24 | 10 |  |
-| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 2021–2025 (5) | 15 | 15 | 15 | 12 | 3 |  |
+| Ancient History | Overall + 9 option routes | 2019, 2022–2026 (6) | 33 | 198 | 5 (2021–2025) | 30 | 30 | 30 | 24 | 6 |  |
+| Art and Design | Overall | 2019, 2023–2026 (5) | 5 | 30 | 1 (2019) | 1 | 1 | 0 | 0 | 2 |  |
+| Biology A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 23 | 4 |  |
+| Biology B (Advancing Biology) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 18 | 9 |  |
+| Business | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Chemistry A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 24 | 3 |  |
+| Chemistry B (Salters) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 24 | 3 |  |
+| Classical Civilisation | Overall + 16 option routes | 2019, 2022–2026 (6) | 102 | 612 | 5 (2021–2025) | 45 | 45 | 45 | 36 | 9 |  |
+| Classical Greek | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 20 | 20 | 20 | 16 | 4 |  |
+| Computer Science | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 10 | 10 | 10 | 10 | 0 |  |
+| Design and Technology | Overall + 3 option routes | 2019, 2022–2026 (6) | 24 | 144 | 5 (2021–2025) | 30 | 30 | 30 | 15 | 15 |  |
+| Drama and Theatre | Overall | 2019, 2022–2026 (6) | 6 | 36 | 4 (2022–2025) | 34 | 30 | 30 | 20 | 22 |  |
+| Economics | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| English Language | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| English Language and Literature (EMC) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| English Literature | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 14 | 10 | 10 | 14 | 8 |  |
+| Film Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 10 | 10 | 10 | 8 | 2 |  |
+| Further Mathematics A | Overall + 6 option routes | 2019, 2022–2026 (6) | 42 | 252 | 7 (2019–2025) | 42 | 42 | 42 | 32 | 10 |  |
+| Further Mathematics B (MEI) | Overall + 30 option routes | 2019, 2022–2026 (6) | 161 | 966 | 7 (2019–2025) | 62 | 62 | 61 | 40 | 23 |  |
+| Geography | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Geology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| History A | Overall + 69 option routes | 2019, 2022–2026 (6) | 75 | 450 | 6 (2018, 2021–2025) | 298 | 294 | 294 | 160 | 146 |  |
+| Latin | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 20 | 20 | 20 | 16 | 4 |  |
+| Law (H415) | Overall | 2019 (1) | 1 | 6 | 4 (2022–2025) | 16 | 16 | 16 | 16 | 0 |  |
+| Law (H418) | Overall + 2 option routes | 2022–2026 (5) | 11 | 66 | 4 (2022–2025) | 16 | 16 | 16 | 16 | 0 |  |
+| Mathematics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 24 | 24 | 23 | 24 | 1 |  |
+| Mathematics B (MEI) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 8 (2018–2025) | 24 | 24 | 24 | 24 | 0 |  |
+| Media Studies | Overall | 2019, 2022–2026 (6) | 6 | 36 | 3 (2023–2025) | 6 | 6 | 6 | 6 | 0 |  |
+| Music | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 5 | 5 | 5 | 4 | 1 |  |
+| Physical Education | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Physics A | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 24 | 3 |  |
+| Physics B (Advancing Physics) | Overall | 2019, 2022–2026 (6) | 6 | 36 | 9 (2017–2025) | 27 | 27 | 27 | 21 | 6 |  |
+| Psychology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
+| Religious Studies | Overall + 1 option routes | 2019, 2022–2026 (6) | 7 | 42 | 5 (2021–2025) | 34 | 34 | 34 | 24 | 10 |  |
+| Sociology | Overall | 2019, 2022–2026 (6) | 6 | 36 | 5 (2021–2025) | 15 | 15 | 15 | 12 | 3 |  |
 
 
 ## Remaining gaps: subjects with no public papers
@@ -604,7 +606,6 @@ These are the 2,119 missing document links that remain. They are not download fa
 | ocr-gcse-classical-greek-2025 | GCSE | OCR | `^Classical Greek$` | — | — | `^June 2025$` | — | — | `^03$` | er | 1 | not published by the board | No examiner report is published for Prose Literature B in June 2025. |
 | ocr-gcse-combined-a-2025 | GCSE | OCR | `^Combined Science A` | — | — | `^June 2025$` | — | — | `^03$` | er | 1 | not published by the board | No examiner report is published for Paper 3 Foundation in June 2025. |
 | ocr-gcse-j125-june2025-er | GCSE | OCR | `^Religious Studies \(Short Course\)$` | — | — | `^June 2025$` | — | — | — | er | 1 | not published by the board | OCR's J125 assessment page lists the June 2025 question paper and mark scheme only; no examiner report is listed. |
-| ocr-gcse-rs-nov25-01-qp-ms | GCSE | OCR | `^Religious Studies$` | — | — | `^November 2025$` | — | — | `^01$` | qp/ms | 0 | not published by the board | OCR lists only an examiner report for J625/01 in November 2025; no question paper or mark scheme is published for that component. |
 
 | **Total** | | | | | | | | | | | **2,119** | | |
 
@@ -639,4 +640,4 @@ These 476 exceptions cover boundary series/tier years that do not have a matchin
 
 ## Previous passes
 
-The first pass added the Edexcel GCSE English Language 2.0 (`1EN2`) June 2022 boundary row, recovered hundreds of official AQA/Edexcel/OCR paper links through parser and importer fixes, corrected OCR A-Level mislabelled January 2024 papers, removed OCR supplementary non-paper rows, and created the exception registry. The exact first-pass recovered-URL list is preserved in git history. The second pass (this report) added J125 and J276, recovered Edexcel MFL speaking materials, added paired-grade tables, and rechecked the exception sample, 25 boundary rows and every built subject page.
+The first pass added the Edexcel GCSE English Language 2.0 (`1EN2`) June 2022 boundary row, recovered hundreds of official AQA/Edexcel/OCR paper links through parser and importer fixes, corrected OCR A-Level mislabelled January 2024 papers, removed OCR supplementary non-paper rows, and created the exception registry. The exact first-pass recovered-URL list is preserved in git history. The second pass (this report) added J125 and J276, recovered Edexcel MFL speaking materials, added paired-grade tables, and rechecked the exception sample, 25 boundary rows and every built subject page. A follow-up check fixed ZIP link handling, corrected report subject matching and series counts, tightened paired-grade validation, and removed one unused rule.

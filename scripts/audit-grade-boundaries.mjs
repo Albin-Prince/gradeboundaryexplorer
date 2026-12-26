@@ -579,6 +579,7 @@ const PAPER_ALIAS = {
   "AL|Edexcel|Biology B": "Biology",
   "AL|Edexcel|Economics A": "Economics",
   "AL|Edexcel|Design and Technology": "Product Design",
+  "AL|Edexcel|English Language & Literature": "English Language and Literature",
   "AL|OCR|Law (H415)": "Law",
   "AL|OCR|Law (H418)": "Law",
 };
@@ -598,7 +599,16 @@ function resolvePaperSubject(level, board, subject, paperNames) {
   if (Object.prototype.hasOwnProperty.call(PAPER_ALIAS, key)) return PAPER_ALIAS[key];
   if (paperNames.includes(subject)) return subject;
   const n = normName(subject);
-  return paperNames.find((name) => normName(name) === n);
+  const match = paperNames.find((name) => normName(name) === n);
+  if (!match) return undefined;
+  const parentheticals = (value) =>
+    (String(value).match(/\([^)]*\)/g) ?? []).map((part) => normName(part)).filter(Boolean);
+  const subjectCodes = parentheticals(subject);
+  const matchCodes = parentheticals(match);
+  if (subjectCodes.length && matchCodes.length && subjectCodes.join("|") !== matchCodes.join("|")) {
+    return undefined;
+  }
+  return match;
 }
 
 function loadPaperData() {
@@ -1139,25 +1149,6 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   // Combined Science double awards publish paired grades (9-9 to 1-1), which
   // do not fit the single-grade GCSE schema. They live in their own dataset;
   // validate them here so missing tiers, years, grades or bad ladders fail.
-  const PAIR_GRADES = [
-    "9-9",
-    "9-8",
-    "8-8",
-    "8-7",
-    "7-7",
-    "7-6",
-    "6-6",
-    "6-5",
-    "5-5",
-    "5-4",
-    "4-4",
-    "4-3",
-    "3-3",
-    "3-2",
-    "2-2",
-    "2-1",
-    "1-1",
-  ];
   const DOUBLE_AWARD_YEARS = ["2018", "2019", "2022", "2023", "2024", "2025", "2026"];
   const doublePath = path.join(ROOT, "src/data/double-award-grades.json");
   let pairedCount = 0;
@@ -1165,8 +1156,17 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   if (!fs.existsSync(doublePath)) {
     errors.push("double-award: missing src/data/double-award-grades.json");
   } else {
-    const paired = JSON.parse(fs.readFileSync(doublePath, "utf8")).boards ?? {};
-    const pairKeys = new Set(PAIR_GRADES);
+    const doubleAward = JSON.parse(fs.readFileSync(doublePath, "utf8"));
+    const PAIR_GRADES = doubleAward.grade_order;
+    if (!Array.isArray(PAIR_GRADES) || PAIR_GRADES.length !== 17) {
+      errors.push("double-award: grade_order must list all 17 paired grades");
+    }
+    if (JSON.stringify(doubleAward.tiers) !== JSON.stringify(["Foundation", "Higher"])) {
+      errors.push("double-award: tiers must be Foundation and Higher");
+    }
+    const pairGrades = Array.isArray(PAIR_GRADES) ? PAIR_GRADES : [];
+    const paired = doubleAward.boards ?? {};
+    const pairKeys = new Set(pairGrades);
     for (const entry of exceptions.paperOnlySubjects ?? []) {
       const subject = paired[entry.board]?.[entry.subject];
       if (!subject) {
@@ -1203,15 +1203,25 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
             );
             continue;
           }
-          const allowed =
-            tierName === "Foundation" ? PAIR_GRADES.slice(8) : PAIR_GRADES.slice(0, 13);
-          const outside = keys.find((key) => !allowed.includes(key));
-          if (outside) {
+          const required =
+            tierName === "Foundation"
+              ? pairGrades.slice(8)
+              : year === "2018"
+                ? pairGrades.slice(0, 13)
+                : pairGrades.slice(0, 12);
+          const missingGrade = required.find((grade) => !keys.includes(grade));
+          if (missingGrade) {
             errors.push(
-              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} grade ${outside} outside tier ladder`,
+              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} missing grade ${missingGrade}`,
             );
           }
-          const ordered = PAIR_GRADES.filter((grade) => keys.includes(grade));
+          const extraGrade = keys.find((grade) => !required.includes(grade));
+          if (extraGrade) {
+            errors.push(
+              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} grade ${extraGrade} outside tier ladder`,
+            );
+          }
+          const ordered = pairGrades.filter((grade) => keys.includes(grade));
           let previous = Infinity;
           for (const grade of ordered) {
             const value = ladder[grade];
@@ -1226,19 +1236,6 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
               );
             }
             previous = value;
-          }
-          const required = tierName === "Foundation" ? PAIR_GRADES.slice(8) : null;
-          if (required) {
-            const missingGrade = required.find((grade) => !keys.includes(grade));
-            if (missingGrade) {
-              errors.push(
-                `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} missing grade ${missingGrade}`,
-              );
-            }
-          } else if (!keys.includes("4-3") || (keys.includes("3-3") && keys.length !== 13)) {
-            errors.push(
-              `double-award: ${entry.board} ${entry.subject} ${tierName} ${year} incomplete higher ladder`,
-            );
           }
         }
         const extraYear = years.find((year) => !DOUBLE_AWARD_YEARS.includes(year));

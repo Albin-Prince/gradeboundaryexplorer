@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { signPaperButton } from "@/lib/courses.functions";
-import { isViewablePdf } from "@/lib/papers";
+import { isViewablePdf, isZipDocument } from "@/lib/papers";
 
 type PaperButton = { id: string; label: string; url?: string | null; storage_path?: string | null };
 type PaperRow = { id: string; title: string; buttons: PaperButton[] };
@@ -66,7 +66,7 @@ export function PapersView({ groups }: { groups?: PaperGroup[] | null }) {
   );
 }
 
-/** Board PDFs open in our own viewer; anything else keeps its normal tab. */
+/** Board PDFs open in our own viewer; ZIP archives and other files open directly. */
 function viewerUrl(url: string, label: string) {
   if (!isViewablePdf(url)) return url;
   return `/viewer/?src=${encodeURIComponent(url)}&title=${encodeURIComponent(label)}`;
@@ -75,6 +75,7 @@ function viewerUrl(url: string, label: string) {
 function PaperLink({ button }: { button: PaperButton }) {
   const sign = useServerFn(signPaperButton);
   const [loading, setLoading] = useState(false);
+  const zipLabel = isZipDocument(button.url ?? "") ? " (ZIP)" : "";
 
   async function openFile() {
     if (loading || (!button.url && !button.storage_path)) return;
@@ -112,7 +113,7 @@ function PaperLink({ button }: { button: PaperButton }) {
       disabled={loading || (!button.url && !button.storage_path)}
       className="inline-flex items-center rounded-md border border-border bg-white px-2.5 py-1 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:bg-accent hover:text-primary disabled:cursor-wait disabled:opacity-60"
     >
-      {loading ? "Opening…" : button.label}
+      {loading ? "Opening…" : `${button.label}${zipLabel}`}
     </button>
   );
 }

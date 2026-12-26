@@ -22,6 +22,7 @@
     "data:build": "node scripts/import-boundaries.mjs && node scripts/import-a-level.mjs && node scripts/build-catalog.mjs",
     "papers:refresh": "node scripts/refresh-papers.mjs",
     "data:verify": "node scripts/audit-grade-boundaries.mjs",
+    "report:coverage": "node scripts/generate-coverage-report.mjs",
     "data:crosscheck": "node scripts/verify-boundaries.mjs",
     "data:crosscheck:aqa": "node scripts/verify-aqa-all.mjs",
     "check:build": "node scripts/check-build.mjs",

@@ -78,7 +78,9 @@ export function isViewablePdf(url: string): boolean {
     if (parsed.protocol !== "https:") return false;
     if (parsed.username || parsed.password) return false;
     const host = parsed.hostname.toLowerCase();
-    if (BOARD_HOSTS.some((pattern) => pattern.test(host))) return true;
+    if (BOARD_HOSTS.some((pattern) => pattern.test(host))) {
+      return /\.pdf$/i.test(parsed.pathname);
+    }
     if (host === SANITY_HOST) {
       return parsed.pathname.startsWith(SANITY_FILES_PREFIX) && /\.pdf$/i.test(parsed.pathname);
     }
@@ -89,6 +91,29 @@ export function isViewablePdf(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Official board ZIP archives, such as Edexcel MFL speaking-material packs. */
+export function isZipDocument(url: string): boolean {
+  if (typeof url !== "string" || url.length === 0 || url.length > MAX_PDF_URL_LENGTH) return false;
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return false;
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase();
+    return BOARD_HOSTS.some((pattern) => pattern.test(host)) && /\.zip$/i.test(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+export type DocumentLinkKind = "viewer" | "zip" | "direct";
+
+/** PDFs use the in-site viewer; ZIP archives and other links open directly. */
+export function documentLinkKind(url: string): DocumentLinkKind {
+  if (isViewablePdf(url)) return "viewer";
+  if (isZipDocument(url)) return "zip";
+  return "direct";
 }
 
 /** Same-origin path only, so the back link cannot be used for an open redirect. */

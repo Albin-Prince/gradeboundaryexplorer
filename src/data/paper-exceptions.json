@@ -1360,20 +1360,6 @@
       "note": "AQA published the November 2021 Chemistry Paper 1 Higher question paper and examiner report, but no mark scheme is listed on the public assessment resources page."
     },
     {
-      "id": "ocr-gcse-rs-nov25-01-qp-ms",
-      "level": "GCSE",
-      "board": "OCR",
-      "subject": "^Religious Studies$",
-      "series": "^November 2025$",
-      "code": "^01$",
-      "docs": [
-        "qp",
-        "ms"
-      ],
-      "reason": "not published by the board",
-      "note": "OCR lists only an examiner report for J625/01 in November 2025; no question paper or mark scheme is published for that component."
-    },
-    {
       "id": "ocr-gcse-j276-nov2020-papers",
       "level": "GCSE",
       "board": "OCR",

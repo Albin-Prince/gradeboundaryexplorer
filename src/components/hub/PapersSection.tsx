@@ -7,6 +7,7 @@ import { getSubjectPapers } from "@/lib/papers.functions";
 import {
   countDocuments,
   docViewerLinks,
+  documentLinkKind,
   seriesHeaderReport,
   type PaperDocKey,
   type PaperEntry,
@@ -472,6 +473,43 @@ function DocLink({
     );
   }
 
+  const kind = documentLinkKind(links.src);
+  const zip = kind === "zip";
+  const className = `inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
+    emphasis
+      ? "border-primary/30 bg-accent text-primary hover:border-primary"
+      : docKey === "ms"
+        ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
+        : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"
+  }`;
+  const title = zip ? `${label} (ZIP download) — ${base}` : `${label} — ${base}`;
+  const body = (
+    <>
+      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="hidden sm:inline">
+        {label}
+        {zip ? " (ZIP)" : ""}
+      </span>
+      <span className="sm:hidden">
+        {short}
+        {zip ? " ZIP" : ""}
+      </span>
+    </>
+  );
+  if (kind !== "viewer") {
+    return (
+      <a
+        href={links.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+        title={title}
+        aria-label={zip ? `${label} (ZIP download) — ${base}` : undefined}
+      >
+        {body}
+      </a>
+    );
+  }
   return (
     <Link
       to="/viewer/"
@@ -481,18 +519,10 @@ function DocLink({
         base,
         back: backPath,
       }}
-      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors ${
-        emphasis
-          ? "border-primary/30 bg-accent text-primary hover:border-primary"
-          : docKey === "ms"
-            ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
-            : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"
-      }`}
-      title={`${label} — ${base}`}
+      className={className}
+      title={title}
     >
-      <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-      <span className="hidden sm:inline">{label}</span>
-      <span className="sm:hidden">{short}</span>
+      {body}
     </Link>
   );
 }
