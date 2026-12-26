@@ -1,0 +1,1080 @@
+{
+  "version": 1,
+  "source": "Board specification topic lists for the most-used GCSE and A-Level subjects (AQA, Edexcel, OCR). Topics are main specification areas, not invented question data.",
+  "rules": [
+    {
+      "id": "aqa-gcse-maths",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Mathematics$",
+      "defaultTopic": "Number; Algebra; Ratio, proportion and rates of change; Geometry and measures; Probability; Statistics"
+    },
+    {
+      "id": "aqa-gcse-english-language",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^English Language$",
+      "defaultTopic": "Explorations in creative reading and writing; Writers' viewpoints and perspectives; Spoken language endorsement",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Explorations in creative reading and writing" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Writers' viewpoints and perspectives" },
+        { "match": "Coursework|Spoken|\\b3\\b", "topic": "Spoken language endorsement" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-english-literature",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^English Literature$",
+      "defaultTopic": "Shakespeare and the 19th-century novel; Modern texts and poetry",
+      "components": [
+        { "match": "Paper 1|\\b1(M|N|P)?\\b", "topic": "Shakespeare and the 19th-century novel" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Modern texts and poetry" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-biology",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Biology$",
+      "defaultTopic": "Cell biology; Organisation; Infection and response; Bioenergetics; Homeostasis and response; Inheritance, variation and evolution; Ecology",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Cell biology; Organisation; Infection and response; Bioenergetics" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "Homeostasis and response; Inheritance, variation and evolution; Ecology" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-chemistry",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Chemistry$",
+      "defaultTopic": "Atomic structure and the periodic table; Bonding, structure and the properties of matter; Quantitative chemistry; Chemical changes; Energy changes; The rate and extent of chemical change; Organic chemistry; Chemical analysis; Chemistry of the atmosphere; Using resources",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Atomic structure and the periodic table; Bonding, structure and the properties of matter; Quantitative chemistry; Chemical changes; Energy changes" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "The rate and extent of chemical change; Organic chemistry; Chemical analysis; Chemistry of the atmosphere; Using resources" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-physics",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Physics$",
+      "defaultTopic": "Energy; Electricity; Particle model of matter; Atomic structure; Forces; Waves; Magnetism and electromagnetism",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Energy; Electricity; Particle model of matter; Atomic structure" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "Forces; Waves; Magnetism and electromagnetism" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-combined-trilogy",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Trilogy$",
+      "defaultTopic": "Cell biology; Organisation; Infection and response; Bioenergetics; Homeostasis and response; Inheritance, variation and evolution; Ecology; Atomic structure and the periodic table; Bonding, structure and the properties of matter; Quantitative chemistry; Chemical changes; Energy changes; The rate and extent of chemical change; Organic chemistry; Chemical analysis; Chemistry of the atmosphere; Using resources; Energy; Electricity; Particle model of matter; Atomic structure; Forces; Waves; Magnetism and electromagnetism",
+      "components": [
+        { "match": "Biology Paper 1|\\bB1[FH]?\\b", "topic": "Cell biology; Organisation; Infection and response; Bioenergetics" },
+        { "match": "Biology Paper 2|\\bB2[FH]?\\b", "topic": "Homeostasis and response; Inheritance, variation and evolution; Ecology" },
+        { "match": "Chemistry Paper 1|\\bC1[FH]?\\b", "topic": "Atomic structure and the periodic table; Bonding, structure and the properties of matter; Quantitative chemistry; Chemical changes; Energy changes" },
+        { "match": "Chemistry Paper 2|\\bC2[FH]?\\b", "topic": "The rate and extent of chemical change; Organic chemistry; Chemical analysis; Chemistry of the atmosphere; Using resources" },
+        { "match": "Physics Paper 1|\\bP1[FH]?\\b", "topic": "Energy; Electricity; Particle model of matter; Atomic structure" },
+        { "match": "Physics Paper 2|\\bP2[FH]?\\b", "topic": "Forces; Waves; Magnetism and electromagnetism" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-combined-synergy",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Synergy$",
+      "defaultTopic": "Building blocks; Transport over larger distances; Interactions with the environment; Explaining change; Interactions over small and large distances; Guiding spaceship Earth towards a sustainable future"
+    },
+    {
+      "id": "aqa-gcse-history",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^History$",
+      "defaultTopic": "Period study and wider world depth study; Thematic study and British depth study",
+      "components": [
+        { "match": "Paper 1|\\b1[A-E]{2}\\b", "topic": "Period study and wider world depth study" },
+        { "match": "Paper 2|\\b2[A-E]{2}\\b", "topic": "Thematic study and British depth study" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-geography",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Geography$",
+      "defaultTopic": "Living with the physical environment; Challenges in the human environment; Geographical applications",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Living with the physical environment" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Challenges in the human environment" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Geographical applications" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-computer-science",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Computer Science",
+      "defaultTopic": "Computational thinking and problem solving; Programming; Data structures; Algorithms; Computer networks; Cyber security; Fundamentals of data representation; Computer systems; Relational databases and SQL; Ethical, legal and environmental impacts",
+      "components": [
+        { "match": "Paper 1|\\b1[A-C]?\\b", "topic": "Computational thinking and problem solving; Programming; Data structures; Algorithms; Computer networks; Cyber security" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Fundamentals of data representation; Computer systems; Computer networks and cyber security; Relational databases and SQL; Ethical, legal and environmental impacts" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-psychology",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Psychology$",
+      "defaultTopic": "Cognition and behaviour; Social context and behaviour",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Cognition and behaviour" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Social context and behaviour" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-business",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Business$",
+      "defaultTopic": "Business in the real world; Influences on business; Business operations; Human resources; Marketing; Finance",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Business in the real world; Influences on business; Business operations" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Human resources; Marketing; Finance" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-economics",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^Economics$",
+      "defaultTopic": "How markets work; How the economy works",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "How markets work" },
+        { "match": "Paper 2|\\b2\\b", "topic": "How the economy works" }
+      ]
+    },
+    {
+      "id": "aqa-gcse-mfl",
+      "qual": "GCSE",
+      "board": "AQA",
+      "subject": "^(French|Spanish|German|Italian|Chinese|Bengali|Urdu|Panjabi|Polish|Modern Hebrew)",
+      "defaultTopic": "Identity and culture; Local, national, international and global areas of interest; Current and future study and employment"
+    },
+    {
+      "id": "edexcel-gcse-maths",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Mathematics",
+      "defaultTopic": "Number; Algebra; Ratio, proportion and rates of change; Geometry and measures; Statistics and probability"
+    },
+    {
+      "id": "edexcel-gcse-english-language",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^English Language",
+      "defaultTopic": "Fiction and imaginative writing; Non-fiction and transactional writing",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Fiction and imaginative writing" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Non-fiction and transactional writing" },
+        { "match": "Spoken", "topic": "Spoken language endorsement" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-english-literature",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^English Literature( \\(|$)",
+      "defaultTopic": "Shakespeare and post-1914 British literature; 19th-century novel and poetry since 1789",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Shakespeare and post-1914 British literature" },
+        { "match": "Paper 2|\\b2([NP])?\\b", "topic": "19th-century novel and poetry since 1789" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-biology",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Biology",
+      "defaultTopic": "Key concepts in biology; Cells and control; Genetics; Natural selection and genetic modification; Health, disease and the development of medicines; Plant structures and their functions; Animal coordination, control and homeostasis; Exchange and transport in animals; Ecosystems and material cycles",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Key concepts in biology; Cells and control; Genetics; Natural selection and genetic modification; Health, disease and the development of medicines" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "Plant structures and their functions; Animal coordination, control and homeostasis; Exchange and transport in animals; Ecosystems and material cycles" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-chemistry",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Chemistry",
+      "defaultTopic": "Key concepts in chemistry; States of matter and mixtures; Chemical changes; Extracting metals and equilibria; Groups in the periodic table; Rates of reaction and energy changes; Fuels and Earth science",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Key concepts in chemistry; States of matter and mixtures; Chemical changes; Extracting metals and equilibria" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "Groups in the periodic table; Rates of reaction and energy changes; Fuels and Earth science" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-physics",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Physics",
+      "defaultTopic": "Key concepts of physics; Motion and forces; Conservation of energy; Waves; Light and the electromagnetic spectrum; Radioactivity; Energy – forces doing work; Forces and their effects; Electricity and circuits; Static electricity; Magnetism and the motor effect; Electromagnetic induction; Particle model; Forces and matter",
+      "components": [
+        { "match": "Paper 1|\\b1[FH]\\b", "topic": "Key concepts of physics; Motion and forces; Conservation of energy; Waves; Light and the electromagnetic spectrum; Radioactivity" },
+        { "match": "Paper 2|\\b2[FH]\\b", "topic": "Energy – forces doing work; Forces and their effects; Electricity and circuits; Static electricity; Magnetism and the motor effect; Electromagnetic induction; Particle model; Forces and matter" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-combined-science",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Combined Science",
+      "defaultTopic": "Key concepts in biology; Cells and control; Genetics; Natural selection and genetic modification; Health, disease and the development of medicines; Plant structures and their functions; Animal coordination, control and homeostasis; Exchange and transport in animals; Ecosystems and material cycles; Key concepts in chemistry; States of matter and mixtures; Chemical changes; Extracting metals and equilibria; Groups in the periodic table; Rates of reaction and energy changes; Fuels and Earth science; Key concepts of physics; Motion and forces; Conservation of energy; Waves; Light and the electromagnetic spectrum; Radioactivity; Energy – forces doing work; Forces and their effects; Electricity and circuits; Static electricity; Magnetism and the motor effect; Electromagnetic induction; Particle model; Forces and matter",
+      "components": [
+        { "match": "Biology Paper 1|Biology 1", "topic": "Key concepts in biology; Cells and control; Genetics; Natural selection and genetic modification; Health, disease and the development of medicines" },
+        { "match": "Biology Paper 2|Biology 2", "topic": "Plant structures and their functions; Animal coordination, control and homeostasis; Exchange and transport in animals; Ecosystems and material cycles" },
+        { "match": "Chemistry Paper 1|Chemistry 1", "topic": "Key concepts in chemistry; States of matter and mixtures; Chemical changes; Extracting metals and equilibria" },
+        { "match": "Chemistry Paper 2|Chemistry 2", "topic": "Groups in the periodic table; Rates of reaction and energy changes; Fuels and Earth science" },
+        { "match": "Physics Paper 1|Physics 1", "topic": "Key concepts of physics; Motion and forces; Conservation of energy; Waves; Light and the electromagnetic spectrum; Radioactivity" },
+        { "match": "Physics Paper 2|Physics 2", "topic": "Energy – forces doing work; Forces and their effects; Electricity and circuits; Static electricity; Magnetism and the motor effect; Electromagnetic induction; Particle model; Forces and matter" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-history",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^History$",
+      "defaultTopic": "British thematic study and historic environment; Period study and British depth study; Modern depth study",
+      "components": [
+        { "match": "Paper 1|Paper B", "topic": "British thematic study and historic environment" },
+        { "match": "Paper 2|Paper P", "topic": "Period study and British depth study" },
+        { "match": "Paper 3|Option 3", "topic": "Modern depth study" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-geography-a",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Geography A",
+      "defaultTopic": "The physical environment; The human environment; Geographical investigations",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "The physical environment" },
+        { "match": "Paper 2|\\b2\\b", "topic": "The human environment" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Geographical investigations" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-geography-b",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Geography B",
+      "defaultTopic": "Global geographical issues; UK geographical issues; People and environment issues",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Global geographical issues" },
+        { "match": "Paper 2|\\b2\\b", "topic": "UK geographical issues" },
+        { "match": "Paper 3|\\b3\\b", "topic": "People and environment issues" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-computer-science",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Computer Science",
+      "defaultTopic": "Computational thinking; Programming; Data; Computers; Networks; Cyber security; Algorithms; Data structures; Problem solving",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Computational thinking; Programming; Data; Computers; Networks; Cyber security; Relational databases" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Algorithms; Programming constructs; Data types and structures; Problem solving" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-psychology",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Psychology",
+      "defaultTopic": "Development; Memory; Psychological problems; The brain and neuropsychology; Social influence; Research methods; Criminal psychology; The self; Perception; Sleep and dreaming",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Development; Memory; Psychological problems; The brain and neuropsychology; Social influence" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Research methods; Criminal psychology; The self; Perception; Sleep and dreaming" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-business",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Business",
+      "defaultTopic": "Enterprise and entrepreneurship; Spotting a business opportunity; Putting a business idea into practice; Making the business effective; Understanding external influences on business; Growing the business; Making marketing decisions; Making product decisions; Making financial decisions; Making human resource decisions",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Enterprise and entrepreneurship; Spotting a business opportunity; Putting a business idea into practice; Making the business effective; Understanding external influences on business" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Growing the business; Making marketing decisions; Making product decisions; Making financial decisions; Making human resource decisions" }
+      ]
+    },
+    {
+      "id": "edexcel-gcse-mfl",
+      "qual": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(French|Spanish|German|Arabic|Chinese|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Turkish|Urdu|Biblical Hebrew)",
+      "defaultTopic": "Identity and culture; Local area, holiday and travel; School; Future aspirations, study and work; International and global dimension"
+    },
+    {
+      "id": "ocr-gcse-maths",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Mathematics",
+      "defaultTopic": "Number; Algebra; Ratio, proportion and rates of change; Geometry and measures; Probability; Statistics"
+    },
+    {
+      "id": "ocr-gcse-english-language",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^English Language$",
+      "defaultTopic": "Communicating and informing; Exploring effects and impact",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Communicating and informing" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Exploring effects and impact" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-english-literature",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^English Literature$",
+      "defaultTopic": "Shakespeare and poetry; Modern drama and 19th-century prose",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Shakespeare and poetry" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Modern drama and 19th-century prose" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-biology-a",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Biology A",
+      "defaultTopic": "Cell level systems; Scaling up; Organism level systems; Community level systems; Genes, inheritance and selection; Global challenges",
+      "components": [
+        { "match": "Paper [13]|\\b0[13]\\b", "topic": "Cell level systems; Scaling up; Organism level systems" },
+        { "match": "Paper [24]|\\b0[24]\\b", "topic": "Community level systems; Genes, inheritance and selection; Global challenges" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-chemistry-a",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Chemistry A",
+      "defaultTopic": "Particles; Elements, compounds and mixtures; Chemical reactions; Predicting and identifying reactions and products; Monitoring and controlling chemical reactions; Global challenges",
+      "components": [
+        { "match": "Paper [13]|\\b0[13]\\b", "topic": "Particles; Elements, compounds and mixtures; Chemical reactions; Predicting and identifying reactions and products" },
+        { "match": "Paper [24]|\\b0[24]\\b", "topic": "Monitoring and controlling chemical reactions; Global challenges" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-physics-a",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Physics A",
+      "defaultTopic": "Matter; Forces; Electricity; Magnetism and magnetic fields; Waves in matter; Radioactivity; Energy; Global challenges",
+      "components": [
+        { "match": "Paper [13]|\\b0[13]\\b", "topic": "Matter; Forces; Electricity; Magnetism and magnetic fields" },
+        { "match": "Paper [24]|\\b0[24]\\b", "topic": "Waves in matter; Radioactivity; Energy; Global challenges" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-biology-b",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Biology B",
+      "defaultTopic": "Breadth in biology; Depth in biology",
+      "components": [
+        { "match": "Paper [13]|Breadth in biology|\\b0[13]\\b", "topic": "Breadth in biology" },
+        { "match": "Paper [24]|Depth in biology|\\b0[24]\\b", "topic": "Depth in biology" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-chemistry-b",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Chemistry B",
+      "defaultTopic": "Breadth in chemistry; Depth in chemistry",
+      "components": [
+        { "match": "Paper [13]|Breadth in chemistry|\\b0[13]\\b", "topic": "Breadth in chemistry" },
+        { "match": "Paper [24]|Depth in chemistry|\\b0[24]\\b", "topic": "Depth in chemistry" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-physics-b",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Physics B",
+      "defaultTopic": "Breadth in physics; Depth in physics",
+      "components": [
+        { "match": "Paper [13]|Breadth in physics|\\b0[13]\\b", "topic": "Breadth in physics" },
+        { "match": "Paper [24]|Depth in physics|\\b0[24]\\b", "topic": "Depth in physics" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-combined-science",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Combined Science",
+      "defaultTopic": "Biology; Chemistry; Physics",
+      "components": [
+        { "match": "Biology", "topic": "Cell level systems; Scaling up; Organism level systems; Community level systems; Genes, inheritance and selection; Global challenges" },
+        { "match": "Chemistry", "topic": "Particles; Elements, compounds and mixtures; Chemical reactions; Predicting and identifying reactions and products; Monitoring and controlling chemical reactions; Global challenges" },
+        { "match": "Physics", "topic": "Matter; Forces; Electricity; Magnetism and magnetic fields; Waves in matter; Radioactivity; Energy; Global challenges" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-history-a",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^History A$",
+      "defaultTopic": "International relations; British depth study; Period study",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-gcse-history-b",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^History B$",
+      "defaultTopic": "Thematic study; British depth study; History around us",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-gcse-geography-a",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Geography A",
+      "defaultTopic": "Living in the UK today; The world around us; Geographical skills",
+      "components": [
+        { "match": "Paper 1|Living in the UK|\\b1\\b", "topic": "Living in the UK today" },
+        { "match": "Paper 2|The world around us|\\b2\\b", "topic": "The world around us" },
+        { "match": "Paper 3|Geographical skills|\\b3\\b", "topic": "Geographical skills" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-geography-b",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Geography B",
+      "defaultTopic": "Our natural world; People and society; Geographical exploration",
+      "components": [
+        { "match": "Paper 1|Our natural world|\\b1\\b", "topic": "Our natural world" },
+        { "match": "Paper 2|People and society|\\b2\\b", "topic": "People and society" },
+        { "match": "Paper 3|Geographical exploration|\\b3\\b", "topic": "Geographical exploration" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-computer-science",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Computer Science",
+      "defaultTopic": "Computer systems; Algorithms and programming",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Computer systems: Architecture; Memory and storage; Networks; Network security; Systems software; Ethical, legal, cultural and environmental impacts" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Algorithms and programming: Algorithms; Programming fundamentals; Producing robust programs; Boolean logic; Programming languages and IDEs" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-psychology",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Psychology$",
+      "defaultTopic": "Development; Memory; Psychological problems; Social influence; Research methods; Criminal psychology; The self; Perception; Sleep and dreaming",
+      "components": [
+        { "match": "Paper 1|Studies and applications in psychology 1", "topic": "Development; Memory; Psychological problems; Social influence; Research methods" },
+        { "match": "Paper 2|Studies and applications in psychology 2", "topic": "Criminal psychology; The self; Perception; Sleep and dreaming; Research methods" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-business",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Business$",
+      "defaultTopic": "Business activity; Marketing; People; Operations; Finance; Influences on business",
+      "components": [
+        { "match": "Paper 1|Business 1", "topic": "Business activity; Marketing; People" },
+        { "match": "Paper 2|Business 2", "topic": "Operations; Finance; Influences on business" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-economics",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^Economics$",
+      "defaultTopic": "Introduction to economics; The role of markets and money; Economic objectives and the role of government; International trade and the global economy",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Introduction to economics; The role of markets and money" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Economic objectives and the role of government; International trade and the global economy" }
+      ]
+    },
+    {
+      "id": "ocr-gcse-classical-languages",
+      "qual": "GCSE",
+      "board": "OCR",
+      "subject": "^(Classical Greek|Latin)$",
+      "defaultTopic": "Language; Literature and culture"
+    },
+    {
+      "id": "aqa-al-maths",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Mathematics$",
+      "defaultTopic": "Pure mathematics; Mechanics; Statistics",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Pure mathematics" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Pure mathematics and mechanics" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Pure mathematics and statistics" }
+      ]
+    },
+    {
+      "id": "aqa-al-further-maths",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Further Mathematics$",
+      "defaultTopic": "Pure core; Decision mathematics; Mechanics; Statistics",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Pure core" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Pure core" },
+        { "match": "3D|Decision", "topic": "Decision mathematics" },
+        { "match": "3M|Mechanics", "topic": "Mechanics" },
+        { "match": "3S|Statistics", "topic": "Statistics" }
+      ]
+    },
+    {
+      "id": "aqa-al-biology",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Biology$",
+      "defaultTopic": "Biological molecules; Cells; Organisms exchange substances with their environment; Genetic information, variation and relationships between organisms; Energy transfers in and between organisms; Organisms respond to changes in their internal and external environments; Genetics, populations, evolution and ecosystems; The control of gene expression",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Biological molecules; Cells; Organisms exchange substances with their environment; Genetic information, variation and relationships between organisms" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Energy transfers in and between organisms; Organisms respond to changes in their internal and external environments" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Genetics, populations, evolution and ecosystems; The control of gene expression" }
+      ]
+    },
+    {
+      "id": "aqa-al-chemistry",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Chemistry$",
+      "defaultTopic": "Physical chemistry; Inorganic chemistry; Organic chemistry; Practical skills and synoptic assessment",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Physical chemistry and inorganic chemistry" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Physical chemistry and organic chemistry" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Practical skills and synoptic assessment" }
+      ]
+    },
+    {
+      "id": "aqa-al-physics",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Physics$",
+      "defaultTopic": "Measurements and their errors; Particles and radiation; Waves; Mechanics and materials; Electricity; Further mechanics and thermal physics; Fields and their consequences; Nuclear physics; Optional topic",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Measurements and their errors; Particles and radiation; Waves; Mechanics and materials; Electricity" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Further mechanics and thermal physics; Fields and their consequences; Nuclear physics" },
+        { "match": "Paper 3|\\b3", "topic": "Practical skills and optional topic: Astrophysics; Medical physics; Engineering physics; Turning points in physics; Electronics" }
+      ]
+    },
+    {
+      "id": "aqa-al-psychology",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Psychology$",
+      "defaultTopic": "Social influence; Memory; Attachment; Psychopathology; Approaches in psychology; Biopsychology; Research methods; Issues and debates; Relationships; Gender; Cognition and development; Schizophrenia; Eating behaviour; Stress; Aggression; Forensic psychology; Addiction",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Social influence; Memory; Attachment; Psychopathology" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Approaches in psychology; Biopsychology; Research methods" },
+        { "match": "Paper 3|\\b3", "topic": "Issues and debates; Relationships; Gender; Cognition and development; Schizophrenia; Eating behaviour; Stress; Aggression; Forensic psychology; Addiction" }
+      ]
+    },
+    {
+      "id": "aqa-al-english-literature-a",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^English Literature A$",
+      "defaultTopic": "Love through the ages; Texts in shared contexts; Theory and independence",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Love through the ages: Shakespeare; Unseen poetry; Comparing texts" },
+        { "match": "Paper 2|\\b2", "topic": "Texts in shared contexts: WW1 and its aftermath; Modern times: literature from 1945 to the present" },
+        { "match": "Paper C|\\bC\\b", "topic": "Theory and independence (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-english-literature-b",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^English Literature B$",
+      "defaultTopic": "Literary genres; Texts and genres; Theory and independence",
+      "components": [
+        { "match": "Paper 1A|\\b1A\\b", "topic": "Literary genres: Aspects of tragedy" },
+        { "match": "Paper 1B|\\b1B\\b", "topic": "Literary genres: Aspects of comedy" },
+        { "match": "Paper 2A|\\b2A\\b", "topic": "Texts and genres: Elements of crime writing" },
+        { "match": "Paper 2B|\\b2B\\b", "topic": "Texts and genres: Elements of political and social protest writing" },
+        { "match": "Paper C|\\bC\\b", "topic": "Theory and independence (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-english-language",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^English Language$",
+      "defaultTopic": "Language, the individual and society; Language diversity and change; Language in action",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Language, the individual and society: Textual variations and representations; Children's language development; Directed writing" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Language diversity and change: Language diversity and change; Language discourses; Writing skills" },
+        { "match": "Paper C|\\bC\\b", "topic": "Language in action (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-history",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^History$",
+      "defaultTopic": "British history; Non-British history; Historical investigation",
+      "components": [
+        { "match": "Paper 1|\\b1[A-Z]\\b", "topic": "British history" },
+        { "match": "Paper 2|\\b2[A-Z]\\b", "topic": "Non-British history" },
+        { "match": "Paper C|\\bC\\b", "topic": "Historical investigation (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-geography",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Geography$",
+      "defaultTopic": "Physical geography; Human geography; Geographical fieldwork investigation",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Physical geography: Water and carbon cycles; Coastal systems and landscapes; Hazards; Ecosystems under stress; Cold environments" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Human geography: Global systems and global governance; Changing places; Contemporary urban environments; Population and the environment; Resource security" },
+        { "match": "Paper C|\\bC\\b", "topic": "Geographical fieldwork investigation (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-business",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Business$",
+      "defaultTopic": "What is business?; Managers, leadership and decision making; Marketing; Operations; Finance; Human resource management; Strategic position; Strategic direction; Strategic methods; Managing strategic change",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "What is business?; Managers, leadership and decision making; Marketing; Operations; Finance" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Human resource management; Analysing the strategic position of a business; Choosing strategic direction; Strategic methods; Managing strategic change" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Business strategy and decision making (synoptic)" }
+      ]
+    },
+    {
+      "id": "aqa-al-economics",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Economics$",
+      "defaultTopic": "Markets and market failure; The national economy in a global context; Economic principles and issues",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Markets and market failure" },
+        { "match": "Paper 2|\\b2\\b", "topic": "The national economy in a global context" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Economic principles and issues (synoptic)" }
+      ]
+    },
+    {
+      "id": "aqa-al-computer-science",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^Computer Science$",
+      "defaultTopic": "Fundamentals of programming; Data structures; Algorithms; Theory of computation; Fundamentals of data representation; Computer systems; Computer organisation and architecture; Networking; Databases and SQL; Functional programming; Computing practical project",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Fundamentals of programming; Data structures; Algorithms; Theory of computation" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Fundamentals of data representation; Computer systems; Computer organisation and architecture; Networking; Databases and SQL; Functional programming; Consequences of computing" },
+        { "match": "Paper C|\\bC\\b", "topic": "Computing practical project (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "aqa-al-english-language-and-literature",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^English Language and Literature$",
+      "defaultTopic": "Views and voices; People and places; Imagined worlds; Poetic voices; Non-exam assessment",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Views and voices: Remembered places; Imagined worlds; Poetic voices" },
+        { "match": "Paper 2A|2A", "topic": "People and places: Writing about society; Dramatic encounters" },
+        { "match": "Paper 2B|2B", "topic": "Views and voices: Writing about society; Dramatic encounters" },
+        { "match": "Paper C|\\bC\\b", "topic": "Non-exam assessment: Making connections" }
+      ]
+    },
+    {
+      "id": "aqa-al-mfl",
+      "qual": "A-Level",
+      "board": "AQA",
+      "subject": "^(French|Spanish|German|Bengali|Polish|Urdu|Panjabi|Modern Hebrew|Biblical Hebrew)",
+      "defaultTopic": "Social issues and trends; Artistic culture; Political life; Grammar",
+      "components": [
+        { "match": "Paper 1|\\b1\\b", "topic": "Listening, reading and writing: Social issues and trends; Artistic culture; Political life; Grammar" },
+        { "match": "Paper 2|\\b2\\b", "topic": "Writing: Texts and films; Social issues and trends; Artistic culture; Political life" },
+        { "match": "Paper 3|\\b3\\b", "topic": "Speaking: Individual research project; Discussion of a sub-theme" }
+      ]
+    },
+    {
+      "id": "edexcel-al-maths",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Mathematics$",
+      "defaultTopic": "Pure mathematics; Statistics; Mechanics",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Pure mathematics" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Pure mathematics" },
+        { "match": "Statistics|\\b31\\b", "topic": "Statistics" },
+        { "match": "Mechanics|\\b32\\b", "topic": "Mechanics" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Pure mathematics; Statistics; Mechanics" }
+      ]
+    },
+    {
+      "id": "edexcel-al-further-maths",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Further Mathematics$",
+      "defaultTopic": "Core pure mathematics; Further pure mathematics; Further statistics; Further mechanics; Decision mathematics",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Core pure mathematics" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Core pure mathematics" },
+        { "match": "3A|Further Pure Mathematics 1", "topic": "Further pure mathematics 1" },
+        { "match": "3B|Further Statistics 1", "topic": "Further statistics 1" },
+        { "match": "3C|Further Mechanics 1", "topic": "Further mechanics 1" },
+        { "match": "3D|Decision Mathematics 1", "topic": "Decision mathematics 1" },
+        { "match": "4A|Further Pure Mathematics 2", "topic": "Further pure mathematics 2" },
+        { "match": "4B|Further Statistics 2", "topic": "Further statistics 2" },
+        { "match": "4C|Further Mechanics 2", "topic": "Further mechanics 2" },
+        { "match": "4D|Decision Mathematics 2", "topic": "Decision mathematics 2" }
+      ]
+    },
+    {
+      "id": "edexcel-al-biology",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Biology$",
+      "defaultTopic": "Biological molecules; Cells; Genetics; Exchange and transport; Energy; Microbiology and pathogens; Control systems; Ecosystems",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Biological molecules; Cells; Genetics; Exchange and transport" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Energy; Microbiology and pathogens; Control systems; Ecosystems" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Synoptic and practical assessment" }
+      ]
+    },
+    {
+      "id": "edexcel-al-chemistry",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Chemistry$",
+      "defaultTopic": "Atomic structure and the periodic table; Bonding and structure; Redox; Inorganic chemistry; Formulae, equations and amounts of substance; Organic chemistry; Analytical techniques; Energetics; Kinetics; Equilibrium; Acid-base equilibria; Transition metals; Synoptic and practical assessment",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Atomic structure and the periodic table; Bonding and structure; Redox; Inorganic chemistry; Formulae, equations and amounts of substance; Organic chemistry; Analytical techniques; Energetics; Kinetics; Equilibrium" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Equilibrium; Acid-base equilibria; Energetics; Redox; Transition metals; Kinetics; Organic chemistry; Analytical techniques" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Synoptic and practical assessment" }
+      ]
+    },
+    {
+      "id": "edexcel-al-physics",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Physics$",
+      "defaultTopic": "Working as a physicist; Mechanics; Electric circuits; Materials; Waves and the particle nature of light; Further mechanics; Electric and magnetic fields; Nuclear and particle physics; Thermodynamics; Space; Nuclear radiation; Gravitational fields; Oscillations; General and practical principles",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Working as a physicist; Mechanics; Electric circuits; Materials; Waves and the particle nature of light" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Further mechanics; Electric and magnetic fields; Nuclear and particle physics; Thermodynamics; Space; Nuclear radiation; Gravitational fields; Oscillations" },
+        { "match": "Paper 3|\\b03\\b", "topic": "General and practical principles in physics (synoptic)" }
+      ]
+    },
+    {
+      "id": "edexcel-al-psychology",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Psychology$",
+      "defaultTopic": "Social psychology; Cognitive psychology; Biological psychology; Learning theories; Clinical psychology; Criminological psychology; Child psychology; Health psychology; Issues and debates; Research methods",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Social psychology; Cognitive psychology; Biological psychology; Learning theories" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Clinical psychology; Criminological psychology; Child psychology; Health psychology" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Issues and debates; Research methods; Synoptic review" }
+      ]
+    },
+    {
+      "id": "edexcel-al-history-of-art",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^History of Art$",
+      "defaultTopic": "Visual analysis and interpretation; Themes in art history",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Visual analysis and interpretation" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Themes in art history" }
+      ]
+    },
+    {
+      "id": "edexcel-al-english-literature",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^English Literature$",
+      "defaultTopic": "Drama; Prose; Poetry; Coursework",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Drama: Shakespeare and other drama" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Prose: Comparative prose and unseen prose" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Poetry: Poetry post-2000 and specified poetry" },
+        { "match": "Paper 4|\\b04\\b", "topic": "Non-exam assessment: Coursework" }
+      ]
+    },
+    {
+      "id": "edexcel-al-english-language",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^English Language$",
+      "defaultTopic": "Language variation; Child language; Investigating language",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Language variation" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Child language" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Investigating language" }
+      ]
+    },
+    {
+      "id": "edexcel-al-english-language-and-literature",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^English Language and Literature$",
+      "defaultTopic": "Voices in speech and writing; Varieties in language and literature; Non-exam assessment",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Voices in speech and writing" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Varieties in language and literature" },
+        { "match": "Paper 3|Paper 4|\\b0[34]\\b", "topic": "Non-exam assessment: Coursework" }
+      ]
+    },
+    {
+      "id": "edexcel-al-business",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Business$",
+      "defaultTopic": "Marketing and people; Managing business activities; Business decisions and strategy; Global business",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Marketing, people and global businesses" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Business activities, decisions and strategy" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Investigating business in a competitive environment (synoptic)" }
+      ]
+    },
+    {
+      "id": "edexcel-al-economics-a",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Economics$",
+      "defaultTopic": "Markets and business behaviour; The national and global economy; Microeconomics and macroeconomics",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Markets and business behaviour" },
+        { "match": "Paper 2|\\b02\\b", "topic": "The national and global economy" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Microeconomics and macroeconomics (synoptic)" }
+      ]
+    },
+    {
+      "id": "edexcel-al-economics-b",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Economics B$",
+      "defaultTopic": "Markets, consumers and firms; The wider economic environment; The global economy; Making markets work",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Markets, consumers and firms; The wider economic environment" },
+        { "match": "Paper 2|\\b02\\b", "topic": "The global economy; Making markets work" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Synoptic economics" }
+      ]
+    },
+    {
+      "id": "edexcel-al-geography",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^Geography$",
+      "defaultTopic": "Physical geography; Human geography; Synoptic investigation; Independent investigation",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Physical geography: Tectonic processes and hazards; Landscape systems, processes and change; The water cycle and water insecurity; The carbon cycle and energy security; Climate change" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Human geography: Globalisation; Shaping places; Superpowers; Migration, identity and sovereignty" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Synoptic investigation" },
+        { "match": "Paper 4|\\b04\\b", "topic": "Independent investigation (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "edexcel-al-history",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^History$",
+      "defaultTopic": "British history; Non-British history; Historical enquiry",
+      "components": [
+        { "match": "Option 1|Paper 1|\\b1[A-H]\\b", "topic": "British history" },
+        { "match": "Option 2|Paper 2|\\b2[A-H]\\b", "topic": "Non-British history" },
+        { "match": "Option 3|Paper 3|\\b3[A-D]\\b", "topic": "Non-British history" },
+        { "match": "Option 4|Paper 4|\\b4[A-D]\\b", "topic": "Historical enquiry (coursework)" }
+      ]
+    },
+    {
+      "id": "edexcel-al-mfl",
+      "qual": "A-Level",
+      "board": "Edexcel",
+      "subject": "^(French|Spanish|German|Arabic|Chinese|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Turkish|Urdu)$",
+      "defaultTopic": "Evolving society; Political and artistic culture; Immigration and multicultural society; History and politics",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Listening, reading and translation: Evolving society; Political and artistic culture; Immigration and multicultural society; History and politics" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Written response to works and translation" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Speaking: Discussion of a theme; Independent research project" }
+      ]
+    },
+    {
+      "id": "ocr-al-maths-a",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Mathematics A$",
+      "defaultTopic": "Pure mathematics; Statistics; Mechanics",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Pure mathematics" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Pure mathematics and statistics" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Pure mathematics and mechanics" }
+      ]
+    },
+    {
+      "id": "ocr-al-maths-b",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Mathematics B",
+      "defaultTopic": "Pure mathematics; Statistics; Mechanics; Comprehension",
+      "components": [
+        { "match": "Paper 1|\\b01\\b", "topic": "Pure mathematics and mechanics" },
+        { "match": "Paper 2|\\b02\\b", "topic": "Pure mathematics and statistics" },
+        { "match": "Paper 3|\\b03\\b", "topic": "Pure mathematics and comprehension" }
+      ]
+    },
+    {
+      "id": "ocr-al-further-maths",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Further Mathematics",
+      "defaultTopic": "Core pure; Statistics; Mechanics; Discrete mathematics; Additional pure mathematics",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-biology-a",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Biology A$",
+      "defaultTopic": "Biological processes; Biological diversity; Unified biology",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-biology-b",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Biology B",
+      "defaultTopic": "Fundamentals of biology; Scientific literacy in biology; Practical skills in biology",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-chemistry-a",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Chemistry A$",
+      "defaultTopic": "Periodic table, elements and physical chemistry; Synthesis and analytical techniques; Unified chemistry",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-chemistry-b",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Chemistry B",
+      "defaultTopic": "Fundamentals of chemistry; Scientific literacy in chemistry; Practical skills in chemistry",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-physics-a",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Physics A$",
+      "defaultTopic": "Modelling physics; Exploring physics; Unified physics",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-physics-b",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Physics B",
+      "defaultTopic": "Fundamentals of physics; Scientific literacy in physics; Practical skills in physics",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-psychology",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Psychology$",
+      "defaultTopic": "Research methods; Psychological themes through core studies; Applied psychology",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-computer-science",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Computer Science$",
+      "defaultTopic": "Computer systems; Algorithms and programming; Programming project",
+      "components": [
+        { "match": "Unit 1|Paper 1|\\b01\\b", "topic": "Computer systems" },
+        { "match": "Unit 2|Paper 2|\\b02\\b", "topic": "Algorithms and programming" },
+        { "match": "Unit 3|Paper 3|\\b03\\b", "topic": "Programming project (non-exam assessment)" }
+      ]
+    },
+    {
+      "id": "ocr-al-english-literature",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^English Literature$",
+      "defaultTopic": "Drama and poetry pre-1900; Comparative and contextual study; Literature post-1900",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-english-language",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^English Language$",
+      "defaultTopic": "Exploring language; Dimensions of linguistic variation; Independent language research",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-english-language-and-literature",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^English Language and Literature",
+      "defaultTopic": "Exploring non-fiction and spoken texts; The language of poetry and plays; Reading as a writer, writing as a reader",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-business",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Business$",
+      "defaultTopic": "Operating in a local business environment; The UK business environment; The global business environment",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-economics",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Economics$",
+      "defaultTopic": "Microeconomics; Macroeconomics; Themes in economics",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-geography",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^Geography$",
+      "defaultTopic": "Physical systems; Human interactions; Geographical debates",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-history",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^History [AB]$",
+      "defaultTopic": "British history; Non-British history; Topic based essay",
+      "useLabelAsTopic": true
+    },
+    {
+      "id": "ocr-al-classical-languages",
+      "qual": "A-Level",
+      "board": "OCR",
+      "subject": "^(Classical Greek|Latin)$",
+      "defaultTopic": "Language; Literature; Culture and civilisations"
+    }
+  ]
+}

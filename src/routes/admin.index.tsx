@@ -319,6 +319,12 @@ function AdminPanel({ onSignOut }: { onSignOut: () => void }) {
           >
             📚 Courses
           </Link>
+          <Link
+            to="/admin/topics/"
+            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2 text-sm font-medium shadow-sm transition hover:bg-[var(--bg)]"
+          >
+            🏷 Topic tags
+          </Link>
         </div>
         <div className="flex items-center gap-3">
           <button
