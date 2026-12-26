@@ -1,0 +1,50 @@
+name: Purge jsDelivr cache
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "gcse/**/*.md"
+      - "gcse/**/manifest.json"
+      - "images/**"
+
+permissions:
+  contents: read
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Purge changed files from jsDelivr
+        shell: bash
+        run: |
+          set -uo pipefail
+          if git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            changed=$(git diff --name-only HEAD~1 HEAD)
+          else
+            changed=$(git ls-files)
+          fi
+          if [ -z "$changed" ]; then
+            echo "No changed files to purge."
+            exit 0
+          fi
+          failed=0
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            case "$file" in
+              *.md|*.json|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.avif) ;;
+              *) continue ;;
+            esac
+            url="https://purge.jsdelivr.net/gh/Albin-Prince/gbe-notes@main/${file}"
+            echo "Purging ${url}"
+            if ! curl -fsS --retry 3 --retry-delay 2 --max-time 30 "$url" >/dev/null; then
+              echo "::warning::jsDelivr purge failed for ${file}"
+              failed=1
+            fi
+          done <<< "$changed"
+          exit 0

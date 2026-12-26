@@ -11,6 +11,16 @@ import path from "node:path";
 import { SITE_URL, DATA_CHECKED } from "../site.config.js";
 
 const SITE = SITE_URL;
+let NOTES_STATIC_PAGES = {};
+try {
+  const notesStaticFile = path.join(process.cwd(), "scripts/.cache/notes-static.json");
+  if (fs.existsSync(notesStaticFile)) {
+    const parsed = JSON.parse(fs.readFileSync(notesStaticFile, "utf8"));
+    NOTES_STATIC_PAGES = parsed?.pages ?? {};
+  }
+} catch {
+  NOTES_STATIC_PAGES = {};
+}
 const REVIEWED = DATA_CHECKED;
 const OG_IMAGE = SITE + "/og-default.png";
 
@@ -1712,6 +1722,43 @@ function pageFor(pathname) {
     const board = ALEVEL_BOARDS.find((name) => slugify(name.name) === match[1]);
     return board ? aLevelBoardPage(board) : null;
   }
+  if (Object.prototype.hasOwnProperty.call(NOTES_STATIC_PAGES, path)) {
+    const notePage = NOTES_STATIC_PAGES[path];
+    const crumbs = notePage.crumbs ?? [{ name: "Home", path: "/" }];
+    const jsonLd = [
+      breadcrumbJson(crumbs),
+      notePage.kind === "note"
+        ? {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: notePage.h1,
+            description: notePage.description,
+            mainEntityOfPage: pageUrl(path),
+            isPartOf: { "@type": "WebSite", name: "Grade Explorer", url: SITE },
+            publisher: { "@type": "Organization", name: "Grade Explorer", url: SITE },
+          }
+        : {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: notePage.h1,
+            description: notePage.description,
+            url: pageUrl(path),
+          },
+    ];
+    return {
+      title: notePage.title,
+      description: notePage.description,
+      canonical: pageUrl(path),
+      jsonLd,
+      body: pageHtml({
+        breadcrumbs: notePage.breadcrumbs,
+        eyebrow: notePage.eyebrow,
+        h1: notePage.h1,
+        lede: notePage.lede,
+        main: notePage.main,
+      }),
+    };
+  }
   if (path.startsWith("/courses/")) {
     return {
       title: "Revision notes — Grade Explorer",
@@ -1796,6 +1843,44 @@ export const STATIC_CSS = [
   "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-nav{display:none}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}.static-footer-grid{grid-template-columns:1fr 1fr;gap:22px}}",
   "@media(max-width:639px){.static-cards{grid-template-columns:1fr}}",
   "@media(max-width:520px){h1{font-size:30px}.static-header-inner{gap:12px}.static-card{padding:18px}.static-table th,.static-table td{padding:9px 8px;font-size:12.5px}.static-footer-grid{grid-template-columns:1fr}}",
+  ".static-note-back{margin-bottom:14px}",
+  ".static-note-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}",
+  ".static-note-toc{position:sticky;top:84px;padding:16px}",
+  ".static-toc-title{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}",
+  ".static-note-toc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}",
+  ".static-note-toc a{display:block;padding:5px 6px;border-radius:4px;text-decoration:none;font-size:13px;line-height:1.35;color:var(--muted)}",
+  ".static-note-toc a:hover{background:#f1f5f9;color:var(--ink)}",
+  ".static-toc-l3{padding-left:12px}.static-toc-l4{padding-left:24px}",
+  ".static-note-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}",
+  ".static-note-list a{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600}",
+  ".static-note-list a:hover{border-color:#94a3b8;background:#f8fafc}",
+  ".static-note-code{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:5px 7px;white-space:nowrap}",
+  ".static-note-article{min-width:0;padding:24px 26px}",
+  ".notes-markdown{font-size:15px;line-height:1.7;overflow-wrap:anywhere}",
+  ".notes-markdown h2{font-family:'Newsreader',Georgia,serif;font-size:23px;line-height:1.2;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);scroll-margin-top:84px}",
+  ".notes-markdown h3{font-family:'Newsreader',Georgia,serif;font-size:19px;line-height:1.3;margin:20px 0 8px;scroll-margin-top:84px}",
+  ".notes-markdown h4{font-size:16px;margin:16px 0 6px;scroll-margin-top:84px}",
+  ".notes-markdown>:first-child{margin-top:0}",
+  ".notes-markdown p{margin:11px 0}",
+  ".notes-markdown ul,.notes-markdown ol{margin:11px 0;padding-left:22px}",
+  ".notes-markdown li{margin:5px 0}",
+  ".notes-markdown th,.notes-markdown td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;min-width:110px}",
+  ".notes-markdown th{background:#f1f5f9;font-weight:600}",
+  ".notes-markdown tr:nth-child(even){background:#f8fafc}",
+  ".notes-markdown table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:16px 0;font-size:14px}",
+  ".notes-markdown img{max-width:100%;height:auto;border-radius:6px}",
+  ".notes-markdown a{color:var(--blue)}",
+  ".notes-markdown code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f1f5f9;border-radius:4px;padding:1px 5px;font-size:.9em}",
+  ".notes-markdown .note-math-block,.notes-markdown .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;margin:14px 0}",
+  ".notes-markdown math{overflow-x:auto;max-width:100%}",
+  ".static-note-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:18px}",
+  ".static-note-pager a{display:grid;gap:2px;flex:1 1 220px;max-width:360px;padding:12px 15px;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:var(--ink)}",
+  ".static-note-pager a:hover{border-color:#94a3b8}",
+  ".static-note-pager span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}",
+  ".static-note-pager strong{font-size:14px}",
+  ".static-note-pager .static-note-pager-next{text-align:right;margin-left:auto}",
+  "@media(max-width:860px){.static-note-layout{grid-template-columns:1fr}.static-note-toc{position:static;order:-1}}",
+  "@media(max-width:520px){.static-note-article{padding:18px 16px}.static-note-pager a{max-width:none}}",
 ].join("");
 
 /** Static 404 document used by Cloudflare Pages for missing assets. */

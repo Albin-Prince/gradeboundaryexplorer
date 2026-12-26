@@ -109,6 +109,86 @@ if (!aLevelSubject.includes("<h1>Mathematics A-Level past papers</h1>"))
   failures.push("Edexcel maths A-Level page has no visible H1");
 if (!aLevelSubject.includes("9MA0_01_que"))
   failures.push("Edexcel maths A-Level page has no official paper links");
+const notesList = read("courses/physics/study-notes/index.html");
+if (!notesList.includes("<title data-static-head>")) {
+  failures.push("Physics notes topic list has no static title");
+}
+if (!notesList.includes("AQA GCSE Physics revision notes")) {
+  failures.push("Physics notes topic list title/description is missing the subject");
+}
+if (!notesList.includes("<h1>Study Notes</h1>")) {
+  failures.push("Physics notes topic list has no visible H1");
+}
+if (
+  !notesList.includes('href="/courses/physics/study-notes/4.5.1-forces-and-their-interactions/"')
+) {
+  failures.push("Physics notes topic list does not link to the first topic");
+}
+if (!notesList.includes(`rel="canonical" href="${SITE_URL}/courses/physics/study-notes/"`)) {
+  failures.push("Physics notes topic list has the wrong canonical URL");
+}
+
+const firstNote = read(
+  "courses/physics/study-notes/4.5.1-forces-and-their-interactions/index.html",
+);
+if (
+  !firstNote.includes(
+    "<title data-static-head>4.5.1 Forces and Their Interactions — AQA GCSE Physics revision notes | Grade Explorer</title>",
+  )
+) {
+  failures.push("Static note page does not have its own title");
+}
+if (!/name="description" content="[^"]*Forces and Their Interactions \(4\.5\.1\)/.test(firstNote)) {
+  failures.push("Static note page does not have its own meta description");
+}
+if (
+  !firstNote.includes(
+    `rel="canonical" href="${SITE_URL}/courses/physics/study-notes/4.5.1-forces-and-their-interactions/"`,
+  )
+) {
+  failures.push("Static note page has the wrong canonical URL");
+}
+if (!firstNote.includes('"@type":"Article"')) {
+  failures.push("Static note page has no Article structured data");
+}
+if (
+  !firstNote.includes("Scalar vs. Vector Quantities") ||
+  !firstNote.includes('id="1-scalar-vs-vector-quantities"')
+) {
+  failures.push("Static note page does not contain rendered note headings");
+}
+if (
+  !firstNote.includes('class="static-toc-title"') ||
+  !firstNote.includes('href="#1-scalar-vs-vector-quantities"')
+) {
+  failures.push("Static note page has no table of contents");
+}
+if (!firstNote.includes("<math")) {
+  failures.push("Static note page does not render KaTeX maths as MathML");
+}
+if (!firstNote.includes('href="/courses/physics/study-notes/"')) {
+  failures.push("Static note page has no back-to-topics link");
+}
+if (
+  !firstNote.includes('href="/courses/physics/study-notes/4.5.2-work-done-and-energy-transfer/"')
+) {
+  failures.push("Static note page has no next-topic link");
+}
+if (!routeConfig.exclude?.includes("/courses/physics/study-notes")) {
+  failures.push("_routes.json does not exclude the static notes topic list from the worker");
+}
+if (
+  !routeConfig.exclude?.includes("/courses/physics/study-notes/4.5.1-forces-and-their-interactions")
+) {
+  failures.push("_routes.json does not exclude the static first note from the worker");
+}
+if (
+  routeConfig.exclude?.includes("/api/notes") ||
+  routeConfig.exclude?.includes("/api/note-image")
+) {
+  failures.push("_routes.json must leave the notes API routes to the worker");
+}
+
 const calculator = read("predictor/index.html");
 if (!calculator.includes("<h1>Grade calculator</h1>"))
   failures.push("calculator page has no visible H1");
@@ -156,6 +236,15 @@ if (!sitemap.includes("/courses/a-level/edexcel/mathematics/")) {
 if (!sitemap.includes("/gcse/aqa/mathematics/"))
   failures.push("sitemap is missing the AQA maths hub");
 if (!sitemap.includes("/gcse/aqa/")) failures.push("sitemap is missing the AQA board index");
+if (!sitemap.includes("/courses/physics/study-notes/")) {
+  failures.push("sitemap is missing the Physics notes topic list");
+}
+if (!sitemap.includes("/courses/physics/study-notes/4.5.1-forces-and-their-interactions/")) {
+  failures.push("sitemap is missing a static note page");
+}
+if (!sitemap.includes("/courses/physics/study-notes/4.6.5-visible-light-and-lenses/")) {
+  failures.push("sitemap is missing the last Physics Waves note");
+}
 if (!sitemap.includes("/gcse/")) failures.push("sitemap is missing the GCSE board index");
 
 if (failures.length > 0) {

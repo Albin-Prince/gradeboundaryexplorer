@@ -42,6 +42,7 @@ const DYNAMIC_ROUTES = [
   /^\/p\/[^/]+$/,
   /^\/courses\/[^/]+$/,
   /^\/courses\/[^/]+\/[^/]+$/,
+  /^\/courses\/[^/]+\/[^/]+\/[^/]+$/,
 ];
 
 function isKnownRoute(pathname: string): boolean {
@@ -61,7 +62,13 @@ const ROOT_FILES = new Set([
 ]);
 
 function bypassesSpaFallback(pathname: string): boolean {
-  if (pathname === "/api/paper" || pathname.startsWith("/_serverFn")) return true;
+  if (
+    pathname === "/api/paper" ||
+    pathname === "/api/notes" ||
+    pathname === "/api/note-image" ||
+    pathname.startsWith("/_serverFn")
+  )
+    return true;
   if (
     pathname.startsWith("/assets/") ||
     pathname.startsWith("/data/") ||

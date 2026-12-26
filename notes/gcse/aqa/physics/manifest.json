@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Physics",
+  "spec": "8463",
+  "updated": "2026-12-26",
+  "topics": [
+    {
+      "specCode": "8463",
+      "title": "Specification Summary",
+      "file": "gcse/aqa/physics/8463-specification-summary.md"
+    },
+    {
+      "specCode": "4.5.1",
+      "title": "Forces and Their Interactions",
+      "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md"
+    },
+    {
+      "specCode": "4.5.2",
+      "title": "Work Done and Energy Transfer",
+      "file": "gcse/aqa/physics/4.5.2-work-done-and-energy-transfer.md"
+    },
+    {
+      "specCode": "4.5.3",
+      "title": "Forces and Elasticity",
+      "file": "gcse/aqa/physics/4.5.3-forces-and-elasticity.md"
+    },
+    {
+      "specCode": "4.5.4",
+      "title": "Moments, Levers and Gears",
+      "file": "gcse/aqa/physics/4.5.4-moments-levers-and-gears.md"
+    },
+    {
+      "specCode": "4.5.5",
+      "title": "Pressure and Pressure Differences in Fluids",
+      "file": "gcse/aqa/physics/4.5.5-pressure-and-pressure-differences-in-fluids.md"
+    },
+    {
+      "specCode": "4.5.6.1 & 4.5.6.2",
+      "title": "Linear Motion and Motion Graphs",
+      "file": "gcse/aqa/physics/4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs.md"
+    },
+    {
+      "specCode": "4.5.6.3 & 4.5.6.4",
+      "title": "Newton's Laws and Stopping Distances",
+      "file": "gcse/aqa/physics/4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances.md"
+    },
+    {
+      "specCode": "4.5.7",
+      "title": "Momentum",
+      "file": "gcse/aqa/physics/4.5.7-momentum.md"
+    },
+    {
+      "specCode": "4.6.1",
+      "title": "Wave Properties",
+      "file": "gcse/aqa/physics/4.6.1-wave-properties.md"
+    },
+    {
+      "specCode": "4.6.2",
+      "title": "Reflection and Refraction",
+      "file": "gcse/aqa/physics/4.6.2-reflection-and-refraction.md"
+    },
+    {
+      "specCode": "4.6.3",
+      "title": "Sound and Seismic Waves",
+      "file": "gcse/aqa/physics/4.6.3-sound-and-seismic-waves.md"
+    },
+    {
+      "specCode": "4.6.4",
+      "title": "The Electromagnetic Spectrum",
+      "file": "gcse/aqa/physics/4.6.4-the-electromagnetic-spectrum.md"
+    },
+    {
+      "specCode": "4.6.5",
+      "title": "Visible Light and Lenses",
+      "file": "gcse/aqa/physics/4.6.5-visible-light-and-lenses.md"
+    }
+  ]
+}

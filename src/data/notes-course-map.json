@@ -1,0 +1,11 @@
+{
+  "courses": [
+    {
+      "courseSlug": "physics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Physics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/physics"
+    }
+  ]
+}

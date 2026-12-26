@@ -70,6 +70,7 @@ export type Database = {
           created_by: string | null;
           exam_board: string;
           id: string;
+          notes_repo_path: string;
           qualification: string | null;
           slug: string;
           sort_order: number;
@@ -81,6 +82,7 @@ export type Database = {
           created_by?: string | null;
           exam_board?: string;
           id?: string;
+          notes_repo_path?: string;
           qualification?: string | null;
           slug: string;
           sort_order?: number;
@@ -92,6 +94,7 @@ export type Database = {
           created_by?: string | null;
           exam_board?: string;
           id?: string;
+          notes_repo_path?: string;
           qualification?: string | null;
           slug?: string;
           sort_order?: number;

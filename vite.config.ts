@@ -8,6 +8,7 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { SITE_URL } from "./site.config.js";
+import { noteStaticPagePaths } from "./scripts/notes-snapshot.mjs";
 
 /** Canonical page paths use a trailing slash because Cloudflare Pages redirects to one. */
 function pagePath(value: string): string {
@@ -90,6 +91,7 @@ export default defineConfig(() => {
     { path: pagePath("/courses/a-level") },
     ...aLevelPages(),
     ...hubPages(),
+    ...noteStaticPagePaths().map((notePath) => ({ path: pagePath(notePath) })),
   ];
 
   return {
@@ -117,6 +119,8 @@ export default defineConfig(() => {
         compatibilityDate: "2026-11-30",
         handlers: [
           { route: "/api/paper", handler: "src/lib/pdf-proxy-handler.ts" },
+          { route: "/api/notes", handler: "src/lib/notes-proxy-handler.ts" },
+          { route: "/api/note-image", handler: "src/lib/note-image-handler.ts" },
           { route: "/_serverFn/**", handler: "src/lib/server-fn-handler.ts" },
           // Middleware runs before the route handlers. It returns a 404 for
           // unknown paths and lets every real SPA route fall through to Nitro's

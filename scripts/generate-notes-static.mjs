@@ -1,0 +1,183 @@
+/**
+ * Builds static HTML content for every note in the local notes/ snapshot.
+ * Runs after `vite build` and before `emit-static-html.mjs`; writes
+ * scripts/.cache/notes-static.json which static-content.mjs reads when it
+ * renders /courses/<course>/<section> and each note URL.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { build } from "esbuild";
+import { loadNoteCourses } from "./notes-snapshot.mjs";
+
+const ROOT = process.cwd();
+const CACHE_DIR = path.join(ROOT, "scripts/.cache");
+const LIB_FILE = path.join(CACHE_DIR, "notes-lib.mjs");
+const OUT_FILE = path.join(CACHE_DIR, "notes-static.json");
+
+fs.mkdirSync(CACHE_DIR, { recursive: true });
+await build({
+  entryPoints: [path.join(ROOT, "src/lib/notes.ts")],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  target: "node20",
+  outfile: LIB_FILE,
+  logLevel: "error",
+});
+const { renderNoteMarkdown, extractNoteDescription, sanitizeMarkdownSource } = await import(
+  `${pathToFileURL(LIB_FILE).href}?t=${Date.now()}`
+);
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function topicBase(course) {
+  return `/courses/${course.courseSlug}/${course.sectionSlug}`;
+}
+
+function qualificationLabel(course) {
+  return [course.manifest.board, course.manifest.qualification, course.manifest.subject]
+    .filter(Boolean)
+    .join(" ");
+}
+
+function buildListPage(course) {
+  const base = topicBase(course);
+  const label = qualificationLabel(course) || course.courseTitle;
+  const spec = course.manifest.spec ? ` (${course.manifest.spec})` : "";
+  const count = course.topics.length;
+  const title = `${label} revision notes${spec} | Grade Explorer`;
+  const description = `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples. No paywall and no ads.`;
+  const items = course.topics
+    .map(
+      (topic) =>
+        `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}</span></a></li>`,
+    )
+    .join("");
+  const main =
+    `<div class="static-card">` +
+    `<p class="static-muted">${count} free revision ${count === 1 ? "topic" : "topics"} for ${esc(label)}${esc(spec)}. Choose a topic to open its notes — they work on phones, tablets and computers.</p>` +
+    `<ol class="static-note-list">${items}</ol>` +
+    `</div>`;
+  return {
+    kind: "list",
+    title,
+    description: description.slice(0, 160),
+    eyebrow: "Revision notes",
+    h1: course.sectionTitle,
+    lede: `Free ${label} revision notes${spec}, written for students.`,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Past papers", href: "/courses/" },
+      { label: course.courseTitle, href: `/courses/${course.courseSlug}/` },
+      { label: course.sectionTitle },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Past papers", path: "/courses" },
+      { name: course.courseTitle, path: `/courses/${course.courseSlug}` },
+      { name: course.sectionTitle, path: base },
+    ],
+    main,
+  };
+}
+
+function buildTopicPage(course, topic, index) {
+  const base = topicBase(course);
+  const label = qualificationLabel(course) || course.courseTitle;
+  const spec = course.manifest.spec ? ` (${course.manifest.spec})` : "";
+  const raw = fs.readFileSync(topic.markdownPath, "utf8");
+  const rendered = renderNoteMarkdown(sanitizeMarkdownSource(raw), topic.file, {
+    mathOutput: "mathml",
+  });
+  const summary = topic.description || extractNoteDescription(raw, 120);
+  const codePrefix = topic.specCode ? `${topic.specCode} ` : "";
+  const title = `${codePrefix}${topic.title} — ${label} revision notes | Grade Explorer`;
+  const description = (
+    summary
+      ? `${topic.title}${topic.specCode ? ` (${topic.specCode})` : ""}: ${summary}`
+      : `Free ${label} revision notes${spec} for ${topic.title}: clear explanations, key facts and exam tips.`
+  ).slice(0, 160);
+
+  const tocItems = rendered.headings
+    .map(
+      (h) => `<li class="static-toc-l${h.level}"><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`,
+    )
+    .join("");
+  const toc = tocItems
+    ? `<aside class="static-card static-note-toc"><p class="static-toc-title">On this page</p><ul>${tocItems}</ul></aside>`
+    : "";
+
+  const prev = index > 0 ? course.topics[index - 1] : null;
+  const next = index < course.topics.length - 1 ? course.topics[index + 1] : null;
+  const pager =
+    `<nav class="static-note-pager" aria-label="Topic navigation">` +
+    (prev
+      ? `<a href="${base}/${esc(prev.slug)}/"><span>← Previous</span><strong>${esc(prev.title)}</strong></a>`
+      : `<span></span>`) +
+    (next
+      ? `<a class="static-note-pager-next" href="${base}/${esc(next.slug)}/"><span>Next →</span><strong>${esc(next.title)}</strong></a>`
+      : `<span></span>`) +
+    `</nav>`;
+
+  const main =
+    `<div class="static-note-back"><a class="static-btn" href="${base}/">← Back to topics</a></div>` +
+    `<div class="static-note-layout">` +
+    toc +
+    `<article class="static-card static-note-article"><div class="notes-markdown">${rendered.html}</div></article>` +
+    `</div>` +
+    pager;
+
+  return {
+    kind: "note",
+    title,
+    description,
+    eyebrow: topic.specCode ? `Spec ${topic.specCode}` : "Revision note",
+    h1: topic.title,
+    lede: `Free ${label} revision notes${spec} — ${course.sectionTitle}.`,
+    breadcrumbs: [
+      { label: "Home", href: "/" },
+      { label: "Past papers", href: "/courses/" },
+      { label: course.courseTitle, href: `/courses/${course.courseSlug}/` },
+      { label: course.sectionTitle, href: `${base}/` },
+      { label: topic.title },
+    ],
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Past papers", path: "/courses" },
+      { name: course.courseTitle, path: `/courses/${course.courseSlug}` },
+      { name: course.sectionTitle, path: base },
+      { name: topic.title, path: `${base}/${topic.slug}` },
+    ],
+    main,
+    wordCount: raw.split(/\s+/).filter(Boolean).length,
+  };
+}
+
+const pages = {};
+const courseReport = [];
+for (const course of loadNoteCourses()) {
+  const base = topicBase(course);
+  pages[base] = buildListPage(course);
+  course.topics.forEach((topic, index) => {
+    pages[`${base}/${topic.slug}`] = buildTopicPage(course, topic, index);
+  });
+  courseReport.push({ base, topics: course.topics.length });
+}
+
+fs.writeFileSync(
+  OUT_FILE,
+  JSON.stringify({ generatedAt: new Date().toISOString(), pages }, null, 2),
+);
+console.log(
+  `[notes-static] rendered ${Object.keys(pages).length} pages (${courseReport
+    .map((c) => `${c.base}: ${c.topics} topics`)
+    .join("; ")})`,
+);

@@ -38,6 +38,8 @@ import { Route as CoursesGcseIndexRouteImport } from './routes/courses.gcse.inde
 import { Route as CoursesGcseBoardRouteImport } from './routes/courses.gcse.$board'
 import { Route as GcseBoardIndexRouteImport } from './routes/gcse.$board.index'
 import { Route as GcseBoardSubjectRouteImport } from './routes/gcse.$board.$subject'
+import { Route as CoursesSlugSectionIndexRouteImport } from './routes/courses.$slug.$section.index'
+import { Route as CoursesSlugSectionTopicRouteImport } from './routes/courses.$slug.$section.$topic'
 import { Route as CoursesALevelBoardIndexRouteImport } from './routes/courses.a-level.$board.index'
 import { Route as CoursesALevelBoardSubjectRouteImport } from './routes/courses.a-level.$board.$subject'
 import { Route as GcseBoardSubjectCalculatorRouteImport } from './routes/gcse.$board.$subject_.calculator'
@@ -186,6 +188,16 @@ const GcseBoardSubjectRoute = GcseBoardSubjectRouteImport.update({
   path: '/gcse/$board/$subject',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CoursesSlugSectionIndexRoute = CoursesSlugSectionIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CoursesSlugSectionRoute,
+} as any)
+const CoursesSlugSectionTopicRoute = CoursesSlugSectionTopicRouteImport.update({
+  id: '/$topic',
+  path: '/$topic',
+  getParentRoute: () => CoursesSlugSectionRoute,
+} as any)
 const CoursesALevelBoardIndexRoute = CoursesALevelBoardIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -225,7 +237,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
-  '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/$slug/$section': typeof CoursesSlugSectionRouteWithChildren
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
@@ -233,8 +245,10 @@ export interface FileRoutesByFullPath {
   '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
   '/gcse/$board/': typeof GcseBoardIndexRoute
+  '/courses/$slug/$section/$topic': typeof CoursesSlugSectionTopicRoute
   '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/$slug/$section/': typeof CoursesSlugSectionIndexRoute
   '/courses/a-level/$board/': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRoutesByTo {
@@ -254,15 +268,16 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/gcse': typeof GcseIndexRoute
-  '/courses/$slug/$section': typeof CoursesSlugSectionRoute
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug': typeof CoursesSlugIndexRoute
   '/courses/a-level': typeof CoursesALevelIndexRoute
   '/courses/gcse': typeof CoursesGcseIndexRoute
   '/gcse/$board': typeof GcseBoardIndexRoute
+  '/courses/$slug/$section/$topic': typeof CoursesSlugSectionTopicRoute
   '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/$slug/$section': typeof CoursesSlugSectionIndexRoute
   '/courses/a-level/$board': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRoutesById {
@@ -288,7 +303,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
-  '/courses/$slug/$section': typeof CoursesSlugSectionRoute
+  '/courses/$slug/$section': typeof CoursesSlugSectionRouteWithChildren
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
@@ -296,8 +311,10 @@ export interface FileRoutesById {
   '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
   '/gcse/$board/': typeof GcseBoardIndexRoute
+  '/courses/$slug/$section/$topic': typeof CoursesSlugSectionTopicRoute
   '/courses/a-level/$board/$subject': typeof CoursesALevelBoardSubjectRoute
   '/gcse/$board/$subject_/calculator': typeof GcseBoardSubjectCalculatorRoute
+  '/courses/$slug/$section/': typeof CoursesSlugSectionIndexRoute
   '/courses/a-level/$board/': typeof CoursesALevelBoardIndexRoute
 }
 export interface FileRouteTypes {
@@ -331,8 +348,10 @@ export interface FileRouteTypes {
     | '/courses/a-level/'
     | '/courses/gcse/'
     | '/gcse/$board/'
+    | '/courses/$slug/$section/$topic'
     | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject/calculator'
+    | '/courses/$slug/$section/'
     | '/courses/a-level/$board/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -352,15 +371,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/courses'
     | '/gcse'
-    | '/courses/$slug/$section'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
     | '/courses/$slug'
     | '/courses/a-level'
     | '/courses/gcse'
     | '/gcse/$board'
+    | '/courses/$slug/$section/$topic'
     | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject/calculator'
+    | '/courses/$slug/$section'
     | '/courses/a-level/$board'
   id:
     | '__root__'
@@ -393,8 +413,10 @@ export interface FileRouteTypes {
     | '/courses/a-level/'
     | '/courses/gcse/'
     | '/gcse/$board/'
+    | '/courses/$slug/$section/$topic'
     | '/courses/a-level/$board/$subject'
     | '/gcse/$board/$subject_/calculator'
+    | '/courses/$slug/$section/'
     | '/courses/a-level/$board/'
   fileRoutesById: FileRoutesById
 }
@@ -625,6 +647,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GcseBoardSubjectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/courses/$slug/$section/': {
+      id: '/courses/$slug/$section/'
+      path: '/'
+      fullPath: '/courses/$slug/$section/'
+      preLoaderRoute: typeof CoursesSlugSectionIndexRouteImport
+      parentRoute: typeof CoursesSlugSectionRoute
+    }
+    '/courses/$slug/$section/$topic': {
+      id: '/courses/$slug/$section/$topic'
+      path: '/$topic'
+      fullPath: '/courses/$slug/$section/$topic'
+      preLoaderRoute: typeof CoursesSlugSectionTopicRouteImport
+      parentRoute: typeof CoursesSlugSectionRoute
+    }
     '/courses/a-level/$board/': {
       id: '/courses/a-level/$board/'
       path: '/'
@@ -660,13 +696,26 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CoursesSlugSectionRouteChildren {
+  CoursesSlugSectionTopicRoute: typeof CoursesSlugSectionTopicRoute
+  CoursesSlugSectionIndexRoute: typeof CoursesSlugSectionIndexRoute
+}
+
+const CoursesSlugSectionRouteChildren: CoursesSlugSectionRouteChildren = {
+  CoursesSlugSectionTopicRoute: CoursesSlugSectionTopicRoute,
+  CoursesSlugSectionIndexRoute: CoursesSlugSectionIndexRoute,
+}
+
+const CoursesSlugSectionRouteWithChildren =
+  CoursesSlugSectionRoute._addFileChildren(CoursesSlugSectionRouteChildren)
+
 interface CoursesSlugRouteChildren {
-  CoursesSlugSectionRoute: typeof CoursesSlugSectionRoute
+  CoursesSlugSectionRoute: typeof CoursesSlugSectionRouteWithChildren
   CoursesSlugIndexRoute: typeof CoursesSlugIndexRoute
 }
 
 const CoursesSlugRouteChildren: CoursesSlugRouteChildren = {
-  CoursesSlugSectionRoute: CoursesSlugSectionRoute,
+  CoursesSlugSectionRoute: CoursesSlugSectionRouteWithChildren,
   CoursesSlugIndexRoute: CoursesSlugIndexRoute,
 }
 

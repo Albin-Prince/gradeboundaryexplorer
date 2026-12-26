@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 import { assertAdmin } from "./is-admin.functions";
-import { extractGoogleDocId, cleanGoogleDocHtml } from "./gdoc-utils";
+import { normalizeNotesRepoPath } from "./notes";
 
 const ERR = "Operation failed. Please try again.";
 const ERR_NOT_FOUND = "Not found";
@@ -16,9 +16,6 @@ type AdminUpsertTable = "paper_groups" | "paper_subgroups" | "paper_rows" | "pap
 type SectionInsert = Database["public"]["Tables"]["course_sections"]["Insert"] & {
   classification?: string;
 };
-type NoteNodeInsert = Database["public"]["Tables"]["note_nodes"]["Insert"] & {
-  gdrive_file_id?: string | null;
-};
 // The generated Database type predates two columns that the schema already
 // has; these local row shapes add them back for the queries that select them.
 type CourseSection = Pick<
@@ -27,23 +24,10 @@ type CourseSection = Pick<
 > & { classification: string };
 type CoursePublicRow = Pick<
   Database["public"]["Tables"]["courses"]["Row"],
-  "id" | "slug" | "title" | "exam_board" | "qualification"
+  "id" | "slug" | "title" | "exam_board" | "qualification" | "notes_repo_path"
 > & { sections: CourseSection[] | null };
 type CourseAdminRow = CoursePublicRow & { sort_order: number };
-type NoteNodePublicRow = Pick<
-  Database["public"]["Tables"]["note_nodes"]["Row"],
-  "id" | "parent_id" | "title" | "content" | "sort_order" | "source_type" | "source_url"
-> & { gdrive_file_id: string | null };
-type NoteNodeAdminRow = Pick<
-  Database["public"]["Tables"]["note_nodes"]["Row"],
-  "id" | "parent_id" | "title" | "content" | "sort_order" | "source_url"
-> & { gdrive_file_id: string | null };
 const bySortOrder = <T extends { sort_order: number }>(a: T, b: T) => a.sort_order - b.sort_order;
-
-function resolveFileId(input: string): string {
-  const match = input.match(/\/d\/([a-zA-Z0-9_-]+)/);
-  return match ? match[1] : input.trim();
-}
 
 function slugify(s: string) {
   return (
@@ -62,7 +46,7 @@ function slugify(s: string) {
 export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await supabase
     .from("courses")
-    .select("id, slug, title, exam_board, qualification, sort_order")
+    .select("id, slug, title, exam_board, qualification, sort_order, notes_repo_path")
     .order("sort_order", { ascending: true })
     .order("title", { ascending: true });
   if (error) throw new Error(ERR);
@@ -83,14 +67,18 @@ export const getCoursePublic = createServerFn({ method: "POST" })
     const { data: c, error } = await supabase
       .from("courses")
       .select(
-        "id, slug, title, exam_board, qualification, sections:course_sections(id, slug, title, kind, sort_order, classification)",
+        "id, slug, title, exam_board, qualification, notes_repo_path, sections:course_sections(id, slug, title, kind, sort_order, classification)",
       )
       .eq("slug", data.slug)
       .maybeSingle();
     if (error) throw new Error(ERR);
     if (!c) throw new Error(ERR_NOT_FOUND);
     const course = c as unknown as CoursePublicRow;
-    return { ...course, sections: [...(course.sections || [])].sort(bySortOrder) };
+    return {
+      ...course,
+      notesRepoPath: normalizeNotesRepoPath(course.notes_repo_path),
+      sections: [...(course.sections || [])].sort(bySortOrder),
+    };
   });
 
 export const getSectionPublic = createServerFn({ method: "POST" })
@@ -111,7 +99,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { data: course, error: ec } = await supabase
       .from("courses")
-      .select("id, slug, title, exam_board")
+      .select("id, slug, title, exam_board, notes_repo_path")
       .eq("slug", data.courseSlug)
       .maybeSingle();
     if (ec) throw new Error(ERR);
@@ -147,12 +135,19 @@ export const getSectionPublic = createServerFn({ method: "POST" })
       return { course, section, groups: sorted };
     }
 
-    const { data: nodes } = await supabase
-      .from("note_nodes")
-      .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_type, source_url")
-      .eq("section_id", section.id)
-      .order("sort_order", { ascending: true });
-    return { course, section, nodes: (nodes || []) as unknown as NoteNodePublicRow[] };
+    const notesRepoPath = normalizeNotesRepoPath(
+      (course as { notes_repo_path?: string | null }).notes_repo_path,
+    );
+    return {
+      course: {
+        id: course.id,
+        slug: course.slug,
+        title: course.title,
+        exam_board: course.exam_board,
+      },
+      section,
+      notesRepoPath,
+    };
   });
 
 // Public, narrowly scoped file signing. The ID must belong to a paper button;
@@ -193,10 +188,18 @@ export const upsertCourse = createServerFn({ method: "POST" })
         .regex(/^[a-z0-9-]+$/)
         .optional(),
       sort_order: z.number().int().min(0).max(10000).optional(),
+      notes_repo_path: z.string().max(200).optional(),
     }),
   )
   .handler(async ({ context, data }) => {
     await assertAdmin(context.supabase, context.userId);
+    const rawNotesPath = data.notes_repo_path?.trim() ?? "";
+    const notesPath = normalizeNotesRepoPath(rawNotesPath);
+    if (rawNotesPath && !notesPath) {
+      throw new Error(
+        "Notes repo path can only contain letters, numbers, dots, dashes, underscores and slashes (for example gcse/aqa/physics).",
+      );
+    }
     const row: Database["public"]["Tables"]["courses"]["Insert"] = {
       title: data.title,
       exam_board: data.exam_board ?? "",
@@ -206,6 +209,7 @@ export const upsertCourse = createServerFn({ method: "POST" })
       sort_order: data.sort_order ?? 0,
     };
     if (data.id) row.id = data.id;
+    if (data.notes_repo_path !== undefined) row.notes_repo_path = notesPath;
     const { data: saved, error } = await supabaseAdmin
       .from("courses")
       .upsert(row)
@@ -491,85 +495,6 @@ export const deletePaperButton = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const upsertNoteNode = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .validator(
-    z.object({
-      id: z.string().uuid().optional(),
-      section_id: z.string().uuid(),
-      parent_id: z.string().uuid().nullable().optional(),
-      title: z.string().min(1).max(200),
-      content: z.string().max(200000).optional().default(""),
-      sort_order: z.number().int().min(0).max(10000).optional(),
-      source_url: z.string().max(500).nullable().optional(),
-      source_type: z.string().max(50).nullable().optional(),
-      gdrive_file_id: z.string().max(500).nullable().optional(),
-    }),
-  )
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const row: NoteNodeInsert = {
-      section_id: data.section_id,
-      parent_id: data.parent_id ?? null,
-      title: data.title,
-      content: data.content ?? "",
-      sort_order: data.sort_order ?? 0,
-    };
-    if (data.id) row.id = data.id;
-    if (data.source_url !== undefined) row.source_url = data.source_url;
-    if (data.source_type !== undefined) row.source_type = data.source_type;
-    if (data.gdrive_file_id !== undefined)
-      row.gdrive_file_id = data.gdrive_file_id ? resolveFileId(data.gdrive_file_id) : null;
-    const { data: saved, error } = await supabaseAdmin
-      .from("note_nodes")
-      .upsert(row as never)
-      .select()
-      .single();
-    if (error) {
-      console.error("[upsertNoteNode] Supabase error:", JSON.stringify(error));
-      throw new Error(`Database error: ${error.message} (code: ${error.code})`);
-    }
-    return saved;
-  });
-
-export const deleteNoteNode = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .validator(z.object({ id: uuid }))
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const { error } = await supabaseAdmin.from("note_nodes").delete().eq("id", data.id);
-    if (error) throw new Error(ERR);
-    return { ok: true };
-  });
-
-export const syncGoogleDoc = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .validator(
-    z.object({
-      id: z.string().uuid(),
-      source_url: z.string().url().startsWith("https://docs.google.com/document/"),
-    }),
-  )
-  .handler(async ({ context, data }) => {
-    await assertAdmin(context.supabase, context.userId);
-    const docId = extractGoogleDocId(data.source_url);
-    if (!docId) throw new Error("Could not extract Google Doc ID from URL.");
-    const response = await fetch(`https://docs.google.com/document/d/${docId}/export?format=html`, {
-      redirect: "follow",
-    });
-    if (!response.ok)
-      throw new Error(`Failed to fetch Google Doc: ${response.status} ${response.statusText}`);
-    const cleaned = cleanGoogleDocHtml(await response.text());
-    const { data: updated, error } = await supabaseAdmin
-      .from("note_nodes")
-      .update({ source_url: data.source_url, source_type: "google_doc", content: cleaned })
-      .eq("id", data.id)
-      .select()
-      .single();
-    if (error) throw new Error(ERR);
-    return updated;
-  });
-
 export const getCourseAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator(z.object({ id: z.string().uuid() }))
@@ -578,13 +503,17 @@ export const getCourseAdmin = createServerFn({ method: "POST" })
     const { data: c, error } = await supabaseAdmin
       .from("courses")
       .select(
-        "id, slug, title, exam_board, qualification, sort_order, sections:course_sections(id, slug, title, kind, sort_order, classification)",
+        "id, slug, title, exam_board, qualification, sort_order, notes_repo_path, sections:course_sections(id, slug, title, kind, sort_order, classification)",
       )
       .eq("id", data.id)
       .maybeSingle();
     if (error || !c) throw new Error(ERR);
     const course = c as unknown as CourseAdminRow;
-    return { ...course, sections: [...(course.sections || [])].sort(bySortOrder) };
+    return {
+      ...course,
+      notes_repo_path: course.notes_repo_path ?? "",
+      sections: [...(course.sections || [])].sort(bySortOrder),
+    };
   });
 
 export const getSectionAdmin = createServerFn({ method: "POST" })
@@ -618,12 +547,7 @@ export const getSectionAdmin = createServerFn({ method: "POST" })
       }));
       return { section, groups: sorted };
     }
-    const { data: nodes } = await supabaseAdmin
-      .from("note_nodes")
-      .select("id, parent_id, title, content, sort_order, gdrive_file_id, source_url")
-      .eq("section_id", section.id)
-      .order("sort_order", { ascending: true });
-    return { section, nodes: (nodes || []) as unknown as NoteNodeAdminRow[] };
+    return { section, nodes: [] };
   });
 
 export const signFilePath = createServerFn({ method: "POST" })

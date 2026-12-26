@@ -92,6 +92,20 @@ if (fs.existsSync(routesFile)) {
     "/favicon.svg",
     "/robots.txt",
   ];
+  // Static note pages are served straight from the CDN so Google sees their
+  // full HTML. Newer notes added after the build are not listed here, reach the
+  // worker and load live from the manifest through the /api/notes route.
+  try {
+    const notesStatic = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
+    );
+    for (const notePath of Object.keys(notesStatic?.pages ?? {})) {
+      if (config.exclude.length >= 95) break;
+      if (!config.exclude.includes(notePath)) config.exclude.push(notePath);
+    }
+  } catch {
+    // No static notes in this build.
+  }
   fs.writeFileSync(routesFile, JSON.stringify(config, null, 2));
 }
 

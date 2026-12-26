@@ -51,17 +51,8 @@ import {
   deletePaperRow,
   upsertPaperButton,
   deletePaperButton,
-  upsertNoteNode,
-  deleteNoteNode,
-  syncGoogleDoc,
 } from "@/lib/courses.functions";
-import { RichTextEditor } from "@/components/courses/RichTextEditor";
 import { SCIENCE_TIERS, isScienceCourse, scienceTiersFor } from "@/lib/science-tiers";
-import {
-  fetchNoteContentFromServer,
-  updateNoteContentOnServer,
-  triggerCloudflarePublish,
-} from "@/lib/gdrive.functions";
 
 type Fn<Input, Output = unknown> = (args: { data: Input }) => Promise<Output>;
 type IdInput = { id: string };
@@ -85,17 +76,6 @@ type PaperButtonInput = {
   storage_path?: string | null;
   sort_order?: number;
 };
-type NoteNodeInput = {
-  id?: string;
-  section_id: string;
-  parent_id?: string | null;
-  title: string;
-  content?: string;
-  sort_order?: number;
-  source_url?: string | null;
-  source_type?: string | null;
-  gdrive_file_id?: string | null;
-};
 type Qualification = "GCSE" | "A-Level" | "Other";
 type CourseDraft = {
   id?: string;
@@ -104,6 +84,7 @@ type CourseDraft = {
   qualification: Qualification;
   slug?: string;
   sort_order?: number;
+  notes_repo_path?: string;
 };
 type AdminCourse = {
   id: string;
@@ -112,6 +93,7 @@ type AdminCourse = {
   exam_board: string;
   qualification: string | null;
   sort_order: number;
+  notes_repo_path?: string | null;
   sections?: SectionRow[];
 };
 type SectionRow = {
@@ -147,20 +129,8 @@ type PaperGroupRow = {
   sort_order: number;
   subgroups: PaperSubgroupRow[];
 };
-type NoteNodeRow = {
-  id: string;
-  parent_id: string | null;
-  title: string;
-  content: string | null;
-  sort_order: number;
-  gdrive_file_id?: string | null;
-  source_url?: string | null;
-  source_type?: string | null;
-};
-type NoteTreeNode = NoteNodeRow & { children: NoteTreeNode[] };
 type AdminSectionData = {
   groups?: PaperGroupRow[];
-  nodes?: NoteNodeRow[];
 };
 
 function asQualification(value: string | null | undefined): Qualification {
@@ -179,19 +149,6 @@ function errorMessage(error: unknown, fallback = "Failed"): string {
   }
   if (typeof error === "string" && error) return error;
   return fallback;
-}
-
-function errorDetail(error: unknown): unknown {
-  if (
-    error &&
-    typeof error === "object" &&
-    "message" in error &&
-    typeof error.message === "string" &&
-    error.message
-  ) {
-    return error.message;
-  }
-  return error;
 }
 
 export const Route = createFileRoute("/admin/courses")({
@@ -279,7 +236,13 @@ function CoursesAdminInner() {
           </div>
           <button
             onClick={() =>
-              setEditing({ title: "", exam_board: "", qualification: "GCSE", sort_order: 0 })
+              setEditing({
+                title: "",
+                exam_board: "",
+                qualification: "GCSE",
+                sort_order: 0,
+                notes_repo_path: "",
+              })
             }
             className="inline-flex items-center gap-1 rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
           >
@@ -318,6 +281,36 @@ function CoursesAdminInner() {
                 <option value="A-Level">A-Level</option>
                 <option value="Other">Other</option>
               </select>
+            </div>
+            <div className="mt-3">
+              <label
+                htmlFor="course-notes-repo-path"
+                className="mb-1 block text-xs font-medium text-[var(--text-muted)]"
+              >
+                Notes repo path
+              </label>
+              <input
+                id="course-notes-repo-path"
+                className={inp}
+                placeholder="gcse/aqa/physics"
+                value={editing.notes_repo_path ?? ""}
+                onChange={(e) => setEditing({ ...editing, notes_repo_path: e.target.value })}
+                aria-describedby="course-notes-repo-path-help"
+              />
+              <p id="course-notes-repo-path-help" className="mt-1 text-xs text-[var(--text-muted)]">
+                Folder path inside the public{" "}
+                <a
+                  href="https://github.com/Albin-Prince/gbe-notes"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-500 hover:underline"
+                >
+                  Albin-Prince/gbe-notes
+                </a>{" "}
+                repo, e.g. <code>gcse/aqa/physics</code>. The site loads{" "}
+                <code>&lt;path&gt;/manifest.json</code> and the Markdown files it lists. Leave blank
+                if this course has no notes yet.
+              </p>
             </div>
             <div className="mt-3 flex gap-2">
               <button
@@ -380,6 +373,7 @@ function CoursesAdminInner() {
                         qualification: asQualification(c.qualification),
                         slug: c.slug,
                         sort_order: c.sort_order,
+                        notes_repo_path: c.notes_repo_path ?? "",
                       })
                     }
                     className="text-xs text-[var(--text-muted)] hover:text-[var(--text-main)]"
@@ -615,7 +609,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
               onChange={(e) => setAdding({ ...adding, kind: e.target.value as "papers" | "notes" })}
             >
               <option value="papers">Papers (button rows)</option>
-              <option value="notes">Notes (tree + text)</option>
+              <option value="notes">Notes (Markdown from GitHub repo)</option>
             </select>
           </div>
           <div className="flex items-center gap-2">
@@ -789,7 +783,19 @@ function SortableSectionItem({
         (s.kind === "papers" ? (
           <PapersEditor sectionId={s.id} tierPresets={tierPresets} />
         ) : (
-          <NotesEditor sectionId={s.id} />
+          <div className="rounded border border-dashed border-[var(--border)] p-4 text-xs text-[var(--text-muted)]">
+            Notes for this section come from Markdown files in the public{" "}
+            <a
+              href="https://github.com/Albin-Prince/gbe-notes"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              Albin-Prince/gbe-notes
+            </a>{" "}
+            repo. Edit the course&apos;s notes repo path above to change where topics load from. The
+            in-site notes editor has been removed.
+          </div>
         ))}
     </li>
   );
@@ -1351,468 +1357,4 @@ function ButtonEditor({
       </div>
     </div>
   );
-}
-
-// ---------- NOTES EDITOR ----------
-
-function NotesEditor({ sectionId }: { sectionId: string }) {
-  const qc = useQueryClient();
-  const getFn = useServerFn(getSectionAdmin);
-  const upFn = useServerFn(upsertNoteNode);
-  const delFn = useServerFn(deleteNoteNode);
-  const publishFn = useServerFn(triggerCloudflarePublish);
-  const q = useQuery({
-    queryKey: ["admin-section", sectionId],
-    queryFn: () => getFn({ data: { id: sectionId } }),
-  });
-  const refresh = () => {
-    qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-  };
-
-  const sectionData = (q.data ?? undefined) as unknown as AdminSectionData | undefined;
-  const nodes: NoteNodeRow[] = sectionData?.nodes ?? [];
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = nodes.find((n) => n.id === selectedId) || null;
-  const [publishing, setPublishing] = useState(false);
-  const { showPrompt, promptDialog } = usePromptDialog();
-
-  const tree = buildTree(nodes);
-
-  async function addChild(parentId: string | null) {
-    console.log("[addChild] opening prompt");
-    toast.info("+ Unit clicked — opening dialog…", { id: "add-unit-step1", duration: 6000 });
-    const title = await showPrompt("Unit title", "e.g. Overview");
-    console.log("[addChild] prompt returned:", JSON.stringify(title));
-    if (!title) {
-      toast.dismiss("add-unit-step1");
-      return;
-    }
-    toast.dismiss("add-unit-step1");
-    const siblings = nodes.filter((n) => n.parent_id === parentId);
-    try {
-      console.log("[addChild] calling upsertNoteNode, sectionId:", sectionId, "title:", title);
-      toast.loading(`Saving "${title}"…`, { id: "add-unit-saving", duration: 15000 });
-      const r = await upFn({
-        data: {
-          section_id: sectionId,
-          parent_id: parentId,
-          title,
-          content: "",
-          sort_order: siblings.length,
-        },
-      });
-      console.log("[addChild] upsert succeeded:", r);
-      toast.dismiss("add-unit-saving");
-      toast.success(`"${title}" added!`);
-      const newNode = r as unknown as NoteNodeRow;
-      // Immediately insert the new node into the cache — do NOT trigger a
-      // background refetch here because a rapid re-query can hit Supabase
-      // before the write is visible (connection-pool / replica routing) and
-      // would overwrite this optimistic update with an empty list.
-      qc.setQueryData(["admin-section", sectionId], (old) => {
-        const prev = (old ?? {}) as unknown as AdminSectionData;
-        return { ...prev, nodes: [...(prev.nodes ?? []), newNode] };
-      });
-      setSelectedId(newNode.id);
-    } catch (e) {
-      console.error("[addChild] save failed:", e);
-      toast.dismiss("add-unit-saving");
-      toast.error(`Save failed: ${errorMessage(e)}`, { duration: 12000 });
-    }
-  }
-  async function removeNode(id: string) {
-    if (!confirm("Delete this and all its children?")) return;
-    try {
-      await delFn({ data: { id } });
-      if (selectedId === id) setSelectedId(null);
-      await qc.invalidateQueries({ queryKey: ["admin-section", sectionId] });
-      await qc.refetchQueries({ queryKey: ["admin-section", sectionId] });
-    } catch (e) {
-      toast.error("Delete failed: " + errorMessage(e, "Unknown error"));
-    }
-  }
-
-  async function handlePublish() {
-    if (
-      !confirm(
-        "Trigger a Cloudflare production build? This publishes all current Google Drive changes to the live site.",
-      )
-    )
-      return;
-    setPublishing(true);
-    try {
-      await publishFn();
-      toast("Build triggered! Changes will be live in a few minutes.");
-    } catch (e) {
-      toast.error("Publish failed: " + errorMessage(e, "Unknown error"));
-    } finally {
-      setPublishing(false);
-    }
-  }
-
-  return (
-    <div className="grid gap-3 border-t border-[var(--border)] p-3 lg:grid-cols-[280px_1fr]">
-      {promptDialog}
-      <aside className="space-y-1 rounded border border-[var(--border)] bg-[var(--bg)] p-2">
-        <div className="mb-2 flex justify-end">
-          <button
-            onClick={() => addChild(null)}
-            className="inline-flex items-center gap-1 rounded bg-blue-600 px-2 py-1 text-xs text-white"
-          >
-            <Plus className="h-3 w-3" /> Unit
-          </button>
-        </div>
-        {tree.map((n) => (
-          <NodeRow
-            key={n.id}
-            node={n}
-            depth={0}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            onAdd={addChild}
-            onDelete={removeNode}
-          />
-        ))}
-        {tree.length === 0 && (
-          <p className="px-2 text-xs text-[var(--text-muted)]">No units yet.</p>
-        )}
-        <div className="mt-3 border-t border-[var(--border)] pt-3">
-          <button
-            onClick={handlePublish}
-            disabled={publishing}
-            className="w-full rounded bg-orange-600 px-2 py-2 text-xs font-semibold text-white hover:bg-orange-700 disabled:opacity-50"
-          >
-            {publishing ? "Publishing…" : "🚀 Publish Changes to Live Site"}
-          </button>
-        </div>
-      </aside>
-      <div className="space-y-2">
-        {selected ? (
-          <NodeEditor
-            key={selected.id}
-            node={selected}
-            sectionId={sectionId}
-            onSave={refresh}
-            upFn={upFn}
-          />
-        ) : (
-          <p className="rounded border border-dashed border-[var(--border)] p-6 text-center text-sm text-[var(--text-muted)]">
-            Select a topic or add a Unit.
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function NodeRow({
-  node,
-  depth,
-  selectedId,
-  onSelect,
-  onAdd,
-  onDelete,
-}: {
-  node: NoteTreeNode;
-  depth: number;
-  selectedId: string | null;
-  onSelect: (id: string | null) => void;
-  onAdd: (parentId: string | null) => Promise<void>;
-  onDelete: (id: string) => Promise<void>;
-}) {
-  const [open, setOpen] = useState(true);
-  return (
-    <div>
-      <div
-        className={`group flex items-center gap-1 rounded px-1 py-1 text-xs ${selectedId === node.id ? "bg-blue-600/15 text-blue-500" : "hover:bg-[var(--card-alt-bg)]"}`}
-        style={{ paddingLeft: 4 + depth * 12 }}
-      >
-        {node.children.length > 0 ? (
-          <button onClick={() => setOpen(!open)}>
-            {open ? <ChevronDown className="h-3 w-3" /> : <ChevronRight className="h-3 w-3" />}
-          </button>
-        ) : (
-          <span className="w-3" />
-        )}
-        <button onClick={() => onSelect(node.id)} className="flex-1 truncate text-left">
-          {node.title}
-        </button>
-        <button
-          onClick={() => onAdd(node.id)}
-          className="opacity-0 group-hover:opacity-100"
-          title="Add child"
-        >
-          <Plus className="h-3 w-3" />
-        </button>
-        <button
-          onClick={() => onDelete(node.id)}
-          className="opacity-0 text-red-500 group-hover:opacity-100"
-          title="Delete"
-        >
-          <Trash2 className="h-3 w-3" />
-        </button>
-      </div>
-      {open &&
-        node.children.map((c) => (
-          <NodeRow
-            key={c.id}
-            node={c}
-            depth={depth + 1}
-            selectedId={selectedId}
-            onSelect={onSelect}
-            onAdd={onAdd}
-            onDelete={onDelete}
-          />
-        ))}
-    </div>
-  );
-}
-
-function NodeEditor({
-  node,
-  sectionId,
-  onSave,
-  upFn,
-}: {
-  node: NoteNodeRow;
-  sectionId: string;
-  onSave: () => void;
-  upFn: Fn<NoteNodeInput>;
-}) {
-  const qc = useQueryClient();
-  const [title, setTitle] = useState(node.title);
-  const [content, setContent] = useState(node.content || "");
-  const [saving, setSaving] = useState(false);
-  const [status, setStatus] = useState<"idle" | "dirty" | "saving" | "saved">("idle");
-  const [gdriveFileId, setGdriveFileId] = useState(node.gdrive_file_id || "");
-  const [loadingGdrive, setLoadingGdrive] = useState(false);
-  const [docUrl, setDocUrl] = useState(node.source_url || "");
-  const [syncing, setSyncing] = useState(false);
-  const syncFn = useServerFn(syncGoogleDoc);
-  const fetchGdriveFn = useServerFn(fetchNoteContentFromServer);
-  const updateGdriveFn = useServerFn(updateNoteContentOnServer);
-
-  // Patch a single node in the section cache without triggering a refetch.
-  const patchNodeInCache = (patch: Partial<NoteNodeRow>) => {
-    qc.setQueryData(["admin-section", sectionId], (old) => {
-      const prev = old as unknown as AdminSectionData | undefined;
-      if (!prev?.nodes) return old;
-      return {
-        ...prev,
-        nodes: prev.nodes.map((n) => (n.id === node.id ? { ...n, ...patch } : n)),
-      };
-    });
-  };
-
-  // Fetch content from Google Drive when gdrive_file_id is set on this node
-  useEffect(() => {
-    if (node.gdrive_file_id) {
-      setLoadingGdrive(true);
-      setContent("");
-      fetchGdriveFn({ data: { gdrive_file_id: node.gdrive_file_id } })
-        .then(({ content: c }) => setContent(c || ""))
-        .catch((e: unknown) => console.error("[NodeEditor] GDrive fetch failed:", errorDetail(e)))
-        .finally(() => setLoadingGdrive(false));
-    }
-  }, [node.id, node.gdrive_file_id, fetchGdriveFn]);
-
-  async function save() {
-    setSaving(true);
-    setStatus("saving");
-    try {
-      const currentGdriveId = gdriveFileId.trim();
-      if (currentGdriveId) {
-        // Write content to Google Drive — no large body stored in Postgres
-        await updateGdriveFn({ data: { gdrive_file_id: currentGdriveId, content } });
-      }
-      await upFn({
-        data: {
-          id: node.id,
-          section_id: sectionId,
-          parent_id: node.parent_id,
-          title,
-          content: currentGdriveId ? "" : content,
-          sort_order: node.sort_order,
-          gdrive_file_id: currentGdriveId || null,
-        },
-      });
-      // Update this node in the cache directly so the tree title stays in
-      // sync and the editor stays mounted — no refetch needed here.
-      patchNodeInCache({
-        title,
-        content: currentGdriveId ? "" : content,
-        gdrive_file_id: currentGdriveId || null,
-      });
-      setStatus("saved");
-    } catch (e) {
-      setStatus("dirty");
-      toast.error("Save failed: " + errorMessage(e, "Unknown error"), { duration: 8000 });
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function handleSync() {
-    if (!docUrl.trim()) {
-      toast.error("Please paste a Google Doc URL first.");
-      return;
-    }
-    if (!docUrl.includes("docs.google.com/document/")) {
-      toast.error("URL must be a Google Docs document link.");
-      return;
-    }
-    setSyncing(true);
-    try {
-      const result = await syncFn({
-        data: { id: node.id, source_url: docUrl.trim() },
-      });
-      const synced = result.content || "";
-      setContent(synced);
-      patchNodeInCache({ source_url: docUrl.trim(), content: synced });
-      setStatus("saved");
-      toast("Synced successfully!");
-    } catch (e) {
-      toast.error("Sync failed: " + errorMessage(e, "Unknown error"));
-    } finally {
-      setSyncing(false);
-    }
-  }
-
-  async function clearDoc() {
-    const previous = docUrl;
-    setDocUrl("");
-    try {
-      await upFn({
-        data: {
-          id: node.id,
-          section_id: sectionId,
-          parent_id: node.parent_id,
-          title,
-          content,
-          sort_order: node.sort_order,
-          source_url: null,
-          source_type: null,
-        },
-      });
-      patchNodeInCache({ source_url: null, source_type: null });
-      toast.success("Google Doc unlinked");
-    } catch (e) {
-      setDocUrl(previous);
-      toast.error("Unlink failed: " + errorMessage(e, "Unknown error"));
-    }
-  }
-
-  // Auto-save only when NOT linked to Google Drive (avoids excessive API calls)
-  const initial = useRef(true);
-  useEffect(() => {
-    if (initial.current) {
-      initial.current = false;
-      return;
-    }
-    if (gdriveFileId.trim()) return;
-    setStatus("dirty");
-    const t = setTimeout(() => {
-      save();
-    }, 1500);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, content]);
-
-  return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-2">
-        <input
-          className={`${inp} text-base font-semibold`}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-        <button
-          onClick={save}
-          disabled={saving || loadingGdrive}
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-        >
-          {saving ? "Saving…" : "Save"}
-        </button>
-        <span className="text-xs text-[var(--text-muted)]">
-          {status === "saved" && <span className="text-green-500">Saved</span>}
-          {status === "saving" && "Saving…"}
-          {status === "dirty" && "Unsaved changes"}
-        </span>
-      </div>
-
-      {/* Google Drive File ID — content stored in Drive, not Postgres */}
-      <div className="flex items-center gap-2 rounded border border-dashed border-blue-400 bg-blue-400/5 p-2">
-        <span className="shrink-0 text-xs font-semibold text-blue-500">GDrive File ID</span>
-        <input
-          className={`${inp} flex-1 font-mono text-xs`}
-          placeholder="e.g. 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms"
-          value={gdriveFileId}
-          onChange={(e) => setGdriveFileId(e.target.value)}
-        />
-        {loadingGdrive && <span className="shrink-0 text-xs text-blue-500">Loading…</span>}
-        {gdriveFileId && !loadingGdrive && (
-          <span className="shrink-0 text-xs text-green-500">✓ Linked</span>
-        )}
-      </div>
-
-      {/* Google Doc sync (public URL → Supabase content column) */}
-      <div className="flex items-center gap-2 rounded border border-dashed border-green-500 bg-green-500/5 p-2">
-        <LinkIcon className="h-4 w-4 shrink-0 text-green-500" />
-        <input
-          className={`${inp} flex-1 text-xs`}
-          placeholder="https://docs.google.com/document/d/.../edit"
-          value={docUrl}
-          onChange={(e) => setDocUrl(e.target.value)}
-        />
-        <button
-          onClick={handleSync}
-          disabled={syncing}
-          className="rounded bg-green-600 px-2 py-1 text-xs font-medium text-white disabled:opacity-50"
-        >
-          {syncing ? "Syncing…" : "Sync"}
-        </button>
-        {node.source_url && (
-          <button
-            onClick={clearDoc}
-            className="text-xs text-red-500 hover:underline"
-            title="Unlink Google Doc"
-          >
-            Unlink
-          </button>
-        )}
-      </div>
-      {node.source_url && (
-        <p className="text-xs text-[var(--text-muted)]">
-          Linked to: <span className="text-green-500">{node.source_url}</span>
-        </p>
-      )}
-
-      {loadingGdrive ? (
-        <div className="flex h-32 items-center justify-center rounded border border-[var(--border)] text-sm text-[var(--text-muted)]">
-          Loading content from Google Drive…
-        </div>
-      ) : (
-        <RichTextEditor value={content} onChange={setContent} />
-      )}
-    </div>
-  );
-}
-
-function buildTree(nodes: NoteNodeRow[]): NoteTreeNode[] {
-  const map = new Map<string, NoteTreeNode>();
-  nodes.forEach((n) => map.set(n.id, { ...n, children: [] }));
-  const roots: NoteTreeNode[] = [];
-  nodes.forEach((n) => {
-    const self = map.get(n.id);
-    if (!self) return;
-    const parent = n.parent_id ? map.get(n.parent_id) : undefined;
-    if (parent) parent.children.push(self);
-    else roots.push(self);
-  });
-  const sortRec = (arr: NoteTreeNode[]) => {
-    arr.sort((a, b) => a.sort_order - b.sort_order);
-    arr.forEach((c) => sortRec(c.children));
-  };
-  sortRec(roots);
-  return roots;
 }

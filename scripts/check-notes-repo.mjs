@@ -1,0 +1,89 @@
+/**
+ * Checks the local gbe-notes snapshot against jsDelivr repo limits and
+ * validates that every manifest entry points at an existing markdown file.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { loadNoteCourses, NOTES_ROOT } from "./notes-snapshot.mjs";
+
+const MAX_FILES = 100_000;
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
+
+if (!fs.existsSync(NOTES_ROOT)) {
+  console.error("notes/ snapshot is missing.");
+  process.exit(1);
+}
+
+function walk(dir) {
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...walk(full));
+    else if (entry.isFile()) files.push(full);
+  }
+  return files;
+}
+
+const failures = [];
+const files = walk(NOTES_ROOT);
+let totalBytes = 0;
+let largest = { file: "", bytes: 0 };
+for (const file of files) {
+  const bytes = fs.statSync(file).size;
+  totalBytes += bytes;
+  if (bytes > largest.bytes) largest = { file: path.relative(NOTES_ROOT, file), bytes };
+  if (bytes >= MAX_FILE_BYTES) {
+    failures.push(
+      `${path.relative(NOTES_ROOT, file)} is ${(bytes / 1024 / 1024).toFixed(2)} MB (jsDelivr limit is 20 MB per file)`,
+    );
+  }
+}
+if (files.length > MAX_FILES) {
+  failures.push(`notes/ has ${files.length} files (jsDelivr limit is ${MAX_FILES})`);
+}
+
+const courses = loadNoteCourses();
+let topicCount = 0;
+for (const course of courses) {
+  const manifestPath = path.join(NOTES_ROOT, course.repoPath, "manifest.json");
+  if (!fs.existsSync(manifestPath)) {
+    failures.push(`missing manifest ${path.relative(NOTES_ROOT, manifestPath)}`);
+    continue;
+  }
+  const rawTopics = Array.isArray(course.manifest.topics) ? course.manifest.topics.length : 0;
+  if (rawTopics !== course.topics.length) {
+    failures.push(
+      `${course.repoPath}/manifest.json lists ${rawTopics} topics but ${course.topics.length} valid markdown files were found`,
+    );
+  }
+  for (const topic of course.topics) {
+    topicCount += 1;
+    const file = path.join(NOTES_ROOT, topic.file);
+    if (!fs.existsSync(file)) failures.push(`manifest entry missing file: ${topic.file}`);
+    if (!/^[A-Za-z0-9][A-Za-z0-9._~/-]*\.md$/.test(topic.file)) {
+      failures.push(`unsafe markdown path in manifest: ${topic.file}`);
+    }
+  }
+  const markdownFiles = files.filter(
+    (file) =>
+      file.endsWith(".md") &&
+      path.relative(NOTES_ROOT, file).startsWith(course.repoPath + path.sep),
+  );
+  for (const md of markdownFiles) {
+    const rel = path.relative(NOTES_ROOT, md).split(path.sep).join("/");
+    if (!course.topics.some((topic) => topic.file === rel)) {
+      failures.push(`markdown file not listed in manifest: ${rel}`);
+    }
+  }
+}
+
+if (failures.length > 0) {
+  for (const failure of failures) console.error(`- ${failure}`);
+  console.error(`Notes repo check failed with ${failures.length} problem(s).`);
+  process.exit(1);
+}
+
+console.log(
+  `Notes repo check passed: ${files.length} files (limit ${MAX_FILES}), ${(totalBytes / 1024).toFixed(1)} KB total, largest file ${largest.file || "none"} at ${(largest.bytes / 1024).toFixed(1)} KB (limit 20 MB), ${courses.length} manifest(s), ${topicCount} topics.`,
+);
