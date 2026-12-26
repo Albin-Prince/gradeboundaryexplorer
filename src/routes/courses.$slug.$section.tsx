@@ -153,7 +153,7 @@ function SectionPage() {
     groups && isScienceCourse(course.title)
       ? groups.map((group) => ({
           ...group,
-          subgroups: sciencePaperSubgroups(group.id, group.subgroups),
+          subgroups: sciencePaperSubgroups(group.id, group.subgroups, course.title),
         }))
       : groups;
   return (

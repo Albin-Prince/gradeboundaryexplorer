@@ -9,10 +9,9 @@ import { boardTheme } from "@/lib/board-theme";
 import { subjectLabel } from "@/lib/catalog";
 import { gradesFor, type SubjectData } from "@/lib/grade-utils";
 import {
-  SCIENCE_TIERS,
-  gcseScienceTier,
   isScienceCourse,
   scienceBoundaryData,
+  scienceDefaultTier,
   scienceQueryTier,
   scienceTierGapNote,
 } from "@/lib/science-tiers";
@@ -103,8 +102,8 @@ function BoundaryHubPage({
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const science = isScienceCourse(subject);
-  // Science pages show the boundary rows under Foundation, Double Higher and
-  // Triple; a tier with no rows stays in the list and gets an empty state.
+  // Separate science pages show Foundation and Higher; Combined Science keeps
+  // its double-award tiers. A tier with no rows gets an empty state.
   const view = science ? scienceBoundaryData(data, subject) : data;
   const optionList = optionLabels(view);
   const selectedOption = search.option && view.options?.[search.option] ? search.option : undefined;
@@ -112,12 +111,15 @@ function BoundaryHubPage({
   // ?tier= parameter (otherwise the page could label a route row "Higher").
   const routeTier = selectedOption ? view.options?.[selectedOption]?.tier : undefined;
   const defaultTierName = science
-    ? (gcseScienceTier(defaultTier(data), subject) ?? SCIENCE_TIERS[0])
+    ? scienceDefaultTier(defaultTier(data), subject)
     : defaultTier(view);
+  const queryTier = science ? scienceQueryTier(search.tier, subject) : undefined;
   const tier =
     routeTier ??
     (science
-      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      ? queryTier && view.tiers.includes(queryTier)
+        ? queryTier
+        : defaultTierName
       : search.tier && view.tiers.includes(search.tier)
         ? search.tier
         : defaultTierName);
@@ -484,6 +486,7 @@ function BoundaryHubPage({
               subject={subject}
               subjectName={name}
               backPath={subjectPath}
+              tiers={view.tiers}
             />
 
             <section id="reading-guide" className="card-panel scroll-mt-24 p-6">

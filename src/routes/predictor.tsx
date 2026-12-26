@@ -236,7 +236,7 @@ function Predictor() {
               onChange={(v) => {
                 setSubject(v);
                 const next = qual && board ? DATA[qual]?.[board]?.[v] : null;
-                // Science subjects open on their main tier (Triple for separate
+                // Science subjects open on their main tier (Higher for separate
                 // sciences, Foundation for a Foundation-only OCR entry).
                 setTier(
                   next && isGcseScience(qual, v) ? scienceDefaultTier(defaultTier(next), v) : "",

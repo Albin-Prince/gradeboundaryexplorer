@@ -308,12 +308,12 @@ function MocksTracker() {
   );
   const subjData = qual && board && subject ? DATA[qual][board][subject] : null;
   const science = Boolean(subjData && isGcseScience(qual, subject));
-  const choices = science ? scienceTierChoices(subject) : [];
+  const view = subjData ? tierBoundaryData(qual, subject, subjData) : null;
+  const choices = science ? scienceTierChoices(subject, view) : [];
   const tiers = subjData ? (science ? choices.map((choice) => choice.value) : subjData.tiers) : [];
   const tierLabels = science
     ? Object.fromEntries(choices.map((choice) => [choice.value, choice.label]))
     : undefined;
-  const view = subjData ? tierBoundaryData(qual, subject, subjData) : null;
   const selectedTierName = science && tier ? displayTier(qual, subject, tier) : "";
   const pinTierGap =
     science && tier && view && Object.keys(view.years?.[selectedTierName] ?? {}).length === 0

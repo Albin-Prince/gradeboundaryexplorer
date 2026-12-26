@@ -6,10 +6,9 @@ import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { boardTheme } from "@/lib/board-theme";
 import { subjectLabel } from "@/lib/catalog";
 import {
-  SCIENCE_TIERS,
-  gcseScienceTier,
   isScienceCourse,
   scienceBoundaryData,
+  scienceDefaultTier,
   scienceQueryTier,
   scienceTierGapNote,
 } from "@/lib/science-tiers";
@@ -72,12 +71,15 @@ function CalculatorPage() {
   const selectedOption = search.option && view.options?.[search.option] ? search.option : undefined;
   const routeTier = selectedOption ? view.options?.[selectedOption]?.tier : undefined;
   const defaultTierName = science
-    ? (gcseScienceTier(defaultTier(data), subject) ?? SCIENCE_TIERS[0])
+    ? scienceDefaultTier(defaultTier(data), subject)
     : defaultTier(view);
+  const queryTier = science ? scienceQueryTier(search.tier, subject) : undefined;
   const tier =
     routeTier ??
     (science
-      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      ? queryTier && view.tiers.includes(queryTier)
+        ? queryTier
+        : defaultTierName
       : search.tier && view.tiers.includes(search.tier)
         ? search.tier
         : defaultTierName);

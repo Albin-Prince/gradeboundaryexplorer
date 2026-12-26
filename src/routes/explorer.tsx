@@ -102,10 +102,13 @@ function resolveSelection(search: ExplorerSearch): Selection {
       ? scienceDefaultTier(defaultTier(subjData), subject)
       : defaultTier(subjData)
     : "";
+  const queryTier = science ? scienceQueryTier(search.tier, subject) : undefined;
   const tier =
     routeTier ??
     (science
-      ? (scienceQueryTier(search.tier, subject) ?? defaultTierName)
+      ? queryTier && tiers.includes(queryTier)
+        ? queryTier
+        : defaultTierName
       : search.tier && tiers.includes(search.tier)
         ? search.tier
         : defaultTierName);

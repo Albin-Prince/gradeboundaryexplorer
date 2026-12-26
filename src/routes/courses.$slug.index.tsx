@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
-import { SCIENCE_TIERS, isScienceCourse, tierLabel } from "@/lib/science-tiers";
+import { isScienceCourse, scienceTiersFor, tierLabel } from "@/lib/science-tiers";
 import { pageHead } from "@/lib/seo";
 
 type CourseSection = {
@@ -141,18 +141,17 @@ function CoursePage() {
   for (const section of sections) {
     const raw = (section.classification ?? "").trim();
     if (!raw) continue;
-    const key = tierLabel(raw, science);
+    const key = tierLabel(raw, science, c.title);
     (classGroups[key] ??= []).push(section);
   }
   const unclassified = sections.filter((s) => !s.classification?.trim());
   const foundNames = Object.keys(classGroups);
-  // Every science course shows the three science tiers, even before a tier
-  // has its first section.
+  // Every science course shows its science tiers, even before a tier has its
+  // first section. Separate sciences show Foundation and Higher; Combined
+  // Science keeps its double-award tiers.
+  const tierNames = science ? scienceTiersFor(c.title) : [];
   const classNames = science
-    ? [
-        ...SCIENCE_TIERS,
-        ...foundNames.filter((name) => !SCIENCE_TIERS.some((tier) => tier === name)),
-      ]
+    ? [...tierNames, ...foundNames.filter((name) => !tierNames.some((tier) => tier === name))]
     : foundNames;
   const hasClassification = classNames.length > 0;
 

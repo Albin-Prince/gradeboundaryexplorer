@@ -13,7 +13,7 @@ import {
   type PaperEntry,
   type SubjectPapers,
 } from "@/lib/papers";
-import { isScienceCourse, sciencePaperGroups } from "@/lib/science-tiers";
+import { isScienceCourse, sciencePaperGroups, scienceTiersFor } from "@/lib/science-tiers";
 import { lastViewedBase } from "@/lib/viewer-memory";
 import MISSING_RESOURCES_RAW from "@/data/missing-paper-resources.json";
 
@@ -61,14 +61,23 @@ export function PapersSection({
   subject,
   subjectName,
   backPath,
+  tiers,
 }: {
   board: string;
   subject: string;
   subjectName?: string;
   backPath: string;
+  tiers?: string[];
 }) {
   const displaySubject = subjectName ?? subject;
   const science = isScienceCourse(subject);
+  const groupTiers = tiers && tiers.length > 0 ? tiers : scienceTiersFor(subject);
+  const groupTierText =
+    groupTiers.length === 1
+      ? groupTiers[0]
+      : groupTiers.length === 2
+        ? `${groupTiers[0]} and ${groupTiers[1]}`
+        : `${groupTiers.slice(0, -1).join(", ")} and ${groupTiers[groupTiers.length - 1]}`;
   const missingResource = MISSING_RESOURCES[board]?.[subject];
   const fetchPapers = useServerFn(getSubjectPapers);
   const [data, setData] = useState<SubjectPapers | null>(null);
@@ -209,8 +218,8 @@ export function PapersSection({
           )}
           {science && (
             <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
-              Papers are grouped by tier: Foundation, Double Higher and Triple. A tier with no
-              papers for a series says so.
+              Papers are grouped by tier: {groupTierText}. A tier with no papers for a series says
+              so.
             </p>
           )}
         </div>
@@ -233,7 +242,7 @@ export function PapersSection({
           // History option reports. The header keeps one quick report link.
           const rows = row.papers.filter((paper) => paper.qp || paper.ms || paper.er);
           const report = seriesHeaderReport(row);
-          const tierGroups = science ? sciencePaperGroups(subject, rows) : null;
+          const tierGroups = science ? sciencePaperGroups(subject, rows, groupTiers) : null;
           const renderPaper = (paper: PaperEntry) => {
             const base = baseOf(displaySubject, row.label, paper.label);
             const isLast = base === lastBase;

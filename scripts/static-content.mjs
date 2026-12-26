@@ -147,7 +147,8 @@ function fmtNumber(value) {
   return value == null ? "—" : String(value);
 }
 
-const SCIENCE_TIERS = ["Foundation", "Double Higher", "Triple"];
+const SEPARATE_SCIENCE_TIERS = ["Foundation", "Higher"];
+const COMBINED_SCIENCE_TIERS = ["Foundation", "Double Higher", "Triple"];
 
 function isScienceSubject(subject) {
   const lower = subject.toLowerCase();
@@ -159,22 +160,23 @@ function isCombinedScience(subject) {
   return /combined\s+science/i.test(subject);
 }
 
+function scienceTiersFor(subject) {
+  return isCombinedScience(subject) ? COMBINED_SCIENCE_TIERS : SEPARATE_SCIENCE_TIERS;
+}
+
 function scienceTierFor(label, subject) {
   const key = label.trim().toLowerCase();
   if (key === "foundation" || key === "double foundation" || key === "triple foundation") {
     return "Foundation";
   }
-  if (key === "double higher") return "Double Higher";
-  if (key === "triple" || key === "triple higher") return "Triple";
-  if (key === "higher") return isCombinedScience(subject) ? "Double Higher" : "Triple";
-  return null;
-}
-
-/** The old boundary tier behind a science tier; null when the tier has no data. */
-function scienceDataTier(tier, subject) {
-  if (tier === "Foundation") return "Foundation";
-  if (tier === "Double Higher") return isCombinedScience(subject) ? "Higher" : null;
-  if (tier === "Triple") return isCombinedScience(subject) ? null : "Higher";
+  if (isCombinedScience(subject)) {
+    if (key === "double higher" || key === "higher") return "Double Higher";
+    if (key === "triple" || key === "triple higher") return "Triple";
+    return null;
+  }
+  if (key === "higher" || key === "double higher" || key === "triple" || key === "triple higher") {
+    return "Higher";
+  }
   return null;
 }
 
@@ -182,13 +184,14 @@ function sciencePaperTier(subject, paper) {
   if (!isScienceSubject(subject)) return null;
   const lower = ((paper.label ?? "") + " " + (paper.code ?? "")).toLowerCase();
   const combined = isCombinedScience(subject);
+  const higher = combined ? "Double Higher" : "Higher";
   if (lower.includes("foundation")) return "Foundation";
-  if (lower.includes("higher")) return combined ? "Double Higher" : "Triple";
+  if (lower.includes("higher")) return higher;
   if (/\b\d\s*f\b/.test(lower)) return "Foundation";
-  if (/\b\d\s*h\b/.test(lower)) return combined ? "Double Higher" : "Triple";
+  if (/\b\d\s*h\b/.test(lower)) return higher;
   if (combined) return "Double Higher";
   if (/foundation/i.test(subject) || /\([A-Z0-9]*F\)\s*$/i.test(subject)) return "Foundation";
-  return "Triple";
+  return "Higher";
 }
 
 function scienceTierNote(tier, subject) {
@@ -198,31 +201,52 @@ function scienceTierNote(tier, subject) {
     }
     return "Combined Science grade boundaries are paired grades (9-9 to 1-1), shown in the paired-grade tables on this page; the single-grade calculator does not apply.";
   }
-  if (tier === "Double Higher") {
-    return "Double Higher is the Combined Science higher tier. This is a separate science subject, so its higher tier data sits under Triple.";
+  if (tier === "Double Higher" || tier === "Triple") {
+    return "This is a separate science subject. Its tiers are Foundation and Higher.";
   }
-  if (tier === "Triple") {
-    return "Triple is the separate science higher tier. This page holds the Foundation tier entry only.";
+  if (tier === "Higher" && /\([A-Z0-9]*F\)\s*$/i.test(subject)) {
+    return "Higher is the separate science higher tier. This page holds the Foundation tier entry only.";
   }
   if (tier === "Foundation" && /\([A-Z0-9]*H\)\s*$/i.test(subject)) {
-    return "Foundation is the separate science foundation tier. This page holds the Triple tier entry only.";
+    return "Foundation is the separate science foundation tier. This page holds the Higher tier entry only.";
   }
   return "No " + tier + " data is recorded for this subject yet.";
 }
 
 /** One line per science tier, saying which series it holds or why it has none. */
 function scienceTierSummary(subject, data) {
+  const combined = isCombinedScience(subject);
+  let tiers = COMBINED_SCIENCE_TIERS;
+  if (!combined) {
+    const found = new Set();
+    for (const tier of data?.tiers ?? []) {
+      const mapped = scienceTierFor(tier, subject);
+      if (mapped) found.add(mapped);
+    }
+    const ordered = SEPARATE_SCIENCE_TIERS.filter((tier) => found.has(tier));
+    tiers = ordered.length > 0 ? ordered : SEPARATE_SCIENCE_TIERS;
+  }
   return (
     '<section class="static-card static-section"><h2>Science tiers</h2>' +
-    SCIENCE_TIERS.map((tier) => {
-      const dataTier = data ? scienceDataTier(tier, subject) : null;
-      const count = dataTier ? Object.keys(data.years?.[dataTier] ?? {}).length : 0;
-      const status =
-        count > 0
-          ? count + " series recorded"
-          : "No " + tier + " grade boundaries yet. " + scienceTierNote(tier, subject);
-      return '<p class="static-muted"><strong>' + esc(tier) + "</strong> · " + esc(status) + "</p>";
-    }).join("") +
+    tiers
+      .map((tier) => {
+        const dataTier = combined
+          ? tier === "Foundation"
+            ? "Foundation"
+            : tier === "Double Higher"
+              ? "Higher"
+              : null
+          : tier;
+        const count = data && dataTier ? Object.keys(data.years?.[dataTier] ?? {}).length : 0;
+        const status =
+          count > 0
+            ? count + " series recorded"
+            : "No " + tier + " grade boundaries yet. " + scienceTierNote(tier, subject);
+        return (
+          '<p class="static-muted"><strong>' + esc(tier) + "</strong> · " + esc(status) + "</p>"
+        );
+      })
+      .join("") +
     "</section>"
   );
 }
@@ -876,19 +900,23 @@ function paperOnlySubjectPage(board, subject) {
   const seriesHtml = entry.papers
     .map((series, index) => {
       const rows = isScienceSubject(subject)
-        ? SCIENCE_TIERS.map((tier) => {
-            const papers = series.papers.filter(
-              (paper) => sciencePaperTier(subject, paper) === tier,
-            );
-            return (
-              '<tr><th colspan="4">' +
-              esc(tier) +
-              "</th></tr>" +
-              (papers.length > 0
-                ? papers.map(paperRow).join("")
-                : '<tr><td colspan="4">No ' + esc(tier) + " papers for this series yet.</td></tr>")
-            );
-          }).join("")
+        ? scienceTiersFor(subject)
+            .map((tier) => {
+              const papers = series.papers.filter(
+                (paper) => sciencePaperTier(subject, paper) === tier,
+              );
+              return (
+                '<tr><th colspan="4">' +
+                esc(tier) +
+                "</th></tr>" +
+                (papers.length > 0
+                  ? papers.map(paperRow).join("")
+                  : '<tr><td colspan="4">No ' +
+                    esc(tier) +
+                    " papers for this series yet.</td></tr>")
+              );
+            })
+            .join("")
         : series.papers.map(paperRow).join("");
       return (
         "<details" +

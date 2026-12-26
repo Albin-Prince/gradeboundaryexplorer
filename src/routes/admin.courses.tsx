@@ -56,7 +56,7 @@ import {
   syncGoogleDoc,
 } from "@/lib/courses.functions";
 import { RichTextEditor } from "@/components/courses/RichTextEditor";
-import { SCIENCE_TIERS } from "@/lib/science-tiers";
+import { SCIENCE_TIERS, isScienceCourse, scienceTiersFor } from "@/lib/science-tiers";
 import {
   fetchNoteContentFromServer,
   updateNoteContentOnServer,
@@ -520,6 +520,8 @@ function CourseEditor({ courseId }: { courseId: string }) {
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
   const c = (q.data ?? null) as unknown as AdminCourse | null;
+  const tierPresets =
+    c?.title && isScienceCourse(c.title) ? scienceTiersFor(c.title) : SCIENCE_TIERS;
 
   useEffect(() => {
     if (c?.sections) setSections(c.sections);
@@ -623,12 +625,12 @@ function CourseEditor({ courseId }: { courseId: string }) {
             <input
               list="classification-presets"
               className={inp}
-              placeholder="e.g. Foundation, Double Higher, Triple (leave blank for none)"
+              placeholder={`e.g. ${tierPresets.join(", ")} (leave blank for none)`}
               value={adding.classification}
               onChange={(e) => setAdding({ ...adding, classification: e.target.value })}
             />
             <datalist id="classification-presets">
-              {SCIENCE_TIERS.map((tier) => (
+              {tierPresets.map((tier) => (
                 <option key={tier} value={tier} />
               ))}
             </datalist>
@@ -657,6 +659,7 @@ function CourseEditor({ courseId }: { courseId: string }) {
               <SortableSectionItem
                 key={s.id}
                 courseId={courseId}
+                tierPresets={tierPresets}
                 section={s}
                 openSectionId={openSectionId}
                 setOpenSectionId={setOpenSectionId}
@@ -675,12 +678,14 @@ function CourseEditor({ courseId }: { courseId: string }) {
 
 function SortableSectionItem({
   courseId,
+  tierPresets,
   section: s,
   openSectionId,
   setOpenSectionId,
   removeSection,
 }: {
   courseId: string;
+  tierPresets: readonly string[];
   section: SectionRow;
   openSectionId: string | null;
   setOpenSectionId: (id: string | null) => void;
@@ -697,9 +702,9 @@ function SortableSectionItem({
     setTier(savedTier);
   }, [savedTier]);
   const tierOptions =
-    !tier || SCIENCE_TIERS.some((option) => option === tier)
-      ? [...SCIENCE_TIERS]
-      : [...SCIENCE_TIERS, tier];
+    !tier || tierPresets.some((option) => option === tier)
+      ? [...tierPresets]
+      : [...tierPresets, tier];
 
   async function saveTier(value: string) {
     setTier(value);
@@ -782,7 +787,7 @@ function SortableSectionItem({
       </div>
       {openSectionId === s.id &&
         (s.kind === "papers" ? (
-          <PapersEditor sectionId={s.id} />
+          <PapersEditor sectionId={s.id} tierPresets={tierPresets} />
         ) : (
           <NotesEditor sectionId={s.id} />
         ))}
@@ -790,7 +795,13 @@ function SortableSectionItem({
   );
 }
 
-function PapersEditor({ sectionId }: { sectionId: string }) {
+function PapersEditor({
+  sectionId,
+  tierPresets,
+}: {
+  sectionId: string;
+  tierPresets: readonly string[];
+}) {
   const qc = useQueryClient();
   const getFn = useServerFn(getSectionAdmin);
   const upGroup = useServerFn(upsertPaperGroup);
@@ -881,6 +892,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
             <SortablePaperGroupItem
               key={g.id}
               g={g}
+              tierPresets={tierPresets}
               sectionId={sectionId}
               upGroup={upGroup}
               delGroup={delGroup}
@@ -902,6 +914,7 @@ function PapersEditor({ sectionId }: { sectionId: string }) {
 
 function SortablePaperGroupItem({
   g,
+  tierPresets,
   sectionId,
   upGroup,
   delGroup,
@@ -914,6 +927,7 @@ function SortablePaperGroupItem({
   refresh,
 }: {
   g: PaperGroupRow;
+  tierPresets: readonly string[];
   sectionId: string;
   upGroup: Fn<PaperGroupInput>;
   delGroup: Fn<IdInput>;
@@ -1063,10 +1077,7 @@ function SortablePaperGroupItem({
         ))}
         <button
           onClick={async () => {
-            const title = await showPrompt(
-              "Subheading title",
-              "e.g. Foundation, Double Higher or Triple",
-            );
+            const title = await showPrompt("Subheading title", `e.g. ${tierPresets.join(", ")}`);
             if (!title) return;
             try {
               await upSub({ data: { group_id: g.id, title, sort_order: g.subgroups.length } });

@@ -1063,3 +1063,27 @@ Paired-grade Combined Science boundaries (9-9 to 1-1) are still not in the
 dataset. Board, explorer, predictor and mock-tracker pickers still read the raw
 Foundation/Higher tier names, and index pages still count subjects without
 tiers.
+
+## 2026-12-26 - Remove Double Higher from separate GCSE science pages
+
+**What changed.** Separate GCSE science subject pages (Biology, Chemistry and
+Physics across AQA, Edexcel and OCR) now show only Foundation and Higher.
+`src/lib/science-tiers.ts` gained `SEPARATE_SCIENCE_TIERS`,
+`COMBINED_SCIENCE_TIERS` and `scienceTiersFor(subject)`. Separate science
+boundaries are re-keyed under Foundation and Higher only, and an OCR
+Foundation or Higher entry keeps its single real tier. Old `?tier=Triple` and
+`?tier=Double Higher` links for a separate science open Higher. The subject
+page, calculator page, tier selector, grade boundary tables and paper list use
+the subject's real tiers; the revision library course pages and the build-time
+static HTML fallback follow the same rule. Combined Science keeps its double
+award tiers (Foundation, Double Higher and Triple) and its paired-grade tables.
+No boundary data was changed: the separate science subjects in
+`src/data/gcse.json` already carried only Foundation and Higher, and
+`src/data/double-award-grades.json` is untouched.
+
+**Verified.** `npm run typecheck`, `npm run lint`, `npm test` (79 tests,
+including 23 in `src/lib/science-tiers.test.ts`), `npm run data:verify`,
+`npm run build` and `npm run check:build` passed. The built static pages for all
+18 separate science subject entries contain no Double Higher or Triple text;
+the AQA and Edexcel Combined Science pages keep their paired-grade tables and
+tier labels.
