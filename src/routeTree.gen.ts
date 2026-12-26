@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as MocksRouteImport } from './routes/mocks'
+import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as PredictorRouteImport } from './routes/predictor'
 import { Route as ViewerRouteImport } from './routes/viewer'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
@@ -22,6 +23,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin/analytics'
 import { Route as AdminCoursesRouteImport } from './routes/admin.courses'
 import { Route as AdminFooterRouteImport } from './routes/admin/footer'
+import { Route as AdminTopicsRouteImport } from './routes/admin.topics'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
 import { Route as CoursesALevelRouteImport } from './routes/courses.a-level'
@@ -69,6 +71,11 @@ const MocksRoute = MocksRouteImport.update({
   path: '/mocks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PredictorRoute = PredictorRouteImport.update({
   id: '/predictor',
   path: '/predictor',
@@ -102,6 +109,11 @@ const AdminCoursesRoute = AdminCoursesRouteImport.update({
 const AdminFooterRoute = AdminFooterRouteImport.update({
   id: '/admin/footer',
   path: '/admin/footer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTopicsRoute = AdminTopicsRouteImport.update({
+  id: '/admin/topics',
+  path: '/admin/topics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CoursesIndexRoute = CoursesIndexRouteImport.update({
@@ -198,12 +210,14 @@ export interface FileRoutesByFullPath {
   '/courses': typeof CoursesRouteWithChildren
   '/explorer': typeof ExplorerRoute
   '/mocks': typeof MocksRoute
+  '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
+  '/admin/topics': typeof AdminTopicsRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
   '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
@@ -228,12 +242,14 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/explorer': typeof ExplorerRoute
   '/mocks': typeof MocksRoute
+  '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
+  '/admin/topics': typeof AdminTopicsRoute
   '/p/$slug': typeof PSlugRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
@@ -257,12 +273,14 @@ export interface FileRoutesById {
   '/courses': typeof CoursesRouteWithChildren
   '/explorer': typeof ExplorerRoute
   '/mocks': typeof MocksRoute
+  '/planner': typeof PlannerRoute
   '/predictor': typeof PredictorRoute
   '/viewer': typeof ViewerRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/courses': typeof AdminCoursesRoute
   '/admin/footer': typeof AdminFooterRoute
+  '/admin/topics': typeof AdminTopicsRoute
   '/courses/$slug': typeof CoursesSlugRouteWithChildren
   '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
@@ -290,12 +308,14 @@ export interface FileRouteTypes {
     | '/courses'
     | '/explorer'
     | '/mocks'
+    | '/planner'
     | '/predictor'
     | '/viewer'
     | '/profile'
     | '/admin/analytics'
     | '/admin/courses'
     | '/admin/footer'
+    | '/admin/topics'
     | '/courses/$slug'
     | '/courses/a-level'
     | '/courses/gcse'
@@ -320,12 +340,14 @@ export interface FileRouteTypes {
     | '/auth'
     | '/explorer'
     | '/mocks'
+    | '/planner'
     | '/predictor'
     | '/viewer'
     | '/profile'
     | '/admin/analytics'
     | '/admin/courses'
     | '/admin/footer'
+    | '/admin/topics'
     | '/p/$slug'
     | '/admin'
     | '/courses'
@@ -348,12 +370,14 @@ export interface FileRouteTypes {
     | '/courses'
     | '/explorer'
     | '/mocks'
+    | '/planner'
     | '/predictor'
     | '/viewer'
     | '/_authenticated/profile'
     | '/admin/analytics'
     | '/admin/courses'
     | '/admin/footer'
+    | '/admin/topics'
     | '/courses/$slug'
     | '/courses/a-level'
     | '/courses/gcse'
@@ -381,11 +405,13 @@ export interface RootRouteChildren {
   CoursesRoute: typeof CoursesRouteWithChildren
   ExplorerRoute: typeof ExplorerRoute
   MocksRoute: typeof MocksRoute
+  PlannerRoute: typeof PlannerRoute
   PredictorRoute: typeof PredictorRoute
   ViewerRoute: typeof ViewerRoute
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminCoursesRoute: typeof AdminCoursesRoute
   AdminFooterRoute: typeof AdminFooterRoute
+  AdminTopicsRoute: typeof AdminTopicsRoute
   PSlugRoute: typeof PSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
   GcseIndexRoute: typeof GcseIndexRoute
@@ -438,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MocksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/predictor': {
       id: '/predictor'
       path: '/predictor'
@@ -485,6 +518,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/footer'
       fullPath: '/admin/footer'
       preLoaderRoute: typeof AdminFooterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/topics': {
+      id: '/admin/topics'
+      path: '/admin/topics'
+      fullPath: '/admin/topics'
+      preLoaderRoute: typeof AdminTopicsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/': {
@@ -699,11 +739,13 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesRoute: CoursesRouteWithChildren,
   ExplorerRoute: ExplorerRoute,
   MocksRoute: MocksRoute,
+  PlannerRoute: PlannerRoute,
   PredictorRoute: PredictorRoute,
   ViewerRoute: ViewerRoute,
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminCoursesRoute: AdminCoursesRoute,
   AdminFooterRoute: AdminFooterRoute,
+  AdminTopicsRoute: AdminTopicsRoute,
   PSlugRoute: PSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
   GcseIndexRoute: GcseIndexRoute,

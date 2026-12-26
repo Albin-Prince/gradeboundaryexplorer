@@ -114,6 +114,9 @@ if (!calculator.includes("<h1>Grade calculator</h1>"))
   failures.push("calculator page has no visible H1");
 const mocks = read("mocks/index.html");
 if (!mocks.includes("Sample mocks")) failures.push("mocks page has no sample dashboard");
+const planner = read("planner/index.html");
+if (!planner.includes("Study planner and exam countdown"))
+  failures.push("planner page is missing its static content");
 if (!fs.existsSync(path.join(dist, "og-default.png")))
   failures.push("missing default social image dist/og-default.png");
 

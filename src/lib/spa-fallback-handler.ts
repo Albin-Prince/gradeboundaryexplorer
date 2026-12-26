@@ -21,6 +21,7 @@ const EXACT_ROUTES = new Set([
   "/courses/gcse",
   "/courses/a-level",
   "/mocks",
+  "/planner",
   "/auth",
   "/viewer",
   "/profile",
@@ -28,6 +29,7 @@ const EXACT_ROUTES = new Set([
   "/admin/analytics",
   "/admin/courses",
   "/admin/footer",
+  "/admin/topics",
 ]);
 
 const DYNAMIC_ROUTES = [

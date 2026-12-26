@@ -82,6 +82,7 @@ export default defineConfig(() => {
     { path: pagePath("/predictor") },
     { path: pagePath("/courses") },
     { path: pagePath("/mocks") },
+    { path: pagePath("/planner") },
     { path: pagePath("/courses/gcse") },
     ...["AQA", "Edexcel", "OCR"].map((board) => ({
       path: pagePath(`/courses/gcse/${slug(board)}`),

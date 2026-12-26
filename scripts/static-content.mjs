@@ -1633,6 +1633,30 @@ function mocksPage() {
   };
 }
 
+function plannerPage() {
+  return {
+    title: "Study planner and exam countdown | Grade Explorer",
+    description:
+      "Build a week-by-week study plan from your exam dates, subjects, weekly hours and weakest topics. Works without an account, then syncs when you sign in.",
+    canonical: pageUrl("/planner"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study planner", path: "/planner" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study planner" }],
+      eyebrow: "Study planner",
+      h1: "Study planner and exam countdown",
+      lede: "Add your subjects, exam dates and weekly study hours. The planner turns your dates, hours and weakest topics into a week-by-week schedule, and the home page shows a countdown to each exam.",
+      badges: ["Free", "Works without an account"],
+      main:
+        '<div class="static-grid"><section class="static-card"><h2>How the planner works</h2><ul class="static-list"><li>Choose each subject you are sitting.</li><li>Set the exam date and how many hours a week you can study.</li><li>Get a week-by-week plan that puts your weakest topics first as the exam gets closer.</li></ul><p class="static-muted">Your plan is saved in this browser straight away. Sign in to sync it with your account and keep it across devices.</p><div class="static-actions"><a class="static-btn static-primary" href="/mocks/">Log a mock result</a><a class="static-btn" href="/gcse/">Browse GCSE subjects</a></div></section>' +
+        toolsCard("Plan from real boundaries") +
+        "</div>",
+    }),
+  };
+}
+
 function breadcrumbJson(items) {
   return {
     "@context": "https://schema.org",
@@ -1656,6 +1680,7 @@ function pageFor(pathname) {
   if (path === "/explorer") return explorerPage();
   if (path === "/predictor") return predictorPage();
   if (path === "/mocks") return mocksPage();
+  if (path === "/planner") return plannerPage();
   let match = path.match(/^\/gcse\/([^/]+)\/([^/]+)\/calculator$/);
   if (match) {
     const found = SUBJECTS.get(match[1] + "/" + match[2]);

@@ -1,0 +1,741 @@
+import { boardSlug, subjectSlug } from "./subject-urls";
+
+/* ------------------------------------------------------------------ */
+/* Types                                                               */
+/* ------------------------------------------------------------------ */
+
+export type PlannerSubject = {
+  id: string;
+  qual: string;
+  board: string;
+  subject: string;
+  /** Exam date as a local calendar day (`YYYY-MM-DD`), or "" when not set. */
+  examDate: string;
+};
+
+export type PlannerData = {
+  version: 1;
+  hoursPerWeek: number;
+  subjects: PlannerSubject[];
+  updatedAt?: string;
+};
+
+/** Shape returned by `computeWeakTopics` in `@/lib/topics`. */
+export type PlannerWeakTopic = {
+  qual: string;
+  board: string;
+  subject: string;
+  topic: string;
+  percent: number;
+  attempts: number;
+  href: string;
+};
+
+/** Minimal mock result shape needed to ask `computeWeakTopics` for weak topics. */
+export type PlannerMockInput = {
+  qual: string;
+  board: string;
+  subject: string;
+  tier: string;
+  mock_date?: string | null;
+  mock_label?: string | null;
+  marks?: Record<string, number> | null;
+  max_marks?: Record<string, number> | null;
+};
+
+export type PlanBlock = {
+  subjectId: string;
+  qual: string;
+  board: string;
+  subject: string;
+  label: string;
+  topic: string;
+  hours: number;
+  topicHref: string;
+  weak: boolean;
+  percent?: number;
+};
+
+export type PlanWeekExam = {
+  subjectId: string;
+  label: string;
+  examDate: string;
+  daysLeft: number;
+};
+
+export type PlanWeek = {
+  weekNumber: number;
+  startDate: string;
+  endDate: string;
+  totalHours: number;
+  blocks: PlanBlock[];
+  exams: PlanWeekExam[];
+};
+
+export type StudyPlan = {
+  today: string;
+  weeks: PlanWeek[];
+  totalHours: number;
+  nextExam: PlanWeekExam | null;
+  examCount: number;
+  note: string | null;
+};
+
+/* ------------------------------------------------------------------ */
+/* Constants                                                           */
+/* ------------------------------------------------------------------ */
+
+export const PLANNER_STORAGE_KEY = "gbe:planner:v1";
+export const PLANNER_META_KEY = "planner";
+export const DEFAULT_HOURS_PER_WEEK = 6;
+export const MIN_HOURS_PER_WEEK = 1;
+export const MAX_HOURS_PER_WEEK = 60;
+export const MAX_PLAN_WEEKS = 16;
+const DEFAULT_PLAN_WEEKS = 4;
+
+const FALLBACK_TOPICS = [
+  "Diagnostic: past paper + mark it",
+  "Topic review and flashcards",
+  "Exam questions with mark scheme",
+  "Weak-area practice",
+];
+
+/* ------------------------------------------------------------------ */
+/* Dates (local calendar days, never UTC-shifted)                      */
+/* ------------------------------------------------------------------ */
+
+export type DateParts = { year: number; month: number; day: number };
+
+const pad2 = (value: number) => String(value).padStart(2, "0");
+
+export function parseDateKey(value: string | null | undefined): DateParts | null {
+  if (typeof value !== "string") return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return null;
+  }
+  return { year, month, day };
+}
+
+/** Local calendar day of a Date as `YYYY-MM-DD`. */
+export function toDateKey(date: Date): string {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+/** Parse a date key as local midnight (so it never shifts a day in negative UTC offsets). */
+export function dateKeyToLocalDate(value: string): Date | null {
+  const parts = parseDateKey(value);
+  if (!parts) return null;
+  return new Date(parts.year, parts.month - 1, parts.day);
+}
+
+/** Add days to a date key, staying on local calendar days across DST changes. */
+export function addDaysKey(value: string, days: number): string {
+  const parts = parseDateKey(value);
+  if (!parts) return value;
+  return toDateKey(new Date(parts.year, parts.month - 1, parts.day + days));
+}
+
+/**
+ * Whole calendar days from today until `dateStr` (local time). Returns 0 for
+ * today, a negative number for a past date, and null for an invalid date.
+ */
+export function daysUntil(dateStr: string, now: Date = new Date()): number | null {
+  const target = parseDateKey(dateStr);
+  if (!target) return null;
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const targetUtc = Date.UTC(target.year, target.month - 1, target.day);
+  return Math.round((targetUtc - todayUtc) / 86_400_000);
+}
+
+/** Short readable date label for a date key, e.g. "Sat 5 Jan". */
+export function formatDateKey(value: string): string {
+  const parts = parseDateKey(value);
+  if (!parts) return value || "No date";
+  const date = new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+  return new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+/** "in 24 days", "today", "yesterday" or "12 days ago". */
+export function formatDaysFromToday(days: number): string {
+  if (days === 0) return "today";
+  if (days === 1) return "tomorrow";
+  if (days === -1) return "yesterday";
+  return days > 0 ? `in ${days} days` : `${Math.abs(days)} days ago`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Data normalisation, storage and account merge                       */
+/* ------------------------------------------------------------------ */
+
+export function normalizeQual(value: string): string {
+  const trimmed = String(value ?? "").trim();
+  if (/^a[\s-]*level$/i.test(trimmed) || /^alevel$/i.test(trimmed) || /^al$/i.test(trimmed)) {
+    return "A-Level";
+  }
+  if (/^gcse$/i.test(trimmed)) return "GCSE";
+  return trimmed;
+}
+
+export function makeSubjectId(qual: string, board: string, subject: string): string {
+  return `${normalizeQual(qual)}|${board.trim()}|${subject.trim()}`;
+}
+
+export function defaultPlanner(): PlannerData {
+  return { version: 1, hoursPerWeek: DEFAULT_HOURS_PER_WEEK, subjects: [] };
+}
+
+function normalizeHours(value: unknown): number {
+  const numeric = typeof value === "string" ? Number(value) : value;
+  if (typeof numeric !== "number" || !Number.isFinite(numeric)) return DEFAULT_HOURS_PER_WEEK;
+  return Math.min(MAX_HOURS_PER_WEEK, Math.max(MIN_HOURS_PER_WEEK, Math.round(numeric)));
+}
+
+function cleanText(value: unknown, maxLength: number): string {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+function normalizeSubject(raw: unknown): PlannerSubject | null {
+  if (!raw || typeof raw !== "object") return null;
+  const item = raw as Record<string, unknown>;
+  const qual = normalizeQual(cleanText(item.qual, 20));
+  const board = cleanText(item.board, 40);
+  const subject = cleanText(item.subject, 120);
+  if (!qual || !board || !subject) return null;
+  const parsedDate = parseDateKey(typeof item.examDate === "string" ? item.examDate : "");
+  const examDate = parsedDate
+    ? toDateKey(new Date(parsedDate.year, parsedDate.month - 1, parsedDate.day))
+    : "";
+  const id = cleanText(item.id, 200) || makeSubjectId(qual, board, subject);
+  return { id, qual, board, subject, examDate };
+}
+
+/** Accepts unknown JSON and always returns a safe, usable planner object. */
+export function normalizePlanner(value: unknown): PlannerData {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return defaultPlanner();
+  const raw = value as Record<string, unknown>;
+  const hoursPerWeek = normalizeHours(raw.hoursPerWeek);
+  const subjects: PlannerSubject[] = [];
+  const positions = new Map<string, number>();
+  if (Array.isArray(raw.subjects)) {
+    for (const entry of raw.subjects.slice(0, 30)) {
+      const subject = normalizeSubject(entry);
+      if (!subject) continue;
+      const existing = positions.get(subject.id);
+      if (existing != null) {
+        subjects[existing] = subject;
+      } else {
+        positions.set(subject.id, subjects.length);
+        subjects.push(subject);
+      }
+    }
+  }
+  const data: PlannerData = { version: 1, hoursPerWeek, subjects };
+  if (typeof raw.updatedAt === "string" && raw.updatedAt) data.updatedAt = raw.updatedAt;
+  return data;
+}
+
+export function parsePlanner(raw: unknown): PlannerData {
+  if (typeof raw === "string") {
+    try {
+      return normalizePlanner(JSON.parse(raw));
+    } catch {
+      return defaultPlanner();
+    }
+  }
+  return normalizePlanner(raw);
+}
+
+function defaultStorage(): Storage | null {
+  try {
+    return typeof window !== "undefined" ? window.localStorage : null;
+  } catch {
+    return null;
+  }
+}
+
+type ReadableStorage = Pick<Storage, "getItem">;
+type WritableStorage = Pick<Storage, "setItem">;
+
+export function loadPlanner(storage: ReadableStorage | null = defaultStorage()): PlannerData {
+  if (!storage) return defaultPlanner();
+  try {
+    return parsePlanner(storage.getItem(PLANNER_STORAGE_KEY));
+  } catch {
+    return defaultPlanner();
+  }
+}
+
+export function savePlanner(
+  data: PlannerData,
+  storage: WritableStorage | null = defaultStorage(),
+): PlannerData {
+  const normalized = normalizePlanner({
+    ...data,
+    updatedAt: new Date().toISOString(),
+  });
+  if (storage) {
+    try {
+      storage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(normalized));
+    } catch {
+      // Storage can be full or blocked (private mode). The in-memory state still works.
+    }
+  }
+  return normalized;
+}
+
+/** Plain object stored in Supabase auth user metadata under `planner`. */
+export function plannerForMetadata(data: PlannerData): PlannerData {
+  const normalized = normalizePlanner(data);
+  return {
+    version: 1,
+    hoursPerWeek: normalized.hoursPerWeek,
+    subjects: normalized.subjects,
+  };
+}
+
+/** Read planner JSON from Supabase `user.user_metadata`, or null when absent/invalid. */
+export function readPlannerMetadata(meta: unknown): PlannerData | null {
+  if (!meta || typeof meta !== "object" || Array.isArray(meta)) return null;
+  const raw = (meta as Record<string, unknown>)[PLANNER_META_KEY];
+  if (raw == null) return null;
+  if (typeof raw === "string") {
+    try {
+      return normalizePlanner(JSON.parse(raw));
+    } catch {
+      return null;
+    }
+  }
+  if (typeof raw !== "object") return null;
+  return normalizePlanner(raw);
+}
+
+/**
+ * Merge a device planner with the signed-in account planner.
+ * - No account planner (`null`): keep the local plan (and push it up).
+ * - Account plan with no subjects yet: keep its study hours and merge subjects.
+ * - Matching subject: the account entry wins.
+ * - Local-only subjects: kept.
+ * - Account hours win whenever the account has a saved planner.
+ */
+export function mergePlanner(
+  localInput: PlannerData,
+  remoteInput: PlannerData | null,
+): PlannerData {
+  const local = normalizePlanner(localInput);
+  if (!remoteInput) return local;
+  const remote = normalizePlanner(remoteInput);
+  const merged: PlannerSubject[] = [];
+  const seen = new Set<string>();
+  for (const subject of [...remote.subjects, ...local.subjects]) {
+    if (seen.has(subject.id)) continue;
+    seen.add(subject.id);
+    merged.push({ ...subject });
+  }
+  return {
+    version: 1,
+    hoursPerWeek: remote.hoursPerWeek,
+    subjects: merged,
+    updatedAt: remote.updatedAt ?? local.updatedAt,
+  };
+}
+
+/** Compare two planners without caring about `updatedAt`. */
+export function plannersEqual(a: PlannerData, b: PlannerData): boolean {
+  const left = normalizePlanner(a);
+  const right = normalizePlanner(b);
+  if (left.hoursPerWeek !== right.hoursPerWeek) return false;
+  if (left.subjects.length !== right.subjects.length) return false;
+  return left.subjects.every((subject, index) => {
+    const other = right.subjects[index];
+    return (
+      other != null &&
+      subject.id === other.id &&
+      subject.qual === other.qual &&
+      subject.board === other.board &&
+      subject.subject === other.subject &&
+      subject.examDate === other.examDate
+    );
+  });
+}
+
+export function plannerSubjectLabel(
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+): string {
+  return `${subject.board} ${subject.qual} ${subject.subject}`;
+}
+
+/** Best public page for a subject when a weak topic has no direct paper link. */
+export function subjectHref(subject: Pick<PlannerSubject, "qual" | "board" | "subject">): string {
+  if (normalizeQual(subject.qual) === "A-Level") {
+    return `/courses/a-level/${boardSlug(subject.board)}/${subjectSlug(subject.subject)}/`;
+  }
+  return `/gcse/${boardSlug(subject.board)}/${subjectSlug(subject.subject)}/`;
+}
+
+/* ------------------------------------------------------------------ */
+/* Weak-topic matching                                                 */
+/* ------------------------------------------------------------------ */
+
+function subjectKey(value: string): string {
+  return String(value)
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\b(foundation|higher|separate|combined|triple|double)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function sameSubject(
+  a: Pick<PlannerSubject, "qual" | "board" | "subject">,
+  b: Pick<PlannerWeakTopic, "qual" | "board" | "subject">,
+): boolean {
+  if (normalizeQual(a.qual) !== normalizeQual(b.qual)) return false;
+  if (
+    a.board.trim().toLowerCase() !==
+    String(b.board ?? "")
+      .trim()
+      .toLowerCase()
+  )
+    return false;
+  const left = subjectKey(a.subject);
+  const right = subjectKey(b.subject);
+  if (!left || !right) return false;
+  return left === right || left.startsWith(right + " ") || right.startsWith(left + " ");
+}
+
+/** Weak topics for one planner subject, weakest first. */
+export function weakTopicsForSubject(
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+  weakTopics: PlannerWeakTopic[],
+): PlannerWeakTopic[] {
+  const seen = new Map<string, PlannerWeakTopic>();
+  for (const item of weakTopics ?? []) {
+    if (!item || typeof item.topic !== "string" || !item.topic.trim()) continue;
+    if (!sameSubject(subject, item)) continue;
+    if (typeof item.percent !== "number" || !Number.isFinite(item.percent)) continue;
+    const key = item.topic.trim().toLowerCase();
+    const existing = seen.get(key);
+    if (!existing || item.percent < existing.percent) {
+      seen.set(key, {
+        ...item,
+        topic: item.topic.trim(),
+        percent: Math.min(100, Math.max(0, item.percent)),
+      });
+    }
+  }
+  return [...seen.values()].sort((a, b) => a.percent - b.percent || a.topic.localeCompare(b.topic));
+}
+
+/* ------------------------------------------------------------------ */
+/* Allocation and plan generation                                      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Split whole half-hour units across weights with largest-remainder rounding,
+ * so the result always sums to `totalUnits`. When `minEach` is set and there
+ * are enough units, every entry gets at least that many units first.
+ */
+function allocateUnits(totalUnits: number, weights: number[], minEach = 0): number[] {
+  const count = weights.length;
+  if (count === 0 || totalUnits <= 0) return weights.map(() => 0);
+  const safeWeights = weights.map((weight) =>
+    Number.isFinite(weight) && weight > 0 ? weight : 0.0001,
+  );
+  const result = weights.map(() => 0);
+  let remaining = Math.floor(totalUnits);
+
+  if (minEach > 0) {
+    if (remaining >= count * minEach) {
+      for (let i = 0; i < count; i += 1) result[i] = minEach;
+      remaining -= count * minEach;
+    } else {
+      // Not enough units for everyone: give one unit to the highest weights first.
+      const order = safeWeights
+        .map((weight, index) => ({ index, weight }))
+        .sort((a, b) => b.weight - a.weight || a.index - b.index);
+      for (let i = 0; i < Math.min(remaining, count); i += 1) result[order[i].index] += 1;
+      return result;
+    }
+  }
+
+  if (remaining <= 0) return result;
+  const totalWeight = safeWeights.reduce((sum, weight) => sum + weight, 0);
+  const fractions: { index: number; remainder: number }[] = [];
+  let used = 0;
+  for (let i = 0; i < count; i += 1) {
+    const raw = (remaining * safeWeights[i]) / totalWeight;
+    const base = Math.floor(raw);
+    result[i] += base;
+    used += base;
+    fractions.push({ index: i, remainder: raw - base });
+  }
+  let leftover = remaining - used;
+  fractions.sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (let i = 0; leftover > 0 && fractions.length > 0; i += 1, leftover -= 1) {
+    result[fractions[i % fractions.length].index] += 1;
+  }
+  return result;
+}
+
+function fallbackTopic(weekIndex: number): string {
+  return FALLBACK_TOPICS[weekIndex % FALLBACK_TOPICS.length];
+}
+
+type PlanSubject = PlannerSubject & { daysLeft: number | null };
+
+function buildSubjectBlocks(
+  subject: PlanSubject,
+  subjectUnits: number,
+  weak: PlannerWeakTopic[],
+  weekIndex: number,
+): PlanBlock[] {
+  const hoursOf = (units: number) => units / 2;
+  const base = {
+    subjectId: subject.id,
+    qual: subject.qual,
+    board: subject.board,
+    subject: subject.subject,
+    label: plannerSubjectLabel(subject),
+  };
+  if (weak.length > 0) {
+    const topics = weak.slice(0, 4);
+    const weights = topics.map((_, index) => (index === 0 ? 3 : index === 1 ? 2 : 1));
+    const unitShares = allocateUnits(subjectUnits, weights, topics.length <= subjectUnits ? 1 : 0);
+    const blocks: PlanBlock[] = [];
+    topics.forEach((topic, index) => {
+      const units = unitShares[index];
+      if (units <= 0) return;
+      blocks.push({
+        ...base,
+        topic: topic.topic,
+        hours: hoursOf(units),
+        topicHref: topic.href || subjectHref(subject),
+        weak: true,
+        percent: topic.percent,
+      });
+    });
+    return blocks;
+  }
+  if (subjectUnits <= 0) return [];
+  return [
+    {
+      ...base,
+      topic: fallbackTopic(weekIndex),
+      hours: hoursOf(subjectUnits),
+      topicHref: subjectHref(subject),
+      weak: false,
+    },
+  ];
+}
+
+/**
+ * Build a week-by-week study plan from exam dates, weekly hours and weak topics.
+ * Weeks start today (local calendar day); each week covers seven days.
+ */
+export function buildStudyPlan(
+  plannerInput: PlannerData,
+  weakTopics: PlannerWeakTopic[] = [],
+  now: Date = new Date(),
+): StudyPlan {
+  const planner = normalizePlanner(plannerInput);
+  const today = toDateKey(now);
+  const hoursPerWeek = planner.hoursPerWeek;
+  const weakList = Array.isArray(weakTopics) ? weakTopics : [];
+
+  const subjects: PlanSubject[] = planner.subjects.map((subject) => ({
+    ...subject,
+    daysLeft: parseDateKey(subject.examDate) ? daysUntil(subject.examDate, now) : null,
+  }));
+  const past = subjects.filter((subject) => subject.daysLeft != null && subject.daysLeft < 0);
+  const relevant = subjects.filter((subject) => subject.daysLeft == null || subject.daysLeft >= 0);
+  const dated = relevant
+    .filter((subject): subject is PlanSubject & { daysLeft: number } => subject.daysLeft != null)
+    .sort((a, b) => a.daysLeft - b.daysLeft || a.subject.localeCompare(b.subject));
+  const undated = relevant
+    .filter((subject) => subject.daysLeft == null)
+    .sort((a, b) => a.subject.localeCompare(b.subject));
+
+  if (subjects.length === 0) {
+    return {
+      today,
+      weeks: [],
+      totalHours: 0,
+      nextExam: null,
+      examCount: 0,
+      note: "Add a subject and its exam date to build your revision plan.",
+    };
+  }
+
+  if (relevant.length === 0) {
+    return {
+      today,
+      weeks: [],
+      totalHours: 0,
+      nextExam: null,
+      examCount: 0,
+      note: "All exam dates have passed. Update an exam date to rebuild the plan.",
+    };
+  }
+
+  const maxDays = dated.length > 0 ? Math.max(...dated.map((subject) => subject.daysLeft)) : null;
+  const rawWeeks = maxDays != null ? Math.floor(maxDays / 7) + 1 : DEFAULT_PLAN_WEEKS;
+  const weekCount = Math.min(MAX_PLAN_WEEKS, Math.max(1, rawWeeks));
+  const totalUnits = Math.round(hoursPerWeek * 2);
+  const notes: string[] = [];
+
+  if (past.length > 0) {
+    notes.push(
+      `${past.length} past exam ${past.length === 1 ? "date is" : "dates are"} left out of the plan.`,
+    );
+  }
+  if (maxDays == null) {
+    notes.push("Add exam dates to count down to each exam and focus the plan.");
+  }
+  if (rawWeeks > MAX_PLAN_WEEKS) {
+    notes.push(
+      `Plan covers the next ${MAX_PLAN_WEEKS} weeks (to ${formatDateKey(
+        addDaysKey(today, MAX_PLAN_WEEKS * 7 - 1),
+      )}); later exams continue after that.`,
+    );
+  }
+
+  const weeks: PlanWeek[] = [];
+  for (let weekIndex = 0; weekIndex < weekCount; weekIndex += 1) {
+    const startDate = addDaysKey(today, weekIndex * 7);
+    const endDate = addDaysKey(startDate, 6);
+    const weekStartOffset = weekIndex * 7;
+
+    const active = relevant
+      .filter((subject) => subject.daysLeft == null || subject.daysLeft >= weekStartOffset)
+      .sort((a, b) => {
+        const left = a.daysLeft ?? Number.POSITIVE_INFINITY;
+        const right = b.daysLeft ?? Number.POSITIVE_INFINITY;
+        return left - right || a.subject.localeCompare(b.subject);
+      });
+
+    const weights = active.map((subject) => {
+      const weak = weakTopicsForSubject(subject, weakList);
+      const weakest = weak.length > 0 ? weak[0].percent : null;
+      const weakBoost =
+        weakest != null ? 1 + (1 - Math.min(100, Math.max(0, weakest)) / 100) * 0.5 : 1;
+      if (subject.daysLeft == null) {
+        const horizon = maxDays ?? 28;
+        return (1 / (horizon + 28)) * weakBoost;
+      }
+      const daysFromWeekStart = Math.max(0, subject.daysLeft - weekStartOffset);
+      return (1 / (daysFromWeekStart + 7)) * weakBoost;
+    });
+
+    const units = allocateUnits(totalUnits, weights, active.length > 0 ? 1 : 0);
+    const blocks: PlanBlock[] = [];
+    active.forEach((subject, index) => {
+      const subjectUnits = units[index];
+      if (subjectUnits <= 0) return;
+      const weak = weakTopicsForSubject(subject, weakList);
+      blocks.push(...buildSubjectBlocks(subject, subjectUnits, weak, weekIndex));
+    });
+
+    const exams: PlanWeekExam[] = dated
+      .filter(
+        (subject) => subject.daysLeft >= weekStartOffset && subject.daysLeft <= weekStartOffset + 6,
+      )
+      .map((subject) => ({
+        subjectId: subject.id,
+        label: plannerSubjectLabel(subject),
+        examDate: subject.examDate,
+        daysLeft: subject.daysLeft,
+      }));
+
+    const totalHours = blocks.reduce((sum, block) => sum + block.hours, 0);
+    weeks.push({
+      weekNumber: weekIndex + 1,
+      startDate,
+      endDate,
+      totalHours,
+      blocks,
+      exams,
+    });
+  }
+
+  const nextExam: PlanWeekExam | null =
+    dated.length > 0
+      ? {
+          subjectId: dated[0].id,
+          label: plannerSubjectLabel(dated[0]),
+          examDate: dated[0].examDate,
+          daysLeft: dated[0].daysLeft,
+        }
+      : null;
+
+  return {
+    today,
+    weeks,
+    totalHours: weeks.reduce((sum, week) => sum + week.totalHours, 0),
+    nextExam,
+    examCount: dated.length,
+    note: notes.length > 0 ? notes.join(" ") : null,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Guest mock storage (read by the planner page for weak topics)       */
+/* ------------------------------------------------------------------ */
+
+export const GUEST_MOCK_STORAGE_KEY = "gbe:mock-tracker:v1";
+
+/** Defensively read guest mock entries saved by the mock tracker. */
+export function readGuestMocks(
+  storage: ReadableStorage | null = defaultStorage(),
+): PlannerMockInput[] {
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(GUEST_MOCK_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return [];
+    const list = (parsed as { mocks?: unknown }).mocks;
+    if (!Array.isArray(list)) return [];
+    const out: PlannerMockInput[] = [];
+    for (const item of list) {
+      if (!item || typeof item !== "object") continue;
+      const raw = item as Record<string, unknown>;
+      if (
+        typeof raw.qual !== "string" ||
+        typeof raw.board !== "string" ||
+        typeof raw.subject !== "string"
+      ) {
+        continue;
+      }
+      out.push({
+        qual: raw.qual,
+        board: raw.board,
+        subject: raw.subject,
+        tier: typeof raw.tier === "string" ? raw.tier : "",
+        mock_date: typeof raw.mock_date === "string" ? raw.mock_date : null,
+        mock_label: typeof raw.mock_label === "string" ? raw.mock_label : null,
+        marks:
+          raw.marks && typeof raw.marks === "object" ? (raw.marks as Record<string, number>) : null,
+        max_marks:
+          raw.max_marks && typeof raw.max_marks === "object"
+            ? (raw.max_marks as Record<string, number>)
+            : null,
+      });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
