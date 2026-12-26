@@ -2113,6 +2113,9 @@ export function buildStaticHtml(shell, pathname) {
     throw new Error("could not find #root in the shell for " + pathname);
   }
   html = html.replace('<div id="root"></div>', '<div id="root">' + page.body + "</div>");
+  // Mark the document so the client shell knows it is already static and does
+  // not call worker functions for the footer page list or visit tracking.
+  html = html.replace(/<html\b([^>]*)>/, '<html$1 data-static-page="1">');
   return { html: normaliseInternalLinks(html), page };
 }
 

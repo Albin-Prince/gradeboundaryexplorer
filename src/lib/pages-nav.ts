@@ -2,6 +2,7 @@ import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 
 import { listPagesPublic } from "@/lib/pages.functions";
+import { isStaticPageDocument } from "@/lib/static-page";
 
 export const PAGES_NAV_QUERY_KEY = ["pages-nav"] as const;
 const STORAGE_KEY = "gbe_pages_nav_cache_v1";
@@ -59,7 +60,10 @@ export async function invalidatePagesNav(queryClient: QueryClient) {
  */
 export function usePagesNav() {
   const listPages = useServerFn(listPagesPublic);
-  const cached = readCache();
+  // Static pages already contain the durable footer links. Do not spend a
+  // worker request on the CMS footer page list when the document is static.
+  const staticPage = typeof document !== "undefined" && isStaticPageDocument();
+  const cached = staticPage ? null : readCache();
   return useQuery<PagesNavData>({
     queryKey: PAGES_NAV_QUERY_KEY,
     queryFn: async () => {
@@ -68,9 +72,10 @@ export function usePagesNav() {
       writeCache(rows);
       return rows;
     },
-    initialData: cached?.data,
-    initialDataUpdatedAt: cached?.updatedAt,
+    initialData: staticPage ? [] : cached?.data,
+    initialDataUpdatedAt: staticPage ? undefined : cached?.updatedAt,
     staleTime: CACHE_TTL_MS,
     retry: false,
+    enabled: !staticPage,
   });
 }

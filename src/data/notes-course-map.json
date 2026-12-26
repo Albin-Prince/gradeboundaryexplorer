@@ -1,11 +1,39 @@
 {
   "courses": [
     {
+      "courseSlug": "chemistry",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Chemistry",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/chemistry"
+    },
+    {
+      "courseSlug": "edexcel-chemistry",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Chemistry",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/chemistry"
+    },
+    {
       "courseSlug": "edexcel-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/physics"
+    },
+    {
+      "courseSlug": "ocr-b-chemistry",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Chemistry B (Twenty First Century)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr-b/chemistry"
+    },
+    {
+      "courseSlug": "ocr-chemistry",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Chemistry A (Gateway)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/chemistry"
     },
     {
       "courseSlug": "ocr-physics",

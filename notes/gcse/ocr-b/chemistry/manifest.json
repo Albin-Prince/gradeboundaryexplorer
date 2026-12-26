@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR B",
+  "subject": "Chemistry",
+  "spec": "J258 / J260",
+  "updated": "2026-12-26",
+  "topics": [
+    {
+      "specCode": "C1",
+      "title": "Air and Water",
+      "slug": "c1-air-and-water",
+      "order": 1,
+      "file": "gcse/ocr-b/chemistry/c1-air-and-water.md",
+      "path": "gcse/ocr-b/chemistry/c1-air-and-water.md",
+      "tier": "Combined and Separate",
+      "description": "Earth's changing atmosphere, exothermic and endothermic reactions, fuel cells, climate change evidence and potable water."
+    },
+    {
+      "specCode": "C2",
+      "title": "Chemical Patterns",
+      "slug": "c2-chemical-patterns",
+      "order": 2,
+      "file": "gcse/ocr-b/chemistry/c2-chemical-patterns.md",
+      "path": "gcse/ocr-b/chemistry/c2-chemical-patterns.md",
+      "tier": "Combined and Separate",
+      "description": "Atomic models and isotopes, the Periodic Table, Group 1, 7 and 0 trends, bonding, equations and transition metals."
+    },
+    {
+      "specCode": "C3",
+      "title": "Chemicals of the Natural Environment",
+      "slug": "c3-chemicals-of-the-natural-environment",
+      "order": 3,
+      "file": "gcse/ocr-b/chemistry/c3-chemicals-of-the-natural-environment.md",
+      "path": "gcse/ocr-b/chemistry/c3-chemicals-of-the-natural-environment.md",
+      "tier": "Combined and Separate",
+      "description": "Metallic bonding and alloys, extraction and reactivity, electrolysis, crude oil, cracking and organic families."
+    },
+    {
+      "specCode": "C4",
+      "title": "Material Choices",
+      "slug": "c4-material-choices",
+      "order": 4,
+      "file": "gcse/ocr-b/chemistry/c4-material-choices.md",
+      "path": "gcse/ocr-b/chemistry/c4-material-choices.md",
+      "tier": "Combined and Separate",
+      "description": "Choosing materials from data, polymers, bonding and properties, nanoparticles, recycling, life cycle assessment and corrosion."
+    },
+    {
+      "specCode": "C5",
+      "title": "Chemical Analysis",
+      "slug": "c5-chemical-analysis",
+      "order": 5,
+      "file": "gcse/ocr-b/chemistry/c5-chemical-analysis.md",
+      "path": "gcse/ocr-b/chemistry/c5-chemical-analysis.md",
+      "tier": "Combined and Separate",
+      "description": "Purity, separating mixtures, chromatography, ion tests, reacting masses, moles, yield, concentration and titration."
+    },
+    {
+      "specCode": "C6",
+      "title": "Making Useful Chemicals",
+      "slug": "c6-making-useful-chemicals",
+      "order": 6,
+      "file": "gcse/ocr-b/chemistry/c6-making-useful-chemicals.md",
+      "path": "gcse/ocr-b/chemistry/c6-making-useful-chemicals.md",
+      "tier": "Combined and Separate",
+      "description": "Acids and salts, rates of reaction and collision theory, reversible reactions, equilibrium, the Haber process and fertilisers."
+    },
+    {
+      "specCode": "C7",
+      "title": "Ideas about Science",
+      "slug": "c7-ideas-about-science",
+      "order": 7,
+      "file": "gcse/ocr-b/chemistry/c7-ideas-about-science.md",
+      "path": "gcse/ocr-b/chemistry/c7-ideas-about-science.md",
+      "tier": "Combined and Separate",
+      "description": "Scientific investigations, variables, data analysis, uncertainty, peer review and the impact of science on society."
+    },
+    {
+      "specCode": "C8",
+      "title": "Practical Skills",
+      "slug": "c8-practical-skills",
+      "order": 8,
+      "file": "gcse/ocr-b/chemistry/c8-practical-skills.md",
+      "path": "gcse/ocr-b/chemistry/c8-practical-skills.md",
+      "tier": "Combined and Separate",
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, and summaries of chemistry PAGs 1-8 and C1-C5."
+    }
+  ]
+}

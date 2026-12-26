@@ -51,7 +51,9 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 
 ## What is here today
 
-GCSE Physics notes cover AQA, Edexcel and OCR Gateway A, for both Combined Science and Separate (Triple) Physics. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate Physics only are marked in the note and in the manifest.
+GCSE notes cover Physics and Chemistry for AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest.
+
+### Physics
 
 | Board and course | Specification | Notes | Coverage |
 | --- | --- | --- | --- |
@@ -59,7 +61,18 @@ GCSE Physics notes cover AQA, Edexcel and OCR Gateway A, for both Combined Scien
 | **Edexcel** (`gcse/edexcel/physics/`) | Separate Physics 1PH0 · Combined Science 1SC0 | 15 | Topics 1–15 in order. Topics 7 (Astronomy) and 11 (Static electricity) are Separate only; Physics-only (P) statements inside shared topics are labelled. |
 | **OCR Gateway A** (`gcse/ocr/physics/`) | Separate Physics A J249 · Combined Science A J250 | 8 | Topics P1–P8 of J249, mapped to J250 P1–P6. Separate-only content (for example P1.3 pressure, P5.3 wave interaction, P6.2 uses and hazards, P8.3 Beyond Earth) is labelled. |
 
-Every note has short sections, key terms defined, KaTeX maths, a worked example where it helps, exam tips and common mistakes. OCR Twenty First Century Physics B (J259) and Combined Science B (J260) use a different chapter structure and are not included yet. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/physics/` and is linked with a relative path.
+OCR Twenty First Century Physics B (J259) and Combined Science B (J260) are not included yet.
+
+### Chemistry
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/chemistry/`) | Separate Chemistry 8462 · Combined Science: Trilogy 8464 (chemistry 5.1–5.10) | 10 | Topics 4.1–4.10 in order: atomic structure and the periodic table, bonding and structure, quantitative chemistry, chemical changes, energy changes, rate and extent of chemical change, organic chemistry, chemical analysis, chemistry of the atmosphere, using resources. Separate-only and Higher-tier content is labelled inside each note. |
+| **Edexcel** (`gcse/edexcel/chemistry/`) | Separate Chemistry 1CH0 · Combined Science 1SC0 | 10 | Topic 0 (formulae, equations and hazards) and Topics 1–9 in order. Topics 5 (Separate chemistry 1) and 9 (Separate chemistry 2) are Separate only; Combined Science covers Topic 1–4, 6–8 and Topic 0. |
+| **OCR Gateway A** (`gcse/ocr/chemistry/`) | Separate Chemistry A J248 · Combined Science A J250 | 7 | Topics C1–C6 in order, plus C7 Practical skills (8 PAGs for J248; J250 uses CS7 with 5 chemistry PAGs). Separate-only content (for example C4.2 ion tests, C5.1 monitoring, C6.1 industrial processes and C6.2 organic chemistry) is labelled. |
+| **OCR Twenty First Century B** (`gcse/ocr-b/chemistry/`) | Separate Chemistry B J258 · Combined Science B J260 | 8 | Chapters C1–C8 in the Twenty First Century chapter structure: air and water, chemical patterns, chemicals of the natural environment, material choices, chemical analysis, making useful chemicals, ideas about science and practical skills. J260 maps C1–C6 unchanged and calls the skills chapters BCP7 and BCP8. |
+
+Every note has short sections, key terms defined, KaTeX maths, a worked example, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
 
 ## Caching and updates
 

@@ -37,14 +37,39 @@ if (!bundle) failures.push("missing client bundle in dist/assets");
 else if (bundle.size < 100000) failures.push(`client bundle ${bundle.file} looks truncated`);
 
 const routes = read("_routes.json");
-if (!routes.includes("/")) failures.push("_routes.json does not include the site root");
 const routeConfig = JSON.parse(routes);
-const routeRules = (routeConfig.include?.length ?? 0) + (routeConfig.exclude?.length ?? 0);
+const includeRules = Array.isArray(routeConfig.include) ? routeConfig.include : [];
+const excludeRules = Array.isArray(routeConfig.exclude) ? routeConfig.exclude : [];
+const routeRules = includeRules.length + excludeRules.length;
 if (routeRules > 100) failures.push(`_routes.json has ${routeRules} rules; Cloudflare allows 100`);
-if (!routeConfig.exclude?.includes("/assets/*"))
-  failures.push("_routes.json does not exclude built assets");
-if (!routeConfig.exclude?.includes("/data/*"))
-  failures.push("_routes.json does not exclude paper data");
+if (routeRules > 60) {
+  failures.push(
+    `_routes.json has ${routeRules} rules; static pages should use the narrow include list, not per-page rules`,
+  );
+}
+function matchesRule(pattern, pathname) {
+  if (pattern.endsWith("/*")) {
+    const prefix = pattern.slice(0, -1);
+    return pathname.startsWith(prefix) || pathname === pattern.slice(0, -2);
+  }
+  return pathname === pattern;
+}
+function matchesInclude(pathname) {
+  return includeRules.some((pattern) => matchesRule(pattern, pathname));
+}
+if (!includeRules.includes("/api/*")) failures.push("_routes.json include is missing /api/*");
+if (!includeRules.includes("/_serverFn/*")) {
+  failures.push("_routes.json include is missing /_serverFn/*");
+}
+if (!matchesInclude("/courses/physics") || !matchesInclude("/courses/physics/")) {
+  failures.push("_routes.json does not route dynamic course pages to the worker");
+}
+if (matchesInclude("/gcse/aqa/mathematics/")) {
+  failures.push("static GCSE pages must not be matched by _routes.json include");
+}
+if (matchesInclude("/assets/app.js") || matchesInclude("/data/gcse.json")) {
+  failures.push("static assets must not be matched by _routes.json include");
+}
 
 const notFound = read("404.html");
 if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
@@ -53,8 +78,8 @@ if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
 if (!notFound.includes('name="robots" content="noindex"')) {
   failures.push("dist/404.html is not marked noindex");
 }
-if (!routeConfig.exclude?.includes("/404.html")) {
-  failures.push("_routes.json does not exclude /404.html from the worker");
+if (matchesInclude("/404.html")) {
+  failures.push("_routes.json must not route /404.html to the worker");
 }
 
 const shell = read("index.html");
@@ -174,36 +199,46 @@ if (
 ) {
   failures.push("Static note page has no next-topic link");
 }
-if (!routeConfig.exclude?.includes("/courses/physics/study-notes")) {
-  failures.push("_routes.json does not exclude the static notes topic list from the worker");
+if (!firstNote.includes('data-static-page="1"')) {
+  failures.push("Static note page is missing the static-page marker");
 }
 if (
-  !routeConfig.exclude?.includes("/courses/physics/study-notes/4.5.1-forces-and-their-interactions")
+  matchesInclude("/courses/physics/study-notes") ||
+  matchesInclude("/courses/physics/study-notes/")
 ) {
-  failures.push("_routes.json does not exclude the static first note from the worker");
+  failures.push("_routes.json routes the static notes topic list to the worker");
+}
+if (
+  matchesInclude("/courses/physics/study-notes/4.5.1-forces-and-their-interactions") ||
+  matchesInclude("/courses/physics/study-notes/4.5.1-forces-and-their-interactions/")
+) {
+  failures.push("_routes.json routes the static first note to the worker");
 }
 try {
   const notesStatic = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
   );
-  for (const notePath of Object.keys(notesStatic?.pages ?? {})) {
-    if (!routeConfig.exclude?.includes(notePath)) {
-      failures.push(`_routes.json does not exclude static note page ${notePath}`);
+  const notePaths = Object.keys(notesStatic?.pages ?? {});
+  if (notePaths.length === 0) failures.push("notes-static.json has no static note pages");
+  for (const notePath of notePaths) {
+    if (matchesInclude(notePath) || matchesInclude(`${notePath}/`)) {
+      failures.push(`_routes.json routes static note page ${notePath} to the worker`);
     }
   }
 } catch {
   failures.push("missing scripts/.cache/notes-static.json for static note routes check");
 }
-if (
-  routeConfig.exclude?.includes("/api/notes") ||
-  routeConfig.exclude?.includes("/api/note-image")
-) {
+if (!includeRules.includes("/api/*")) {
   failures.push("_routes.json must leave the notes API routes to the worker");
 }
 
 for (const [course, sampleNeedle] of [
   ["edexcel-physics", "Motion and Forces"],
   ["ocr-physics", "Global Challenges"],
+  ["chemistry", "Atomic Structure and the Periodic Table"],
+  ["edexcel-chemistry", "Formulae, Equations and Hazards"],
+  ["ocr-chemistry", "Practical Skills"],
+  ["ocr-b-chemistry", "Ideas about Science"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -240,11 +275,14 @@ if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
 if (!roadmap.includes("application/ld+json")) {
   failures.push("roadmap page has no structured data");
 }
+if (!roadmap.includes('data-static-page="1"')) {
+  failures.push("roadmap page is missing the static-page marker");
+}
 if (!roadmap.includes('href="/roadmap/"')) {
   failures.push("roadmap page footer has no roadmap link");
 }
-if (!routeConfig.exclude?.includes("/roadmap")) {
-  failures.push("_routes.json does not exclude the static roadmap page from the worker");
+if (matchesInclude("/roadmap") || matchesInclude("/roadmap/")) {
+  failures.push("_routes.json routes the static roadmap page to the worker");
 }
 
 const calculator = read("predictor/index.html");
@@ -274,8 +312,6 @@ if (staticPages < 400) failures.push(`only ${staticPages} static pages were emit
 if (distFileCount > 20000) {
   failures.push(`dist has ${distFileCount} files; Cloudflare Pages allows 20,000`);
 }
-if (!routes.includes('"/gcse/*"'))
-  failures.push("_routes.json does not exclude /gcse/* from the worker");
 
 const robots = read("robots.txt");
 if (!robots.includes("Sitemap:")) failures.push("robots.txt does not point at the sitemap");
@@ -311,6 +347,17 @@ if (!sitemap.includes("/courses/edexcel-physics/study-notes/")) {
 if (!sitemap.includes("/courses/ocr-physics/study-notes/")) {
   failures.push("sitemap is missing the OCR Physics notes topic list");
 }
+if (!sitemap.includes("/courses/chemistry/study-notes/")) {
+  failures.push("sitemap is missing the AQA Chemistry notes topic list");
+}
+if (
+  !sitemap.includes("/courses/chemistry/study-notes/4.1-atomic-structure-and-the-periodic-table/")
+) {
+  failures.push("sitemap is missing an AQA Chemistry note page");
+}
+if (!sitemap.includes("/courses/ocr-b-chemistry/study-notes/c8-practical-skills/")) {
+  failures.push("sitemap is missing an OCR B Chemistry note page");
+}
 
 if (failures.length > 0) {
   console.error("Build check failed:");
@@ -319,5 +366,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `Build check passed: worker, client bundle, 404 page, robots, ${distFileCount} files (limit 20,000) and ${urls} sitemap URLs.`,
+  `Build check passed: worker, client bundle, 404 page, robots, ${distFileCount} files (limit 20,000), ${urls} sitemap URLs, ${routeRules} _routes.json rules (limit 100).`,
 );

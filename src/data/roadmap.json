@@ -3,6 +3,24 @@
   "entries": [
     {
       "date": "2026-12-26",
+      "tag": "fix",
+      "title": "Static note pages routed without one rule per note",
+      "description": "Replaced the 74-rule _routes.json with a narrow 31-rule include list, so all static note pages and other pre-rendered pages stay on Cloudflare CDN with no worker request. Static documents now tell the React shell to skip the listPagesPublic and recordVisit calls."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "notes",
+      "title": "GCSE Chemistry notes for AQA, Edexcel, OCR Gateway A and OCR B",
+      "description": "Added 35 original Chemistry notes: 10 AQA (Separate 8462 and Trilogy 8464), 10 Edexcel (1CH0/1SC0 including Topic 0), 7 OCR Gateway A (J248/J250 including Practical Skills) and 8 OCR Twenty First Century B (J258/J260 under gcse/ocr-b/chemistry/). Each note has KaTeX equations, key terms, worked examples, exam tips, common mistakes, tier notes, required practicals with method, safety and expected result, and original diagrams."
+    },
+    {
+      "date": "2026-12-26",
+      "tag": "database",
+      "title": "Chemistry courses added and linked to the notes repository",
+      "description": "Added AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B Chemistry courses, each with a Study Notes section and courses.notes_repo_path, and synced the checked-in notes course map."
+    },
+    {
+      "date": "2026-12-26",
       "tag": "notes",
       "title": "Notes and roadmap quality pass",
       "description": "Added key terms, worked examples, exam tips and common mistakes to the existing AQA Forces and Waves notes, and completed a worked example for the radioactivity note. Added order and path fields to every Physics manifest, fixed a stray formula line, and linked the remaining meaningful commits in this roadmap."

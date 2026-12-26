@@ -6,6 +6,10 @@
  * the page's title, description, canonical, structured data and a readable
  * HTML fallback inside #root. React replaces it on mount. Fails soft: a
  * deploy without the files still works because the Worker serves the shell.
+ *
+ * `_routes.json` uses a narrow include list (dynamic APIs and pages only), so
+ * static note pages and every other pre-rendered page stay on the CDN without
+ * needing one rule per page.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -64,59 +68,170 @@ for (const route of new Set(routes)) {
   written += 1;
 }
 
-// Keep the worker out of the way for pages that now exist as static files.
-const routesFile = path.join(dist, "_routes.json");
-if (fs.existsSync(routesFile)) {
-  const config = JSON.parse(fs.readFileSync(routesFile, "utf8"));
-  // Cloudflare Pages allows at most 100 include/exclude rules. Nitro writes one
-  // rule per emitted asset, which goes over the limit once every subject has a
-  // page. Replace that list with the handful of patterns that describe it.
-  config.exclude = [
-    "/",
-    "/explorer",
-    "/predictor",
-    "/courses",
-    "/courses/gcse",
-    "/courses/gcse/*",
-    "/courses/a-level",
-    "/courses/a-level/*",
-    "/gcse/*",
-    "/mocks",
-    "/planner",
-    "/roadmap",
-    "/assets/*",
-    "/data/*",
-    "/sitemap.xml",
-    "/404.html",
-    "/pages.json",
-    "/og-default.png",
-    "/favicon.svg",
-    "/robots.txt",
-  ];
-  // Static note pages are served straight from the CDN so Google sees their
-  // full HTML. Newer notes added after the build are not listed here, reach the
-  // worker and load live from the manifest through the /api/notes route.
+// ---------------------------------------------------------------------------
+// Cloudflare Pages routing: narrow include list, no per-page exclude rules.
+// ---------------------------------------------------------------------------
+
+/** Routes that always need server-side code (APIs, auth, admin, CMS pages). */
+const BASE_INCLUDES = [
+  "/api/*",
+  "/_serverFn/*",
+  "/p/*",
+  "/auth",
+  "/auth/*",
+  "/viewer",
+  "/viewer/*",
+  "/profile",
+  "/profile/*",
+  "/admin",
+  "/admin/*",
+];
+
+function readLocalEnv() {
+  const values = {};
+  try {
+    const text = fs.readFileSync(path.join(process.cwd(), ".env"), "utf8");
+    for (const line of text.split(/\r?\n/)) {
+      const match = /^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/.exec(line);
+      if (!match) continue;
+      let value = match[2].trim();
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
+        value = value.slice(1, -1);
+      }
+      values[match[1]] = value;
+    }
+  } catch {
+    // No .env file; process env is used below.
+  }
+  return values;
+}
+
+function readStaticNoteBases() {
   try {
     const notesStatic = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
     );
-    let skippedNotes = 0;
-    for (const notePath of Object.keys(notesStatic?.pages ?? {})) {
-      if (config.exclude.length >= 95) {
-        skippedNotes += 1;
-        continue;
-      }
-      if (!config.exclude.includes(notePath)) config.exclude.push(notePath);
-    }
-    if (skippedNotes > 0) {
-      console.warn(
-        `[static] warning: ${skippedNotes} static note path(s) could not be excluded in _routes.json (Cloudflare 100-rule limit); those pages will render through the worker shell.`,
-      );
+    return new Set(Object.keys(notesStatic?.pages ?? {}));
+  } catch {
+    return new Set();
+  }
+}
+
+function fallbackCourseRows(staticNoteBases) {
+  const courses = new Map();
+  try {
+    const map = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "src/data/notes-course-map.json"), "utf8"),
+    );
+    for (const entry of map?.courses ?? []) {
+      const slug = String(entry?.courseSlug ?? "");
+      if (!/^[a-z0-9-]+$/.test(slug)) continue;
+      if (!courses.has(slug)) courses.set(slug, new Set());
+      courses.get(slug).add(String(entry?.sectionSlug ?? ""));
     }
   } catch {
-    // No static notes in this build.
+    // No checked-in notes map.
   }
+  // Dynamic paper sections exist even when Supabase env is not available.
+  for (const [slug, section] of [
+    ["gcse-further-maths", "past-papers"],
+    ["physics", "past-papers"],
+  ]) {
+    if (!staticNoteBases.has(`/courses/${slug}/${section}`)) {
+      if (!courses.has(slug)) courses.set(slug, new Set());
+      courses.get(slug).add(section);
+    }
+  }
+  return [...courses.entries()].map(([slug, sections]) => ({
+    slug,
+    course_sections: [...sections].filter(Boolean).map((section) => ({ slug: section })),
+  }));
+}
+
+async function loadCourseRows(staticNoteBases) {
+  const fileEnv = readLocalEnv();
+  const env = (name) => process.env[name] || fileEnv[name] || "";
+  const supabaseUrl = (env("SUPABASE_URL") || env("VITE_SUPABASE_URL")).replace(/\/+$/, "");
+  const supabaseKey =
+    env("SUPABASE_SERVICE_ROLE_KEY") ||
+    env("SUPABASE_PUBLISHABLE_KEY") ||
+    env("VITE_SUPABASE_PUBLISHABLE_KEY");
+  if (supabaseUrl && supabaseKey) {
+    try {
+      const response = await fetch(
+        `${supabaseUrl}/rest/v1/courses?select=slug,course_sections(slug,kind)&order=sort_order.asc`,
+        {
+          headers: {
+            apikey: supabaseKey,
+            Authorization: `Bearer ${supabaseKey}`,
+            Accept: "application/json",
+          },
+          signal: AbortSignal.timeout(8000),
+        },
+      );
+      if (response.ok) {
+        const rows = await response.json();
+        if (Array.isArray(rows)) return rows;
+      }
+      console.warn(
+        `[static] course route query failed (${response.status}); using fallback routes`,
+      );
+    } catch (error) {
+      console.warn(`[static] course route query failed (${error.message}); using fallback routes`);
+    }
+  } else {
+    console.warn("[static] Supabase env not configured; using fallback dynamic course routes");
+  }
+  return fallbackCourseRows(staticNoteBases);
+}
+
+function normaliseSlug(value) {
+  const slug = String(value ?? "");
+  return /^[a-z0-9-]+$/.test(slug) ? slug : "";
+}
+
+const routesFile = path.join(dist, "_routes.json");
+if (fs.existsSync(routesFile)) {
+  const config = JSON.parse(fs.readFileSync(routesFile, "utf8"));
+  const staticNoteBases = readStaticNoteBases();
+  const courseRows = await loadCourseRows(staticNoteBases);
+  const dynamicPaths = new Set();
+  for (const course of courseRows) {
+    const slug = normaliseSlug(course?.slug);
+    if (!slug) continue;
+    // Course overview pages load their data from the worker.
+    dynamicPaths.add(`/courses/${slug}`);
+    const sections = Array.isArray(course.course_sections) ? course.course_sections : [];
+    for (const section of sections) {
+      const sectionSlug = normaliseSlug(section?.slug);
+      if (!sectionSlug) continue;
+      const base = `/courses/${slug}/${sectionSlug}`;
+      // Notes topic lists are static HTML when their manifest was in the build;
+      // paper sections and unbuilt notes lists stay with the worker.
+      if (!staticNoteBases.has(base)) dynamicPaths.add(base);
+    }
+  }
+  const dynamicRoutes = [...dynamicPaths]
+    .sort()
+    .flatMap((routePath) => [routePath, `${routePath}/`]);
+  const include = [...new Set([...BASE_INCLUDES, ...dynamicRoutes])];
+  if (include.length > 100) {
+    throw new Error(
+      `_routes.json needs ${include.length} rules, above Cloudflare's 100-rule limit. ` +
+        "Add a catch-all strategy for course pages instead of one rule per page.",
+    );
+  }
+  // Static HTML pages need no exclude entry: any path that is not in include is
+  // served straight from the CDN. That removes the per-note-page rule list.
+  config.include = include;
+  config.exclude = [];
   fs.writeFileSync(routesFile, JSON.stringify(config, null, 2));
+  console.log(
+    `[static] _routes.json has ${include.length} rules (limit 100); static note pages stay on CDN`,
+  );
 }
 
 console.log(

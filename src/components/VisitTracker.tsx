@@ -1,8 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { recordVisit } from "@/lib/analytics.functions";
 import { isAdminAnalyticsPath, isBotUserAgent } from "@/lib/analytics-filter";
+import { isStaticPageDocument } from "@/lib/static-page";
 
 // Keep analytics off the critical rendering path. A visit is only recorded once
 // per browser session (persisted in sessionStorage so a reload isn't double
@@ -37,6 +38,16 @@ function saveRecordedPaths(paths: Set<string>) {
 export function VisitTracker() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const record = useServerFn(recordVisit);
+  // A static page is already on the CDN. Skip the initial page view so it costs
+  // no worker request; later client-side navigations are still counted.
+  const staticInitialPath = useRef<string | null>(null);
+  if (
+    staticInitialPath.current === null &&
+    typeof window !== "undefined" &&
+    isStaticPageDocument()
+  ) {
+    staticInitialPath.current = window.location.pathname.split(/[?#]/)[0].slice(0, 200);
+  }
 
   useEffect(() => {
     if (!pathname) return;
@@ -45,6 +56,7 @@ export function VisitTracker() {
     if (!clean.startsWith("/") || clean.startsWith("//") || /[\s<>"'\\]/.test(clean)) return;
     // Do not count admin screens or automated traffic.
     if (isAdminAnalyticsPath(clean) || isBot()) return;
+    if (staticInitialPath.current && clean === staticInitialPath.current) return;
     const paths = recordedPaths();
     if (paths.has(clean)) return;
     paths.add(clean);

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Chemistry",
+  "spec": "J248 / J250",
+  "updated": "2026-12-26",
+  "topics": [
+    {
+      "specCode": "C1",
+      "title": "Particles",
+      "slug": "c1-particles",
+      "order": 1,
+      "file": "gcse/ocr/chemistry/c1-particles.md",
+      "path": "gcse/ocr/chemistry/c1-particles.md",
+      "tier": "Combined and Separate",
+      "description": "Particle model, states of matter, density, gas pressure, atomic structure, isotopes and electron arrangement."
+    },
+    {
+      "specCode": "C2",
+      "title": "Elements, Compounds and Mixtures",
+      "slug": "c2-elements-compounds-and-mixtures",
+      "order": 2,
+      "file": "gcse/ocr/chemistry/c2-elements-compounds-and-mixtures.md",
+      "path": "gcse/ocr/chemistry/c2-elements-compounds-and-mixtures.md",
+      "tier": "Combined and Separate",
+      "description": "Purity, separating mixtures, ionic, covalent and metallic bonding, properties of materials and nanoparticles."
+    },
+    {
+      "specCode": "C3",
+      "title": "Chemical Reactions",
+      "slug": "c3-chemical-reactions",
+      "order": 3,
+      "file": "gcse/ocr/chemistry/c3-chemical-reactions.md",
+      "path": "gcse/ocr/chemistry/c3-chemical-reactions.md",
+      "tier": "Combined and Separate",
+      "description": "Equations, moles, energetics, reaction types, gas tests, making salts and electrolysis."
+    },
+    {
+      "specCode": "C4",
+      "title": "Predicting and Identifying Reactions and Products",
+      "slug": "c4-predicting-and-identifying-reactions-and-products",
+      "order": 4,
+      "file": "gcse/ocr/chemistry/c4-predicting-and-identifying-reactions-and-products.md",
+      "path": "gcse/ocr/chemistry/c4-predicting-and-identifying-reactions-and-products.md",
+      "tier": "Combined and Separate",
+      "description": "Periodic trends, Groups 1, 7 and 0, transition metals, reactivity series, displacement reactions and ion tests."
+    },
+    {
+      "specCode": "C5",
+      "title": "Monitoring and Controlling Chemical Reactions",
+      "slug": "c5-monitoring-and-controlling-chemical-reactions",
+      "order": 5,
+      "file": "gcse/ocr/chemistry/c5-monitoring-and-controlling-chemical-reactions.md",
+      "path": "gcse/ocr/chemistry/c5-monitoring-and-controlling-chemical-reactions.md",
+      "tier": "Combined and Separate",
+      "description": "Titration, concentration, yield and atom economy, rates of reaction, collision theory and equilibria."
+    },
+    {
+      "specCode": "C6",
+      "title": "Global Challenges",
+      "slug": "c6-global-challenges",
+      "order": 6,
+      "file": "gcse/ocr/chemistry/c6-global-challenges.md",
+      "path": "gcse/ocr/chemistry/c6-global-challenges.md",
+      "tier": "Combined and Separate",
+      "description": "Water, life cycle assessment, Haber and Contact processes, materials, crude oil, organic chemistry and Earth systems."
+    },
+    {
+      "specCode": "C7",
+      "title": "Practical Skills",
+      "slug": "c7-practical-skills",
+      "order": 7,
+      "file": "gcse/ocr/chemistry/c7-practical-skills.md",
+      "path": "gcse/ocr/chemistry/c7-practical-skills.md",
+      "tier": "Combined and Separate",
+      "description": "Working scientifically, data and uncertainty, safety and summaries of the eight J248 PAGs and five J250 chemistry PAGs."
+    }
+  ]
+}

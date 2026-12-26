@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Chemistry",
+  "spec": "1CH0 / 1SC0",
+  "updated": "2026-12-26",
+  "topics": [
+    {
+      "specCode": "0",
+      "title": "Formulae, Equations and Hazards",
+      "slug": "0-formulae-equations-and-hazards",
+      "order": 1,
+      "file": "gcse/edexcel/chemistry/0-formulae-equations-and-hazards.md",
+      "path": "gcse/edexcel/chemistry/0-formulae-equations-and-hazards.md",
+      "tier": "Combined and Separate",
+      "description": "Chemical formulae, word and balanced equations, ionic equations, state symbols, hazard symbols and risk assessment."
+    },
+    {
+      "specCode": "1",
+      "title": "Key Concepts in Chemistry",
+      "slug": "1-key-concepts-in-chemistry",
+      "order": 2,
+      "file": "gcse/edexcel/chemistry/1-key-concepts-in-chemistry.md",
+      "path": "gcse/edexcel/chemistry/1-key-concepts-in-chemistry.md",
+      "tier": "Combined and Separate",
+      "description": "Atomic structure, the periodic table, ionic, covalent and metallic bonding, types of substance and calculations involving masses."
+    },
+    {
+      "specCode": "2",
+      "title": "States of Matter and Mixtures",
+      "slug": "2-states-of-matter-and-mixtures",
+      "order": 3,
+      "file": "gcse/edexcel/chemistry/2-states-of-matter-and-mixtures.md",
+      "path": "gcse/edexcel/chemistry/2-states-of-matter-and-mixtures.md",
+      "tier": "Combined and Separate",
+      "description": "States of matter, changes of state, pure substances, separating techniques, chromatography and potable water."
+    },
+    {
+      "specCode": "3",
+      "title": "Chemical Changes",
+      "slug": "3-chemical-changes",
+      "order": 4,
+      "file": "gcse/edexcel/chemistry/3-chemical-changes.md",
+      "path": "gcse/edexcel/chemistry/3-chemical-changes.md",
+      "tier": "Combined and Separate",
+      "description": "Acids, pH, strong and weak acids, salts, precipitation and electrolysis, with the pH, copper sulfate and electrolysis core practicals."
+    },
+    {
+      "specCode": "4",
+      "title": "Extracting Metals and Equilibria",
+      "slug": "4-extracting-metals-and-equilibria",
+      "order": 5,
+      "file": "gcse/edexcel/chemistry/4-extracting-metals-and-equilibria.md",
+      "path": "gcse/edexcel/chemistry/4-extracting-metals-and-equilibria.md",
+      "tier": "Combined and Separate",
+      "description": "The reactivity series, oxidation and reduction, extracting metals, recycling and life cycle assessment, reversible reactions and the Haber process."
+    },
+    {
+      "specCode": "5",
+      "title": "Separate Chemistry 1",
+      "slug": "5-separate-chemistry-1",
+      "order": 6,
+      "file": "gcse/edexcel/chemistry/5-separate-chemistry-1.md",
+      "path": "gcse/edexcel/chemistry/5-separate-chemistry-1.md",
+      "tier": "Separate only",
+      "description": "Transition metals, alloys and corrosion, quantitative analysis and titration, industrial equilibria and fertilisers, chemical cells and fuel cells."
+    },
+    {
+      "specCode": "6",
+      "title": "Groups in the Periodic Table",
+      "slug": "6-groups-in-the-periodic-table",
+      "order": 7,
+      "file": "gcse/edexcel/chemistry/6-groups-in-the-periodic-table.md",
+      "path": "gcse/edexcel/chemistry/6-groups-in-the-periodic-table.md",
+      "tier": "Combined and Separate",
+      "description": "Group 1 alkali metals, Group 7 halogens, displacement reactions, Group 0 noble gases and electronic configuration."
+    },
+    {
+      "specCode": "7",
+      "title": "Rates of Reaction and Energy Changes",
+      "slug": "7-rates-of-reaction-and-energy-changes",
+      "order": 8,
+      "file": "gcse/edexcel/chemistry/7-rates-of-reaction-and-energy-changes.md",
+      "path": "gcse/edexcel/chemistry/7-rates-of-reaction-and-energy-changes.md",
+      "tier": "Combined and Separate",
+      "description": "Collision theory, factors affecting rate, rate graphs, catalysts and enzymes, exothermic and endothermic reactions and bond energy calculations."
+    },
+    {
+      "specCode": "8",
+      "title": "Fuels and Earth Science",
+      "slug": "8-fuels-and-earth-science",
+      "order": 9,
+      "file": "gcse/edexcel/chemistry/8-fuels-and-earth-science.md",
+      "path": "gcse/edexcel/chemistry/8-fuels-and-earth-science.md",
+      "tier": "Combined and Separate",
+      "description": "Crude oil, fractional distillation, alkanes, combustion, atmospheric pollutants, cracking, the Earth's atmosphere and climate change."
+    },
+    {
+      "specCode": "9",
+      "title": "Separate Chemistry 2",
+      "slug": "9-separate-chemistry-2",
+      "order": 10,
+      "file": "gcse/edexcel/chemistry/9-separate-chemistry-2.md",
+      "path": "gcse/edexcel/chemistry/9-separate-chemistry-2.md",
+      "tier": "Separate only",
+      "description": "Tests for ions and instrumental analysis, alkenes, polymers, alcohols and carboxylic acids, burning alcohols and nanoparticles."
+    }
+  ]
+}
