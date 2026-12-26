@@ -33,38 +33,42 @@ function headerLinks(series: PaperSeries) {
 }
 
 describe("series-header examiner report", () => {
-  it("leaves the AQA History June 2023 Paper 1A report unpaired from Paper 1AA", () => {
-    // Regression: the header used to take the first question paper and mark
-    // scheme in the series, so the Paper 1A report opened beside Paper 1AA's.
+  it("attaches the AQA History June 2023 section report to every option row", () => {
+    // Regression: the section report used to sit on a report-only 1A row, so
+    // the header could open it beside Paper 1AA's question paper. The importer
+    // now copies the section report onto each 1AA-1AD / 1BA-1BE option row.
     const series = seriesOf("AQA", "History", "2023-jun");
-    const paper1A = paperOf(series, "1A");
-    expect(seriesHeaderReport(series)).toBe(paper1A);
-    expect(headerLinks(series)).toEqual({
-      src: paper1A.er,
-      doc: "er",
-      qp: undefined,
-      ms: undefined,
-      er: paper1A.er,
-    });
-    // Paper 1AA holds the question paper and mark scheme the old header borrowed.
+    expect(series.papers.some((row) => row.code === "1A")).toBe(false);
     const paper1AA = paperOf(series, "1AA");
     expect(paper1AA.qp).not.toBeNull();
     expect(paper1AA.ms).not.toBeNull();
+    expect(paper1AA.er).not.toBeNull();
+    const report = seriesHeaderReport(series);
+    expect(report).toBe(paper1AA);
+    expect(headerLinks(series)).toEqual({
+      src: paper1AA.er,
+      doc: "er",
+      qp: paper1AA.qp,
+      ms: paper1AA.ms,
+      er: paper1AA.er,
+    });
   });
 
-  it("pairs the AQA History June 2025 Paper 1B report with its own question paper", () => {
+  it("pairs the recovered AQA History June 2025 Paper 1BB question paper with its own row", () => {
     const series = seriesOf("AQA", "History", "2025-jun");
-    const paper1B = paperOf(series, "1B");
-    expect(seriesHeaderReport(series)).toBe(paper1B);
-    expect(headerLinks(series)).toEqual({
-      src: paper1B.er,
+    expect(series.papers.some((row) => row.code === "1B")).toBe(false);
+    const paper1BB = paperOf(series, "1BB");
+    expect(paper1BB.qp).not.toBeNull();
+    expect(paper1BB.qp).not.toBe(paperOf(series, "1AA").qp);
+    expect(paper1BB.ms).not.toBeNull();
+    expect(paper1BB.er).not.toBeNull();
+    expect(docViewerLinks(paper1BB, "er")).toEqual({
+      src: paper1BB.er,
       doc: "er",
-      qp: paper1B.qp,
-      ms: undefined,
-      er: paper1B.er,
+      qp: paper1BB.qp,
+      ms: paper1BB.ms,
+      er: paper1BB.er,
     });
-    expect(paper1B.qp).not.toBe(paperOf(series, "1AA").qp);
-    expect(docViewerLinks(paper1B, "ms")).toBeNull();
   });
 
   it("prefers a report on a paper row over an earlier report-only row", () => {

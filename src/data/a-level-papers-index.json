@@ -6,7 +6,7 @@
         {
           "name": "Accounting",
           "slug": "accounting",
-          "count": 30,
+          "count": 32,
           "series": 6,
           "papers": 12,
           "specs": 1
@@ -14,15 +14,15 @@
         {
           "name": "Art & Design",
           "slug": "art-and-design",
-          "count": 13,
+          "count": 19,
           "series": 3,
-          "papers": 13,
+          "papers": 19,
           "specs": 6
         },
         {
           "name": "Bengali",
           "slug": "bengali",
-          "count": 27,
+          "count": 30,
           "series": 5,
           "papers": 15,
           "specs": 1
@@ -38,7 +38,7 @@
         {
           "name": "Biology",
           "slug": "biology",
-          "count": 53,
+          "count": 69,
           "series": 9,
           "papers": 23,
           "specs": 1
@@ -46,7 +46,7 @@
         {
           "name": "Business",
           "slug": "business",
-          "count": 48,
+          "count": 51,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -54,7 +54,7 @@
         {
           "name": "Chemistry",
           "slug": "chemistry",
-          "count": 69,
+          "count": 81,
           "series": 9,
           "papers": 27,
           "specs": 1
@@ -62,15 +62,15 @@
         {
           "name": "Computer Science",
           "slug": "computer-science",
-          "count": 34,
+          "count": 37,
           "series": 6,
-          "papers": 17,
+          "papers": 16,
           "specs": 1
         },
         {
           "name": "Dance",
           "slug": "dance",
-          "count": 19,
+          "count": 21,
           "series": 5,
           "papers": 9,
           "specs": 1
@@ -78,7 +78,7 @@
         {
           "name": "Design and Technology",
           "slug": "design-and-technology",
-          "count": 67,
+          "count": 72,
           "series": 6,
           "papers": 32,
           "specs": 2
@@ -86,7 +86,7 @@
         {
           "name": "Drama",
           "slug": "drama",
-          "count": 23,
+          "count": 24,
           "series": 6,
           "papers": 14,
           "specs": 1
@@ -94,7 +94,7 @@
         {
           "name": "Economics",
           "slug": "economics",
-          "count": 46,
+          "count": 50,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -102,7 +102,7 @@
         {
           "name": "English Language",
           "slug": "english-language",
-          "count": 32,
+          "count": 36,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -110,7 +110,7 @@
         {
           "name": "English Language and Literature",
           "slug": "english-language-and-literature",
-          "count": 47,
+          "count": 52,
           "series": 6,
           "papers": 22,
           "specs": 1
@@ -118,7 +118,7 @@
         {
           "name": "English Literature A",
           "slug": "english-literature-a",
-          "count": 32,
+          "count": 34,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -126,7 +126,7 @@
         {
           "name": "English Literature B",
           "slug": "english-literature-b",
-          "count": 63,
+          "count": 68,
           "series": 6,
           "papers": 28,
           "specs": 1
@@ -134,15 +134,15 @@
         {
           "name": "Environmental Science",
           "slug": "environmental-science",
-          "count": 23,
+          "count": 32,
           "series": 6,
-          "papers": 11,
+          "papers": 12,
           "specs": 1
         },
         {
           "name": "French",
           "slug": "french",
-          "count": 38,
+          "count": 40,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -150,7 +150,7 @@
         {
           "name": "Further Mathematics",
           "slug": "further-mathematics",
-          "count": 84,
+          "count": 94,
           "series": 7,
           "papers": 35,
           "specs": 1
@@ -158,7 +158,7 @@
         {
           "name": "Geography",
           "slug": "geography",
-          "count": 35,
+          "count": 38,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -166,7 +166,7 @@
         {
           "name": "German",
           "slug": "german",
-          "count": 38,
+          "count": 40,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -174,15 +174,15 @@
         {
           "name": "History",
           "slug": "history",
-          "count": 343,
+          "count": 444,
           "series": 6,
-          "papers": 165,
+          "papers": 175,
           "specs": 1
         },
         {
           "name": "Law",
           "slug": "law",
-          "count": 60,
+          "count": 64,
           "series": 6,
           "papers": 24,
           "specs": 1
@@ -190,7 +190,7 @@
         {
           "name": "Mathematics",
           "slug": "mathematics",
-          "count": 63,
+          "count": 72,
           "series": 8,
           "papers": 24,
           "specs": 1
@@ -198,9 +198,9 @@
         {
           "name": "Media Studies",
           "slug": "media-studies",
-          "count": 25,
+          "count": 36,
           "series": 6,
-          "papers": 15,
+          "papers": 16,
           "specs": 1
         },
         {
@@ -214,15 +214,15 @@
         {
           "name": "Music",
           "slug": "music",
-          "count": 14,
-          "series": 4,
-          "papers": 12,
+          "count": 22,
+          "series": 5,
+          "papers": 13,
           "specs": 1
         },
         {
           "name": "Panjabi",
           "slug": "panjabi",
-          "count": 44,
+          "count": 47,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -230,7 +230,7 @@
         {
           "name": "Philosophy",
           "slug": "philosophy",
-          "count": 29,
+          "count": 31,
           "series": 6,
           "papers": 12,
           "specs": 1
@@ -238,7 +238,7 @@
         {
           "name": "Physical Education",
           "slug": "physical-education",
-          "count": 34,
+          "count": 36,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -246,7 +246,7 @@
         {
           "name": "Physics",
           "slug": "physics",
-          "count": 174,
+          "count": 206,
           "series": 9,
           "papers": 72,
           "specs": 1
@@ -254,15 +254,15 @@
         {
           "name": "Polish",
           "slug": "polish",
-          "count": 43,
+          "count": 47,
           "series": 6,
-          "papers": 17,
+          "papers": 18,
           "specs": 1
         },
         {
           "name": "Politics",
           "slug": "politics",
-          "count": 42,
+          "count": 47,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -270,7 +270,7 @@
         {
           "name": "Psychology",
           "slug": "psychology",
-          "count": 51,
+          "count": 54,
           "series": 6,
           "papers": 19,
           "specs": 1
@@ -278,15 +278,15 @@
         {
           "name": "Religious Studies",
           "slug": "religious-studies",
-          "count": 71,
+          "count": 86,
           "series": 6,
-          "papers": 30,
+          "papers": 36,
           "specs": 1
         },
         {
           "name": "Sociology",
           "slug": "sociology",
-          "count": 50,
+          "count": 53,
           "series": 6,
           "papers": 18,
           "specs": 1
@@ -294,7 +294,7 @@
         {
           "name": "Spanish",
           "slug": "spanish",
-          "count": 35,
+          "count": 39,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -665,16 +665,16 @@
           "name": "Chemistry B (Salters)",
           "slug": "chemistry-b-salters",
           "count": 78,
-          "series": 10,
-          "papers": 28,
+          "series": 9,
+          "papers": 27,
           "specs": 1
         },
         {
           "name": "Classical Civilisation",
           "slug": "classical-civilisation",
           "count": 126,
-          "series": 6,
-          "papers": 46,
+          "series": 5,
+          "papers": 45,
           "specs": 1
         },
         {
@@ -752,18 +752,18 @@
         {
           "name": "Further Mathematics A",
           "slug": "further-mathematics-a",
-          "count": 153,
-          "series": 10,
-          "papers": 58,
-          "specs": 16
+          "count": 116,
+          "series": 7,
+          "papers": 42,
+          "specs": 6
         },
         {
           "name": "Further Mathematics B (MEI)",
           "slug": "further-mathematics-b-mei",
-          "count": 308,
-          "series": 11,
-          "papers": 137,
-          "specs": 33
+          "count": 163,
+          "series": 7,
+          "papers": 62,
+          "specs": 9
         },
         {
           "name": "Geography",
@@ -776,10 +776,10 @@
         {
           "name": "Geology",
           "slug": "geology",
-          "count": 83,
-          "series": 12,
-          "papers": 40,
-          "specs": 5
+          "count": 42,
+          "series": 5,
+          "papers": 15,
+          "specs": 1
         },
         {
           "name": "History A",
@@ -808,18 +808,18 @@
         {
           "name": "Mathematics A",
           "slug": "mathematics-a",
-          "count": 189,
-          "series": 12,
-          "papers": 77,
-          "specs": 14
+          "count": 71,
+          "series": 8,
+          "papers": 24,
+          "specs": 1
         },
         {
           "name": "Mathematics B (MEI)",
           "slug": "mathematics-b-mei",
-          "count": 142,
-          "series": 11,
-          "papers": 62,
-          "specs": 12
+          "count": 72,
+          "series": 8,
+          "papers": 24,
+          "specs": 1
         },
         {
           "name": "Media Studies",

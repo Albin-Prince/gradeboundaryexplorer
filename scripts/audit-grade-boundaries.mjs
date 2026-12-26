@@ -326,6 +326,36 @@ for (const { qual, file, ladder } of DATASETS) {
             errors.push(label + " " + year + ": every grade is empty");
             continue;
           }
+          // Check every grade the tier is allowed to award, not just "some"
+          // boundary. Foundation is 5-1; Higher starts at 9 and includes at
+          // least 9-4 (some boards also award 3 and below); Overall is the
+          // full ladder. Missing grades must fail rather than disappear.
+          if (tier === "Foundation") {
+            const missing = ladder.slice(-5).filter((grade) => boundaries[grade] == null);
+            if (missing.length)
+              errors.push(
+                label + " " + year + ": missing Foundation grade(s) " + missing.join(", "),
+              );
+            const above = ladder
+              .slice(0, Math.max(0, ladder.length - 5))
+              .filter((grade) => boundaries[grade] != null);
+            if (above.length)
+              errors.push(
+                label + " " + year + ": Foundation has grade(s) above 5: " + above.join(", "),
+              );
+          } else {
+            const required = tier === "Higher" ? ["9", "8", "7", "6", "5", "4"] : ladder;
+            const missing = required.filter((grade) => boundaries[grade] == null);
+            if (missing.length)
+              errors.push(
+                label + " " + year + ": missing " + tier + " grade(s) " + missing.join(", "),
+              );
+            const expectedPresent = ladder.slice(0, present.length);
+            if (present.some((grade, i) => grade !== expectedPresent[i]))
+              errors.push(
+                label + " " + year + ": grade ladder has a gap (" + present.join(", ") + ")",
+              );
+          }
           gradedSeries += 1;
           const seriesMax = tierYearMax[year] ?? maxMark;
           if (typeof seriesMax !== "number" || !Number.isFinite(seriesMax) || seriesMax <= 0) {
@@ -400,6 +430,41 @@ for (const { qual, file, ladder } of DATASETS) {
             errors.push(routeLabel + " " + year + ": missing boundaries");
             continue;
           }
+          const routePresent = ladder.filter((grade) => boundaries[grade] != null);
+          if (routePresent.length === 0) {
+            errors.push(routeLabel + " " + year + ": every grade is empty");
+            continue;
+          }
+          if (option.tier === "Foundation") {
+            const missing = ladder.slice(-5).filter((grade) => boundaries[grade] == null);
+            if (missing.length)
+              errors.push(
+                routeLabel + " " + year + ": missing Foundation grade(s) " + missing.join(", "),
+              );
+          } else {
+            const required = option.tier === "Higher" ? ["9", "8", "7", "6", "5", "4"] : ladder;
+            const missing = required.filter((grade) => boundaries[grade] == null);
+            if (missing.length)
+              errors.push(
+                routeLabel +
+                  " " +
+                  year +
+                  ": missing " +
+                  option.tier +
+                  " grade(s) " +
+                  missing.join(", "),
+              );
+            const expectedPresent = ladder.slice(0, routePresent.length);
+            if (routePresent.some((grade, i) => grade !== expectedPresent[i]))
+              errors.push(
+                routeLabel +
+                  " " +
+                  year +
+                  ": grade ladder has a gap (" +
+                  routePresent.join(", ") +
+                  ")",
+              );
+          }
           const seriesMax = routeYearMax[year] ?? routeMax;
           if (typeof seriesMax !== "number" || !Number.isFinite(seriesMax) || seriesMax <= 0) {
             errors.push(routeLabel + " " + year + ": invalid year max mark " + String(seriesMax));
@@ -469,6 +534,583 @@ for (const item of report) {
       "  years " +
       item.years.join(", "),
   );
+}
+
+/* ------------------------------------------------ paper and coverage audit */
+
+// Grade boundaries and past papers are separate datasets. This section joins
+// them: every boundary subject/tier must have its papers (or a documented
+// exception), every paper must have QP + MS + ER (or a documented exception),
+// and every documented exception must be specific enough to fail closed when a
+// new gap appears.
+const EXCEPTIONS_PATH = path.join(ROOT, "src/data/paper-exceptions.json");
+const MISSING_RESOURCES_PATH = path.join(ROOT, "src/data/missing-paper-resources.json");
+const REASONS = new Set([
+  "not published by the board",
+  "outside bundled boundary dataset scope",
+  "not a paper row",
+  "component code changed",
+  "option not offered",
+]);
+const GRADE_FIELDS = [
+  ["qp", "question paper"],
+  ["ms", "mark scheme"],
+  ["er", "examiner report"],
+];
+
+function normName(value) {
+  return String(value)
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+// Boundary subject -> paper page subject where the names differ. A null target
+// means the boundary subject has no paper page at all.
+const PAPER_ALIAS = {
+  "AL|AQA|D&T: Fashion and Textiles": "Design and Technology",
+  "AL|AQA|D&T: Product Design": "Design and Technology",
+  "AL|AQA|Drama and Theatre": "Drama",
+  "AL|Edexcel|Biology A (Salters Nuffield)": "Biology",
+  "AL|Edexcel|Biology B": "Biology",
+  "AL|Edexcel|Economics A": "Economics",
+  "AL|Edexcel|Design and Technology": "Product Design",
+  "AL|OCR|Law (H415)": "Law",
+  "AL|OCR|Law (H418)": "Law",
+};
+for (const name of [
+  "Art and Design (3D Design)",
+  "Art and Design (Art, Craft and Design)",
+  "Art and Design (Fine Art)",
+  "Art and Design (Graphic Communication)",
+  "Art and Design (Photography)",
+  "Art and Design (Textile Design)",
+]) {
+  PAPER_ALIAS["AL|Edexcel|" + name] = "Art & Design";
+}
+
+function resolvePaperSubject(level, board, subject, paperNames) {
+  const key = `${level}|${board}|${subject}`;
+  if (Object.prototype.hasOwnProperty.call(PAPER_ALIAS, key)) return PAPER_ALIAS[key];
+  if (paperNames.includes(subject)) return subject;
+  const n = normName(subject);
+  return paperNames.find((name) => normName(name) === n);
+}
+
+function loadPaperData() {
+  const gcse = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/papers.json"), "utf8"));
+  const al = { AQA: {}, Edexcel: {}, OCR: {} };
+  const indexPath = path.join(ROOT, "src/data/a-level-papers-index.json");
+  const index = JSON.parse(fs.readFileSync(indexPath, "utf8"));
+  for (const [board, boardIndex] of Object.entries(index.boards ?? {})) {
+    for (const item of boardIndex.subjects ?? []) {
+      const file = path.join(ROOT, "public/data/a-level", board.toLowerCase(), item.slug + ".json");
+      if (!fs.existsSync(file)) {
+        errors.push("coverage: missing A-Level paper page " + file);
+        continue;
+      }
+      const page = JSON.parse(fs.readFileSync(file, "utf8"));
+      al[board][page.subject] = {
+        ...page,
+        papers: (page.series ?? []).map((series) => ({
+          id: series.id,
+          label: series.label,
+          year: series.year,
+          month: series.month,
+          papers: series.papers ?? [],
+        })),
+      };
+    }
+  }
+  return { GCSE: gcse, AL: al };
+}
+
+if (!fs.existsSync(EXCEPTIONS_PATH)) {
+  errors.push("exceptions: missing src/data/paper-exceptions.json");
+} else if (!fs.existsSync(MISSING_RESOURCES_PATH)) {
+  errors.push("exceptions: missing src/data/missing-paper-resources.json");
+} else {
+  const exceptions = JSON.parse(fs.readFileSync(EXCEPTIONS_PATH, "utf8"));
+  const missingResources = JSON.parse(fs.readFileSync(MISSING_RESOURCES_PATH, "utf8"));
+  const paperData = loadPaperData();
+  const gcseBoundaries = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/gcse.json"), "utf8"),
+  ).GCSE;
+  const alBoundaries = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/a-level.json"), "utf8"),
+  );
+
+  const prepareRegex = (rule, field, kind) => {
+    if (rule[field] == null) return null;
+    if (typeof rule[field] !== "string")
+      return { bad: `exceptions: ${kind} rule ${rule.id}: ${field} must be a string` };
+    try {
+      return new RegExp(rule[field]);
+    } catch (error) {
+      return { bad: `exceptions: ${kind} rule ${rule.id}: bad ${field} regex (${error.message})` };
+    }
+  };
+  const prepareRule = (rule, kind) => {
+    if (!rule.id || typeof rule.id !== "string") {
+      errors.push(`exceptions: ${kind} rule without an id`);
+      return null;
+    }
+    if (!REASONS.has(rule.reason)) {
+      errors.push(`exceptions: ${rule.id}: unknown reason ${JSON.stringify(rule.reason)}`);
+    }
+    if (!rule.note || typeof rule.note !== "string") {
+      errors.push(`exceptions: ${rule.id}: missing note`);
+    }
+    if (rule.docs != null) {
+      if (
+        !Array.isArray(rule.docs) ||
+        rule.docs.length === 0 ||
+        rule.docs.some((doc) => !["qp", "ms", "er"].includes(doc))
+      )
+        errors.push(`exceptions: ${rule.id}: invalid docs list`);
+    }
+    if (rule.level != null && rule.level !== "*" && !["GCSE", "AL"].includes(rule.level))
+      errors.push(`exceptions: ${rule.id}: invalid level ${JSON.stringify(rule.level)}`);
+    if (rule.board != null && rule.board !== "*" && !["AQA", "Edexcel", "OCR"].includes(rule.board))
+      errors.push(`exceptions: ${rule.id}: invalid board ${JSON.stringify(rule.board)}`);
+    const fields =
+      kind === "coverage"
+        ? ["boundarySubject", "paperSubject", "year", "tier"]
+        : kind === "component"
+          ? ["boundarySubject", "paperSubject", "year", "tier", "code"]
+          : ["subject", "series", "year", "code", "label"];
+    const compiled = {};
+    for (const field of fields) {
+      const value = prepareRegex(rule, field, kind);
+      if (value?.bad) {
+        errors.push(value.bad);
+        return null;
+      }
+      if (value) compiled[field] = value;
+    }
+    return { rule, compiled };
+  };
+  const paperRules = (exceptions.paperRules ?? [])
+    .map((rule) => prepareRule(rule, "paper"))
+    .filter(Boolean);
+  const coverageRules = (exceptions.coverageRules ?? [])
+    .map((rule) => prepareRule(rule, "coverage"))
+    .filter(Boolean);
+  const componentRules = (exceptions.componentRules ?? [])
+    .map((rule) => prepareRule(rule, "component"))
+    .filter(Boolean);
+  const seenIds = new Set();
+  for (const { rule } of [...paperRules, ...coverageRules, ...componentRules]) {
+    if (seenIds.has(rule.id)) errors.push(`exceptions: duplicate rule id ${rule.id}`);
+    seenIds.add(rule.id);
+  }
+
+  const matchRule = (rule, compiled, ctx, fields) => {
+    if (rule.level !== "*" && rule.level !== ctx.level) return false;
+    if (rule.board !== "*" && rule.board !== ctx.board) return false;
+    if (rule.docs && !rule.docs.includes(ctx.doc)) return false;
+    for (const field of fields) {
+      const regex = compiled[field];
+      if (regex && !regex.test(ctx[field] ?? "")) return false;
+    }
+    return true;
+  };
+  const paperRuleMatch = (ctx) =>
+    paperRules.find(({ rule, compiled }) =>
+      matchRule(rule, compiled, ctx, ["subject", "series", "year", "code", "label"]),
+    );
+  const coverageRuleMatch = (ctx) =>
+    coverageRules.find(
+      ({ rule, compiled }) =>
+        rule.kind === ctx.kind &&
+        matchRule(rule, compiled, ctx, ["boundarySubject", "paperSubject", "year", "tier"]),
+    );
+  const componentRuleMatch = (ctx) =>
+    componentRules.find(({ rule, compiled }) =>
+      matchRule(rule, compiled, ctx, ["boundarySubject", "paperSubject", "year", "tier", "code"]),
+    );
+
+  const declaredMissing = new Map();
+  for (const item of exceptions.missingSubjects ?? []) {
+    const key = `${item.level}|${item.board}|${item.subject}`;
+    if (declaredMissing.has(key)) errors.push("exceptions: duplicate missing subject " + key);
+    if (!REASONS.has(item.reason))
+      errors.push("exceptions: missing subject " + key + " has bad reason");
+    if (!item.note) errors.push("exceptions: missing subject " + key + " has no note");
+    declaredMissing.set(key, item);
+    const resource = missingResources[item.board]?.[item.subject];
+    if (!resource) {
+      errors.push(
+        "exceptions: missing subject " +
+          item.level +
+          " " +
+          item.board +
+          " " +
+          item.subject +
+          " has no missing-paper-resources.json entry",
+      );
+    } else if (!resource.note) {
+      errors.push(
+        "exceptions: missing-paper-resources entry without a note for " +
+          item.board +
+          " " +
+          item.subject,
+      );
+    }
+  }
+  for (const [board, subjects] of Object.entries(missingResources)) {
+    for (const subject of Object.keys(subjects)) {
+      if (!declaredMissing.has(`GCSE|${board}|${subject}`)) {
+        errors.push(
+          "exceptions: missing-paper-resources.json has an undeclared entry " +
+            board +
+            " " +
+            subject,
+        );
+      }
+    }
+  }
+  const declaredPaperOnly = new Map();
+  for (const item of exceptions.paperOnlySubjects ?? []) {
+    const key = `${item.level}|${item.board}|${item.subject}`;
+    if (declaredPaperOnly.has(key)) errors.push("exceptions: duplicate paper-only subject " + key);
+    if (!item.note) errors.push("exceptions: paper-only subject " + key + " has no note");
+    declaredPaperOnly.set(key, item);
+  }
+
+  // Join boundary subjects to paper pages.
+  const mappedPairs = [];
+  const mappedPaperKeys = new Set();
+  for (const [level, boundaryData] of [
+    ["GCSE", gcseBoundaries],
+    ["AL", alBoundaries],
+  ]) {
+    for (const board of Object.keys(boundaryData)) {
+      const paperNames = Object.keys(paperData[level][board] ?? {});
+      for (const subject of Object.keys(boundaryData[board])) {
+        if (declaredMissing.has(`${level}|${board}|${subject}`)) continue;
+        const target = resolvePaperSubject(level, board, subject, paperNames);
+        if (target === null) {
+          if (!declaredMissing.has(`${level}|${board}|${subject}`))
+            errors.push(
+              `coverage: boundary subject without papers and no exception: ${level} ${board} ${subject}`,
+            );
+          continue;
+        }
+        if (target === undefined) {
+          errors.push(
+            `coverage: boundary subject has no matching paper page: ${level} ${board} ${subject}`,
+          );
+          continue;
+        }
+        mappedPairs.push({ level, board, boundary: subject, paper: target });
+        mappedPaperKeys.add(`${level}|${board}|${target}`);
+      }
+    }
+  }
+  for (const [level, subjectsByBoard] of Object.entries(paperData)) {
+    for (const [board, subjects] of Object.entries(subjectsByBoard)) {
+      for (const subject of Object.keys(subjects)) {
+        const key = `${level}|${board}|${subject}`;
+        if (!mappedPaperKeys.has(key) && !declaredPaperOnly.has(key)) {
+          errors.push(
+            `coverage: paper subject has no boundary table and no exception: ${level} ${board} ${subject}`,
+          );
+        }
+      }
+    }
+  }
+  for (const [key, item] of declaredPaperOnly) {
+    const [level, board, subject] = key.split("|");
+    if (!paperData[level]?.[board]?.[subject]) {
+      errors.push("exceptions: paper-only subject does not exist in papers: " + key);
+    }
+  }
+  for (const [key] of declaredMissing) {
+    const [level, board, subject] = key.split("|");
+    if (!gcseBoundaries[board]?.[subject] && !alBoundaries[board]?.[subject]) {
+      errors.push("exceptions: missing subject does not exist in boundaries: " + key);
+    }
+  }
+
+  // Check every missing QP/MS/ER on every paper.
+  const docCounts = { present: 0, missing: 0, exempt: 0, unmatched: 0 };
+  const exemptReasons = new Map();
+  const unmatchedGaps = [];
+  const checkPaper = (level, board, subject, series, paper) => {
+    for (const [field, fieldName] of GRADE_FIELDS) {
+      if (paper[field]) {
+        docCounts.present += 1;
+        continue;
+      }
+      docCounts.missing += 1;
+      const ctx = {
+        level,
+        board,
+        subject,
+        series: series.label,
+        year: String(series.year ?? ""),
+        code: String(paper.code ?? ""),
+        label: String(paper.label ?? ""),
+        doc: field,
+      };
+      const match = paperRuleMatch(ctx);
+      if (match) {
+        docCounts.exempt += 1;
+        exemptReasons.set(match.rule.id, (exemptReasons.get(match.rule.id) ?? 0) + 1);
+      } else {
+        docCounts.unmatched += 1;
+        unmatchedGaps.push(
+          `paper gap: ${level} ${board} ${subject} ${series.label} ${paper.code ?? ""} ${paper.label ?? ""} missing ${fieldName}`,
+        );
+      }
+    }
+  };
+  for (const [board, subjects] of Object.entries(paperData.GCSE)) {
+    for (const [subject, entry] of Object.entries(subjects)) {
+      for (const series of entry.papers ?? []) {
+        for (const paper of series.papers ?? []) checkPaper("GCSE", board, subject, series, paper);
+      }
+    }
+  }
+  for (const [board, subjects] of Object.entries(paperData.AL)) {
+    for (const [subject, entry] of Object.entries(subjects)) {
+      for (const series of entry.papers ?? []) {
+        for (const paper of series.papers ?? []) checkPaper("AL", board, subject, series, paper);
+      }
+    }
+  }
+  for (const gap of unmatchedGaps.slice(0, 60)) errors.push(gap);
+  if (unmatchedGaps.length > 60)
+    errors.push(`paper gap: ... and ${unmatchedGaps.length - 60} more unmatched missing documents`);
+
+  // Check boundary series/tiers against June paper series.
+  const rowTier = (paper, boundaryTiers) => {
+    if (boundaryTiers.length === 1) return boundaryTiers[0];
+    const code = String(paper.code ?? "");
+    const text = code + " " + String(paper.label ?? "");
+    if (/\bfoundation\b/i.test(text)) return "Foundation";
+    if (/\bhigher\b/i.test(text)) return "Higher";
+    if (/f$/i.test(code)) return "Foundation";
+    if (/h$/i.test(code)) return "Higher";
+    if (boundaryTiers.includes("Overall")) return "Overall";
+    return null;
+  };
+  const coverageCounts = { exempt: 0, unmatched: 0 };
+  const coverageReasons = new Map();
+  const checkCoverageIssue = (ctx) => {
+    const match = coverageRuleMatch(ctx);
+    if (match) {
+      coverageCounts.exempt += 1;
+      coverageReasons.set(match.rule.id, (coverageReasons.get(match.rule.id) ?? 0) + 1);
+    } else {
+      coverageCounts.unmatched += 1;
+      errors.push("coverage: " + ctx.message);
+    }
+  };
+  for (const { level, board, boundary, paper } of mappedPairs) {
+    const boundaryEntry = boundaryDataFor(level, board, boundary);
+    const paperEntry = paperData[level][board][paper];
+    const boundaryTiers = boundaryEntry.tiers ?? [];
+    const rows = [];
+    for (const series of paperEntry.papers ?? []) {
+      for (const paperRow of series.papers ?? []) {
+        rows.push({ series, paper: paperRow, tier: rowTier(paperRow, boundaryTiers) });
+      }
+    }
+    const juneByYear = new Map();
+    for (const row of rows) {
+      const text = String(row.series.month || row.series.label || "");
+      if (!/^jun/i.test(text)) continue;
+      const year = Number(row.series.year);
+      if (!Number.isFinite(year)) continue;
+      if (!juneByYear.has(year)) juneByYear.set(year, new Set());
+      if (row.tier) juneByYear.get(year).add(row.tier);
+    }
+    const boundaryYears = new Set();
+    for (const tier of boundaryTiers) {
+      for (const year of Object.keys(boundaryEntry.years?.[tier] ?? {}))
+        boundaryYears.add(Number(year));
+    }
+    for (const year of [...boundaryYears].sort((a, b) => a - b)) {
+      const context = {
+        level,
+        board,
+        boundarySubject: boundary,
+        paperSubject: paper,
+        year: String(year),
+        tier: "",
+      };
+      if (!juneByYear.has(year)) {
+        checkCoverageIssue({
+          ...context,
+          kind: "boundaryNoPapers",
+          message: `${level} ${board} ${boundary} -> ${paper}: boundary ${year} has no June paper series`,
+        });
+        continue;
+      }
+      for (const tier of boundaryTiers) {
+        if (!juneByYear.get(year).has(tier)) {
+          checkCoverageIssue({
+            ...context,
+            tier,
+            kind: "tierNoPapers",
+            message: `${level} ${board} ${boundary} (${tier}) -> ${paper}: boundary ${year} has no ${tier} paper component`,
+          });
+        }
+      }
+    }
+    for (const [year, tiers] of [...juneByYear].sort((a, b) => a[0] - b[0])) {
+      if (year > 2025) continue; // 2026 covered by the board-publication rule
+      for (const tier of tiers) {
+        if (!boundaryTiers.includes(tier)) continue;
+        if (!boundaryEntry.years?.[tier]?.[String(year)]) {
+          checkCoverageIssue({
+            level,
+            board,
+            boundarySubject: boundary,
+            paperSubject: paper,
+            year: String(year),
+            tier,
+            kind: "papersNoBoundary",
+            message: `${level} ${board} ${boundary} (${tier}) -> ${paper}: June ${year} papers have no boundary`,
+          });
+        }
+      }
+    }
+  }
+
+  // Check core exam components. For each tier, take the components present in
+  // the three most recent June series that have boundaries, then require those
+  // same components in older boundary series. Non-paper rows and non-exam
+  // components (NEA, speaking, endorsement, practical) are excluded. Any
+  // missing component fails unless a narrow component rule explains it.
+  const componentCounts = { exempt: 0, unmatched: 0 };
+  const componentRuleUsage = new Map();
+  const isNonPaperRow = (level, board, subject, series, paper) =>
+    ["qp", "ms", "er"].some(
+      (doc) =>
+        paperRuleMatch({
+          level,
+          board,
+          subject,
+          series: series.label,
+          year: String(series.year ?? ""),
+          code: String(paper.code ?? ""),
+          label: String(paper.label ?? ""),
+          doc,
+        })?.rule.reason === "not a paper row",
+    );
+  const isNonExamComponent = (level, board, subject, series, paper) =>
+    ["qp", "ms"].some((doc) => {
+      const match = paperRuleMatch({
+        level,
+        board,
+        subject,
+        series: series.label,
+        year: String(series.year ?? ""),
+        code: String(paper.code ?? ""),
+        label: String(paper.label ?? ""),
+        doc,
+      });
+      return (
+        match &&
+        /nea|speaking|endorsement|practical|spoken|portfolio|coursework|non-exam/i.test(
+          match.rule.id + " " + match.rule.note,
+        )
+      );
+    });
+  for (const { level, board, boundary, paper } of mappedPairs) {
+    const boundaryEntry = boundaryDataFor(level, board, boundary);
+    const paperEntry = paperData[level][board][paper];
+    const boundaryTiers = boundaryEntry.tiers ?? [];
+    const boundaryYears = new Set();
+    for (const tier of boundaryTiers) {
+      for (const year of Object.keys(boundaryEntry.years?.[tier] ?? {}))
+        boundaryYears.add(Number(year));
+    }
+    const byYear = new Map();
+    for (const series of paperEntry.papers ?? []) {
+      const text = String(series.month || series.label || "");
+      if (!/^jun/i.test(text)) continue;
+      const year = Number(series.year);
+      if (!Number.isFinite(year) || year > 2025 || !boundaryYears.has(year)) continue;
+      for (const paperRow of series.papers ?? []) {
+        if (isNonPaperRow(level, board, paper, series, paperRow)) continue;
+        if (isNonExamComponent(level, board, paper, series, paperRow)) continue;
+        const tier = rowTier(paperRow, boundaryTiers);
+        if (!tier || !boundaryTiers.includes(tier)) continue;
+        if (!byYear.has(year)) byYear.set(year, new Map());
+        if (!byYear.get(year).has(tier)) byYear.get(year).set(tier, new Set());
+        byYear
+          .get(year)
+          .get(tier)
+          .add(String(paperRow.code ?? ""));
+      }
+    }
+    for (const tier of boundaryTiers) {
+      const sets = [...byYear.entries()]
+        .filter(([, tiers]) => tiers.has(tier))
+        .sort((a, b) => b[0] - a[0]);
+      if (sets.length < 3) continue;
+      const recent = sets.slice(0, 3).map(([, tiers]) => tiers.get(tier));
+      const expected = [...recent[0]].filter((code) => recent[1].has(code) && recent[2].has(code));
+      for (const [year, tiers] of sets) {
+        const codes = tiers.get(tier);
+        for (const code of expected) {
+          if (codes.has(code)) continue;
+          const ctx = {
+            level,
+            board,
+            boundarySubject: boundary,
+            paperSubject: paper,
+            year: String(year),
+            tier,
+            code,
+          };
+          const match = componentRuleMatch(ctx);
+          if (match) {
+            componentCounts.exempt += 1;
+            componentRuleUsage.set(match.rule.id, (componentRuleUsage.get(match.rule.id) ?? 0) + 1);
+          } else {
+            componentCounts.unmatched += 1;
+            errors.push(
+              `component gap: ${level} ${board} ${boundary} -> ${paper} (${tier}) June ${year} is missing component ${code}`,
+            );
+          }
+        }
+      }
+    }
+  }
+
+  console.log(
+    `papers: ${docCounts.present.toLocaleString("en-GB")} documents present, ` +
+      `${docCounts.missing} missing (${docCounts.exempt} covered by exceptions, ${docCounts.unmatched} unmatched)`,
+  );
+  console.log(
+    `coverage: ${mappedPairs.length} boundary/paper subject pairs, ` +
+      `${coverageCounts.exempt} documented exceptions, ${coverageCounts.unmatched} unmatched`,
+  );
+  console.log(
+    `components: ${componentCounts.exempt} missing-component exceptions, ${componentCounts.unmatched} unmatched`,
+  );
+  console.log(
+    `exceptions: ${declaredMissing.size} missing subjects, ${declaredPaperOnly.size} paper-only subjects, ` +
+      `${paperRules.length} paper rules, ${coverageRules.length} coverage rules, ${componentRules.length} component rules`,
+  );
+}
+
+function boundaryDataFor(level, board, subject) {
+  const file = level === "GCSE" ? "src/data/gcse.json" : "src/data/a-level.json";
+  const cache = (boundaryDataFor.cache ??= new Map());
+  let data = cache.get(file);
+  if (!data) {
+    data = JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+    cache.set(file, data);
+  }
+  return level === "GCSE" ? data.GCSE[board][subject] : data[board][subject];
 }
 
 const metaPath = path.join(ROOT, "src/data/gcse-meta.json");

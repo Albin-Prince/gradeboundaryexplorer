@@ -107,6 +107,28 @@ function samePaperLabel(a, b) {
   return 1 - editDistance(left, right) / Math.max(left.length, right.length, 1) >= 0.9;
 }
 
+// Inserts, resource booklets, maps and corrected/marked copies are supporting
+// files for a paper, not a separate paper that needs its own mark scheme.
+const SUPPLEMENTARY_QP =
+  /\b(?:resource booklet|formulae? (?:sheet|booklet)|map|insert|modified|erratum|post[- ]exam[- ]correction|advance notice|source booklet|case study|data booklet|answer booklet|transcript|large print|braille|extracts?|prescribed|anthology|set text|teacher (?:instructions|notes)|notice to centres|marking instructions)\b/i;
+
+function normaliseUnit(value) {
+  return value.trim().replace(/^([A-Z]\d{3})[-/](\d{1,2})$/i, "$1/$2");
+}
+
+function retagToPage(unit, pageSpec) {
+  const spec = unit.split("/")[0].toUpperCase();
+  // OCR misfiles a few shared History B reports under the sibling History A
+  // code (J410/13/16/19). Retag only that known pair; legacy unit codes on
+  // the same page (for example J567 on the J560 Mathematics page) must be
+  // skipped instead of relabelled as the current specification.
+  if (spec === "J410" && pageSpec === "J411") {
+    const slash = unit.indexOf("/");
+    return "J411" + (slash === -1 ? "" : unit.slice(slash));
+  }
+  return unit;
+}
+
 function addRow(name, page, row, unit, label = row.paper) {
   const entry = ensureSubject(name);
   if (!entry.page) entry.page = page;
@@ -151,6 +173,44 @@ for (const [slug, page] of Object.entries(raw)) {
   const slugSpecs = (slug.match(/j\d{3}/gi) ?? []).map((code) => code.toUpperCase());
   const pageSpec = slugSpecs[0] ?? null;
 
+  // Units that actually have a question paper or mark scheme in each series.
+  // Shared examiner reports are attached only to those components; a report
+  // for a coursework-only component is kept as its own row below.
+  const paperUnits = new Map();
+  for (const row of page.rows) {
+    if ((row.kind !== "qp" && row.kind !== "ms") || !row.unit) continue;
+    if (row.kind === "qp" && SUPPLEMENTARY_QP.test(row.paper)) continue;
+    const seriesKey = `${row.year}-${row.month}`;
+    const unit = retagToPage(normaliseUnit(row.unit), pageSpec);
+    const spec = unit.split("/")[0].toUpperCase();
+    if (!MAP[spec]) continue;
+    if (!paperUnits.has(seriesKey)) paperUnits.set(seriesKey, new Set());
+    paperUnits.get(seriesKey).add(unit);
+  }
+
+  const addMappedRow = (mapping, pageUrl, row, unit, label = row.paper) => {
+    if (mapping.only) {
+      addRow(mapping.only, pageUrl, row, unit, label);
+      return;
+    }
+    // Untiered pages (Latin, Classical Greek) share the same components across
+    // both tiers, so the papers belong to each tier entry as well as the summary.
+    if (row.tier === "Foundation" && mapping.f) addRow(mapping.f, pageUrl, row, unit, label);
+    else if (row.tier === "Higher" && mapping.h) addRow(mapping.h, pageUrl, row, unit, label);
+    else if (!row.tier) {
+      if (mapping.f) addRow(mapping.f, pageUrl, row, unit, label);
+      if (mapping.h) addRow(mapping.h, pageUrl, row, unit, label);
+    }
+    if (mapping.all) {
+      const tierLabel = row.tier ? ` (${row.tier})` : "";
+      const tieredLabel = `${label}${tierLabel}`.replace(
+        /\bcombined science\b/gi,
+        "Combined Science",
+      );
+      addRow(mapping.all, pageUrl, row, unit, tieredLabel);
+    }
+  };
+
   for (const row of page.rows) {
     // OCR's CDN keeps a stale 406 error for some upper-case /Images/ URLs.
     // The lower-case path always returns the PDF.
@@ -158,43 +218,36 @@ for (const [slug, page] of Object.entries(raw)) {
       row.url = row.url.replace("://www.ocr.org.uk/Images/", "://www.ocr.org.uk/images/");
     // Inserts and modified-format copies are not the paper itself.
     if (/\binsert\b|modified/i.test(row.paper)) continue;
+    if (row.kind === "qp" && SUPPLEMENTARY_QP.test(row.paper)) continue;
     if (!row.unit) continue;
     // OCR writes Combined Science question-paper units with a dash (J250-01)
     // and mark schemes with a slash (J250/01); one spelling keeps them paired.
-    let unit = row.unit.trim().replace(/^([A-Z]\d{3})-(\d{1,2})$/i, "$1/$2");
-    let spec = unit.split("/")[0].toUpperCase();
+    let unit = normaliseUnit(row.unit);
+    unit = retagToPage(unit, pageSpec);
+    const spec = unit.split("/")[0].toUpperCase();
     if (!MAP[spec]) continue;
-    // OCR misfiles a few shared reports under a different specification code
-    // (the History B page lists "J410/13/16/19"); trust the page's own code
-    // when the row's code does not belong to the page at all. Legacy pre-2016
-    // unit codes (A171, A172, A173, A181 on the J260 page) are not retagged.
-    if (pageSpec && /^J\d{3}$/i.test(spec) && !slugSpecs.includes(spec) && MAP[pageSpec]) {
-      const slash = unit.indexOf("/");
-      spec = pageSpec;
-      unit = pageSpec + (slash === -1 ? "" : unit.slice(slash));
-    }
     const mapping = MAP[spec];
 
-    if (mapping.only) {
-      addRow(mapping.only, page.page, row, unit);
+    const parts = unit.split("/");
+    // A shared report covers several components (J411/11/12/13, J560/04/05/06).
+    // Attach it to each component that exists in that series instead of making
+    // a report-only pseudo-paper; keep one row when the component is NEA-only.
+    if (row.kind === "er" && parts.length > 2) {
+      const seriesKey = `${row.year}-${row.month}`;
+      const available = paperUnits.get(seriesKey) ?? new Set();
+      const targets = parts
+        .slice(1)
+        .map((code) => `${spec}/${code}`)
+        .filter((target) => available.has(target));
+      if (targets.length > 0) {
+        for (const target of targets) addMappedRow(mapping, page.page, row, target);
+      } else {
+        addMappedRow(mapping, page.page, row, `${spec}/${parts[1]}`, row.paper);
+      }
       continue;
     }
-    // Untiered pages (Latin, Classical Greek) share the same components across
-    // both tiers, so the papers belong to each tier entry as well as the summary.
-    if (row.tier === "Foundation" && mapping.f) addRow(mapping.f, page.page, row, unit);
-    else if (row.tier === "Higher" && mapping.h) addRow(mapping.h, page.page, row, unit);
-    else if (!row.tier) {
-      if (mapping.f) addRow(mapping.f, page.page, row, unit);
-      if (mapping.h) addRow(mapping.h, page.page, row, unit);
-    }
-    if (mapping.all) {
-      const tierLabel = row.tier ? ` (${row.tier})` : "";
-      const label = `${row.paper}${tierLabel}`.replace(
-        /\bcombined science\b/gi,
-        "Combined Science",
-      );
-      addRow(mapping.all, page.page, row, unit, label);
-    }
+
+    addMappedRow(mapping, page.page, row, unit);
   }
 }
 

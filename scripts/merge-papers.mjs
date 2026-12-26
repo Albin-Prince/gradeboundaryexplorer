@@ -115,6 +115,7 @@ const COMPONENT_LABELS = {
   "Paper W": "Written paper",
   "Paper C": "Coursework",
   "Paper CE": "NEA (coursework)",
+  "Paper NEA": "NEA (coursework)",
   "Paper X": "Externally set assignment",
   "Paper P": "Performance",
   "Paper PE": "Practical endorsement",

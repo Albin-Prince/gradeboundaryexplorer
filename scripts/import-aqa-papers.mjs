@@ -60,6 +60,31 @@ const SUBJECTS = {
 
 const SCIENCES = { B: "Biology", C: "Chemistry", P: "Physics" };
 const SKILLS = { L: "Listening", R: "Reading", S: "Speaking", W: "Writing" };
+const MFL_SPECS = new Set([
+  "8633",
+  "8638",
+  "8648",
+  "8652",
+  "8658",
+  "8662",
+  "8668",
+  "8673",
+  "8678",
+  "8683",
+  "8688",
+  "8692",
+  "8698",
+]);
+const MFL_LEGACY_SKILL = { 1: "L", 2: "S", 3: "R", 4: "W" };
+
+// AQA's language pages use both 1F/1H style codes and LF/LH style codes for
+// the same papers (for example 86332F is Speaking Foundation, like SF).
+// Normalise to the skill-letter form so the copies merge into one paper.
+function normalisePaperCode(spec, code) {
+  if (!MFL_SPECS.has(spec)) return code;
+  const m = /^([1-4])([FH])$/.exec(code);
+  return m ? `${MFL_LEGACY_SKILL[m[1]]}${m[2]}` : code;
+}
 
 function paperLabel(code) {
   // Art & Design examiner reports cover the whole qualification.
@@ -80,6 +105,9 @@ function paperLabel(code) {
 
 const MONTHS = { JUN: "June", NOV: "November" };
 const MONTH_ORDER = { NOV: 0, OCT: 1, JUN: 2, MAR: 3 };
+// MQP files are modified large-print copies. CR (clean copy) and BK are the
+// normal published question paper / mark scheme.
+const MODIFIED_VARIANT = /(?:^|-)(?:MQP\d|BRAILLE|LARGE)/i;
 
 const raw = JSON.parse(fs.readFileSync(RAW, "utf8"));
 const out = { AQA: {} };
@@ -92,14 +120,15 @@ for (const [spec, entry] of Object.entries(raw)) {
   // series id -> paper code -> { qp, ms, er }
   const bySeries = new Map();
   for (const row of entry.papers) {
-    if (row.variant) continue; // skip modified / large-print variants
+    if (row.variant && MODIFIED_VARIANT.test(row.variant)) continue;
     const year = "20" + row.series.slice(0, 2);
     const month = row.series.slice(2);
     const id = `${year}-${month.toLowerCase()}`;
     if (!bySeries.has(id)) bySeries.set(id, { year: Number(year), month, papers: new Map() });
     const series = bySeries.get(id);
-    if (!series.papers.has(row.paper)) series.papers.set(row.paper, {});
-    const slot = series.papers.get(row.paper);
+    const paperCode = normalisePaperCode(spec, row.paper);
+    if (!series.papers.has(paperCode)) series.papers.set(paperCode, {});
+    const slot = series.papers.get(paperCode);
     // AQA names examiner reports "WRE" (written report) in the file name.
     const key =
       row.docType === "QP"
@@ -110,6 +139,89 @@ for (const [spec, entry] of Object.entries(raw)) {
             ? "er"
             : null;
     if (key && !slot[key]) slot[key] = row.url;
+  }
+
+  // Some AQA GCSE papers use a letter code in the file name (W = written
+  // paper) while the examiner report uses the component number (1). Merge
+  // those documents onto the written-paper row; for Food Preparation the
+  // coursework report is component 2, so label that row as NEA.
+  if (spec === "8552" || spec === "8585") {
+    for (const series of bySeries.values()) {
+      const written = series.papers.get("W");
+      const report1 = series.papers.get("1");
+      if (written && report1) {
+        for (const key of ["qp", "ms", "er"]) {
+          if (!written[key] && report1[key]) written[key] = report1[key];
+        }
+        series.papers.delete("1");
+      }
+      if (spec === "8585") {
+        const nea = series.papers.get("2");
+        if (nea) {
+          series.papers.set("NEA", nea);
+          series.papers.delete("2");
+        }
+      }
+    }
+  }
+
+  // AQA History publishes one examiner report per section (1A, 1B, 2A, 2B),
+  // while each question paper and mark scheme is an option inside the section
+  // (1AA-1AD, 1BA-1BE, 2AA-2AC, 2BA-2BD). Attach the section report to every
+  // option row and remove the report-only pseudo-paper. Two 2025 question
+  // papers are also misnamed without the option letter (81451B is option 1BB,
+  // 81452A is option 2BA); put them on the right option row.
+  if (spec === "8145") {
+    for (const series of bySeries.values()) {
+      for (const [from, to] of [
+        ["1B", "1BB"],
+        ["2A", "2BA"],
+      ]) {
+        const source = series.papers.get(from);
+        if (!source?.qp) continue;
+        const target = series.papers.get(to) ?? {};
+        if (!target.qp) {
+          target.qp = source.qp;
+          delete source.qp;
+        }
+        series.papers.set(to, target);
+      }
+      for (const [code, docs] of [...series.papers.entries()]) {
+        if (!/^[12][AB]$/.test(code) || !docs.er) continue;
+        const options = [...series.papers.entries()].filter(
+          ([option]) => option !== code && new RegExp(`^${code}[A-E]$`).test(option),
+        );
+        if (options.length === 0) continue;
+        for (const [, option] of options) {
+          if (!option.er) option.er = docs.er;
+        }
+        if (!docs.qp && !docs.ms) series.papers.delete(code);
+      }
+    }
+  }
+
+  // Computer Science 8525 Paper 1 has one question paper per programming
+  // language (1A C#, 1B Python, 1C VB.Net) but one shared mark scheme (1) and
+  // one shared examiner report (1 or 1ABC). Give every language paper the
+  // shared documents and drop the empty parent row.
+  if (spec === "8525") {
+    for (const series of bySeries.values()) {
+      const parent = series.papers.get("1") ?? {};
+      const combined = series.papers.get("1ABC") ?? {};
+      const shared = { ms: parent.ms || combined.ms, er: parent.er || combined.er };
+      const options = [...series.papers.entries()].filter(
+        ([code, docs]) => /^1[A-C]$/.test(code) && Boolean(docs.qp),
+      );
+      if (options.length === 0) continue;
+      for (const [, option] of options) {
+        if (!option.ms && shared.ms) option.ms = shared.ms;
+        if (!option.er && shared.er) option.er = shared.er;
+      }
+      for (const code of ["1", "1ABC"]) {
+        const row = series.papers.get(code);
+        if (row && !row.qp) series.papers.delete(code);
+      }
+    }
   }
 
   const series = [...bySeries.entries()]

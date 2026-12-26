@@ -1,0 +1,1730 @@
+{
+  "note": "Documented exceptions for the paper and boundary coverage audit. A missing paper document or boundary series fails data:verify unless a rule below matches it. 'not published by the board' records material the board does not publish publicly; 'outside bundled boundary dataset scope' records legacy or resit series outside the June-only boundary datasets; 'not a paper row' records report-only rows that are not exam papers.",
+  "missingSubjects": [
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "Computer Science (8520)",
+      "reason": "not published by the board",
+      "note": "Legacy specification retired; AQA no longer lists 8520 past papers on its public website. Use Computer Science 8525."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "French (8652)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "French (8658)",
+      "reason": "not published by the board",
+      "note": "AQA removed legacy 8658 past papers from its public website on 1 December 2026; they remain only on secure Centre Services."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "German (8662)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "German (8668)",
+      "reason": "not published by the board",
+      "note": "AQA removed legacy 8668 past papers from its public website on 1 December 2026; they remain only on secure Centre Services."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "Spanish (8692)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. AQA has published sample assessment materials only; the papers are not public yet."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "Spanish (8698)",
+      "reason": "not published by the board",
+      "note": "AQA removed legacy 8698 past papers from its public website on 1 December 2026; they remain only on secure Centre Services."
+    },
+    {
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "French (1FR1)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
+    },
+    {
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "German (1GN1)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
+    },
+    {
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "Spanish (1SP1)",
+      "reason": "not published by the board",
+      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: 3D Design",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Art, Craft & Design",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Critical & Contextual Studies",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Fine Art",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Graphic Communication",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Photography",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Art & Design: Textile Design",
+      "reason": "not published by the board",
+      "note": "Non-exam assessment (portfolio and externally set task). OCR publishes set tasks and moderation guidance, not written exam papers."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Computer Science (J276)",
+      "reason": "not published by the board",
+      "note": "Legacy specification replaced by J277; OCR's J276 pages redirect to J277 and legacy papers are available only through Interchange or the OCR past-paper finder."
+    }
+  ],
+  "paperOnlySubjects": [
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "Combined Science: Trilogy",
+      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+    },
+    {
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "Combined Science: Synergy",
+      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+    },
+    {
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "Combined Science (1SC0)",
+      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Combined Science A (Gateway Science) (J250)",
+      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+    },
+    {
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "Combined Science B (Twenty First Century Science) (J260)",
+      "note": "Double award with paired grades (9-9 to 1-1), which the single-grade boundary schema cannot hold; documented exclusion in README.md."
+    }
+  ],
+  "paperRules": [
+    {
+      "id": "resit-er-2020-2021",
+      "level": "*",
+      "board": "*",
+      "series": "^November 202[01]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Boards did not publish examiner reports for many papers in the November 2020 and November 2021 resit series; where a report is published on the board page it is included. Both series were affected by the COVID-19 exam arrangements."
+    },
+    {
+      "id": "aqa-gcse-art-nea",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Art & Design \\(",
+      "reason": "not published by the board",
+      "note": "Art and Design is assessed by NEA/portfolio and an externally set assignment; AQA publishes no question papers, mark schemes or component examiner reports."
+    },
+    {
+      "id": "aqa-gcse-nea-components",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^(Dance|Drama|Media Studies|Physical Education)$",
+      "code": "^(C|X)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Coursework, performance and externally set assignment components are non-exam assessment; there are no public question papers or mark schemes."
+    },
+    {
+      "id": "aqa-gcse-dt-engineering-nea",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^(Design & Technology|Engineering)$",
+      "code": "^(C|CE)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "NEA coursework/design and make task: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-gcse-food-nea",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Food Preparation & Nutrition$",
+      "code": "^(C|NEA)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "NEA food investigation and preparation task: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-gcse-music-nea",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Music$",
+      "code": "^(C|P|CE|PE)$",
+      "reason": "not published by the board",
+      "note": "Composing and performing components are non-exam assessment; mark schemes and examiner reports are not published for these components."
+    },
+    {
+      "id": "aqa-gcse-english-speaking",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^English Language$",
+      "code": "^(C|3)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Spoken language endorsement (NEA): no question paper or mark scheme is published."
+    },
+    {
+      "id": "aqa-gcse-english-p2-nov2023",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^English Language$",
+      "series": "^November 2023$",
+      "code": "^2$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's November 2023 page lists the paper 2 mark scheme and examiner report only; no question paper is published."
+    },
+    {
+      "id": "aqa-gcse-media-p2-2025",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Media Studies$",
+      "series": "^June 2025$",
+      "code": "^2$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA lists only modified-format and teacher-notes versions of the June 2025 Paper 2 question paper, not a standard question paper."
+    },
+    {
+      "id": "aqa-gcse-mfl-speaking",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^(Italian|Bengali|Urdu|Chinese \\(Spoken Mandarin\\)|Panjabi|Polish)$",
+      "code": "^S[FH]$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "Speaking tests are not published as public question papers (secure/teacher access only)."
+    },
+    {
+      "id": "aqa-gcse-italian-speaking-2022",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Italian$",
+      "series": "^June 2022$",
+      "code": "^S[FH]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No speaking examiner report is published for June 2022."
+    },
+    {
+      "id": "aqa-gcse-italian-2fh-report",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Italian$",
+      "code": "^2FH$",
+      "reason": "not a paper row",
+      "note": "Legacy tier-combined examiner report row for 2022; there is no separate Paper 2FH question paper or mark scheme."
+    },
+    {
+      "id": "aqa-gcse-modern-hebrew-foundation-er",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Modern Hebrew$",
+      "code": "^[LRSW]F$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA does not publish Foundation-tier examiner reports for Modern Hebrew (8678); Higher-tier reports are published."
+    },
+    {
+      "id": "aqa-gcse-modern-hebrew-speaking-qp",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Modern Hebrew$",
+      "code": "^S[FH]$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "Modern Hebrew speaking is teacher-conducted/endorsed assessment; AQA publishes no question paper for the speaking components."
+    },
+    {
+      "id": "aqa-gcse-modern-hebrew-2023-lf-qp",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Modern Hebrew$",
+      "series": "^June 2023$",
+      "code": "^LF$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA lists only the modified large-print (MQP) question paper for 8678/LF in June 2023; no standard question paper is published."
+    },
+    {
+      "id": "aqa-gcse-panjabi-wh-ms-2025",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Panjabi$",
+      "series": "^June 2025$",
+      "code": "^WH$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2025 page lists the question paper and examiner report for Writing Higher but no mark scheme."
+    },
+    {
+      "id": "aqa-gcse-food-2019",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Food Preparation & Nutrition$",
+      "series": "^June 2019$",
+      "code": "^W$",
+      "docs": [
+        "qp",
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2019 page publishes the written-paper mark scheme only; no question paper or examiner report is listed."
+    },
+    {
+      "id": "aqa-gcse-engineering-w-er-2025",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Engineering$",
+      "series": "^June 2025$",
+      "code": "^W$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No written-paper examiner report is published for June 2025."
+    },
+    {
+      "id": "aqa-gcse-combined-2022-ms",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Trilogy$",
+      "series": "^June 2022$",
+      "code": "^C1[FH]$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA lists the Chemistry Paper 1 question papers and examiner reports but no mark schemes for June 2022."
+    },
+    {
+      "id": "aqa-gcse-combined-overall-2022",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Trilogy$",
+      "series": "^June 2022$",
+      "code": "^C$",
+      "docs": [
+        "qp",
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Report-only overall coursework row; no question paper exists and no examiner report is published."
+    },
+    {
+      "id": "aqa-gcse-trilogy-c1f-2019",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Trilogy$",
+      "series": "^June 2019$",
+      "code": "^C1F$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No Chemistry Paper 1 Foundation examiner report is published for June 2019."
+    },
+    {
+      "id": "aqa-gcse-synergy-2023-qp",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Combined Science: Synergy$",
+      "series": "^June 2023$",
+      "code": "^3[FH]$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2023 page lists mark schemes and examiner reports only for Paper 3."
+    },
+    {
+      "id": "aqa-gcse-cs-nov2020",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Computer Science \\(8525\\)$",
+      "series": "^November 2020$",
+      "code": "^[12]$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA lists examiner reports only for the November 2020 series; no question papers or mark schemes are public."
+    },
+    {
+      "id": "aqa-gcse-chem-jun2021",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Chemistry$",
+      "series": "^June 2021$",
+      "code": "^1H$",
+      "docs": [
+        "qp",
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2021 page lists a mark scheme only for Chemistry Paper 1 Higher (2021 GCSE exams were cancelled)."
+    },
+    {
+      "id": "aqa-gcse-business-er-2024",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Business$",
+      "series": "^June 2024$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for June 2024 Business papers."
+    },
+    {
+      "id": "aqa-gcse-economics-er-2022",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Economics$",
+      "series": "^June 2022$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for June 2022 Economics papers."
+    },
+    {
+      "id": "aqa-gcse-sociology-er-2024",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Sociology$",
+      "series": "^June 2024$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for June 2024 Sociology papers."
+    },
+    {
+      "id": "aqa-gcse-biology-er-2022",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Biology$",
+      "series": "^June 2022$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for June 2022 Biology Paper 1 Foundation or Higher."
+    },
+    {
+      "id": "aqa-gcse-statistics-2023-er",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Statistics$",
+      "series": "^June 2023$",
+      "code": "^2H$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner report is published for June 2023 Statistics Paper 2 Higher."
+    },
+    {
+      "id": "aqa-gcse-statistics-2019",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Statistics$",
+      "series": "^June 2019$",
+      "code": "^1[FH]$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2019 page lists only the Paper 2 Foundation mark scheme; Paper 1 mark schemes are not published."
+    },
+    {
+      "id": "aqa-gcse-statistics-2019-p2h",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Statistics$",
+      "series": "^June 2019$",
+      "code": "^2H$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2019 page lists an examiner report only for Paper 2 Higher; no question paper or mark scheme is published."
+    },
+    {
+      "id": "aqa-al-art-nea",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Art & Design$",
+      "reason": "not published by the board",
+      "note": "A-Level Art and Design is a non-exam portfolio assessment; AQA publishes no question papers or mark schemes and not every component report."
+    },
+    {
+      "id": "aqa-al-nea-components",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(Computer Science|English Language|English Language and Literature|English Literature A|English Literature B|Media Studies|Physical Education)$",
+      "code": "^C$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Coursework/NEA component: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-al-nea-cx",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(Dance|Drama)$",
+      "code": "^(C|X)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Performance/choreography/devising NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-al-nea-ce",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Design and Technology$",
+      "code": "^(C|CE)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Design and make NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-al-geography-history-nea",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(Geography|History)$",
+      "code": "^(3|C)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Geographical investigation / historical investigation NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "aqa-al-music-nea",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Music$",
+      "code": "^(C|P|CE)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Performance and composition NEA components: no public question papers or mark schemes exist."
+    },
+    {
+      "id": "aqa-al-mfl-speaking",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(French|German|Spanish|Panjabi)$",
+      "code": "^3$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "Oral/speaking examination is not published as a public question paper (teacher/visiting examiner access only)."
+    },
+    {
+      "id": "aqa-al-small-languages-er",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(Bengali|Biblical Hebrew|Modern Hebrew)$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes question papers and mark schemes for these small-entry languages but no examiner reports."
+    },
+    {
+      "id": "aqa-al-history-er",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^History$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes examiner reports for selected History options only; many optional papers have no published report."
+    },
+    {
+      "id": "aqa-al-rs-er",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Religious Studies$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA does not publish examiner reports for every RS option and series."
+    },
+    {
+      "id": "aqa-al-physics-er",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Physics$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for Paper 3BE (Turning Points) or for some November series."
+    },
+    {
+      "id": "aqa-al-single-gaps",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^(Economics|English Literature A|Philosophy|Polish|Sociology|Spanish)$",
+      "series": "^(June 2024|June 2025)$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Checked against AQA's assessment page: the examiner report for this paper/series is not listed."
+    },
+    {
+      "id": "aqa-al-further-maths-ms-2022",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Further Mathematics$",
+      "series": "^June 2022$",
+      "code": "^2$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "No mark scheme is listed for Further Mathematics Paper 2 in June 2022."
+    },
+    {
+      "id": "aqa-al-politics-qp-2025",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Politics$",
+      "series": "^June 2025$",
+      "code": "^1$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA's June 2025 page lists the Paper 1 mark scheme and examiner report but no question paper."
+    },
+    {
+      "id": "aqa-al-psychology-3r-2020",
+      "level": "AL",
+      "board": "AQA",
+      "subject": "^Psychology$",
+      "series": "^November 2020$",
+      "code": "^3R$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA lists only the examiner report for Paper 3R in November 2020; no question paper or mark scheme is public."
+    },
+    {
+      "id": "edexcel-gcse-art-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(Art & Design:|Art, Craft & Design)",
+      "reason": "not published by the board",
+      "note": "Art and Design is NEA/portfolio plus an externally set assignment; Pearson publishes no question papers, mark schemes or component examiner reports."
+    },
+    {
+      "id": "edexcel-gcse-mfl-speaking",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(Arabic|Chinese|French|German|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Spanish|Turkish|Urdu) \\(",
+      "code": "^Paper 2[FH]?$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Speaking tests are not published publicly; teacher-conducted speaking materials are secure."
+    },
+    {
+      "id": "edexcel-gcse-mfl-er",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(Arabic|Chinese|French|German|Greek|Gujarati|Italian|Japanese|Persian|Portuguese|Russian|Spanish|Turkish|Urdu) \\(",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not publish examiner reports for some option/series entries (for example Arabic/Urdu Paper 3 2019 and Portuguese Paper 1 2022)."
+    },
+    {
+      "id": "edexcel-gcse-secure-ms-nov2021",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(Persian|Religious Studies B|Spanish)",
+      "series": "^November 2021$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson lists these November 2021 mark schemes only behind its secure Edexcel Online login; the public URLs redirect to login."
+    },
+    {
+      "id": "edexcel-gcse-music-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Music \\(01 02 03\\)$",
+      "reason": "not published by the board",
+      "note": "Performing and composing components are NEA; Pearson publishes no question papers or mark schemes for these components."
+    },
+    {
+      "id": "edexcel-gcse-drama-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Drama \\(01 02 03\\)$",
+      "code": "^Paper [12]$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Devising and performance components are NEA; no public question papers or mark schemes exist."
+    },
+    {
+      "id": "edexcel-gcse-drama-p3-2020",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Drama \\(01 02 03\\)$",
+      "series": "^November 2020$",
+      "code": "^Paper 3$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "No question paper is published for the November 2020 Paper 3."
+    },
+    {
+      "id": "edexcel-gcse-pe-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Physical Education \\(01 02 03 04\\)$",
+      "code": "^Paper [34]$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Practical performance and personal exercise programme are NEA; no public question papers or mark schemes exist."
+    },
+    {
+      "id": "edexcel-gcse-pe-short-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Physical Education \\(Short Course\\)",
+      "code": "^Paper 2$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Practical performance NEA component: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-gcse-dt-nea",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Design & Technology$",
+      "code": "^Paper 2$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Design and make NEA component: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-gcse-dt-reports",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Design & Technology$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not publish examiner reports for every D&T specialism/series."
+    },
+    {
+      "id": "edexcel-gcse-dt-all-specialisms",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Design & Technology$",
+      "code": "^All specialisms$",
+      "reason": "not a paper row",
+      "note": "Report-only whole-cohort row; there is no question paper or mark scheme with this code."
+    },
+    {
+      "id": "edexcel-gcse-english-speaking",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^English Language",
+      "code": "^Spoken language endorsement$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Spoken language endorsement is NEA: no question paper or mark scheme is published."
+    },
+    {
+      "id": "edexcel-gcse-history-unit4-2017",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^History$",
+      "series": "^June 2017$",
+      "code": "^History A: Unit 4$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Legacy 2017 History A Unit 4 row; Pearson publishes no question paper or mark scheme for it."
+    },
+    {
+      "id": "edexcel-gcse-maths-report-rows",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Mathematics",
+      "code": "^(Chief examiner report|Whole course)$",
+      "reason": "not a paper row",
+      "note": "Report-only record; there is no question paper or mark scheme for this row."
+    },
+    {
+      "id": "edexcel-gcse-rs-a-er",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Religious Studies A$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not publish an examiner report for every RS option/series."
+    },
+    {
+      "id": "edexcel-gcse-rs-b-er",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Religious Studies B$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not publish an examiner report for every RS option/series."
+    },
+    {
+      "id": "edexcel-gcse-rs-b-qp",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Religious Studies B$",
+      "series": "^(June 2023|June 2024)$",
+      "code": "^Paper 3[AF]$",
+      "docs": [
+        "qp"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not list question papers for these RS B Paper 3 options in 2023/2024 (the 2024 mark schemes are listed)."
+    },
+    {
+      "id": "edexcel-gcse-rs-b-short-er",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^Religious Studies B \\(Short Course\\)$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson does not publish examiner reports for all Short Course option/series entries."
+    },
+    {
+      "id": "edexcel-al-art-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Art & Design$",
+      "reason": "not published by the board",
+      "note": "A-Level Art and Design is NEA/portfolio plus an externally set assignment; Pearson publishes no question papers, mark schemes or component reports."
+    },
+    {
+      "id": "edexcel-al-practical-endorsement",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^(Biology|Chemistry|Physics)$",
+      "code": "^E$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Practical endorsement is teacher-assessed NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-mfl-speaking",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^(Chinese|French|German|Italian|Russian|Spanish)$",
+      "code": "^03$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Speaking examination is not publicly published; 2019 mark schemes for Chinese and Russian are also not public."
+    },
+    {
+      "id": "edexcel-al-drama-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Drama and Theatre$",
+      "code": "^(Paper 1|Paper 2|01|02|2A|2B)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Devising and text-in-performance components are NEA; no public question papers or mark schemes exist."
+    },
+    {
+      "id": "edexcel-al-english-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^(English Language|English Language and Literature|English Literature)$",
+      "code": "^(Paper 3|Paper 4|03|04)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Coursework/NEA component: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-geography-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Geography$",
+      "code": "^(Paper 4|04)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Independent investigation NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-history-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^History$",
+      "code": "^(Paper 4|04)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Historical enquiry NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-music-tech-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Music Technology$",
+      "code": "^(Paper 1|Paper 2|01|02)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Sequencing/recording and composing/technology-based NEA components: no public question papers or mark schemes exist."
+    },
+    {
+      "id": "edexcel-al-music-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Music$",
+      "reason": "not published by the board",
+      "note": "Performance and composition components are NEA; Pearson publishes no question papers or mark schemes and some examiner reports are absent."
+    },
+    {
+      "id": "edexcel-al-pe-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Physical Education$",
+      "code": "^(Paper 3|Paper 4|03|04)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Practical performance and performance analysis are NEA; no public question papers or mark schemes exist."
+    },
+    {
+      "id": "edexcel-al-product-design-nea",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Product Design$",
+      "code": "^(Paper 2|02)$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Design and make NEA: no public question paper or mark scheme exists."
+    },
+    {
+      "id": "edexcel-al-history-of-art-ms-2023",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^History of Art$",
+      "series": "^June 2023$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Pearson lists the June 2023 History of Art mark schemes only behind its secure Edexcel Online login; the public URLs redirect to login."
+    },
+    {
+      "id": "edexcel-al-rs-er",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Religious Studies$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner reports are published for these RS option/series entries."
+    },
+    {
+      "id": "edexcel-al-further-maths-er-2019",
+      "level": "AL",
+      "board": "Edexcel",
+      "subject": "^Further Mathematics$",
+      "series": "^June 2019$",
+      "code": "^3A",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner report is published for Further Pure Mathematics 1 in June 2019."
+    },
+    {
+      "id": "ocr-gcse-history-er",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^History [AB]$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR publishes examiner reports for some History options only; missing options were checked against OCR's assessment page."
+    },
+    {
+      "id": "ocr-gcse-rs-er",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Religious Studies$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish an examiner report for every RS option/series."
+    },
+    {
+      "id": "ocr-gcse-classical-greek-2025",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Classical Greek$",
+      "series": "^June 2025$",
+      "code": "^03$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner report is published for Prose Literature B in June 2025."
+    },
+    {
+      "id": "ocr-gcse-combined-a-2025",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Combined Science A",
+      "series": "^June 2025$",
+      "code": "^03$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "No examiner report is published for Paper 3 Foundation in June 2025."
+    },
+    {
+      "id": "ocr-gcse-maths-overall-report",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Mathematics \\(J560[FH]\\)$",
+      "code": "^overall$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not a paper row",
+      "note": "Whole-qualification examiner report row; there is no question paper or mark scheme for it."
+    },
+    {
+      "id": "ocr-gcse-maths-2017-er",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Mathematics \\(J560[FH]\\)$",
+      "series": "2017",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR published one whole-qualification examiner report for 2017 (the overall row) and no per-component reports."
+    },
+    {
+      "id": "ocr-gcse-drama-nea",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Drama$",
+      "code": "^03$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Presenting and performing texts is NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "ocr-gcse-english-spoken",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^English Language$",
+      "code": "^03$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Spoken language endorsement is NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "ocr-al-legacy-er",
+      "level": "AL",
+      "board": "OCR",
+      "series": "^(June|November) (2017|2018|2019)$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish examiner reports for these legacy 2017-2019 series."
+    },
+    {
+      "id": "ocr-al-maths-a-2018-ms",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Mathematics A$",
+      "series": "^June 2018$",
+      "code": "^01$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "No mark scheme is published for H240/01 Pure mathematics in June 2018."
+    },
+    {
+      "id": "ocr-al-history-er",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^History A$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR publishes examiner reports for selected History options only; many optional papers have no published report."
+    },
+    {
+      "id": "ocr-al-history-nea",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^History A$",
+      "label": "^Topic based essay$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Topic based essay is NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "ocr-al-art-nea",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Art and Design$",
+      "reason": "not published by the board",
+      "note": "Art and Design is NEA/portfolio with an externally set task; no exam question papers or mark schemes are published."
+    },
+    {
+      "id": "ocr-al-dt-er",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Design and Technology$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish examiner reports for these D&T endorsement components/series."
+    },
+    {
+      "id": "ocr-al-drama-er",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Drama and Theatre$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish examiner reports for every Drama and Theatre option/series."
+    },
+    {
+      "id": "ocr-al-drama-nea",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Drama and Theatre$",
+      "code": "^21$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Exploring and performing texts is NEA; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "ocr-al-english-lit-nea",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^English Literature$",
+      "code": "^03$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "Literature post-1900 is NEA coursework; no public question paper or mark scheme exists."
+    },
+    {
+      "id": "ocr-al-further-maths-b-er",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Further Mathematics B \\(MEI\\)$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish examiner reports for unit Y436 Further pure with technology and for some 2020/2021 series."
+    },
+    {
+      "id": "ocr-al-further-maths-b-ms-2023",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Further Mathematics B \\(MEI\\)$",
+      "series": "^June 2023$",
+      "label": "^Modelling with algorithms$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "No mark scheme is published for Modelling with algorithms (Y433/01) in June 2023."
+    },
+    {
+      "id": "ocr-al-rs-er",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Religious Studies$",
+      "docs": [
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR does not publish examiner reports for every RS option/series."
+    },
+    {
+      "id": "aqa-gcse-chemistry-nov21-1h-ms",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^Chemistry$",
+      "series": "^November 2021$",
+      "code": "^1H$",
+      "docs": [
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA published the November 2021 Chemistry Paper 1 Higher question paper and examiner report, but no mark scheme is listed on the public assessment resources page."
+    },
+    {
+      "id": "ocr-gcse-rs-nov25-01-qp-ms",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^Religious Studies$",
+      "series": "^November 2025$",
+      "code": "^01$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR lists only an examiner report for J625/01 in November 2025; no question paper or mark scheme is published for that component."
+    }
+  ],
+  "coverageRules": [
+    {
+      "id": "june-2026-papers-not-public",
+      "kind": "boundaryNoPapers",
+      "level": "*",
+      "board": "*",
+      "year": "^2026$",
+      "reason": "not published by the board",
+      "note": "June 2026 papers are not yet public on the AQA, OCR or Pearson public pages (Pearson lists some 2026 files behind secure login only)."
+    },
+    {
+      "id": "aqa-gcse-legacy-no-papers",
+      "kind": "boundaryNoPapers",
+      "level": "GCSE",
+      "board": "AQA",
+      "year": "^(2017|2018|2019)$",
+      "reason": "not published by the board",
+      "note": "AQA no longer lists these legacy June series on its public assessment resources pages (older papers are available only through secure Centre Services)."
+    },
+    {
+      "id": "aqa-al-2019-legacy-no-papers",
+      "kind": "boundaryNoPapers",
+      "level": "AL",
+      "board": "AQA",
+      "year": "^2019$",
+      "reason": "not published by the board",
+      "note": "AQA's 2019 A-Level papers are not publicly listed on its current assessment resources pages except for a few subjects; legacy series, secure Centre Services only."
+    },
+    {
+      "id": "aqa-art-nea-2024",
+      "kind": "boundaryNoPapers",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Art & Design \\(",
+      "year": "^2024$",
+      "reason": "not published by the board",
+      "note": "Art and Design is NEA; AQA lists externally set assignment material dated January 2024, with no June paper series."
+    },
+    {
+      "id": "aqa-al-art-nea-2024",
+      "kind": "boundaryNoPapers",
+      "level": "AL",
+      "board": "AQA",
+      "boundarySubject": "^Art & Design$",
+      "year": "^2024$",
+      "reason": "not published by the board",
+      "note": "A-Level Art and Design is NEA/portfolio; no June 2024 paper series is published."
+    },
+    {
+      "id": "ocr-gcse-legacy-no-papers",
+      "kind": "boundaryNoPapers",
+      "level": "GCSE",
+      "board": "OCR",
+      "year": "^(2017|2018|2019)$",
+      "reason": "not published by the board",
+      "note": "OCR's current public assessment pages do not list these legacy 2017-2019 GCSE series (legacy archive/secure Interchange only)."
+    },
+    {
+      "id": "ocr-al-2019-legacy-no-papers",
+      "kind": "boundaryNoPapers",
+      "level": "AL",
+      "board": "OCR",
+      "year": "^2019$",
+      "reason": "not published by the board",
+      "note": "OCR's current A-Level assessment pages do not publicly list 2019 papers for these specifications (legacy series; secure Interchange)."
+    },
+    {
+      "id": "ocr-al-art-nea-boundary",
+      "kind": "boundaryNoPapers",
+      "level": "AL",
+      "board": "OCR",
+      "boundarySubject": "^Art and Design$",
+      "year": "^(2023|2024|2025)$",
+      "reason": "not published by the board",
+      "note": "Art and Design is NEA/portfolio; no exam paper series is published."
+    },
+    {
+      "id": "ocr-media-2022",
+      "kind": "boundaryNoPapers",
+      "level": "*",
+      "board": "OCR",
+      "boundarySubject": "^Media Studies$",
+      "year": "^2022$",
+      "reason": "not published by the board",
+      "note": "OCR's current Media Studies page starts at 2023; no 2022 papers are published there."
+    },
+    {
+      "id": "edexcel-science-2018-2019",
+      "kind": "boundaryNoPapers",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^(Biology|Chemistry|Physics) \\(Foundation\\)",
+      "year": "^(2018|2019)$",
+      "reason": "not published by the board",
+      "note": "Pearson's public exam-materials index does not list these 2018/2019 science series (legacy/secure only)."
+    },
+    {
+      "id": "edexcel-science-2018-tiers",
+      "kind": "tierNoPapers",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^Mathematics \\(Foundation\\)",
+      "year": "^2018$",
+      "reason": "not published by the board",
+      "note": "Only Pearson's chief examiner report is public for June 2018 Mathematics; no Foundation or Higher question papers/mark schemes are listed publicly."
+    },
+    {
+      "id": "edexcel-cs-legacy",
+      "kind": "boundaryNoPapers",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^Computer Science \\(01 & 02\\)$",
+      "year": "^(2018|2019)$",
+      "reason": "not published by the board",
+      "note": "Legacy 1CP1 series; Pearson's public index no longer lists 2018/2019 question papers."
+    },
+    {
+      "id": "legacy-al-2017-2018-papers",
+      "kind": "papersNoBoundary",
+      "level": "AL",
+      "board": "*",
+      "year": "^(2017|2018)$",
+      "reason": "outside bundled boundary dataset scope",
+      "note": "Pre-reform legacy A-Level series; the bundled A-Level boundary dataset starts in 2019."
+    },
+    {
+      "id": "legacy-gcse-2017-papers",
+      "kind": "papersNoBoundary",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "year": "^2017$",
+      "reason": "outside bundled boundary dataset scope",
+      "note": "Legacy 2017 papers for specifications whose bundled 9-1 boundary series starts in 2018."
+    },
+    {
+      "id": "aqa-chem-june-2021-boundary",
+      "kind": "papersNoBoundary",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Chemistry$",
+      "year": "^2021$",
+      "reason": "not published by the board",
+      "note": "Only a single mark-scheme record exists for June 2021 (GCSE exams were cancelled; 2021 entries are the November series), so no June 2021 grade boundaries are published."
+    },
+    {
+      "id": "ocr-al-law-h415-shared-page",
+      "kind": "papersNoBoundary",
+      "level": "AL",
+      "board": "OCR",
+      "boundarySubject": "^Law \\(H415\\)$",
+      "year": "^(2022|2023|2024|2025)$",
+      "reason": "outside bundled boundary dataset scope",
+      "note": "H415 is the legacy 2019 specification; the shared OCR Law page lists H418 papers for 2022-2025 and H418 boundaries are present."
+    },
+    {
+      "id": "aqa-gcse-biology-2018-foundation",
+      "kind": "tierNoPapers",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Biology$",
+      "year": "^2018$",
+      "tier": "^Foundation$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources for 8461 list only Higher tier June 2018 papers and mark schemes; Foundation tier June 2018 papers are no longer published on the public site."
+    },
+    {
+      "id": "edexcel-al-music-2020",
+      "kind": "papersNoBoundary",
+      "level": "AL",
+      "board": "Edexcel",
+      "boundarySubject": "^Music$",
+      "year": "^2020$",
+      "reason": "not published by the board",
+      "note": "June 2020 A-Level exams were cancelled. Pearson lists the legacy June 2020 Paper 2 for teaching use but published no grade boundaries for that series."
+    }
+  ],
+  "componentRules": [
+    {
+      "id": "aqa-gcse-biology-2018-2h",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Biology$",
+      "paperSubject": "^Biology$",
+      "year": "^2018$",
+      "tier": "^Higher$",
+      "code": "^2H$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources for 8461 list only Paper 1 Higher for June 2018; Paper 2 Higher and both Foundation papers are not public."
+    },
+    {
+      "id": "aqa-gcse-chemistry-2019-paper2",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Chemistry$",
+      "paperSubject": "^Chemistry$",
+      "year": "^2019$",
+      "tier": "^(Foundation|Higher)$",
+      "code": "^2[FH]$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources for 8462 list only Paper 1 (Foundation and Higher) for June 2019; Paper 2 is not listed publicly."
+    },
+    {
+      "id": "aqa-gcse-maths-2019-3f",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Mathematics$",
+      "paperSubject": "^Mathematics$",
+      "year": "^2019$",
+      "tier": "^Foundation$",
+      "code": "^3F$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources list Foundation Papers 1F and 2F for June 2019 but not Paper 3F."
+    },
+    {
+      "id": "aqa-gcse-physics-2018-paper1",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Physics$",
+      "paperSubject": "^Physics$",
+      "year": "^2018$",
+      "tier": "^(Foundation|Higher)$",
+      "code": "^1[FH]$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources for 8463 list only Paper 2 (Foundation and Higher) for June 2018; Paper 1 is not listed publicly."
+    },
+    {
+      "id": "aqa-gcse-physics-2019-1h",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^Physics$",
+      "paperSubject": "^Physics$",
+      "year": "^2019$",
+      "tier": "^Higher$",
+      "code": "^1H$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources list Foundation Papers 1F and 2F and Higher Paper 2H for June 2019, but not Higher Paper 1H."
+    },
+    {
+      "id": "aqa-al-biology-2019-paper1",
+      "level": "AL",
+      "board": "AQA",
+      "boundarySubject": "^Biology$",
+      "paperSubject": "^Biology$",
+      "year": "^2019$",
+      "tier": "^Overall$",
+      "code": "^1$",
+      "reason": "not published by the board",
+      "note": "AQA current public assessment resources list only legacy June 2019 Biology Papers 2 and 3; Paper 1 is available through secure Centre Services only."
+    },
+    {
+      "id": "ocr-gcse-ancient-history-2022-codes",
+      "level": "GCSE",
+      "board": "OCR",
+      "boundarySubject": "^Ancient History$",
+      "paperSubject": "^Ancient History$",
+      "year": "^2022$",
+      "tier": "^Higher$",
+      "code": "^(01|02)$",
+      "reason": "component code changed",
+      "note": "OCR June 2022 lists Ancient History components under codes 11, 12, 21 and 22; later series use 01 and 02. No component is missing."
+    },
+    {
+      "id": "ocr-gcse-english-literature-2022-codes",
+      "level": "GCSE",
+      "board": "OCR",
+      "boundarySubject": "^English Literature$",
+      "paperSubject": "^English Literature$",
+      "year": "^2022$",
+      "tier": "^Higher$",
+      "code": "^(01|02)$",
+      "reason": "component code changed",
+      "note": "OCR June 2022 lists English Literature components under codes 11, 12, 21 and 22; later series use 01 and 02. No component is missing."
+    },
+    {
+      "id": "ocr-gcse-history-b-2022-codes",
+      "level": "GCSE",
+      "board": "OCR",
+      "boundarySubject": "^History B$",
+      "paperSubject": "^History B$",
+      "year": "^2022$",
+      "tier": "^Higher$",
+      "reason": "component code changed",
+      "note": "OCR History B uses different option component numbering in June 2022 than in 2023-2025; the June 2022 option set is complete for that series."
+    },
+    {
+      "id": "edexcel-gcse-drama-2018-2019-paper3",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^Drama \\(01 02 03\\)$",
+      "paperSubject": "^Drama \\(01 02 03\\)$",
+      "year": "^(2018|2019)$",
+      "tier": "^Overall$",
+      "code": "^Paper 3[AB]$",
+      "reason": "component code changed",
+      "note": "In 2018 and 2019 the written Drama component is listed as Paper 3; later series split it into Paper 3A and Paper 3B. No component is missing."
+    },
+    {
+      "id": "edexcel-gcse-english-literature-2022-paper2",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^English Literature \\(01 02\\)$",
+      "paperSubject": "^English Literature \\(01 02\\)$",
+      "year": "^2022$",
+      "tier": "^Overall$",
+      "code": "^Paper 2$",
+      "reason": "component code changed",
+      "note": "Pearson lists June 2022 as Paper 2N and Paper 2P; later series list a combined Paper 2. No component is missing."
+    },
+    {
+      "id": "edexcel-gcse-history-2018-2019-routes",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^History$",
+      "paperSubject": "^History$",
+      "year": "^(2018|2019)$",
+      "tier": "^Overall$",
+      "code": "^(Option 13|Paper [BP][1-5])$",
+      "reason": "option not offered",
+      "note": "Pearson paper routes changed between 2018, 2019 and later series (Option 13 and legacy Paper B/P route rows are not offered throughout). Boundary routes are unaffected."
+    },
+    {
+      "id": "edexcel-gcse-rs-a-2022-2d",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "boundarySubject": "^Religious Studies A$",
+      "paperSubject": "^Religious Studies A$",
+      "year": "^2022$",
+      "tier": "^Overall$",
+      "code": "^Paper 2D$",
+      "reason": "not published by the board",
+      "note": "Pearson June 2022 Religious Studies A page does not list Paper 2D; it reappears in 2023-2025."
+    },
+    {
+      "id": "aqa-gcse-english-literature-2022-paper1",
+      "level": "GCSE",
+      "board": "AQA",
+      "boundarySubject": "^English Literature$",
+      "paperSubject": "^English Literature$",
+      "year": "^2022$",
+      "tier": "^Overall$",
+      "code": "^1$",
+      "reason": "component code changed",
+      "note": "AQA lists June 2022 as Paper 1M, 1N and 1P; later series list a combined Paper 1. No component is missing."
+    }
+  ]
+}

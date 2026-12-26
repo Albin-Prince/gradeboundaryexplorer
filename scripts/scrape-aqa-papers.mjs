@@ -3,6 +3,7 @@
 // Raw output is intermediate; import-aqa-papers.mjs maps it onto our subjects.
 import fs from "node:fs/promises";
 import path from "node:path";
+import { parseAqaFilename } from "./lib/aqa-filename.mjs";
 
 const OUT = path.join(process.cwd(), "scripts", ".cache", "aqa-papers-raw.json");
 const SITEMAP = "https://www.aqa.org.uk/sitemap.xml";
@@ -26,19 +27,7 @@ function parseAssets(html) {
 }
 
 function parseFilename(filename) {
-  const m =
-    /^AQA-(\d{4})([A-Z0-9]*)-(QP|MS|ER|INS|EXS?|WRE|CAND)-([A-Z]{3})(\d{2})(?:-([A-Z0-9]+))?\.pdf$/i.exec(
-      filename,
-    );
-  if (!m) return null;
-  const [, code, paperCode, docType, month, yy, variant] = m;
-  return {
-    code,
-    paper: paperCode || "overall",
-    docType: docType.toUpperCase(),
-    series: `${yy}${month.toUpperCase()}`,
-    variant: variant ?? null,
-  };
+  return parseAqaFilename(filename);
 }
 
 const sitemap = await get(SITEMAP);
@@ -60,8 +49,6 @@ async function work(url) {
     const rows = [];
     for (const asset of assets) {
       const parsed = parseFilename(asset.filename);
-      // AQA calls examiner reports "WRE" in the file name; keep them as ER.
-      if (parsed && parsed.docType === "WRE") parsed.docType = "ER";
       if (!parsed || !["QP", "MS", "ER"].includes(parsed.docType)) continue;
       rows.push({ ...parsed, url: asset.url, filename: asset.filename });
     }

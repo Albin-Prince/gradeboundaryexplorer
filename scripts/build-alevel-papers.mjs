@@ -229,11 +229,14 @@ function storeFor(board, subject, page) {
 }
 
 // AQA -----------------------------------------------------------------------
+// MQP files are modified large-print copies. CR (clean copy) and BK are the
+// normal published question paper / mark scheme.
+const AQA_MODIFIED_VARIANT = /(?:^|-)(?:MQP\d|BRAILLE|LARGE)/i;
 for (const [specCode, spec] of Object.entries(aqa)) {
   const subject = AQA_SUBJECT[specCode] || spec.subject;
   const store = storeFor("AQA", subject, spec.page);
   for (const row of spec.papers) {
-    if (row.variant) continue;
+    if (row.variant && AQA_MODIFIED_VARIANT.test(row.variant)) continue;
     const series = seriesFromId(row.series);
     if (!series) continue;
     const code = row.paper === "overall" ? "overall" : String(row.paper);
@@ -248,13 +251,28 @@ for (const [specCode, spec] of Object.entries(aqa)) {
       url: row.url,
     });
   }
+  // AQA A-Level Computer Science 7517 sometimes publishes the Paper 1
+  // examiner report as 1AE (its set of on-screen language options), while the
+  // paper itself is listed as Paper 1. Attach that report to Paper 1 rather
+  // than leaving a report-only pseudo-paper.
+  if (specCode === "7517") {
+    const parentCode = `7517|1`;
+    for (const entry of store.seriesMap.values()) {
+      const extra = entry.papers.get("7517|1AE");
+      const parent = entry.papers.get(parentCode);
+      if (!extra?.er || !parent) continue;
+      if (!parent.er) parent.er = extra.er;
+      entry.papers.delete("7517|1AE");
+    }
+  }
 }
 
 // OCR -----------------------------------------------------------------------
 
-// Errata, corrections and advance notices are extra copies of a paper, never
-// the paper itself.
-const OCR_VARIANT = /\b(erratum|post[- ]exam[- ]correction|advance notice(?: article)?)\b/i;
+// Errata, corrections, advance notices and supporting booklets are extra
+// copies of a paper, never the paper itself.
+const OCR_VARIANT =
+  /\b(?:erratum|post[- ]exam[- ]correction|advance notice(?: article)?|resource booklet|formulae? (?:sheet|booklet)|map|insert|modified|source booklet|case study|data booklet|answer booklet|transcript|large print|braille|extracts?|prescribed|anthology|set text|teacher instructions|teacher notes|notice to centres|marking instructions)\b/i;
 
 function ocrPaper(row) {
   const rawLabel = String(row.paper ?? "")
@@ -281,9 +299,11 @@ function ocrSpec(row, aLevel) {
   const raw = String(row.spec ?? "").trim();
   const match = raw.match(/^H(0*)(\d{3,4})/i);
   if (!match) {
-    // Legacy MEI units list the component after the unit code: Y421-01.
-    const legacy = raw.match(/^([A-Z]\d{3})-\d{2}$/i);
-    return legacy ? legacy[1].toLowerCase() : raw || "default";
+    // Current OCR A-level Maths/History tables use Y-codes for units and
+    // options (Y420, Y421-01, Y100). Legacy specifications use old numeric or
+    // F-codes (4755, 4721, F791) and must not be mixed into the current page.
+    const current = raw.match(/^(Y\d{3})(?:-\d{2})?$/i);
+    return current ? current[1].toLowerCase() : null;
   }
   // OCR tags some A-level mark schemes with a variant code: H0410 for Film
   // Studies and H420A / H432A / H557A in the sciences.
@@ -320,7 +340,7 @@ for (const spec of Object.values(ocr)) {
     if (!specCode) continue;
     if (OCR_VARIANT.test(String(row.paper ?? ""))) continue;
     const series = seriesFromId(row.seriesId, row.seriesLabel);
-    if (!series) continue;
+    if (!series || series.year < 2017) continue;
     const paper = ocrPaper(row);
     if (isGenericLabel(paper.label)) {
       paper.label = namesByUnit.get(`${specCode}|${paper.code}`) ?? paper.label;
@@ -337,6 +357,27 @@ for (const spec of Object.values(ocr)) {
       url: row.url.replace("://www.ocr.org.uk/Images/", "://www.ocr.org.uk/images/"),
     });
   }
+}
+
+// OCR tags a few June 2024 question papers as January 2024 while listing their
+// mark schemes and examiner reports under June 2024 (for example H433/02 and
+// H408/23). Move the question paper onto the June row so each paper keeps its
+// three documents together.
+for (const store of subjects.values()) {
+  if (store.board !== "OCR") continue;
+  const january = store.seriesMap.get("2024-january");
+  const june = store.seriesMap.get("2024-june");
+  if (!january || !june) continue;
+  for (const [key, paper] of [...january.papers]) {
+    const target = june.papers.get(key);
+    if (!target) continue;
+    if (paper.qp && !target.qp && (target.ms || target.er)) {
+      target.qp = paper.qp;
+      paper.qp = null;
+    }
+    if (!paper.qp && !paper.ms && !paper.er) january.papers.delete(key);
+  }
+  if (january.papers.size === 0) store.seriesMap.delete("2024-january");
 }
 
 // Pearson -------------------------------------------------------------------
