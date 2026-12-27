@@ -85,6 +85,13 @@
       "repoPath": "gcse/edexcel/english-literature"
     },
     {
+      "courseSlug": "edexcel-geography-a",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Geography A",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/geography-a"
+    },
+    {
       "courseSlug": "edexcel-history",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE History",

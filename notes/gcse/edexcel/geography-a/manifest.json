@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Geography",
+  "spec": "1GA0",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1GA0",
+      "title": "Paper 1 Overview: The Physical Environment",
+      "slug": "1GA0-paper-1-overview",
+      "order": 1,
+      "file": "gcse/edexcel/geography-a/1GA0-paper-1-overview.md",
+      "path": "gcse/edexcel/geography-a/1GA0-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 1 structure, 2026 timing, sections, question tariffs, optional landscapes, assessment objectives and model answer for Edexcel Geography A."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Paper 2 Overview: The Human Environment",
+      "slug": "1GA0-paper-2-overview",
+      "order": 2,
+      "file": "gcse/edexcel/geography-a/1GA0-paper-2-overview.md",
+      "path": "gcse/edexcel/geography-a/1GA0-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 2 structure, section marks, case studies, energy and water options, SPaG location and exam-style model answer."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Paper 3 Overview: Geographical Investigations and UK Challenges",
+      "slug": "1GA0-paper-3-overview",
+      "order": 3,
+      "file": "gcse/edexcel/geography-a/1GA0-paper-3-overview.md",
+      "path": "gcse/edexcel/geography-a/1GA0-paper-3-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 3 fieldwork and UK Challenges structure, section marks, enquiry process and how to answer the 12-mark discussion question."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Changing Landscapes of the UK",
+      "slug": "1GA0-changing-landscapes-uk",
+      "order": 4,
+      "file": "gcse/edexcel/geography-a/1GA0-changing-landscapes-uk.md",
+      "path": "gcse/edexcel/geography-a/1GA0-changing-landscapes-uk.md",
+      "tier": "GCSE",
+      "description": "UK geology, coastal, river and glaciated upland processes, landforms, named landscapes, management and 8-mark exam guidance."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Weather Hazards and Climate Change",
+      "slug": "1GA0-weather-hazards-and-climate-change",
+      "order": 5,
+      "file": "gcse/edexcel/geography-a/1GA0-weather-hazards-and-climate-change.md",
+      "path": "gcse/edexcel/geography-a/1GA0-weather-hazards-and-climate-change.md",
+      "tier": "GCSE",
+      "description": "Atmospheric circulation, past and human-caused climate change, tropical cyclones, drought and named developed and developing country case studies."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Ecosystems, Biodiversity and Management",
+      "slug": "1GA0-ecosystems-biodiversity-and-management",
+      "order": 6,
+      "file": "gcse/edexcel/geography-a/1GA0-ecosystems-biodiversity-and-management.md",
+      "path": "gcse/edexcel/geography-a/1GA0-ecosystems-biodiversity-and-management.md",
+      "tier": "GCSE",
+      "description": "Global biomes, UK and marine ecosystems, tropical rainforest and deciduous woodland case studies, nutrient cycles and sustainable management."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Changing Cities",
+      "slug": "1GA0-changing-cities",
+      "order": 7,
+      "file": "gcse/edexcel/geography-a/1GA0-changing-cities.md",
+      "path": "gcse/edexcel/geography-a/1GA0-changing-cities.md",
+      "tier": "GCSE",
+      "description": "Global and UK urbanisation, London and Lagos case studies, urban structure, migration, inequality, sustainability and 8-mark evaluation guidance."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Global Development",
+      "slug": "1GA0-global-development",
+      "order": 8,
+      "file": "gcse/edexcel/geography-a/1GA0-global-development.md",
+      "path": "gcse/edexcel/geography-a/1GA0-global-development.md",
+      "tier": "GCSE",
+      "description": "Development measures, uneven development, aid and trade, top-down and bottom-up strategies, and India as a named emerging country case study."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Resource Management",
+      "slug": "1GA0-resource-management",
+      "order": 9,
+      "file": "gcse/edexcel/geography-a/1GA0-resource-management.md",
+      "path": "gcse/edexcel/geography-a/1GA0-resource-management.md",
+      "tier": "GCSE",
+      "description": "Global food, energy and water distribution plus both Paper 2 options: energy resource management and water resource management with UK and Kenya examples."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Fieldwork and UK Challenges",
+      "slug": "1GA0-fieldwork-and-uk-challenges",
+      "order": 10,
+      "file": "gcse/edexcel/geography-a/1GA0-fieldwork-and-uk-challenges.md",
+      "path": "gcse/edexcel/geography-a/1GA0-fieldwork-and-uk-challenges.md",
+      "tier": "GCSE",
+      "description": "Physical and human fieldwork methods, enquiry stages, data analysis and evaluation, plus the four UK Challenges themes on Paper 3."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Case Studies: Named Examples to Learn",
+      "slug": "1GA0-case-studies",
+      "order": 11,
+      "file": "gcse/edexcel/geography-a/1GA0-case-studies.md",
+      "path": "gcse/edexcel/geography-a/1GA0-case-studies.md",
+      "tier": "GCSE",
+      "description": "Learnable named examples for every unit: Holderness, River Tees, Lake District, Katrina, Haiyan, California, Ethiopia, Amazon, Epping Forest, London, Lagos, India, UK and Kenya."
+    },
+    {
+      "specCode": "1GA0",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "1GA0-exam-planning-and-timing",
+      "order": 12,
+      "file": "gcse/edexcel/geography-a/1GA0-exam-planning-and-timing.md",
+      "path": "gcse/edexcel/geography-a/1GA0-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Three-paper timing plans, command words, calculation and map skills, extended-answer structures and a model 8-mark answer for Edexcel Geography A."
+    }
+  ]
+}
