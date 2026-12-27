@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE German notes: Edexcel Foundation (1GN1F)",
+      "description": "Added 12 original Edexcel GCSE German (1GN1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE German (Foundation) course at /courses/edexcel-german-foundation/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE German notes: AQA Higher (8662H)",
       "description": "Added 9 original AQA GCSE German (8662H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE German (Higher) course at /courses/aqa-german-higher/ with its Study Notes section."
     },

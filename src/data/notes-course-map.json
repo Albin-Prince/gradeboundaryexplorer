@@ -197,6 +197,13 @@
       "repoPath": "gcse/edexcel/geography-b"
     },
     {
+      "courseSlug": "edexcel-german-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE German (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/german-foundation"
+    },
+    {
       "courseSlug": "edexcel-history",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE History",
