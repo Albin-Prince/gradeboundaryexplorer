@@ -176,6 +176,13 @@
       "repoPath": "gcse/edexcel/religious-studies-a"
     },
     {
+      "courseSlug": "edexcel-religious-studies-b",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Religious Studies B",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/religious-studies-b"
+    },
+    {
       "courseSlug": "ocr-b-biology",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Biology B (Twenty First Century)",
