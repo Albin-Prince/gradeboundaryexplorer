@@ -169,6 +169,13 @@
       "repoPath": "gcse/ocr/english-literature"
     },
     {
+      "courseSlug": "ocr-geography-a",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Geography A (Geographical Themes)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/geography-a"
+    },
+    {
       "courseSlug": "ocr-geography-b",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Geography B (Geography for Enquiring Minds)",
