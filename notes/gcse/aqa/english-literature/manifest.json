@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "English Literature",
+  "spec": "8702",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8702",
+      "title": "Paper 1 Overview: Shakespeare and the 19th-Century Novel",
+      "slug": "8702-paper-1-overview",
+      "order": 1,
+      "file": "gcse/aqa/english-literature/8702-paper-1-overview.md",
+      "path": "gcse/aqa/english-literature/8702-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "What Paper 1 tests, question order, marks, closed-book rules and exam timing."
+    },
+    {
+      "specCode": "8702",
+      "title": "Paper 2 Overview: Modern Texts and Poetry",
+      "slug": "8702-paper-2-overview",
+      "order": 2,
+      "file": "gcse/aqa/english-literature/8702-paper-2-overview.md",
+      "path": "gcse/aqa/english-literature/8702-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "What Paper 2 tests, the modern text, poetry anthology and unseen poetry sections, marks and exam timing."
+    },
+    {
+      "specCode": "8702",
+      "title": "Shakespeare: How to Write About Your Play",
+      "slug": "8702-shakespeare",
+      "order": 3,
+      "file": "gcse/aqa/english-literature/8702-shakespeare.md",
+      "path": "gcse/aqa/english-literature/8702-shakespeare.md",
+      "tier": "GCSE",
+      "description": "Text-agnostic guide to Paper 1 Section A with a Macbeth worked example and planning, quotation and mark scheme advice."
+    },
+    {
+      "specCode": "8702",
+      "title": "The 19th-Century Novel: How to Write About Your Novel",
+      "slug": "8702-19th-century-novel",
+      "order": 4,
+      "file": "gcse/aqa/english-literature/8702-19th-century-novel.md",
+      "path": "gcse/aqa/english-literature/8702-19th-century-novel.md",
+      "tier": "GCSE",
+      "description": "Text-agnostic guide to Paper 1 Section B with an A Christmas Carol worked example and advice on character, theme, context and structure."
+    },
+    {
+      "specCode": "8702",
+      "title": "Modern Text: How to Write About Your Text",
+      "slug": "8702-modern-text",
+      "order": 5,
+      "file": "gcse/aqa/english-literature/8702-modern-text.md",
+      "path": "gcse/aqa/english-literature/8702-modern-text.md",
+      "tier": "GCSE",
+      "description": "Text-agnostic guide to Paper 2 Section A with an An Inspector Calls worked example and advice on whole-text essays."
+    },
+    {
+      "specCode": "8702",
+      "title": "Poetry Anthology: How to Write About Your Cluster",
+      "slug": "8702-poetry-anthology",
+      "order": 6,
+      "file": "gcse/aqa/english-literature/8702-poetry-anthology.md",
+      "path": "gcse/aqa/english-literature/8702-poetry-anthology.md",
+      "tier": "GCSE",
+      "description": "How to write the Paper 2 poetry comparison for any cluster, with a Power and Conflict worked example and a comparison grid."
+    },
+    {
+      "specCode": "8702",
+      "title": "Unseen Poetry: How to Analyse and Compare",
+      "slug": "8702-unseen-poetry",
+      "order": 7,
+      "file": "gcse/aqa/english-literature/8702-unseen-poetry.md",
+      "path": "gcse/aqa/english-literature/8702-unseen-poetry.md",
+      "tier": "GCSE",
+      "description": "How to answer Paper 2 Section C on two unseen poems, including the 24-mark analysis and 8-mark comparison with original practice poems."
+    },
+    {
+      "specCode": "8702",
+      "title": "Using Quotations",
+      "slug": "8702-using-quotations",
+      "order": 8,
+      "file": "gcse/aqa/english-literature/8702-using-quotations.md",
+      "path": "gcse/aqa/english-literature/8702-using-quotations.md",
+      "tier": "GCSE",
+      "description": "How to choose, embed and analyse short quotations across Paper 1 and Paper 2, with quotation bank advice and model sentences."
+    },
+    {
+      "specCode": "8702",
+      "title": "Planning Under Time",
+      "slug": "8702-planning-under-time",
+      "order": 9,
+      "file": "gcse/aqa/english-literature/8702-planning-under-time.md",
+      "path": "gcse/aqa/english-literature/8702-planning-under-time.md",
+      "tier": "GCSE",
+      "description": "Timings for both papers, a five-minute essay plan method, section-specific planning tips and an essay planning grid."
+    }
+  ]
+}
