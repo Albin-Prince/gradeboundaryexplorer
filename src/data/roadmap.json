@@ -1,425 +1,787 @@
 {
   "updated": "2026-12-27",
+  "releases": [
+    {
+      "version": "0.1",
+      "title": "Project template and first working explorer",
+      "summary": "The repository was created and the first working Grade Boundary Explorer was built.",
+      "date": "2026-06-04"
+    },
+    {
+      "version": "0.2",
+      "title": "Authentication, admin panel and database",
+      "summary": "Accounts, owner tools, Supabase and the first security fixes arrived.",
+      "date": "2026-06-08"
+    },
+    {
+      "version": "0.3",
+      "title": "Homepage, accounts and Google Docs notes",
+      "summary": "Terms flow, homepage redesign, Google Docs sync and live notes setup.",
+      "date": "2026-06-14"
+    },
+    {
+      "version": "0.4",
+      "title": "Platform cleanup, courses dashboard and boundary audit",
+      "summary": "Scaffolding removed, courses and analytics added, then 2026 boundaries verified.",
+      "date": "2026-09-11"
+    },
+    {
+      "version": "0.5",
+      "title": "Security hardening, static pages and rebuild plans",
+      "summary": "Security fixes, product plans, static public pages, subject hubs and board rebuilds.",
+      "date": "2026-11-24"
+    },
+    {
+      "version": "0.6",
+      "title": "June 2026 grade boundaries verified across boards",
+      "summary": "Boundary tables rebuilt from official PDFs for AQA, Edexcel and OCR, with explorer fixes.",
+      "date": "2026-11-26"
+    },
+    {
+      "version": "0.7",
+      "title": "Site redesign, qualification hubs and A-Level papers",
+      "summary": "One light theme, board-first GCSE hubs, A-Level past papers and a tabbed paper viewer.",
+      "date": "2026-11-26"
+    },
+    {
+      "version": "0.8",
+      "title": "GCSE past-paper library and mock trackers",
+      "summary": "Official GCSE past papers from all boards, per-subject mock trackers and library fixes.",
+      "date": "2026-12-07"
+    },
+    {
+      "version": "0.9",
+      "title": "Past-paper library rebuild and coverage audits",
+      "summary": "The library rebuilt with one refresh script, science tiers added and coverage gaps filled.",
+      "date": "2026-12-26"
+    },
+    {
+      "version": "0.10",
+      "title": "Study tools: planner, topic tags and mock tracker",
+      "summary": "Study planner, topic tags, a guest-sync mock tracker and language speaking packs.",
+      "date": "2026-12-26"
+    },
+    {
+      "version": "0.11",
+      "title": "Revision notes platform and GCSE Physics",
+      "summary": "Notes moved out of Supabase into gbe-notes, starting with GCSE Physics.",
+      "date": "2026-12-26"
+    },
+    {
+      "version": "0.12",
+      "title": "GCSE Chemistry notes and static note pages",
+      "summary": "Chemistry notes for four specifications, and notes moved to static pages.",
+      "date": "2026-12-26"
+    },
+    {
+      "version": "0.13",
+      "title": "GCSE Biology notes",
+      "summary": "Biology notes for AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.14",
+      "title": "GCSE Maths notes",
+      "summary": "Foundation and Higher notes for AQA, Edexcel and OCR, with diagram and KaTeX fixes.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.15",
+      "title": "GCSE English notes",
+      "summary": "Language and Literature notes for AQA, Edexcel and OCR, plus shared routing fixes.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.16",
+      "title": "GCSE History notes",
+      "summary": "History notes for AQA, Edexcel, OCR B and OCR A.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.17",
+      "title": "GCSE Geography notes",
+      "summary": "Geography notes for AQA, Edexcel A/B and OCR A/B.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.18",
+      "title": "GCSE Computer Science notes",
+      "summary": "Computer Science notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.19",
+      "title": "GCSE Business notes",
+      "summary": "Business notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.20",
+      "title": "GCSE Religious Studies notes",
+      "summary": "Religious Studies notes for AQA A/B, Edexcel A/B, OCR and OCR Short Course.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.21",
+      "title": "GCSE French, Spanish and German notes",
+      "summary": "Foundation and Higher notes for AQA and Edexcel in French, Spanish and German.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.22",
+      "title": "GCSE Art and Design notes",
+      "summary": "Art and Design notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.23",
+      "title": "GCSE Physical Education notes",
+      "summary": "Physical Education notes for AQA, Edexcel, Edexcel Short Course and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.24",
+      "title": "GCSE Design and Technology notes",
+      "summary": "Design and Technology notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.25",
+      "title": "GCSE Food Preparation and Nutrition notes",
+      "summary": "Food Preparation and Nutrition notes for AQA and OCR.",
+      "date": "2026-12-27"
+    }
+  ],
   "entries": [
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Food Preparation and Nutrition notes: OCR (J309)",
-      "description": "Added 10 original OCR GCSE Food Preparation and Nutrition notes (J309): Course Overview and Assessment; Food, Nutrition and Health; Food Science; Food Safety; Food Choice; Food Provenance and Sustainability; Food Preparation Skills and Cooking Methods; Non-Exam Assessment: Food Investigation and Food Preparation; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Food Preparation and Nutrition course at /courses/ocr-food-preparation-and-nutrition/ with its Study Notes section."
+      "description": "Added 10 original OCR GCSE Food Preparation and Nutrition notes (J309): Course Overview and Assessment; Food, Nutrition and Health; Food Science; Food Safety; Food Choice; Food Provenance and Sustainability; Food Preparation Skills and Cooking Methods; Non-Exam Assessment: Food Investigation and Food Preparation; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Food Preparation and Nutrition course at /courses/ocr-food-preparation-and-nutrition/ with its Study Notes section.",
+      "version": "0.25",
+      "subNumber": 2,
+      "partTitle": "OCR (J309)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Food Preparation and Nutrition notes: AQA (8585)",
-      "description": "Added 10 original AQA GCSE Food Preparation and Nutrition notes (8585): Course Overview and Assessment; Food, Nutrition and Health; Food Science; Food Safety; Food Choice; Food Provenance and Sustainability; Food Preparation Skills and Cooking Methods; Non-Exam Assessment: Food Investigation and Food Preparation; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Food Preparation and Nutrition course at /courses/aqa-food-preparation-and-nutrition/ with its Study Notes section."
+      "description": "Added 10 original AQA GCSE Food Preparation and Nutrition notes (8585): Course Overview and Assessment; Food, Nutrition and Health; Food Science; Food Safety; Food Choice; Food Provenance and Sustainability; Food Preparation Skills and Cooking Methods; Non-Exam Assessment: Food Investigation and Food Preparation; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Food Preparation and Nutrition course at /courses/aqa-food-preparation-and-nutrition/ with its Study Notes section.",
+      "version": "0.25",
+      "subNumber": 1,
+      "partTitle": "AQA (8585)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Design and Technology notes: OCR (J310)",
-      "description": "Added 9 original OCR GCSE Design and Technology notes (J310): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Design and Technology course at /courses/ocr-design-and-technology/ with its Study Notes section."
+      "description": "Added 9 original OCR GCSE Design and Technology notes (J310): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Design and Technology course at /courses/ocr-design-and-technology/ with its Study Notes section.",
+      "version": "0.24",
+      "subNumber": 3,
+      "partTitle": "OCR (J310)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Design and Technology notes: Edexcel (1DT0)",
-      "description": "Added 9 original Edexcel GCSE Design and Technology notes (1DT0): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Design and Technology course at /courses/edexcel-design-and-technology/ with its Study Notes section."
+      "description": "Added 9 original Edexcel GCSE Design and Technology notes (1DT0): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Design and Technology course at /courses/edexcel-design-and-technology/ with its Study Notes section.",
+      "version": "0.24",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1DT0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Design and Technology notes: AQA (8552)",
-      "description": "Added 9 original AQA GCSE Design and Technology notes (8552): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Design and Technology course at /courses/aqa-design-and-technology/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE Design and Technology notes (8552): Course Overview and Assessment; Core Technical Principles; Specialist Technical Principles and Materials; Designing and Making Principles; Designers, Design Movements and Wider Issues; Non-Exam Assessment: Design and Make Project; Maths and Science in Design and Technology; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Design and Technology course at /courses/aqa-design-and-technology/ with its Study Notes section.",
+      "version": "0.24",
+      "subNumber": 1,
+      "partTitle": "AQA (8552)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Physical Education notes: OCR (J587)",
-      "description": "Added 12 original OCR GCSE Physical Education notes (J587): Course Overview and Assessment; Component 01 Overview: Physical Factors; Applied Anatomy and Physiology; Physical Training; Component 02 Overview: Socio-cultural Issues and Sports Psychology; Socio-cultural Influences; Sports Psychology; Health, Fitness and Well-being; Practical Performances; Analysing and Evaluating Performance; Use of Data and Exam Skills; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Physical Education course at /courses/ocr-physical-education/ with its Study Notes section."
+      "description": "Added 12 original OCR GCSE Physical Education notes (J587): Course Overview and Assessment; Component 01 Overview: Physical Factors; Applied Anatomy and Physiology; Physical Training; Component 02 Overview: Socio-cultural Issues and Sports Psychology; Socio-cultural Influences; Sports Psychology; Health, Fitness and Well-being; Practical Performances; Analysing and Evaluating Performance; Use of Data and Exam Skills; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Physical Education course at /courses/ocr-physical-education/ with its Study Notes section.",
+      "version": "0.23",
+      "subNumber": 4,
+      "partTitle": "OCR (J587)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Physical Education notes: Edexcel Short Course (3PE0)",
-      "description": "Added 6 original Edexcel GCSE Physical Education (Short Course) notes (3PE0): Course Overview and Assessment; Component 1: Theory; Applied Anatomy and Physiology; Movement Analysis and Health; Component 2: Practical Performance; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Physical Education (Short Course) course at /courses/edexcel-physical-education-short-course/ with its Study Notes section."
+      "description": "Added 6 original Edexcel GCSE Physical Education (Short Course) notes (3PE0): Course Overview and Assessment; Component 1: Theory; Applied Anatomy and Physiology; Movement Analysis and Health; Component 2: Practical Performance; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Physical Education (Short Course) course at /courses/edexcel-physical-education-short-course/ with its Study Notes section.",
+      "version": "0.23",
+      "subNumber": 3,
+      "partTitle": "Edexcel Short Course (3PE0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Physical Education notes: Edexcel (1PE0)",
-      "description": "Added 12 original Edexcel GCSE Physical Education notes (1PE0): Course Overview and Assessment; Paper 1 Overview; Applied Anatomy and Physiology; Movement Analysis; Physical Training; Paper 2 Overview; Sports Psychology; Socio-cultural Influences; Health, Fitness and Well-being; Use of Data and Exam Skills; Practical Performance and Analysis; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Physical Education course at /courses/edexcel-physical-education/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Physical Education notes (1PE0): Course Overview and Assessment; Paper 1 Overview; Applied Anatomy and Physiology; Movement Analysis; Physical Training; Paper 2 Overview; Sports Psychology; Socio-cultural Influences; Health, Fitness and Well-being; Use of Data and Exam Skills; Practical Performance and Analysis; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Physical Education course at /courses/edexcel-physical-education/ with its Study Notes section.",
+      "version": "0.23",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1PE0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Physical Education notes: AQA (8582)",
-      "description": "Added 12 original AQA GCSE Physical Education notes (8582): Course Overview and Assessment; Paper 1 Overview; Applied Anatomy and Physiology; Movement Analysis; Physical Training; Paper 2 Overview; Sports Psychology; Socio-cultural Influences; Health, Fitness and Well-being; Use of Data and Exam Skills; Practical Performance and Analysis; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Physical Education course at /courses/aqa-physical-education/ with its Study Notes section."
+      "description": "Added 12 original AQA GCSE Physical Education notes (8582): Course Overview and Assessment; Paper 1 Overview; Applied Anatomy and Physiology; Movement Analysis; Physical Training; Paper 2 Overview; Sports Psychology; Socio-cultural Influences; Health, Fitness and Well-being; Use of Data and Exam Skills; Practical Performance and Analysis; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Physical Education course at /courses/aqa-physical-education/ with its Study Notes section.",
+      "version": "0.23",
+      "subNumber": 1,
+      "partTitle": "AQA (8582)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Art and Design notes: OCR (J170–J176)",
-      "description": "Added 11 original OCR GCSE Art and Design notes covering the J170–J176 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the OCR GCSE Art and Design course at /courses/ocr-art-and-design/ with its Study Notes section."
+      "description": "Added 11 original OCR GCSE Art and Design notes covering the J170–J176 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the OCR GCSE Art and Design course at /courses/ocr-art-and-design/ with its Study Notes section.",
+      "version": "0.22",
+      "subNumber": 3,
+      "partTitle": "OCR (J170–J176)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Art and Design notes: Edexcel (1AD0, 1FA0, 1GC0, 1TE0, 1TD0, 1PY0)",
-      "description": "Added 11 original Edexcel GCSE Art and Design notes covering the 1AD0–1PY0 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the Edexcel GCSE Art and Design course at /courses/edexcel-art-and-design/ with its Study Notes section."
+      "description": "Added 11 original Edexcel GCSE Art and Design notes covering the 1AD0–1PY0 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the Edexcel GCSE Art and Design course at /courses/edexcel-art-and-design/ with its Study Notes section.",
+      "version": "0.22",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1AD0, 1FA0, 1GC0, 1TE0, 1TD0, 1PY0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Art and Design notes: AQA (8201–8206)",
-      "description": "Added 11 original AQA GCSE Art and Design notes covering the 8201–8206 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the AQA GCSE Art and Design course at /courses/aqa-art-and-design/ with its Study Notes section."
+      "description": "Added 11 original AQA GCSE Art and Design notes covering the 8201–8206 specification: course overview and endorsement choices, Component 1 Portfolio, Component 2 Externally Set Assignment, assessment objectives and mark scheme, recording observations and drawing, artist and designer research, experimenting and refining, developing personal ideas, presenting a personal response, endorsement focus for all titles, and planning, annotation and timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example or model answer, and two original paper-map and planning-grid diagrams. Added the AQA GCSE Art and Design course at /courses/aqa-art-and-design/ with its Study Notes section.",
+      "version": "0.22",
+      "subNumber": 1,
+      "partTitle": "AQA (8201–8206)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE German notes: Edexcel Higher (1GN1H)",
-      "description": "Added 12 original Edexcel GCSE German (1GN1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE German (Higher) course at /courses/edexcel-german-higher/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE German (1GN1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE German (Higher) course at /courses/edexcel-german-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 6,
+      "partTitle": "Edexcel German Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE German notes: Edexcel Foundation (1GN1F)",
-      "description": "Added 12 original Edexcel GCSE German (1GN1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE German (Foundation) course at /courses/edexcel-german-foundation/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE German (1GN1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE German (Foundation) course at /courses/edexcel-german-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 6,
+      "partTitle": "Edexcel German Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE German notes: AQA Higher (8662H)",
-      "description": "Added 9 original AQA GCSE German (8662H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE German (Higher) course at /courses/aqa-german-higher/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE German (8662H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE German (Higher) course at /courses/aqa-german-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 5,
+      "partTitle": "AQA German Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE German notes: AQA Foundation (8662F)",
-      "description": "Added 9 original AQA GCSE German (8662F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE German (Foundation) course at /courses/aqa-german-foundation/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE German (8662F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE German (Foundation) course at /courses/aqa-german-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 5,
+      "partTitle": "AQA German Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Spanish notes: Edexcel Higher (1SP1H)",
-      "description": "Added 12 original Edexcel GCSE Spanish (1SP1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE Spanish (Higher) course at /courses/edexcel-spanish-higher/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Spanish (1SP1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE Spanish (Higher) course at /courses/edexcel-spanish-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 4,
+      "partTitle": "Edexcel Spanish Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Spanish notes: Edexcel Foundation (1SP1F)",
-      "description": "Added 12 original Edexcel GCSE Spanish (1SP1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE Spanish (Foundation) course at /courses/edexcel-spanish-foundation/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Spanish (1SP1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE Spanish (Foundation) course at /courses/edexcel-spanish-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 4,
+      "partTitle": "Edexcel Spanish Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Spanish notes: AQA Higher (8692H)",
-      "description": "Added 9 original AQA GCSE Spanish (8692H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE Spanish (Higher) course at /courses/aqa-spanish-higher/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE Spanish (8692H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE Spanish (Higher) course at /courses/aqa-spanish-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 3,
+      "partTitle": "AQA Spanish Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Spanish notes: AQA Foundation (8692F)",
-      "description": "Added 9 original AQA GCSE Spanish (8692F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE Spanish (Foundation) course at /courses/aqa-spanish-foundation/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE Spanish (8692F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE Spanish (Foundation) course at /courses/aqa-spanish-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 3,
+      "partTitle": "AQA Spanish Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE French notes: Edexcel Higher (1FR1H)",
-      "description": "Added 12 original Edexcel GCSE French (1FR1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE French (Higher) course at /courses/edexcel-french-higher/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE French (1FR1H) notes for the Higher tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE French (Higher) course at /courses/edexcel-french-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 2,
+      "partTitle": "Edexcel French Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE French notes: Edexcel Foundation (1FR1F)",
-      "description": "Added 12 original Edexcel GCSE French (1FR1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE French (Foundation) course at /courses/edexcel-french-foundation/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE French (1FR1F) notes for the Foundation tier in specification order: course overview, the six Edexcel thematic contexts (My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the Edexcel GCSE French (Foundation) course at /courses/edexcel-french-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 2,
+      "partTitle": "Edexcel French Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE French notes: AQA Higher (8652H)",
-      "description": "Added 9 original AQA GCSE French (8652H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE French (Higher) course at /courses/aqa-french-higher/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE French (8652H) notes for the Higher tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE French (Higher) course at /courses/aqa-french-higher/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 1,
+      "partTitle": "AQA French Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE French notes: AQA Foundation (8652F)",
-      "description": "Added 9 original AQA GCSE French (8652F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE French (Foundation) course at /courses/aqa-french-foundation/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE French (8652F) notes for the Foundation tier in specification order: course overview, the three AQA themes (People and lifestyle; Popular culture; Communication and the world around us), with four skills, vocabulary and grammar in each theme note, and one exam-technique note per paper, and a grammar and vocabulary guide. Each theme note covers listening, speaking, reading and writing practice, original vocabulary in the student's own words without copying board lists, and the tier's grammar points; notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original four-skills and paper-map diagrams. Added the AQA GCSE French (Foundation) course at /courses/aqa-french-foundation/ with its Study Notes section.",
+      "version": "0.21",
+      "subNumber": 1,
+      "partTitle": "AQA French Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: OCR Short Course (J125)",
-      "description": "Added 6 original OCR GCSE Religious Studies Short Course J125 notes in specification order: Paper overview, Christianity, Islam, Judaism, relationships and dialogue for Sections B and C, and exam planning and timing. Set-option notes name the three religion options and work for any option, with exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. OCR's official short-course code is J125. Added the OCR GCSE Religious Studies (Short Course) course at /courses/ocr-religious-studies-short-course/ with its Study Notes section."
+      "description": "Added 6 original OCR GCSE Religious Studies Short Course J125 notes in specification order: Paper overview, Christianity, Islam, Judaism, relationships and dialogue for Sections B and C, and exam planning and timing. Set-option notes name the three religion options and work for any option, with exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. OCR's official short-course code is J125. Added the OCR GCSE Religious Studies (Short Course) course at /courses/ocr-religious-studies-short-course/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 6,
+      "partTitle": "OCR Short Course (J125)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: OCR (J625)",
-      "description": "Added 9 original OCR GCSE Religious Studies J625 notes in specification order: Paper 1 and Paper 2 overviews, Christianity, Islam, Judaism, Buddhism, Hinduism, the four philosophy and ethics themes, and exam planning and timing. Notes cover all five religion options and the four modern-world themes, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the OCR GCSE Religious Studies course at /courses/ocr-religious-studies/ with its Study Notes section."
+      "description": "Added 9 original OCR GCSE Religious Studies J625 notes in specification order: Paper 1 and Paper 2 overviews, Christianity, Islam, Judaism, Buddhism, Hinduism, the four philosophy and ethics themes, and exam planning and timing. Notes cover all five religion options and the four modern-world themes, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the OCR GCSE Religious Studies course at /courses/ocr-religious-studies/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 5,
+      "partTitle": "OCR (J625)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: Edexcel B (1RB0)",
-      "description": "Added 8 original Edexcel GCSE Religious Studies B 1RB0 notes in specification order: Paper 1 to Paper 3 overviews, religion and ethics, religion peace and conflict, religion philosophy and social justice, religions and sources of wisdom and authority, and exam planning and timing. Set-option notes name all current area and religion options and work for any option, with exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the Edexcel GCSE Religious Studies B course at /courses/edexcel-religious-studies-b/ with its Study Notes section."
+      "description": "Added 8 original Edexcel GCSE Religious Studies B 1RB0 notes in specification order: Paper 1 to Paper 3 overviews, religion and ethics, religion peace and conflict, religion philosophy and social justice, religions and sources of wisdom and authority, and exam planning and timing. Set-option notes name all current area and religion options and work for any option, with exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the Edexcel GCSE Religious Studies B course at /courses/edexcel-religious-studies-b/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 4,
+      "partTitle": "Edexcel B (1RB0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: Edexcel A (1RA0)",
-      "description": "Added 10 original Edexcel GCSE Religious Studies A 1RA0 notes in specification order: Paper 1 to Paper 4 overviews, study-of-religion skills for any religion, Christianity, Islam, philosophy and ethics, textual studies for Mark's Gospel and The Qur'an, and exam planning and timing. Set-option notes name all current religion, route and text options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the Edexcel GCSE Religious Studies A course at /courses/edexcel-religious-studies-a/ with its Study Notes section."
+      "description": "Added 10 original Edexcel GCSE Religious Studies A 1RA0 notes in specification order: Paper 1 to Paper 4 overviews, study-of-religion skills for any religion, Christianity, Islam, philosophy and ethics, textual studies for Mark's Gospel and The Qur'an, and exam planning and timing. Set-option notes name all current religion, route and text options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the Edexcel GCSE Religious Studies A course at /courses/edexcel-religious-studies-a/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 3,
+      "partTitle": "Edexcel A (1RA0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: AQA B (8063)",
-      "description": "Added 11 original AQA GCSE Religious Studies B 8063 notes in specification order: Paper 1 and Paper 2 overviews, Catholic Christianity beliefs and practices, Islam, Judaism, Themes A to C, St Mark's Gospel textual themes D and E, and exam planning and timing. Set-option notes name current options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the AQA GCSE Religious Studies B course at /courses/aqa-religious-studies-b/ with its Study Notes section."
+      "description": "Added 11 original AQA GCSE Religious Studies B 8063 notes in specification order: Paper 1 and Paper 2 overviews, Catholic Christianity beliefs and practices, Islam, Judaism, Themes A to C, St Mark's Gospel textual themes D and E, and exam planning and timing. Set-option notes name current options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the AQA GCSE Religious Studies B course at /courses/aqa-religious-studies-b/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 2,
+      "partTitle": "AQA B (8063)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Religious Studies notes: AQA A (8062)",
-      "description": "Added 14 original AQA GCSE Religious Studies A 8062 notes in specification order: Paper 1 and Paper 2 overviews, study-of-religions skills for any religion, Christianity, Islam, Judaism, Themes A to F, St Mark's Gospel textual themes G and H, and exam planning and timing. Set-option notes name all current religion and theme options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the AQA GCSE Religious Studies A course at /courses/aqa-religious-studies-a/ with its Study Notes section."
+      "description": "Added 14 original AQA GCSE Religious Studies A 8062 notes in specification order: Paper 1 and Paper 2 overviews, study-of-religions skills for any religion, Christianity, Islam, Judaism, Themes A to F, St Mark's Gospel textual themes G and H, and exam planning and timing. Set-option notes name all current religion and theme options and work for any option, with sources of wisdom and authority, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original answer-plan and paper-map diagrams. Added the AQA GCSE Religious Studies A course at /courses/aqa-religious-studies-a/ with its Study Notes section.",
+      "version": "0.20",
+      "subNumber": 1,
+      "partTitle": "AQA A (8062)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Business notes: OCR (J204)",
-      "description": "Added 10 original OCR GCSE Business J204 notes in specification order: Paper 1 and Paper 2 overviews, business activity, marketing, people, operations, finance, influences on business, interdependence and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the OCR GCSE Business course at /courses/ocr-business/ with its Study Notes section."
+      "description": "Added 10 original OCR GCSE Business J204 notes in specification order: Paper 1 and Paper 2 overviews, business activity, marketing, people, operations, finance, influences on business, interdependence and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the OCR GCSE Business course at /courses/ocr-business/ with its Study Notes section.",
+      "version": "0.19",
+      "subNumber": 3,
+      "partTitle": "OCR (J204)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Business notes: Edexcel (1BS0)",
-      "description": "Added 14 original Edexcel GCSE Business 1BS0 notes in specification order: Paper 1 and Paper 2 overviews, all ten Theme 1 and Theme 2 topics, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, case-study guidance, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the Edexcel GCSE Business course at /courses/edexcel-business/ with its Study Notes section."
+      "description": "Added 14 original Edexcel GCSE Business 1BS0 notes in specification order: Paper 1 and Paper 2 overviews, all ten Theme 1 and Theme 2 topics, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, case-study guidance, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the Edexcel GCSE Business course at /courses/edexcel-business/ with its Study Notes section.",
+      "version": "0.19",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1BS0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Business notes: AQA (8132)",
-      "description": "Added 10 original AQA GCSE Business 8132 notes in specification order: Paper 1 and Paper 2 overviews, business in the real world, influences on business, operations, human resources, marketing, finance, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the AQA GCSE Business course at /courses/aqa-business/ with its Study Notes section."
+      "description": "Added 10 original AQA GCSE Business 8132 notes in specification order: Paper 1 and Paper 2 overviews, business in the real world, influences on business, operations, human resources, marketing, finance, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the AQA GCSE Business course at /courses/aqa-business/ with its Study Notes section.",
+      "version": "0.19",
+      "subNumber": 1,
+      "partTitle": "AQA (8132)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Computer Science notes: OCR (J277)",
-      "description": "Added 12 original OCR GCSE Computer Science J277 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming and robust programs, data representation, computer systems and Boolean logic, networks, cyber security, databases and SQL, legal ethical cultural and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, OCR Exam Reference Language comparisons, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the OCR GCSE Computer Science course at /courses/ocr-computer-science/ with its Study Notes section."
+      "description": "Added 12 original OCR GCSE Computer Science J277 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming and robust programs, data representation, computer systems and Boolean logic, networks, cyber security, databases and SQL, legal ethical cultural and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, OCR Exam Reference Language comparisons, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the OCR GCSE Computer Science course at /courses/ocr-computer-science/ with its Study Notes section.",
+      "version": "0.18",
+      "subNumber": 3,
+      "partTitle": "OCR (J277)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Computer Science notes: Edexcel (1CP2)",
-      "description": "Added 12 original Edexcel GCSE Computer Science 1CP2 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, Python programming, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL (enrichment only: not assessed in 1CP2), legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the Edexcel GCSE Computer Science course at /courses/edexcel-computer-science/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Computer Science 1CP2 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, Python programming, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL (enrichment only: not assessed in 1CP2), legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the Edexcel GCSE Computer Science course at /courses/edexcel-computer-science/ with its Study Notes section.",
+      "version": "0.18",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1CP2)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Computer Science notes: AQA (8525)",
-      "description": "Added 12 original AQA GCSE Computer Science 8525 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming fundamentals, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL, legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, the 2027 specification content changes, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the AQA GCSE Computer Science course at /courses/aqa-computer-science/ with its Study Notes section."
+      "description": "Added 12 original AQA GCSE Computer Science 8525 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming fundamentals, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL, legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, the 2027 specification content changes, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the AQA GCSE Computer Science course at /courses/aqa-computer-science/ with its Study Notes section.",
+      "version": "0.18",
+      "subNumber": 1,
+      "partTitle": "AQA (8525)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Geography notes: OCR A (J383)",
-      "description": "Added 12 original OCR GCSE Geography A (Geographical Themes) J383 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, landscapes of the UK, people of the UK, UK environmental challenges, ecosystems of the planet, people of the planet, environmental threats to our planet, fieldwork and geographical skills, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and case-study grids. OCR's official code for Geography A is J383. Added the OCR GCSE Geography A course at /courses/ocr-geography-a/ with its Study Notes section."
+      "description": "Added 12 original OCR GCSE Geography A (Geographical Themes) J383 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, landscapes of the UK, people of the UK, UK environmental challenges, ecosystems of the planet, people of the planet, environmental threats to our planet, fieldwork and geographical skills, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and case-study grids. OCR's official code for Geography A is J383. Added the OCR GCSE Geography A course at /courses/ocr-geography-a/ with its Study Notes section.",
+      "version": "0.17",
+      "subNumber": 5,
+      "partTitle": "OCR A (J383)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Geography notes: OCR B (J384)",
-      "description": "Added 15 original OCR GCSE Geography B (Geography for Enquiring Minds) J384 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, global hazards, changing climate, distinctive landscapes, sustaining ecosystems, urban futures, dynamic development, UK in the 21st century, resource reliance, fieldwork and geographical skills, decision-making exercise, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original decision-making and fieldwork-cycle grids. OCR's official code for Geography B is J384. Added the OCR GCSE Geography B course at /courses/ocr-geography-b/ with its Study Notes section."
+      "description": "Added 15 original OCR GCSE Geography B (Geography for Enquiring Minds) J384 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, global hazards, changing climate, distinctive landscapes, sustaining ecosystems, urban futures, dynamic development, UK in the 21st century, resource reliance, fieldwork and geographical skills, decision-making exercise, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original decision-making and fieldwork-cycle grids. OCR's official code for Geography B is J384. Added the OCR GCSE Geography B course at /courses/ocr-geography-b/ with its Study Notes section.",
+      "version": "0.17",
+      "subNumber": 4,
+      "partTitle": "OCR B (J384)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Geography notes: Edexcel B (1GB0)",
-      "description": "Added 15 original Edexcel GCSE Geography B 1GB0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, hazardous earth, development dynamics, challenges of an urbanising world, the UK's evolving physical and human landscapes, geographical investigations fieldwork, people and the biosphere, forests under threat, consuming energy resources, making geographical decisions, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original decision-making and fieldwork-cycle grids. Added the Edexcel GCSE Geography B course at /courses/edexcel-geography-b/ with its Study Notes section."
+      "description": "Added 15 original Edexcel GCSE Geography B 1GB0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, hazardous earth, development dynamics, challenges of an urbanising world, the UK's evolving physical and human landscapes, geographical investigations fieldwork, people and the biosphere, forests under threat, consuming energy resources, making geographical decisions, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original decision-making and fieldwork-cycle grids. Added the Edexcel GCSE Geography B course at /courses/edexcel-geography-b/ with its Study Notes section.",
+      "version": "0.17",
+      "subNumber": 3,
+      "partTitle": "Edexcel B (1GB0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Geography notes: Edexcel A (1GA0)",
-      "description": "Added 12 original Edexcel GCSE Geography A 1GA0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, changing landscapes of the UK, weather hazards and climate change, ecosystems biodiversity and management, changing cities, global development, resource management, fieldwork and UK challenges, named case studies, and exam planning and timing. Unit notes use named UK and global case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original paper-map and fieldwork-cycle diagrams. Added the Edexcel GCSE Geography A course at /courses/edexcel-geography-a/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Geography A 1GA0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, changing landscapes of the UK, weather hazards and climate change, ecosystems biodiversity and management, changing cities, global development, resource management, fieldwork and UK challenges, named case studies, and exam planning and timing. Unit notes use named UK and global case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original paper-map and fieldwork-cycle diagrams. Added the Edexcel GCSE Geography A course at /courses/edexcel-geography-a/ with its Study Notes section.",
+      "version": "0.17",
+      "subNumber": 2,
+      "partTitle": "Edexcel A (1GA0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Geography notes: AQA (8035)",
-      "description": "Added 13 original AQA GCSE Geography 8035 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, natural hazards, the living world, physical landscapes in the UK, urban issues and challenges, the changing economic world, resource management, fieldwork and geographical skills, issue evaluation, named case studies, and exam planning and timing. Every unit note has named case studies with a how-to-use box, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and issue-evaluation grids. Added the AQA GCSE Geography course at /courses/aqa-geography/ with its Study Notes section."
+      "description": "Added 13 original AQA GCSE Geography 8035 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, natural hazards, the living world, physical landscapes in the UK, urban issues and challenges, the changing economic world, resource management, fieldwork and geographical skills, issue evaluation, named case studies, and exam planning and timing. Every unit note has named case studies with a how-to-use box, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and issue-evaluation grids. Added the AQA GCSE Geography course at /courses/aqa-geography/ with its Study Notes section.",
+      "version": "0.17",
+      "subNumber": 1,
+      "partTitle": "AQA (8035)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE History notes: OCR A (J410)",
-      "description": "Added 10 original OCR GCSE History A (Explaining the Modern World) J410 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, period study, non-British depth study, British thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and linked historic environment sites and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-interpretation and essay-planning grids. Added the OCR GCSE History A course at /courses/ocr-history-a/ with its Study Notes section."
+      "description": "Added 10 original OCR GCSE History A (Explaining the Modern World) J410 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, period study, non-British depth study, British thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and linked historic environment sites and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-interpretation and essay-planning grids. Added the OCR GCSE History A course at /courses/ocr-history-a/ with its Study Notes section.",
+      "version": "0.16",
+      "subNumber": 4,
+      "partTitle": "OCR A (J410)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE History notes: OCR B (J411)",
-      "description": "Added 11 original OCR GCSE History B (Schools History Project) J411 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, thematic study, British depth study, History Around Us site-study skills, world period study, world depth study, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option and site notes name the current options and work for any option or OCR-approved site, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original paper-map and source-method diagrams. Added the OCR GCSE History B course at /courses/ocr-history-b/ with its Study Notes section."
+      "description": "Added 11 original OCR GCSE History B (Schools History Project) J411 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, thematic study, British depth study, History Around Us site-study skills, world period study, world depth study, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option and site notes name the current options and work for any option or OCR-approved site, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original paper-map and source-method diagrams. Added the OCR GCSE History B course at /courses/ocr-history-b/ with its Study Notes section.",
+      "version": "0.16",
+      "subNumber": 3,
+      "partTitle": "OCR B (J411)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE History notes: Edexcel (1HI0)",
-      "description": "Added 10 original Edexcel GCSE History 1HI0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, thematic study and historic environment, period study, British depth study, modern depth study, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original paper-map and source-method diagrams. Added the Edexcel GCSE History course at /courses/edexcel-history/ with its Study Notes section."
+      "description": "Added 10 original Edexcel GCSE History 1HI0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, thematic study and historic environment, period study, British depth study, modern depth study, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original paper-map and source-method diagrams. Added the Edexcel GCSE History course at /courses/edexcel-history/ with its Study Notes section.",
+      "version": "0.16",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1HI0)"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE History notes: AQA (8145)",
-      "description": "Added 9 original AQA GCSE History 8145 notes in specification order: Paper 1 and Paper 2 overviews, period study, wider world depth study, thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-evaluation and essay-planning grids. Added the AQA GCSE History course at /courses/aqa-history/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE History 8145 notes in specification order: Paper 1 and Paper 2 overviews, period study, wider world depth study, thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-evaluation and essay-planning grids. Added the AQA GCSE History course at /courses/aqa-history/ with its Study Notes section.",
+      "version": "0.16",
+      "subNumber": 1,
+      "partTitle": "AQA (8145)"
     },
     {
       "date": "2026-12-27",
       "tag": "fix",
       "title": "English notes scene fix and shared route rules",
-      "description": "Corrected the Macbeth scene reference in the OCR GCSE English Literature Shakespeare note (Duncan praises Macbeth's castle in Act 1 Scene 6, not Act 1 Scene 4). Moved the flat Cloudflare Pages route configuration and wildcard matcher into scripts/route-rules.mjs, shared by the static build and check:build so the 17-rule contract has one source of truth."
+      "description": "Corrected the Macbeth scene reference in the OCR GCSE English Literature Shakespeare note (Duncan praises Macbeth's castle in Act 1 Scene 6, not Act 1 Scene 4). Moved the flat Cloudflare Pages route configuration and wildcard matcher into scripts/route-rules.mjs, shared by the static build and check:build so the 17-rule contract has one source of truth.",
+      "version": "0.15",
+      "subNumber": 4,
+      "partTitle": "Scene fix and shared route rules"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Literature notes: OCR (J352)",
-      "description": "Added 9 original OCR GCSE English Literature J352 notes in specification order: Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the OCR GCSE English Literature course at /courses/ocr-english-literature/ with its Study Notes section, and documented all six GCSE English courses in the notes README."
+      "description": "Added 9 original OCR GCSE English Literature J352 notes in specification order: Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the OCR GCSE English Literature course at /courses/ocr-english-literature/ with its Study Notes section, and documented all six GCSE English courses in the notes README.",
+      "version": "0.15",
+      "subNumber": 3,
+      "partTitle": "OCR English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Language notes: OCR (J351)",
-      "description": "Added 11 original OCR GCSE English Language J351 notes in specification order: Component 01 and Component 02 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the OCR GCSE English Language course at /courses/ocr-english-language/ with its Study Notes section."
+      "description": "Added 11 original OCR GCSE English Language J351 notes in specification order: Component 01 and Component 02 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the OCR GCSE English Language course at /courses/ocr-english-language/ with its Study Notes section.",
+      "version": "0.15",
+      "subNumber": 3,
+      "partTitle": "OCR English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Literature notes: Edexcel (1ET0)",
-      "description": "Added 9 original Edexcel GCSE English Literature 1ET0 notes in specification order: Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the Edexcel GCSE English Literature course at /courses/edexcel-english-literature/ with its Study Notes section."
+      "description": "Added 9 original Edexcel GCSE English Literature 1ET0 notes in specification order: Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the Edexcel GCSE English Literature course at /courses/edexcel-english-literature/ with its Study Notes section.",
+      "version": "0.15",
+      "subNumber": 2,
+      "partTitle": "Edexcel English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Language notes: Edexcel (1EN0)",
-      "description": "Added 11 original Edexcel GCSE English Language 1EN0 notes in specification order: Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the Edexcel GCSE English Language course at /courses/edexcel-english-language/ with its Study Notes section."
+      "description": "Added 11 original Edexcel GCSE English Language 1EN0 notes in specification order: Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the Edexcel GCSE English Language course at /courses/edexcel-english-language/ with its Study Notes section.",
+      "version": "0.15",
+      "subNumber": 2,
+      "partTitle": "Edexcel English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Literature notes: AQA (8702)",
-      "description": "Added 9 original AQA GCSE English Literature 8702 notes in specification order: Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the AQA GCSE English Literature course at /courses/aqa-english-literature/ with its Study Notes section."
+      "description": "Added 9 original AQA GCSE English Literature 8702 notes in specification order: Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the AQA GCSE English Literature course at /courses/aqa-english-literature/ with its Study Notes section.",
+      "version": "0.15",
+      "subNumber": 1,
+      "partTitle": "AQA English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Language notes: AQA (8700)",
-      "description": "Added 11 original AQA GCSE English Language 8700 notes in specification order: Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the AQA GCSE English Language course at /courses/aqa-english-language/ with its Study Notes section."
+      "description": "Added 11 original AQA GCSE English Language 8700 notes in specification order: Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the AQA GCSE English Language course at /courses/aqa-english-language/ with its Study Notes section.",
+      "version": "0.15",
+      "subNumber": 1,
+      "partTitle": "AQA English Language and Literature"
     },
     {
       "date": "2026-12-27",
       "tag": "feature",
       "title": "Flat routing rules for notes and courses",
-      "description": "Replaced the per-course _routes.json include list (51 rules and growing with every new course) with a flat 17-rule configuration: dynamic APIs, one /courses/* wildcard for course and paper pages, and wildcard exclusions for /courses/*/study-notes/* plus the pre-rendered GCSE and A-Level course hubs. Static note lists and note pages stay pre-rendered on the CDN with no worker requests, and the rule count no longer grows when notes or courses are added."
+      "description": "Replaced the per-course _routes.json include list (51 rules and growing with every new course) with a flat 17-rule configuration: dynamic APIs, one /courses/* wildcard for course and paper pages, and wildcard exclusions for /courses/*/study-notes/* plus the pre-rendered GCSE and A-Level course hubs. Static note lists and note pages stay pre-rendered on the CDN with no worker requests, and the rule count no longer grows when notes or courses are added.",
+      "version": "0.14",
+      "subNumber": 4,
+      "partTitle": "Diagram corrections, KaTeX fix and flat note routing"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: KaTeX inequality fix",
-      "description": "Replaced raw less-than and greater-than signs inside KaTeX formulas with lt and gt across 37 GCSE Mathematics notes, fixing parse errors on six live note pages so inequalities render correctly. No wording or mathematics changed."
+      "description": "Replaced raw less-than and greater-than signs inside KaTeX formulas with lt and gt across 37 GCSE Mathematics notes, fixing parse errors on six live note pages so inequalities render correctly. No wording or mathematics changed.",
+      "version": "0.14",
+      "subNumber": 4,
+      "partTitle": "Diagram corrections, KaTeX fix and flat note routing"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: OCR Higher diagram corrections",
-      "description": "Corrected two OCR Higher circle theorem diagrams: angles in the same segment are now marked at C and D with arcs, and the alternate segment diagram marks both the tangent-chord angle at P and angle PBA at B with matching x labels. Also tidied decimal-place wording in the Edexcel Foundation Number note and formula spacing in OCR Higher notes."
+      "description": "Corrected two OCR Higher circle theorem diagrams: angles in the same segment are now marked at C and D with arcs, and the alternate segment diagram marks both the tangent-chord angle at P and angle PBA at B with matching x labels. Also tidied decimal-place wording in the Edexcel Foundation Number note and formula spacing in OCR Higher notes.",
+      "version": "0.14",
+      "subNumber": 4,
+      "partTitle": "Diagram corrections, KaTeX fix and flat note routing"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: OCR Higher (J560)",
-      "description": "Added 17 original OCR GCSE Mathematics J560 Higher tier notes in J560-topic files: Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and OCR specification references, with 33 original diagrams. Added the OCR GCSE Mathematics (Higher) course at /courses/ocr-maths-higher/ with its Study Notes section, and documented all six GCSE Mathematics courses in the notes README."
+      "description": "Added 17 original OCR GCSE Mathematics J560 Higher tier notes in J560-topic files: Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and OCR specification references, with 33 original diagrams. Added the OCR GCSE Mathematics (Higher) course at /courses/ocr-maths-higher/ with its Study Notes section, and documented all six GCSE Mathematics courses in the notes README.",
+      "version": "0.14",
+      "subNumber": 3,
+      "partTitle": "OCR Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: OCR Foundation (J560)",
-      "description": "Added 13 original OCR GCSE Mathematics J560 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and OCR specification references, with 18 original diagrams. Added the OCR GCSE Mathematics (Foundation) course at /courses/ocr-maths-foundation/ with its Study Notes section."
+      "description": "Added 13 original OCR GCSE Mathematics J560 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and OCR specification references, with 18 original diagrams. Added the OCR GCSE Mathematics (Foundation) course at /courses/ocr-maths-foundation/ with its Study Notes section.",
+      "version": "0.14",
+      "subNumber": 3,
+      "partTitle": "OCR Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: Edexcel Higher (1MA1)",
-      "description": "Added 17 original Edexcel GCSE Mathematics 1MA1 Higher tier notes in 1MA1-topic files, covering Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and Edexcel spec references, with 28 original diagrams. Added the Edexcel GCSE Mathematics (Higher) course at /courses/edexcel-maths-higher/ with its Study Notes section."
+      "description": "Added 17 original Edexcel GCSE Mathematics 1MA1 Higher tier notes in 1MA1-topic files, covering Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and Edexcel spec references, with 28 original diagrams. Added the Edexcel GCSE Mathematics (Higher) course at /courses/edexcel-maths-higher/ with its Study Notes section.",
+      "version": "0.14",
+      "subNumber": 2,
+      "partTitle": "Edexcel Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: Edexcel Foundation (1MA1)",
-      "description": "Added 13 original Edexcel GCSE Mathematics 1MA1 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and Edexcel spec references, with 36 original diagrams. Added the Edexcel GCSE Mathematics (Foundation) course at /courses/edexcel-maths-foundation/ with its Study Notes section."
+      "description": "Added 13 original Edexcel GCSE Mathematics 1MA1 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and Edexcel spec references, with 36 original diagrams. Added the Edexcel GCSE Mathematics (Foundation) course at /courses/edexcel-maths-foundation/ with its Study Notes section.",
+      "version": "0.14",
+      "subNumber": 2,
+      "partTitle": "Edexcel Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: AQA Higher (8300)",
-      "description": "Added 17 original AQA GCSE Mathematics 8300 Higher tier notes in 8300-topic files, covering Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and AQA spec references, with 33 original diagrams. Added the AQA GCSE Mathematics (Higher) course at /courses/aqa-maths-higher/ with its Study Notes section."
+      "description": "Added 17 original AQA GCSE Mathematics 8300 Higher tier notes in 8300-topic files, covering Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and AQA spec references, with 33 original diagrams. Added the AQA GCSE Mathematics (Higher) course at /courses/aqa-maths-higher/ with its Study Notes section.",
+      "version": "0.14",
+      "subNumber": 1,
+      "partTitle": "AQA Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: AQA Foundation (8300)",
-      "description": "Added 13 original AQA GCSE Mathematics 8300 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and AQA spec references, with 17 original diagrams. Added the AQA GCSE Mathematics (Foundation) course at /courses/aqa-maths-foundation/ with its Study Notes section."
+      "description": "Added 13 original AQA GCSE Mathematics 8300 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and AQA spec references, with 17 original diagrams. Added the AQA GCSE Mathematics (Foundation) course at /courses/aqa-maths-foundation/ with its Study Notes section.",
+      "version": "0.14",
+      "subNumber": 1,
+      "partTitle": "AQA Foundation and Higher"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Biology notes: OCR Twenty First Century B Separate and Combined Science",
-      "description": "Added 8 original OCR Twenty First Century B GCSE Biology notes for Separate Biology B (J257) and Combined Science B (J260) under gcse/ocr-b/biology/: chapters B1 You and your genes to B6 Life on Earth, plus B7 Ideas about Science and B8 Practical Skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All J257 PAGs 1-8 have their own section with method, variables, safety and expected result and a J260 mapping, with 10 original diagrams. Added the OCR GCSE Biology B (Twenty First Century) course at /courses/ocr-b-biology/ with its Study Notes section, and documented Biology coverage in the notes README."
+      "description": "Added 8 original OCR Twenty First Century B GCSE Biology notes for Separate Biology B (J257) and Combined Science B (J260) under gcse/ocr-b/biology/: chapters B1 You and your genes to B6 Life on Earth, plus B7 Ideas about Science and B8 Practical Skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All J257 PAGs 1-8 have their own section with method, variables, safety and expected result and a J260 mapping, with 10 original diagrams. Added the OCR GCSE Biology B (Twenty First Century) course at /courses/ocr-b-biology/ with its Study Notes section, and documented Biology coverage in the notes README.",
+      "version": "0.13",
+      "subNumber": 4,
+      "partTitle": "OCR Twenty First Century B Separate and Combined Science"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Biology notes: OCR Gateway A Separate and Combined Science",
-      "description": "Added 7 original OCR Gateway A GCSE Biology notes for Separate Biology (J247) and Combined Science A (J250), covering B1 Cell level systems to B6 Global challenges plus B7 Practical skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 J247 PAGs have their own section with method, variables, safety and expected result, plus the J250 PAG mapping table, with 16 original diagrams. Added the OCR GCSE Biology A (Gateway) course at /courses/ocr-biology/ with its Study Notes section."
+      "description": "Added 7 original OCR Gateway A GCSE Biology notes for Separate Biology (J247) and Combined Science A (J250), covering B1 Cell level systems to B6 Global challenges plus B7 Practical skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 J247 PAGs have their own section with method, variables, safety and expected result, plus the J250 PAG mapping table, with 16 original diagrams. Added the OCR GCSE Biology A (Gateway) course at /courses/ocr-biology/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 3,
+      "partTitle": "OCR Gateway A Separate and Combined Science"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Biology notes: Edexcel Separate and Combined Science",
-      "description": "Added 9 original Edexcel GCSE Biology notes for Separate Biology (1BI0) and Combined Science (1SC0), covering Topics 1 Key concepts in biology to 9 Ecosystems and material cycles. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 Edexcel Biology core practicals have their own section with method, variables, safety and expected result, with 11 original diagrams. Added the Edexcel GCSE Biology course at /courses/edexcel-biology/ with its Study Notes section."
+      "description": "Added 9 original Edexcel GCSE Biology notes for Separate Biology (1BI0) and Combined Science (1SC0), covering Topics 1 Key concepts in biology to 9 Ecosystems and material cycles. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 Edexcel Biology core practicals have their own section with method, variables, safety and expected result, with 11 original diagrams. Added the Edexcel GCSE Biology course at /courses/edexcel-biology/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 2,
+      "partTitle": "Edexcel Separate and Combined Science"
     },
     {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Biology notes: AQA Separate and Combined Trilogy",
-      "description": "Added 7 original AQA GCSE Biology notes for Separate Biology (8461) and Combined Science: Trilogy Biology (8464), covering 4.1 Cell biology to 4.7 Ecology. Each note has short sections, key terms, KaTeX, a worked example, exam tips, common mistakes and tier notes. All 10 AQA Biology required practicals have their own section with method, variables, safety and expected result, with 14 original diagrams. Added the AQA GCSE Biology course at /courses/biology/ with its Study Notes section."
+      "description": "Added 7 original AQA GCSE Biology notes for Separate Biology (8461) and Combined Science: Trilogy Biology (8464), covering 4.1 Cell biology to 4.7 Ecology. Each note has short sections, key terms, KaTeX, a worked example, exam tips, common mistakes and tier notes. All 10 AQA Biology required practicals have their own section with method, variables, safety and expected result, with 14 original diagrams. Added the AQA GCSE Biology course at /courses/biology/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 1,
+      "partTitle": "AQA Separate and Combined Trilogy"
     },
     {
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Static note pages embed their note data and need no worker call",
-      "description": "Static topic-list and note pages now carry their manifest, section details and Markdown in the pre-rendered HTML. The hydrated page uses that data and skips the section server function and /api/notes, and links between built notes load the CDN page, so opening and moving between built notes makes zero worker requests. A note added after the build needs a site rebuild because there is no worker route for its URL."
+      "description": "Static topic-list and note pages now carry their manifest, section details and Markdown in the pre-rendered HTML. The hydrated page uses that data and skips the section server function and /api/notes, and links between built notes load the CDN page, so opening and moving between built notes makes zero worker requests. A note added after the build needs a site rebuild because there is no worker route for its URL.",
+      "version": "0.12",
+      "subNumber": 2,
+      "partTitle": "Static note pages routed and embedded without worker calls"
     },
     {
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Static note pages routed without one rule per note",
-      "description": "Replaced the 74-rule _routes.json with a narrow 31-rule include list, so all static note pages and other pre-rendered pages stay on Cloudflare CDN with no worker request. Static documents now tell the React shell to skip the listPagesPublic and recordVisit calls."
+      "description": "Replaced the 74-rule _routes.json with a narrow 31-rule include list, so all static note pages and other pre-rendered pages stay on Cloudflare CDN with no worker request. Static documents now tell the React shell to skip the listPagesPublic and recordVisit calls.",
+      "version": "0.12",
+      "subNumber": 2,
+      "partTitle": "Static note pages routed and embedded without worker calls"
     },
     {
       "date": "2026-12-26",
       "tag": "notes",
       "title": "GCSE Chemistry notes for AQA, Edexcel, OCR Gateway A and OCR B",
-      "description": "Added 35 original Chemistry notes: 10 AQA (Separate 8462 and Trilogy 8464), 10 Edexcel (1CH0/1SC0 including Topic 0), 7 OCR Gateway A (J248/J250 including Practical Skills) and 8 OCR Twenty First Century B (J258/J260 under gcse/ocr-b/chemistry/). Each note has KaTeX equations, key terms, worked examples, exam tips, common mistakes, tier notes, required practicals with method, safety and expected result, and original diagrams."
+      "description": "Added 35 original Chemistry notes: 10 AQA (Separate 8462 and Trilogy 8464), 10 Edexcel (1CH0/1SC0 including Topic 0), 7 OCR Gateway A (J248/J250 including Practical Skills) and 8 OCR Twenty First Century B (J258/J260 under gcse/ocr-b/chemistry/). Each note has KaTeX equations, key terms, worked examples, exam tips, common mistakes, tier notes, required practicals with method, safety and expected result, and original diagrams.",
+      "version": "0.12",
+      "subNumber": 1,
+      "partTitle": "GCSE Chemistry notes: AQA, Edexcel, OCR Gateway A and OCR B"
     },
     {
       "date": "2026-12-26",
       "tag": "database",
       "title": "Chemistry courses added and linked to the notes repository",
-      "description": "Added AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B Chemistry courses, each with a Study Notes section and courses.notes_repo_path, and synced the checked-in notes course map."
+      "description": "Added AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B Chemistry courses, each with a Study Notes section and courses.notes_repo_path, and synced the checked-in notes course map.",
+      "version": "0.12",
+      "subNumber": 1,
+      "partTitle": "GCSE Chemistry notes: AQA, Edexcel, OCR Gateway A and OCR B"
     },
     {
       "date": "2026-12-26",
       "tag": "notes",
       "title": "Notes and roadmap quality pass",
-      "description": "Added key terms, worked examples, exam tips and common mistakes to the existing AQA Forces and Waves notes, and completed a worked example for the radioactivity note. Added order and path fields to every Physics manifest, fixed a stray formula line, and linked the remaining meaningful commits in this roadmap."
+      "description": "Added key terms, worked examples, exam tips and common mistakes to the existing AQA Forces and Waves notes, and completed a worked example for the radioactivity note. Added order and path fields to every Physics manifest, fixed a stray formula line, and linked the remaining meaningful commits in this roadmap.",
+      "version": "0.11",
+      "subNumber": 4,
+      "partTitle": "Public roadmap page and notes quality pass"
     },
     {
       "date": "2026-12-26",
@@ -428,7 +790,10 @@
       "description": "Added /roadmap/, a static page that lists every change from the first commit, newest first, with filters by type, its own title, description, canonical URL and sitemap entry, and a link in the footer.",
       "commits": [
         "6b83fd8"
-      ]
+      ],
+      "version": "0.11",
+      "subNumber": 4,
+      "partTitle": "Public roadmap page and notes quality pass"
     },
     {
       "date": "2026-12-26",
@@ -437,7 +802,10 @@
       "description": "Filled gbe-notes for Combined Science and Separate Physics: 27 AQA notes, 15 Edexcel notes and 8 OCR Gateway A notes. Existing AQA Forces and Waves notes were extended, not rewritten, with tier notes, key terms, worked examples, exam tips, common mistakes and KaTeX equations; new notes include worked examples, exam tips, common mistakes and original diagrams.",
       "commits": [
         "6b83fd8"
-      ]
+      ],
+      "version": "0.11",
+      "subNumber": 3,
+      "partTitle": "GCSE Physics notes for AQA, Edexcel and OCR"
     },
     {
       "date": "2026-12-26",
@@ -446,25 +814,37 @@
       "description": "Deployed the new notes, Edexcel and OCR Physics course pages, static note pages and roadmap to Cloudflare Pages, then checked the note pages, loading, error and retry, table of contents and 390 px phone layout live.",
       "commits": [
         "6b83fd8"
-      ]
+      ],
+      "version": "0.11",
+      "subNumber": 3,
+      "partTitle": "GCSE Physics notes for AQA, Edexcel and OCR"
     },
     {
       "date": "2026-12-26",
       "tag": "database",
       "title": "Edexcel and OCR Physics courses added",
-      "description": "Added Edexcel Physics and OCR Physics courses with Study Notes sections and their notes repo paths, and synced the course map so static note pages and the sitemap cover all three boards."
+      "description": "Added Edexcel Physics and OCR Physics courses with Study Notes sections and their notes repo paths, and synced the course map so static note pages and the sitemap cover all three boards.",
+      "version": "0.11",
+      "subNumber": 2,
+      "partTitle": "Notes schema and Physics courses added"
     },
     {
       "date": "2026-12-26",
       "tag": "database",
       "title": "courses.notes_repo_path migration and admin field",
-      "description": "Added a per-course notes repo path column in Supabase, filled the AQA Physics path, and added the field to the admin course form. The old notes editor and Google Docs sync code were removed."
+      "description": "Added a per-course notes repo path column in Supabase, filled the AQA Physics path, and added the field to the admin course form. The old notes editor and Google Docs sync code were removed.",
+      "version": "0.11",
+      "subNumber": 2,
+      "partTitle": "Notes schema and Physics courses added"
     },
     {
       "date": "2026-12-26",
       "tag": "database",
       "title": "paper_topics table added with row-level security",
-      "description": "Created public.paper_topics in Supabase with public read access and admin-only writes. The table joins past-paper rows to topic tags so students can see weak topics."
+      "description": "Created public.paper_topics in Supabase with public read access and admin-only writes. The table joins past-paper rows to topic tags so students can see weak topics.",
+      "version": "0.11",
+      "subNumber": 2,
+      "partTitle": "Notes schema and Physics courses added"
     },
     {
       "date": "2026-12-26",
@@ -474,13 +854,19 @@
       "commits": [
         "7ffe106",
         "88e3461"
-      ]
+      ],
+      "version": "0.11",
+      "subNumber": 1,
+      "partTitle": "Notes moved out of Supabase to gbe-notes"
     },
     {
       "date": "2026-12-26",
       "tag": "notes",
       "title": "Old Supabase note rows removed",
-      "description": "After the new note pages worked live, deleted the migrated rows from public.note_nodes (0 rows remain). The exported backup is kept locally and the notes live in Git."
+      "description": "After the new note pages worked live, deleted the migrated rows from public.note_nodes (0 rows remain). The exported backup is kept locally and the notes live in Git.",
+      "version": "0.11",
+      "subNumber": 1,
+      "partTitle": "Notes moved out of Supabase to gbe-notes"
     },
     {
       "date": "2026-12-26",
@@ -493,7 +879,9 @@
         "79c02f9",
         "1e7669f",
         "bde2c5c"
-      ]
+      ],
+      "version": "0.10",
+      "subNumber": 5
     },
     {
       "date": "2026-12-26",
@@ -502,7 +890,9 @@
       "description": "Added direct links to 328 official listening audio files, 128 transcripts and 166 speaking packs for modern language qualifications.",
       "commits": [
         "9e9fdfc"
-      ]
+      ],
+      "version": "0.10",
+      "subNumber": 4
     },
     {
       "date": "2026-12-26",
@@ -511,7 +901,9 @@
       "description": "Students can log mocks, papers and tests per subject, see percentages and a grade chart, and keep tracking as a guest before signing in to sync to their account.",
       "commits": [
         "28c26b9"
-      ]
+      ],
+      "version": "0.10",
+      "subNumber": 3
     },
     {
       "date": "2026-12-26",
@@ -520,7 +912,9 @@
       "description": "Added seeded paper topic tags, an admin topic editor and weak-topic ranking from the paper topics table, so students can see which topics to revise first.",
       "commits": [
         "79c02f9"
-      ]
+      ],
+      "version": "0.10",
+      "subNumber": 2
     },
     {
       "date": "2026-12-26",
@@ -529,7 +923,9 @@
       "description": "Added a week-by-week revision planner built from exam dates, weekly study hours, mock results and weak topics, working without an account and syncing when signed in.",
       "commits": [
         "1e7669f"
-      ]
+      ],
+      "version": "0.10",
+      "subNumber": 1
     },
     {
       "date": "2026-12-26",
@@ -538,7 +934,10 @@
       "description": "Cut worker and Supabase calls for public pages, added edge caching for paper PDFs, a static 404 page and a short first-visit onboarding flow on phones.",
       "commits": [
         "bde2c5c"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 3,
+      "partTitle": "Coverage audits, Combined Science grades and speed fixes"
     },
     {
       "date": "2026-12-26",
@@ -547,7 +946,10 @@
       "description": "Separate GCSE Biology, Chemistry and Physics pages now show only Foundation and Higher. Combined Science keeps its double-award tiers and paired-grade tables.",
       "commits": [
         "05e8eb6"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 3,
+      "partTitle": "Coverage audits, Combined Science grades and speed fixes"
     },
     {
       "date": "2026-12-26",
@@ -557,7 +959,10 @@
       "commits": [
         "73ae8a1",
         "872c5e1"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 3,
+      "partTitle": "Coverage audits, Combined Science grades and speed fixes"
     },
     {
       "date": "2026-12-26",
@@ -566,7 +971,10 @@
       "description": "Audited the grade boundary and past-paper library, filled missing coverage and added the data needed for the coverage report.",
       "commits": [
         "b3da0d0"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 3,
+      "partTitle": "Coverage audits, Combined Science grades and speed fixes"
     },
     {
       "date": "2026-12-26",
@@ -575,13 +983,19 @@
       "description": "Cached paper PDFs at the Cloudflare edge and reduced worker and Supabase requests so the free limits last longer.",
       "commits": [
         "2acc6d9"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 3,
+      "partTitle": "Coverage audits, Combined Science grades and speed fixes"
     },
     {
       "date": "2026-12-25",
       "tag": "feature",
       "title": "Mock tracker walkthrough",
-      "description": "Walked through the mock tracker end to end, checking guest entry, account sync, the chart, grade comparison and weak-topic ranking."
+      "description": "Walked through the mock tracker end to end, checking guest entry, account sync, the chart, grade comparison and weak-topic ranking.",
+      "version": "0.9",
+      "subNumber": 2,
+      "partTitle": "Science tiers and mock tracker walkthrough"
     },
     {
       "date": "2026-12-24",
@@ -590,7 +1004,10 @@
       "description": "Rolled out Foundation, Double Higher and Triple tiers across the revision library, admin, science subject pages, grade boundary explorer, predictor and mock tracker.",
       "commits": [
         "cdf1b6f"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 2,
+      "partTitle": "Science tiers and mock tracker walkthrough"
     },
     {
       "date": "2026-12-23",
@@ -601,19 +1018,28 @@
         "ecb5b83",
         "fd90d0c",
         "753dd0d"
-      ]
+      ],
+      "version": "0.9",
+      "subNumber": 1,
+      "partTitle": "Past-paper library rebuilt and examiner report pairing fixed"
     },
     {
       "date": "2026-12-22",
       "tag": "data",
       "title": "Past-paper library rebuilt with refresh-papers.mjs",
-      "description": "Added one command to fetch, import and validate every GCSE and A-Level paper link, and fixed review defects in the paper link coverage and refresh script. The rebuilt library covers 122 GCSE subjects, 8,800 documents and 109 A-Level pages, with 17,221 links checked."
+      "description": "Added one command to fetch, import and validate every GCSE and A-Level paper link, and fixed review defects in the paper link coverage and refresh script. The rebuilt library covers 122 GCSE subjects, 8,800 documents and 109 A-Level pages, with 17,221 links checked.",
+      "version": "0.9",
+      "subNumber": 1,
+      "partTitle": "Past-paper library rebuilt and examiner report pairing fixed"
     },
     {
       "date": "2026-12-21",
       "tag": "fix",
       "title": "Health check and full data and lint repair",
-      "description": "Ran a full health check of the site and repaired data, lint, typecheck and build issues so every local check passed again."
+      "description": "Ran a full health check of the site and repaired data, lint, typecheck and build issues so every local check passed again.",
+      "version": "0.9",
+      "subNumber": 1,
+      "partTitle": "Past-paper library rebuilt and examiner report pairing fixed"
     },
     {
       "date": "2026-12-07",
@@ -624,7 +1050,10 @@
         "ff1ae71",
         "eff891d",
         "33ef672"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 3,
+      "partTitle": "Mock and test trackers, with reliability fixes"
     },
     {
       "date": "2026-11-28",
@@ -633,13 +1062,19 @@
       "description": "Fixed the sign-in flow, editing saved mock records and the production environment setup.",
       "commits": [
         "13a3ad9"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 3,
+      "partTitle": "Mock and test trackers, with reliability fixes"
     },
     {
       "date": "2026-11-28",
       "tag": "feature",
       "title": "Header rebuilt as one study bar",
-      "description": "Gave policy pages the real site header, rebuilt the top bar around one wordmark and quiet links, and improved the mobile menu, sign-up link and account panel."
+      "description": "Gave policy pages the real site header, rebuilt the top bar around one wordmark and quiet links, and improved the mobile menu, sign-up link and account panel.",
+      "version": "0.8",
+      "subNumber": 4,
+      "partTitle": "PDF page memory, study bar and site cleanup"
     },
     {
       "date": "2026-11-28",
@@ -648,7 +1083,10 @@
       "description": "Streamed PDFs through a safe proxy with byte ranges, added page and scroll memory per document, page controls, zoom and fit-to-width.",
       "commits": [
         "e2f156b"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 4,
+      "partTitle": "PDF page memory, study bar and site cleanup"
     },
     {
       "date": "2026-11-27",
@@ -657,7 +1095,10 @@
       "description": "Added official Pearson Edexcel GCSE past papers, mark schemes and examiner reports for every public subject.",
       "commits": [
         "b762f64"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 2,
+      "partTitle": "Edexcel GCSE past papers and language resources"
     },
     {
       "date": "2026-11-27",
@@ -668,7 +1109,10 @@
         "7961df1",
         "77891a2",
         "10c8a60"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 3,
+      "partTitle": "Mock and test trackers, with reliability fixes"
     },
     {
       "date": "2026-11-27",
@@ -680,7 +1124,10 @@
         "dce12f4",
         "1471b0d",
         "3aafd25"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 3,
+      "partTitle": "Mock and test trackers, with reliability fixes"
     },
     {
       "date": "2026-11-27",
@@ -689,7 +1136,10 @@
       "description": "Added official links for the new French, German and Spanish specifications.",
       "commits": [
         "f99c4f7"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 2,
+      "partTitle": "Edexcel GCSE past papers and language resources"
     },
     {
       "date": "2026-11-27",
@@ -700,7 +1150,10 @@
         "bb4ff78",
         "06695a4",
         "7290af2"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 4,
+      "partTitle": "PDF page memory, study bar and site cleanup"
     },
     {
       "date": "2026-11-27",
@@ -710,7 +1163,10 @@
       "commits": [
         "0be842b",
         "5a2f2ba"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 3,
+      "partTitle": "Mock and test trackers, with reliability fixes"
     },
     {
       "date": "2026-11-26",
@@ -721,7 +1177,10 @@
         "005b4b5",
         "235ffb9",
         "625516b"
-      ]
+      ],
+      "version": "0.8",
+      "subNumber": 1,
+      "partTitle": "AQA and OCR GCSE past papers"
     },
     {
       "date": "2026-11-26",
@@ -731,7 +1190,10 @@
       "commits": [
         "29f3d56",
         "6da9a3b"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 3,
+      "partTitle": "A-Level past papers and paper viewer"
     },
     {
       "date": "2026-11-26",
@@ -741,7 +1203,10 @@
       "commits": [
         "5d1d80f",
         "6ab8843"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 3,
+      "partTitle": "A-Level past papers and paper viewer"
     },
     {
       "date": "2026-11-26",
@@ -751,7 +1216,10 @@
       "commits": [
         "1d0541c",
         "cd7f0cc"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 2,
+      "partTitle": "Site redesign and qualification hubs"
     },
     {
       "date": "2026-11-26",
@@ -764,7 +1232,10 @@
         "356f255",
         "b24198e",
         "f9afa05"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 2,
+      "partTitle": "Site redesign and qualification hubs"
     },
     {
       "date": "2026-11-26",
@@ -776,7 +1247,10 @@
         "26fcae8",
         "ed4d34f",
         "a4d1dbc"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 1,
+      "partTitle": "Board index pages, predictor fixes and access repairs"
     },
     {
       "date": "2026-11-26",
@@ -785,7 +1259,10 @@
       "description": "Stopped the app root nesting a second HTML document, which froze inputs; replaced the heavy recharts chart with plain bars.",
       "commits": [
         "75e02e4"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 1,
+      "partTitle": "Board index pages, predictor fixes and access repairs"
     },
     {
       "date": "2026-11-26",
@@ -794,7 +1271,10 @@
       "description": "Added /gcse and /gcse/<board> static index pages and made data:verify reject malformed CSV rows.",
       "commits": [
         "9c461db"
-      ]
+      ],
+      "version": "0.7",
+      "subNumber": 1,
+      "partTitle": "Board index pages, predictor fixes and access repairs"
     },
     {
       "date": "2026-11-26",
@@ -803,7 +1283,10 @@
       "description": "Changed the predictor so each mark is compared with the total for that exam series, not a single fixed total.",
       "commits": [
         "a18a3cb"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 5,
+      "partTitle": "Connectivity and calculator fixes"
     },
     {
       "date": "2026-11-25",
@@ -812,7 +1295,10 @@
       "description": "Server functions were returning the app HTML; routed /_serverFn/** to the Start handler, added CSRF protection, exposed runtime environment variables and served sitemap and pages.json correctly.",
       "commits": [
         "8de5ee7"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 5,
+      "partTitle": "Connectivity and calculator fixes"
     },
     {
       "date": "2026-11-25",
@@ -825,7 +1311,10 @@
         "f204937",
         "5c9b294",
         "72d2250"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 1,
+      "partTitle": "AQA grade boundaries rebuilt from official PDFs"
     },
     {
       "date": "2026-11-25",
@@ -837,7 +1326,10 @@
         "8b55f0f",
         "bf4f813",
         "e5e9b36"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 2,
+      "partTitle": "Edexcel grade boundaries rebuilt from Pearson PDFs"
     },
     {
       "date": "2026-11-25",
@@ -850,7 +1342,10 @@
         "1fee035",
         "72d2250",
         "3e0cff9"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 3,
+      "partTitle": "OCR grade boundaries and History A routes"
     },
     {
       "date": "2026-11-25",
@@ -861,7 +1356,10 @@
         "88d90cb",
         "6ba7dbb",
         "01adcdb"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 4,
+      "partTitle": "Boundary verification, table refresh and explorer tools"
     },
     {
       "date": "2026-11-25",
@@ -870,7 +1368,10 @@
       "description": "Re-downloaded every source PDF, kept each series' published total, removed rescaled numbers and dropped the unverified Edexcel November 2021 rows.",
       "commits": [
         "4377d42"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 4,
+      "partTitle": "Boundary verification, table refresh and explorer tools"
     },
     {
       "date": "2026-11-25",
@@ -886,7 +1387,10 @@
         "f9c6b04",
         "a8407e6",
         "cfd44ab"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 4,
+      "partTitle": "Boundary verification, table refresh and explorer tools"
     },
     {
       "date": "2026-11-25",
@@ -898,7 +1402,10 @@
         "4e5bc7b",
         "5314e35",
         "f9ac414"
-      ]
+      ],
+      "version": "0.6",
+      "subNumber": 4,
+      "partTitle": "Boundary verification, table refresh and explorer tools"
     },
     {
       "date": "2026-11-24",
@@ -907,7 +1414,10 @@
       "description": "Rebuilt the main GCSE grade-boundary dataset for all three boards from official PDFs.",
       "commits": [
         "a832e60"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 3,
+      "partTitle": "GCSE boundaries rebuilt for AQA, Edexcel and OCR"
     },
     {
       "date": "2026-11-24",
@@ -917,7 +1427,10 @@
       "commits": [
         "fef3299",
         "b85a679"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 2,
+      "partTitle": "Static HTML pages, subject hubs and mark calculator"
     },
     {
       "date": "2026-11-24",
@@ -926,7 +1439,10 @@
       "description": "Generated real HTML for public routes at build time and excluded them from the worker, so page views skip the worker.",
       "commits": [
         "3d4d094"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 2,
+      "partTitle": "Static HTML pages, subject hubs and mark calculator"
     },
     {
       "date": "2026-11-24",
@@ -940,7 +1456,10 @@
         "8f27fe6",
         "3af385c",
         "9b57682"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 1,
+      "partTitle": "Security hardening, PDF storage and delivery plans"
     },
     {
       "date": "2026-11-24",
@@ -949,7 +1468,10 @@
       "description": "Harvested AQA June 2026 language boundaries from the official PDF.",
       "commits": [
         "c9d8d26"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 3,
+      "partTitle": "GCSE boundaries rebuilt for AQA, Edexcel and OCR"
     },
     {
       "date": "2026-11-24",
@@ -958,7 +1480,10 @@
       "description": "Stopped large harvested boundary source PDFs from being committed to the repository.",
       "commits": [
         "cc276d3"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 1,
+      "partTitle": "Security hardening, PDF storage and delivery plans"
     },
     {
       "date": "2026-10-18",
@@ -967,7 +1492,10 @@
       "description": "Hardened the app across security, user experience and build reliability.",
       "commits": [
         "a2ec74e"
-      ]
+      ],
+      "version": "0.5",
+      "subNumber": 1,
+      "partTitle": "Security hardening, PDF storage and delivery plans"
     },
     {
       "date": "2026-09-11",
@@ -978,7 +1506,10 @@
         "445354d",
         "6033ff5",
         "4f4fd9a"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 3,
+      "partTitle": "2026 boundaries, Double Science explorer and source audit"
     },
     {
       "date": "2026-09-11",
@@ -997,7 +1528,10 @@
         "2ce1c72",
         "7f5090b",
         "835a3a9"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 3,
+      "partTitle": "2026 boundaries, Double Science explorer and source audit"
     },
     {
       "date": "2026-09-11",
@@ -1006,7 +1540,10 @@
       "description": "Imported the 2026 grade-boundary dataset for the explorer.",
       "commits": [
         "73001bd"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 3,
+      "partTitle": "2026 boundaries, Double Science explorer and source audit"
     },
     {
       "date": "2026-09-11",
@@ -1018,7 +1555,10 @@
         "07089ba",
         "d6ce840",
         "20c91cb"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 3,
+      "partTitle": "2026 boundaries, Double Science explorer and source audit"
     },
     {
       "date": "2026-09-10",
@@ -1033,7 +1573,10 @@
         "c7d79d0",
         "761d3ff",
         "e72c4fd"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 2,
+      "partTitle": "Courses dashboard, visitor analytics and footer editor"
     },
     {
       "date": "2026-09-10",
@@ -1042,7 +1585,10 @@
       "description": "Rebuilt the courses page around qualification, exam board and subject choices.",
       "commits": [
         "81cf2a4"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 2,
+      "partTitle": "Courses dashboard, visitor analytics and footer editor"
     },
     {
       "date": "2026-09-10",
@@ -1060,7 +1606,10 @@
         "63c2c6b",
         "3fc6e08",
         "125bbaa"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 1,
+      "partTitle": "Platform cleanup, admin polish and performance pass"
     },
     {
       "date": "2026-09-10",
@@ -1094,7 +1643,10 @@
         "ad6bc08",
         "7faa112",
         "23eae76"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 1,
+      "partTitle": "Platform cleanup, admin polish and performance pass"
     },
     {
       "date": "2026-09-10",
@@ -1104,7 +1656,10 @@
       "commits": [
         "b2341f4",
         "aacfecf"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 1,
+      "partTitle": "Platform cleanup, admin polish and performance pass"
     },
     {
       "date": "2026-09-09",
@@ -1114,7 +1669,10 @@
       "commits": [
         "7b9cae7",
         "220082d"
-      ]
+      ],
+      "version": "0.4",
+      "subNumber": 1,
+      "partTitle": "Platform cleanup, admin polish and performance pass"
     },
     {
       "date": "2026-06-14",
@@ -1134,7 +1692,10 @@
         "c1e84fa",
         "593a974",
         "0900495"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 3,
+      "partTitle": "Google Drive notes, admin course editor and Cloudflare setup"
     },
     {
       "date": "2026-06-13",
@@ -1149,7 +1710,10 @@
         "6abcb90",
         "cf82e5a",
         "8e5da8d"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 3,
+      "partTitle": "Google Drive notes, admin course editor and Cloudflare setup"
     },
     {
       "date": "2026-06-13",
@@ -1167,7 +1731,10 @@
         "0f94689",
         "7f77a3f",
         "452016e"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 2,
+      "partTitle": "Admin fixes, Google Docs sync and note dialogs"
     },
     {
       "date": "2026-06-12",
@@ -1181,7 +1748,10 @@
         "1a5af37",
         "8d4ea4e",
         "3943e31"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 2,
+      "partTitle": "Admin fixes, Google Docs sync and note dialogs"
     },
     {
       "date": "2026-06-11",
@@ -1194,7 +1764,10 @@
         "92070d2",
         "baf8d84",
         "3926de7"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 2,
+      "partTitle": "Admin fixes, Google Docs sync and note dialogs"
     },
     {
       "date": "2026-06-11",
@@ -1203,7 +1776,10 @@
       "description": "Fixed the admin panel so individual items could be deleted reliably.",
       "commits": [
         "62028e9"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 2,
+      "partTitle": "Admin fixes, Google Docs sync and note dialogs"
     },
     {
       "date": "2026-06-10",
@@ -1229,7 +1805,10 @@
         "545e422",
         "6a927b3",
         "fff6f04"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 1,
+      "partTitle": "Terms flow, homepage redesign and first deployment"
     },
     {
       "date": "2026-06-09",
@@ -1242,7 +1821,10 @@
         "6c21dbd",
         "e4d0e0e",
         "4c3e78b"
-      ]
+      ],
+      "version": "0.3",
+      "subNumber": 1,
+      "partTitle": "Terms flow, homepage redesign and first deployment"
     },
     {
       "date": "2026-06-08",
@@ -1256,7 +1838,10 @@
         "784432f",
         "f6139f7",
         "ffe907b"
-      ]
+      ],
+      "version": "0.2",
+      "subNumber": 3,
+      "partTitle": "Security fixes, org dashboard and course admin CRUD"
     },
     {
       "date": "2026-06-07",
@@ -1266,7 +1851,10 @@
       "commits": [
         "d96e369",
         "5e99a70"
-      ]
+      ],
+      "version": "0.2",
+      "subNumber": 3,
+      "partTitle": "Security fixes, org dashboard and course admin CRUD"
     },
     {
       "date": "2026-06-06",
@@ -1279,7 +1867,9 @@
         "748e8c9",
         "a61b105",
         "5bd3695"
-      ]
+      ],
+      "version": "0.2",
+      "subNumber": 2
     },
     {
       "date": "2026-06-05",
@@ -1290,7 +1880,9 @@
         "016381d",
         "b90921d",
         "a1b41ce"
-      ]
+      ],
+      "version": "0.2",
+      "subNumber": 1
     },
     {
       "date": "2026-06-04",
@@ -1301,7 +1893,9 @@
         "aab637e",
         "8363239",
         "b90921d"
-      ]
+      ],
+      "version": "0.1",
+      "subNumber": 2
     },
     {
       "date": "2025-01-01",
@@ -1310,7 +1904,9 @@
       "description": "The first commit in the repository: the TanStack Start template that became Grade Boundary Explorer.",
       "commits": [
         "f319173"
-      ]
+      ],
+      "version": "0.1",
+      "subNumber": 1
     }
   ]
 }

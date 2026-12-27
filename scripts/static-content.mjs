@@ -1707,22 +1707,96 @@ function roadmapDate(value) {
     timeZone: "UTC",
   }).format(date);
 }
+function roadmapVersionParts(value) {
+  if (!/^\d+(?:\.\d+)*$/.test(String(value))) return null;
+  return String(value).split(".").map(Number);
+}
+function compareRoadmapVersions(left, right) {
+  const a = roadmapVersionParts(left) || [];
+  const b = roadmapVersionParts(right) || [];
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index += 1) {
+    const difference = (a[index] || 0) - (b[index] || 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
 function roadmapPage() {
   const rawEntries = Array.isArray(ROADMAP?.entries) ? ROADMAP.entries : [];
   const entries = rawEntries
     .map((entry, index) => ({ entry, index }))
     .filter(
-      ({ entry }) => entry && ROADMAP_TAG_LABELS[entry.tag] && entry.title && entry.description,
+      ({ entry }) =>
+        entry &&
+        ROADMAP_TAG_LABELS[entry.tag] &&
+        entry.title &&
+        entry.description &&
+        typeof entry.date === "string" &&
+        typeof entry.version === "string" &&
+        Number.isInteger(entry.subNumber) &&
+        entry.subNumber >= 1,
     )
-    .sort((a, b) =>
-      a.entry.date === b.entry.date
-        ? a.index - b.index
-        : String(b.entry.date).localeCompare(String(a.entry.date)),
-    )
-    .map(({ entry }) => entry);
+    .map(({ entry, index }) => ({ ...entry, index }));
   const counts = { all: entries.length };
   for (const tag of ROADMAP_TAG_ORDER) counts[tag] = 0;
   for (const entry of entries) counts[entry.tag] += 1;
+
+  const rawReleases = Array.isArray(ROADMAP?.releases) ? ROADMAP.releases : [];
+  const releases = rawReleases
+    .filter(
+      (release) =>
+        release &&
+        typeof release.version === "string" &&
+        typeof release.title === "string" &&
+        typeof release.summary === "string" &&
+        typeof release.date === "string",
+    )
+    .slice()
+    .sort((a, b) => compareRoadmapVersions(a.version, b.version))
+    .map((release) => {
+      const releaseEntries = entries
+        .filter((entry) => entry.version === release.version)
+        .slice()
+        .sort((a, b) =>
+          a.date === b.date ? b.index - a.index : String(a.date).localeCompare(String(b.date)),
+        );
+      const partMap = new Map();
+      for (const entry of releaseEntries) {
+        if (!partMap.has(entry.subNumber)) partMap.set(entry.subNumber, []);
+        partMap.get(entry.subNumber).push(entry);
+      }
+      const parts = [...partMap.entries()]
+        .sort(([a], [b]) => a - b)
+        .map(([subNumber, partEntries]) => {
+          const titled = partEntries.find(
+            (entry) => typeof entry.partTitle === "string" && entry.partTitle.trim(),
+          );
+          return {
+            id: "v" + release.version + "." + subNumber,
+            number: release.version + "." + subNumber,
+            title: titled ? titled.partTitle.trim() : partEntries[0].title,
+            entries: partEntries,
+          };
+        });
+      return {
+        id: "v" + release.version,
+        version: release.version,
+        title: release.title,
+        summary: release.summary,
+        date: release.date,
+        entryCount: parts.reduce((total, part) => total + part.entries.length, 0),
+        partCount: parts.length,
+        parts,
+      };
+    });
+
+  const controls =
+    '<div class="static-roadmap-controls">' +
+    '<input type="search" class="static-roadmap-search" aria-label="Search roadmap releases and parts" placeholder="Search releases, subjects, boards and fixes" data-roadmap-search>' +
+    '<div class="static-roadmap-actions">' +
+    '<button type="button" class="static-roadmap-action" data-roadmap-action="expand-all">Expand all</button>' +
+    '<button type="button" class="static-roadmap-action" data-roadmap-action="collapse-all">Collapse all</button>' +
+    "</div></div>";
   const filters =
     '<div class="static-roadmap-filters" role="group" aria-label="Filter roadmap updates by type">' +
     '<button type="button" class="static-roadmap-filter" data-roadmap-filter="all" aria-pressed="true">All updates <span>' +
@@ -1739,65 +1813,124 @@ function roadmapPage() {
         "</span></button>",
     ).join("") +
     "</div>";
-  const groups = [];
-  for (const entry of entries) {
-    const last = groups[groups.length - 1];
-    if (last && last.date === entry.date) last.entries.push(entry);
-    else groups.push({ date: entry.date, entries: [entry] });
-  }
-  const groupsHtml = groups
-    .map(
-      (group) =>
-        '<section class="static-roadmap-group"><h2>' +
-        esc(roadmapDate(group.date)) +
-        '</h2><ol class="static-roadmap-list">' +
-        group.entries
-          .map((entry) => {
-            const commits = Array.isArray(entry.commits)
-              ? entry.commits
-                  .filter(Boolean)
-                  .map(
-                    (hash) =>
-                      '<a href="https://github.com/Albin-Prince/gradeboundaryexplorer/commit/' +
-                      encodeURIComponent(hash) +
-                      '" rel="noreferrer">' +
-                      esc(String(hash).slice(0, 7)) +
-                      " ↗</a>",
-                  )
-                  .join(" ")
-              : "";
-            return (
-              '<li class="static-card static-roadmap-entry" data-roadmap-tag="' +
-              esc(entry.tag) +
-              '"><span class="static-roadmap-tag static-roadmap-tag-' +
-              esc(entry.tag) +
-              '">' +
-              esc(ROADMAP_TAG_LABELS[entry.tag]) +
-              "</span><h3>" +
-              esc(entry.title) +
-              "</h3><p>" +
-              esc(entry.description) +
-              "</p>" +
-              (commits ? '<p class="static-roadmap-commits">Commit ' + commits + "</p>" : "") +
-              "</li>"
-            );
-          })
-          .join("") +
-        "</ol></section>",
-    )
+
+  const releasesHtml = releases
+    .map((release, releaseIndex) => {
+      const newest = releaseIndex === releases.length - 1;
+      const partsHtml = release.parts
+        .map((part) => {
+          const entriesHtml = part.entries
+            .map((entry) => {
+              const commits = Array.isArray(entry.commits)
+                ? entry.commits
+                    .filter(Boolean)
+                    .map(
+                      (hash) =>
+                        '<a href="https://github.com/Albin-Prince/gradeboundaryexplorer/commit/' +
+                        encodeURIComponent(hash) +
+                        '" rel="noreferrer">' +
+                        esc(String(hash).slice(0, 7)) +
+                        " ↗</a>",
+                    )
+                    .join(" ")
+                : "";
+              return (
+                '<li class="static-card static-roadmap-entry" data-roadmap-tag="' +
+                esc(entry.tag) +
+                '"><div class="static-roadmap-entry-meta"><span class="static-roadmap-tag static-roadmap-tag-' +
+                esc(entry.tag) +
+                '">' +
+                esc(ROADMAP_TAG_LABELS[entry.tag]) +
+                '</span><span class="static-roadmap-entry-date">' +
+                esc(roadmapDate(entry.date)) +
+                "</span></div><h3>" +
+                esc(entry.title) +
+                "</h3><p>" +
+                esc(entry.description) +
+                "</p>" +
+                (commits ? '<p class="static-roadmap-commits">Commit ' + commits + "</p>" : "") +
+                "</li>"
+              );
+            })
+            .join("");
+          const updateWord = part.entries.length === 1 ? "update" : "updates";
+          return (
+            '<details class="static-roadmap-part" id="' +
+            esc(part.id) +
+            '" data-roadmap-part="' +
+            esc(part.number) +
+            '"><summary class="static-roadmap-part-summary"><span class="static-roadmap-part-number">' +
+            esc(part.number) +
+            '</span><span class="static-roadmap-part-title">' +
+            esc(part.title) +
+            '</span><span class="static-roadmap-part-meta">' +
+            part.entries.length +
+            " " +
+            updateWord +
+            '</span><a class="static-roadmap-anchor" href="#' +
+            esc(part.id) +
+            '" aria-label="Link to part ' +
+            esc(part.number) +
+            '">#</a></summary><div class="static-roadmap-part-body"><ol class="static-roadmap-list">' +
+            entriesHtml +
+            "</ol></div></details>"
+          );
+        })
+        .join("");
+      const partWord = release.partCount === 1 ? "part" : "parts";
+      const entryWord = release.entryCount === 1 ? "update" : "updates";
+      return (
+        '<details class="static-roadmap-release" id="' +
+        esc(release.id) +
+        '" data-roadmap-version="' +
+        esc(release.version) +
+        '"' +
+        (newest ? " open" : "") +
+        '><summary class="static-roadmap-release-summary"><span class="static-roadmap-version">' +
+        esc(release.version) +
+        '</span><span class="static-roadmap-release-copy"><span class="static-roadmap-release-title">' +
+        esc(release.title) +
+        '</span><span class="static-roadmap-release-meta">' +
+        esc(roadmapDate(release.date)) +
+        " · " +
+        release.partCount +
+        " " +
+        partWord +
+        " · " +
+        release.entryCount +
+        " " +
+        entryWord +
+        '</span><span class="static-roadmap-release-summary-text">' +
+        esc(release.summary) +
+        '</span></span><a class="static-roadmap-anchor" href="#' +
+        esc(release.id) +
+        '" aria-label="Link to release ' +
+        esc(release.version) +
+        '">#</a></summary><div class="static-roadmap-parts">' +
+        partsHtml +
+        "</div></details>"
+      );
+    })
     .join("");
+  const totalParts = releases.reduce((total, release) => total + release.partCount, 0);
   const main =
     '<div class="static-roadmap-wrap">' +
+    controls +
     filters +
-    '<p class="static-muted">Showing <strong>' +
+    '<p class="static-muted static-roadmap-count">Showing <strong>' +
+    releases.length +
+    "</strong> releases, <strong>" +
+    totalParts +
+    "</strong> parts and <strong>" +
     entries.length +
-    "</strong> updates, newest first. Use the buttons to filter by type.</p>" +
-    groupsHtml +
-    "</div>";
+    "</strong> updates, oldest first. Open a release to see its parts, or open a part to see every update.</p>" +
+    '<div class="static-roadmap-timeline" data-roadmap-timeline>' +
+    releasesHtml +
+    "</div></div>";
   return {
     title: "Roadmap — every change to Grade Explorer | Grade Explorer",
     description:
-      "The public roadmap for Grade Explorer: every feature, data rebuild, fix, deploy, database change and set of revision notes from the first commit to now.",
+      "The public roadmap for Grade Explorer: release milestones and numbered parts covering features, grade boundary data, past-paper libraries, study tools and revision notes from the first commit to now.",
     canonical: pageUrl("/roadmap"),
     jsonLd: [
       {
@@ -1805,7 +1938,7 @@ function roadmapPage() {
         "@type": "WebPage",
         name: "Roadmap — every change to Grade Explorer",
         description:
-          "Every feature, data rebuild, fix, deploy, database change and set of revision notes from the first commit to now.",
+          "Release milestones and numbered parts covering features, grade boundary data, past-paper libraries, study tools and revision notes from the first commit to now.",
         url: pageUrl("/roadmap"),
         dateModified: ROADMAP?.updated || undefined,
       },
@@ -1818,7 +1951,7 @@ function roadmapPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Roadmap" }],
       eyebrow: "Public roadmap",
       h1: "Roadmap",
-      lede: "Every change to Grade Explorer, from the first commit to today: new features, grade boundary and past-paper data, fixes, deploys, database changes and revision notes. The site stays free, with no paywall and no ads.",
+      lede: "Every milestone in Grade Explorer, oldest first. Open a release to see its numbered parts, from the first build and board data to the latest revision notes. The site stays free, with no paywall and no ads.",
       main,
     }),
   };
@@ -2028,14 +2161,40 @@ export const STATIC_CSS = [
   "@media(max-width:860px){.static-note-layout{grid-template-columns:1fr}.static-note-toc{position:static;order:-1}}",
   "@media(max-width:520px){.static-note-article{padding:18px 16px}.static-note-pager a{max-width:none}}",
   ".static-note-tier{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}",
-  ".static-roadmap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}",
+  ".static-roadmap-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}",
+  ".static-roadmap-search{flex:1 1 260px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;padding:7px 14px}",
+  ".static-roadmap-search:focus{outline:2px solid #1e40af;outline-offset:2px}",
+  ".static-roadmap-actions{display:flex;flex-wrap:wrap;gap:8px}",
+  ".static-roadmap-action{min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}",
+  ".static-roadmap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}",
   ".static-roadmap-filter{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}",
   ".static-roadmap-filter span{font-size:11px;opacity:.7}",
   ".static-roadmap-filter[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}",
-  ".static-roadmap-group h2{font-family:'Newsreader',Georgia,serif;font-size:22px;margin:28px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}",
-  ".static-roadmap-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}",
-  ".static-roadmap-entry h3{margin:8px 0 4px;font-size:17px;line-height:1.35}",
-  ".static-roadmap-entry p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}",
+  ".static-roadmap-count{margin:0 0 14px}",
+  ".static-roadmap-timeline{display:grid;gap:12px}",
+  ".static-roadmap-release{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(15 23 42 / .04);overflow:hidden;scroll-margin-top:84px}",
+  ".static-roadmap-release-summary,.static-roadmap-part-summary{display:flex;align-items:flex-start;gap:10px;cursor:pointer;list-style:none}",
+  ".static-roadmap-release-summary{padding:16px 18px}",
+  ".static-roadmap-release-summary::-webkit-details-marker,.static-roadmap-part-summary::-webkit-details-marker{display:none}",
+  ".static-roadmap-version{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1e3a8a;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}",
+  ".static-roadmap-release-copy{min-width:0;flex:1;display:grid;gap:3px}",
+  ".static-roadmap-release-title{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;color:var(--ink)}",
+  ".static-roadmap-release-meta,.static-roadmap-part-meta{font-size:12px;color:var(--muted)}",
+  ".static-roadmap-release-summary-text{font-size:13.5px;line-height:1.55;color:var(--muted)}",
+  ".static-roadmap-anchor{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none}",
+  ".static-roadmap-anchor:hover{border-color:#94a3b8;color:var(--blue)}",
+  ".static-roadmap-parts{display:grid;gap:10px;padding:14px;border-top:1px solid var(--line);background:#f8fafc}",
+  ".static-roadmap-part{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;scroll-margin-top:84px}",
+  ".static-roadmap-part-summary{padding:12px 14px}",
+  ".static-roadmap-part-number{flex:0 0 auto;padding:2px 7px;border-radius:5px;background:#f1f5f9;color:var(--ink);font:600 11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}",
+  ".static-roadmap-part-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}",
+  ".static-roadmap-part-body{border-top:1px solid var(--line);padding:12px 14px}",
+  ".static-roadmap-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}",
+  ".static-roadmap-entry{padding:14px 15px;border-radius:8px;background:#f8fafc;box-shadow:none}",
+  ".static-roadmap-entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}",
+  ".static-roadmap-entry-date{font-size:11.5px;color:var(--muted)}",
+  ".static-roadmap-entry h3{margin:4px 0;font-size:15px;line-height:1.4}",
+  ".static-roadmap-entry p{margin:0;color:var(--muted);line-height:1.6;font-size:13.5px}",
   ".static-roadmap-tag{display:inline-block;padding:3px 9px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1e40af;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}",
   ".static-roadmap-tag-data{background:#f0fdfa;border-color:#99f6e4;color:#115e59}",
   ".static-roadmap-tag-fix{background:#fffbeb;border-color:#fde68a;color:#92400e}",
@@ -2044,7 +2203,7 @@ export const STATIC_CSS = [
   ".static-roadmap-tag-notes{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}",
   ".static-roadmap-entry p.static-roadmap-commits{margin-top:8px;font-size:12px}",
   ".static-roadmap-commits a{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);text-decoration:none}",
-  "@media(max-width:520px){.static-roadmap-group h2{font-size:20px}}",
+  "@media(max-width:520px){.static-roadmap-release-summary{padding:14px}.static-roadmap-release-title{font-size:17px}.static-roadmap-parts{padding:12px 10px 10px}.static-roadmap-part-summary{padding:11px 12px}}",
 ].join("");
 
 /** Static 404 document used by Cloudflare Pages for missing assets. */

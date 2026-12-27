@@ -368,6 +368,25 @@ if (!roadmap.includes("Project template created")) {
 if (!roadmap.includes("Public roadmap page added")) {
   failures.push("roadmap page is missing its newest entry");
 }
+if (
+  !roadmap.includes('data-roadmap-version="0.1"') ||
+  !roadmap.includes('data-roadmap-version="0.25"')
+) {
+  failures.push("roadmap page is missing its numbered top-level releases");
+}
+if (!roadmap.includes('id="v0.25.1"') || !roadmap.includes('href="#v0.25.1"')) {
+  failures.push("roadmap page is missing sub-item anchor links");
+}
+if (!roadmap.includes('data-roadmap-part="0.25.1"') || !roadmap.includes("data-roadmap-timeline")) {
+  failures.push("roadmap page is missing its grouped timeline markup");
+}
+if (
+  !roadmap.includes("data-roadmap-search") ||
+  !roadmap.includes("Expand all") ||
+  !roadmap.includes("Collapse all")
+) {
+  failures.push("roadmap page is missing search or expand/collapse controls");
+}
 if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
   failures.push("roadmap page has the wrong canonical URL");
 }
