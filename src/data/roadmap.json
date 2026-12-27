@@ -11,7 +11,7 @@
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Computer Science notes: Edexcel (1CP2)",
-      "description": "Added 12 original Edexcel GCSE Computer Science 1CP2 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, Python programming, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL, legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. The databases note clearly states that SQL is enrichment and not assessed in 1CP2. Added the Edexcel GCSE Computer Science course at /courses/edexcel-computer-science/ with its Study Notes section."
+      "description": "Added 12 original Edexcel GCSE Computer Science 1CP2 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, Python programming, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL (enrichment only: not assessed in 1CP2), legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the Edexcel GCSE Computer Science course at /courses/edexcel-computer-science/ with its Study Notes section."
     },
     {
       "date": "2026-12-27",
