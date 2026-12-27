@@ -204,6 +204,13 @@
       "repoPath": "gcse/edexcel/german-foundation"
     },
     {
+      "courseSlug": "edexcel-german-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE German (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/german-higher"
+    },
+    {
       "courseSlug": "edexcel-history",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE History",
