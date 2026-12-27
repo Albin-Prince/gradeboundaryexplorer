@@ -22,6 +22,13 @@
       "repoPath": "gcse/aqa/computer-science"
     },
     {
+      "courseSlug": "aqa-design-and-technology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Design and Technology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/design-and-technology"
+    },
+    {
       "courseSlug": "aqa-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE English Language",
@@ -174,6 +181,13 @@
       "courseTitle": "Edexcel GCSE Computer Science",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/computer-science"
+    },
+    {
+      "courseSlug": "edexcel-design-and-technology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Design and Technology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/design-and-technology"
     },
     {
       "courseSlug": "edexcel-english-language",
@@ -349,6 +363,13 @@
       "courseTitle": "OCR GCSE Computer Science",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/computer-science"
+    },
+    {
+      "courseSlug": "ocr-design-and-technology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Design and Technology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/design-and-technology"
     },
     {
       "courseSlug": "ocr-english-language",
