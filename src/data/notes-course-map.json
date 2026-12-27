@@ -8,6 +8,13 @@
       "repoPath": "gcse/aqa/maths-foundation"
     },
     {
+      "courseSlug": "aqa-maths-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Mathematics (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/maths-higher"
+    },
+    {
       "courseSlug": "biology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Biology",
