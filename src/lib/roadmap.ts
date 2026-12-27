@@ -33,7 +33,6 @@ export type RoadmapPart = {
   date: string;
   tags: RoadmapTag[];
   entries: RoadmapEntry[];
-  searchText: string;
 };
 
 export type RoadmapRelease = RoadmapReleaseInfo & {
@@ -42,7 +41,6 @@ export type RoadmapRelease = RoadmapReleaseInfo & {
   parts: RoadmapPart[];
   entryCount: number;
   partCount: number;
-  searchText: string;
 };
 
 export type RoadmapAnchorTarget = {
@@ -221,9 +219,6 @@ export function buildRoadmapReleases(
         const number = `${info.version}.${subNumber}`;
         const id = partAnchorId(info.version, subNumber);
         const tags = ROADMAP_TAGS.filter((tag) => entries.some((entry) => entry.tag === tag));
-        const searchText = [number, title, ...entries.map((entry) => entrySearchText(entry))]
-          .join(" ")
-          .toLowerCase();
         return {
           id,
           version: info.version,
@@ -233,18 +228,8 @@ export function buildRoadmapReleases(
           date: entries[entries.length - 1]?.date ?? info.date,
           tags,
           entries,
-          searchText,
         };
       });
-
-    const searchText = [
-      info.version,
-      info.title,
-      info.summary,
-      ...parts.map((part) => part.searchText),
-    ]
-      .join(" ")
-      .toLowerCase();
 
     return {
       ...info,
@@ -252,7 +237,6 @@ export function buildRoadmapReleases(
       parts,
       entryCount: parts.reduce((total, part) => total + part.entries.length, 0),
       partCount: parts.length,
-      searchText,
     };
   });
 }
@@ -315,26 +299,26 @@ export function filterRoadmapReleases(
       .toLowerCase();
     const releaseMatches =
       filter === "all" && needle.length > 0 && releaseMetadata.includes(needle);
-    if (releaseMatches) {
-      result.push(release);
-      continue;
-    }
 
     const parts: RoadmapPart[] = [];
     for (const part of release.parts) {
-      if (filter === "all" && needle && part.title.toLowerCase().includes(needle)) {
-        parts.push(part);
-        continue;
-      }
       const matchingEntries = part.entries.filter((entry) => {
         if (filter !== "all" && entry.tag !== filter) return false;
         return !needle || entrySearchText(entry).includes(needle);
       });
       if (matchingEntries.length > 0) {
         parts.push(filterPartEntries(part, matchingEntries));
+        continue;
+      }
+      if (filter === "all" && needle && part.title.toLowerCase().includes(needle)) {
+        parts.push(part);
       }
     }
-    if (parts.length === 0) continue;
+    if (parts.length === 0) {
+      // A release title or summary match still opens the whole release when no child matches.
+      if (releaseMatches) result.push(release);
+      continue;
+    }
     result.push({
       ...release,
       parts,

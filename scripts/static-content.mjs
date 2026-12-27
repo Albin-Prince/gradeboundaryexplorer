@@ -1843,9 +1843,9 @@ function roadmapPage() {
                 esc(ROADMAP_TAG_LABELS[entry.tag]) +
                 '</span><span class="static-roadmap-entry-date">' +
                 esc(roadmapDate(entry.date)) +
-                "</span></div><h3>" +
+                "</span></div><h4>" +
                 esc(entry.title) +
-                "</h3><p>" +
+                "</h4><p>" +
                 esc(entry.description) +
                 "</p>" +
                 (commits ? '<p class="static-roadmap-commits">Commit ' + commits + "</p>" : "") +
@@ -1861,7 +1861,7 @@ function roadmapPage() {
             esc(part.number) +
             '"><summary class="static-roadmap-part-summary"><span class="static-roadmap-part-number">' +
             esc(part.number) +
-            '</span><span class="static-roadmap-part-title">' +
+            '</span><span class="static-roadmap-part-title" role="heading" aria-level="3">' +
             esc(part.title) +
             '</span><span class="static-roadmap-part-meta">' +
             part.entries.length +
@@ -1888,7 +1888,7 @@ function roadmapPage() {
         (newest ? " open" : "") +
         '><summary class="static-roadmap-release-summary"><span class="static-roadmap-version">' +
         esc(release.version) +
-        '</span><span class="static-roadmap-release-copy"><span class="static-roadmap-release-title">' +
+        '</span><span class="static-roadmap-release-copy"><span class="static-roadmap-release-title" role="heading" aria-level="2">' +
         esc(release.title) +
         '</span><span class="static-roadmap-release-meta">' +
         esc(roadmapDate(release.date)) +
@@ -2193,7 +2193,7 @@ export const STATIC_CSS = [
   ".static-roadmap-entry{padding:14px 15px;border-radius:8px;background:#f8fafc;box-shadow:none}",
   ".static-roadmap-entry-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}",
   ".static-roadmap-entry-date{font-size:11.5px;color:var(--muted)}",
-  ".static-roadmap-entry h3{margin:4px 0;font-size:15px;line-height:1.4}",
+  ".static-roadmap-entry h4{margin:4px 0;font-size:15px;line-height:1.4}",
   ".static-roadmap-entry p{margin:0;color:var(--muted);line-height:1.6;font-size:13.5px}",
   ".static-roadmap-tag{display:inline-block;padding:3px 9px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1e40af;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}",
   ".static-roadmap-tag-data{background:#f0fdfa;border-color:#99f6e4;color:#115e59}",

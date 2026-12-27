@@ -269,7 +269,7 @@ function RoadmapPage() {
                 <span className="font-semibold text-foreground">{visibleReleases.length}</span>{" "}
                 {visibleReleases.length === 1 ? "release" : "releases"}
                 {filter === "all" ? "" : ` tagged ${ROADMAP_TAG_LABELS[filter]}`}
-                {query.trim() ? ` matching “${query.trim()}”` : ""}. Matching releases and parts are
+                {query.trim() ? ` for “${query.trim()}”` : ""}. Matching releases and parts are
                 open.
               </>
             ) : (
@@ -309,47 +309,47 @@ function RoadmapPage() {
                   data-roadmap-version={release.version}
                   className="card-panel scroll-mt-28 overflow-hidden"
                 >
-                  <div className="flex items-start gap-2 p-4 sm:p-5">
-                    <button
-                      type="button"
-                      onClick={() => toggleRelease(release.id)}
-                      aria-expanded={isOpen}
-                      aria-controls={partsId}
-                      className="flex min-w-0 flex-1 items-start gap-3 text-left sm:gap-4"
-                    >
-                      <span className="font-mono-num inline-flex min-h-9 shrink-0 items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-sm font-semibold text-blue-900">
-                        {release.version}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="font-serif-display block text-lg font-semibold leading-snug text-foreground sm:text-xl">
+                  <div className="relative flex items-start gap-2 p-4 sm:gap-3 sm:p-5">
+                    <span className="font-mono-num inline-flex min-h-9 shrink-0 items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-sm font-semibold text-blue-900">
+                      {release.version}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="font-serif-display text-lg font-semibold leading-snug text-foreground sm:text-xl">
+                        <button
+                          type="button"
+                          onClick={() => toggleRelease(release.id)}
+                          aria-expanded={isOpen}
+                          aria-controls={isOpen ? partsId : undefined}
+                          className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-primary/50"
+                        >
                           {release.title}
+                        </button>
+                      </h2>
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                        <time dateTime={release.date}>{formatRoadmapDate(release.date)}</time>
+                        <span aria-hidden="true">·</span>
+                        <span>
+                          {release.partCount} {release.partCount === 1 ? "part" : "parts"}
                         </span>
-                        <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                          <time dateTime={release.date}>{formatRoadmapDate(release.date)}</time>
-                          <span aria-hidden="true">·</span>
-                          <span>
-                            {release.partCount} {release.partCount === 1 ? "part" : "parts"}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>{updateLabel(release.entryCount)}</span>
-                        </span>
-                        <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
-                          {release.summary}
-                        </span>
-                      </span>
-                      <ChevronDown
-                        className={`mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
+                        <span aria-hidden="true">·</span>
+                        <span>{updateLabel(release.entryCount)}</span>
+                      </p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                        {release.summary}
+                      </p>
+                    </div>
+                    <ChevronDown
+                      className={`mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
                     <a
                       href={`#${release.id}`}
                       onClick={(event) => handleAnchorClick(event, release.id)}
                       aria-label={`Link to release ${release.version}`}
                       title={`Link to #${release.id}`}
-                      className="font-mono-num mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                      className="font-mono-num relative z-10 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                     >
                       #
                     </a>
@@ -371,43 +371,43 @@ function RoadmapPage() {
                               data-roadmap-part={part.number}
                               className="scroll-mt-28 rounded-xl border border-border bg-card"
                             >
-                              <div className="flex items-start gap-2 p-3 sm:p-4">
-                                <button
-                                  type="button"
-                                  onClick={() => togglePart(part.id)}
-                                  aria-expanded={partOpen}
-                                  aria-controls={entriesId}
-                                  className="flex min-w-0 flex-1 items-start gap-3 text-left"
-                                >
-                                  <span className="font-mono-num mt-0.5 shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
-                                    {part.number}
-                                  </span>
-                                  <span className="min-w-0 flex-1">
-                                    <span className="block text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                              <div className="relative flex items-start gap-2 p-3 sm:gap-3 sm:p-4">
+                                <span className="font-mono-num mt-0.5 shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
+                                  {part.number}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                                    <button
+                                      type="button"
+                                      onClick={() => togglePart(part.id)}
+                                      aria-expanded={partOpen}
+                                      aria-controls={partOpen ? entriesId : undefined}
+                                      className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-primary/50"
+                                    >
                                       {part.title}
+                                    </button>
+                                  </h3>
+                                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                    <span className="mr-1 text-xs text-muted-foreground">
+                                      {updateLabel(part.entries.length)}
                                     </span>
-                                    <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                                      <span className="mr-1 text-xs text-muted-foreground">
-                                        {updateLabel(part.entries.length)}
-                                      </span>
-                                      {part.tags.map((tag) => (
-                                        <TagBadge key={tag} tag={tag} />
-                                      ))}
-                                    </span>
-                                  </span>
-                                  <ChevronDown
-                                    className={`mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
-                                      partOpen ? "rotate-180" : ""
-                                    }`}
-                                    aria-hidden="true"
-                                  />
-                                </button>
+                                    {part.tags.map((tag) => (
+                                      <TagBadge key={tag} tag={tag} />
+                                    ))}
+                                  </p>
+                                </div>
+                                <ChevronDown
+                                  className={`mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
+                                    partOpen ? "rotate-180" : ""
+                                  }`}
+                                  aria-hidden="true"
+                                />
                                 <a
                                   href={`#${part.id}`}
                                   onClick={(event) => handleAnchorClick(event, part.id)}
                                   aria-label={`Link to part ${part.number}`}
                                   title={`Link to #${part.id}`}
-                                  className="font-mono-num inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                                  className="font-mono-num relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                                 >
                                   #
                                 </a>
@@ -435,9 +435,9 @@ function RoadmapPage() {
                                               {formatRoadmapDate(entry.date)}
                                             </time>
                                           </div>
-                                          <h3 className="text-[15px] font-semibold leading-snug text-foreground">
+                                          <h4 className="text-[15px] font-semibold leading-snug text-foreground">
                                             {entry.title}
-                                          </h3>
+                                          </h4>
                                           <p className="text-sm leading-relaxed text-muted-foreground">
                                             {entry.description}
                                           </p>

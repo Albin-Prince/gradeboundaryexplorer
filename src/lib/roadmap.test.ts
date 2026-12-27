@@ -307,10 +307,37 @@ describe("roadmap filtering and search inside sub-items", () => {
     expect(filtered[0].parts[0].entries[0].tag).toBe("deploy");
   });
 
-  it("returns every part when a release title matches", () => {
+  it("returns every part when only a release title matches", () => {
     const filtered = filterRoadmapReleases(ROADMAP_RELEASES, "all", "Study tools");
     expect(filtered.map((release) => release.id)).toEqual(["v0.10"]);
     expect(filtered[0].parts).toHaveLength(5);
+  });
+
+  it("prunes entries to real matches even when the release title also matches", () => {
+    const release = filterRoadmapReleases(ROADMAP_RELEASES, "all", "Physics").find(
+      (item) => item.id === "v0.11",
+    );
+    const source = ROADMAP_RELEASES.find((item) => item.id === "v0.11");
+    expect(source?.entryCount).toBe(9);
+    expect(release?.entryCount).toBe(6);
+    expect(release?.parts).toHaveLength(4);
+    for (const part of release?.parts ?? []) {
+      expect(part.entries.length).toBeLessThanOrEqual(
+        source?.parts.find((item) => item.id === part.id)?.entries.length ?? 0,
+      );
+      for (const entry of part.entries) {
+        expect(signature(entry).toLowerCase()).toContain("physics");
+      }
+    }
+  });
+
+  it("keeps a whole sub-item when only its title matches", () => {
+    const filtered = filterRoadmapReleases(ROADMAP_RELEASES, "all", "Foundation and Higher");
+    const maths = filtered.find((release) => release.id === "v0.14");
+    expect(maths?.parts.map((part) => part.id)).toEqual(
+      expect.arrayContaining(["v0.14.1", "v0.14.2", "v0.14.3"]),
+    );
+    expect(maths?.parts.every((part) => part.title.includes("Foundation and Higher"))).toBe(true);
   });
 
   it("returns no releases when nothing matches", () => {

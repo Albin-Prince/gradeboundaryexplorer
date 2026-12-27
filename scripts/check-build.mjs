@@ -387,6 +387,30 @@ if (
 ) {
   failures.push("roadmap page is missing search or expand/collapse controls");
 }
+const roadmapSource = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), "src/data/roadmap.json"), "utf8"),
+);
+const sourcePartKeys = new Set(
+  roadmapSource.entries.map((entry) => `${entry.version}.${entry.subNumber}`),
+);
+const staticReleaseCount = (roadmap.match(/data-roadmap-version="/g) ?? []).length;
+const staticPartCount = (roadmap.match(/data-roadmap-part="/g) ?? []).length;
+const staticEntryCount = (roadmap.match(/data-roadmap-tag="/g) ?? []).length;
+if (staticReleaseCount !== roadmapSource.releases.length) {
+  failures.push(
+    `roadmap page has ${staticReleaseCount} releases but roadmap.json has ${roadmapSource.releases.length}`,
+  );
+}
+if (staticPartCount !== sourcePartKeys.size) {
+  failures.push(
+    `roadmap page has ${staticPartCount} parts but roadmap.json has ${sourcePartKeys.size}`,
+  );
+}
+if (staticEntryCount !== roadmapSource.entries.length) {
+  failures.push(
+    `roadmap page has ${staticEntryCount} updates but roadmap.json has ${roadmapSource.entries.length}`,
+  );
+}
 if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
   failures.push("roadmap page has the wrong canonical URL");
 }
