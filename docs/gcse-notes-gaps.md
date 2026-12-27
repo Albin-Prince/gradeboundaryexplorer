@@ -21,7 +21,7 @@ mapping remain a documented separate gap in `notes/README.md`.
 | --- | --- | --- | --- | --- |
 | 1 | Art and Design | 191,104 | AQA 8201 (Art, Craft and Design), 8202 (Fine Art), 8203 (Graphic Communication), 8204 (Textile Design), 8205 (Three-dimensional Design), 8206 (Photography); Edexcel 1AD0 (Art, Craft and Design), 1FA0 (Fine Art), 1GC0 (Graphic Communication), 1TE0 (Textile Design), 1TD0 (Three-dimensional Design), 1PY0 (Photography); OCR J170 (Art, Craft and Design), J171 (Fine Art), J172 (Graphic Communication), J173 (Photography), J174 (Textile Design), J175 (Three-dimensional Design), J176 (Critical and Contextual Studies; final assessment June 2028) | Live: AQA, Edexcel and OCR (11 notes each) |
 | 2 | Physical Education | 79,727 | AQA 8582; Edexcel 1PE0 (and Short Course 3PE0); OCR J587 | Live: AQA (12), Edexcel (12), Edexcel Short Course (6) and OCR (12) notes |
-| 3 | Design and Technology | 74,157 | AQA 8552; Edexcel 1DT0; OCR J310 | Queued |
+| 3 | Design and Technology | 74,157 | AQA 8552; Edexcel 1DT0; OCR J310 | Live: AQA (9), Edexcel (9) and OCR (9) notes |
 | 4 | Food Preparation and Nutrition | 52,530 | AQA 8585; OCR J309 | Queued |
 | 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Queued |
 | 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Queued |
