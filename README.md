@@ -36,6 +36,10 @@ The two `VITE_*` variables are public and are inlined into the browser bundle **
 
 The `SUPABASE_*` variables are read by the worker at runtime. `nodejs_compat` exposes them as `process.env` bindings; the repo has no root `wrangler.toml`, so that flag is set in the Pages project, not in this repository. The public pages (`/`, `/explorer`, `/predictor`) only need the build-time pair: the worker serves the shell and the browser renders them, so a runtime misconfiguration cannot blank them.
 
+## Public roadmap
+
+`/roadmap/` groups revision-notes work into five stops after the ten earlier non-notes stops (`0.1`–`0.10`): `0.11` GCSE Core notes, `0.12` GCSE Languages notes, `0.13` GCSE Humanities notes, `0.14` GCSE Extras notes (the current point) and `0.15` A-level notes (planned, not started yet). Each GCSE notes stop opens to its subject sets, and each subject opens to its boards and notes. `src/data/roadmap.json` is the source of truth; the data shape, group membership and numbering rules are in [`docs/roadmap.md`](docs/roadmap.md).
+
 ## Project structure
 
 ```

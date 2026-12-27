@@ -5,33 +5,70 @@ renders what is in that file; do not edit roadmap groups in the page component.
 
 ## Data shape
 
-- `releases` lists the top-level milestones, oldest first. Each has `version` (for example `0.7`),
+- `releases` lists the top-level stops, oldest first. Each has `version` (for example `0.11`),
   `title`, `summary` (one line) and `date`.
+  - `subjectGroups: true` marks a notes stop whose sub-items are subject sets. The page labels
+    those sub-items as subjects, and each subject opens to show its boards and notes.
+  - `status: "planned"` marks a stop that is not started yet. A planned stop has no subject
+    sets or entries. It stays visible on the road with a muted, dashed marker and a
+    "Not started yet" label.
 - `entries` lists every change, newest first. Each entry keeps its `date`, `tag`, `title`,
   `description` and optional `commits`, and adds:
-  - `version`: the parent top-level version (for example `"0.7"`).
-  - `subNumber`: the positive integer part number inside that release (for example `1` is
-    `0.7.1`).
-  - `partTitle` (optional): a readable title for a sub-item that puts several entries together.
-- Entries with the same `version` and `subNumber` form one sub-item. A single-entry sub-item uses
-  the entry title unless `partTitle` is set.
-- Public anchors are `#v0.7` for a release and `#v0.7.1` for a sub-item.
+  - `version`: the parent top-level version (for example `"0.11"`).
+  - `subNumber`: the positive integer subject number inside that stop (for example `1` is
+    `0.11.1`, Maths).
+  - `partTitle` (optional): a readable title for the sub-item that puts several entries together.
+- Entries with the same `version` and `subNumber` form one sub-item. In a notes stop, that
+  sub-item is one subject and its entries are that subject's boards and note sets. A
+  single-entry sub-item uses the entry title unless `partTitle` is set.
+- Public anchors are `#v0.11` for a stop and `#v0.11.1` for a subject or part.
+
+## Current stops
+
+The first ten stops (`0.1`–`0.10`) are the earlier non-notes releases and stay as they were.
+The notes work is regrouped into five stops (`0.11`–`0.15`):
+
+| Stop   | Title                 | Subjects or role                                                                                                                                                                         |
+| ------ | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0.11` | GCSE Core notes       | `0.11.1` Maths, `0.11.2` Biology, `0.11.3` Chemistry, `0.11.4` Physics, `0.11.5` English, `0.11.6` Notes platform                                                                        |
+| `0.12` | GCSE Languages notes  | `0.12.1` French, `0.12.2` Spanish, `0.12.3` German                                                                                                                                       |
+| `0.13` | GCSE Humanities notes | `0.13.1` History, `0.13.2` Geography, `0.13.3` Religious Studies, `0.13.4` Sociology, `0.13.5` Business                                                                                  |
+| `0.14` | GCSE Extras notes     | `0.14.1` Art and Design, `0.14.2` Design and Technology, `0.14.3` Food Preparation and Nutrition, `0.14.4` Drama, `0.14.5` Music, `0.14.6` Physical Education, `0.14.7` Computer Science |
+| `0.15` | A-level notes         | Planned stop, not started yet; no subjects or entries                                                                                                                                    |
+
+`0.14` is the current point of the road and the stop that starts open. `0.15` is the planned
+stop after it. The planned stop opens on click to explain that it has not started yet.
+
+The old per-subject notes releases (`0.11`–`0.28` before the regroup) were folded into
+`0.11`–`0.15`. Every original entry is kept with its date, tag, title, description and commit
+links; only its parent stop, subject number and `partTitle` changed. Earlier notes stop and
+subject anchors (`#v0.28`, `#v0.28.1`, and so on) are replaced by the new anchors. Physics and
+Chemistry keep their original combined board entries because those releases shipped one entry
+per subject covering all boards; the board names stay in the entry title and description.
 
 ## Numbering rules
 
-1. **New milestone → next top-level number.** A new major stage gets the next top-level release
-   (`0.29` after `0.28`; Drama, Music and Sociology are `0.26`, `0.27` and `0.28`). Add it to `releases` and give its
-   entries that `version`. The helper `nextTopLevelVersion()` in `src/lib/roadmap.ts` returns the
-   next number.
-2. **New subject set under an open release → next sub-number.** When more parts arrive under the
-   current release, keep the same `version` and give the new subject or board set the next
-   `subNumber` (`0.28.4` after `0.28.3`; for example, a fourth board or part added to Sociology). The
-   helper `nextSubNumber(version)` returns it.
-3. **Fold small changes.** Fixes, refactors and deploy steps belong in the matching existing part
-   or one final "fixes and deploy" part of the release. Do not create a top-level release or a new
-   sub-item for every small change.
-4. **Never renumber shipped releases.** Numbering only moves forward. Do not delete or rewrite old
-   entries; keep every date, tag, title, description and commit link.
-5. **Check the numbering.** Run `npm test`, `npm run build` and `npm run check:build` after
-   changing the tracker. `src/lib/roadmap.test.ts` checks contiguous numbering and that every entry
-   appears exactly once.
+1. **New milestone or new group stop → next top-level number.** A new stage gets the next
+   top-level stop (`0.16` after `0.15`). Add it to `releases` and give its entries that
+   `version`. The helper `nextTopLevelVersion()` in `src/lib/roadmap.ts` returns the next
+   number.
+2. **New subject set inside an existing notes group → next sub-number in that group.** Keep
+   the group's `version` and give the new subject the next `subNumber` in that stop
+   (`nextSubNumber("0.11")` gives `7` after Maths, Biology, Chemistry, Physics, English and
+   Notes platform; `nextSubNumber("0.14")` gives `8` after the seven Extras subjects). Give
+   every entry for that subject the same `version`, `subNumber` and `partTitle`.
+3. **New board or note set for an existing subject → a new entry in that subject's existing
+   sub-item.** Do not create a new sub-number and do not open a new stop. Add the entry with
+   the subject's current `version`, `subNumber` and `partTitle`.
+4. **Starting the planned A-level stop.** When the first A-level notes ship, keep stop `0.15`,
+   remove `status: "planned"`, and add its subject sets and entries. Until then it must have no
+   `parts` and no entries in `roadmap.json`. The next new stop after A-level notes is `0.16`.
+5. **Fold small changes.** Fixes, refactors and deploy steps belong in the matching subject
+   sub-item, or in one final "fixes and deploy" sub-item of the stop. Do not create a top-level
+   stop or a new subject for every small change.
+6. **Do not renumber shipped stops or subjects again.** Numbering only moves forward. Keep
+   every entry's date, tag, title, description and commit links. Do not reuse old notes anchors
+   for different stops.
+7. **Check the numbering.** Run `npm test`, `npm run build` and `npm run check:build` after
+   changing the tracker. `src/lib/roadmap.test.ts` checks contiguous numbering, the group
+   membership, the planned stop, and that every entry appears exactly once.

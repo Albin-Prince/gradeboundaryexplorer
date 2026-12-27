@@ -377,15 +377,32 @@ if (!roadmap.includes("Public roadmap page added")) {
 }
 if (
   !roadmap.includes('data-roadmap-version="0.1"') ||
-  !roadmap.includes('data-roadmap-version="0.28"')
+  !roadmap.includes('data-roadmap-version="0.15"')
 ) {
-  failures.push("roadmap page is missing its numbered top-level releases");
+  failures.push("roadmap page is missing its numbered top-level stops");
 }
-if (!roadmap.includes('id="v0.28.1"') || !roadmap.includes('href="#v0.28.1"')) {
-  failures.push("roadmap page is missing sub-item anchor links");
+for (const group of [
+  "GCSE Core notes",
+  "GCSE Languages notes",
+  "GCSE Humanities notes",
+  "GCSE Extras notes",
+  "A-level notes",
+]) {
+  if (!roadmap.includes(group)) failures.push(`roadmap page is missing the ${group} stop`);
 }
-if (!roadmap.includes('data-roadmap-part="0.28.1"') || !roadmap.includes("data-roadmap-timeline")) {
+if (!roadmap.includes("Not started yet") || !roadmap.includes('data-roadmap-state="planned"')) {
+  failures.push("roadmap page is missing its planned A-level notes stop");
+}
+if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
+  failures.push("roadmap page is missing subject anchor links");
+}
+if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
+}
+for (const subject of ["Maths", "French", "Sociology", "Drama", "Computer Science"]) {
+  if (!roadmap.includes(`>${subject}<`)) {
+    failures.push(`roadmap page is missing the ${subject} subject set`);
+  }
 }
 if (
   !roadmap.includes("data-roadmap-road") ||
@@ -413,7 +430,15 @@ const staticEntryCount = (roadmap.match(/data-roadmap-tag="/g) ?? []).length;
 const staticStopCount = (roadmap.match(/data-roadmap-stop="true"/g) ?? []).length;
 const staticCurrentStops = (roadmap.match(/data-roadmap-state="current"/g) ?? []).length;
 const staticDoneStops = (roadmap.match(/data-roadmap-state="done"/g) ?? []).length;
-const newestRoadRelease = roadmapSource.releases[roadmapSource.releases.length - 1];
+const staticPlannedStops = (roadmap.match(/data-roadmap-state="planned"/g) ?? []).length;
+const staticRailSegments = (roadmap.match(/class="static-roadmap-rail-seg"/g) ?? []).length;
+const shippedRoadReleases = roadmapSource.releases.filter(
+  (release) => release.status !== "planned",
+);
+const plannedRoadReleases = roadmapSource.releases.filter(
+  (release) => release.status === "planned",
+);
+const currentRoadRelease = shippedRoadReleases[shippedRoadReleases.length - 1];
 if (staticReleaseCount !== roadmapSource.releases.length) {
   failures.push(
     `roadmap page has ${staticReleaseCount} releases but roadmap.json has ${roadmapSource.releases.length}`,
@@ -434,16 +459,31 @@ if (staticStopCount !== roadmapSource.releases.length) {
     `roadmap page has ${staticStopCount} road stops but roadmap.json has ${roadmapSource.releases.length} releases`,
   );
 }
-if (staticCurrentStops !== 1 || staticDoneStops !== roadmapSource.releases.length - 1) {
+if (
+  staticCurrentStops !== 1 ||
+  staticDoneStops !== shippedRoadReleases.length - 1 ||
+  staticPlannedStops !== plannedRoadReleases.length ||
+  plannedRoadReleases.length !== 1
+) {
   failures.push(
-    `roadmap page has ${staticCurrentStops} current and ${staticDoneStops} done stops; expected 1 current and ${roadmapSource.releases.length - 1} done`,
+    `roadmap page has ${staticCurrentStops} current, ${staticDoneStops} done and ${staticPlannedStops} planned stops; expected 1 current, ${shippedRoadReleases.length - 1} done and 1 planned`,
+  );
+}
+if (staticRailSegments !== staticDoneStops) {
+  failures.push(
+    `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
+  );
+}
+if (staticEntryCount !== 160 || staticPartCount !== 55 || staticStopCount !== 15) {
+  failures.push(
+    `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );
 }
 if (
-  newestRoadRelease &&
-  !roadmap.includes(`data-road-active-stop="v${newestRoadRelease.version}"`)
+  currentRoadRelease &&
+  !roadmap.includes(`data-road-active-stop="v${currentRoadRelease.version}"`)
 ) {
-  failures.push("roadmap page does not mark the newest road stop as active");
+  failures.push("roadmap page does not mark the current road stop as active");
 }
 if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
   failures.push("roadmap page has the wrong canonical URL");

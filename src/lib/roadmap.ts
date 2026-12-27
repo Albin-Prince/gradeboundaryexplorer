@@ -20,6 +20,10 @@ export type RoadmapReleaseInfo = {
   title: string;
   summary: string;
   date: string;
+  /** A planned stop has no subject sets or updates yet. */
+  status?: "planned";
+  /** Notes groups list subject sets (with their boards and notes) as sub-items. */
+  subjectGroups?: boolean;
 };
 
 export type RoadmapPart = {
@@ -145,17 +149,26 @@ function normaliseEntry(value: unknown): RoadmapEntry | null {
 
 function normaliseReleaseInfo(value: unknown): RoadmapReleaseInfo | null {
   if (!isRecord(value)) return null;
-  const { version, title, summary, date } = value;
+  const { version, title, summary, date, status, subjectGroups } = value;
   if (
     typeof version !== "string" ||
     !isTopLevelVersion(version) ||
     typeof title !== "string" ||
     typeof summary !== "string" ||
-    typeof date !== "string"
+    typeof date !== "string" ||
+    (status !== undefined && status !== "planned") ||
+    (subjectGroups !== undefined && typeof subjectGroups !== "boolean")
   ) {
     return null;
   }
-  return { version, title, summary, date };
+  return {
+    version,
+    title,
+    summary,
+    date,
+    ...(status === "planned" ? { status: "planned" as const } : {}),
+    ...(subjectGroups === true ? { subjectGroups: true } : {}),
+  };
 }
 
 function entrySearchText(entry: RoadmapEntry): string {
@@ -298,19 +311,22 @@ export function filterRoadmapReleases(
       .join(" ")
       .toLowerCase();
     const releaseMatches =
-      filter === "all" && needle.length > 0 && releaseMetadata.includes(needle);
+      needle.length > 0 &&
+      releaseMetadata.includes(needle) &&
+      (filter === "all" || release.status === "planned");
 
     const parts: RoadmapPart[] = [];
     for (const part of release.parts) {
+      const partTitleMatches = needle.length > 0 && part.title.toLowerCase().includes(needle);
       const matchingEntries = part.entries.filter((entry) => {
         if (filter !== "all" && entry.tag !== filter) return false;
-        return !needle || entrySearchText(entry).includes(needle);
+        return !needle || partTitleMatches || entrySearchText(entry).includes(needle);
       });
       if (matchingEntries.length > 0) {
         parts.push(filterPartEntries(part, matchingEntries));
         continue;
       }
-      if (filter === "all" && needle && part.title.toLowerCase().includes(needle)) {
+      if (filter === "all" && partTitleMatches) {
         parts.push(part);
       }
     }
@@ -329,28 +345,43 @@ export function filterRoadmapReleases(
   return result;
 }
 
-/** The newest release is the one allowed to start open on first load. */
-export function defaultOpenReleaseId(releases: RoadmapRelease[] = ROADMAP_RELEASES): string | null {
-  return releases.length > 0 ? releases[releases.length - 1].id : null;
+type RoadmapStopLike = Pick<RoadmapRelease, "id"> & Pick<Partial<RoadmapReleaseInfo>, "status">;
+
+/** The newest shipped release is the current point of the road; planned stops do not count. */
+export function currentRoadmapReleaseId(
+  releases: RoadmapStopLike[] = ROADMAP_RELEASES,
+): string | null {
+  const shipped = releases.filter((release) => release.status !== "planned");
+  return shipped.length > 0 ? shipped[shipped.length - 1].id : null;
 }
 
-export type RoadmapStopState = "done" | "current";
+/** The current point is the stop allowed to start open on first load. */
+export function defaultOpenReleaseId(
+  releases: RoadmapStopLike[] = ROADMAP_RELEASES,
+): string | null {
+  return currentRoadmapReleaseId(releases);
+}
 
-/** The newest release is the current point of the road; every older stop is done. */
+export type RoadmapStopState = "done" | "current" | "planned";
+
+/** A planned stop is not started; the newest shipped stop is current; older stops are done. */
 export function roadmapStopState(
   releaseId: string,
-  releases: Array<Pick<RoadmapRelease, "id">> = ROADMAP_RELEASES,
+  releases: RoadmapStopLike[] = ROADMAP_RELEASES,
 ): RoadmapStopState {
-  const newestId = releases.length > 0 ? releases[releases.length - 1].id : null;
-  return releaseId === newestId ? "current" : "done";
+  const release = releases.find((item) => item.id === releaseId);
+  if (release?.status === "planned") return "planned";
+  return releaseId === currentRoadmapReleaseId(releases) ? "current" : "done";
 }
 
-/** Keep the chosen stop if it is visible; otherwise use the newest visible stop. */
+/** Keep the chosen stop if it is visible; otherwise use the current stop, then the newest visible stop. */
 export function resolveRoadStopId(
   activeStopId: string | null,
-  visibleReleases: Array<Pick<RoadmapRelease, "id">>,
+  visibleReleases: RoadmapStopLike[],
+  currentReleaseId: string | null = currentRoadmapReleaseId(),
 ): string | null {
   if (visibleReleases.some((release) => release.id === activeStopId)) return activeStopId;
+  if (visibleReleases.some((release) => release.id === currentReleaseId)) return currentReleaseId;
   return visibleReleases.length > 0 ? visibleReleases[visibleReleases.length - 1].id : null;
 }
 
