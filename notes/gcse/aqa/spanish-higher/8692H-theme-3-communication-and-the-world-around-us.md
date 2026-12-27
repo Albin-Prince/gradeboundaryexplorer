@@ -1,6 +1,6 @@
 **Specification:** AQA GCSE Spanish (8692) Higher tier (8692H) · **Topic:** Theme 3: Communication and the World Around Us
 
-This note covers **Theme 3: Communication and the world around us** for the **Higher tier**. It covers the three topics *Travel and tourism, including places of interest*, *Media and technology* and *The environment and where people live*. The grammar points are the future with *si* clauses, the passive *se*, relative pronouns, the perfect tense and formal commands for directions.
+This note covers **Theme 3: Communication and the world around us** for the **Higher tier**. It covers the three topics *Travel and tourism, including places of interest*, *Media and technology* and *The environment and where people live*. The grammar points are the future with *si* clauses, the passive (*se* + third person; *ser* + past participle + *por*), relative pronouns, the perfect tense, formal commands for directions and the present subjunctive of five verbs (singular).
 
 ## 1. At a glance
 
@@ -9,7 +9,7 @@ This note covers **Theme 3: Communication and the world around us** for the **Hi
 | Theme | Theme 3: Communication and the world around us |
 | Topics | Travel and tourism, including places of interest; Media and technology; The environment and where people live |
 | Where assessed | All four papers; common in reading and writing |
-| Key grammar | Future and *si* clauses, passive *se*, relative pronouns, perfect tense, formal commands |
+| Key grammar | Future and *si* clauses, passive (*se*; *ser* + past participle + *por*), relative pronouns, perfect tense, formal commands, present subjunctive (five verbs, singular) |
 | Tier | Higher (8692H); builds on the Foundation tier |
 
 ## 2. What you need to know
@@ -73,9 +73,9 @@ Useful sentence starters:
 - *Lo que más me impresionó fue…* (What impressed me most was…)
 - *Aunque hay muchos turistas, también…* (Although there are many tourists, also…)
 - *Si seguimos así, el centro histórico perderá su carácter.* (If we carry on like this, the historic centre will lose its character.)
-- *Sería mejor que las autoridades…* (It would be better if the authorities…)
+- *Sería una buena idea crear más zonas verdes en el centro.* (It would be a good idea to create more green areas in the centre.)
 
-**Tip:** In Higher writing, include one or two hypothetical or subjunctive structures if you can use them accurately. Keep sentences clear.
+**Tip:** In Higher writing, include one or two complex structures you can use accurately, such as a present subjunctive with one of the five verbs or a real *si* + present + future sentence. Keep sentences clear.
 
 ### Vocabulary for this theme
 
@@ -104,7 +104,7 @@ Useful sentence starters:
 
 ### Grammar for this theme
 
-**1. Future tense and *si* clauses.** Use the future for plans and predictions: *visitaré*, *iremos*, *habrá*. With a real condition, use *si* plus the present, then the future: *Si hace buen tiempo, iremos a la playa.* (If the weather is good, we will go to the beach.) At Higher, you can also use *si* plus the imperfect subjunctive and the conditional for an unreal condition: *Si tuviera más dinero, viajaría por Sudamérica.* (If I had more money, I would travel around South America.)
+**1. Future tense and *si* clauses.** Use the future for plans and predictions: *visitaré*, *iremos*, *habrá*. With a real condition, use *si* plus the present, then the future: *Si hace buen tiempo, iremos a la playa.* (If the weather is good, we will go to the beach.) For hypothetical ideas, use *me gustaría* + infinitive or *sería buena idea* + infinitive: *Me gustaría viajar por Sudamérica.* (I would like to travel around South America.) Do not use *si* plus the imperfect subjunctive.
 
 **2. Passive *se*.** Use *se* plus a verb in the third person to say what happens without naming who does it: *Se habla español en muchos países.* (Spanish is spoken in many countries.) *En mi ciudad se recicla mucho papel.* (A lot of paper is recycled in my city.) Make sure the verb agrees with the thing: *se venden libros*, *se vende ropa*.
 
@@ -134,13 +134,13 @@ In writing and speaking, top answers develop ideas with reasons and examples. Fo
 
 **Model answer:**
 
-Vivo en un barrio tranquilo en las afueras de la ciudad. En mi calle hay varias tiendas pequeñas, un parque y una biblioteca, aunque faltan espacios deportivos para los jóvenes. Cuando era más pequeño, jugaba en la plaza con mis vecinos, pero ahora el parque está más descuidado y hay pocas zonas de sombra. El problema principal es el transporte: solo pasa un autobús cada media hora y por la noche casi no hay servicio. Si el ayuntamiento mejorara los autobuses, mucha gente dejaría de usar el coche. Además, creo que sería una buena idea crear un huerto comunitario donde los vecinos pudieran cultivar sus propias verduras. Así, el barrio sería más verde y la gente se conocería mejor. En el futuro, me gustaría participar en proyectos que hagan mi barrio más seguro, más limpio y más unido.
+Vivo en un barrio tranquilo en las afueras de la ciudad. En mi calle hay varias tiendas pequeñas, un parque y una biblioteca, aunque faltan espacios deportivos para los jóvenes. Cuando era más pequeño, jugaba en la plaza con mis vecinos, pero ahora el parque está más descuidado y hay pocas zonas de sombra. El problema principal es el transporte: solo pasa un autobús cada media hora y por la noche casi no hay servicio. Si el ayuntamiento mejora los autobuses, mucha gente dejará de usar el coche. Además, sería una buena idea crear un huerto comunitario donde los vecinos cultivan sus propias verduras. Así, el barrio será más verde y la gente se conocerá mejor. En el futuro, me gustaría participar en proyectos para hacer mi barrio más seguro, más limpio y más unido.
 
-This answer covers all bullets, uses the imperfect, present, conditional and subjunctive, and gives clear suggestions with effects.
+This answer covers all bullets, uses the imperfect, present, future and conditional, and gives clear suggestions with effects.
 
 ## 6. Exam tips
 
-- For listening and reading, learn to recognise the future, conditional and subjunctive forms even if you do not need to produce them.
+- For listening and reading, learn to recognise the future and conditional forms even if you do not need to produce them.
 - In speaking, have one detailed place you have visited ready to adapt to different questions.
 - Use a range of environment vocabulary: *el calentamiento global*, *la energía renovable*, *los residuos*, *el transporte público*.
 - In writing, link paragraphs with *primero*, *además*, *sin embargo* and *en conclusión*.
@@ -152,7 +152,7 @@ This answer covers all bullets, uses the imperfect, present, conditional and sub
 - **Saying *se vende libros*.** The verb must agree with the noun: *se venden libros*.
 - **Using *que* for places.** Use *donde* for places: *la ciudad donde vivo*, not *la ciudad que vivo*.
 - **Forgetting the future stem.** *Tendré*, *podré* and *haré* are irregular; do not write *teneré* or *haceré*.
-- **Mixing *si* clause patterns.** Use *si* plus the present with the future, and *si* plus the imperfect subjunctive with the conditional. Do not mix them incorrectly.
+- **Mixing *si* clause patterns.** Use *si* plus the present with the future: *Si hace buen tiempo, iremos a la playa.* Do not use the imperfect subjunctive after *si* at GCSE.
 - **Writing *en el campo* when you mean the countryside.** *El campo* means the countryside, while *la campaña* means a campaign.
 - **Giving only one side of an argument.** For evaluation questions, give a benefit, a drawback and a conclusion.
 - **Missing accents in the future.** *Podré*, *tendré* and *haré* need accents in the ending.
@@ -169,7 +169,7 @@ This answer covers all bullets, uses the imperfect, present, conditional and sub
 | el medio ambiente | The natural world around us, including air, water, land and living things. |
 | la contaminación | Harmful substances in air, water or land. |
 | la pasiva refleja | The structure *se* plus a verb, used to say what is done without naming who does it. |
-| el subjuntivo imperfecto | A verb form used for hypothetical situations, as in *si tuviera dinero*. |
+| el subjuntivo (presente) | A verb form used in singular persons of *hacer, ser, ir, venir* and *tener* after *cuando* for future events, wishes and *para que*. |
 
 ## 9. Specification links
 
@@ -178,7 +178,7 @@ This note covers **AQA GCSE Spanish 8692 Higher tier, Theme 3: Communication and
 - **Topic 1:** Travel and tourism, including places of interest.
 - **Topic 2:** Media and technology.
 - **Topic 3:** The environment and where people live.
-- **Grammar points:** future tense and *si* clauses; passive *se*; relative pronouns *que* and *donde*; perfect tense; formal command forms for directions.
+- **Grammar points:** future tense and *si* clauses; passive (*se* + third person; *ser* + past participle + *por*); relative pronouns *que* and *donde*; perfect tense; formal command forms for directions; present subjunctive (five verbs, singular).
 - **Vocabulary:** an original revision set for this theme, not a copy of the board list.
 
 Check the current AQA specification for the full vocabulary and grammar list. Themes and exam details can change, so confirm your entry with your teacher.

@@ -67,7 +67,7 @@ You must answer all bullets, develop your ideas and use a range of tenses and st
 
 ### Higher tier vocabulary and grammar
 
-AQA expects about 1,200 words at Foundation and about 500 more words at Higher, giving roughly 1,700 words in total. Higher grammar includes all Foundation grammar plus additional structures such as compound tenses, the passive and the subjunctive in common triggers. Learn the full grammar list in your specification and practise using new structures in your own sentences.
+AQA expects about 1,200 words at Foundation and about 500 more words at Higher, giving roughly 1,700 words in total. Higher grammar includes all Foundation grammar plus additional structures such as the passive (*ser* + past participle + *por* and *se* + third person), the future and conditional in all persons, and the present subjunctive in singular persons of five verbs. Learn the full grammar list in your specification and practise using new structures in your own sentences.
 
 ![Four skills practice grid](images/aqa/spanish-higher/8692H-four-skills-grid.png)
 
@@ -93,9 +93,9 @@ In **Speaking**, marks reward communication and interaction, the range and accur
 
 **Model answer:**
 
-Estudio en un instituto en el norte de la ciudad. Es un edificio bastante moderno, aunque las aulas de arriba son un poco pequeñas. En mi opinión, los profesores son simpáticos y exigentes, y nos animan a dar lo mejor de nosotros. El año pasado tuve que preparar muchos exámenes y, aunque fue estresante, aprendí a organizar mejor mi tiempo. Ahora estudio ocho asignaturas, pero mi favorita es la historia porque me interesa entender por qué ocurren las cosas. El curso que viene me gustaría estudiar bachillerato y, si saco buenas notas, quiero ir a la universidad para estudiar periodismo. Mis padres dicen que es importante que estudie algo práctico, pero yo creo que la comunicación también abre muchas puertas. En el futuro, me gustaría trabajar en una agencia de noticias y viajar por el mundo hispanohablante. Para conseguir mi objetivo, voy a leer más noticias en español y practicar la escritura todos los días.
+Estudio en un instituto en el norte de la ciudad. Es un edificio bastante moderno, aunque las aulas de arriba son un poco pequeñas. En mi opinión, los profesores son simpáticos y exigentes, y nos animan a dar lo mejor de nosotros. El año pasado tuve que preparar muchos exámenes y, aunque fue estresante, aprendí a organizar mejor mi tiempo. Ahora estudio ocho asignaturas, pero mi favorita es la historia porque me interesa entender por qué ocurren las cosas. El curso que viene me gustaría estudiar bachillerato y, si saco buenas notas, quiero ir a la universidad para estudiar periodismo. Mis padres dicen que es importante que haga algo práctico, pero yo creo que la comunicación también abre muchas puertas. En el futuro, me gustaría trabajar en una agencia de noticias y viajar por el mundo hispanohablante. Para conseguir mi objetivo, voy a leer más noticias en español y practicar la escritura todos los días.
 
-This answer covers both bullets, uses the present, preterite, imperfect, perfect and future, includes opinions with reasons, and uses higher structures such as *aunque fue estresante* and *es importante que estudie*.
+This answer covers both bullets, uses the present, preterite, imperfect, perfect and future, includes opinions with reasons, and uses higher structures such as *aunque fue estresante* and *es importante que haga*.
 
 ## 6. Exam tips
 

@@ -33,7 +33,7 @@ You write about 90 words on one of two choices. Each choice has three compulsory
 
 ### Question 3: Open-ended task
 
-You write about 150 words on one of two choices. Each choice has two bullet points; you decide how to organise your answer. Develop each bullet with several ideas, examples and reasons, and include a clear conclusion or judgement. Use a range of tenses and structures: present, perfect, future, conditional, modal verbs, relative clauses, `weil` or `obwohl` clauses, and a passive or `um ... zu` clause where it fits.
+You write about 150 words on one of two choices. Each choice has two bullet points; you decide how to organise your answer. Develop each bullet with several ideas, examples and reasons, and include a clear conclusion or judgement. Use a range of tenses and structures: present, perfect, future, conditional, modal verbs, relative clauses, `weil` or `obwohl` clauses, and `man` + active or an `um ... zu` clause where it fits.
 
 ### Planning a high-scoring answer
 
@@ -54,7 +54,7 @@ You write about 150 words on one of two choices. Each choice has two bullet poin
 | Future | `Nächstes Jahr werde ich mehr für meine Prüfungen lernen.` |
 | Conditional | `Wenn ich mehr Zeit hätte, würde ich ein Instrument lernen.` |
 | Relative clause | `Mein Lieblingsfach ist Biologie, weil ich mich für den menschlichen Körper interessiere.` |
-| Passive | `In meiner Stadt werden jedes Jahr viele Bäume gepflanzt.` |
+| `Man` + active | `In meiner Stadt pflanzt man jedes Jahr viele Bäume.` |
 | Connective | `Zuerst ..., dann ..., außerdem ..., obwohl ..., deshalb ...` |
 
 ## 3. What the examiner wants
@@ -77,11 +77,11 @@ Question 1 is marked for the meaning of each translated chunk. A small error may
 
 **Question 3:** Write about a place you would like to visit and explain what you would do there and why the place interests you.
 
-**Model answer:** In Zukunft möchte ich gern nach Berlin fahren, weil mich die Geschichte der Stadt seit der Schule interessiert. Obwohl ich schon viel über Berlin gelesen habe, war ich noch nie dort. Wenn ich genug Geld hätte, würde ich im Sommer mit dem Zug fahren, um die Umwelt zu schonen. Zuerst würde ich das Brandenburger Tor besichtigen, das ein wichtiges Wahrzeichen ist. Danach möchte ich ein Museum besuchen, in dem die Geschichte der Stadt erklärt wird. Besonders interessiert mich die Berliner Mauer, über die wir im Unterricht gesprochen haben. Meiner Meinung nach ist Berlin eine besondere Stadt, weil dort viele Kulturen zusammenleben. Ich würde auch gern ein typisches Gericht probieren und durch die verschiedenen Viertel spazieren. Am Abend würde ich vielleicht eine Veranstaltung besuchen, bei der junge Musiker auftreten. Ein Nachteil wäre, dass die Hotels ziemlich teuer sind. Trotzdem finde ich, dass sich eine Reise nach Berlin lohnt, weil man dort Geschichte und modernes Leben erleben kann.
+**Model answer:** In Zukunft möchte ich gern nach Berlin fahren, weil mich die Geschichte der Stadt seit der Schule interessiert. Obwohl ich schon viel über Berlin gelesen habe, war ich noch nie dort. Wenn ich genug Geld hätte, würde ich im Sommer mit dem Zug fahren, um die Umwelt zu schonen. Zuerst würde ich das Brandenburger Tor besichtigen, das ein wichtiges Wahrzeichen ist. Danach möchte ich ein Museum besuchen, in dem man die Geschichte der Stadt erklärt. Besonders interessiert mich die Berliner Mauer, über die wir im Unterricht gesprochen haben. Meiner Meinung nach ist Berlin eine besondere Stadt, weil dort viele Kulturen zusammenleben. Ich würde auch gern ein typisches Gericht probieren und durch die verschiedenen Viertel spazieren. Am Abend würde ich vielleicht eine Veranstaltung besuchen, bei der junge Musiker auftreten. Ein Nachteil wäre, dass die Hotels ziemlich teuer sind. Trotzdem finde ich, dass sich eine Reise nach Berlin lohnt, weil man dort Geschichte und modernes Leben erleben kann.
 
-This answer covers both bullets in a clear order. It uses a relative clause (`das ein wichtiges Wahrzeichen ist`), a passive relative clause (`in dem die Geschichte ... erklärt wird`), an `um ... zu` clause, a conditional (`Wenn ich genug Geld hätte, würde ich ...`), a relative clause with a preposition (`über die wir ... gesprochen haben`) and connectors (`obwohl`, `trotzdem`). It gives a balanced judgement in the conclusion.
+This answer covers both bullets in a clear order. It uses a relative clause (`das ein wichtiges Wahrzeichen ist`), a relative clause with `man` (`in dem man die Geschichte ... erklärt`), an `um ... zu` clause, a conditional (`Wenn ich genug Geld hätte, würde ich ...`), a relative clause with a preposition (`über die wir ... gesprochen haben`) and connectors (`obwohl`, `trotzdem`). It gives a balanced judgement in the conclusion.
 
-**Question 1 practice:** Translate: “Last year a new sports centre was opened in our town, although many young people had asked for a skate park instead.” **Model answer:** `Letztes Jahr wurde in unserer Stadt ein neues Sportzentrum eröffnet, obwohl viele Jugendliche stattdessen um einen Skatepark gebeten hatten.`
+**Question 1 practice:** Translate: “Last year a new sports centre was opened in our town, although many young people had asked for a skate park instead.” **Model answer:** `Letztes Jahr hat man in unserer Stadt ein neues Sportzentrum eröffnet, obwohl viele Jugendliche stattdessen um einen Skatepark gebeten haben.`
 
 ## 6. Exam tips
 

@@ -23,7 +23,7 @@
 
 ### A Higher course that builds on Foundation
 
-Higher tier is not a different subject. It covers the same six thematic contexts as Foundation, but expects more precise vocabulary, a wider range of grammar and longer, better-developed answers. Higher vocabulary adds about 500 words to the 1,200 words shared with Foundation (about 1,700 words in total). Higher grammar is cumulative: it includes all Foundation grammar plus Higher-only structures such as the passive, the subjunctive and more complex pronoun and infinitive constructions.
+Higher tier is not a different subject. It covers the same six thematic contexts as Foundation, but expects more precise vocabulary, a wider range of grammar and longer, better-developed answers. Higher vocabulary adds about 500 words to the 1,200 words shared with Foundation (about 1,700 words in total). Higher grammar is cumulative: it includes all Foundation grammar plus Higher-only structures such as the conditional with *würde*, *hätte* and *wäre*, *man* + active instead of the passive, and more complex pronoun and infinitive constructions.
 
 ### The six thematic contexts
 

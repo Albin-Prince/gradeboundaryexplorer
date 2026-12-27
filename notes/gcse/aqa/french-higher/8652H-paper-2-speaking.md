@@ -48,7 +48,7 @@ You describe a photo and answer the examiner's questions. At Higher, the task la
 
 Use a clear pattern: **answer + reason + example + opinion**. For example: `Je préfère le train (answer) parce que c'est plus écologique (reason). Par exemple, pour aller voir ma famille, je prends le train depuis deux ans (example). À mon avis, les transports doivent devenir plus abordables (opinion).`
 
-Use a range of connectives: `parce que`, `donc`, `cependant`, `en plus`, `alors que`, `si`. Add one complex structure you know well, such as a conditional sentence: `Si j'avais plus de temps, je ferais plus de sport`.
+Use a range of connectives: `parce que`, `donc`, `cependant`, `en plus`, `alors que`, `si`. Add one complex structure you know well, such as a real conditional sentence: `Si j'ai plus de temps, je ferai plus de sport`.
 
 ## 3. What the examiner wants
 

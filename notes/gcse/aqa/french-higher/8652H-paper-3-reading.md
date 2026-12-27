@@ -56,8 +56,8 @@ Section B is a passage of at least 50 words that you translate into English. It 
 | `il visitait quand...` | he was visiting when... |
 | `il visitera` | he will visit |
 | `il visiterait` | he would visit |
-| `il avait visité` | he had visited |
-| `le musée est fermé` | the museum is closed (passive) |
+| `il va visiter` | he is going to visit |
+| `le musée est visité par des touristes` | the museum is visited by tourists (present passive) |
 
 ## 3. What the examiner wants
 
@@ -112,7 +112,7 @@ In Section A, each correct fact earns a mark. The mark scheme accepts any wordin
 | Paraphrase | Saying the meaning in your own words. |
 | Translation | Transferring the meaning of a text into another language. |
 | Cognate | A word that looks similar and has the same meaning in both languages. |
-| Pluperfect | A past tense meaning "had done", such as `j'avais fini`. |
+| Present passive | A structure where the subject receives the action in the present, such as `est visité par`. |
 
 ## 9. Specification links
 

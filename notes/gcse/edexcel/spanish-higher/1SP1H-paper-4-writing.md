@@ -44,7 +44,7 @@ For each question, underline the bullet points or key ideas. Make short notes fo
 - **Variety of tenses:** present, a past tense, a future or conditional.
 - **Connectives:** *además*, *sin embargo*, *por lo tanto*, *aunque*, *por ejemplo*.
 - **Opinions with reasons:** *creo que*, *me parece que*, *en mi opinión*, *porque*.
-- **Complex structures:** a relative clause with *que*, a subjunctive after *aunque* or *es importante que*, or a conditional sentence.
+- **Complex structures:** a relative clause with *que*, a present subjunctive with one of the five verbs (*hacer, ser, ir, venir, tener*), or a conditional sentence.
 - **A clear ending:** a conclusion or summary for formal tasks.
 
 ### Writing accurately
@@ -77,9 +77,9 @@ Question 1 and Question 2 use **levels of response**. A top-level answer communi
 
 **Question 1 practice:** Write an informal email to a friend about a recent school trip. Say where you went, what you did, what you liked and one thing you would change. Write about 80–90 words.
 
-**Model answer:** Hola, Lucía: ¿Qué tal? La semana pasada fui de excursión con mi clase a un museo de ciencias. Primero vimos una exposición sobre el espacio y después hicimos un taller práctico. Lo que más me gustó fue el taller porque aprendí muchas cosas nuevas. Sin embargo, el viaje en autobús fue muy largo y llegamos tarde. Si volviera, llevaría un bocadillo más grande y elegiría el turno de la mañana. ¿Y tú? ¿Has hecho alguna excursión interesante este curso? Un abrazo.
+**Model answer:** Hola, Lucía: ¿Qué tal? La semana pasada fui de excursión con mi clase a un museo de ciencias. Primero vimos una exposición sobre el espacio y después hicimos un taller práctico. Lo que más me gustó fue el taller porque aprendí muchas cosas nuevas. Sin embargo, el viaje en autobús fue muy largo y llegamos tarde. La próxima vez, llevaré un bocadillo más grande y elegiré el turno de la mañana. ¿Y tú? ¿Has hecho alguna excursión interesante este curso? Un abrazo.
 
-**Why it works:** It covers every point, uses the preterite (*fui*, *vimos*, *hicimos*), an imperfect (*fue*), a conditional sentence (*si volviera, llevaría*) and a present perfect question (*has hecho*), with connectives and reasons.
+**Why it works:** It covers every point, uses the preterite (*fui*, *vimos*, *hicimos*), the future (*llevaré*, *elegiré*) and a present perfect question (*has hecho*), with connectives and reasons.
 
 ## 6. Exam tips
 
@@ -108,10 +108,10 @@ Question 1 and Question 2 use **levels of response**. A top-level answer communi
 | Formal task | A text to an official audience, using *usted* and polite language. |
 | Register | The level of formality of your language. |
 | Levels of response | A mark scheme that judges the whole text against level descriptors. |
-| Complex structure | A sentence pattern such as a relative clause, conditional or subjunctive. |
+| Complex structure | A sentence pattern such as a relative clause, conditional or present subjunctive (five verbs, singular). |
 | Translation | Transferring the meaning of a text from English into Spanish. |
 | Word count | The recommended number of words for a writing task. |
 
 ## 9. Specification links
 
-This note covers **Paper 4: Writing in Spanish** of Pearson Edexcel GCSE Spanish **1SP1H** (Higher tier): Question 1 informal open response (80–90 words), Question 2 formal open response (130–150 words) and Question 3 translation into Spanish. It draws on all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism, and on Higher-tier grammar including past, future, conditional and subjunctive structures. The paper timing, marks and task format can change, so confirm the current specification and your entry tier with your teacher.
+This note covers **Paper 4: Writing in Spanish** of Pearson Edexcel GCSE Spanish **1SP1H** (Higher tier): Question 1 informal open response (80–90 words), Question 2 formal open response (130–150 words) and Question 3 translation into Spanish. It draws on all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism, and on Higher-tier grammar including past, future, conditional and present subjunctive (five verbs, singular) structures. The paper timing, marks and task format can change, so confirm the current specification and your entry tier with your teacher.

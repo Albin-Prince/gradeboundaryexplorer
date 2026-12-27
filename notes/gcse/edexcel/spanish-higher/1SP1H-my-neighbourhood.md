@@ -73,7 +73,7 @@ Write with paragraphs: location and facilities, advantages, problems, and sugges
 2. **Comparatives and superlatives.** *Mi barrio es más tranquilo que el centro* (My neighbourhood is quieter than the centre). *Es el lugar más bonito de la ciudad* (It is the most beautiful place in the city).
 3. **Passive se.** *Se construyó un centro deportivo el año pasado* (A sports centre was built last year). *Se hablan dos idiomas en mi región* (Two languages are spoken in my region).
 4. **Relative clauses.** *El parque que está al lado del instituto es muy grande* (The park that is next to the school is very large). *Las personas que viven aquí son amables* (The people who live here are friendly).
-5. **Conditional for suggestions.** *Me gustaría que el ayuntamiento mejorara el transporte* (I would like the council to improve transport). *Si tuviera más tiempo, participaría en el voluntariado del barrio* (If I had more time, I would take part in volunteering in the neighbourhood).
+5. **Conditional for suggestions.** Use *me gustaría* + infinitive or *sería útil* + infinitive: *Me gustaría mejorar el transporte del barrio* (I would like to improve neighbourhood transport). *Sería útil crear más zonas verdes* (It would be useful to create more green areas). Do not use *si* + imperfect subjunctive.
 
 ## 3. What the examiner wants
 
@@ -91,14 +91,14 @@ In speaking and writing, Higher answers reach the top levels when they communica
 
 **Question:** Write an email to your town council about your neighbourhood. Describe one problem, explain how it affects local people and suggest two improvements. (Practice task.)
 
-**Model answer:** Me dirijo al ayuntamiento para hablar del problema del ruido en mi barrio. Por la noche, algunas personas ponen música muy alta en la calle, así que los vecinos no podemos dormir bien. Esto afecta especialmente a las personas mayores y a los estudiantes que tienen exámenes. Me gustaría que el ayuntamiento pusiera carteles en las calles y que la policía local pasara más a menudo. También sería útil crear más zonas verdes para que los jóvenes tengan un lugar tranquilo donde reunirse.
+**Model answer:** Me dirijo al ayuntamiento para hablar del problema del ruido en mi barrio. Por la noche, algunas personas ponen música muy alta en la calle, así que los vecinos no podemos dormir bien. Esto afecta especialmente a las personas mayores y a los estudiantes que tienen exámenes. Me gustaría pedir al ayuntamiento más carteles en las calles y más presencia de la policía local. También sería útil crear más zonas verdes para los jóvenes, con un lugar tranquilo donde reunirse.
 
 ## 6. Exam tips
 
 - Revise ten location phrases and use three of them in the picture task.
 - In listening, note whether the speaker is describing the past, present or future.
 - In reading, underline numbers and place names before you answer.
-- In writing, add a suggestion with *me gustaría que* plus the imperfect subjunctive.
+- In writing, add a suggestion with *me gustaría* + infinitive or *sería útil* + infinitive.
 - Use *se* passive to describe changes in the area: *se ha construido*, *se ha mejorado*.
 - Practise comparing your neighbourhood with a city you have visited.
 
@@ -109,7 +109,7 @@ In speaking and writing, Higher answers reach the top levels when they communica
 - **Forgetting agreement in superlatives.** *Es la ciudad más bonita*, not *el ciudad*. **Fix:** check the noun's gender and number.
 - **Overusing *muy*.** Use *bastante*, *demasiado*, *realmente* or *sumamente* for a higher range. **Fix:** learn one alternative intensifier per week.
 - **Making the passive with *ser* plus a past participle in every sentence.** *Se* passive is more natural for general facts. **Fix:** use *se construyó*, *se necesitan*, *se habla*.
-- **Writing suggestions as commands to the council.** Use formal suggestions such as *sería útil que...* for a formal email. **Fix:** match formality to the task.
+- **Writing suggestions as commands to the council.** Use formal suggestions such as *sería útil crear...* for a formal email. **Fix:** match formality to the task.
 
 ## 8. Key terms
 

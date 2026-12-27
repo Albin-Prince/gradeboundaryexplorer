@@ -1,16 +1,16 @@
 **Specification:** AQA GCSE German (Higher) 8662H · **Topic:** Grammar and Vocabulary Guide · **Tier:** Higher
 
-This note is a revision guide to the Higher grammar and vocabulary for AQA GCSE German. It brings together the Foundation core and the Higher structures covered in the three theme notes: tenses, modal verbs, cases, reflexive verbs, relative clauses, passive voice, conditional, infinitive clauses and word order. It also gives strategies for learning vocabulary and high-frequency phrases in your own words.
+This note is a revision guide to the Higher grammar and vocabulary for AQA GCSE German. It brings together the Foundation core and the Higher structures covered in the three theme notes: tenses, modal verbs, cases, reflexive verbs, relative clauses, conditional, `man` + active, infinitive clauses and word order. It also gives strategies for learning vocabulary and high-frequency phrases in your own words.
 
 ## 1. At a glance
 
 | Area | What to learn | Where it helps |
 | --- | --- | --- |
-| Verbs and tenses | Present, perfect, simple future, pluperfect, passive, conditional | All four papers, especially Writing and Speaking |
+| Verbs and tenses | Present, perfect, simple future, conditional, `man` + active | All four papers, especially Writing and Speaking |
 | Modal verbs | `können`, `müssen`, `wollen`, `möchten`, `dürfen`, `sollen` | Speaking, Writing and Reading |
-| Nouns and cases | Gender, plurals, nominative, accusative, dative, genitive | Writing, Speaking, Reading and Listening |
+| Nouns and cases | Gender, plurals, nominative, accusative, dative; genitive for Listening and Reading only | Reading and Listening (genitive); Writing and Speaking (other cases) |
 | Word order | Verb second, time-manner-place, `weil` and `obwohl` clauses, relative clauses | Writing and Speaking |
-| Higher structures | Reflexive verbs, relative clauses, passive, conditional, `um`/`ohne`/`statt ... zu` | Writing and Speaking range marks |
+| Higher structures | Reflexive verbs, relative clauses, conditional, `man` + active, `um`/`ohne`/`statt ... zu` | Writing and Speaking range marks |
 | Vocabulary | Foundation 1,200 items plus about 500 Higher items | All four papers |
 
 ## 2. What you need to know
@@ -65,7 +65,7 @@ Every German noun has a gender: masculine (`der`), feminine (`die`) or neuter (`
 - **Nominative:** used for the subject. `Der Mann ist Lehrer.` (The man is a teacher.)
 - **Accusative:** used for the direct object. Only masculine changes: `der` → `den`, `ein` → `einen`. `Ich habe einen Bruder.` (I have a brother.)
 - **Dative:** used after `mit`, `nach`, `zu`, `bei`, `aus` and some other prepositions, and after some verbs. Masculine and neuter change: `der` → `dem`, `das` → `dem`, `ein` → `einem`; feminine stays `der`/`einer`. `Ich fahre mit dem Bus.` (I travel by bus.) `Ich helfe meiner Mutter.` (I help my mother.) Plural nouns add `-n` if possible: `mit meinen Freunden`.
-- **Genitive:** shows possession. Masculine and neuter nouns add `-s` or `-es`: `das Zimmer meines Bruders` (my brother's room); feminine and plural nouns do not add an ending: `die Wohnung meiner Tante` (my aunt's flat). Common genitive prepositions include `wegen` (because of) and `während` (during).
+- **Genitive (Listening and Reading only):** you need to recognise the genitive for possession after prepositions such as `wegen` and `während`: `wegen meines Berufs` (because of my job), `die Meinung meiner Eltern` (my parents' opinion). Masculine and neuter nouns add `-s` or `-es` (`das Zimmer meines Bruders`); feminine and plural nouns add no ending (`die Wohnung meiner Tante`). In your own speaking and writing, use `von` + dative instead: `das Zimmer von meinem Bruder`, `die Wohnung von meiner Tante`.
 
 ### 6. Word order
 
@@ -81,13 +81,13 @@ Every German noun has a gender: masculine (`der`), feminine (`die`) or neuter (`
 
 **Relative clauses.** The relative pronoun agrees with the noun in gender and number, and its case depends on its job in the clause. The verb goes to the end: `Der Lehrer, der mir hilft, ist sehr nett.` (The teacher who helps me is very kind.) `Die Schule, in der ich lerne, ist groß.` (The school in which I learn is big.) `Das Buch, das ich lese, ist spannend.` (The book that I am reading is exciting.)
 
-**Passive voice.** Use `werden` + past participle to focus on the action. Present: `Das Fest wird jedes Jahr gefeiert.` (The festival is celebrated every year.) Past: `Das Konzert wurde in Berlin gespielt.` (The concert was played in Berlin.) Perfect: `Der Müll ist recycelt worden.` (The rubbish has been recycled.) With a modal verb: `Plastik muss reduziert werden.` (Plastic must be reduced.)
+**`Man` + active instead of the passive.** German often uses `man` + an active verb where English uses a passive: `Man feiert das Fest jedes Jahr.` (The festival is celebrated every year.) `Man spielt das Konzert in Berlin.` (The concert is played in Berlin.) `Man muss Plastik reduzieren.` (Plastic must be reduced.) The verb after `man` takes the third-person singular ending: `Man feiert`, not `Man feiern`. Do not use `werden` + past participle as a passive.
 
 **Conditional (`Konjunktiv II`).** Use `würde` + infinitive, or `wäre` and `hätte`: `Wenn ich mehr Zeit hätte, würde ich mehr reisen.` (If I had more time, I would travel more.) `Es wäre besser, wenn wir früher losfahren würden.` (It would be better if we set off earlier.) Use it for polite requests (`Könnten Sie mir helfen?`) and hypothetical situations.
 
 **Infinitive clauses.** `um ... zu` means “in order to”: `Ich lerne viel, um gute Noten zu bekommen.` (I study a lot in order to get good grades.) `ohne ... zu` means “without doing”: `Er ging, ohne sich zu verabschieden.` (He left without saying goodbye.) `statt ... zu` means “instead of doing”: `Sie hat den Bus genommen, statt das Auto zu benutzen.` (She took the bus instead of using the car.)
 
-**Pluperfect.** Use `hatte` or `war` + past participle for an action that happened before another past action: `Nachdem wir gegessen hatten, gingen wir spazieren.` (After we had eaten, we went for a walk.)
+**Dative plural nouns.** In the dative plural, nouns add `-n`: `mit den Kindern`, `in den Häusern`. If the plural already ends in `-s` or `-n`, no extra ending is needed: `mit den Autos`, `mit den Frauen`.
 
 ### 8. Learning vocabulary
 
@@ -111,9 +111,9 @@ High-frequency phrases to know:
 
 - **Correct verb forms.** Match the verb to the subject: `ich wohne`, `du wohnst`, `er wohnt`.
 - **The right tense.** Use the present for habits, the perfect for finished past events and the future or conditional for plans and hypotheses.
-- **The right article and case.** Learn `der`, `die`, `das` with each noun and check accusative, dative and genitive forms.
+- **The right article and case.** Learn `der`, `die`, `das` with each noun and check accusative and dative forms; recognise genitive forms in Listening and Reading.
 - **Correct word order.** Put the verb in second position in a main clause, and at the end after `weil`, `obwohl` or in a relative clause.
-- **Variety in writing and speaking.** Use connectives, time phrases, opinions, reasons and Higher structures such as a relative clause, passive or conditional.
+- **Variety in writing and speaking.** Use connectives, time phrases, opinions, reasons and Higher structures such as a relative clause, conditional or `man` + active.
 
 ## 4. Mark scheme in plain words
 
@@ -129,7 +129,7 @@ Small errors do not always stop a mark if the message is clear. However, repeate
 2. `Am Samstag ich spiele Fußball.`
 3. `Ich mag Deutsch, weil es ist interessant.`
 4. `Ich habe ein Bruder.`
-5. `Das Haus wurde letztes Jahr bauen.`
+5. `Man hat das Haus letztes Jahr bauen.`
 
 **Model answer:**
 
@@ -137,7 +137,7 @@ Small errors do not always stop a mark if the message is clear. However, repeate
 2. `Am Samstag spiele ich Fußball.` — The verb must be the second idea.
 3. `Ich mag Deutsch, weil es interessant ist.` — In a `weil` clause, the verb goes to the end.
 4. `Ich habe einen Bruder.` — `Bruder` is masculine and is the direct object, so `ein` becomes `einen`.
-5. `Das Haus wurde letztes Jahr gebaut.` — The passive needs the past participle `gebaut`, not the infinitive `bauen`.
+5. `Man hat das Haus letztes Jahr gebaut.` — With `man`, use the normal perfect tense: `hat ... gebaut`, not the infinitive `bauen`.
 
 ## 6. Exam tips
 
@@ -157,7 +157,7 @@ Small errors do not always stop a mark if the message is clear. However, repeate
 - **Forgetting the verb at the end of a `weil` or `obwohl` clause.** Say `..., weil es schön ist`.
 - **Mixing up `ein` and `einen`.** Use `einen` for a masculine direct object: `Ich habe einen Freund`.
 - **Using the wrong relative pronoun.** Check gender and case: `der Beruf, den ich möchte`; `die Schule, in der ich lerne`; `das Fach, das ich mag`.
-- **Using `werden` without a past participle in the passive.** Say `Das Lied wird gesungen`, not `Das Lied wird singen`.
+- **Forgetting the third-person singular ending after `man`.** Say `Man singt das Lied`, not `Man singen das Lied`.
 - **Forgetting noun capitals.** `Deutsch`, `Schule` and `Sport` need capitals.
 - **Missing umlauts.** `für`, `schön`, `Mädchen` and `möchte` need their dots.
 
@@ -166,16 +166,16 @@ Small errors do not always stop a mark if the message is clear. However, repeate
 | Term | Simple definition |
 | --- | --- |
 | Infinitive | The basic form of a verb, such as `spielen` or `gehen`. |
-| Participle | The form of a verb used in the perfect tense and passive, such as `gespielt`. |
+| Participle | The form of a verb used in the perfect tense, such as `gespielt`. |
 | Auxiliary verb | A helping verb such as `haben`, `sein` or `werden`. |
 | Nominative | The case used for the subject of a sentence. |
 | Accusative | The case used for the direct object of a sentence. |
 | Dative | The case used after prepositions such as `mit`, `nach` and `zu` and after some verbs. |
-| Genitive | The case used to show possession, such as `meines Bruders`. |
+| Genitive | The case used to show possession, needed for recognition in Listening and Reading, such as `meines Bruders`. |
 | Separable verb | A verb whose prefix moves to the end of a main clause. |
 | Relative clause | A clause that describes a noun and puts the verb at the end. |
-| Passive | A structure with `werden` plus a past participle that focuses on the action. |
+| `Man` + active | A structure with `man` and an active verb that says what people do without naming them. |
 
 ## 9. Specification links
 
-This note covers **AQA GCSE German 8662H Higher grammar** across all three themes: Theme 1 People and lifestyle, Theme 2 Popular culture and Theme 3 Communication and the world around us. It brings together the Foundation core and the Higher grammar points: present tense, perfect tense with `haben` and `sein`, simple future with `werden`, modal verbs, separable verbs, nominative, accusative, dative and genitive, reflexive verbs, relative clauses, passive voice, conditional, `um ... zu`, `ohne ... zu` and `statt ... zu`, pluperfect, and word order including `weil`, `obwohl` and `deshalb`. It also covers vocabulary-learning strategies for the Higher vocabulary. Confirm your tier entry and any specification updates with your teacher.
+This note covers **AQA GCSE German 8662H Higher grammar** across all three themes: Theme 1 People and lifestyle, Theme 2 Popular culture and Theme 3 Communication and the world around us. It brings together the Foundation core and the Higher grammar points: present tense, perfect tense with `haben` and `sein`, simple future with `werden`, modal verbs, separable verbs, nominative, accusative and dative, genitive for Listening and Reading only, reflexive verbs, relative clauses, conditional (`würde`, `hätte`, `wäre`), `man` + active, `um ... zu`, `ohne ... zu` and `statt ... zu`, dative plural nouns, and word order including `weil`, `obwohl` and `deshalb`. It also covers vocabulary-learning strategies for the Higher vocabulary. Confirm your tier entry and any specification updates with your teacher.

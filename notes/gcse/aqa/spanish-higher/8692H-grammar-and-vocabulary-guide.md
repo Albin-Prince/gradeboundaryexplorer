@@ -11,7 +11,7 @@ This note is a revision guide for **AQA GCSE Spanish Higher tier (8692H)**, cove
 | Grammar | All Foundation grammar plus Higher-tier grammar; the full list is in the specification |
 | Where assessed | All four papers: listening, speaking, reading and writing |
 | Key tenses | Present, preterite, imperfect, perfect, future, conditional, present continuous |
-| Higher structures | Passive *se*, compound tenses, relative clauses, subjunctive, conditional sentences |
+| Higher structures | Passive (*ser* + past participle + *por*; *se* + 3rd person), future and conditional in all persons, relative clauses, present subjunctive in singular persons of five verbs, *acabar de* + infinitive |
 | Revision focus | Learn words in phrases and use grammar actively in speaking and writing |
 
 ## 2. What you need to know
@@ -57,11 +57,11 @@ This note is a revision guide for **AQA GCSE Spanish Higher tier (8692H)**, cove
 ### Higher-tier structures
 
 - **Perfect tense:** *haber* plus a past participle: *he viajado*, *hemos comido*, *han vivido*. Participles end in *-ado* for *-ar* verbs and *-ido* for *-er/-ir* verbs. Learn irregulars such as *hecho*, *visto*, *dicho* and *escrito*.
-- **Pluperfect:** *había* plus a participle: *Cuando llegué, ya habían comido.* (When I arrived, they had already eaten.) Use it to describe an earlier past event.
+- **Acabar de + infinitive:** *Acabo de llegar.* (I have just arrived.) *Acabamos de terminar el examen.* (We have just finished the exam.) Use it to say what has just happened.
 - **Passive *se*:** *Se venden libros en el centro.* (Books are sold in the centre.) *Se habla español aquí.* (Spanish is spoken here.) The verb agrees with the thing: *se vende ropa*, *se venden libros*.
 - **Relative clauses:** *que* for people and things, *donde* for places, *el/la cual* in more formal writing. *La ciudad donde vivo tiene un mercado que me encanta.* (The city where I live has a market that I love.)
-- **Present subjunctive:** Used after *que* with wishes, emotions, recommendations and *para que*: *quiero que estudies*, *es importante que reciclemos*, *hablo despacio para que me entiendas*. For regular verbs, *-ar* verbs use *-e* endings and *-er/-ir* verbs use *-a* endings.
-- **Conditional sentences:** *Si* plus the present with the future for a real condition: *Si llueve, me quedaré en casa.* *Si* plus the imperfect subjunctive with the conditional for a hypothetical condition: *Si tuviera más dinero, viajaría más.*
+- **Present subjunctive (singular persons of five verbs):** At Higher, use the present subjunctive only with singular persons (*yo*, *tú*, *él/ella*) of *hacer* (*haga*, *hagas*), *ser* (*sea*, *seas*), *ir* (*vaya*, *vayas*), *venir* (*venga*, *vengas*) and *tener* (*tenga*, *tengas*). Use it after *cuando* for future events (*Cuando tenga tiempo, ...*), after verbs of wishing, command, request or emotion + *que* (*Quiero que vengas*), after *que* (*Es importante que hagas...*) and after *para que* (*Te ayudo para que tengas tiempo*). Do not use other verbs or plural forms.
+- **Conditional sentences:** *Si* plus the present with the future for a real condition: *Si llueve, me quedaré en casa.* For hypothetical ideas, use *me gustaría*, *sería mejor* or *podría* with an infinitive instead of an imperfect subjunctive: *Me gustaría viajar más.* Do not use *si* plus the imperfect subjunctive.
 - **Comparatives and superlatives:** *más… que*, *menos… que*, *tan… como*, *el/la más… de*. Irregulars: *mejor*, *peor*, *mayor*, *menor*.
 - **Direct and indirect object pronouns:** *lo*, *la*, *los*, *las*, *me*, *te*, *le*, *nos*, *os*, *les*. Word order takes practice: *Lo hago*, *Se lo dije*, *Me encanta*.
 
@@ -117,24 +117,24 @@ To improve your accuracy mark, learn to self-correct. Check every verb ending, e
 1. Last summer I went to Valencia with my family.
 2. When I was younger, I used to play football every Saturday.
 3. This year I have learned to play the guitar.
-4. If I had more time, I would read more novels.
-5. It is important that we protect the environment.
+4. When I have more time, I will read more novels.
+5. It is important that you do something to protect the environment.
 
 **Model answer:**
 
 1. El verano pasado fui a Valencia con mi familia.
 2. Cuando era más joven, jugaba al fútbol todos los sábados.
 3. Este año he aprendido a tocar la guitarra.
-4. Si tuviera más tiempo, leería más novelas.
-5. Es importante que protejamos el medio ambiente.
+4. Cuando tenga más tiempo, leeré más novelas.
+5. Es importante que hagas algo para proteger el medio ambiente.
 
 **Why these are right:**
 
 - Sentence 1 uses the preterite *fui* for a completed past event.
 - Sentence 2 uses the imperfect *era* and *jugaba* for past habits and descriptions.
 - Sentence 3 uses the perfect *he aprendido* plus the infinitive *tocar*.
-- Sentence 4 uses the imperfect subjunctive *tuviera* with the conditional *leería*.
-- Sentence 5 uses the present subjunctive *protejamos* after *es importante que*.
+- Sentence 4 uses the present subjunctive *tenga* after *cuando* for a future event.
+- Sentence 5 uses the present subjunctive *hagas* after *es importante que*.
 
 ## 6. Exam tips
 
@@ -151,7 +151,7 @@ To improve your accuracy mark, learn to self-correct. Check every verb ending, e
 - **Confusing *ser* and *estar*.** *Soy estudiante* (identity) but *estoy cansado* (state) and *estoy en casa* (location).
 - **Mixing up *por* and *para*.** *Por* is used for cause, duration, exchange and movement through; *para* for purpose, destination, recipient and deadline.
 - **Misusing the preterite and imperfect.** Use the preterite for single completed actions and the imperfect for habits and background.
-- **Forgetting the subjunctive.** Use *gustar*-type agreement (*me gustan los libros*) and subjunctive after wishes (*quiero que vengas*) correctly.
+- **Forgetting the subjunctive.** Use *gustar*-type agreement (*me gustan los libros*) and the present subjunctive of the five verbs correctly (*quiero que vengas*).
 - **Missing accents.** Learn the difference between *hablo* and *habló*, *si* and *sí*, *el* and *él*.
 - **Using the wrong object pronoun.** Check who receives the action: *lo*, *la*, *los*, *las*, *le*, *les*.
 - **Agreement errors.** Make adjectives and articles agree with the noun: *una idea interesante*, *unos problemas serios*.
@@ -166,7 +166,7 @@ To improve your accuracy mark, learn to self-correct. Check every verb ending, e
 | stem | The part of a verb that stays and carries the main meaning, such as *habl-*. |
 | agreement | Matching articles and adjectives in gender and number with the noun. |
 | reflexive verb | A verb where the action returns to the subject, such as *levantarse*. |
-| subjunctive | A verb mood used after wishes, emotions, recommendations and *para que*. |
+| subjunctive | A verb mood required at Higher in singular persons of five verbs (*hacer, ser, ir, venir, tener*) after *cuando* for future events, wishes, emotion, *que* and *para que*. |
 | passive *se* | The structure *se* plus a verb to say what is done without naming who does it. |
 
 ## 9. Specification links
@@ -176,7 +176,7 @@ This note supports **AQA GCSE Spanish 8692 Higher tier (8692H)**:
 - **Vocabulary:** about 1,200 items at Foundation plus about 500 additional Higher items, roughly 1,700 in total.
 - **Grammar:** all Foundation grammar plus Higher-tier grammar; Higher is cumulative.
 - **Themes:** Theme 1 People and lifestyle; Theme 2 Popular culture; Theme 3 Communication and the world around us.
-- **Grammar points covered here:** core tenses; irregular verbs; perfect and pluperfect; passive *se*; relative clauses; present subjunctive; conditional sentences; comparatives and superlatives; object pronouns.
+- **Grammar points covered here:** core tenses; irregular verbs; perfect tense; passive (*ser* + past participle + *por*; *se* + third person); relative clauses; present subjunctive in singular persons of five verbs; *si* clauses with present + future; comparatives and superlatives; object pronouns.
 - **Assessment:** grammar and vocabulary are assessed in all four papers: Listening, Speaking, Reading and Writing.
 
 The full grammar and vocabulary lists are in the current AQA specification. Check them with your teacher and confirm your tier entry before the exam.

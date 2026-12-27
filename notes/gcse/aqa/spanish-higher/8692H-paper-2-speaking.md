@@ -67,8 +67,8 @@ For the unprepared conversation, listen carefully to each question. If you do no
 - **Opinions and reasons:** *En mi opinión*, *me parece que*, *ya que*, *por lo tanto*.
 - **Comparison:** *más… que*, *tan… como*, *mientras que*.
 - **Tenses:** *El año pasado fui…* (preterite), *Cuando era pequeño/a, solía…* (imperfect), *Este año he…* (perfect), *En el futuro me gustaría…* (conditional).
-- **Subjunctive:** *Es importante que…*, *Quiero que…*, *No creo que sea…*.
-- **Hypotheticals:** *Si tuviera más tiempo, haría…*.
+- **Subjunctive:** *Es importante que hagas…*, *Quiero que vengas…*, *No creo que sea…*.
+- **Hypotheticals:** *Me gustaría tener más tiempo* / *Con más tiempo, viajaría* (use the conditional or *me gustaría* + infinitive; do not use *si* + imperfect subjunctive).
 
 ### Using the 15 minutes preparation time
 
@@ -132,7 +132,7 @@ This answer completes the task, uses polite structures (*quisiera*, *me gustarí
 - **Reading aloud too quickly.** Slow down, pause at commas and full stops, and pronounce word endings clearly.
 - **Not asking a question in the role-play.** If a prompt asks you to ask something, prepare the question and say it clearly.
 - **Using English when stuck.** Use a repair phrase or rephrase in simple Spanish.
-- **Forgetting the subjunctive form.** Learn a few reliable phrases such as *es importante que estudie* and *quiero que vengas*.
+- **Forgetting the subjunctive form.** Learn a few reliable phrases with the five verbs, such as *es importante que hagas* and *quiero que vengas*.
 
 ## 8. Key terms
 

@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) German (Higher) 1GN1H · **Topic:** Media and Technology
 
-This note covers the Edexcel Higher-tier thematic context **Media and technology** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including modal verbs, the passive, the conditional, relative clauses and *ob* clauses.
+This note covers the Edexcel Higher-tier thematic context **Media and technology** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including modal verbs, *man* + active, the conditional, relative clauses and *ob* clauses.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Edexcel Higher-tier thematic context **Media and technology
 | Where assessed | Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing |
 | Tier | Higher (1GN1H). Higher tasks demand more precise opinions about benefits and risks. |
 | Skills in this note | Listening, Speaking, Reading, Writing, vocabulary and grammar for this context |
-| Grammar focus | Modal verbs; passive voice; conditional with *würde*; relative clauses; *ob* clauses; separable verbs |
+| Grammar focus | Modal verbs; *man* + active; conditional with *würde*; relative clauses; *ob* clauses; separable verbs |
 | Question styles | Comprehension, dictation, picture task, role-play, informal and formal writing, translation |
 
 ## 2. What you need to know
@@ -89,8 +89,8 @@ In the informal 80–90-word task, describe your media habits, give one advantag
 
 1. **Modal verbs.** The modal goes in second position and the infinitive goes to the end. *Man sollte Nachrichten prüfen.* *Wir dürfen im Unterricht die Handys nicht benutzen.*
    - *Man sollte nicht alles glauben, was man online liest.* — You should not believe everything you read online.
-2. **Passive voice.** Use a form of *werden* plus the past participle for present or past passive. *Die Nachrichten werden täglich aktualisiert.* (are updated) *Das Video wurde millionenfach angesehen.* (was viewed)
-   - *Die App wird von vielen Jugendlichen benutzt.* — The app is used by many young people.
+2. ***Man* + active instead of the passive (Higher).** Use *man* + an active verb for what people do in general: *Man aktualisiert die Nachrichten täglich.* (The news is updated daily.) *Millionen Menschen sehen sich das Video an.* (The video is viewed by millions of people.) Do not use *werden* + past participle as a passive.
+   - *Man benutzt die App in vielen Schulen.* — The app is used in many schools.
 3. **Conditional with *würde* (Konjunktiv II).** Use *würde* + infinitive for hypothetical situations, especially with *wenn*. Some common verbs have their own form: *hätte*, *wäre*, *könnte*, *müsste*.
    - *Wenn ich weniger Zeit am Handy verbringen würde, würde ich mehr lesen.* — If I spent less time on my phone, I would read more.
    - *Wenn ich du wäre, würde ich die App löschen.* — If I were you, I would delete the app.
@@ -106,7 +106,7 @@ In the informal 80–90-word task, describe your media habits, give one advantag
 - **Balanced views.** Discuss both benefits and risks, then judge which matter more in a particular situation.
 - **Examples from your own life.** Say which app, programme or game, how often you use it and why.
 - **Precise vocabulary.** Use words such as *Ablenkung*, *Datenschutz*, *zuverlässige Quelle* and *Bildschirmzeit* accurately.
-- **Higher structures.** Include a passive, relative clause or conditional where it fits, especially in the formal writing task.
+- **Higher structures.** Include *man* + active, a relative clause or a conditional where it fits, especially in the formal writing task.
 - **Clear argument in formal writing.** Use paragraphs, topic sentences and linking words such as *zwar*, *allerdings*, *außerdem* and *zum Schluss*.
 
 ## 4. Mark scheme in plain words
@@ -131,7 +131,7 @@ The answer gives frequency, benefits, risks, a conditional sentence and a practi
 - In Listening, note the speaker's attitude, not just the topic. Does the speaker approve, worry or feel addicted?
 - In Speaking, ask the examiner a question in the role-play when the prompt requires it: *Könnten Sie mir sagen, wie ich...?*
 - Use *wenn* + *würde* carefully: the *würde* form goes in both halves or use *hätte/wäre* for "would have/be".
-- Check the passive: *werden* must be present or past and the participle goes at the end.
+- Check *man* + active: the verb takes the third-person singular ending: *Man sieht...*, not *Man sehen...*.
 - In formal writing, avoid *ich will*; use *ich möchte* or *ich wäre dafür, dass...*.
 - Learn to talk about screen-time rules with modals: *Man sollte*, *Man darf nicht*, *Man muss*.
 
@@ -140,7 +140,7 @@ The answer gives frequency, benefits, risks, a conditional sentence and a practi
 - **Using *dass* when you mean *ob*.** *Ich weiß nicht, dass...* is wrong for uncertainty. Use *Ich weiß nicht, ob...*.
 - **Forgetting the infinitive at the end after a modal.** Say *Ich möchte mehr lesen*, not *Ich möchte lesen mehr*.
 - **Mixing up the conditional forms.** *Wenn ich mehr Zeit hätte, würde ich...*, not *Wenn ich mehr Zeit würde, hätte ich...*.
-- **Using the passive without a participle.** *Das Video wird täglich angesehen*, not *Das Video wird täglich sehen*.
+- **Using *man* with the wrong verb form.** Say *Man sieht das Video täglich*, not *Man sehen das Video täglich*. **Fix:** check the third-person singular ending.
 - **Comparing with *wie* instead of *als*.** *Besser als*, not *besser wie*.
 - **Forgetting noun capitals.** *Das Handy*, *die App* and *das Internet* need capital letters.
 - **Writing only about yourself in the formal task.** A formal letter or article often needs a wider audience and a clear purpose.
@@ -149,7 +149,7 @@ The answer gives frequency, benefits, risks, a conditional sentence and a practi
 
 | Term | Simple definition |
 | --- | --- |
-| Passive voice | Form with *werden* + past participle, e.g. *Die App wird benutzt* |
+| *Man* + active | A structure with *man* and an active verb, e.g. *Man benutzt die App* |
 | Conditional | A hypothetical "would" form, e.g. *ich würde lesen* |
 | Konjunktiv II | The German subjunctive form used for polite requests or unreal situations |
 | Relative clause | A describing clause with a relative pronoun and the verb at the end |
@@ -159,4 +159,4 @@ The answer gives frequency, benefits, risks, a conditional sentence and a practi
 
 ## 9. Specification links
 
-Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **Media and technology**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: modal verbs, passive voice, conditional with *würde*, relative clauses, *ob* clauses and separable verbs. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.
+Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **Media and technology**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: modal verbs, *man* + active instead of the passive, conditional with *würde*, relative clauses, *ob* clauses and separable verbs. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.

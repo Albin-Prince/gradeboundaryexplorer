@@ -29,8 +29,8 @@ You translate a short French passage into natural English. Marks reward accurate
 - **False friends:** *actuellement* = currently; *éventuellement* = possibly; *assister à* = to attend; *demander* = to ask; *la librairie* = bookshop.
 - **Pronouns:** *il le lui donne* can hide who gives what to whom; trace each pronoun back.
 - **Causative *faire*:** *faire réparer* = to have something repaired.
-- **Passive voice:** *a été construit* = was built; the doer may be omitted or introduced by *par*.
-- **Subjunctive and complex sentences:** identify the main clause first, then the subordinate clause.
+- **Present passive with *par*:** *est construit par* = is built by; use the present passive only, with *par* introducing the doer.
+- **Complex sentences:** identify the main clause first, then the subordinate clause.
 - **Words with more than one meaning:** *le temps* = time or weather; *la note* = note or mark.
 
 ## 3. What the examiner wants

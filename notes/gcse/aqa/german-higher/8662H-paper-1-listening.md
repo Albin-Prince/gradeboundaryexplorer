@@ -53,7 +53,7 @@ Use the reading time to look at every question. Underline the key word in each q
 3. Leave a gap for an unclear word and fill it on the second hearing.
 4. Check capital letters for nouns, the verb position, and endings such as `-en`, `-er`, `-st`, `-te`.
 5. Check umlauts and `ß`: `für`, `schön`, `Mädchen`, `Straße`, `heißen`, `müssen`.
-6. Check the grammar of the sentence. If you hear `weil`, expect the verb at the end. If you hear `wurde`, expect a past participle at the end.
+6. Check the grammar of the sentence. If you hear `weil`, expect the verb at the end. If you hear `würde`, expect an infinitive at the end.
 
 ### Higher listening clues
 
@@ -87,17 +87,17 @@ A middle Higher score comes from catching some key words but missing negatives, 
 
 ## 5. Worked example
 
-**Question:** Listen to the interview and answer in English. *Interviewer: Du hast letztes Jahr an einem Umweltprojekt deiner Schule teilgenommen. Warum hast du mitgemacht? Schüler: Eigentlich wollte ich zuerst nicht, weil ich dachte, dass es langweilig wird. Aber meine Freundin hat mich überredet. Wir haben einen Schulgarten angelegt, in dem jetzt Gemüse angebaut wird. Ich finde es toll, weil wir gelernt haben, wie viel Arbeit hinter unserem Essen steckt.*
+**Question:** Listen to the interview and answer in English. *Interviewer: Du hast letztes Jahr an einem Umweltprojekt deiner Schule teilgenommen. Warum hast du mitgemacht? Schüler: Eigentlich wollte ich zuerst nicht, weil ich dachte, dass es langweilig wird. Aber meine Freundin hat mich überredet. Wir haben einen Schulgarten angelegt, in dem wir jetzt Gemüse anbauen. Ich finde es toll, weil wir gelernt haben, wie viel Arbeit hinter unserem Essen steckt.*
 
 1. Why did the student not want to take part at first?
 2. What did the students create?
 3. Why does the student enjoy the project now?
 
-**Model answer:** 1. Because he thought it would be boring. 2. They created a school garden where vegetables are now grown. 3. Because they learned how much work is behind their food.
+**Model answer:** 1. Because he thought it would be boring. 2. They created a school garden where they now grow vegetables. 3. Because they learned how much work is behind their food.
 
-Why this works: `Eigentlich wollte ich zuerst nicht, weil ...` gives the reason. `in dem jetzt Gemüse angebaut wird` is a passive relative clause meaning “where vegetables are now grown”. `Ich finde es toll, weil ...` gives the positive opinion and reason.
+Why this works: `Eigentlich wollte ich zuerst nicht, weil ...` gives the reason. `in dem wir jetzt Gemüse anbauen` is a relative clause meaning “where we now grow vegetables”. `Ich finde es toll, weil ...` gives the positive opinion and reason.
 
-**Dictation practice:** hear *Am Wochenende wurde in unserer Schule ein Konzert organisiert, das viele Besucher angelockt hat.* Check: `Am` capital because it starts the sentence; `Wochenende`, `Schule`, `Konzert` and `Besucher` are nouns; `wurde ... organisiert` is the past passive; `das ... angelockt hat` is a relative clause with the verb at the end.
+**Dictation practice:** hear *Am Wochenende hat man in unserer Schule ein Konzert organisiert, das viele Besucher angelockt hat.* Check: `Am` capital because it starts the sentence; `Wochenende`, `Schule`, `Konzert` and `Besucher` are nouns; `hat ... organisiert` is the perfect tense with `man`; `das ... angelockt hat` is a relative clause with the verb at the end.
 
 ## 6. Exam tips
 
@@ -116,7 +116,7 @@ Why this works: `Eigentlich wollte ich zuerst nicht, weil ...` gives the reason.
 - **Missing negatives.** `Ich esse kein Fleisch` means the speaker does not eat meat. `Ich finde das nicht gut` is a negative opinion.
 - **Forgetting capital letters in dictation.** All German nouns need capitals.
 - **Writing `ss` instead of `ß`.** If you hear a sharp `s` after a long vowel, the word may use `ß`, as in `heißen`, `Straße` or `groß`.
-- **Missing the participle at the end of a passive or perfect sentence.** Listen for the verb at the end of the clause.
+- **Missing the participle at the end of a perfect sentence.** Listen for the verb at the end of the clause.
 - **Leaving gaps in Section A.** Wrong answers do not lose marks, so guess if needed.
 
 ## 8. Key terms

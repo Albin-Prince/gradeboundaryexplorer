@@ -43,7 +43,7 @@ The Higher tier uses the same three themes as Foundation, but the tasks are hard
 
 ### Vocabulary and grammar at Higher
 
-The Higher tier expects the Foundation vocabulary of about 1,200 items plus about 500 extra Higher items. Grammar is cumulative: Higher includes all Foundation grammar and adds Higher-tier structures such as compound tenses, the passive, and more complex pronoun and subjunctive patterns where they appear on the specification. The notes in this course give original examples; always check the official AQA vocabulary and grammar lists with your teacher.
+The Higher tier expects the Foundation vocabulary of about 1,200 items plus about 500 extra Higher items. Grammar is cumulative: Higher includes all Foundation grammar and adds Higher-tier structures such as the simple future and conditional, the present passive with `par`, relative clauses and more complex pronoun patterns. The notes in this course give original examples; always check the official AQA vocabulary and grammar lists with your teacher.
 
 ## 3. What the examiner wants
 
@@ -62,9 +62,9 @@ Each paper is worth 25%. In listening and reading, marks come from correct answe
 
 **Question:** You are writing about a recent trip for the Higher writing task. Write about 90 words covering: what you did, what you enjoyed and what you would do differently.
 
-**Model answer:** Le week-end dernier, je suis allé à Lyon avec ma famille. Nous avons visité le vieux quartier et nous avons mangé dans un petit restaurant. J'ai beaucoup aimé l'ambiance parce que les rues étaient animées. Cependant, il a plu samedi soir et nous n'avons pas pu faire de promenade. Si je retournais à Lyon, je réserverais un hôtel plus près du centre et je prendrais le train plus tôt pour éviter les embouteillages.
+**Model answer:** Le week-end dernier, je suis allé à Lyon avec ma famille. Nous avons visité le vieux quartier et nous avons mangé dans un petit restaurant. J'ai beaucoup aimé l'ambiance parce que les rues étaient animées. Cependant, il a plu samedi soir et nous n'avons pas pu faire de promenade. La prochaine fois, je réserverai un hôtel plus près du centre et je prendrai le train plus tôt pour éviter les embouteillages.
 
-**Why it works:** It answers all three bullets (about 88 words), uses the perfect tense (`je suis allé`, `nous avons visité`), the conditional (`je réserverais`, `je prendrais`) and connectives (`parce que`, `cependant`, `si`). The spelling and accents are checked.
+**Why it works:** It answers all three bullets (about 88 words), uses the perfect tense (`je suis allé`, `nous avons visité`), the future (`je réserverai`, `je prendrai`) and connectives (`parce que`, `cependant`, `si`). The spelling and accents are checked, and the opinions are justified.
 
 ## 6. Exam tips
 

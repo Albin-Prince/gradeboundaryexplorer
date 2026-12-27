@@ -10,7 +10,7 @@ This Higher tier note covers **Theme 3: Communication and the world around us**.
 | Topics | Travel and tourism, including places of interest; media and technology; the environment and where people live |
 | Papers | All four papers can use this theme |
 | Tier | Higher (8652H): longer texts, opinions with reasons and Higher grammar |
-| Grammar focus | Future and conditional; `si` clauses; passive voice; relative pronouns `qui`, `que`, `dont`, `lequel`; gerund `en` + present participle; comparatives |
+| Grammar focus | Future and conditional; `si` clauses (present + future); present passive with `par`; relative clauses with `qui`, `que`, `où`, `quand`; gerund `en` + present participle; comparatives |
 
 ## 2. What you need to know
 
@@ -26,7 +26,7 @@ This note covers **Theme 3: Communication and the world around us** and the gram
 
 **Task:** Discuss the question: `Que faites-vous pour protéger l'environnement ?` Give two actions and one thing you would like your school to change.
 
-**Tip:** Use a conditional: `Si mon lycée installait des panneaux solaires, nous réduirions notre consommation d'énergie`. Add a present action and a future plan.
+- `Il faudrait installer des panneaux solaires au lycée pour réduire notre consommation d'énergie.` — We would need to install solar panels at school to reduce our energy use.
 
 ### Reading
 
@@ -40,7 +40,7 @@ This note covers **Theme 3: Communication and the world around us** and the gram
 
 **Task:** Write about 150 words about your region, a place you would like to visit and an environmental problem. Explain what people can do and give your opinion.
 
-**Tip:** Use a range of structures: present (`je vis`), perfect (`j'ai visité`), future (`je visiterai`), conditional (`il faudrait`) and a `si` sentence. Add a relative pronoun: `la ville dont je parle`.
+**Tip:** Use a range of structures: present (`je vis`), perfect (`j'ai visité`), future (`je visiterai`), conditional (`il faudrait`) and a `si` sentence. Add a relative pronoun: `la ville que je visite`.
 
 ### Vocabulary for this theme
 
@@ -69,9 +69,9 @@ This note covers **Theme 3: Communication and the world around us** and the gram
 
 ### Grammar for this theme
 
-1. **`Si` clauses.** Use present + future for a real possibility: `Si nous prenons le train, nous arriverons plus tôt`. Use imperfect + conditional for a hypothetical situation: `Si mon village avait plus de pistes cyclables, les habitants feraient moins de trajets en voiture`.
-2. **The passive voice.** The passive focuses on what is done: `Les déchets sont recyclés par la mairie`. Form it with `être` + past participle; the participle agrees with the subject.
-3. **Relative pronouns.** `qui` is the subject (`un site qui attire les touristes`), `que` is the object (`les mesures que nous prenons`), `dont` replaces `de` (`la ville dont je parle`), and `lequel` follows a preposition (`le quartier dans lequel j'habite`).
+1. **`Si` clauses.** Use present + future for a real possibility: `Si nous prenons le train, nous arriverons plus tôt` (If we take the train, we will arrive earlier). For an imaginary situation, use `il faudrait` + infinitive: `Il faudrait plus de pistes cyclables pour réduire les trajets en voiture` (We would need more cycle lanes to reduce car journeys).
+2. **The present passive with `par`.** The passive focuses on what is done: `Les déchets sont recyclés par la mairie` (Waste is recycled by the council). Form it with `être` in the present + past participle + `par`; the participle agrees with the subject. Use the present passive only.
+3. **Relative pronouns.** `qui` is the subject (`un site qui attire les touristes`), `que` is the object (`les mesures que nous prenons`), `où` means where (`la ville où j'habite`) and `quand` means when (`l'été quand il fait chaud`).
 4. **Gerund `en` + present participle.** It means "while" or "by": `On apprend en écoutant des podcasts`. The past participle is for the perfect tense; the present participle ends in `-ant`.
 5. **`Il faudrait` and `on devrait`.** These suggest actions politely: `Il faudrait interdire les sacs en plastique`.
 
@@ -91,9 +91,9 @@ In reading and listening, each correct answer earns a mark; higher-tariff questi
 
 **Question:** Writing task (about 150 words): Describe a place you visited, explain why travel is useful and suggest one way to protect the environment.
 
-**Model answer:** L'été dernier, j'ai visité la Bretagne avec ma famille. Nous avons parcouru un sentier côtier qui longeait la mer et nous avons visité une petite ville dont les maisons étaient en pierre. Ce que j'ai préféré, c'était l'ambiance calme et les produits locaux au marché. À mon avis, voyager est très utile parce que cela nous fait découvrir d'autres cultures et nous aide à devenir plus indépendants. Cependant, les trajets en avion polluent énormément. Si nous voulions réduire notre impact, nous devrions prendre le train quand c'est possible et limiter les vols courts. Dans ma région, il faudrait aussi créer plus de pistes cyclables pour encourager les habitants à laisser leur voiture. Un environnement plus propre améliorerait le cadre de vie de tous.
+**Model answer:** L'été dernier, j'ai visité la Bretagne avec ma famille. Nous avons parcouru un sentier côtier qui longeait la mer et nous avons visité une petite ville où les maisons étaient en pierre. J'ai surtout aimé l'ambiance calme et les produits locaux au marché. À mon avis, voyager est très utile parce que cela nous fait découvrir d'autres cultures et nous aide à devenir plus indépendants. Cependant, les trajets en avion polluent énormément. Si nous prenons le train quand c'est possible, nous polluons moins. Dans ma région, il faudrait aussi créer plus de pistes cyclables pour encourager les habitants à laisser leur voiture. Un environnement plus propre améliorerait le cadre de vie de tous.
 
-**Why it works:** It covers the past visit, the opinion on travel and an environmental solution, uses the perfect, imperfect, present and conditional, relative pronouns (`qui`, `dont`, `ce que`), `si` + imperfect + conditional, and connectives (`cependant`, `si`, `dans ma région`).
+**Why it works:** It covers the past visit, the opinion on travel and an environmental solution, uses the perfect, imperfect, present and conditional, relative pronouns (`qui`, `que`, `où`), a real `si` + present + future sentence, and connectives (`cependant`, `si`, `dans ma région`).
 
 ## 6. Exam tips
 
@@ -103,7 +103,7 @@ In reading and listening, each correct answer earns a mark; higher-tariff questi
 - In reading, do not panic at unknown words; use the sentence around them.
 - In speaking, give one opinion with a reason and one example; avoid one-word answers.
 - In writing, include a `si` sentence and a relative pronoun to reach Higher range.
-- Check the agreement of past participles with `être` and in the passive.
+- Check the agreement of past participles with `être` and in the present passive.
 
 ## 7. Common mistakes
 
@@ -111,7 +111,7 @@ In reading and listening, each correct answer earns a mark; higher-tariff questi
 - **Confusing `que` and `qui`.** `Qui` is the subject; `que` is the object.
 - **Saying `je suis d'accord` with a question that asks for a fact.** Read the question carefully.
 - **Forgetting the present participle ending.** `En recyclant`, not `en recyclé`.
-- **Using `dont` without the `de` idea.** Use `dont` only when the verb needs `de`, as in `parler de`.
+- **Forgetting `que` for the object.** Use `que` when the relative pronoun is the object: `les mesures que nous prenons`.
 - **Mixing up `la campagne` (countryside) and `le pays` (country).**
 - **Giving a vague solution.** Say who should do what: `la mairie devrait...`, `les élèves pourraient...`.
 
@@ -122,7 +122,7 @@ In reading and listening, each correct answer earns a mark; higher-tariff questi
 | Durable | Able to continue without harming the environment; sustainable. |
 | Pollution | Harmful substances in air, water or soil. |
 | Renewable energy | Energy from sources that do not run out, such as wind or sun. |
-| Passive voice | A structure where the subject receives the action, such as `est recyclé`. |
+| Present passive | A structure where the subject receives the action in the present, such as `est recyclé par`. |
 | Relative pronoun | A word such as `qui` or `que` that joins two ideas. |
 | Gerund | The `en` + `-ant` form meaning "by" or "while". |
 | `Si` clause | A sentence with `si` (if) and a main clause. |
@@ -130,4 +130,4 @@ In reading and listening, each correct answer earns a mark; higher-tariff questi
 
 ## 9. Specification links
 
-This note covers **AQA GCSE French 8652H**: 3.1 Themes, **Theme 3 Communication and the world around us** (3.1.7 Travel and tourism, including places of interest; 3.1.8 Media and technology; 3.1.9 The environment and where people live). Grammar links to **3.2.2 Higher tier grammar** (`si` clauses, passive voice, relative pronouns, gerund and modal verbs). Vocabulary is an original revision set. Confirm your tier entry and current specification with your teacher.
+This note covers **AQA GCSE French 8652H**: 3.1 Themes, **Theme 3 Communication and the world around us** (3.1.7 Travel and tourism, including places of interest; 3.1.8 Media and technology; 3.1.9 The environment and where people live). Grammar links to **3.2.2 Higher tier grammar** (`si` clauses with present + future, present passive with `par`, relative clauses, gerund and modal verbs). Vocabulary is an original revision set. Confirm your tier entry and current specification with your teacher.

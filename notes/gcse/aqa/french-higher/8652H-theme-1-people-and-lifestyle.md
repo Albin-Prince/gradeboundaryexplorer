@@ -89,7 +89,7 @@ In listening and reading, each correct answer earns a mark; at Higher you often 
 
 **Question:** Writing task (about 90 words): Describe your daily routine, how you stay healthy and what you would like to do after your exams.
 
-**Model answer:** En semaine, je me lève à sept heures et je me prépare rapidement. Après les cours, je participe au club de sport et je limite le temps passé devant mon écran. Je fais attention à ce que je mange parce que je veux rester en forme, surtout pendant la période des examens. Si je réussis mes examens, j'aimerais poursuivre des études de biologie et, plus tard, travailler dans la santé. En revanche, je voudrais aussi prendre une année pour voyager.
+**Model answer:** En semaine, je me lève à sept heures et je me prépare rapidement. Après les cours, je participe au club de sport et je limite le temps passé devant mon écran. Je fais attention à ce que je mange parce que je veux rester en forme, surtout pendant la période des examens. Si je réussis mes examens, je poursuivrai des études de biologie et, plus tard, je travaillerai dans la santé. En revanche, je voudrais aussi prendre une année pour voyager.
 
 **Why it works:** It covers the routine, health and future plans, uses reflexive verbs (`je me lève`, `je me prépare`), a time phrase, a reason, `depuis`-style present context and a conditional (`j'aimerais`, `je voudrais`).
 

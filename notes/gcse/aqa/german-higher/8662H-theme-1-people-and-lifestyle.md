@@ -1,6 +1,6 @@
 **Specification:** AQA GCSE German (Higher) 8662H · **Topic:** Theme 1: People and Lifestyle · **Tier:** Higher
 
-This note covers **Theme 1: People and lifestyle** — Identity and relationships with others, Healthy living and lifestyle, and Education and work. The grammar points covered are reflexive verbs, the conditional (`Konjunktiv II`), relative clauses, dative prepositions and verbs, the genitive, and infinitive clauses with `um ... zu`.
+This note covers **Theme 1: People and lifestyle** — Identity and relationships with others, Healthy living and lifestyle, and Education and work. The grammar points covered are reflexive verbs, the conditional (`Konjunktiv II`), relative clauses, dative prepositions and verbs, the genitive for recognition in Listening and Reading only, and infinitive clauses with `um ... zu`.
 
 ## 1. At a glance
 
@@ -11,7 +11,7 @@ This note covers **Theme 1: People and lifestyle** — Identity and relationship
 | Papers | All four papers: Listening, Speaking, Reading and Writing |
 | Tier | Higher (grades 4–9) |
 | Vocabulary | Family, relationships, health, lifestyle, school, education, jobs and future plans |
-| Grammar | Reflexive verbs; conditional; relative clauses; dative prepositions and verbs; genitive; `um ... zu` |
+| Grammar | Reflexive verbs; conditional; relative clauses; dative prepositions and verbs; genitive (Listening and Reading only); `um ... zu` |
 | Task focus | Longer descriptions, opinions with reasons, advice, future plans and texts about relationships, health, school and work |
 
 ## 2. What you need to know
@@ -83,7 +83,7 @@ Exam tip: check relative clauses. The relative pronoun agrees in gender and case
 
 **4. Dative prepositions and verbs.** `mit`, `nach`, `zu`, `bei` and `aus` take the dative. Masculine and neuter articles change to `dem`/`einem`; feminine stays `der`/`einer`: `Ich wohne bei meinen Großeltern.` (I live with my grandparents.) `Nach dem Unterricht gehe ich nach Hause.` (After lessons I go home.) Some verbs also take the dative: `Ich helfe meiner Mutter.` (I help my mother.) `Das Buch gehört meinem Bruder.` (The book belongs to my brother.) In the plural, the noun adds `-n` if possible: `mit meinen Freunden` (with my friends).
 
-**5. Genitive.** The genitive shows possession and often uses `von` in speech, but you should recognise and use forms such as `wegen meines Berufs` (because of my job) and `die Meinung meiner Eltern` (my parents' opinion). Masculine and neuter nouns add `-s` or `-es`: `das Zimmer meines Bruders` (my brother's room); feminine and plural nouns do not add an ending: `die Wohnung meiner Tante` (my aunt's flat).
+**5. Genitive (Listening and Reading only).** You need to recognise the genitive for possession after prepositions such as `wegen` and `während`: `wegen meines Berufs` (because of my job), `die Meinung meiner Eltern` (my parents' opinion). Masculine and neuter nouns add `-s` or `-es` (`das Zimmer meines Bruders`); feminine and plural nouns add no ending (`die Wohnung meiner Tante`). In your own speaking and writing, use `von` + dative instead: `das Zimmer von meinem Bruder`, `die Wohnung von meiner Tante`.
 
 **6. `Um ... zu` clauses.** Use `um ... zu` + infinitive to say “in order to”: `Ich lerne viel, um gute Noten zu bekommen.` (I study a lot in order to get good grades.) `Um fit zu bleiben, mache ich jeden Tag Sport.` (To stay fit, I do sport every day.) Separable verbs put the prefix inside `zu`: `Ich stehe früh auf, um pünktlich zur Schule zu kommen.` (I get up early in order to get to school on time.)
 
@@ -141,10 +141,10 @@ The answer covers every bullet, uses a conditional (`würde`), a relative clause
 | Der Relativsatz | A relative clause that gives more information about a noun and ends with the verb. |
 | Das Relativpronomen | The word such as `der`, `die` or `das` that introduces a relative clause. |
 | Der Dativ | The case used after prepositions such as `mit`, `nach` and `zu` and after some verbs. |
-| Der Genitiv | The case used to show possession, for example `meines Bruders`. |
+| Der Genitiv | The case used to show possession, needed for recognition in Listening and Reading only, for example `meines Bruders`. |
 | Die Infinitivgruppe | An infinitive clause such as `um ... zu` or `ohne ... zu`. |
 | Die Ausbildung | Education or training that prepares you for a job. |
 
 ## 9. Specification links
 
-This note covers **AQA GCSE German 8662H Higher, Theme 1: People and lifestyle** — Topic 1 Identity and relationships with others, Topic 2 Healthy living and lifestyle, and Topic 3 Education and work. Grammar points covered: reflexive verbs; conditional (`Konjunktiv II`); relative clauses; dative prepositions and verbs; genitive; and `um ... zu` clauses. It supports Paper 1 Listening, Paper 2 Speaking, Paper 3 Reading and Paper 4 Writing. Confirm your tier entry and any specification updates with your teacher.
+This note covers **AQA GCSE German 8662H Higher, Theme 1: People and lifestyle** — Topic 1 Identity and relationships with others, Topic 2 Healthy living and lifestyle, and Topic 3 Education and work. Grammar points covered: reflexive verbs; conditional (`Konjunktiv II`); relative clauses; dative prepositions and verbs; genitive (Listening and Reading only); and `um ... zu` clauses. It supports Paper 1 Listening, Paper 2 Speaking, Paper 3 Reading and Paper 4 Writing. Confirm your tier entry and any specification updates with your teacher.

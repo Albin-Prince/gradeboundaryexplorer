@@ -99,7 +99,7 @@ For listening and reading, marks come from accurate comprehension, not from copy
 - In reading, find the writer's opinion words (`je trouve que`, `à mon avis`, `heureusement`).
 - In listening, write numbers and dates carefully; `deux` and `douze` are easy to confuse.
 - In speaking, ask the examiner a question if the task allows it: `Et vous, vous aimez les festivals ?`
-- In writing, include one `si` sentence: `Si j'avais plus de temps, je ferais de la musique`.
+- In writing, include one real `si` sentence: `Si j'ai plus de temps, je ferai de la musique`.
 - Check every past participle for agreement after `être`.
 - Avoid translating English idioms word for word into French.
 

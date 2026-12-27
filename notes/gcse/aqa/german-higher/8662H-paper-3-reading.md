@@ -47,7 +47,7 @@ Texts often combine themes and include opinions, contrasts and cause-and-effect 
 1. Read the whole passage once to understand the topic and tense.
 2. Translate sentence by sentence. Find the verb first, then the subject, then the rest.
 3. Keep the meaning natural. `Ich bin müde` becomes “I am tired”, not “I am tiredness”.
-4. Watch for complex grammar. A passive such as `werden gebaut` means “are built”; a conditional such as `würde fahren` means “would travel”; a relative clause describing a noun can be translated with “which”, “who” or “that”.
+4. Watch for complex grammar. A conditional such as `würde fahren` means “would travel”; a `man` sentence such as `Man baut Häuser` means “people build houses”; a relative clause describing a noun can be translated with “which”, “who” or “that”.
 5. Check names, numbers and places.
 6. Read your English translation to check it makes sense.
 
@@ -62,7 +62,7 @@ Texts often combine themes and include opinions, contrasts and cause-and-effect 
 | `nicht nur ... sondern auch` | not only ... but also | Shows two linked points |
 | `gern` / `lieber` / `am liebsten` | like / prefer / most of all | Shows preference |
 | `eigentlich` | actually | Often introduces the real opinion |
-| `wurde ... gebaut` | was built | Passive past tense |
+| `man baut` | people build / one builds | `man` + active verb |
 
 ## 3. What the examiner wants
 
@@ -94,7 +94,7 @@ In reading, a middle Higher score comes from finding key words but missing negat
 
 **Model answer:** 1. They are going on a trip to the mountains. 2. They will walk for four hours. 3. Because it is cold at the top. 4. They meet at the train station at eight o'clock.
 
-**Higher practice:** read and translate this short passage into English: *In unserer Stadt wird seit Kurzem ein neues Projekt unterstützt, das Familien beim Energiesparen helfen soll. Wer möchte, kann sich bei der Stadtverwaltung anmelden, um einen kostenlosen Beratungstermin zu bekommen. Obwohl viele Familien zuerst skeptisch waren, sagen die meisten, dass sie dadurch ihre Stromrechnung gesenkt haben.*
+**Higher practice:** read and translate this short passage into English: *In unserer Stadt unterstützt man seit Kurzem ein neues Projekt, das Familien beim Energiesparen helfen soll. Wer möchte, kann sich bei der Stadtverwaltung anmelden, um einen kostenlosen Beratungstermin zu bekommen. Obwohl viele Familien zuerst skeptisch waren, sagen die meisten, dass sie dadurch ihre Stromrechnung gesenkt haben.*
 
 **Model answer:** In our city a new project has recently been supported which is meant to help families save energy. Anyone who wants to can register with the city administration in order to get a free advice appointment. Although many families were sceptical at first, most say that they have reduced their electricity bill as a result.
 
@@ -105,7 +105,7 @@ In reading, a middle Higher score comes from finding key words but missing negat
 - In Section A, mark the line where you found each answer. This helps you check negatives and contrasts.
 - If a word is unfamiliar, look at the words around it and the topic.
 - In translation, leave a gap for one unknown word rather than writing nonsense.
-- Check that your English translation uses the right tense and handles passives and conditionals correctly.
+- Check that your English translation uses the right tense and handles conditionals and `man` sentences correctly.
 - Never copy a whole German sentence into an English answer.
 
 ## 7. Common mistakes
@@ -114,7 +114,7 @@ In reading, a middle Higher score comes from finding key words but missing negat
 - **Ignoring negatives and contrasts.** `Ich esse kein Fleisch` means the person does not eat meat. `Obwohl ...` introduces a surprising fact.
 - **Translating word for word.** German word order is different, so make the English sound natural.
 - **Missing the tense in translation.** `Wir sind gefahren` is past; `Wir fahren` is present; `Wir werden fahren` is future.
-- **Missing the passive in translation.** `Das Haus wird gebaut` means “The house is being built”, not “The house builds”.
+- **Missing `man` in translation.** `Man baut das Haus` means “People are building the house” or “The house is being built”, not “The house builds”.
 - **Writing extra, wrong detail.** For “how long”, write only the time, not the whole day's plan.
 - **Spending too long on one gap.** Move on and return if there is time.
 

@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) French (Higher) 1FR1H · **Topic:** Travel and Tourism
 
-This **Higher tier** note covers Edexcel thematic context 6, **Travel and tourism**. It practises listening, speaking, reading and writing, and covers these grammar points: the perfect tense with *avoir* and *être*, the imperfect, the pluperfect, the future, the conditional, the present participle (*en* + -ant) and relative pronouns.
+This **Higher tier** note covers Edexcel thematic context 6, **Travel and tourism**. It practises listening, speaking, reading and writing, and covers these grammar points: the perfect tense with *avoir* and *être*, the imperfect, the future, the conditional, the present participle (*en* + -ant), relative pronouns and the present passive with *par*.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This **Higher tier** note covers Edexcel thematic context 6, **Travel and touris
 | Tier | Higher (1FR1H); builds on Foundation |
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Likely topics | Holidays, accommodation, tourist attractions, travel problems and plans |
-| Key grammar | Perfect, imperfect, pluperfect, future, conditional, *en* + present participle, relative pronouns |
+| Key grammar | Perfect, imperfect, future, conditional, *en* + present participle, relative pronouns, present passive with *par* |
 | Skills | Listening, Speaking, Reading, Writing, Vocabulary, Grammar |
 
 ## 2. What you need to know
@@ -25,7 +25,7 @@ Describe a past holiday, a problem and a future plan. *L'été dernier, je suis 
 
 ### Reading
 
-Read a travel blog or hotel review. Look for the pluperfect (*j'avais réservé*, *nous étions déjà partis*) and *en* + present participle (*en arrivant à la gare*). Higher texts may include passive forms (*le musée a été rénové*) and relative pronouns (*le village que nous avons visité*). **Exam tip:** track who did what and when; a pluperfect event happened before another past event.
+Read a travel blog or hotel review. Look for the imperfect (*il faisait beau*, *nous visitions*) and *en* + present participle (*en arrivant à la gare*). Higher texts may include the present passive with *par* (*le musée est rénové par la ville*) and relative pronouns (*le village que nous avons visité*). **Exam tip:** track who did what and when; use the imperfect for description and the perfect for completed actions.
 
 ### Writing
 
@@ -54,18 +54,18 @@ Write a hotel review or a travel article. *Nous avons séjourné dans un petit h
 
 1. **Perfect with *avoir* and *être*:** most verbs use *avoir*; movement and reflexive verbs use *être* with agreement. *Nous avons visité Paris et elle est partie en Bretagne.* (We visited Paris and she went to Brittany.)
 2. **Imperfect for background:** *Il faisait beau et les rues étaient calmes.* (The weather was fine and the streets were quiet.)
-3. **Pluperfect (Higher):** imperfect of *avoir* or *être* + past participle. *Quand nous sommes arrivés, l'hôtel avait déjà fermé.* (When we arrived, the hotel had already closed.)
+3. **Present passive with *par* (Higher):** form it with *être* in the present + past participle + *par*. *Le château est visité par des milliers de touristes.* (The castle is visited by thousands of tourists.) *Les chambres sont réservées par les clients.* (The rooms are booked by guests.) The past participle agrees with the subject.
 4. **Future and conditional:** *Je visiterai Lyon l'année prochaine* (I will visit Lyon next year); *Je visiterais volontiers le Canada* (I would gladly visit Canada).
 5. ***En* + present participle (Higher):** *En marchant dans la vieille ville, j'ai découvert une petite boulangerie.* (While walking in the old town, I discovered a small bakery.)
-6. **Relative pronouns:** *qui, que, où, dont*. *La ville que je préfère est celle où ma famille habite.* (The town I prefer is the one where my family lives.)
-7. **Conditional with *si*:** *Si j'avais plus de temps, je ferais le tour de la France.* (If I had more time, I would travel around France.)
+6. **Relative pronouns:** *qui*, *que*, *où*. *La ville que je préfère est Nice, où ma famille habite.* (The town I prefer is Nice, where my family lives.)
+7. ***Si* + present + future:** *Si j'ai plus de temps, je ferai le tour de la France.* (If I have more time, I will travel around France.)
 
 ## 3. What the examiner wants
 
 - **Clear narrative:** organise past events in order with time connectives.
-- **Tense contrast:** use perfect for actions, imperfect for description and pluperfect for earlier events.
+- **Tense contrast:** use the perfect for completed actions, the imperfect for description and the present passive with *par* to focus on what is done.
 - **Varied opinions:** evaluate places and services with reasons, not just *c'était bien*.
-- **Higher structures:** include a pluperfect, an *en* + present participle or a relative pronoun.
+- **Higher structures:** include a present passive with *par*, an *en* + present participle or a relative pronoun.
 - **Useful detail:** mention transport, accommodation, activities and a problem or surprise.
 
 ## 4. Mark scheme in plain words
@@ -94,7 +94,7 @@ A middle answer lists holiday activities in simple past sentences. A top answer 
 - **Mixing *avoir* and *être*.** Say *je suis allé(e)*, not *j'ai allé*.
 - **Forgetting agreement with *être*.** Write *elle est partie*, *nous sommes partis*.
 - **Using the imperfect for a single completed event.** Use the perfect: *Nous avons visité le musée*, not *nous visitions* for one visit.
-- **Forgetting the pluperfect.** Use *avait* or *était* + past participle for an earlier event: *l'hôtel avait fermé*.
+- **Forgetting agreement in the present passive.** The past participle agrees with the subject: *les chambres sont réservées*, not *réservé*.
 - **Writing *en + infinitive*.** *En* + present participle ends in -ant: *en arrivant*, not *en arriver*.
 - **Using *visiter* for people.** *Visiter* is for places; use *rendre visite à* for people.
 
@@ -104,7 +104,7 @@ A middle answer lists holiday activities in simple past sentences. A top answer 
 | --- | --- |
 | Perfect tense | Past tense for completed events, using *avoir* or *être* |
 | Imperfect | Past tense for descriptions, weather and background |
-| Pluperfect | Past-in-the-past, using *avait/était* + past participle |
+| Present passive | *Être* + past participle + *par* in the present, as in *est visité par* |
 | Present participle | Verb form ending in -ant, used with *en* for "while doing" |
 | Relative pronoun | A word linking clauses, such as *qui*, *que* or *où* |
 | Agreement | Matching a past participle to the subject when using *être* |
@@ -113,4 +113,4 @@ A middle answer lists holiday activities in simple past sentences. A top answer 
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 6: Travel and tourism**, across all four papers. Grammar points covered: perfect tense with *avoir* and *être*, imperfect, pluperfect, future, conditional, *en* + present participle and relative pronouns. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 6: Travel and tourism**, across all four papers. Grammar points covered: perfect tense with *avoir* and *être*, imperfect, future, conditional, present passive with *par*, *en* + present participle and relative pronouns. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.

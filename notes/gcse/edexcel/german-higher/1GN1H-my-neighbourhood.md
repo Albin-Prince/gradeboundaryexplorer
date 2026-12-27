@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) German (Higher) 1GN1H · **Topic:** My Neighbourhood
 
-This note covers the Edexcel Higher-tier thematic context **My neighbourhood** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including prepositions with cases, *es gibt*, relative clauses, the passive and comparisons.
+This note covers the Edexcel Higher-tier thematic context **My neighbourhood** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including prepositions with cases, *es gibt*, relative clauses, *man* + active and comparisons.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Edexcel Higher-tier thematic context **My neighbourhood** a
 | Where assessed | Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing |
 | Tier | Higher (1GN1H). Higher tasks expect more detail, comparison and opinion. |
 | Skills in this note | Listening, Speaking, Reading, Writing, vocabulary and grammar for this context |
-| Grammar focus | Prepositions with dative and accusative; *es gibt*; relative clauses; the passive; comparisons |
+| Grammar focus | Prepositions with dative and accusative; *es gibt*; relative clauses; *man* + active; comparisons |
 | Question styles | Comprehension, dictation, picture task, role-play, informal and formal writing, translation |
 
 ## 2. What you need to know
@@ -46,7 +46,7 @@ Useful phrases:
 
 **Practice text:**
 
-> In unserer Kleinstadt hat sich in den letzten Jahren viel verändert. Früher gab es nur einen kleinen Supermarkt, aber jetzt gibt es ein neues Einkaufszentrum am Bahnhof. Viele Jugendliche freuen sich über das Kino, das dort eröffnet wurde. Einige ältere Bewohner kritisieren jedoch, dass die Mieten in der Innenstadt gestiegen sind. Die Stadt will außerdem mehr Bäume pflanzen und den Busverkehr verbessern, damit die Menschen weniger mit dem Auto fahren.
+> In unserer Kleinstadt hat sich in den letzten Jahren viel verändert. Früher gab es nur einen kleinen Supermarkt, aber jetzt gibt es ein neues Einkaufszentrum am Bahnhof. Viele Jugendliche freuen sich über das Kino, denn dort kann man jetzt jeden Abend Filme sehen. Einige ältere Bewohner kritisieren jedoch, dass die Mieten in der Innenstadt gestiegen sind. Die Stadt will außerdem mehr Bäume pflanzen und den Busverkehr verbessern, damit die Menschen weniger mit dem Auto fahren.
 
 | Question | Answer |
 | --- | --- |
@@ -94,9 +94,9 @@ For the informal task, describe your area, give two good points and one problem,
 3. **Relative clauses.** A relative pronoun (*der*, *die*, *das*, *den*, *dem*) agrees with the noun before it. The verb goes to the end of the relative clause.
    - *Das ist das Café, das ich am besten finde.* — That is the café that I like best.
    - *Meine Nachbarin, die neben uns wohnt, ist sehr freundlich.* — My neighbour, who lives next to us, is very friendly.
-4. **The passive (Higher).** Form the passive with *werden* plus the past participle. Use it when the action matters more than who does it.
-   - *Die neue Schule wird nächstes Jahr gebaut.* — The new school will be built next year.
-   - *Die Straße wird gerade repariert.* — The road is being repaired at the moment.
+4. ***Man* + active instead of the passive (Higher).** German often uses *man* + an active verb where English uses a passive. Do not use *werden* + past participle to make a passive.
+   - *Man baut nächstes Jahr eine neue Schule.* — A new school will be built next year.
+   - *Man repariert gerade die Straße.* — The road is being repaired at the moment.
 5. **Comparisons.** Use *so ... wie* for equality, *-er als* for "more than", and *am ...-sten* for the superlative.
    - *Mein Viertel ist ruhiger als das Zentrum, aber das Zentrum ist lebendiger.* — My neighbourhood is quieter than the centre, but the centre is livelier.
 6. **Connectors with different word order.** *deshalb* and *trotzdem* are followed by the verb in second position; *weil* and *obwohl* send the verb to the end.
@@ -143,7 +143,7 @@ The answer uses *es gibt*, a relative clause, a comparative, *deshalb* and a sug
 - **Forgetting the verb at the end of a relative clause.** *..., der in der Nähe wohnt*, not *..., der wohnt in der Nähe*.
 - **Using *wie* instead of *als* for comparisons of difference.** *größer als*, not *größer wie*.
 - **Mixing up *deshalb* and *weil* word order.** *Ich fahre Bus, weil der Bahnhof weit ist*; *Der Bahnhof ist weit, deshalb fahre ich Bus.*
-- **Using the passive without *werden*.** In German the passive needs a form of *werden* plus the participle: *Die Straße wird repariert.*
+- **Using a passive form with *werden*.** At GCSE, do not form the passive with *werden* + past participle. Use *man* + an active verb instead: *Man repariert die Straße.*
 - **Giving only negative points.** Show balance and suggest an improvement.
 
 ## 8. Key terms
@@ -153,11 +153,11 @@ The answer uses *es gibt*, a relative clause, a comparative, *deshalb* and a sug
 | Neighbourhood | The local area around your home; *die Nachbarschaft* or *das Viertel* |
 | *es gibt* | German phrase meaning "there is" or "there are", followed by the accusative |
 | Relative clause | A clause that describes a noun, using *der*, *die* or *das*, with the verb at the end |
-| Passive voice | A structure with *werden* plus past participle, where the action is more important than the doer |
+| *Man* + active | A structure with *man* and an active verb, used to say what people do without naming the doer |
 | Dative preposition | A preposition that takes the dative when it describes position, e.g. *in meiner Straße* |
 | Accusative preposition | A preposition that takes the accusative when it describes movement, e.g. *in die Stadt* |
 | Comparative | A form such as *ruhiger* or *lebendiger* used to compare two places |
 
 ## 9. Specification links
 
-Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **My neighbourhood**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: prepositions with dative and accusative, *es gibt* + accusative, relative clauses, the passive with *werden*, comparisons and connectors. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.
+Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **My neighbourhood**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: prepositions with dative and accusative, *es gibt* + accusative, relative clauses, *man* + active instead of the passive, comparisons and connectors. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.

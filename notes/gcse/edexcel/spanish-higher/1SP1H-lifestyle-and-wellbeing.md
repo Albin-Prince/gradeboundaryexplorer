@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE Spanish (1SP1H) · **Topic:** Lifestyle and Wellbeing · **Tier:** Higher
 
-This note covers the Higher-tier thematic context **Lifestyle and wellbeing**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for food, sport, health and mental wellbeing. The grammar focus is on advice, obligation, negative commands and the present subjunctive, which are useful for discussing healthy choices.
+This note covers the Higher-tier thematic context **Lifestyle and wellbeing**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for food, sport, health and mental wellbeing. The grammar focus is on advice, obligation, affirmative *tú* commands and the present subjunctive (five verbs, singular), which are useful for discussing healthy choices.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Higher-tier thematic context **Lifestyle and wellbeing**. I
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Typical topics | Food and drink, sport, routines, physical and mental health, balance |
 | Tier | Higher (1SP1H) |
-| Grammar focus | *soler* and *para* + infinitive; obligation; negative commands; present subjunctive; object pronouns |
+| Grammar focus | *soler* and *para* + infinitive; obligation; affirmative *tú* commands; present subjunctive (five verbs, singular); object pronouns |
 | Question types | Short comprehension, dictation, speaking picture task, role-play and extended writing |
 
 ## 2. What you need to know
@@ -45,7 +45,7 @@ For the Higher writing task, use clear paragraphs: one on your current habits, o
 
 **Practice task:** Write about your lifestyle: what you eat, how much exercise you do, one healthy change you have made and one change you would like to make.
 
-**Exam tip:** Use *para + infinitive* (in order to), *en lugar de* (instead of) and a negative command to show control of structures.
+**Exam tip:** Use *para + infinitive* (in order to), *en lugar de* (instead of) and an affirmative *tú* command to show control of structures.
 
 ### Vocabulary for this thematic context
 
@@ -70,8 +70,8 @@ For the Higher writing task, use clear paragraphs: one on your current habits, o
 ### Grammar for this thematic context
 
 1. **Obligation.** Use *tener que + infinitive* (have to), *deber + infinitive* (should or must) and *hay que + infinitive* (one must). *Debemos dormir más* (We should sleep more).
-2. **Advice with subjunctive.** *Es importante que comamos verduras* (It is important that we eat vegetables). *Recomiendo que hagas ejercicio* (I recommend that you do exercise).
-3. **Negative commands.** *No fumes* (Don't smoke), *no comas tanta sal* (don't eat so much salt), *no os acostéis tarde* (don't go to bed late). Match the command to who you are speaking to.
+2. **Advice with subjunctive (five verbs, singular).** Use *es importante que* or *recomiendo que* with the singular present subjunctive of one of the five verbs: *Es importante que tengas una dieta equilibrada* (It is important that you have a balanced diet). *Recomiendo que hagas ejercicio* (I recommend that you do exercise).
+3. **Affirmative *tú* commands.** *Come más verduras* (Eat more vegetables), *haz ejercicio* (do exercise), *duerme ocho horas* (sleep eight hours). Use these to give friendly advice to one person.
 4. **Object pronouns.** *Lo hago todos los días* (I do it every day). *La comida sana me da energía* (Healthy food gives me energy).
 5. **Purpose and contrast.** *Para mantenerme sano, evito el tabaco* (To stay healthy, I avoid tobacco). *En lugar de ver la televisión, salgo a caminar* (Instead of watching television, I go for a walk). *Aunque me cuesta levantarme pronto, ahora me siento mejor* (Although it is hard for me to get up early, I feel better now).
 
@@ -79,9 +79,9 @@ For the Higher writing task, use clear paragraphs: one on your current habits, o
 
 - **Specific healthy habits.** Name foods, sports, routines and wellbeing activities.
 - **Reasons and consequences.** Explain why a habit is good or bad: *porque me da energía*, *así que me siento mejor*.
-- **Advice language.** Show you can give advice with *deber*, *hay que* or the subjunctive.
+- **Advice language.** Show you can give advice with *deber*, *hay que* or the present subjunctive of the five verbs.
 - **Range of tenses.** Compare past habits with present routines and future plans.
-- **Accuracy with commands and pronouns.** Negative commands have their own endings; learn them as phrases.
+- **Accuracy with commands and pronouns.** Affirmative *tú* commands are irregular for some verbs (*haz*, *ven*, *pon*); learn them as phrases.
 
 ## 4. Mark scheme in plain words
 
@@ -91,7 +91,7 @@ A top level in speaking or writing shows clear communication, varied vocabulary,
 
 **Question:** You are writing an informal article for your school magazine about healthy lifestyles. What do you do to stay healthy, and what advice would you give to other students? Write about 80–90 words. (Practice task.)
 
-**Model answer:** En mi opinión, llevar una vida sana es fundamental. Normalmente como muchas frutas y verduras porque me dan energía. Además, voy al gimnasio tres veces por semana y procuro dormir ocho horas. Antes comía mucha comida basura, pero ahora apenas la como. A mis compañeros les recomendaría que no pasen tanto tiempo delante de las pantallas y que hagan deporte con amigos, porque así se reduce el estrés.
+**Model answer:** En mi opinión, llevar una vida sana es fundamental. Normalmente como muchas frutas y verduras porque me dan energía. Además, voy al gimnasio tres veces por semana y procuro dormir ocho horas. Antes comía mucha comida basura, pero ahora apenas la como. A mis compañeros les recomendaría hacer más deporte con amigos y no pasar tanto tiempo delante de las pantallas, porque así se reduce el estrés.
 
 ## 6. Exam tips
 
@@ -99,12 +99,12 @@ A top level in speaking or writing shows clear communication, varied vocabulary,
 - In listening, note the speaker's attitude: is the habit positive, negative or changing?
 - In the speaking picture task, speculate with *parece que* (it seems that) and *probablemente* (probably).
 - In writing, use *antes* with the imperfect and *ahora* with the present to show a change.
-- Check negative commands and reflexive pronouns carefully.
+- Check affirmative commands and reflexive pronouns carefully.
 - Revise body and health vocabulary through a healthy-week diary.
 
 ## 7. Common mistakes
 
-- **Saying *no fuma* for "don't smoke".** Negative *tú* commands use the subjunctive form *no fumes*. **Fix:** learn five negative commands as whole phrases.
+- **Using a formal command with a friend.** Negative commands are not required at GCSE; use affirmative *tú* commands or *es importante que* + subjunctive for advice: *come más verdura*. **Fix:** learn affirmative commands as whole phrases.
 - **Confusing *deber* and *tener que*.** *Debo* is softer advice or duty; *tengo que* means I have to. **Fix:** ask whether it is advice or obligation.
 - **Using *porque* with a noun.** *Porque* needs a clause; use *por + noun* for "because of": *por el estrés*. **Fix:** check what follows the word.
 - **Forgetting agreement with *sentirse*.** Say *me siento cansada* if the speaker is female. **Fix:** match the adjective to the speaker.
@@ -118,11 +118,11 @@ A top level in speaking or writing shows clear communication, varied vocabulary,
 | Balanced diet | A diet with the right mix of foods for good health. |
 | Wellbeing | The state of feeling healthy, happy and comfortable. |
 | Obligation | Something you must do, shown by *tener que* or *hay que*. |
-| Negative command | An instruction not to do something, such as *no fumes*. |
-| Present subjunctive | A verb form used after wishes and recommendations. |
+| Affirmative *tú* command | An instruction to one person, such as *come más verdura* or *haz ejercicio*. |
+| Present subjunctive | A verb form used after wishes and recommendations, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 | Object pronoun | A short word such as *lo*, *la*, *me* or *nos* that replaces a noun. |
 | Contrast connective | A linking word that shows a difference, such as *aunque* or *sin embargo*. |
 
 ## 9. Specification links
 
-This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Lifestyle and wellbeing**, including food, sport, routine, physical health and mental wellbeing. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: obligation, advice with the present subjunctive, negative commands, object pronouns, and purpose and contrast structures. The vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.
+This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Lifestyle and wellbeing**, including food, sport, routine, physical health and mental wellbeing. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: obligation, advice with the present subjunctive (five verbs, singular), affirmative *tú* commands, object pronouns, and purpose and contrast structures. The vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.

@@ -1,6 +1,6 @@
 **Specification:** AQA GCSE Spanish (8692) Higher tier (8692H) · **Topic:** Theme 2: Popular Culture
 
-This note covers **Theme 2: Popular culture** for the **Higher tier**. It covers the three topics *Free-time activities*, *Customs, festivals and celebrations* and *Celebrity culture*. The grammar points are *gustar*-type verbs, the preterite and imperfect, comparatives and superlatives, the future and conditional, and the present subjunctive after *cuando* for future events.
+This note covers **Theme 2: Popular culture** for the **Higher tier**. It covers the three topics *Free-time activities*, *Customs, festivals and celebrations* and *Celebrity culture*. The grammar points are *gustar*-type verbs, the preterite and imperfect, comparatives and superlatives, the future and conditional, and the present subjunctive of *tener* (singular) after *cuando* for future events.
 
 ## 1. At a glance
 
@@ -9,7 +9,7 @@ This note covers **Theme 2: Popular culture** for the **Higher tier**. It covers
 | Theme | Theme 2: Popular culture |
 | Topics | Free-time activities; Customs, festivals and celebrations; Celebrity culture |
 | Where assessed | All four papers; common in speaking and writing |
-| Key grammar | *Gustar* verbs, preterite and imperfect, comparatives and superlatives, future and conditional, subjunctive after *cuando* |
+| Key grammar | *Gustar* verbs, preterite and imperfect, comparatives and superlatives, future and conditional, present subjunctive of *tener* after *cuando* |
 | Tier | Higher (8692H); builds on the Foundation tier |
 
 ## 2. What you need to know
@@ -110,7 +110,7 @@ Useful sentence starters:
 
 **4. Future and conditional.** Use the future for plans and predictions: *iré*, *tendré*, *me apuntaré*. Use the conditional for wishes and polite preferences: *me gustaría*, *preferiría*. Example: *El año que viene iré a un concierto, aunque me gustaría ir con más amigos.* (Next year I will go to a concert, although I would like to go with more friends.)
 
-**5. Present subjunctive after *cuando* for future events.** When *cuando* refers to the future, use the present subjunctive: *Cuando tenga más tiempo, voy a aprender a tocar la guitarra.* (When I have more time, I am going to learn to play the guitar.) Do not use the future after *cuando* here.
+**5. Present subjunctive after *cuando* for future events.** When *cuando* refers to the future, use the present subjunctive singular of one of the five verbs (*hacer, ser, ir, venir, tener*): *Cuando tenga más tiempo, voy a aprender a tocar la guitarra.* (When I have more time, I am going to learn to play the guitar.) Do not use the future after *cuando* here.
 
 ## 3. What the examiner wants
 
@@ -167,7 +167,7 @@ This answer uses the preterite for completed events, the imperfect for repeated 
 | el/la influencer | A person who promotes products or ideas to followers on social media. |
 | la fama | The state of being famous. |
 | los seguidores | Followers on social media. |
-| el subjuntivo | A verb form used after *cuando* for future events and after wishes or emotions. |
+| el subjuntivo | A verb form used after *cuando* for future events and after wishes or emotions, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 
 ## 9. Specification links
 
@@ -176,7 +176,7 @@ This note covers **AQA GCSE Spanish 8692 Higher tier, Theme 2: Popular culture**
 - **Topic 1:** Free-time activities.
 - **Topic 2:** Customs, festivals and celebrations.
 - **Topic 3:** Celebrity culture.
-- **Grammar points:** *gustar*-type verbs; preterite and imperfect; comparatives and superlatives; future and conditional; present subjunctive after *cuando* for future events.
+- **Grammar points:** *gustar*-type verbs; preterite and imperfect; comparatives and superlatives; future and conditional; present subjunctive of *tener* after *cuando* for future events.
 - **Vocabulary:** an original revision set for this theme, not a copy of the board list.
 
 Check the current AQA specification for the full vocabulary and grammar list. Themes and exam details can change, so confirm your entry with your teacher.

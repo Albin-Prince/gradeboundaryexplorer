@@ -50,7 +50,7 @@ Use the 5 minutes before the recording starts to read every question and underli
 | `hier`, `la semaine dernière`, `il y a deux jours` | Perfect tense |
 | `quand j'étais petit`, `tous les jours` | Imperfect tense |
 | `demain`, `l'année prochaine` | Future tense |
-| `je voudrais`, `j'aimerais`, `si j'avais` | Conditional |
+| `je voudrais`, `j'aimerais`, `il faudrait` | Conditional |
 | `ne ... pas`, `ne ... jamais`, `personne` | Negative meaning |
 | `parce que`, `car`, `grâce à` | A reason follows |
 
@@ -70,7 +70,7 @@ Each question has a points-based mark scheme. A correct fact earns one mark. For
 
 **Question:** You hear this short passage. Listen and answer in English: (1) Why does Léa like her new neighbourhood? (2) What would she like to change?
 
-> J'ai emménagé dans ce quartier il y a deux mois. Ce que j'apprécie, c'est qu'il y a un parc tout près et que les transports en commun sont fréquents, donc je peux aller au lycée sans voiture. En revanche, les loyers sont trop élevés pour les jeunes. Si la mairie construisait plus de logements abordables, ce serait mieux.
+> J'ai emménagé dans ce quartier il y a deux mois. Ce que j'apprécie, c'est qu'il y a un parc tout près et que les transports en commun sont fréquents, donc je peux aller au lycée sans voiture. En revanche, les loyers sont trop élevés pour les jeunes. Si la mairie construit plus de logements abordables, les loyers baisseront.
 
 **Model answer:** (1) There is a park nearby and public transport is frequent, so she can get to school without a car. (2) She would like the council to build more affordable housing (because rents are too high for young people).
 

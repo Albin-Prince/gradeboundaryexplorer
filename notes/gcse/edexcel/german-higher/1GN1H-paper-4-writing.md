@@ -20,7 +20,7 @@ Higher Writing asks you to write with range and accuracy for two different audie
 
 Higher candidates need:
 
-- all Foundation grammar plus Higher-only structures such as the passive, the conditional, relative clauses and more complex pronoun and infinitive constructions;
+- all Foundation grammar plus Higher-only structures such as the conditional, relative clauses, *man* + active and more complex pronoun and infinitive constructions;
 - different tenses: present, perfect or imperfect for past, future and conditional for plans or hypotheses;
 - opinions with reasons, examples and consequences;
 - clear paragraphs and linking words;
@@ -51,7 +51,7 @@ Higher candidates need:
 4. Use the formal register throughout: *Sie*, *Ihnen*, *Ihr*, formal greetings (*Sehr geehrte Damen und Herren*, *Sehr geehrte Frau...*, *Sehr geehrter Herr...*) and formal endings (*Mit freundlichen Grüßen*).
 5. Aim for about 135–145 words. A shorter answer will not show enough range; a very long answer may contain unnecessary errors and take too much time.
 6. Develop each point with a reason, an example and a result. Use *außerdem*, *allerdings*, *deshalb*, *zum Beispiel*, *jedoch* and *abschließend*.
-7. Include Higher-level structures naturally: a passive, a conditional, a relative clause or an *um...zu* clause.
+7. Include Higher-level structures naturally: *man* + active, a conditional, a relative clause or an *um...zu* clause.
 
 **Practice question:** Write a formal email of about 130–150 words to a local leisure centre. Say who you are, suggest changes that would make the centre better for young people and explain why your ideas would help.
 
@@ -75,7 +75,7 @@ You translate short English sentences or a short passage into German. The transl
 | Although it was raining, we decided to go for a walk. | Obwohl es regnete, haben wir beschlossen, einen Spaziergang zu machen. |
 | If I had more time, I would learn another language. | Wenn ich mehr Zeit hätte, würde ich eine andere Sprache lernen. |
 | My brother wants to apply for an internship in Berlin. | Mein Bruder möchte sich um ein Praktikum in Berlin bewerben. |
-| The tickets can be bought online. | Die Tickets können online gekauft werden. |
+| The tickets can be bought online. | Man kann die Tickets online kaufen. |
 | I have been learning German for three years. | Seit drei Jahren lerne ich Deutsch. |
 
 ### Managing the 1 hour 20 minutes
@@ -112,11 +112,11 @@ Question 1 rewards informal tone, relevant ideas and development. Question 2 rew
 
 **Question 2:** Write a formal email of about 130–150 words to a leisure centre suggesting improvements for young people.
 
-**Model answer:** Sehr geehrte Damen und Herren, ich heiße Leonie Brandt und bin sechzehn Jahre alt. Ich schreibe Ihnen, weil ich das Freizeitzentrum in meiner Nachbarschaft regelmäßig besuche und gern zwei Vorschläge machen möchte. Erstens wäre es sinnvoll, die Öffnungszeiten am Wochenende zu verlängern. Viele Jugendliche treiben erst nachmittags Sport, und im Moment wird das Zentrum samstags bereits um sechs Uhr geschlossen. Zweitens fehlt ein günstiger Tarif für Schülerinnen und Schüler. Wenn es einen solchen Tarif gäbe, könnten mehr junge Leute das Schwimmbad und den Fitnessraum nutzen. Außerdem fände ich ein monatliches Sportturnier gut, weil dadurch neue Kontakte entstehen. Ich würde mich freuen, wenn Sie meine Vorschläge prüfen würden. Mit freundlichen Grüßen, Leonie Brandt
+**Model answer:** Sehr geehrte Damen und Herren, ich heiße Leonie Brandt und bin sechzehn Jahre alt. Ich schreibe Ihnen, weil ich das Freizeitzentrum in meiner Nachbarschaft regelmäßig besuche und gern zwei Vorschläge machen möchte. Erstens wäre es sinnvoll, die Öffnungszeiten am Wochenende zu verlängern. Viele Jugendliche treiben erst nachmittags Sport, und im Moment schließt das Zentrum samstags bereits um sechs Uhr. Zweitens fehlt ein günstiger Tarif für Schülerinnen und Schüler. Wenn es einen solchen Tarif gäbe, könnten mehr junge Leute das Schwimmbad und den Fitnessraum nutzen. Außerdem fände ich ein monatliches Sportturnier gut, weil dadurch neue Kontakte entstehen. Ich würde mich freuen, wenn Sie meine Vorschläge prüfen würden. Mit freundlichen Grüßen, Leonie Brandt
 
 **English meaning:** Dear Sir or Madam, my name is Leonie Brandt and I am sixteen years old. I am writing to you because I regularly visit the leisure centre in my neighbourhood and would like to make two suggestions. Firstly, it would make sense to extend the opening hours at the weekend. Many young people do sport only in the afternoon, and at the moment the centre closes at six o'clock on Saturdays. Secondly, there is no cheap rate for school pupils. If there were such a rate, more young people could use the swimming pool and the fitness room. I would also like a monthly sports tournament because new contacts could be made through it. I would be pleased if you would consider my suggestions. Kind regards, Leonie Brandt
 
-The formal answer uses *Sie*, a formal opening and ending, structured paragraphs, a conditional, a passive, a relative clause and developed arguments.
+The formal answer uses *Sie*, a formal opening and ending, structured paragraphs, a conditional, a relative clause and developed arguments.
 
 ## 6. Exam tips
 

@@ -40,9 +40,9 @@ You must answer in German. If you do not understand, use a repair phrase: `Entsc
 
 You read a German text aloud. At Higher, the text is at least 50 words. Read clearly and slowly, and pronounce umlauts, endings and consonant clusters carefully. Then answer short questions in German about the text, which also tests your understanding.
 
-Example text: *In meiner Stadt wird seit diesem Jahr ein neues Recyclingprojekt unterstützt. In allen Schulen wurden Behälter für Papier und Plastik aufgestellt, die jeden Tag geleert werden. Obwohl die Schüler zuerst skeptisch waren, beteiligen sich inzwischen die meisten Klassen. Wer eine Idee für ein weiteres Umweltprojekt hat, kann sie auf der Schulwebsite einreichen.*
+Example text: *In meiner Stadt unterstützt man seit diesem Jahr ein neues Recyclingprojekt. In allen Schulen hat man Behälter für Papier und Plastik aufgestellt, die man jeden Tag leert. Obwohl die Schüler zuerst skeptisch waren, beteiligen sich inzwischen die meisten Klassen. Wer eine Idee für ein weiteres Umweltprojekt hat, kann sie auf der Schulwebsite einreichen.*
 
-Prepare tricky words such as `Recyclingprojekt`, `unterstützt`, `Behälter`, `geleert`, `skeptisch` and `beteiligen`. In the short conversation, answer in full sentences: `Ja, das Projekt wird von vielen Klassen unterstützt.` or `Nein, die Schüler waren zuerst nicht begeistert, aber jetzt machen viele mit.`
+Prepare tricky words such as `Recyclingprojekt`, `unterstützen`, `Behälter`, `geleert`, `skeptisch` and `beteiligen`. In the short conversation, answer in full sentences: `Ja, viele Klassen unterstützen das Projekt.` or `Nein, die Schüler waren zuerst nicht begeistert, aber jetzt machen viele mit.`
 
 ### Task 3: Photo card discussion (25 marks)
 
@@ -69,7 +69,7 @@ Add opinions with reasons and examples: `Ich finde das Foto interessant, weil es
 
 ### Higher grammar to use in speaking
 
-Show range, not just correctness. Use the perfect tense for past experiences (`Ich bin nach Berlin gefahren`), the future or `werden` for plans (`Ich werde ...`), modal verbs (`Ich möchte ...`, `Ich sollte ...`) and opinions with `weil` (`..., weil es interessant ist`). Add Higher structures where they fit naturally: a relative clause (`der Ort, an dem ich wohne`), a conditional (`Wenn ich mehr Zeit hätte, würde ich ...`), a passive (`Das Fest wird jedes Jahr gefeiert`) and an `um ... zu` clause (`Um fit zu bleiben, ...`). Do not force structures that do not answer the question.
+Show range, not just correctness. Use the perfect tense for past experiences (`Ich bin nach Berlin gefahren`), the future or `werden` for plans (`Ich werde ...`), modal verbs (`Ich möchte ...`, `Ich sollte ...`) and opinions with `weil` (`..., weil es interessant ist`). Add Higher structures where they fit naturally: a relative clause (`der Ort, an dem ich wohne`), a conditional (`Wenn ich mehr Zeit hätte, würde ich ...`), `man` + active (`Man feiert das Fest jedes Jahr`) and an `um ... zu` clause (`Um fit zu bleiben, ...`). Do not force structures that do not answer the question.
 
 ## 3. What the examiner wants
 
@@ -96,9 +96,9 @@ Show range, not just correctness. Use the perfect tense for past experiences (`I
 
 **Photo card task:** Describe a photo of people cycling in a city and give your opinion.
 
-**Model answer:** `Auf dem Foto sieht man mehrere Menschen, die in einer Stadt Fahrrad fahren. Im Hintergrund befinden sich hohe Gebäude und ein Park, in dem Bäume gepflanzt wurden. Die Radfahrer tragen Helme und wirken entspannt. Ich glaube, das Foto wurde morgens aufgenommen, weil das Licht noch weich ist. Ich finde solche Städte vorbildlich, weil mehr Radwege benutzt werden und dadurch weniger Autos fahren. Wenn ich in dieser Stadt wohnen würde, würde ich wahrscheinlich jeden Tag mit dem Fahrrad zur Schule fahren. Allerdings wäre das im Winter schwieriger, weil es dann oft kalt und dunkel ist.`
+**Model answer:** `Auf dem Foto sieht man mehrere Menschen, die in einer Stadt Fahrrad fahren. Im Hintergrund befinden sich hohe Gebäude und ein Park, in dem man Bäume gepflanzt hat. Die Radfahrer tragen Helme und wirken entspannt. Ich glaube, man hat das Foto morgens aufgenommen, weil das Licht noch weich ist. Ich finde solche Städte vorbildlich, weil die Menschen mehr Radwege benutzen und dadurch weniger Autos fahren. Wenn ich in dieser Stadt wohnen würde, würde ich wahrscheinlich jeden Tag mit dem Fahrrad zur Schule fahren. Allerdings wäre das im Winter schwieriger, weil es dann oft kalt und dunkel ist.`
 
-Both answers use full sentences, give detail and add reasons. The photo card answer adds speculation, a passive relative clause, a conditional and a balanced judgement.
+Both answers use full sentences, give detail and add reasons. The photo card answer adds speculation, a relative clause with `man`, a conditional and a balanced judgement.
 
 ## 6. Exam tips
 

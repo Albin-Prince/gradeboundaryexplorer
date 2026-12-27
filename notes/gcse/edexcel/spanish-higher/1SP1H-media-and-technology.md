@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE Spanish (1SP1H) · **Topic:** Media and Technology · **Tier:** Higher
 
-This note covers the Higher-tier thematic context **Media and technology**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for social media, television, film, music, gaming, online safety and privacy. The grammar focus is on comparing past and present habits, using the gerund, forming the passive with *se* and using the present subjunctive to discuss opinions and recommendations.
+This note covers the Higher-tier thematic context **Media and technology**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for social media, television, film, music, gaming, online safety and privacy. The grammar focus is on comparing past and present habits, using the gerund, forming the passive with *se* and using the present subjunctive (five verbs, singular) to discuss opinions and recommendations.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Higher-tier thematic context **Media and technology**. It g
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Typical topics | Social media, television, film, music, gaming, online safety, privacy, advertising |
 | Tier | Higher (1SP1H) |
-| Grammar focus | Present perfect; imperfect vs present; gerund; passive *se*; present subjunctive |
+| Grammar focus | Present perfect; imperfect vs present; gerund; passive *se*; present subjunctive (five verbs, singular) |
 | Question types | Short comprehension, dictation, picture task, role-play and extended writing |
 
 ## 2. What you need to know
@@ -74,13 +74,13 @@ For the writing tasks, give examples of media you use, explain why, describe a r
 2. **Imperfect versus present.** *Antes veía la televisión todos los días, pero ahora veo series en mi portátil* (Before I watched television every day, but now I watch series on my laptop). Use the imperfect for habitual past actions.
 3. **Gerund.** *Paso mucho tiempo navegando por internet* (I spend a lot of time browsing the internet). *Estoy aprendiendo a editar vídeos* (I am learning to edit videos).
 4. **Passive se.** *Se usan las redes sociales para compartir ideas* (Social media is used to share ideas). *Se puede encontrar mucha información falsa* (A lot of false information can be found).
-5. **Present subjunctive.** *Es importante que protejamos nuestros datos* (It is important that we protect our data). *Aunque me gusten los videojuegos, no quiero jugar toda la noche* (Although I like video games, I don't want to play all night).
+5. **Present subjunctive (five verbs, singular).** Use *es importante que*, *espero que* or *para que* with singular persons of *hacer*, *ser*, *ir*, *venir* and *tener*. *Es importante que tengas cuidado con tus datos* (It is important that you are careful with your data). *Recomiendo que hagas una lista de contraseñas seguras* (I recommend that you make a list of secure passwords).
 
 ## 3. What the examiner wants
 
 - **Specific media examples.** Name a platform, programme, film or activity.
 - **Advantages and disadvantages.** Give a balanced answer with reasons.
-- **Range of structures.** Use the present perfect, a gerund and a subjunctive or passive structure.
+- **Range of structures.** Use the present perfect, a gerund and a present subjunctive (five verbs, singular) or passive structure.
 - **Online safety vocabulary.** Use words such as *privacidad*, *datos personales* and *ciberacoso* accurately.
 - **Clear organisation.** Use connectives such as *además*, *sin embargo*, *por ejemplo* and *por lo tanto*.
 
@@ -92,7 +92,7 @@ Top-level speaking and writing communicates clearly, uses a good range of vocabu
 
 **Question:** Write an article for your school magazine about the advantages and disadvantages of social media for young people. Give your opinion. (Practice task, about 130–150 words.)
 
-**Model answer:** Hoy en día, la mayoría de los jóvenes usa las redes sociales. Por un lado, creo que tienen muchas ventajas: nos permiten comunicarnos con amigos que viven lejos y compartir fotos o ideas. Además, se puede aprender mucho siguiendo cuentas educativas. Por otro lado, hay riesgos importantes. Muchas personas pasan demasiado tiempo mirando la pantalla y, a veces, se comparten noticias falsas. También me preocupa que algunos jóvenes sufran ciberacoso. En mi opinión, las redes sociales son útiles si las usamos de forma responsable. Es importante que protejamos nuestra privacidad y que no aceptemos a desconocidos. En resumen, no deberíamos prohibirlas, pero sí deberíamos aprender a usarlas con cuidado.
+**Model answer:** Hoy en día, la mayoría de los jóvenes usa las redes sociales. Por un lado, creo que tienen muchas ventajas: nos permiten comunicarnos con amigos que viven lejos y compartir fotos o ideas. Además, se puede aprender mucho siguiendo cuentas educativas. Por otro lado, hay riesgos importantes. Muchas personas pasan demasiado tiempo mirando la pantalla y, a veces, se comparten noticias falsas. También me preocupa el ciberacoso que sufren algunos jóvenes. En mi opinión, las redes sociales son útiles si las usamos de forma responsable. Es importante que tengas cuidado con tu privacidad y no compartir información personal con desconocidos. En resumen, no deberíamos prohibirlas, pero sí deberíamos aprender a usarlas con cuidado.
 
 ## 6. Exam tips
 
@@ -107,7 +107,7 @@ Top-level speaking and writing communicates clearly, uses a good range of vocabu
 
 - **Saying *en las redes sociales* incorrectly.** The usual plural phrase is *las redes sociales*. **Fix:** learn it as a set phrase.
 - **Confusing *ver* and *mirar*.** Use *ver* for watching television or a film, and *mirar* for looking at or checking a screen. **Fix:** learn collocations: *ver una serie*, *mirar el móvil*.
-- **Using the present after *es importante que*.** Say *es importante que protejamos*, not *protegemos*. **Fix:** memorise *es importante que* plus subjunctive.
+- **Using the present indicative after *es importante que*.** Say *es importante que tengas cuidado*, not *es importante que tienes cuidado*. **Fix:** memorise *es importante que* + present subjunctive (five verbs, singular).
 - **Using *simpático* for "nice" about a thing.** Use *útil*, *interesante* or *bueno* for media. **Fix:** learn adjectives that describe objects.
 - **Forgetting the accent in *móvil*.** *Movil* without an accent is a spelling error. **Fix:** check accents in digital vocabulary.
 - **Writing only about yourself.** Link your answer to young people or the task's audience. **Fix:** include phrases such as *la mayoría de los jóvenes* and *muchas personas*.
@@ -119,11 +119,11 @@ Top-level speaking and writing communicates clearly, uses a good range of vocabu
 | Present perfect | A past tense using *haber* plus a participle, such as *he usado*. |
 | Gerund | The *-ando* or *-iendo* form used for ongoing actions, such as *navegando*. |
 | Passive se | A structure using *se* to say what is done generally, such as *se usan*. |
-| Subjunctive | A verb form used for wishes, opinions and possibility after certain phrases. |
+| Subjunctive | A verb form used for wishes, opinions and possibility after certain phrases, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 | Digital footprint | The trail of personal data you leave online. |
 | Misinformation | False or misleading information spread online. |
 | Privacy settings | Controls that limit who can see your personal information online. |
 
 ## 9. Specification links
 
-This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Media and technology**, including social media, television, film, music, gaming, online safety and privacy. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: present perfect, imperfect versus present, gerund, passive *se* and present subjunctive. Vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.
+This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Media and technology**, including social media, television, film, music, gaming, online safety and privacy. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: present perfect, imperfect versus present, gerund, passive *se* and the present subjunctive (five verbs, singular). Vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.

@@ -63,7 +63,7 @@ Revise all six contexts: My personal world; Lifestyle and wellbeing; My neighbou
 
 ### Higher-tier language
 
-Higher tier expects a range of tenses and structures. Include the present, a past tense (preterite or perfect), a future or conditional, and at least one complex structure such as *aunque* plus subjunctive, *cuando* plus subjunctive, or a relative clause with *que*. Do not force structures that do not fit the question.
+Higher tier expects a range of tenses and structures. Include the present, a past tense (preterite or perfect), a future or conditional, and at least one complex structure such as *cuando tenga tiempo*, *para que* + present subjunctive (five verbs, singular), or a relative clause with *que*. Do not force structures that do not fit the question.
 
 ## 3. What the examiner wants
 

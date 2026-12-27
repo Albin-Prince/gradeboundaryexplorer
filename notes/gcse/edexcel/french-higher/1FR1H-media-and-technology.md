@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) French (Higher) 1FR1H · **Topic:** Media and Technology
 
-This **Higher tier** note covers Edexcel thematic context 4, **Media and technology**. It practises listening, speaking, reading and writing, and covers these grammar points: present, perfect and imperfect tenses, the future, the conditional, indirect object pronouns, relative pronouns and the subjunctive after *il faut que*.
+This **Higher tier** note covers Edexcel thematic context 4, **Media and technology**. It practises listening, speaking, reading and writing, and covers these grammar points: present, perfect and imperfect tenses, the future, the conditional, indirect object pronouns, relative pronouns and the present passive with *par*.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This **Higher tier** note covers Edexcel thematic context 4, **Media and technol
 | Tier | Higher (1FR1H); builds on Foundation |
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Likely topics | Social media, gaming, music, TV and film, streaming, online safety |
-| Key grammar | Present, perfect and imperfect, future, conditional, indirect object pronouns, relative pronouns, subjunctive |
+| Key grammar | Present, perfect and imperfect, future, conditional, indirect object pronouns, relative pronouns, present passive with *par* |
 | Skills | Listening, Speaking, Reading, Writing, Vocabulary, Grammar |
 
 ## 2. What you need to know
@@ -25,7 +25,7 @@ Give a balanced view of technology. *J'utilise mon portable pour envoyer des mes
 
 ### Reading
 
-Read a survey or opinion column about media. Look for indirect object pronouns (*il me semble*, *elle leur plaît*) and relative pronouns (*qui*, *que*, *dont*). In Higher texts, watch for *il faut que nous protégions nos données* (we must protect our data). **Exam tip:** decide whether each statement is a fact, an opinion or a recommendation.
+Read a survey or opinion column about media. Look for indirect object pronouns (*il me semble*, *elle leur plaît*) and relative pronouns (*qui*, *que*, *où*). In Higher texts, watch for the present passive with *par*: *les données sont protégées par la loi* (data is protected by law). **Exam tip:** decide whether each statement is a fact, an opinion or a recommendation.
 
 ### Writing
 
@@ -53,10 +53,10 @@ Write a short article about whether technology helps learning. *D'un côté, les
 ### Grammar for this thematic context
 
 1. **Three tenses together:** present for habits, perfect for past events, imperfect for old habits. *Avant, je regardais la télévision, mais l'année dernière j'ai découvert une nouvelle série.* (Before, I watched TV, but last year I discovered a new series.)
-2. **Future and conditional:** *je regarderai* (I will watch) and *je regarderais* (I would watch). *À l'avenir, je regarderai moins de vidéos, mais je regarderais plus de documentaires si j'avais le temps.*
+2. **Future and conditional:** *je regarderai* (I will watch) and *je regarderais* (I would watch). *À l'avenir, je regarderai moins de vidéos, mais je regarderai plus de documentaires.* (In future, I will watch fewer videos, but I will watch more documentaries.)
 3. **Indirect object pronouns:** *me, te, lui, nous, vous, leur* before the verb. *Cette application me plaît, mais elle leur coûte trop cher.* (I like this app, but it costs them too much.)
-4. **Relative pronouns:** *qui* (subject), *que* (object), *dont* (of which/whose). *La série que je préfère est celle dont tout le monde parle.* (The series I prefer is the one everyone is talking about.)
-5. **Subjunctive (Higher):** after *il faut que*, *bien que*, *pour que*. *Il faut que nous limitions notre temps d'écran.* (We must limit our screen time.)
+4. **Relative pronouns:** *qui* (subject), *que* (object), *où* (place/time). *La série que je préfère est très populaire.* (The series I prefer is very popular.)
+5. **Present passive with *par* (Higher):** form it with *être* in the present + past participle + *par*. *Les données sont protégées par la loi.* (Data is protected by law.) *Les vidéos sont vues par des millions de personnes.* (Videos are watched by millions of people.) The past participle agrees with the subject.
 6. **Negative with *personne* / *rien*:** *Je ne regarde rien le matin.* (I watch nothing in the morning.)
 7. **Comparatives:** *plus… que*, *moins… que*. *Les livres sont moins rapides que les vidéos, mais ils sont plus profonds.* (Books are less quick than videos, but they are deeper.)
 
@@ -65,7 +65,7 @@ Write a short article about whether technology helps learning. *D'un côté, les
 - **Balanced opinions:** show advantages and disadvantages, then reach a judgement.
 - **Varied tenses:** compare past habits with present use and future intentions.
 - **Precise technology vocabulary:** use *télécharger*, *en ligne*, *données personnelles* accurately.
-- **Complex structures:** include a relative pronoun, an indirect object pronoun and at least one subjunctive or conditional.
+- **Complex structures:** include a relative pronoun, an indirect object pronoun and at least one present passive or conditional.
 - **Justified evaluation:** explain effects on users, not just say technology is good or bad.
 
 ## 4. Mark scheme in plain words
@@ -83,7 +83,7 @@ A middle answer says *j'aime les réseaux sociaux* and lists activities. A top a
 ## 6. Exam tips
 
 - Prepare three facts about your own media habits and three opinions with reasons.
-- Learn the difference between *il faut* + infinitive and *il faut que* + subjunctive.
+- Learn the difference between *il faut* + infinitive and *il faudrait* + infinitive for polite advice.
 - Use *d'un côté… de l'autre côté…* to structure a balanced answer.
 - In listening, note the device or medium first: phone, TV, computer, magazine.
 - Check indirect object pronouns: *lui* and *leur* go before the verb, not after it.
@@ -92,7 +92,7 @@ A middle answer says *j'aime les réseaux sociaux* and lists activities. A top a
 ## 7. Common mistakes
 
 - **Using *il faut que* with an infinitive.** Write *il faut que nous limitions*, not *il faut que limiter*.
-- **Forgetting the subjunctive form.** Learn key forms: *que je fasse, que nous fassions, que tu sois, qu'ils aient*.
+- **Forgetting agreement in the present passive.** The past participle agrees with the subject: *les données sont protégées*, not *protégé*.
 - **Confusing *leur* and *leurs*.** The pronoun *leur* never takes -s; *leurs* is a possessive adjective.
 - **Using *que* as the subject of a relative clause.** Use *qui*: *une application qui aide les élèves*.
 - **Saying *je suis d'accord avec les réseaux sociaux*.** You agree with a person or an idea, not an object: *je suis d'accord avec cette opinion*.
@@ -103,8 +103,8 @@ A middle answer says *j'aime les réseaux sociaux* and lists activities. A top a
 | Term | Simple definition |
 | --- | --- |
 | Indirect object pronoun | A word like *lui* or *leur* showing to or for whom |
-| Relative pronoun | A word like *qui*, *que* or *dont* linking two clauses |
-| Subjunctive | A verb form used after *il faut que* or *bien que* for necessity or opinion |
+| Relative pronoun | A word like *qui*, *que* or *où* linking two clauses |
+| Present passive | *Être* + past participle + *par* in the present, such as *sont protégées par* |
 | Conditional | A form used for hypothetical actions or polite suggestions |
 | Screen time | Time spent using devices with screens, such as phones or computers |
 | Streaming | Watching or listening online without downloading first |
@@ -113,4 +113,4 @@ A middle answer says *j'aime les réseaux sociaux* and lists activities. A top a
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 4: Media and technology**, across all four papers. Grammar points covered: present, perfect and imperfect tenses, future, conditional, indirect object pronouns, relative pronouns and the subjunctive after *il faut que*. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 4: Media and technology**, across all four papers. Grammar points covered: present, perfect and imperfect tenses, future, conditional, indirect object pronouns, relative pronouns and the present passive with *par*. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.

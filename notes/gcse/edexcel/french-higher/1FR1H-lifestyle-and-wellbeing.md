@@ -109,8 +109,8 @@ A middle answer lists healthy activities with simple opinions, mostly in the pre
 | *Depuis* | "For" or "since", used with the present for an ongoing action |
 | Comparative | A structure such as *moins de sucre qu'avant* |
 | Superlative | The most or least, such as *l'activité la plus régulière* |
-| Subjunctive | Verb form used after *il faut que* or *bien que* for necessity or doubt |
+| Higher structure | Grammar expected at Higher beyond the Foundation core, such as *depuis* with the present or the conditional |
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 2: Lifestyle and wellbeing**, across all four papers. Grammar points covered: modal verbs, near future, simple future, imperfect, negatives, *depuis* with the present, comparatives and superlatives. It also models the subjunctive after *il faut que* as a Higher structure. Contexts and requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 2: Lifestyle and wellbeing**, across all four papers. Grammar points covered: modal verbs, near future, simple future, imperfect, negatives, *depuis* with the present, comparatives and superlatives. It also covers *depuis* with the present as a Higher structure. Contexts and requirements can change; confirm your entry and the current specification with your teacher.

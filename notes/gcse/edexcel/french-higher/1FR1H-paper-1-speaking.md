@@ -36,7 +36,7 @@ Use the 15 minutes to read the read-aloud text, prepare the role-play prompts an
 ## 3. What the examiner wants
 
 - **Communication:** complete every task, answer the questions and ask your question in the role-play.
-- **Range:** use varied vocabulary, connectives, opinions and structures, including Higher grammar such as the conditional, perfect, imperfect, pluperfect or subjunctive.
+- **Range:** use varied vocabulary, connectives, opinions and structures, including Higher grammar such as the conditional, perfect, imperfect or present passive with *par*.
 - **Accuracy:** correct verb endings, gender agreement, accents and pronunciation.
 - **Fluency:** keep going at a natural pace; self-correct briefly and continue.
 - **Interaction:** respond to what the teacher asks and develop your answers rather than giving one-word replies.

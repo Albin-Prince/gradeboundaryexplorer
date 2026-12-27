@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) French (Higher) 1FR1H · **Topic:** Studying and My Future
 
-This **Higher tier** note covers Edexcel thematic context 5, **Studying and my future**. It practises listening, speaking, reading and writing, and covers these grammar points: the near future, simple future, conditional, subjunctive, *si* clauses, perfect and imperfect tenses, adverbs and superlatives.
+This **Higher tier** note covers Edexcel thematic context 5, **Studying and my future**. It practises listening, speaking, reading and writing, and covers these grammar points: the near future, simple future, conditional, present passive with *par*, *si* clauses, perfect and imperfect tenses, adverbs and superlatives.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This **Higher tier** note covers Edexcel thematic context 5, **Studying and my f
 | Tier | Higher (1FR1H); builds on Foundation |
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Likely topics | School life, subjects, teachers, future opportunities, work and training |
-| Key grammar | Near future, simple future, conditional, subjunctive, *si* clauses, perfect vs imperfect, adverbs, superlatives |
+| Key grammar | Near future, simple future, conditional, present passive with *par*, *si* clauses, perfect vs imperfect, adverbs, superlatives |
 | Skills | Listening, Speaking, Reading, Writing, Vocabulary, Grammar |
 
 ## 2. What you need to know
@@ -21,11 +21,11 @@ Listen for school opinions and plans: *ma matière préférée*, *j'ai du mal en
 
 ### Speaking
 
-Talk about your studies and future plans with reasons. *L'année prochaine, je vais passer mes examens, puis je vais peut-être étudier les sciences à l'université parce que je m'intéresse à la médecine. Si mes résultats sont bons, j'essaierai de décrocher une bourse.* Add a Higher structure: *Il faudrait que je travaille mon oral.* **Exam tip:** use a *si* clause or a subjunctive to raise the level of your answer.
+Talk about your studies and future plans with reasons. *L'année prochaine, je vais passer mes examens, puis je vais peut-être étudier les sciences à l'université parce que je m'intéresse à la médecine. Si mes résultats sont bons, j'essaierai de décrocher une bourse.* Add a Higher structure: *Mes résultats sont vérifiés par mes professeurs.* **Exam tip:** use a *si* clause or a present passive with *par* to raise the level of your answer.
 
 ### Reading
 
-Read a school prospectus or a careers profile. Look for adverbs (*actuellement*, *souvent*, *malheureusement*) and superlatives (*la matière la plus difficile*). In Higher texts, watch for the subjunctive after *il faut que* and the conditional in polite or hypothetical plans. **Exam tip:** check whether the writer has already decided or is still considering.
+Read a school prospectus or a careers profile. Look for adverbs (*actuellement*, *souvent*, *malheureusement*) and superlatives (*la matière la plus difficile*). In Higher texts, watch for the present passive with *par* and the conditional in polite plans. **Exam tip:** check whether the writer has already decided or is still considering.
 
 ### Writing
 
@@ -54,7 +54,7 @@ Write a formal email to a careers adviser. Use *vous* throughout, give your favo
 
 1. **Near future and simple future:** *Je vais finir le lycée, puis je ferai des études de droit.* (I am going to finish sixth form, then I will study law.)
 2. **Conditional:** *Je voudrais devenir médecin, car je pourrais aider les gens.* (I would like to become a doctor, because I could help people.)
-3. **Subjunctive:** after *il faut que*, *bien que*, *pour que*. *Il faut que je choisisse mes options avant janvier.* (I must choose my options before January.)
+3. **Present passive with *par*:** form it with *être* in the present + past participle + *par*. *Les options sont choisies par les élèves.* (Options are chosen by the pupils.) *Mon bulletin est envoyé par l'école.* (My report is sent by the school.) The past participle agrees with the subject.
 4. ***Si* + present + future:** *Si je travaille régulièrement, j'obtiendrai de bons résultats.* (If I work regularly, I will get good results.)
 5. **Imperfect for former plans:** *Quand j'étais plus jeune, je voulais être vétérinaire.* (When I was younger, I wanted to be a vet.)
 6. **Adverbs:** *rapidement*, *régulièrement*, *heureusement*, *malheureusement*. *Malheureusement, je ne peux pas suivre tous les cours qui m'intéressent.*
@@ -65,7 +65,7 @@ Write a formal email to a careers adviser. Use *vous* throughout, give your favo
 - **Clear plans and reasons:** say what you want to do, why, and what steps you need.
 - **Formality control:** use *vous* and polite structures in formal tasks; use *tu* and friendly tone in informal tasks.
 - **Tense range:** include present, future, conditional and one past tense where it fits.
-- **Complex structures:** use a *si* clause, a relative pronoun or a subjunctive accurately.
+- **Complex structures:** use a *si* clause, a relative pronoun or a present passive accurately.
 - **Specific vocabulary:** name subjects, qualifications, jobs and skills precisely.
 
 ## 4. Mark scheme in plain words
@@ -85,7 +85,7 @@ A middle answer describes school subjects and simple future intentions. A top an
 - Prepare a 60-second answer about school, strengths and future plans, with reasons.
 - Learn formal email phrases: *Je vous écris pour…*, *Pourriez-vous…*, *Je vous remercie…*.
 - Use *si* + present + future for realistic plans; use the conditional for wishes.
-- Learn key subjunctive forms: *que je fasse, que je puisse, que j'aille, que je sois*.
+- Learn the present passive pattern: *être* + past participle + *par*, with agreement: *les cours sont organisés par l'école*.
 - In listening, note whether the speaker is talking about school now, a past experience or a future plan.
 - In reading, underline numbers, subject names and qualification names before matching answers.
 
@@ -93,7 +93,7 @@ A middle answer describes school subjects and simple future intentions. A top an
 
 - **Mixing *tu* and *vous* in a formal email.** Choose *vous* at the start and keep it throughout.
 - **Using the future after *si* for a real condition.** Use present after *si*: *si j'ai le temps*, not *si j'aurai le temps*.
-- **Forgetting the subjunctive after *il faut que*.** Write *il faut que je fasse*, not *il faut que je fais*.
+- **Forgetting agreement in the present passive.** Write *les options sont choisies*, not *les options sont choisi*.
 - **Confusing *l'avenir* and *un avenir*.** Say *à l'avenir* for "in future".
 - **Using *actuellement* to mean "actually".** *Actuellement* means "currently"; "actually" is *en fait*.
 - **Forgetting formal endings.** Close a formal letter with *Je vous prie d'agréer mes salutations distinguées*.
@@ -105,7 +105,7 @@ A middle answer describes school subjects and simple future intentions. A top an
 | Near future | *Aller* + infinitive for something you are going to do |
 | Simple future | One-word future form, such as *je finirai* |
 | Conditional | A form for wishes, polite requests or hypothetical plans |
-| Subjunctive | A verb form used after *il faut que* or *bien que* |
+| Present passive | *Être* + past participle + *par* in the present, as in *sont choisis par* |
 | *Si* clause | A condition clause; real conditions use *si* + present + future |
 | Register | The level of formality, such as *tu* for friends or *vous* for adults |
 | Superlative | The most or least, such as *la matière la plus difficile* |
@@ -113,4 +113,4 @@ A middle answer describes school subjects and simple future intentions. A top an
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 5: Studying and my future**, across all four papers. Grammar points covered: near future, simple future, conditional, subjunctive, *si* clauses, imperfect, adverbs and superlatives. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 5: Studying and my future**, across all four papers. Grammar points covered: near future, simple future, conditional, present passive with *par*, *si* clauses, imperfect, adverbs and superlatives. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.

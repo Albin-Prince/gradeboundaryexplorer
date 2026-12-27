@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE Spanish (1SP1H) · **Topic:** Travel and Tourism · **Tier:** Higher
 
-This note covers the Higher-tier thematic context **Travel and tourism**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for holidays, transport, accommodation, tourist attractions, culture and sustainable travel. The grammar focus is on telling stories in the preterite and imperfect, describing plans, forming the passive with *se* and using the present subjunctive to give recommendations.
+This note covers the Higher-tier thematic context **Travel and tourism**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for holidays, transport, accommodation, tourist attractions, culture and sustainable travel. The grammar focus is on telling stories in the preterite and imperfect, describing plans, forming the passive with *se* and using the present subjunctive (five verbs, singular) to give recommendations.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Higher-tier thematic context **Travel and tourism**. It giv
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Typical topics | Holidays, transport, accommodation, tourist attractions, culture, sustainable tourism |
 | Tier | Higher (1SP1H) |
-| Grammar focus | Preterite vs imperfect; *ir a* + infinitive; perfect tense; passive *se*; present subjunctive |
+| Grammar focus | Preterite vs imperfect; *ir a* + infinitive; perfect tense; passive *se*; present subjunctive (five verbs, singular) |
 | Question types | Short comprehension, dictation, picture task, role-play and extended writing |
 
 ## 2. What you need to know
@@ -74,7 +74,7 @@ For the Higher writing task, tell a story with a beginning, middle and end, then
 2. **Imperfect for background and description.** *Hacía calor y la playa estaba llena* (It was hot and the beach was full). *Mientras mi hermano leía, yo nadaba* (While my brother was reading, I was swimming).
 3. **Plans with *ir a* and the future.** *El año que viene voy a viajar a México* (Next year I am going to travel to Mexico). *Visitaremos tres ciudades diferentes* (We will visit three different cities).
 4. **Passive se for general information.** *En España se habla español en todo el país* (Spanish is spoken throughout Spain). *Se pueden visitar muchos monumentos históricos* (Many historical monuments can be visited).
-5. **Subjunctive for recommendations.** *Es importante que respetemos la cultura local* (It is important that we respect local culture). *Recomiendo que viajes en tren para reducir la contaminación* (I recommend that you travel by train to reduce pollution).
+5. **Present subjunctive for recommendations (five verbs, singular).** Use *es importante que*, *recomiendo que* or *para que* with singular persons of *hacer*, *ser*, *ir*, *venir* and *tener*: *Es importante que tengas respeto por la cultura local* (It is important that you have respect for local culture). *Recomiendo que vayas en tren para reducir la contaminación* (I recommend that you go by train to reduce pollution).
 
 ## 3. What the examiner wants
 
@@ -109,7 +109,7 @@ In speaking and writing, a top-level answer communicates clearly, uses a good ra
 - **Forgetting the personal *a*.** Say *Visité a mis abuelos* when the object is a person. **Fix:** learn the personal *a* rule with examples.
 - **Mixing up *viaje* and *viajé*.** *Viaje* is a noun; *viajé* is a past verb with an accent. **Fix:** check the accent and the role of the word.
 - **Saying *en el hotel* when booking.** Use *en el hotel* for location, but *el alojamiento* for accommodation as a topic. **Fix:** learn collocations.
-- **Using the subjunctive after *aunque* for a fact.** Use the indicative for known facts: *aunque hacía calor*, not *hiciera*. **Fix:** use subjunctive with *aunque* only for uncertain or future situations.
+- **Using the subjunctive after *aunque*.** At GCSE, use the indicative after *aunque* for facts: *aunque hacía calor* (although it was hot). Do not use the imperfect subjunctive.
 - **Writing too little.** Add detail about feelings and atmosphere. **Fix:** use the five senses and *me sentí* (I felt).
 
 ## 8. Key terms
@@ -119,11 +119,11 @@ In speaking and writing, a top-level answer communicates clearly, uses a good ra
 | Preterite | A past tense for completed actions, such as *visité*. |
 | Imperfect | A past tense for background, habits and descriptions, such as *hacía*. |
 | Passive se | A structure using *se* to describe general facts, such as *se habla*. |
-| Subjunctive | A verb form used for recommendations, possibilities and uncertain situations. |
+| Subjunctive | A verb form used for recommendations and purpose, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 | Sustainable tourism | Travel that protects the environment and local communities. |
 | Excursion | A short trip, usually for pleasure or education. |
 | Delay | A situation where transport leaves or arrives late, called *retraso*. |
 
 ## 9. Specification links
 
-This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Travel and tourism**, including holidays, transport, accommodation, tourist attractions, culture and sustainable travel. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: preterite versus imperfect, *ir a* and future plans, passive *se* and present subjunctive for recommendations. Vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.
+This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **Travel and tourism**, including holidays, transport, accommodation, tourist attractions, culture and sustainable travel. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: preterite versus imperfect, *ir a* and future plans, passive *se* and the present subjunctive (five verbs, singular) for recommendations. Vocabulary is an original selection and is not copied from the board list. Confirm the current specification and your entry tier with your teacher.

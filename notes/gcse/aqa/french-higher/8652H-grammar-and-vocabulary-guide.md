@@ -11,7 +11,7 @@ This Higher tier guide explains how to revise the grammar and vocabulary for AQA
 | Grammar | Higher grammar is cumulative: all Foundation grammar plus Higher-tier structures |
 | Where assessed | All four papers: listening, speaking, reading and writing |
 | Best use | Short daily practice; use the theme notes for topic vocabulary in context |
-| Grammar focus | Tenses; pronouns; relative pronouns; passive; `si` clauses; gerund; comparative and superlative; negatives |
+| Grammar focus | Tenses; pronouns; relative clauses; present passive with `par`; `si` clauses with present + future; gerund; comparative and superlative; negatives |
 
 ## 2. What you need to know
 
@@ -31,13 +31,13 @@ This guide covers the grammar and vocabulary revision routine for the Higher tie
 
 ### Higher-tier grammar to add
 
-**Pluperfect.** Form it with the imperfect of `avoir` or `être` plus a past participle: `j'avais déjà mangé` (I had already eaten), `elle était partie` (she had left). Use it for an action before another past action.
+**Present passive with `par`.** Focus on the receiver of the action in the present: `Le livre est lu par les élèves` (The book is read by the pupils). Form it with `être` in the present + past participle + `par`. The past participle agrees with the subject: `Les déchets sont recyclés par la mairie` (Waste is recycled by the council). Use the present passive only.
 
-**Passive voice.** Focus on the receiver of the action: `Le livre est lu par les élèves` (The book is read by the pupils). In the past: `Le livre a été lu`. The past participle agrees with the subject.
+**Perfect and imperfect review.** Use `avoir` or `être` + past participle for completed actions: `J'ai visité Paris` (I visited Paris), `Elle est partie` (She left). The imperfect describes what was happening or used to happen: `Je jouais au football` (I used to play football). Check participle agreement with `être`.
 
-**Relative pronouns.** `qui` is the subject (`la fille qui parle`), `que` is the object (`le film que j'ai vu`), `dont` replaces `de` (`le sujet dont nous parlons`), and `lequel` / `laquelle` / `lesquels` / `lesquelles` follow a preposition (`le quartier dans lequel j'habite`).
+**Relative clauses.** `qui` is the subject (`la fille qui parle`), `que` is the object (`le film que j'ai vu`), `où` means where (`la ville où j'habite`) and `quand` means when (`le jour quand je suis arrivé`).
 
-**`Si` clauses.** Present + future for a real possibility: `Si je travaille, je réussirai`. Imperfect + conditional for a hypothetical situation: `Si j'avais plus de temps, je voyagerais`.
+**`Si` clauses.** Use present + future for a real possibility: `Si je travaille, je réussirai` (If I work, I will succeed). For imaginary situations, use `il faudrait` + infinitive or a conditional form you have learned: `Il faudrait plus de temps pour voyager` (We would need more time to travel). Do not add an imperfect after `si` for imaginary situations.
 
 **Gerund.** `en` + present participle means "while" or "by": `En écoutant des podcasts, j'améliore ma prononciation`. Regular present participle ending is `-ant`; `être` gives `étant` and `avoir` gives `ayant`.
 
@@ -99,13 +99,13 @@ In writing and speaking, a top-band answer uses a range of tenses and structures
 
 | Term | Simple definition |
 | --- | --- |
-| Pluperfect | A past tense meaning "had done", formed with the imperfect of `avoir`/`être` plus a past participle. |
-| Passive | A structure where the subject receives the action, such as `est lu`. |
-| Relative pronoun | A word that joins a clause to a noun, such as `qui`, `que`, `dont`, `où`. |
-| `Si` clause | An "if" sentence: present + future, or imperfect + conditional. |
+| Present passive | A structure where the subject receives the action in the present, formed with `être` + past participle + `par`, such as `est lu par`. |
+| Past participle | The form used after `avoir` or `être` in the perfect tense, such as `lu`. |
+| Relative pronoun | A word that joins a clause to a noun, such as `qui`, `que`, `où`, `quand`. |
+| `Si` clause | An "if" sentence with present + future, as in `Si je travaille, je réussirai`. |
 | Gerund | `en` + `-ant` form meaning "while" or "by". |
-| Subjunctive | A verb mood used after expressions such as `il faut que`, e.g. `il faut que je fasse`. |
-| Auxiliary verb | `avoir` or `être`, used to form compound tenses. |
+| Conditional | A "would" form, such as `je voudrais` or `il faudrait`. |
+| Auxiliary verb | `avoir` or `être`, used to form the perfect tense. |
 | Cumulative grammar | Higher grammar includes all Foundation grammar plus extra structures. |
 
 ## 9. Specification links

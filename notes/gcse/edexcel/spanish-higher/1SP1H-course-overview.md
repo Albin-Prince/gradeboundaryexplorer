@@ -52,7 +52,7 @@ The specification uses six broad thematic contexts. They give the situations and
 
 Foundation and Higher share a core vocabulary of about 1,200 words. Higher tier adds about 500 more words, plus 20 cultural or geographical words and 30 short phrases. Do not try to learn a board list by heart as a meaningless block. Learn words in phrases and in sentences that you can use in your own answers.
 
-Grammar is cumulative. Higher tier includes all the Foundation grammar plus the Higher-only grammar listed in the specification. Typical Higher-only additions include the present subjunctive, passive constructions, the pluperfect, and more complex pronoun and comparative structures. The exact list is in the board's grammar appendix; confirm it with your teacher.
+Grammar is cumulative. Higher tier includes all the Foundation grammar plus the Higher-only grammar listed in the specification. Typical Higher-only additions include the present subjunctive in singular persons of five verbs, passive constructions, the future and conditional in all persons, and more complex pronoun and comparative structures. The exact list is in the board's grammar appendix; confirm it with your teacher.
 
 ### How to use these notes
 
@@ -65,7 +65,7 @@ Every thematic context note has sections for listening, speaking, reading and wr
 - **Accuracy.** Check verb endings, gender and number agreement, accents and word order. Small errors are normal, but frequent basic errors stop a high grade.
 - **Development.** For 80–90 word and 130–150 word writing tasks, develop each point with a reason, an example or a contrasting view.
 - **Task fulfilment.** In speaking and writing, answer every bullet or question. In listening, reading and translation, give the exact information the task asks for.
-- **Higher-tier grammar.** Use complex structures naturally where they fit. Do not force a subjunctive into every sentence.
+- **Higher-tier grammar.** Use complex structures naturally where they fit. Do not force a subjunctive or another complex structure into every sentence.
 
 ## 4. Mark scheme in plain words
 

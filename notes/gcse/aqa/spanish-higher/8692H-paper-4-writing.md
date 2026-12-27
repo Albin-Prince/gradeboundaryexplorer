@@ -59,7 +59,7 @@ Use the task to show range:
 - at least two tenses, such as present and preterite, or present and future;
 - opinions with reasons: *creo que*, *me parece que*, *porque*, *ya que*;
 - connectives: *aunque*, *además*, *sin embargo*, *por ejemplo*;
-- a Higher structure you can control, such as *me gustaría*, *cuando tenga tiempo* or *es importante que*.
+- a Higher structure you can control, such as *me gustaría*, *cuando tenga tiempo* or *es importante que hagas…*.
 
 ### Question 3: The 150-word task
 
@@ -82,7 +82,7 @@ Higher answers use a range of vocabulary and structures accurately. Include a va
 | Perfect | Recent experiences | *Este año he aprendido mucho.* |
 | Future | Plans and predictions | *El año que viene estudiaré bachillerato.* |
 | Conditional | Wishes and polite ideas | *Me gustaría viajar más.* |
-| Subjunctive | After wishes, emotions and *para que* | *Es importante que reciclemos.* |
+| Present subjunctive | Singular of five verbs after wishes, emotions, *cuando* (future) and *para que* | *Es importante que hagas…* / *Cuando tenga tiempo…* |
 
 ## 3. What the examiner wants
 
@@ -106,9 +106,9 @@ For Question 3, a developed example looks like this: *El año pasado participé 
 
 **Model answer:**
 
-Hoy en día intento cuidar el medio ambiente en mi vida diaria. En casa separo el papel, el plástico y el vidrio para reciclarlos, y también procuro apagar las luces cuando salgo de una habitación. Además, voy al instituto andando o en bicicleta, porque así no contaminamos tanto. El año pasado convencí a mis padres de comprar bolsas reutilizables y, aunque al principio les parecía incómodo, ahora siempre las llevan al supermercado. Sin embargo, creo que mi centro escolar podría hacer mucho más. Por ejemplo, debería instalar paneles solares y organizar un club de jardinería para que los alumnos aprendan a cultivar sus propias verduras. También sería importante que la cafetería dejara de usar vasos de plástico. Si todos colaboramos, podremos reducir los residuos y crear un entorno más limpio para el futuro.
+Hoy en día intento cuidar el medio ambiente en mi vida diaria. En casa separo el papel, el plástico y el vidrio para reciclarlos, y también procuro apagar las luces cuando salgo de una habitación. Además, voy al instituto andando o en bicicleta, porque así no contaminamos tanto. El año pasado convencí a mis padres de comprar bolsas reutilizables y, aunque al principio les parecía incómodo, ahora siempre las llevan al supermercado. Sin embargo, creo que mi centro escolar podría hacer mucho más. Por ejemplo, debería instalar paneles solares y organizar un club de jardinería para cultivar verduras con los alumnos. También sería importante dejar de usar vasos de plástico en la cafetería. Si todos colaboramos, podremos reducir los residuos y crear un entorno más limpio para el futuro.
 
-This answer covers both bullets, uses the present, preterite, imperfect, perfect, conditional and subjunctive, and includes opinions with reasons.
+This answer covers both bullets, uses the present, preterite, imperfect, perfect and conditional, and includes opinions with reasons.
 
 ## 6. Exam tips
 
@@ -116,7 +116,7 @@ This answer covers both bullets, uses the present, preterite, imperfect, perfect
 - Write clearly and leave gaps between paragraphs. Cross out mistakes neatly.
 - Use a range of sentence starters; avoid starting every sentence with *Creo que*.
 - In translation, identify the tense of each English verb before writing the Spanish.
-- Include one or two complex structures you have practised, such as *aunque*, *para que* plus subjunctive, or *si tuviera…* plus conditional.
+- Include one or two complex structures you have practised, such as *aunque*, *para que* + present subjunctive (five verbs, singular), or *cuando tenga…*.
 - Save five minutes to check: verb endings, adjective agreement, accents and bullet coverage.
 - Count your words roughly. Around 90 words for Question 2 and 150 for Question 3 is enough.
 
@@ -127,7 +127,7 @@ This answer covers both bullets, uses the present, preterite, imperfect, perfect
 - **Using English word order.** In Spanish, adjectives usually follow the noun: *una ciudad tranquila*, not *una tranquila ciudad*.
 - **Forgetting accents.** Accents matter for accuracy: *hablo* (I speak) and *habló* (he/she spoke) are different.
 - **Mixing tenses in translation.** Check time markers before writing the verb.
-- **Using a complex structure wrongly.** An accurate simple sentence scores better than a broken subjunctive.
+- **Using a complex structure wrongly.** An accurate simple sentence scores better than a broken complex structure.
 - **Not checking agreement.** Make adjectives agree with the noun: *las actividades culturales*, *un problema importante*.
 
 ## 8. Key terms

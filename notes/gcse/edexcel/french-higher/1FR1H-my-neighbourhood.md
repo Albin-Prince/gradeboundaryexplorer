@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) French (Higher) 1FR1H · **Topic:** My Neighbourhood
 
-This **Higher tier** note covers Edexcel thematic context 3, **My neighbourhood**. It practises listening, speaking, reading and writing, and covers these grammar points: prepositions of place, *il y a*, the imperative, the conditional for polite requests, demonstrative adjectives, relative pronouns and the passive voice.
+This **Higher tier** note covers Edexcel thematic context 3, **My neighbourhood**. It practises listening, speaking, reading and writing, and covers these grammar points: prepositions of place, *il y a*, the imperative, the conditional for polite requests, demonstrative adjectives, relative pronouns and the present passive with *par*.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This **Higher tier** note covers Edexcel thematic context 3, **My neighbourhood*
 | Tier | Higher (1FR1H); builds on Foundation |
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Likely topics | Places in town, shopping, transport, the natural world, local environmental issues |
-| Key grammar | Prepositions, *il y a*, imperative, conditional requests, demonstratives, relative pronouns, passive |
+| Key grammar | Prepositions, *il y a*, imperative, conditional requests, demonstratives, relative pronouns, present passive with *par* |
 | Skills | Listening, Speaking, Reading, Writing, Vocabulary, Grammar |
 
 ## 2. What you need to know
@@ -21,11 +21,11 @@ Listen for directions and local facilities: *au coin de la rue*, *en face de la 
 
 ### Speaking
 
-Describe your area and suggest one improvement. *Dans mon quartier, il y a un marché couvert et une bibliothèque, mais il n'y a pas assez d'espaces verts. Si j'avais le choix, je construirais un nouveau parc.* Add a polite request: *Pourriez-vous expliquer vos projets ?* **Exam tip:** use the conditional *je voudrais* or *on pourrait* to sound natural and polite.
+Si j'ai le choix, je construirai un nouveau parc.
 
 ### Reading
 
-Read a local news item or a town guide. Look for demonstrative adjectives (*ce quartier*, *cette rue*, *ces magasins*) and relative pronouns (*qui*, *que*, *où*). In Higher texts, the passive may appear: *le nouveau stade sera construit en 2028* (the new stadium will be built in 2028). **Exam tip:** identify whether the text gives a fact, an opinion or a plan.
+Read a local news item or a town guide. Look for demonstrative adjectives (*ce quartier*, *cette rue*, *ces magasins*) and relative pronouns (*qui*, *que*, *où*). In Higher texts, the present passive with *par* may appear: *le nouveau stade est financé par la ville* (the new stadium is funded by the city). **Exam tip:** identify whether the text gives a fact, an opinion or a plan.
 
 ### Writing
 
@@ -58,13 +58,13 @@ Write a short guide to your town for a visitor. Include two places, one transpor
 4. **Conditional for polite requests:** *Je voudrais visiter le musée, pourriez-vous m'indiquer le chemin ?* (I would like to visit the museum; could you show me the way?)
 5. **Demonstrative adjectives:** *ce* (m.), *cet* (m. before vowel), *cette* (f.), *ces* (pl.). *Cette rue est plus calme que ces avenues.* (This street is quieter than these avenues.)
 6. **Relative pronouns:** *qui* (subject), *que* (object), *où* (place or time). *Le parc qui se trouve derrière l'école est l'endroit où je retrouve mes amis.* (The park which is behind the school is the place where I meet my friends.)
-7. **Passive voice (Higher):** *être* + past participle with agreement. *Les nouveaux logements ont été construits près de la rivière.* (The new homes were built near the river.)
+7. **Present passive with *par* (Higher):** form it with *être* in the present + past participle + *par*. *Les nouveaux logements sont construits près de la rivière.* (The new homes are built near the river.) The past participle agrees with the subject: *les rues sont élargies par la mairie* (the streets are widened by the council).
 
 ## 3. What the examiner wants
 
 - **Specific local detail:** name real-sounding places and use prepositions accurately.
 - **Balanced evaluation:** say what is good about the area and what needs improving.
-- **Range of structures:** use relative pronouns, demonstratives and the conditional or passive.
+- **Range of structures:** use relative pronouns, demonstratives and the conditional or present passive.
 - **Tense control:** switch between present, perfect and future or conditional when describing changes.
 - **Clarity in directions:** use imperative forms correctly, including *vous* forms.
 
@@ -95,7 +95,7 @@ A middle answer lists places and says *c'est bien* or *c'est mauvais*. A top ans
 - **Using *à* instead of *de*.** *À côté de* and *en face de* keep *de*.
 - **Confusing *ce* and *cet*.** Use *cet* before a masculine noun starting with a vowel or silent h: *cet hôtel*.
 - **Using *que* as the subject of a relative clause.** For a subject use *qui*: *le parc qui est grand*.
-- **Forgetting agreement in the passive.** The past participle agrees with the subject: *les rues ont été élargies*.
+- **Forgetting agreement in the present passive.** The past participle agrees with the subject: *les rues sont élargies par la mairie*.
 - **Using the formal imperative with a friend.** Use *prends* and *tourne* for *tu*, *prenez* and *tournez* for *vous*.
 
 ## 8. Key terms
@@ -108,9 +108,9 @@ A middle answer lists places and says *c'est bien* or *c'est mauvais*. A top ans
 | Conditional | A polite or hypothetical form, such as *je voudrais* |
 | Demonstrative adjective | A word meaning this/these, such as *cette* |
 | Relative pronoun | A word linking clauses, such as *qui*, *que* or *où* |
-| Passive voice | *Être* + past participle, where the action matters more than the doer |
+| Present passive | *Être* + past participle + *par* in the present, where the action matters more than the doer |
 | Comparative | A phrase comparing two things, such as *plus calme que* |
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 3: My neighbourhood**, across all four papers. Grammar points covered: prepositions of place, *il y a*, imperative, conditional for requests, demonstrative adjectives, relative pronouns and the passive voice. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 3: My neighbourhood**, across all four papers. Grammar points covered: prepositions of place, *il y a*, imperative, conditional for requests, demonstrative adjectives, relative pronouns and the present passive with *par*. Contexts and tier requirements can change; confirm your entry and the current specification with your teacher.

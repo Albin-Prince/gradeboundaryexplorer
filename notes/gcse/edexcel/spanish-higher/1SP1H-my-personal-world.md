@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE Spanish (1SP1H) · **Topic:** My Personal World · **Tier:** Higher
 
-This note covers the Higher-tier thematic context **My personal world**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for family, friends, relationships and equality. The grammar moves beyond Foundation work by adding the present perfect, reflexives in more complex sentences and the present subjunctive for opinions and hopes.
+This note covers the Higher-tier thematic context **My personal world**. It gives listening, speaking, reading and writing practice, an original vocabulary set and grammar points for family, friends, relationships and equality. The grammar moves beyond Foundation work by adding the present perfect, reflexives in more complex sentences and the present subjunctive (five verbs, singular) for opinions and hopes.
 
 ## 1. At a glance
 
@@ -11,7 +11,7 @@ This note covers the Higher-tier thematic context **My personal world**. It give
 | Typical topics | Family, friends, relationships, daily life, equality and values |
 | Tier | Higher (1SP1H) |
 | Skills practised | Listening, Speaking, Reading, Writing |
-| Grammar focus | Present tense and reflexives; ser and estar; comparatives; present perfect; present subjunctive |
+| Grammar focus | Present tense and reflexives; ser and estar; comparatives; present perfect; present subjunctive (five verbs, singular) |
 | Question types | Short comprehension, dictation, picture discussion, role-play and extended writing |
 
 ## 2. What you need to know
@@ -46,7 +46,7 @@ Higher writing needs developed points. For an 80–90 word informal task, give t
 
 **Practice task:** Write about family and relationships: what you like about your family, one problem you sometimes have, how you solve it and what a good friend should be like.
 
-**Exam tip:** Show at least two tenses and one complex structure, such as *aunque* plus subjunctive or *he conocido a* plus the present perfect.
+**Exam tip:** Show at least two tenses and one complex structure, such as a relative clause with *que* or *he conocido a* plus the present perfect.
 
 ### Vocabulary for this thematic context
 
@@ -74,12 +74,12 @@ Higher writing needs developed points. For an 80–90 word informal task, give t
 2. **Ser and estar.** Use *ser* for lasting identity and relationships: *Mi hermana es muy simpática* (My sister is very kind). Use *estar* for temporary states: *Estamos contentos hoy* (We are happy today).
 3. **Comparatives.** *Mi hermano es mayor que yo* (My brother is older than me). *La confianza es más importante que el dinero* (Trust is more important than money).
 4. **Present perfect.** *He conocido a personas muy diferentes en el instituto* (I have met very different people at school). Use *he, has, ha, hemos, habéis, han* plus a participle.
-5. **Present subjunctive.** Use after wishes, opinions and *aunque* when it refers to a possible future: *Espero que mi familia me apoye* (I hope my family supports me). *Aunque a veces no estemos de acuerdo, hablamos* (Although we sometimes disagree, we talk).
+5. **Present subjunctive (five verbs, singular).** Use *espero que*, *es importante que* or *para que* with singular persons of *hacer*, *ser*, *ir*, *venir* and *tener*: *Espero que mi hermana venga a la fiesta* (I hope my sister comes to the party). *Es importante que seas tú mismo* (It is important that you be yourself). Do not use other verbs or plural forms.
 
 ## 3. What the examiner wants
 
 - **Relevant examples.** Link your answer to family, friends, relationships or equality.
-- **Range of structures.** Use present tense, present perfect and one subjunctive or conditional structure where it fits.
+- **Range of structures.** Use present tense, present perfect and one present subjunctive (five verbs, singular) or conditional structure where it fits.
 - **Opinions with reasons.** Do not just list relatives; say why they matter.
 - **Respectful language.** Talk about different families and relationships fairly, without stereotypes.
 - **Accuracy.** Check adjective agreement: *una familia unida* (a close family), *unos amigos leales* (loyal friends).
@@ -107,7 +107,7 @@ For speaking and writing, a top Higher answer communicates clearly, uses varied 
 
 - **Saying *me llevo bien a*.** The correct structure is *me llevo bien con*. **Fix:** learn the whole phrase.
 - **Using *ser* for temporary moods.** Say *estoy cansado* (I am tired), not *soy cansado*. **Fix:** remember *estar* for temporary states.
-- **Forgetting the subjunctive after *espero que*.** Use *espero que mi hermana venga*, not *viene*. **Fix:** memorise three model sentences with *que* plus subjunctive.
+- **Forgetting the subjunctive after *espero que*.** Use *espero que mi hermana venga*, not *viene*. **Fix:** memorise three model sentences with the five verbs in singular persons.
 - **Mixing up *hermano* and *hermana*.** Match the word to the person. **Fix:** check gender before writing.
 - **Writing very short sentences.** Add *porque* or *así que* to connect ideas. **Fix:** aim for one complex sentence in every answer.
 - **Forgetting accents in dictation.** *Está* and *esta* are different. **Fix:** listen for stress and write the accent clearly.
@@ -118,7 +118,7 @@ For speaking and writing, a top Higher answer communicates clearly, uses varied 
 | --- | --- |
 | Reflexive verb | A verb where the action returns to the subject, such as *llevarse bien*. |
 | Present perfect | A past tense using *haber* plus a participle, such as *he conocido*. |
-| Present subjunctive | A verb form used for wishes, possibilities and some opinions after *que*. |
+| Present subjunctive | A verb form used for wishes, possibilities and some opinions after *que*, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 | Comparative | A structure that compares two things, such as *más importante que*. |
 | Adjective agreement | Matching the ending of a describing word to the noun it describes. |
 | Dictation | Writing exactly what you hear, with correct spelling and accents. |
@@ -126,4 +126,4 @@ For speaking and writing, a top Higher answer communicates clearly, uses varied 
 
 ## 9. Specification links
 
-This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **My personal world**, with topics including family, friends, relationships and equality. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: present tense and reflexive verbs, ser and estar, comparatives, present perfect and present subjunctive. Vocabulary is an original selection written in the student's own words and is not copied from the board's vocabulary list. Confirm the current specification and your entry tier with your teacher.
+This note covers the Edexcel GCSE Spanish **1SP1H** thematic context **My personal world**, with topics including family, friends, relationships and equality. It supports Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar covered: present tense and reflexive verbs, ser and estar, comparatives, present perfect and the present subjunctive (five verbs, singular). Vocabulary is an original selection written in the student's own words and is not copied from the board's vocabulary list. Confirm the current specification and your entry tier with your teacher.

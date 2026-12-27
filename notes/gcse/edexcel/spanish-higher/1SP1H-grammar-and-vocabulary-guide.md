@@ -9,7 +9,7 @@ This guide brings together the main grammar and vocabulary-learning strategies f
 | Course | Pearson Edexcel GCSE Spanish (1SP1H), Higher tier |
 | Vocabulary | About 1,200 shared Foundation and Higher words, plus about 500 Higher-only words, 20 cultural or geographical words and 30 short phrases |
 | Grammar | Cumulative: all Foundation grammar plus Higher-only grammar |
-| Main tenses | Present, preterite, imperfect, present perfect, future, conditional and present subjunctive |
+| Main tenses | Present, preterite, imperfect, present perfect, future, conditional and present subjunctive (five verbs, singular) |
 | Where assessed | All four papers: Speaking, Listening, Reading and Writing |
 | Best method | Learn grammar in model sentences and practise it in all four skills |
 
@@ -25,7 +25,7 @@ This guide brings together the main grammar and vocabulary-learning strategies f
 | Present perfect | Recent past or experiences | *He hecho muchos amigos nuevos.* | I have made many new friends. |
 | Future | Plans and predictions | *El año que viene estudiaré Medicina.* | Next year I will study Medicine. |
 | Conditional | Polite requests and imagined situations | *Me gustaría viajar a Perú.* | I would like to travel to Peru. |
-| Present subjunctive | Wishes, recommendations, possibility | *Es importante que practiquemos cada día.* | It is important that we practise every day. |
+| Present subjunctive | Wishes, recommendations, purpose and future *cuando* clauses (singular of five verbs) | *Es importante que hagas ejercicio cada día.* | It is important that you do exercise every day. |
 
 ### Present tense and key irregulars
 
@@ -39,7 +39,7 @@ Use the preterite for a finished event: *Ayer fui al cine* (Yesterday I went to 
 
 - **Future:** add *-é, -ás, -á, -emos, -éis, -án* to the infinitive: *hablaré, comerás, vivirá*. Some verbs are irregular: *haré* (I will do), *podré* (I will be able to), *tendré* (I will have).
 - **Conditional:** add *-ía, -ías, -ía, -íamos, -íais, -ían* to the infinitive: *me gustaría*, *podría*, *sería*.
-- **Present subjunctive:** used after phrases such as *es importante que*, *espero que*, *recomiendo que*, *para que*, and *cuando* for future events: *Cuando termine el instituto, buscaré trabajo* (When I finish school, I will look for work).
+- **Present subjunctive:** used after *es importante que*, *espero que*, *recomiendo que*, *para que*, and *cuando* for future events. Only use singular persons of *hacer*, *ser*, *ir*, *venir* and *tener*: *haga/hagas*, *sea/seas*, *vaya/vayas*, *venga/vengas*, *tenga/tengas*. Examples: *Cuando tenga tiempo, buscaré trabajo* (When I have time, I will look for work). *Recomiendo que hagas un horario* (I recommend that you make a timetable). *Espero que vengas a mi casa* (I hope you come to my house). Do not use other verbs or plural forms.
 
 ### Other Higher-tier structures
 
@@ -76,23 +76,23 @@ In speaking and writing, examiners reward clear communication, a range of vocabu
 
 **Practice task:** Choose one verb and write four sentences about your studies: one present habit, one past event, one future plan and one recommendation.
 
-**Model answer:** Normalmente estudio en mi habitación después de cenar. El año pasado aprobé todos mis exámenes con buenas notas. El año que viene voy a estudiar Ciencias en el bachillerato. Recomiendo que los estudiantes hagan un horario porque así es más fácil organizarse.
+**Model answer:** Normalmente estudio en mi habitación después de cenar. El año pasado aprobé todos mis exámenes con buenas notas. El año que viene voy a estudiar Ciencias en el bachillerato. Recomiendo que cada estudiante haga un horario porque así es más fácil organizarse.
 
-**Why it works:** It uses the present (*estudio*), preterite (*aprobé*), future plan (*voy a estudiar*) and subjunctive after *recomiendo que* (*hagan*), with clear time phrases and a reason.
+**Why it works:** It uses the present (*estudio*), preterite (*aprobé*), future plan (*voy a estudiar*) and the present subjunctive after *recomiendo que* (*haga*), with clear time phrases and a reason.
 
 ## 6. Exam tips
 
 - Learn five model sentences for each tense and adapt them to the topic.
 - Underline time phrases before choosing a tense.
 - Keep a list of common irregular verbs in the present and preterite.
-- Practise the subjunctive with five fixed triggers: *es importante que*, *espero que*, *recomiendo que*, *para que*, *cuando*.
+- Practise the five verbs in singular persons with these triggers: *es importante que*, *espero que*, *recomiendo que*, *para que*, *cuando*.
 - Check accents in every piece of writing.
 - Say new vocabulary aloud; pronunciation helps memory.
 - Use past paper-style tasks to practise grammar in realistic contexts.
 
 ## 7. Common mistakes
 
-- **Using the present after *cuando* for the future.** Say *cuando termine*, not *cuando termino*, for a future event. **Fix:** learn the *cuando* + subjunctive pattern.
+- **Using the present indicative after *cuando* for the future.** Say *cuando tenga tiempo*, not *cuando tengo tiempo*, for a future event. **Fix:** learn the *cuando* + present subjunctive pattern with the five verbs.
 - **Mixing preterite and imperfect endings.** *Habló* (he spoke) and *hablaba* (he used to speak) have different meanings. **Fix:** learn the endings as groups and check time phrases.
 - **Forgetting accents in the future.** *Estudiaré* needs an accent. **Fix:** write out the future endings with accents.
 - **Using *ser* for location.** Use *estar* for where something is: *El hotel está cerca*. **Fix:** remember *ser* for identity and *estar* for location.
@@ -105,7 +105,7 @@ In speaking and writing, examiners reward clear communication, a range of vocabu
 | --- | --- |
 | Cumulative grammar | Grammar at Higher includes all Foundation grammar plus extra structures. |
 | Tense | The form of a verb that shows when an action happens. |
-| Subjunctive | A verb form used for wishes, recommendations and uncertain future events. |
+| Subjunctive | A verb form used for wishes, recommendations and future events, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener* after *cuando*, *para que*, wishes and emotion. |
 | Passive se | A structure using *se* to say what happens without naming the doer. |
 | Relative clause | A clause that adds information about a noun, usually using *que*. |
 | Agreement | Matching articles and adjectives to the gender and number of a noun. |
@@ -113,4 +113,4 @@ In speaking and writing, examiners reward clear communication, a range of vocabu
 
 ## 9. Specification links
 
-This note covers the grammar and vocabulary requirements for Pearson Edexcel GCSE Spanish **1SP1H** (Higher tier). It links to all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism. Grammar covered: present, preterite, imperfect, present perfect, future, conditional and present subjunctive, plus passive *se*, relative clauses, comparatives, object pronouns and the gerund. The vocabulary and grammar lists are set by the board; this guide uses original examples and is not copied from the board lists. Confirm the current grammar appendix and your entry tier with your teacher.
+This note covers the grammar and vocabulary requirements for Pearson Edexcel GCSE Spanish **1SP1H** (Higher tier). It links to all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism. Grammar covered: present, preterite, imperfect, present perfect, future, conditional and the present subjunctive (five verbs, singular), plus passive *se*, relative clauses, comparatives, object pronouns and the gerund. The vocabulary and grammar lists are set by the board; this guide uses original examples and is not copied from the board lists. Confirm the current grammar appendix and your entry tier with your teacher.

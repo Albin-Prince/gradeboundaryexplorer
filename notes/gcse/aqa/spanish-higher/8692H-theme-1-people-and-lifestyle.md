@@ -1,6 +1,6 @@
 **Specification:** AQA GCSE Spanish (8692) Higher tier (8692H) · **Topic:** Theme 1: People and Lifestyle
 
-This note covers **Theme 1: People and lifestyle** for the **Higher tier**. It deals with the three topics *Identity and relationships with others*, *Healthy living and lifestyle* and *Education and work*. The grammar points are the present tense with *ser* and *estar*, reflexive verbs, the preterite and imperfect, the perfect tense and the present subjunctive after wishes and emotions.
+This note covers **Theme 1: People and lifestyle** for the **Higher tier**. It deals with the three topics *Identity and relationships with others*, *Healthy living and lifestyle* and *Education and work*. The grammar points are the present tense with *ser* and *estar*, reflexive verbs, the preterite and imperfect, the perfect tense and the present subjunctive of five verbs (singular) after wishes and emotions.
 
 ## 1. At a glance
 
@@ -9,7 +9,7 @@ This note covers **Theme 1: People and lifestyle** for the **Higher tier**. It d
 | Theme | Theme 1: People and lifestyle |
 | Topics | Identity and relationships with others; Healthy living and lifestyle; Education and work |
 | Where assessed | All four papers; speaking and writing often use this theme |
-| Key grammar | Present tense, *ser* and *estar*, reflexive verbs, preterite and imperfect, perfect tense, present subjunctive |
+| Key grammar | Present tense, *ser* and *estar*, reflexive verbs, preterite and imperfect, perfect tense, present subjunctive (five verbs, singular) |
 | Tier | Higher (8692H); builds on the Foundation tier |
 
 ## 2. What you need to know
@@ -107,13 +107,13 @@ Useful sentence starters:
 
 **4. Perfect tense.** Use *haber* plus a past participle for recent experiences: *he aprendido*, *hemos hecho*, *ha mejorado*. Example: *Este año he aprendido a organizar mi tiempo y he hecho nuevos amigos.* (This year I have learned to organise my time and I have made new friends.)
 
-**5. Present subjunctive after wishes and emotions.** Use *que* plus a different subject and the present subjunctive after expressions such as *quiero que*, *es importante que*, *me alegra que*. Example: *Mis padres quieren que yo estudie más.* (My parents want me to study more.) *Es importante que llevemos una dieta equilibrada.* (It is important that we eat a balanced diet.) For *-ar* verbs use *-e*; for *-er* and *-ir* verbs use *-a*.
+**5. Present subjunctive after wishes and emotions (five verbs, singular).** Use *que* plus a different subject and the present subjunctive after expressions such as *quiero que*, *es importante que*, *me alegra que*. Only use singular persons of *hacer*, *ser*, *ir*, *venir* and *tener*: *haga/hagas*, *sea/seas*, *vaya/vayas*, *venga/vengas*, *tenga/tengas*. Examples: *Mis padres quieren que yo haga más deporte.* (My parents want me to do more sport.) *Es importante que tengas una dieta equilibrada.* (It is important that you have a balanced diet.) Do not use other verbs or plural forms.
 
 ## 3. What the examiner wants
 
 - **Relevant details.** Answer the exact question, not a prepared speech about your family.
 - **Opinions with reasons.** Use *porque*, *ya que*, *como* and *así que* to explain your ideas.
-- **A range of tenses.** Show that you can use the present, past, future and, at Higher, the perfect and subjunctive.
+- **A range of tenses.** Show that you can use the present, past, future and, at Higher, the perfect and the present subjunctive (five verbs, singular).
 - **Accurate agreements.** Check adjectives and nouns: *una vida sana*, *unos hábitos saludables*.
 - **Natural interaction.** In speaking, listen to the teacher and respond to what they actually ask.
 
@@ -129,16 +129,16 @@ A **middle answer** gives simple facts: *Me llevo bien con mi familia. Hago depo
 
 **Model answer:**
 
-Hoy en día muchos adolescentes llevamos una vida bastante ocupada. Yo intento llevar una dieta equilibrada y bebo mucha agua, pero a veces como comida basura cuando tengo prisa. El año pasado hacía menos deporte y pasaba demasiadas horas delante de la pantalla, así que este año voy a apuntarme a un equipo de baloncesto. Creo que es fundamental que los institutos ofrezcan más actividades gratuitas, porque no todas las familias pueden pagar un gimnasio. Si dormimos lo suficiente y hablamos de nuestros problemas, estaremos más sanos y felices.
+Hoy en día muchos adolescentes llevamos una vida bastante ocupada. Yo intento llevar una dieta equilibrada y bebo mucha agua, pero a veces como comida basura cuando tengo prisa. El año pasado hacía menos deporte y pasaba demasiadas horas delante de la pantalla, así que este año voy a apuntarme a un equipo de baloncesto. Creo que es fundamental ofrecer más actividades gratuitas en los institutos, porque no todas las familias pueden pagar un gimnasio. Si dormimos lo suficiente y hablamos de nuestros problemas, estaremos más sanos y felices.
 
-This answer uses the present, imperfect, future, perfect and subjunctive, gives reasons and links healthy living to school life.
+This answer uses the present, imperfect and future tenses, gives reasons and links healthy living to school life.
 
 ## 6. Exam tips
 
 - Build three strong opinions for each topic with a reason and an example, so you can adapt them to any question.
 - Learn reflexive verbs as whole phrases (*me llevo bien*, *nos enfadamos*, *me siento*) rather than single words.
 - When comparing past and present, use *antes* with the imperfect and *ahora* with the present.
-- For subjunctive answers, stick to a few reliable triggers such as *es importante que* and *quiero que*.
+- For subjunctive answers, stick to the five verbs in singular persons and reliable triggers such as *es importante que hagas* and *quiero que vengas*.
 - In reading, watch for negative words (*no*, *nunca*, *nadie*) that change the answer.
 - Check adjective endings after *ser* and *estar*: *estoy cansada* if the speaker is female.
 
@@ -147,7 +147,7 @@ This answer uses the present, imperfect, future, perfect and subjunctive, gives 
 - **Saying *estoy* for personality.** Use *soy* for lasting characteristics: *soy simpático*, not *estoy simpático*.
 - **Forgetting the reflexive pronoun.** Write *me levanto*, not *levanto* when you mean I get up.
 - **Mixing preterite and imperfect.** Use the imperfect for *antes* habits and descriptions, and the preterite for single completed actions.
-- **Using the wrong subjunctive ending.** *Es importante que estudie* (not *estudia*) and *que llevemos* (not *llevamos*).
+- **Using a verb outside the five subjunctive verbs.** At Higher, use the present subjunctive only for *hacer*, *ser*, *ir*, *venir* and *tener* in singular persons: *es importante que hagas* (not a verb outside the five) and *quiero que vengas*.
 - **Missing accents in common words.** *Instituto* has no accent, but *asignatura* and *también* do.
 - **Forgetting to answer the second bullet.** In writing, underline each bullet in the question and tick it off in your plan.
 - **Adding English words when unsure.** Paraphrase with Spanish you know instead of writing an English word.
@@ -164,7 +164,7 @@ This answer uses the present, imperfect, future, perfect and subjunctive, gives 
 | el instituto | A secondary school in Spain. |
 | el bachillerato | Post-16 academic study in Spain, before university. |
 | la práctica laboral | A short period of work experience. |
-| el subjuntivo | A verb form used after wishes, emotions and some *que* clauses. |
+| el subjuntivo | A verb form used for wishes, emotions and future events with *cuando*, limited at GCSE to singular persons of *hacer, ser, ir, venir* and *tener*. |
 
 ## 9. Specification links
 
@@ -173,7 +173,7 @@ This note covers **AQA GCSE Spanish 8692 Higher tier, Theme 1: People and lifest
 - **Topic 1:** Identity and relationships with others.
 - **Topic 2:** Healthy living and lifestyle.
 - **Topic 3:** Education and work.
-- **Grammar points:** present tense; *ser* and *estar*; reflexive verbs; preterite and imperfect; perfect tense; present subjunctive after wishes and emotions.
+- **Grammar points:** present tense; *ser* and *estar*; reflexive verbs; preterite and imperfect; perfect tense; present subjunctive of five verbs (singular) after wishes and emotions.
 - **Vocabulary:** an original revision set for this theme, not a copy of the board list.
 
 Check the full vocabulary and grammar list in the current AQA specification. Themes and exam details can change, so confirm your entry with your teacher.

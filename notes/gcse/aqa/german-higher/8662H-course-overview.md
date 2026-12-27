@@ -53,7 +53,7 @@ The themes are not tested in separate papers. Listening, speaking, reading and w
 
 The Higher notes revise the Foundation core and add Higher structures. The Foundation core includes the present tense, the perfect tense with `haben` and `sein`, the simple future with `werden`, modal verbs, separable verbs, `gern`/`lieber`/`am liebsten`, nominative and accusative articles, dative prepositions, `nicht`/`kein`, question words and `weil` clauses.
 
-The Higher additions covered in the theme notes are reflexive verbs, the conditional (`Konjunktiv II`) with `würde`, `hätte` and `wäre`, relative clauses, the genitive, dative plural nouns, infinitive clauses with `um ... zu`, `ohne ... zu` and `statt ... zu`, the passive voice, the pluperfect, comparative and superlative forms, and linking words such as `obwohl`, `während`, `deshalb` and `trotzdem`. Some grammar previously reserved for Higher (for example plural reflexive pronouns and infinitive clauses with `um ... zu`) is now also required at Foundation from 2026, so check the current grammar list with your teacher.
+The Higher additions covered in the theme notes are reflexive verbs, the conditional (`Konjunktiv II`) with `würde`, `hätte` and `wäre`, relative clauses, the genitive for recognition in Listening and Reading only, dative plural nouns, infinitive clauses with `um ... zu`, `ohne ... zu` and `statt ... zu`, `man` + active instead of the passive, comparative and superlative forms, and linking words such as `obwohl`, `während`, `deshalb` and `trotzdem`. Some grammar previously reserved for Higher (for example plural reflexive pronouns and infinitive clauses with `um ... zu`) is now also required at Foundation from 2026, so check the current grammar list with your teacher.
 
 ## 3. What the examiner wants
 
@@ -68,7 +68,7 @@ The Higher additions covered in the theme notes are reflexive verbs, the conditi
 
 Listening and reading Section A are marked by points. Each correct answer earns a mark. Answers must come from the text, not from general knowledge. In Higher, the correct answer may use a different word from the text, so check meaning.
 
-Writing and speaking use content and language marks. Content marks reward answering all parts of the task with relevant detail and development. Language marks reward range of vocabulary and grammar, accuracy, and clear linking. A middle Higher answer covers the task with simple sentences and some complex structures. A top Higher answer covers every point fully, uses a range of tenses and complex structures (such as relative clauses, passive or conditional forms), and keeps errors rare and minor.
+Writing and speaking use content and language marks. Content marks reward answering all parts of the task with relevant detail and development. Language marks reward range of vocabulary and grammar, accuracy, and clear linking. A middle Higher answer covers the task with simple sentences and some complex structures. A top Higher answer covers every point fully, uses a range of tenses and complex structures (such as relative clauses, conditional or `man` + active forms), and keeps errors rare and minor.
 
 Dictation is marked for accurate spelling, capitals, umlauts and punctuation. Translation marks reward correct meaning; small spelling errors do not usually stop a mark if the meaning is clear.
 

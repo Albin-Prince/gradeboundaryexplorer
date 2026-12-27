@@ -83,7 +83,7 @@ Write about yourself, your family and your school life. Cover every bullet and u
 - **Connected sentences.** Join ideas with `et`, `mais`, `parce que` and `alors`.
 - **A reason for opinions.** Say what you think and why.
 - **Variety of tenses at Foundation level.** Use present tense confidently and add a correct near future sentence; use the past tense if you are sure of it.
-- **Clear pronunciation and spelling.** Pronounce final consonants carefully and write accents.
+- **Clear pronunciation and spelling.** Remember that most final consonants are silent, and write accents carefully.
 - **Accuracy in small details.** Check `je suis` and `j'ai`, adjective endings and `ne ... pas`.
 
 ## 4. Mark scheme in plain words

@@ -57,7 +57,7 @@ For Questions 1 and 2, examiners use levels that balance **content and organisat
 
 - Read both choices for Q1 and Q2 and pick the one with the vocabulary you know best.
 - Plan paragraphs and bullet coverage before writing; do not start with the first sentence you think of.
-- Include one Higher structure per longer answer: a subjunctive, passive, pluperfect or *en* + present participle.
+- Include one Higher structure per longer answer: a present passive with *par*, a conditional or *en* + present participle.
 - Keep formal writing consistent: use *vous*, formal linkers and a clear conclusion.
 - Count your words roughly by lines; stop when you have covered the task.
 - Keep 3 minutes to check verbs and accents before handing in.
@@ -81,7 +81,7 @@ For Questions 1 and 2, examiners use levels that balance **content and organisat
 | Word limit | The recommended length; extra words do not earn extra marks |
 | Paragraph | A group of sentences on one idea, starting with a topic sentence |
 | Connective | A linking word such as *cependant*, *en outre* or *donc* |
-| Higher structure | Grammar beyond the Foundation core, such as the subjunctive or passive |
+| Higher structure | Grammar beyond the Foundation core, such as the present passive with *par* or the conditional |
 | Self-correction | Checking and fixing your own verbs, agreements and accents |
 
 ## 9. Specification links

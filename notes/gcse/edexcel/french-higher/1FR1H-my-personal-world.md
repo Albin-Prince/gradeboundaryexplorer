@@ -66,7 +66,7 @@ Write a paragraph about a person you admire. Use a variety of adjectives and che
 - **Reasons and opinions:** support every view with *parce que*, *car* or *puisque*.
 - **Complex sentences:** combine clauses with *mais*, *cependant*, *bien que* or a relative pronoun.
 - **Correct agreement:** the examiner checks adjectives, past participles and pronouns.
-- **Tier-appropriate grammar:** include at least two Higher structures, such as a pronoun with a perfect tense or a subjunctive after *bien que*.
+- **Tier-appropriate grammar:** include at least two Higher structures, such as a pronoun with a perfect tense or a conditional sentence.
 
 ## 4. Mark scheme in plain words
 
@@ -107,10 +107,10 @@ A middle answer describes family and friends in simple present-tense sentences w
 | Adjective agreement | Changing an adjective to match the noun's gender and number |
 | Comparative | A structure comparing two things, such as *plus grand que* |
 | Direct object pronoun | A word replacing the thing or person receiving the action, such as *le* or *me* |
-| Subjunctive | A verb form used after expressions such as *bien que* (although) |
+| Conditional | A "would" form, such as *je voudrais* |
 | Connective | A linking word such as *cependant* or *donc* |
-| Higher-only structure | Grammar expected at Higher beyond the Foundation core, such as the subjunctive |
+| Higher-only structure | Grammar expected at Higher beyond the Foundation core, such as the present passive with *par* |
 
 ## 9. Specification links
 
-This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 1: My personal world**, across all four papers. Grammar points covered: present tense, reflexive verbs, possessive adjectives, adjective agreement, comparatives, perfect tense and direct object pronouns. It also introduces the subjunctive after *bien que* as a Higher structure. Contexts, grammar rules and tier requirements can change; confirm your entry and the current specification with your teacher.
+This note covers Pearson Edexcel GCSE French (Higher) 1FR1H **thematic context 1: My personal world**, across all four papers. Grammar points covered: present tense, reflexive verbs, possessive adjectives, adjective agreement, comparatives, perfect tense and direct object pronouns. It also introduces the conditional as a Higher structure. Contexts, grammar rules and tier requirements can change; confirm your entry and the current specification with your teacher.

@@ -51,7 +51,7 @@ You choose one of two open-ended questions and write about 150 words covering tw
 - past, present and future or conditional tenses;
 - a range of connectives (`d'abord`, `cependant`, `de plus`, `en revanche`, `donc`);
 - specific vocabulary for the theme;
-- complex sentences with `qui`, `que`, `dont`, `si` or `en` + `-ant` where you are confident;
+- complex sentences with `qui`, `que`, `où`, `si` or `en` + `-ant` where you are confident;
 - a clear final opinion.
 
 ### Checking your writing
@@ -74,15 +74,15 @@ Writing tasks are marked by levels for content and range of language, plus accur
 
 **Question 2 (about 90 words):** Write about a celebration you enjoyed. Cover: what you celebrated, what you did, and why it was memorable.
 
-**Model answer:** L'année dernière, j'ai fêté l'anniversaire de ma grand-mère avec toute ma famille. Nous avons préparé un grand repas et ma cousine a apporté un gâteau au chocolat. Après le déjeuner, nous avons joué à des jeux dans le jardin parce qu'il faisait beau. J'ai particulièrement aimé ce moment car je n'avais pas vu mes cousins depuis longtemps. Si l'année prochaine nous organisons une autre fête, j'aimerais inviter aussi nos voisins.
+**Model answer:** L'année dernière, j'ai fêté l'anniversaire de ma grand-mère avec toute ma famille. Nous avons préparé un grand repas et ma cousine a apporté un gâteau au chocolat. Après le déjeuner, nous avons joué à des jeux dans le jardin parce qu'il faisait beau. J'ai particulièrement aimé ce moment car je ne voyais pas souvent mes cousins. Si l'année prochaine nous organisons une autre fête, nous inviterons aussi nos voisins.
 
-**Why it works:** It covers all three bullets in about 85 words, uses the perfect tense (`j'ai fêté`, `nous avons préparé`, `j'ai aimé`), the imperfect (`il faisait beau`, `je n'avais pas vu`), a future + conditional sentence (`si ... nous organisons ... j'aimerais`), reasons and a clear personal opinion.
+**Why it works:** It covers all three bullets in about 85 words, uses the perfect tense (`j'ai fêté`, `nous avons préparé`, `j'ai aimé`), the imperfect (`il faisait beau`, `je ne voyais pas souvent mes cousins`), a real `si` + present + future sentence (`si ... nous organisons ... nous inviterons`), reasons and a clear personal opinion.
 
 ## 6. Exam tips
 
 - Choose the question where you have the best vocabulary and ideas, not automatically the first one.
 - Write a five-line plan before each long answer.
-- Learn two "complex structures" you can use safely, such as `si j'avais... je...` or `ce qui m'intéresse, c'est...`.
+- Learn two "complex structures" you can use safely, such as `si j'ai... je...` or `ce qui m'intéresse, c'est...`.
 - Use a checklist: every bullet, two tenses, two reasons, one judgement.
 - Leave a line between paragraphs for clarity.
 - In translation, rewrite the English sentence in simpler English first if it is complicated.
@@ -92,7 +92,7 @@ Writing tasks are marked by levels for content and range of language, plus accur
 
 - **Forgetting a bullet point.** It costs content marks in every band.
 - **Using English word order.** French adjectives and pronouns often go in a different place.
-- **Trying to use the subjunctive without knowing it.** A correct conditional or perfect sentence scores better than a broken complex one.
+- **Trying to use a complex structure without knowing it.** A correct conditional or perfect sentence scores better than a broken complex one.
 - **Writing a very short answer to save mistakes.** Range marks depend on a reasonable length.
 - **Copying the task wording.** Use your own ideas and sentences.
 - **Missing accents in common words** such as `à`, `où`, `très` and `élève`.

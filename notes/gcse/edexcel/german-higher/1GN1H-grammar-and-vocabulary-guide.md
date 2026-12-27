@@ -7,7 +7,7 @@
 | Course | Pearson Edexcel GCSE (9–1) German, Higher tier (1GN1H) |
 | Why this guide matters | Grammar and vocabulary are assessed in all four papers: Speaking, Listening, Reading and Writing |
 | Vocabulary at Higher | About 1,200 words shared with Foundation plus about 500 additional Higher words (roughly 1,700 in total) |
-| Grammar at Higher | Cumulative: all Foundation grammar plus Higher-only structures such as the passive, the conditional/subjunctive and more complex pronoun and infinitive constructions |
+| Grammar at Higher | Cumulative: all Foundation grammar plus Higher-only structures such as the conditional, *man* + active and more complex pronoun and infinitive constructions |
 | Six thematic contexts | My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism |
 | How to use it | Revise one grammar area, then practise it in a theme note and a paper task |
 
@@ -42,10 +42,10 @@ Possessive articles follow the same endings as *ein*: *mein Bruder* (my brother)
 | Present | Stem + ending; irregular changes for *du/er* | *Ich fahre nach Berlin.* | Now, habits and near future with a time phrase |
 | Perfect | *haben* or *sein* + past participle | *Wir sind gefahren und haben besucht.* | Completed past, especially in speech and informal writing |
 | Imperfect | Simple past stem | *Ich war müde. Er ging nach Hause.* | Past narrative, *sein*, *haben*, modals and weather |
-| Pluperfect (Higher) | *hatte/war* + past participle | *Nachdem wir gegessen hatten, gingen wir.* | An action that happened before another past action |
+| Infinitive clauses (Higher) | *um ... zu*, *ohne ... zu*, *statt ... zu* | *Ich lerne Deutsch, um in Berlin zu studieren.* | Purpose, manner and alternatives |
 | Future | *werden* + infinitive | *Nächstes Jahr werde ich studieren.* | Plans and predictions |
 | Conditional | *würde* + infinitive or *hätte/wäre/könnte* | *Wenn ich Zeit hätte, würde ich reisen.* | Hypothetical situations and polite requests |
-| Passive (Higher) | *werden* + past participle | *Die Tickets werden online gekauft.* | Focus on the action, not the doer |
+| *Man* + active (Higher) | *man* + an active verb instead of a passive | *Man kauft die Tickets online.* | Saying what people do without naming the doer |
 | Imperative | Command form | *Iss mehr Gemüse! Trinken Sie Wasser!* | Instructions, advice and commands |
 
 **Separable and inseparable verbs.** Separable prefixes (*auf-*, *an-*, *aus-*, *mit-*, *zu-*) move to the end of a main clause: *Ich stehe um sieben Uhr auf.* In the perfect tense the prefix joins *ge-*: *aufgestanden*. Inseparable prefixes (*be-*, *emp-*, *ent-*, *er-*, *ge-*, *ver-*, *zer-*) stay attached and have no *ge-* in the participle: *besucht*, *erklärt*, *verstanden*.
@@ -102,7 +102,7 @@ Do not try to memorise a vocabulary list as isolated pairs. Learn phrases you ca
 
 - **Accurate basics.** Gender, cases, verb endings and word order matter in every paper, especially Writing and Speaking.
 - **Range.** Higher candidates should use different tenses, connectives, opinions and complex sentences, not only short present-tense statements.
-- **Attempt complex structures.** A passive, conditional or relative clause shows Higher-level grammar even if there is a small slip.
+- **Attempt complex structures.** A conditional, relative clause or *man* + active shows Higher-level grammar even if there is a small slip.
 - **Vocabulary in context.** Examiners reward words used correctly with the right preposition and case, not impressive words used randomly.
 - **Accurate translation.** In both translation tasks, meaning, tense and word order are checked closely.
 
@@ -161,7 +161,7 @@ In Listening, Reading and translation, grammar knowledge helps you decode verb e
 | Separable verb | A verb whose prefix moves to the end of the main clause |
 | Subordinate clause | A clause with the verb at the end, introduced by words such as *weil* or *dass* |
 | Subjunctive (Konjunktiv II) | The "would" form used for hypothetical situations and polite requests |
-| Passive voice | *werden* + past participle, focusing on the action rather than the doer |
+| *Man* + active | *man* plus an active verb, used to say what people do without naming the doer |
 
 ## 9. Specification links
 

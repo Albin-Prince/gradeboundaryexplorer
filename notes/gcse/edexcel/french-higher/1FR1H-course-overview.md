@@ -41,7 +41,7 @@ This note is the starting point for Edexcel GCSE French at **Higher tier** (entr
 
 ### Higher language demands
 
-You need the Foundation core plus Higher-only grammar, such as the passive voice, the pluperfect, more complex pronoun structures and the subjunctive where it fits. Use longer sentences, link ideas with connectives, and justify opinions with reasons and examples. Accuracy still matters: a complex sentence with the wrong verb ending loses credit.
+You need the Foundation core plus Higher-only grammar, such as the simple future and conditional, the present passive with *par*, more complex pronoun structures and *en* + present participle. Use longer sentences, link ideas with connectives, and justify opinions with reasons and examples. Accuracy still matters: a complex sentence with the wrong verb ending loses credit.
 
 ### How to use these notes
 
@@ -78,7 +78,7 @@ Examiners reward three things: **content** (did you answer everything?), **range
 
 ## 7. Common mistakes
 
-- **Using Foundation-only structures.** Higher rewards compound tenses, complex sentences and Higher vocabulary; add one complex structure per paragraph.
+- **Using Foundation-only structures.** Higher rewards a range of tenses, complex sentences and Higher vocabulary; add one complex structure per paragraph.
 - **Mixing tenses in the same narrative.** Decide whether the event is past, present or future, then check each verb.
 - **Forgetting a single tier covers all papers.** You cannot mix Foundation and Higher papers.
 - **Ignoring the formal or informal context in writing.** Use *vous* for formal contexts and *tu* for informal ones.

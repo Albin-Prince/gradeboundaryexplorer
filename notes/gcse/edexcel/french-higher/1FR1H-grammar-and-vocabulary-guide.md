@@ -8,11 +8,11 @@ This **Higher tier** guide brings together the grammar you need for Edexcel GCSE
 
 | Area | What to revise | Higher focus |
 | --- | --- | --- |
-| Core tenses | Present, near future, perfect, imperfect, simple future | Pluperfect, conditional, subjunctive |
-| Verb patterns | Regular -er, -ir, -re verbs; key irregulars | Reflexive verbs in all persons; passive voice |
-| Pronouns | Subject pronouns, *on*, direct and indirect objects | *y*, *en*, relative pronouns *qui, que, dont, où* |
+| Core tenses | Present, near future, perfect, imperfect, simple future | Conditional, present passive with *par* |
+| Verb patterns | Regular -er, -ir, -re verbs; key irregulars | Reflexive verbs in all persons; present passive with *par* |
+| Pronouns | Subject pronouns, *on*, direct and indirect objects | *y*, *en*, relative pronouns *qui, que, où* |
 | Noun phrases | Gender, articles, possessive and demonstrative adjectives | Comparative and superlative structures |
-| Sentence building | Connectives, negatives, questions | Complex sentences with *bien que*, *si*, *dont*, *en* + -ant |
+| Sentence building | Connectives, negatives, questions | Complex sentences with *si*, relative clauses, *en* + -ant |
 | Vocabulary | Topics across six contexts; 1,200 core words | Additional 500 words for precise opinions and Higher tasks |
 
 ## 2. What you need to know
@@ -26,16 +26,16 @@ This **Higher tier** guide brings together the grammar you need for Edexcel GCSE
 | Perfect | Completed past: *J'ai visité Paris.* / *Je suis allé(e) en France.* | I visited Paris. / I went to France. |
 | Imperfect | Past habits and background: *Quand j'étais petit, je jouais au foot.* | When I was little, I played football. |
 | Simple future | Future plans and predictions: *Je ferai mes devoirs ce soir.* | I will do my homework tonight. |
-| Pluperfect (Higher) | Earlier past event: *L'hôtel avait déjà fermé.* | The hotel had already closed. |
+| Present passive (Higher) | Action in the present with *par*: *Le parc est nettoyé par les élèves.* | The park is cleaned by the pupils. |
 | Conditional (Higher) | Wishes and hypotheses: *Je voudrais voyager davantage.* | I would like to travel more. |
-| Subjunctive (Higher) | Necessity or opinion: *Il faut que je fasse plus d'efforts.* | I must make more effort. |
+| *En* + present participle (Higher) | While doing something: *En arrivant à la gare, j'achète un billet.* | On arriving at the station, I buy a ticket. |
 
 ### Pronouns and complex sentences
 
 - **Direct object pronouns:** *me, te, le, la, nous, vous, les* go before the verb. *Ma sœur m'appelle et je la retrouve à la gare.* (My sister calls me and I meet her at the station.)
 - **Indirect object pronouns:** *me, te, lui, nous, vous, leur*. *Je lui écris souvent et elle me répond vite.* (I write to her often and she replies quickly.)
-- **Relative pronouns:** *qui* (subject), *que* (object), *dont* (of which), *où* (place/time). *La ville que je préfère est celle où j'ai grandi.* (The town I prefer is the one where I grew up.)
-- **Passive voice:** *être* + past participle with agreement. *Les nouveaux logements ont été construits près du parc.* (The new homes were built near the park.)
+- **Relative pronouns:** *qui* (subject), *que* (object), *où* (place/time). *La ville que je préfère est très calme et le parc où je cours est grand.* (The town I prefer is very calm and the park where I run is big.)
+- **Present passive with *par*:** *être* in the present + past participle with agreement + *par*. *Les nouveaux logements sont construits près du parc.* (The new homes are built near the park.) Use the present passive only.
 - ***En* + present participle:** *En écoutant de la musique, j'oublie mes soucis.* (While listening to music, I forget my worries.)
 
 ### Vocabulary learning plan
@@ -50,7 +50,7 @@ This **Higher tier** guide brings together the grammar you need for Edexcel GCSE
 
 - **Variety:** use different tenses, pronouns and sentence structures rather than repeating one pattern.
 - **Accuracy:** check verb endings, agreement, accents and word order after you draft.
-- **Complexity:** include Higher structures such as the pluperfect, passive, subjunctive or *en* + present participle.
+- **Complexity:** include Higher structures such as the present passive with *par*, the conditional or *en* + present participle.
 - **Precision:** choose the exact word for the context, not a vague all-purpose word such as *chose* or *bon*.
 - **Risk management:** in translation and dictation, clear correct French beats a more ambitious sentence you cannot control.
 
@@ -60,11 +60,11 @@ In every skill, examiners reward **what you communicate**, **how varied your lan
 
 ## 5. Worked example
 
-**Question:** Translate into French: "Last year, I visited a town where I had never been before. If I have enough money, I will return next summer because it was more beautiful than I expected."
+**Question:** Translate into French: "Last year, I visited a town where my grandparents live. If I have enough money, I will return next summer because it was more beautiful than I expected."
 
-**Model answer:** L'année dernière, j'ai visité une ville où je n'étais jamais allé auparavant. Si j'ai assez d'argent, je retournerai l'été prochain parce qu'elle était plus belle que je ne m'y attendais.
+**Model answer:** L'année dernière, j'ai visité une ville où mes grands-parents habitent. Si j'ai assez d'argent, je retournerai l'été prochain parce qu'elle était plus belle que je ne m'y attendais.
 
-**Why it scores:** It uses the perfect (*j'ai visité*), the pluperfect (*j'étais allé*), the future after *si* + present (*si j'ai… je retournerai*), a relative pronoun (*où*) and a comparative (*plus belle que*). In Higher writing, structures like these show range; in translation, each accurate unit earns credit.
+**Why it scores:** It uses the perfect (*j'ai visité*), the future after *si* + present (*si j'ai… je retournerai*), a relative pronoun (*où*) and a comparative (*plus belle que*). In Higher writing, structures like these show range; in translation, each accurate unit earns credit.
 
 ## 6. Exam tips
 
@@ -89,14 +89,14 @@ In every skill, examiners reward **what you communicate**, **how varied your lan
 | Term | Simple definition |
 | --- | --- |
 | Cumulative grammar | Higher includes all Foundation grammar plus extra Higher structures |
-| Pluperfect | Past-in-the-past: *avait/était* + past participle |
+| Present passive | *Être* + past participle + *par* in the present: *est construit par* |
 | Conditional | Verb form for wishes, polite requests or hypotheses |
-| Subjunctive | Verb form used after expressions such as *il faut que* |
-| Passive voice | *Être* + past participle where the action is more important than the doer |
-| Relative pronoun | A word linking clauses, such as *qui*, *que*, *dont* or *où* |
+| Conditional | A "would" form, such as *je voudrais* |
+| Present passive | A present-tense structure where the action is more important than the doer, such as *est construit par* |
+| Relative pronoun | A word linking clauses, such as *qui*, *que* or *où* |
 | Register | Level of formality, such as *tu* or *vous* |
 | Frequency | How often something happens, such as *tous les jours* or *rarement* |
 
 ## 9. Specification links
 
-This note supports Pearson Edexcel GCSE French (Higher) 1FR1H grammar and vocabulary across all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism. It summarises cumulative tenses, pronouns, relative clauses, the passive and *en* + present participle, plus the 1,200 core + 500 Higher vocabulary approach. Grammar lists, vocabulary counts and tier rules can change; confirm your entry and the current specification with your teacher.
+This note supports Pearson Edexcel GCSE French (Higher) 1FR1H grammar and vocabulary across all six thematic contexts: My personal world; Lifestyle and wellbeing; My neighbourhood; Media and technology; Studying and my future; Travel and tourism. It summarises cumulative tenses, pronouns, relative clauses, the present passive with *par* and *en* + present participle, plus the 1,200 core + 500 Higher vocabulary approach. Grammar lists, vocabulary counts and tier rules can change; confirm your entry and the current specification with your teacher.

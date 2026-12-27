@@ -7,7 +7,7 @@ This note explains **Paper 1: Listening** for the **Foundation tier** of AQA GCS
 | Item | Detail |
 | --- | --- |
 | Paper | AQA GCSE Spanish Paper 1 Foundation: Listening |
-| Time | 35 minutes, plus 5 minutes reading time at the start and 2 minutes checking at the end |
+| Time | 35 minutes, including 5 minutes reading time at the start and 2 minutes checking at the end |
 | Marks | 40 raw marks, scaled to 50; 25% of the GCSE |
 | Section A | Comprehension questions answered in English (32 marks) |
 | Section B | Dictation (8 marks) |

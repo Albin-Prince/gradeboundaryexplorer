@@ -1,6 +1,6 @@
 **Specification:** Pearson Edexcel GCSE (9–1) German (Higher) 1GN1H · **Topic:** Travel and Tourism
 
-This note covers the Edexcel Higher-tier thematic context **Travel and tourism** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including the perfect tense, prepositions for travel, the future, the passive, conditionals and relative clauses.
+This note covers the Edexcel Higher-tier thematic context **Travel and tourism** and builds on the Foundation tier. It gives you listening, speaking, reading and writing practice, an original vocabulary set and the grammar points that fit this context, including the perfect tense, prepositions for travel, the future, *man* + active, conditionals and relative clauses.
 
 ## 1. At a glance
 
@@ -10,7 +10,7 @@ This note covers the Edexcel Higher-tier thematic context **Travel and tourism**
 | Where assessed | Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing |
 | Tier | Higher (1GN1H). Higher tasks expect longer accounts, comparisons and evaluative opinions. |
 | Skills in this note | Listening, Speaking, Reading, Writing, vocabulary and grammar for this context |
-| Grammar focus | Perfect tense with *haben* and *sein*; prepositions for travel; future tense; passive; conditional; relative clauses |
+| Grammar focus | Perfect tense with *haben* and *sein*; prepositions for travel; future tense; *man* + active; conditional; relative clauses |
 | Question styles | Comprehension, dictation, picture task, role-play, informal and formal writing, translation |
 
 ## 2. What you need to know
@@ -46,7 +46,7 @@ Useful phrases:
 
 **Practice text:**
 
-> Immer mehr Menschen planen ihren Urlaub selbst und buchen Hotels und Tickets im Internet. Das ist oft günstiger, aber manchmal auch riskant. Wer flexibel bleiben möchte, wählt eine Jugendherberge oder eine Ferienwohnung. In vielen Städten gibt es inzwischen Stadtführungen, die von jungen Einheimischen organisiert werden. So lernen Besucher nicht nur die Sehenswürdigkeiten kennen, sondern auch das Alltagsleben. Gleichzeitig wächst der Druck auf beliebte Orte: In kleinen Altstädten sind die Mieten gestiegen, weil viele Wohnungen als Ferienwohnungen vermietet werden.
+> Immer mehr Menschen planen ihren Urlaub selbst und buchen Hotels und Tickets im Internet. Das ist oft günstiger, aber manchmal auch riskant. Wer flexibel bleiben möchte, wählt eine Jugendherberge oder eine Ferienwohnung. In vielen Städten gibt es inzwischen Stadtführungen, die junge Einheimische organisieren. So lernen Besucher nicht nur die Sehenswürdigkeiten kennen, sondern auch das Alltagsleben. Gleichzeitig wächst der Druck auf beliebte Orte: In kleinen Altstädten sind die Mieten gestiegen, weil viele Menschen ihre Wohnungen als Ferienwohnungen vermieten.
 
 | Question | Answer |
 | --- | --- |
@@ -94,9 +94,9 @@ For the informal 80–90-word task, write about a past holiday or future plans. 
 3. **Future and present for plans.** Use *werden* + infinitive for future plans, or the present with a time phrase.
    - *Nächsten Sommer werden wir nach Spanien fliegen.* — Next summer we will fly to Spain.
    - *Am Freitag fahren wir los.* — On Friday we set off.
-4. **Passive voice.** Use *werden* + past participle for actions where the doer is unknown or unimportant.
-   - *Die Tickets werden online gekauft.* — Tickets are bought online.
-   - *Das Hotel wurde letztes Jahr renoviert.* — The hotel was renovated last year.
+4. ***Man* + active instead of the passive (Higher).** Use *man* + an active verb when the doer is unknown or unimportant. Do not use *werden* + past participle as a passive.
+   - *Man kauft die Tickets online.* — Tickets are bought online.
+   - *Man renoviert das Hotel jedes Jahr.* — The hotel is renovated every year.
 5. **Conditional with *würde*.** Use it for wishes, alternatives and polite requests.
    - *Wenn das Wetter besser wäre, würden wir wandern.* — If the weather were better, we would go hiking.
    - *Ich würde lieber mit dem Zug fahren.* — I would prefer to travel by train.
@@ -156,10 +156,10 @@ The answer uses the perfect tense with both *sein* and *haben*, *weil*, *deshalb
 | Movement verb | A verb such as *fahren*, *fliegen* or *reisen* that takes *sein* in the perfect tense |
 | Dative position | The case used to say where something is, e.g. *in den Bergen* |
 | Accusative direction | The case used to say where something is going, e.g. *in die Berge* |
-| Passive voice | *werden* + past participle, e.g. *Das Hotel wurde renoviert* |
+| *Man* + active | *man* + active verb, e.g. *Man kauft die Tickets online* |
 | Conditional | A "would" form, e.g. *ich würde fahren* |
 | Relative clause | A clause that describes a noun, with the verb at the end |
 
 ## 9. Specification links
 
-Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **Travel and tourism**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: perfect tense with *haben* and *sein*, prepositions for travel and place, future tense, passive voice, conditional with *würde* and relative clauses. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.
+Pearson Edexcel GCSE (9–1) German **1GN1H (Higher tier)**, thematic context **Travel and tourism**, assessed in Paper 1 Speaking, Paper 2 Listening, Paper 3 Reading and Paper 4 Writing. Grammar points covered: perfect tense with *haben* and *sein*, prepositions for travel and place, future tense, *man* + active instead of the passive, conditional with *würde* and relative clauses. Higher builds on the Foundation tier. Contexts and requirements can change, so confirm your entry with your teacher.
