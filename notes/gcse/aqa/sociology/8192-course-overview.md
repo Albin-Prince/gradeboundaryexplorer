@@ -24,6 +24,8 @@ Sociological theory and research methods are not separate papers. They are woven
 
 ![Assessment map](images/aqa/sociology/8192-paper-map.png)
 
+![Revision and exam planning grid](images/aqa/sociology/8192-planning-grid.png)
+
 ### The subject content
 
 The content is set in a **UK context** except where otherwise stated. The seven sections are:
