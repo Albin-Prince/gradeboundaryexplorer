@@ -1,6 +1,12 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "entries": [
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Biology notes: AQA Separate and Combined Trilogy",
+      "description": "Added 7 original AQA GCSE Biology notes for Separate Biology (8461) and Combined Science: Trilogy Biology (8464), covering 4.1 Cell biology to 4.7 Ecology. Each note has short sections, key terms, KaTeX, a worked example, exam tips, common mistakes and tier notes. All 10 AQA Biology required practicals have their own section with method, variables, safety and expected result, with 14 original diagrams. Added the AQA GCSE Biology course at /courses/biology/ with its Study Notes section."
+    },
     {
       "date": "2026-12-26",
       "tag": "fix",

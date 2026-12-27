@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "biology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Biology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/biology"
+    },
+    {
       "courseSlug": "chemistry",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Chemistry",

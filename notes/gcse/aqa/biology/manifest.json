@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Biology",
+  "spec": "8461 / 8464",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "4.1",
+      "title": "Cell Biology",
+      "slug": "4.1-cell-biology",
+      "order": 1,
+      "file": "gcse/aqa/biology/4.1-cell-biology.md",
+      "path": "gcse/aqa/biology/4.1-cell-biology.md",
+      "tier": "Combined and Separate",
+      "description": "Eukaryotic and prokaryotic cells, specialised cells, microscopy, culturing microorganisms, mitosis, stem cells, diffusion, osmosis and active transport."
+    },
+    {
+      "specCode": "4.2",
+      "title": "Organisation",
+      "slug": "4.2-organisation",
+      "order": 2,
+      "file": "gcse/aqa/biology/4.2-organisation.md",
+      "path": "gcse/aqa/biology/4.2-organisation.md",
+      "tier": "Combined and Separate",
+      "description": "Cells, tissues and organs, enzymes and digestion, food tests, the heart and blood vessels, blood, health and cancer, and plant transport."
+    },
+    {
+      "specCode": "4.3",
+      "title": "Infection and Response",
+      "slug": "4.3-infection-and-response",
+      "order": 3,
+      "file": "gcse/aqa/biology/4.3-infection-and-response.md",
+      "path": "gcse/aqa/biology/4.3-infection-and-response.md",
+      "tier": "Combined and Separate",
+      "description": "Pathogens and communicable diseases, human defences, vaccination, antibiotics, drug development, monoclonal antibodies and plant disease."
+    },
+    {
+      "specCode": "4.4",
+      "title": "Bioenergetics",
+      "slug": "4.4-bioenergetics",
+      "order": 4,
+      "file": "gcse/aqa/biology/4.4-bioenergetics.md",
+      "path": "gcse/aqa/biology/4.4-bioenergetics.md",
+      "tier": "Combined and Separate",
+      "description": "Photosynthesis, limiting factors, uses of glucose, aerobic and anaerobic respiration, response to exercise, oxygen debt and metabolism."
+    },
+    {
+      "specCode": "4.5",
+      "title": "Homeostasis and Response",
+      "slug": "4.5-homeostasis-and-response",
+      "order": 5,
+      "file": "gcse/aqa/biology/4.5-homeostasis-and-response.md",
+      "path": "gcse/aqa/biology/4.5-homeostasis-and-response.md",
+      "tier": "Combined and Separate",
+      "description": "Homeostasis, the nervous system and reflex arc, reaction time, the brain and eye, body temperature, hormones, blood glucose, water balance, contraception, IVF and plant hormones."
+    },
+    {
+      "specCode": "4.6",
+      "title": "Inheritance, Variation and Evolution",
+      "slug": "4.6-inheritance-variation-and-evolution",
+      "order": 6,
+      "file": "gcse/aqa/biology/4.6-inheritance-variation-and-evolution.md",
+      "path": "gcse/aqa/biology/4.6-inheritance-variation-and-evolution.md",
+      "tier": "Combined and Separate",
+      "description": "Sexual and asexual reproduction, meiosis, DNA, genetic inheritance, inherited disorders, variation, natural selection, selective breeding, genetic engineering, cloning, evidence for evolution and classification."
+    },
+    {
+      "specCode": "4.7",
+      "title": "Ecology",
+      "slug": "4.7-ecology",
+      "order": 7,
+      "file": "gcse/aqa/biology/4.7-ecology.md",
+      "path": "gcse/aqa/biology/4.7-ecology.md",
+      "tier": "Combined and Separate",
+      "description": "Communities, abiotic and biotic factors, adaptations, food chains, field investigations, carbon and water cycles, decay, biodiversity, human impacts, trophic levels and food production."
+    }
+  ]
+}
