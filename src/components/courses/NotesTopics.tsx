@@ -85,7 +85,7 @@ function TopicRow({
           {index + 1}.
         </span>
         {topic.specCode ? (
-          <span className="chip font-mono-num shrink-0 text-[11px] sm:text-xs">
+          <span className="chip font-mono-num min-w-0 max-w-[42%] whitespace-normal break-words text-left text-[11px] leading-snug sm:max-w-[260px] sm:text-xs">
             {topic.specCode}
           </span>
         ) : (
