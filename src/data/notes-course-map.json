@@ -43,6 +43,13 @@
       "repoPath": "gcse/aqa/english-literature"
     },
     {
+      "courseSlug": "aqa-food-preparation-and-nutrition",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Food Preparation and Nutrition",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/food-preparation-and-nutrition"
+    },
+    {
       "courseSlug": "aqa-french-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE French (Foundation)",
@@ -384,6 +391,13 @@
       "courseTitle": "OCR GCSE English Literature",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/english-literature"
+    },
+    {
+      "courseSlug": "ocr-food-preparation-and-nutrition",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Food Preparation and Nutrition",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/food-preparation-and-nutrition"
     },
     {
       "courseSlug": "ocr-geography-a",
