@@ -12,7 +12,7 @@ Algebra uses letters to stand for numbers. In this topic you learn the language 
 - **Equation:** two expressions that are equal, such as $4x + 3 = 19$.
 - **Formula:** a rule linking quantities, such as $A = lw$.
 - **Identity:** an equation true for every value of the letter, written with $\equiv$, such as $2(x+3) \equiv 2x + 6$.
-- **Inequality:** a statement using $<$, $>$, $\le$ or $\ge$, such as $x < 5$.
+- **Inequality:** a statement using $\lt $, $\gt $, $\le$ or $\ge$, such as $x \lt  5$.
 - **Like terms:** terms with the same letter combination, such as $3x$ and $5x$.
 - **Factor:** a number or expression that divides another expression.
 - **Indices laws:** $a^m \times a^n = a^{m+n}$, $a^m \div a^n = a^{m-n}$, $(a^m)^n = a^{mn}$.

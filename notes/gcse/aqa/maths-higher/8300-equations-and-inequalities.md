@@ -8,7 +8,7 @@ This topic covers solving linear equations, quadratic equations, simultaneous eq
 - **Root:** a solution of an equation where the expression equals zero.
 - **Quadratic equation:** an equation with a term in $x^2$, usually rearranged to $ax^2+bx+c=0$.
 - **Simultaneous equations:** two or more equations that must be solved together.
-- **Inequality:** a statement using $<$, $>$, $\le$ or $\ge$.
+- **Inequality:** a statement using $\lt $, $\gt $, $\le$ or $\ge$.
 - **Iteration:** a repeated process that produces better approximations to a solution.
 
 Quadratic formula:
@@ -74,17 +74,17 @@ Example: solve $3-2x \ge 11$.
 
 $$-2x \ge 8 \implies x \le -4$$
 
-On a number line, use a closed circle for $\le$ or $\ge$ and an open circle for $<$ or $>$.
+On a number line, use a closed circle for $\le$ or $\ge$ and an open circle for $\lt $ or $\gt $.
 
 **Higher only:** quadratic inequalities can be solved from a sketch. Solve the related quadratic equation to find the roots, then decide whether the solution is between the roots or outside them.
 
-For $x^2+3x-10 < 0$: $(x+5)(x-2)<0$, so the roots are $-5$ and $2$. The parabola $y=(x+5)(x-2)$ opens upwards, so it is below the $x$-axis between the roots:
+For $x^2+3x-10 \lt  0$: $(x+5)(x-2)\lt 0$, so the roots are $-5$ and $2$. The parabola $y=(x+5)(x-2)$ opens upwards, so it is below the $x$-axis between the roots:
 
-$$-5 < x < 2$$
+$$-5 \lt  x \lt  2$$
 
 For $x^2+3x-10 \ge 0$, the solution is $x \le -5$ or $x \ge 2$.
 
-Represent solutions using **set notation**, for example $\{x: -5 < x < 2\}$. On a graph, use a dashed line for a strict inequality ($<$ or $>$) and a solid line for an inclusive inequality ($\le$ or $\ge$).
+Represent solutions using **set notation**, for example $\{x: -5 \lt  x \lt  2\}$. On a graph, use a dashed line for a strict inequality ($\lt $ or $\gt $) and a solid line for an inclusive inequality ($\le$ or $\ge$).
 
 ![Sketch of the parabola y = (x + 5)(x - 2) with the region below the x-axis shaded between the roots](images/aqa/maths-higher/aqa-h-quadratic-inequality.png)
 
@@ -150,7 +150,7 @@ The solutions are $(-4,-3)$ and $(3,4)$.
 - Using $a=1$ in the quadratic formula when the coefficient of $x^2$ is not 1.
 - Dividing only one term of an equation by a number instead of every term.
 - Losing one of the two solutions when solving a quadratic or a linear-quadratic pair of simultaneous equations.
-- Writing a quadratic inequality as two separate values, such as "$x < 2$ or $x > -5$", when the answer should be between the roots.
+- Writing a quadratic inequality as two separate values, such as "$x \lt  2$ or $x \gt  -5$", when the answer should be between the roots.
 - Using a closed circle on a number line for a strict inequality.
 - Rounding too early in iteration and getting the wrong final decimal place.
 

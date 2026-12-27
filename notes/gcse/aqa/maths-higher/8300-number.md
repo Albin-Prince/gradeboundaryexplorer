@@ -7,7 +7,7 @@ This topic covers the number skills that run through every paper: place value, o
 - **Integer:** a whole number, positive, negative or zero.
 - **Prime number:** a number with exactly two factors, 1 and itself.
 - **Surd:** an irrational number written as a root, such as $\sqrt{5}$.
-- **Standard form:** a number written as $a \times 10^n$, where $1 \le a < 10$ and $n$ is an integer.
+- **Standard form:** a number written as $a \times 10^n$, where $1 \le a \lt  10$ and $n$ is an integer.
 - **Upper bound:** the largest value a number could be.
 - **Lower bound:** the smallest value a number could be.
 
@@ -19,9 +19,9 @@ $$a^0 = 1 \qquad a^{-n} = \frac{1}{a^n} \qquad a^{\frac{1}{n}} = \sqrt[n]{a} \qq
 
 For a number rounded to a given place, the error interval has the form
 
-$$L \le x < U$$
+$$L \le x \lt  U$$
 
-Use $\le$ at the lower end and $<$ at the upper end. For example, $4.7$ rounded to one decimal place means $4.65 \le x < 4.75$.
+Use $\le$ at the lower end and $\lt $ at the upper end. For example, $4.7$ rounded to one decimal place means $4.65 \le x \lt  4.75$.
 
 ## 2. Place value and the four operations
 
@@ -94,7 +94,7 @@ Round to a given number of decimal places by looking at the next digit. Round to
 
 To estimate, round each number to one significant figure and then calculate. Do not round during the working of an exact calculation.
 
-**Higher only:** bounds let you find the largest or smallest possible answer to a calculation. For example, if $x = 4.7$ to 1 decimal place, then $4.65 \le x < 4.75$. To find the upper bound of a quotient, divide the upper bound of the numerator by the lower bound of the denominator.
+**Higher only:** bounds let you find the largest or smallest possible answer to a calculation. For example, if $x = 4.7$ to 1 decimal place, then $4.65 \le x \lt  4.75$. To find the upper bound of a quotient, divide the upper bound of the numerator by the lower bound of the denominator.
 
 ![Number line showing an error interval with a closed circle at the lower bound and an open circle at the upper bound](images/aqa/maths-higher/aqa-h-bounds-number-line.png)
 
@@ -118,9 +118,9 @@ $$6\sqrt{3} - 5\sqrt{3} = \sqrt{3}$$
 
 A number $a$ is $4.7$ correct to 2 significant figures. A number $b$ is $0.62$ correct to 2 significant figures. Find the upper bound of $\frac{a}{b}$, giving your answer to 3 significant figures.
 
-The lower bound of $a$ is $4.65$ and the upper bound is $4.75$, so $4.65 \le a < 4.75$.
+The lower bound of $a$ is $4.65$ and the upper bound is $4.75$, so $4.65 \le a \lt  4.75$.
 
-For $b$, the first significant digit is 6, so $0.615 \le b < 0.625$.
+For $b$, the first significant digit is 6, so $0.615 \le b \lt  0.625$.
 
 The largest possible value of $\frac{a}{b}$ uses the largest $a$ and the smallest $b$:
 
@@ -139,7 +139,7 @@ To 3 significant figures, this is $7.72$.
 
 ## Common mistakes
 
-- Writing $4.75 \le x$ when $4.75$ is the upper bound. The upper bound is not included when a number is rounded, so use $x < 4.75$.
+- Writing $4.75 \le x$ when $4.75$ is the upper bound. The upper bound is not included when a number is rounded, so use $x \lt  4.75$.
 - Thinking $\sqrt{a}+\sqrt{b}=\sqrt{a+b}$. This is false: $\sqrt{9}+\sqrt{16}=7$, not $\sqrt{25}=5$.
 - Forgetting that $a^0=1$ for any non-zero $a$.
 - Writing $0.00042 = 4.2 \times 10^{-3}$ instead of $4.2 \times 10^{-4}$.

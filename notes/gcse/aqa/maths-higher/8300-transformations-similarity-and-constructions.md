@@ -16,9 +16,9 @@ This topic covers transformations of shapes, congruence and similarity, scale fa
 
 Enlargement facts:
 
-- Scale factor $k>1$: enlargement.
-- $0<k<1$: reduction.
-- $k<0$: enlargement with a half-turn through the centre.
+- Scale factor $k\gt 1$: enlargement.
+- $0\lt k\lt 1$: reduction.
+- $k\lt 0$: enlargement with a half-turn through the centre.
 - Area scale factor $=k^2$; volume scale factor $=k^3$.
 
 ## 2. Transformations

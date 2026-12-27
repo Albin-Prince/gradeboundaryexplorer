@@ -9,10 +9,10 @@ An equation tells you that two expressions are equal. You solve it by finding th
 - **Linear equation:** an equation where the highest power of the unknown is $1$.
 - **Quadratic equation:** an equation containing an $x^2$ term, such as $x^2 - 5x + 6 = 0$.
 - **Simultaneous equations:** two equations with two unknowns that must be solved together.
-- **Inequality:** a statement using $<$, $>$, $\le$ or $\ge$.
+- **Inequality:** a statement using $\lt $, $\gt $, $\le$ or $\ge$.
 - **Integer solutions:** whole-number solutions that satisfy an inequality.
 - **Factorising:** writing an expression as a product of brackets; used to solve quadratics.
-- **Number line conventions:** an open circle means the value is not included ($<$ or $>$); a filled circle means it is included ($\le$ or $\ge$).
+- **Number line conventions:** an open circle means the value is not included ($\lt $ or $\gt $); a filled circle means it is included ($\le$ or $\ge$).
 
 ## 2. Solving linear equations (A17)
 
@@ -94,9 +94,9 @@ A graph gives approximate solutions by reading where it crosses a line or the $x
 
 Solve inequalities in the same way as equations, but remember one important rule: if you multiply or divide both sides by a negative number, the inequality sign reverses.
 
-**Example 1:** solve $2x + 5 < 13$.
+**Example 1:** solve $2x + 5 \lt  13$.
 
-$$2x < 8 \quad \Rightarrow \quad x < 4$$
+$$2x \lt  8 \quad \Rightarrow \quad x \lt  4$$
 
 **Example 2:** solve $7 - 3x \ge 1$.
 
@@ -104,11 +104,11 @@ $$-3x \ge -6 \quad \Rightarrow \quad x \le 2$$
 
 The sign flips because both sides are divided by $-3$.
 
-Show the solution on a number line. Use an open circle for $<$ or $>$ and a filled circle for $\le$ or $\ge$.
+Show the solution on a number line. Use an open circle for $\lt $ or $\gt $ and a filled circle for $\le$ or $\ge$.
 
 ![Number line showing x < 4 with an open circle and x ≤ 2 with a filled circle](images/edexcel/maths-foundation/edexcel-f-inequality-number-line.png)
 
-List the integer solutions by reading the whole numbers in the region: for $x < 4$, the integers are $3, 2, 1, 0, -1, \ldots$ with no greatest lower bound unless one is given.
+List the integer solutions by reading the whole numbers in the region: for $x \lt  4$, the integers are $3, 2, 1, 0, -1, \ldots$ with no greatest lower bound unless one is given.
 
 ## 8. Worked examples
 

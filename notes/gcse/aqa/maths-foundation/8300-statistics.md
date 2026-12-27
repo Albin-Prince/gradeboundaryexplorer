@@ -40,7 +40,7 @@ $$\text{angle for a category} = \frac{\text{frequency}}{\text{total frequency}} 
 
 - **Vertical line chart:** for ungrouped discrete numerical data.
 - **Time series graph:** a line graph for data collected over time; look for trends and seasonal changes.
-- **Frequency table:** organises raw data; for grouped data, use classes such as $0 \le x < 10$.
+- **Frequency table:** organises raw data; for grouped data, use classes such as $0 \le x \lt  10$.
 
 For a pie chart of $180$ students where $45$ walk, $60$ cycle and the rest take the bus:
 
@@ -66,7 +66,7 @@ $$\text{mean} = \frac{\sum fx}{\sum f}$$
 
 $$\text{estimated mean} = \frac{\sum (\text{midpoint} \times \text{frequency})}{\sum \text{frequency}}$$
 
-For example, if the class $0 \le x < 10$ has frequency $4$ (midpoint $5$) and $10 \le x < 20$ has frequency $6$ (midpoint $15$):
+For example, if the class $0 \le x \lt  10$ has frequency $4$ (midpoint $5$) and $10 \le x \lt  20$ has frequency $6$ (midpoint $15$):
 
 $$\text{estimated mean} = \frac{5 \times 4 + 15 \times 6}{4 + 6} = \frac{20 + 90}{10} = 11$$
 

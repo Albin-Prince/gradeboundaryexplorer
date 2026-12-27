@@ -10,7 +10,7 @@ Number is the toolkit for the whole GCSE Mathematics course. You need to work co
 - **Multiple:** the result of multiplying a number by an integer. The multiples of $7$ are $7, 14, 21, 28, \ldots$
 - **Prime number:** a number with exactly two factors: $1$ and itself. The primes start $2, 3, 5, 7, 11, 13, \ldots$; $1$ is not prime.
 - **HCF and LCM:** the highest common factor and lowest common multiple of two or more numbers.
-- **Standard form:** a number written as $a \times 10^n$, where $1 \le a < 10$ and $n$ is an integer.
+- **Standard form:** a number written as $a \times 10^n$, where $1 \le a \lt  10$ and $n$ is an integer.
 - **Index laws:** $a^m \times a^n = a^{m+n}$, $a^m \div a^n = a^{m-n}$ and $(a^m)^n = a^{mn}$.
 - **Terminating decimal:** a decimal that stops, such as $0.375$. It can be written as a fraction.
 - **Error interval:** the range of possible values that a rounded or truncated number could have had.
@@ -18,7 +18,7 @@ Number is the toolkit for the whole GCSE Mathematics course. You need to work co
 
 ## 2. Ordering numbers and the four operations
 
-Put numbers in order by placing them on a **number line**: negative numbers are to the left of zero and positive numbers are to the right. Use the symbols $=$, $\ne$, $<$, $>$, $\le$ and $\ge$ correctly. For example, $-3 < -1$ and $0.5 = \frac{1}{2}$.
+Put numbers in order by placing them on a **number line**: negative numbers are to the left of zero and positive numbers are to the right. Use the symbols $=$, $\ne$, $\lt $, $\gt $, $\le$ and $\ge$ correctly. For example, $-3 \lt  -1$ and $0.5 = \frac{1}{2}$.
 
 When adding and subtracting, line up decimals by place value. Remember that subtracting a negative number is the same as adding: $5 - (-3) = 5 + 3 = 8$. When multiplying or dividing with negative numbers:
 
@@ -96,9 +96,9 @@ For area, the scale factor is squared; for volume, it is cubed. So $1\ \text{m}^
 
 For a rounded value, write an **error interval** using inequality notation. If $x = 3.7$ to 1 decimal place, the number lies halfway between $3.65$ and $3.75$:
 
-$$3.65 \le x < 3.75$$
+$$3.65 \le x \lt  3.75$$
 
-The left end is included and the right end is not, because a value exactly halfway rounds up. Use the same idea for **limits of accuracy**: a length of $6\ \text{cm}$ to the nearest centimetre lies in $5.5 \le x < 6.5$.
+The left end is included and the right end is not, because a value exactly halfway rounds up. Use the same idea for **limits of accuracy**: a length of $6\ \text{cm}$ to the nearest centimetre lies in $5.5 \le x \lt  6.5$.
 
 ## 7. Worked examples
 
@@ -123,7 +123,7 @@ The mass of one grain of sand is $4.6 \times 10^{-5}\ \text{kg}$. A bag contains
 
 $$4.6 \times 10^{-5} \times 3.2 \times 10^7 = (4.6 \times 3.2) \times 10^{-5+7} = 14.72 \times 10^2$$
 
-This is not yet in standard form because $14.72 > 10$. Adjust it:
+This is not yet in standard form because $14.72 \gt  10$. Adjust it:
 
 $$14.72 \times 10^2 = 1.472 \times 10^1 \times 10^2 = 1.472 \times 10^3\ \text{kg}$$
 
@@ -134,7 +134,7 @@ $$14.72 \times 10^2 = 1.472 \times 10^1 \times 10^2 = 1.472 \times 10^3\ \text{k
 - Show the order of operations step by step, especially when negatives and brackets are involved.
 - Use a multiplier for fractions and percentages of amounts; it is quicker and less error-prone than finding $1\%$ every time.
 - For standard form, check that the front number is between $1$ and $10$ after every calculation.
-- Write error intervals with clear inequality signs and check whether the upper end is included ($<$) or not ($\le$).
+- Write error intervals with clear inequality signs and check whether the upper end is included ($\lt $) or not ($\le$).
 - Estimate first to check your calculator answer is sensible. Look out for questions asking for an exact answer in fractions or multiples of $\pi$.
 
 ## 9. Common mistakes

@@ -58,7 +58,7 @@ Then $5=3(1)+c$, so $c=2$. The equation is $y=3x+2$.
 
 ## 5. Quadratic graphs
 
-The graph of $y=ax^2+bx+c$ is a **parabola**. If $a>0$ it opens upwards and has a minimum; if $a<0$ it opens downwards and has a maximum. The graph is symmetrical about the vertical line through its turning point.
+The graph of $y=ax^2+bx+c$ is a **parabola**. If $a\gt 0$ it opens upwards and has a minimum; if $a\lt 0$ it opens downwards and has a maximum. The graph is symmetrical about the vertical line through its turning point.
 
 The roots are the $x$-values where $y=0$. When the quadratic is factorised as $y=(x-p)(x-q)$:
 

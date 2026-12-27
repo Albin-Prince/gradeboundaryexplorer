@@ -8,7 +8,7 @@ You need to solve linear, quadratic and simultaneous equations, form equations f
 - **Linear equation:** an equation where the highest power of the variable is 1.
 - **Quadratic equation:** an equation of the form $ax^2+bx+c=0$, with $a \ne 0$.
 - **Simultaneous equations:** two or more equations that must be satisfied at the same time.
-- **Inequality:** a statement comparing expressions using $<$, $>$, $\le$ or $\ge$.
+- **Inequality:** a statement comparing expressions using $\lt $, $\gt $, $\le$ or $\ge$.
 - **Completing the square:** writing $x^2+bx+c$ as $(x+\frac{b}{2})^2 + q$.
 
 The quadratic formula is:
@@ -51,7 +51,7 @@ For two linear equations, either **eliminate** one variable by adding or subtrac
 
 ## 5. Inequalities
 
-Solve linear inequalities like equations, but reverse the inequality sign when multiplying or dividing by a negative number. Show the solution on a number line with open or filled circles: $x<3$ has an open circle at 3; $x \ge -2$ has a filled circle at -2.
+Solve linear inequalities like equations, but reverse the inequality sign when multiplying or dividing by a negative number. Show the solution on a number line with open or filled circles: $x\lt 3$ has an open circle at 3; $x \ge -2$ has a filled circle at -2.
 
 **Higher only:** quadratic inequalities and regions. To solve $x^2-4x+3 \le 0$:
 
@@ -59,7 +59,7 @@ Solve linear inequalities like equations, but reverse the inequality sign when m
 2. Sketch the U-shaped parabola. It is below the x-axis between the roots.
 3. Solution: $1 \le x \le 3$.
 
-For two variables, draw the boundary line and shade the region that satisfies the inequality. Use a solid line for $\le$ or $\ge$ and a dashed line for $<$ or $>$. Write sets in notation such as $\{x: 1 \le x \le 3\}$ or $\{x: x<0\} \cup \{x: x>2\}$.
+For two variables, draw the boundary line and shade the region that satisfies the inequality. Use a solid line for $\le$ or $\ge$ and a dashed line for $\lt $ or $\gt $. Write sets in notation such as $\{x: 1 \le x \le 3\}$ or $\{x: x\lt 0\} \cup \{x: x\gt 2\}$.
 
 ## 6. Worked examples
 
@@ -94,7 +94,7 @@ The solutions are $(-4,-3)$ and $(3,4)$. Check both pairs in $x^2+y^2=25$: $16+9
 - In simultaneous equations, label the equations (1) and (2) and show which operation you use.
 - When solving a quadratic, rearrange it to equal zero before factorising.
 - Give both roots when a quadratic has two solutions; do not stop after finding one.
-- For inequalities, remember that $x^2<9$ means $-3<x<3$, not just $x<3$.
+- For inequalities, remember that $x^2\lt 9$ means $-3\lt x\lt 3$, not just $x\lt 3$.
 
 ## 8. Common mistakes
 
@@ -103,7 +103,7 @@ The solutions are $(-4,-3)$ and $(3,4)$. Check both pairs in $x^2+y^2=25$: $16+9
 - Forgetting to find the matching $y$-value after solving simultaneous equations for $x$.
 - Writing $x^2=16$ as $x=4$ only; both $4$ and $-4$ are solutions.
 - Shading the wrong side of a boundary line; test a point such as $(0,0)$.
-- Treating $\le$ as $<$ when the endpoint is included, or using filled circles incorrectly on a number line.
+- Treating $\le$ as $\lt $ when the endpoint is included, or using filled circles incorrectly on a number line.
 
 ## 9. Higher tier notes
 

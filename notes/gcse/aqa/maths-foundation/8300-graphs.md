@@ -44,7 +44,7 @@ To find the equation of a line through two points, first find $m$, then substitu
 
 ## 3. Quadratic graphs
 
-The graph of $y = ax^2 + bx + c$ is a curve called a parabola. If $a > 0$, the curve is U-shaped with a minimum turning point. If $a < 0$, it is upside-down with a maximum.
+The graph of $y = ax^2 + bx + c$ is a curve called a parabola. If $a \gt  0$, the curve is U-shaped with a minimum turning point. If $a \lt  0$, it is upside-down with a maximum.
 
 For $y = (x - 1)(x - 5)$:
 

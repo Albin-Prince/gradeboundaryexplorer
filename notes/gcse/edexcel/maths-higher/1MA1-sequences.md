@@ -62,7 +62,7 @@ Alternatively use $3a+b=5$: with $a=1$, $3+b=5$, so $b=2$. Then $a+b+c=3$ gives 
 
 Geometric sequences may involve surds. For $2, 2\sqrt{3}, 6, 6\sqrt{3}, \dots$, the common ratio is $\frac{2\sqrt{3}}{2}=\sqrt{3}$, so the $n$th term is $2(\sqrt{3})^{n-1}$.
 
-Geometric sequences can increase, decrease (when $0<r<1$) or alternate in sign (when $r<0$).
+Geometric sequences can increase, decrease (when $0\lt r\lt 1$) or alternate in sign (when $r\lt 0$).
 
 ## 6. Worked examples
 

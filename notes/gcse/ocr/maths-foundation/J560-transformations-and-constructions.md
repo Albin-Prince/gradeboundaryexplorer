@@ -21,7 +21,7 @@ A column vector gives movement on a grid:
 
 $$\begin{pmatrix}x\\y\end{pmatrix} \text{ means } x \text{ units right (or left if negative) and } y \text{ units up (or down if negative)}$$
 
-For an enlargement with scale factor $k$, every image length is $k$ times the corresponding object length. If $k>1$ the shape grows; if $0<k<1$ it shrinks.
+For an enlargement with scale factor $k$, every image length is $k$ times the corresponding object length. If $k\gt 1$ the shape grows; if $0\lt k\lt 1$ it shrinks.
 
 ## 2. Constructions and loci
 

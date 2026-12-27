@@ -104,7 +104,7 @@ A savings account pays 2.5% compound interest per year. How many complete years 
 
 The amount after $n$ years is $1000 \times 1.025^n$. We need
 
-$$1.025^n > 1.2$$
+$$1.025^n \gt  1.2$$
 
 Test values:
 

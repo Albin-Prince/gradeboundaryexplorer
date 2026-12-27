@@ -47,7 +47,7 @@ The gradient is $2$: for every $1$ step right, the line goes $2$ steps up. The y
 
 ## 4. Quadratic graphs (A11, A12)
 
-The graph of $y = ax^2 + bx + c$ is a parabola. It is U-shaped when $a > 0$ and upside down when $a < 0$. It is symmetrical about a vertical line through its turning point.
+The graph of $y = ax^2 + bx + c$ is a parabola. It is U-shaped when $a \gt  0$ and upside down when $a \lt  0$. It is symmetrical about a vertical line through its turning point.
 
 For $y = x^2 - 4x + 3$:
 

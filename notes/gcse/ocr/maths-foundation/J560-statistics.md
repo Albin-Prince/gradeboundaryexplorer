@@ -52,7 +52,7 @@ Choose a chart that suits the data:
 - **Time series / line graph:** shows how a value changes over time; look for trends, seasonal patterns and unusual points.
 - **Composite or multiple bar charts:** compare categories across groups; read the key carefully.
 
-**Grouped frequency tables** group numerical data into intervals, such as $10 \le t < 20$. Class intervals should not overlap. Grouped data loses exact values, so averages from grouped tables are estimates.
+**Grouped frequency tables** group numerical data into intervals, such as $10 \le t \lt  20$. Class intervals should not overlap. Grouped data loses exact values, so averages from grouped tables are estimates.
 
 ## 4. Averages, range and grouped data
 
@@ -104,13 +104,13 @@ $$13-6=7$$
 
 **The table shows the times, $t$ minutes, taken by $30$ students to complete a task.**
 
-| Time $t$ (minutes) | $0 \le t < 10$ | $10 \le t < 20$ | $20 \le t < 30$ | $30 \le t < 40$ |
+| Time $t$ (minutes) | $0 \le t \lt  10$ | $10 \le t \lt  20$ | $20 \le t \lt  30$ | $30 \le t \lt  40$ |
 | --- | --- | --- | --- | --- |
 | Frequency | $4$ | $9$ | $12$ | $5$ |
 
 **(a) Write down the modal class. (b) Estimate the mean time. (c) A scatter graph shows positive correlation between revision hours and test score. Explain what this means and why it does not prove that more revision causes higher scores.**
 
-(a) The highest frequency is $12$, so the modal class is $20 \le t < 30$ minutes.
+(a) The highest frequency is $12$, so the modal class is $20 \le t \lt  30$ minutes.
 
 (b) Use the midpoint of each class: $5$, $15$, $25$ and $35$.
 
@@ -129,7 +129,7 @@ This is an estimate because the actual times within each class are not known.
 
 (c) Positive correlation means that students who revised more tended to score higher. It does not prove causation: other factors such as ability, confidence or teaching could affect both revision and scores. A controlled experiment or further evidence would be needed.
 
-**Answer:** modal class $20 \le t < 30$; estimated mean $21$ minutes; positive correlation shows a tendency, not proof of cause.
+**Answer:** modal class $20 \le t \lt  30$; estimated mean $21$ minutes; positive correlation shows a tendency, not proof of cause.
 
 ## Exam tips
 

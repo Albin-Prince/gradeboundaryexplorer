@@ -6,7 +6,7 @@ This Higher-tier topic covers the shapes of cubic, reciprocal, exponential and t
 
 - **Cubic graph:** the graph of $y=ax^3+bx^2+cx+d$; it has an S-like shape with up to two turning points.
 - **Reciprocal graph:** the graph of $y=\frac{k}{x}$; it has two branches and does not touch either axis.
-- **Exponential graph:** the graph of $y=k^x$ for $k>0$; it passes through $(0,1)$ and grows or decays rapidly.
+- **Exponential graph:** the graph of $y=k^x$ for $k\gt 0$; it passes through $(0,1)$ and grows or decays rapidly.
 - **Tangent:** a straight line that touches a curve at a single point and has the same gradient as the curve there.
 - **Chord:** a straight line joining two points on a curve; its gradient gives an average rate of change.
 - **Circle equation:** $x^2+y^2=r^2$ is a circle of radius $r$ centred at the origin $(0,0)$.
@@ -24,9 +24,9 @@ Learn the basic shapes and key features.
 | Graph | Equation | Key features |
 | --- | --- | --- |
 | Quadratic | $y=ax^2+bx+c$ | Parabola; one turning point; symmetric |
-| Cubic | $y=ax^3+\cdots$ | S-shape; up to two turning points; $a>0$ rises from bottom left to top right |
+| Cubic | $y=ax^3+\cdots$ | S-shape; up to two turning points; $a\gt 0$ rises from bottom left to top right |
 | Reciprocal | $y=\frac{k}{x}$ | Two branches in opposite quadrants; does not cross the axes |
-| Exponential | $y=k^x$ | Always positive; passes through $(0,1)$; grows steeply for $k>1$ |
+| Exponential | $y=k^x$ | Always positive; passes through $(0,1)$; grows steeply for $k\gt 1$ |
 | Trigonometric | $y=\sin x$, $\cos x$, $\tan x$ | Wave shapes; $\sin$ and $\cos$ repeat every $360^\circ$, $\tan$ every $180^\circ$ |
 
 **Sketching tips:** show the general shape, the coordinates of any intercepts and turning points, and any asymptotes. Label the curve clearly.

@@ -127,7 +127,7 @@ Complete the square:
 
 $$n^2 - n + 3 = \left(n-\frac{1}{2}\right)^2 - \frac{1}{4} + 3 = \left(n-\frac{1}{2}\right)^2 + \frac{11}{4}$$
 
-Since $\left(n-\frac{1}{2}\right)^2 \ge 0$, the expression is at least $\frac{11}{4}$, which is positive. Therefore $n^2-n+3>0$ for every integer $n$.
+Since $\left(n-\frac{1}{2}\right)^2 \ge 0$, the expression is at least $\frac{11}{4}$, which is positive. Therefore $n^2-n+3\gt 0$ for every integer $n$.
 
 ## Exam tips
 

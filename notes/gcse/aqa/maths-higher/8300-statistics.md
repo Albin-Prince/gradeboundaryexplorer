@@ -121,7 +121,7 @@ Range: $13-4=9$.
 
 The table shows the times, in minutes, taken by 40 students to complete a task.
 
-| Time $t$ (minutes) | $0<t\le10$ | $10<t\le20$ | $20<t\le30$ | $30<t\le40$ |
+| Time $t$ (minutes) | $0\lt t\le10$ | $10\lt t\le20$ | $20\lt t\le30$ | $30\lt t\le40$ |
 | --- | --- | --- | --- | --- |
 | Frequency | 6 | 14 | 12 | 8 |
 
@@ -129,7 +129,7 @@ Draw the histogram and estimate the number of students who took between 15 and 2
 
 Class widths are 10, 10, 10, 10, so the frequency densities are 0.6, 1.4, 1.2 and 0.8. Draw bars of width 10 and these heights, with frequency density on the vertical axis.
 
-Between 15 and 25 minutes covers half of the $10<t\le20$ class and half of the $20<t\le30$ class, assuming the times are evenly spread:
+Between 15 and 25 minutes covers half of the $10\lt t\le20$ class and half of the $20\lt t\le30$ class, assuming the times are evenly spread:
 
 $$\frac{1}{2}(14)+\frac{1}{2}(12)=7+6=13\ \text{students}$$
 

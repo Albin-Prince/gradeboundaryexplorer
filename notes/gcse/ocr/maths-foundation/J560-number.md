@@ -13,7 +13,7 @@ This topic covers the number skills used across the whole Foundation course: cal
 - **HCF:** highest common factor — the largest factor shared by two numbers.
 - **LCM:** lowest common multiple — the smallest multiple shared by two numbers.
 - **Reciprocal:** the number you multiply by to get $1$. The reciprocal of $a$ is $\frac{1}{a}$; the reciprocal of $\frac{3}{4}$ is $\frac{4}{3}$.
-- **Standard form:** $a \times 10^n$, where $1 \le a < 10$ and $n$ is an integer.
+- **Standard form:** $a \times 10^n$, where $1 \le a \lt  10$ and $n$ is an integer.
 - **Significant figures (sf):** the digits that give the accuracy of a value, counted from the first non-zero digit.
 - **Error interval:** the range of values that could have given a rounded measurement.
 
@@ -61,7 +61,7 @@ Terminating decimals can be written as fractions using place value: $0.35 = \fra
 - Exact roots: $\sqrt{49} = 7$, $\sqrt[3]{27} = 3$.
 - Recognise simple powers of $2, 3, 4$ and $5$: $2^4 = 16$, $3^3 = 27$, $5^2 = 25$.
 - Estimate a root by finding nearby square numbers: $\sqrt{40}$ lies between $6$ and $7$ because $6^2=36$ and $7^2=49$; it is about $6.3$.
-- **Ordering numbers with different forms:** change fractions and decimals to the same form. For example, $\frac{3}{5}=0.6$, so $0.52 < \frac{3}{5} < 0.75 < \frac{4}{5}$.
+- **Ordering numbers with different forms:** change fractions and decimals to the same form. For example, $\frac{3}{5}=0.6$, so $0.52 \lt  \frac{3}{5} \lt  0.75 \lt  \frac{4}{5}$.
 
 **Standard form** is used for very large or very small numbers:
 
@@ -80,9 +80,9 @@ $$0.000\,000\,052 = 5.2 \times 10^{-11}, \qquad 4\,300\,000 = 4.3 \times 10^6$$
 
 **Limits of accuracy.** A length given as $42\ \text{cm}$ to the nearest centimetre could be from $41.5\ \text{cm}$ up to (but not including) $42.5\ \text{cm}$:
 
-$$41.5 \le L < 42.5$$
+$$41.5 \le L \lt  42.5$$
 
-The smallest possible value is the **lower bound** and the largest is the **upper bound**. For discrete data, such as “$42$ buses to the nearest whole number”, the interval is $41.5 \le n < 42.5$, but only whole numbers are possible. For a measurement rounded to the nearest $10$, the interval is $\pm 5$ around the value.
+The smallest possible value is the **lower bound** and the largest is the **upper bound**. For discrete data, such as “$42$ buses to the nearest whole number”, the interval is $41.5 \le n \lt  42.5$, but only whole numbers are possible. For a measurement rounded to the nearest $10$, the interval is $\pm 5$ around the value.
 
 ### Worked example 1 (easy)
 
@@ -116,8 +116,8 @@ $$\frac{4.8 \times 19.7}{0.51} \approx \frac{5 \times 20}{0.5} = \frac{100}{0.5}
 - Show the order of operations in your working, especially when powers or roots appear.
 - In estimation questions, write the rounded values you used. The examiner then sees where your answer came from.
 - For negative numbers, use brackets when substituting into powers or products.
-- Give standard form in the exact shape $a \times 10^n$ with $1 \le a < 10$.
-- Check whether an error interval should end with $<$ or $\le$. Continuous measurements use $<$; discrete counts may use $\le$ at the top.
+- Give standard form in the exact shape $a \times 10^n$ with $1 \le a \lt  10$.
+- Check whether an error interval should end with $\lt $ or $\le$. Continuous measurements use $\lt $; discrete counts may use $\le$ at the top.
 - If a question says “without a calculator”, show your method; do not rely on a decimal approximation.
 
 ## Common mistakes
@@ -128,7 +128,7 @@ $$\frac{4.8 \times 19.7}{0.51} \approx \frac{5 \times 20}{0.5} = \frac{100}{0.5}
 - Counting leading zeros as significant figures: $0.00406$ to $2$ sf is $0.0041$, not $0.0040$.
 - Mixing up HCF and LCM. The HCF is never larger than the numbers; the LCM is at least as large as the largest number.
 - Rounding in the middle of a calculation. Keep full calculator values until the final answer.
-- For upper bounds when rounding to the nearest whole unit, using $\le$ instead of $<$ for a continuous measurement.
+- For upper bounds when rounding to the nearest whole unit, using $\le$ instead of $\lt $ for a continuous measurement.
 
 ## Tier notes
 

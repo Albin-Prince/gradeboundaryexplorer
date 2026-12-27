@@ -10,9 +10,9 @@ An equation says that two expressions are equal; solving it means finding the va
 - **Linear equation:** an equation where the highest power of the unknown is $1$, such as $5x-7=23$.
 - **Quadratic equation:** an equation with a squared term, such as $x^2-5x+6=0$.
 - **Simultaneous equations:** two or more equations that must be solved together using the same values of the variables.
-- **Inequality:** a statement comparing quantities using $<$, $\le$, $>$, $\ge$ or $\ne$.
+- **Inequality:** a statement comparing quantities using $\lt $, $\le$, $\gt $, $\ge$ or $\ne$.
 - **Inclusive:** the endpoint is included; use $\le$ or $\ge$ and a filled circle on a number line.
-- **Exclusive:** the endpoint is not included; use $<$ or $>$ and an open circle.
+- **Exclusive:** the endpoint is not included; use $\lt $ or $\gt $ and an open circle.
 
 Key facts:
 
@@ -22,7 +22,7 @@ $$-2x-6=0 \implies -2x=6 \implies x=-3$$
 
 When multiplying or dividing an inequality by a negative number, **reverse the inequality sign**:
 
-$$-2x > 6 \implies x < -3$$
+$$-2x \gt  6 \implies x \lt  -3$$
 
 ## 2. Solving linear equations
 
@@ -94,9 +94,9 @@ Then $y=3(3)-5=4$. Check: $2(3)+3(4)=6+12=18$.
 
 Solve a linear inequality in the same way as a linear equation, but remember to flip the sign when you multiply or divide by a negative number.
 
-**Example:** solve $3x-4<11$.
+**Example:** solve $3x-4\lt 11$.
 
-$$3x<15 \implies x<5$$
+$$3x\lt 15 \implies x\lt 5$$
 
 On a number line, draw an open circle at $5$ and shade or draw an arrow to the left. For $x \ge 3$, draw a filled circle at $3$ and shade to the right. Some questions use set notation, such as $\{x : x \ge 3\}$.
 
@@ -148,18 +148,18 @@ Then $y=3(3)-5=4$. Check in the second equation: $4=9-5$. **Answer:** $x=3$, $y=
 - Check your solution by substituting back into the original equation, not into a rearranged line.
 - For a quadratic, rearrange to $=0$ before factorising. Do not divide both sides by $x$ if $x$ could be zero.
 - Simultaneous equations need both $x$ and $y$. Give both values, usually as a pair such as $(3,4)$.
-- For inequalities, use a filled circle for $\le$ or $\ge$ and an open circle for $<$ or $>$.
+- For inequalities, use a filled circle for $\le$ or $\ge$ and an open circle for $\lt $ or $\gt $.
 - In worded questions, check whether the answer must be a whole number, a positive length or a maximum number of items.
 
 ## Common mistakes
 
 - Moving a term across the equals sign without changing its sign: $5x-7=23$ gives $5x=30$, not $5x=16$.
-- Forgetting that dividing an inequality by a negative reverses the sign: $-3x>9$ gives $x<-3$.
+- Forgetting that dividing an inequality by a negative reverses the sign: $-3x\gt 9$ gives $x\lt -3$.
 - Writing only $x=4$ for $x^2-x-12=0$ and missing $x=-3$.
 - Solving a quadratic before making one side zero.
 - Assuming $x^2=16$ has only the solution $x=4$; both $4$ and $-4$ work.
 - Giving only one coordinate for a simultaneous solution.
-- Drawing a filled circle for $x<5$; $5$ is not included.
+- Drawing a filled circle for $x\lt 5$; $5$ is not included.
 - Accepting a negative length or a fractional number of people in a real-life answer.
 
 ## Tier notes

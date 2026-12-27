@@ -11,7 +11,7 @@ This topic brings together the arithmetic skills you need in every other part of
 - **HCF (highest common factor):** the largest number that divides two or more numbers exactly.
 - **LCM (lowest common multiple):** the smallest number that two or more numbers both divide into.
 - **Reciprocal:** the result of dividing $1$ by a number, so the reciprocal of $a$ is $\frac{1}{a}$.
-- **Standard form:** a number written as $A \times 10^n$, where $1 \le A < 10$ and $n$ is an integer.
+- **Standard form:** a number written as $A \times 10^n$, where $1 \le A \lt  10$ and $n$ is an integer.
 - **Indices laws:**
   $$a^m \times a^n = a^{m+n}, \qquad a^m \div a^n = a^{m-n}, \qquad (a^m)^n = a^{mn}, \qquad a^0 = 1\ (a \ne 0)$$
 - **Order of operations (BIDMAS):** Brackets, Indices, Division and Multiplication (left to right), Addition and Subtraction (left to right).
@@ -22,7 +22,7 @@ A number line helps you compare numbers. Negative numbers are smaller than zero,
 
 ![Number line showing negative and positive numbers, fractions and inequality symbols](images/edexcel/maths-foundation/edexcel-f-number-line.png)
 
-Use the symbols $=$, $\ne$, $<$, $>$, $\le$ and $\ge$ correctly. For example, $-2 < -0.5 < \frac{1}{4} < 1.5$. When comparing fractions and decimals, convert both to the same type, such as decimals: $\frac{3}{5} = 0.6$.
+Use the symbols $=$, $\ne$, $\lt $, $\gt $, $\le$ and $\ge$ correctly. For example, $-2 \lt  -0.5 \lt  \frac{1}{4} \lt  1.5$. When comparing fractions and decimals, convert both to the same type, such as decimals: $\frac{3}{5} = 0.6$.
 
 ## 3. Four operations and place value (N2)
 
@@ -88,9 +88,9 @@ Round to a given number of decimal places or significant figures. To estimate, r
 
 An **error interval** shows all values that round to a given value. If $x = 4.7$ to 1 decimal place, then:
 
-$$4.65 \le x < 4.75$$
+$$4.65 \le x \lt  4.75$$
 
-The lower bound is included, but the upper bound is not. For a measurement rounded to the nearest $10$ kg, a value of $370$ kg represents $365 \le m < 375$.
+The lower bound is included, but the upper bound is not. For a measurement rounded to the nearest $10$ kg, a value of $370$ kg represents $365 \le m \lt  375$.
 
 ## 10. Worked examples
 
@@ -123,14 +123,14 @@ $$46\,000 - 500 = 45\,500, \qquad 46\,000 + 500 = 46\,500$$
 
 The lower limit is included and the upper limit is not:
 
-$$45\,500 \le m < 46\,500$$
+$$45\,500 \le m \lt  46\,500$$
 
-**Answer:** (a) $46\,000$ kg  (b) $45\,500 \le m < 46\,500$ kg
+**Answer:** (a) $46\,000$ kg  (b) $45\,500 \le m \lt  46\,500$ kg
 
 ## Exam tips
 
 - Show the values you use for an estimate; do not just write the final answer.
-- For standard form, check that $1 \le A < 10$ before you finish.
+- For standard form, check that $1 \le A \lt  10$ before you finish.
 - When ordering fractions and decimals, convert them all to decimals or all to fractions with a common denominator.
 - Use inverse operations to check calculations quickly.
 - Read whether the question wants an exact answer (leave $\pi$ or a fraction), a rounded answer, or both.
@@ -140,7 +140,7 @@ $$45\,500 \le m < 46\,500$$
 - Doing addition before multiplication: $2 + 3 \times 4$ is $14$, not $20$.
 - Mixing up HCF and LCM. HCF is a factor and is smaller than or equal to the numbers; LCM is a multiple and is at least as large as the numbers.
 - Writing $10^0 = 0$ or forgetting a negative index: $10^{-2} = 0.01$.
-- Including the upper bound in an error interval when it should be strict ($<$).
+- Including the upper bound in an error interval when it should be strict ($\lt $).
 - Forgetting that $0.4 \times 0.3 = 0.12$, not $0.12$ with an extra zero or placed wrongly.
 
 ## Tier notes
@@ -150,7 +150,7 @@ $$45\,500 \le m < 46\,500$$
 
 ## Spec references
 
-- **N1** order integers, decimals and fractions; use $=, \ne, <, >, \le, \ge$
+- **N1** order integers, decimals and fractions; use $=, \ne, \lt , \gt , \le, \ge$
 - **N2** four operations with integers, decimals, fractions and mixed numbers; place value
 - **N3** inverse operations; priority of operations, brackets, powers, roots, reciprocals
 - **N4** primes, factors, multiples, HCF, LCM, prime factorisation, product notation

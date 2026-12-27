@@ -9,7 +9,7 @@ Equations and inequalities let you find unknown values and describe ranges of po
 - **Linear equation:** an equation where the highest power of the unknown is $1$, such as $4x - 7 = 2x + 5$.
 - **Quadratic equation:** an equation with an $x^2$ term, such as $x^2 - 5x + 6 = 0$.
 - **Simultaneous equations:** two equations with the same two unknowns that must be solved together.
-- **Inequality:** a statement comparing expressions using $<$, $>$, $\le$ or $\ge$, such as $2x + 1 \le 11$.
+- **Inequality:** a statement comparing expressions using $\lt $, $\gt $, $\le$ or $\ge$, such as $2x + 1 \le 11$.
 - **Integer solution:** a whole-number value that satisfies an inequality.
 
 Rules for solving equations: whatever you do to one side, do the same to the other. To undo addition, subtract; to undo multiplication, divide.
@@ -89,15 +89,15 @@ Solve $2x + 1 \le 11$:
 
 $$2x \le 10 \quad \Rightarrow \quad x \le 5$$
 
-Solve $-3x < 12$: divide both sides by $-3$ and reverse the sign:
+Solve $-3x \lt  12$: divide both sides by $-3$ and reverse the sign:
 
-$$x > -4$$
+$$x \gt  -4$$
 
-Show the solution on a number line: use a closed circle for $\le$ or $\ge$ and an open circle for $<$ or $>$.
+Show the solution on a number line: use a closed circle for $\le$ or $\ge$ and an open circle for $\lt $ or $\gt $.
 
 ![Number line showing the inequality -2 ≤ x < 4](images/aqa/maths-foundation/aqa-f-inequality-number-line.png)
 
-If the solution must be an integer, list the whole numbers in the range. For $-2 \le x < 4$, the integer solutions are $-2, -1, 0, 1, 2, 3$.
+If the solution must be an integer, list the whole numbers in the range. For $-2 \le x \lt  4$, the integer solutions are $-2, -1, 0, 1, 2, 3$.
 
 ## 7. Worked examples
 
@@ -117,7 +117,7 @@ A rectangle has width $x\ \text{cm}$ and length $(2x + 3)\ \text{cm}$. The perim
 
 (a) Form an equation and find the value of $x$.
 (b) Work out the area of the rectangle.
-(c) Solve the inequality $5x - 3 < 17$.
+(c) Solve the inequality $5x - 3 \lt  17$.
 
 (a) The perimeter is twice the sum of the width and length:
 
@@ -126,7 +126,7 @@ $$2(3x + 3) = 36 \quad \Rightarrow \quad 3x + 3 = 18 \quad \Rightarrow \quad 3x 
 
 (b) Width $= 5\ \text{cm}$ and length $= 2(5) + 3 = 13\ \text{cm}$. Area $= 5 \times 13 = 65\ \text{cm}^2$.
 
-(c) Add $3$ to both sides: $5x < 20$. Divide by $5$: $x < 4$.
+(c) Add $3$ to both sides: $5x \lt  20$. Divide by $5$: $x \lt  4$.
 
 ## 8. Exam tips
 
@@ -134,7 +134,7 @@ $$2(3x + 3) = 36 \quad \Rightarrow \quad 3x + 3 = 18 \quad \Rightarrow \quad 3x 
 - If there are fractions, multiply every term by the common denominator to clear them.
 - For "form an equation" questions, define your variable clearly in words before solving.
 - Check your solution in the original equation, not the rearranged one.
-- For inequalities, check the direction of the sign, especially if you multiply or divide by a negative number. Use a closed circle for $\le$ and $\ge$, and an open circle for $<$ and $>$.
+- For inequalities, check the direction of the sign, especially if you multiply or divide by a negative number. Use a closed circle for $\le$ and $\ge$, and an open circle for $\lt $ and $\gt $.
 
 ## 9. Common mistakes
 
@@ -142,7 +142,7 @@ $$2(3x + 3) = 36 \quad \Rightarrow \quad 3x + 3 = 18 \quad \Rightarrow \quad 3x 
 - Changing the sign of only one side of an equation.
 - Solving $x^2 - 5x + 6 = 0$ by dividing by $x$; this loses the solution $x = 0$ in equations where every term has $x$.
 - Thinking $(x - 2)(x - 3) = 0$ means $x - 2 = x - 3$. Each factor can equal zero separately.
-- Using an open circle for $\le$ or a closed circle for $<$.
+- Using an open circle for $\le$ or a closed circle for $\lt $.
 - Forgetting to reverse the inequality sign when dividing by a negative number.
 
 ## 10. Tier notes

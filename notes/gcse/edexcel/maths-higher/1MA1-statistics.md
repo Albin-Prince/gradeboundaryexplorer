@@ -89,10 +89,10 @@ The table shows the time, in minutes, taken by 108 students to travel to school.
 
 | Time $t$ (minutes) | Frequency |
 | --- | --- |
-| $0 \le t < 10$ | 8 |
-| $10 \le t < 20$ | 20 |
-| $20 \le t < 40$ | 50 |
-| $40 \le t < 60$ | 30 |
+| $0 \le t \lt  10$ | 8 |
+| $10 \le t \lt  20$ | 20 |
+| $20 \le t \lt  40$ | 50 |
+| $40 \le t \lt  60$ | 30 |
 
 Use the midpoint of each class:
 
@@ -107,7 +107,7 @@ $$\sum f=108, \qquad \sum fx=40+300+1500+1500=3340$$
 
 $$\text{estimated mean}=\frac{3340}{108}\approx 30.9\ \text{minutes (to 3 s.f.)}$$
 
-The modal class is $20 \le t < 40$ because it has the highest frequency (50). The mean is an estimate because midpoints are used for grouped data.
+The modal class is $20 \le t \lt  40$ because it has the highest frequency (50). The mean is an estimate because midpoints are used for grouped data.
 
 ## 7. Exam tips
 

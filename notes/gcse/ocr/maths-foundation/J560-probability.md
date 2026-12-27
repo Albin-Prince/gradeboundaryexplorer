@@ -75,7 +75,7 @@ For $30$ students, $18$ play football, $12$ play tennis and $7$ play both:
 - tennis only: $12-7=5$;
 - neither: $30-(11+7+5)=7$.
 
-So $P(\text{football only})=\frac{11}{30}$ and $P(\text{neither})=\frac{7}{30}$. Set notation such as $A=\{ \text{even numbers}\}$ and $\{x: 1<x<3\}$ may be used to describe sets.
+So $P(\text{football only})=\frac{11}{30}$ and $P(\text{neither})=\frac{7}{30}$. Set notation such as $A=\{ \text{even numbers}\}$ and $\{x: 1\lt x\lt 3\}$ may be used to describe sets.
 
 ## 6. Tree diagrams and combined events
 

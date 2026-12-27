@@ -9,7 +9,7 @@ Number is the toolkit for the rest of the course. In Higher tier you must work c
 - **HCF and LCM:** the highest common factor and lowest common multiple of two numbers.
 - **Reciprocal:** $1 \div x$, written $x^{-1}$.
 - **Surd:** an irrational root left in exact form, such as $\sqrt{2}$ or $3\sqrt{5}$.
-- **Standard form:** $a \times 10^n$, where $1 \le a < 10$ and $n$ is an integer.
+- **Standard form:** $a \times 10^n$, where $1 \le a \lt  10$ and $n$ is an integer.
 - **Upper and lower bounds:** the largest and smallest values that a rounded or measured number could have been.
 
 The index laws are:
@@ -44,7 +44,7 @@ Simplify a surd by finding the largest square factor: $\sqrt{72} = \sqrt{36 \tim
 
 A measurement rounded to 1 decimal place could be up to half of 0.1 = 0.05 above or below it. For $x = 7.4$ to 1 d.p.:
 
-$$7.35 \le x < 7.45$$
+$$7.35 \le x \lt  7.45$$
 
 The lower bound is included because 7.35 rounds up to 7.4. The upper bound is not included because 7.45 would round to 7.5. For a bound calculation, use the largest possible values for an upper bound and the smallest possible values for a lower bound. If the calculation involves subtraction, the upper bound comes from the largest first value minus the smallest second value.
 
@@ -68,20 +68,20 @@ Move the decimal point 4 places to the right: $0.00045 = 4.5 \times 10^{-4}$.
 
 A rectangle has length $8.6\ \text{cm}$ and width $5.2\ \text{cm}$, each correct to 1 decimal place. Find the upper bound of its area.
 
-Length: $8.55 \le L < 8.65$. Width: $5.15 \le W < 5.25$.
+Length: $8.55 \le L \lt  8.65$. Width: $5.15 \le W \lt  5.25$.
 
 For the largest area, use both upper bounds:
 
 $$\text{upper bound of area} = 8.65 \times 5.25 = 45.4125\ \text{cm}^2$$
 
-The area is less than $45.4125\ \text{cm}^2$. To be precise, $44.0325 \le A < 45.4125\ \text{cm}^2$.
+The area is less than $45.4125\ \text{cm}^2$. To be precise, $44.0325 \le A \lt  45.4125\ \text{cm}^2$.
 
 ## 7. Exam tips
 
 - Show the index law or surd simplification before giving the final answer; method marks are often for the exact form.
 - Check whether a question asks for an exact answer or a decimal. Leave surds and multiples of $\pi$ as exact unless told to round.
 - When finding bounds, write down the lower and upper bound of each measurement first.
-- Remember that the upper bound for a rounded value is strict ($<$), while the lower bound uses $\le$.
+- Remember that the upper bound for a rounded value is strict ($\lt $), while the lower bound uses $\le$.
 - Use the product rule for counting when choices combine independently; do not add the numbers of choices.
 
 ## 8. Common mistakes

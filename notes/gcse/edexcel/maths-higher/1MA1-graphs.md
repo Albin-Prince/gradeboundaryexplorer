@@ -41,7 +41,7 @@ The equation $y=mx+c$ tells you two key facts: $m$ is the gradient and $(0,c)$ i
 
 ## 3. Quadratic graphs
 
-The graph of $y=ax^2+bx+c$ is a parabola. If $a>0$ it is U-shaped and has a minimum; if $a<0$ it is upside down and has a maximum. It has a line of symmetry through the turning point.
+The graph of $y=ax^2+bx+c$ is a parabola. If $a\gt 0$ it is U-shaped and has a minimum; if $a\lt 0$ it is upside down and has a maximum. It has a line of symmetry through the turning point.
 
 The roots are where $y=0$. Factorising the quadratic gives the x-intercepts quickly. The y-intercept is $(0,c)$.
 
