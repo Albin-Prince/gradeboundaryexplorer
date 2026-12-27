@@ -29,6 +29,13 @@
       "repoPath": "gcse/aqa/english-literature"
     },
     {
+      "courseSlug": "aqa-french-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE French (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/french-foundation"
+    },
+    {
       "courseSlug": "aqa-geography",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Geography",
