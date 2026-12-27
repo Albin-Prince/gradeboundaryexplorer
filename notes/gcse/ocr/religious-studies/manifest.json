@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Religious Studies",
+  "spec": "J625",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J625",
+      "title": "Paper 1 Overview: Beliefs, Teachings and Practices",
+      "slug": "J625-paper-1-overview",
+      "order": 1,
+      "file": "gcse/ocr/religious-studies/J625-paper-1-overview.md",
+      "path": "gcse/ocr/religious-studies/J625-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 1 Overview: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Paper 2 Overview: Religion, Philosophy and Ethics in the Modern World",
+      "slug": "J625-paper-2-overview",
+      "order": 2,
+      "file": "gcse/ocr/religious-studies/J625-paper-2-overview.md",
+      "path": "gcse/ocr/religious-studies/J625-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 2 Overview: Religion, Philosophy and Ethics in the Modern World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Christianity: Beliefs, Teachings and Practices",
+      "slug": "J625-christianity",
+      "order": 3,
+      "file": "gcse/ocr/religious-studies/J625-christianity.md",
+      "path": "gcse/ocr/religious-studies/J625-christianity.md",
+      "tier": "GCSE",
+      "description": "Christianity: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Islam: Beliefs, Teachings and Practices",
+      "slug": "J625-islam",
+      "order": 4,
+      "file": "gcse/ocr/religious-studies/J625-islam.md",
+      "path": "gcse/ocr/religious-studies/J625-islam.md",
+      "tier": "GCSE",
+      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Judaism: Beliefs, Teachings and Practices",
+      "slug": "J625-judaism",
+      "order": 5,
+      "file": "gcse/ocr/religious-studies/J625-judaism.md",
+      "path": "gcse/ocr/religious-studies/J625-judaism.md",
+      "tier": "GCSE",
+      "description": "Judaism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Buddhism: Beliefs, Teachings and Practices",
+      "slug": "J625-buddhism",
+      "order": 6,
+      "file": "gcse/ocr/religious-studies/J625-buddhism.md",
+      "path": "gcse/ocr/religious-studies/J625-buddhism.md",
+      "tier": "GCSE",
+      "description": "Buddhism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Hinduism: Beliefs, Teachings and Practices",
+      "slug": "J625-hinduism",
+      "order": 7,
+      "file": "gcse/ocr/religious-studies/J625-hinduism.md",
+      "path": "gcse/ocr/religious-studies/J625-hinduism.md",
+      "tier": "GCSE",
+      "description": "Hinduism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Philosophy and Ethics Themes: Relationships, God, Peace and Dialogue",
+      "slug": "J625-philosophy-and-ethics-themes",
+      "order": 8,
+      "file": "gcse/ocr/religious-studies/J625-philosophy-and-ethics-themes.md",
+      "path": "gcse/ocr/religious-studies/J625-philosophy-and-ethics-themes.md",
+      "tier": "GCSE",
+      "description": "Philosophy and Ethics Themes: Relationships, God, Peace and Dialogue: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    },
+    {
+      "specCode": "J625",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "J625-exam-planning-and-timing",
+      "order": 9,
+      "file": "gcse/ocr/religious-studies/J625-exam-planning-and-timing.md",
+      "path": "gcse/ocr/religious-studies/J625-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies."
+    }
+  ]
+}
