@@ -141,7 +141,7 @@ $$45\,500 \le m \lt  46\,500$$
 - Mixing up HCF and LCM. HCF is a factor and is smaller than or equal to the numbers; LCM is a multiple and is at least as large as the numbers.
 - Writing $10^0 = 0$ or forgetting a negative index: $10^{-2} = 0.01$.
 - Including the upper bound in an error interval when it should be strict ($\lt $).
-- Forgetting that $0.4 \times 0.3 = 0.12$, not $0.12$ with an extra zero or placed wrongly.
+- Placing the decimal point wrongly when multiplying decimals: $0.4 \times 0.3 = 0.12$, not $1.2$ or $0.012$.
 
 ## Tier notes
 

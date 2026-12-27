@@ -66,7 +66,7 @@ $$\text{Frequency density} = \frac{\text{frequency}}{\text{class width}}$$
 
 ![Histogram with unequal class widths showing frequency density and frequencies](images/ocr/maths-higher/ocr-h-histogram.png)
 
-In the histogram, the bar for the class $20 \le t \lt  40$ has class width 20 and frequency density 1.0, so its frequency is:
+In the histogram, the bar for the class $20 \le t \lt 40$ has class width 20 and frequency density 1.0, so its frequency is:
 
 $$\text{Frequency} = \text{frequency density} \times \text{class width} = 1.0 \times 20 = 20$$
 

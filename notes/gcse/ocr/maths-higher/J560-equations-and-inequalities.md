@@ -56,9 +56,9 @@ For two linear simultaneous equations, use elimination or substitution. Eliminat
 
 Solve a linear inequality in the same way as an equation, but **reverse the inequality sign** when you multiply or divide by a negative number.
 
-For $5-2x \gt  1$:
+For $5-2x \gt 1$:
 
-$$-2x \gt  -4 \Rightarrow x \lt  2$$
+$$-2x \gt -4 \Rightarrow x \lt 2$$
 
 Show the solution on a number line: an open circle at 2 means 2 is not included, and a solid circle means it is included.
 
@@ -82,17 +82,17 @@ A root lies between $a$ and $b$ if $f(a)$ and $f(b)$ have opposite signs (a sign
 
 ### Worked example 1 (easy)
 
-Solve the inequality $5-2x \gt  1$.
+Solve the inequality $5-2x \gt 1$.
 
 Subtract 5 from both sides:
 
-$$-2x \gt  -4$$
+$$-2x \gt -4$$
 
 Divide both sides by $-2$. Because you are dividing by a negative number, reverse the inequality sign:
 
-$$x \lt  2$$
+$$x \lt 2$$
 
-The solution is $x \lt  2$: an open circle at 2 on a number line, with an arrow to the left.
+The solution is $x \lt 2$: an open circle at 2 on a number line, with an arrow to the left.
 
 ### Worked example 2 (exam-style)
 

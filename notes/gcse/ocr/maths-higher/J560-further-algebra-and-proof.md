@@ -51,9 +51,9 @@ Use the quadratic formula when a quadratic does not factorise easily. First rear
 
 The discriminant $b^2-4ac$ tells you about the roots:
 
-- If $b^2-4ac \gt  0$, there are two distinct real roots.
+- If $b^2-4ac \gt 0$, there are two distinct real roots.
 - If $b^2-4ac = 0$, there is one repeated root.
-- If $b^2-4ac \lt  0$, there are no real roots.
+- If $b^2-4ac \lt 0$, there are no real roots.
 
 This is useful for questions that ask for the number of intersections between a line and a curve or the number of solutions of an equation.
 

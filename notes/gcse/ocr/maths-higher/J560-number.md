@@ -11,7 +11,7 @@ This topic covers the number skills you need for Higher tier: integers, factors 
 - **Rational number:** a number that can be written as a fraction $\frac{a}{b}$ where $a$ and $b$ are integers and $b \neq 0$. A **surd** is an irrational root, such as $\sqrt{2}$ or $\sqrt{3}$.
 - **Index laws:** $a^m \times a^n = a^{m+n}$, $\dfrac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$ for $a \neq 0$.
 - **Negative and fractional indices:** $a^{-n} = \dfrac{1}{a^n}$ and $a^{m/n} = \left(\sqrt[n]{a}\right)^m$.
-- **Standard form:** $a \times 10^n$ where $1 \le a \lt  10$ and $n$ is an integer.
+- **Standard form:** $a \times 10^n$ where $1 \le a \lt 10$ and $n$ is an integer.
 - **Surd rules:** $\sqrt{ab} = \sqrt{a}\sqrt{b}$ and $\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$.
 - **Percentage multiplier:** an increase of $r\%$ uses the multiplier $\left(1 + \dfrac{r}{100}\right)$; a decrease uses $\left(1 - \dfrac{r}{100}\right)$.
 - **Error interval:** for a continuous value $x$ rounded to a given accuracy, write the lower and upper bounds using $\le$ and $\lt $.
@@ -68,7 +68,7 @@ Use exact values in a calculation and only round at the end if an approximation 
 
 **Higher only:** when a value has been rounded, the true value lies between a lower bound and an upper bound. For a length of $7.4\ \text{cm}$ rounded to 1 decimal place:
 
-$$7.35 \le x \lt  7.45$$
+$$7.35 \le x \lt 7.45$$
 
 The lower bound is $7.35$ and the upper bound is $7.45$. The lower bound is included and the upper bound is not included, because $7.45$ would round up to $7.5$.
 
