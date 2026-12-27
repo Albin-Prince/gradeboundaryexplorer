@@ -92,6 +92,13 @@
       "repoPath": "gcse/aqa/maths-higher"
     },
     {
+      "courseSlug": "aqa-physical-education",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Physical Education",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/physical-education"
+    },
+    {
       "courseSlug": "aqa-religious-studies-a",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Religious Studies A",
