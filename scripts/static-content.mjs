@@ -1879,16 +1879,26 @@ function roadmapPage() {
         .join("");
       const partWord = release.partCount === 1 ? "part" : "parts";
       const entryWord = release.entryCount === 1 ? "update" : "updates";
+      const state = newest ? "current" : "done";
+      const status = newest
+        ? '<span class="static-roadmap-status static-roadmap-status-current"><span aria-hidden="true">★</span> Current point</span>'
+        : '<span class="static-roadmap-status static-roadmap-status-done"><span aria-hidden="true">✓</span> Done</span>';
       return (
-        '<details class="static-roadmap-release" id="' +
+        '<li class="static-roadmap-stop" data-roadmap-stop="true" data-roadmap-state="' +
+        state +
+        '"><span class="static-roadmap-node" aria-hidden="true">' +
+        (newest ? "★" : "✓") +
+        '</span><details class="static-roadmap-sign" id="' +
         esc(release.id) +
         '" data-roadmap-version="' +
         esc(release.version) +
         '"' +
         (newest ? " open" : "") +
-        '><summary class="static-roadmap-release-summary"><span class="static-roadmap-version">' +
+        '><summary class="static-roadmap-sign-head"><span class="static-roadmap-sign-copy"><span class="static-roadmap-sign-top"><span class="static-roadmap-version">' +
         esc(release.version) +
-        '</span><span class="static-roadmap-release-copy"><span class="static-roadmap-release-title" role="heading" aria-level="2">' +
+        "</span>" +
+        status +
+        '</span><span class="static-roadmap-release-title" role="heading" aria-level="2">' +
         esc(release.title) +
         '</span><span class="static-roadmap-release-meta">' +
         esc(roadmapDate(release.date)) +
@@ -1902,17 +1912,18 @@ function roadmapPage() {
         entryWord +
         '</span><span class="static-roadmap-release-summary-text">' +
         esc(release.summary) +
-        '</span></span><a class="static-roadmap-anchor" href="#' +
+        '</span></span><span class="static-roadmap-chevron" aria-hidden="true">▾</span><a class="static-roadmap-anchor" href="#' +
         esc(release.id) +
         '" aria-label="Link to release ' +
         esc(release.version) +
         '">#</a></summary><div class="static-roadmap-parts">' +
         partsHtml +
-        "</div></details>"
+        "</div></details></li>"
       );
     })
     .join("");
   const totalParts = releases.reduce((total, release) => total + release.partCount, 0);
+  const newestRelease = releases.length > 0 ? releases[releases.length - 1] : null;
   const main =
     '<div class="static-roadmap-wrap">' +
     controls +
@@ -1923,10 +1934,13 @@ function roadmapPage() {
     totalParts +
     "</strong> parts and <strong>" +
     entries.length +
-    "</strong> updates, oldest first. Open a release to see its parts, or open a part to see every update.</p>" +
-    '<div class="static-roadmap-timeline" data-roadmap-timeline>' +
+    "</strong> updates on the road, oldest first. Open a stop to see its parts, or open a part to see every update.</p>" +
+    '<div class="static-roadmap-road" data-roadmap-timeline data-roadmap-road' +
+    (newestRelease ? ' data-road-active-stop="' + esc(newestRelease.id) + '"' : "") +
+    '><div class="static-roadmap-rail" aria-hidden="true"><span class="static-roadmap-rail-fill"></span></div>' +
+    '<ol class="static-roadmap-stops" aria-label="Roadmap stops, oldest first">' +
     releasesHtml +
-    "</div></div>";
+    "</ol></div></div>";
   return {
     title: "Roadmap — every change to Grade Explorer | Grade Explorer",
     description:
@@ -1951,7 +1965,7 @@ function roadmapPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Roadmap" }],
       eyebrow: "Public roadmap",
       h1: "Roadmap",
-      lede: "Every milestone in Grade Explorer, oldest first. Open a release to see its numbered parts, from the first build and board data to the latest revision notes. The site stays free, with no paywall and no ads.",
+      lede: "Follow the road through every milestone in Grade Explorer, from the first build at the top to the current point at the bottom. Click a stop to open its numbered parts, from the first build and board data to the latest revision notes. The site stays free, with no paywall and no ads.",
       main,
     }),
   };
@@ -2169,24 +2183,40 @@ export const STATIC_CSS = [
   ".static-roadmap-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}",
   ".static-roadmap-filter{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:inherit;font-size:13px;font-weight:600;cursor:pointer}",
   ".static-roadmap-filter span{font-size:11px;opacity:.7}",
-  ".static-roadmap-filter[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}",
+  ".static-roadmap-filter[aria-pressed=true]{background:#6d28d9;border-color:#5b21b6;color:#fff}",
   ".static-roadmap-count{margin:0 0 14px}",
-  ".static-roadmap-timeline{display:grid;gap:12px}",
-  ".static-roadmap-release{border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 1px 2px rgb(15 23 42 / .04);overflow:hidden;scroll-margin-top:84px}",
-  ".static-roadmap-release-summary,.static-roadmap-part-summary{display:flex;align-items:flex-start;gap:10px;cursor:pointer;list-style:none}",
-  ".static-roadmap-release-summary{padding:16px 18px}",
-  ".static-roadmap-release-summary::-webkit-details-marker,.static-roadmap-part-summary::-webkit-details-marker{display:none}",
-  ".static-roadmap-version{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1e3a8a;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}",
-  ".static-roadmap-release-copy{min-width:0;flex:1;display:grid;gap:3px}",
-  ".static-roadmap-release-title{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;color:var(--ink)}",
+  ".static-roadmap-road{--sroad-rail-w:40px;--sroad-rail-left:12px;--sroad-center:32px;--sroad-gutter:78px;position:relative;padding:2px 0 4px}",
+  ".static-roadmap-rail{position:absolute;left:var(--sroad-rail-left);top:38px;bottom:38px;width:var(--sroad-rail-w);border:2px solid #c4b5fd;border-radius:999px;background-color:#ede9fe;background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(91,33,182,.28) 9px 17px);background-position:center;background-repeat:no-repeat;background-size:3px 100%;box-shadow:inset 0 1px 4px rgba(76,29,149,.12)}",
+  ".static-roadmap-rail-fill{position:absolute;inset:0;border-radius:999px;background-image:repeating-linear-gradient(to bottom,transparent 0 9px,rgba(255,255,255,.78) 9px 17px),linear-gradient(180deg,#a78bfa 0%,#7c3aed 52%,#5b21b6 100%);background-position:center;background-repeat:no-repeat;background-size:3px 100%,100% 100%}",
+  ".static-roadmap-stops{list-style:none;margin:0;padding:0}",
+  ".static-roadmap-stop{position:relative;padding:0 0 18px var(--sroad-gutter)}",
+  ".static-roadmap-stop:last-child{padding-bottom:0}",
+  ".static-roadmap-stop::before{content:'';position:absolute;left:var(--sroad-center);top:38px;width:calc(var(--sroad-gutter) - var(--sroad-center));height:2px;transform:translateY(-50%);background:#c4b5fd}",
+  ".static-roadmap-node{position:absolute;left:var(--sroad-center);top:calc(38px - 14px);display:grid;place-items:center;width:28px;height:28px;transform:translateX(-50%);border:2px solid #fff;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-size:12px;font-weight:700;box-shadow:0 0 0 2px #c4b5fd;z-index:2}",
+  ".static-roadmap-stop[data-roadmap-state=current] .static-roadmap-node{top:calc(38px - 18px);width:36px;height:36px;border:3px solid #7c3aed;background:#fff;color:#6d28d9;font-size:15px;box-shadow:0 0 0 4px #ede9fe,0 0 0 6px rgba(124,58,237,.22)}",
+  ".static-roadmap-sign{position:relative;z-index:1;border:1px solid #dbe3ee;border-radius:16px;background:#fff;box-shadow:0 2px 10px -4px rgba(15,23,42,.1);overflow:hidden;scroll-margin-top:84px}",
+  ".static-roadmap-stop[data-roadmap-state=current] .static-roadmap-sign{border-color:#c4b5fd;background:linear-gradient(180deg,#faf8ff 0%,#fff 34%)}",
+  ".static-roadmap-sign-head,.static-roadmap-part-summary{display:flex;align-items:flex-start;gap:10px;cursor:pointer;list-style:none}",
+  ".static-roadmap-sign-head{padding:16px 12px 16px 18px}",
+  ".static-roadmap-sign-head::-webkit-details-marker,.static-roadmap-part-summary::-webkit-details-marker{display:none}",
+  ".static-roadmap-sign-copy{min-width:0;flex:1;display:grid;gap:4px}",
+  ".static-roadmap-sign-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
+  ".static-roadmap-version{display:inline-flex;align-items:center;min-height:32px;padding:3px 10px;border:1px solid #c4b5fd;border-radius:8px;background:#ede9fe;color:#4c1d95;font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}",
+  ".static-roadmap-stop[data-roadmap-state=current] .static-roadmap-version{border-color:#6d28d9;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff}",
+  ".static-roadmap-status{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.05em;line-height:1.35;text-transform:uppercase;white-space:nowrap}",
+  ".static-roadmap-status-current{border:1px solid #5b21b6;background:#6d28d9;color:#fff}",
+  ".static-roadmap-status-done{border:1px solid #ddd6fe;background:#f5f3ff;color:#5b21b6}",
+  ".static-roadmap-release-title{font-family:'Newsreader',Georgia,serif;font-size:19px;font-weight:600;line-height:1.25;color:var(--ink);margin-top:2px}",
   ".static-roadmap-release-meta,.static-roadmap-part-meta{font-size:12px;color:var(--muted)}",
   ".static-roadmap-release-summary-text{font-size:13.5px;line-height:1.55;color:var(--muted)}",
+  ".static-roadmap-chevron{color:#7c3aed;font-size:14px;line-height:1;margin-top:5px;transition:transform .2s ease}",
+  ".static-roadmap-sign[open] .static-roadmap-chevron{transform:rotate(180deg)}",
   ".static-roadmap-anchor{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-decoration:none}",
-  ".static-roadmap-anchor:hover{border-color:#94a3b8;color:var(--blue)}",
-  ".static-roadmap-parts{display:grid;gap:10px;padding:14px;border-top:1px solid var(--line);background:#f8fafc}",
+  ".static-roadmap-anchor:hover{border-color:#a78bfa;color:#6d28d9}",
+  ".static-roadmap-parts{display:grid;gap:10px;padding:14px;border-top:1px solid #e9e5ff;background:#faf9ff}",
   ".static-roadmap-part{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;scroll-margin-top:84px}",
   ".static-roadmap-part-summary{padding:12px 14px}",
-  ".static-roadmap-part-number{flex:0 0 auto;padding:2px 7px;border-radius:5px;background:#f1f5f9;color:var(--ink);font:600 11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}",
+  ".static-roadmap-part-number{flex:0 0 auto;padding:2px 7px;border:1px solid #ddd6fe;border-radius:5px;background:#f5f3ff;color:#4c1d95;font:600 11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}",
   ".static-roadmap-part-title{flex:1;min-width:0;font-size:14px;font-weight:600;line-height:1.4;color:var(--ink)}",
   ".static-roadmap-part-body{border-top:1px solid var(--line);padding:12px 14px}",
   ".static-roadmap-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}",
@@ -2203,7 +2233,8 @@ export const STATIC_CSS = [
   ".static-roadmap-tag-notes{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}",
   ".static-roadmap-entry p.static-roadmap-commits{margin-top:8px;font-size:12px}",
   ".static-roadmap-commits a{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);text-decoration:none}",
-  "@media(max-width:520px){.static-roadmap-release-summary{padding:14px}.static-roadmap-release-title{font-size:17px}.static-roadmap-parts{padding:12px 10px 10px}.static-roadmap-part-summary{padding:11px 12px}}",
+  "@media(max-width:639px){.static-roadmap-road{--sroad-rail-w:28px;--sroad-rail-left:8px;--sroad-center:22px;--sroad-gutter:50px}.static-roadmap-stop{padding-bottom:16px}.static-roadmap-stop::before{top:34px}.static-roadmap-node{top:calc(34px - 12px);width:24px;height:24px;font-size:11px}.static-roadmap-stop[data-roadmap-state=current] .static-roadmap-node{top:calc(34px - 15px);width:30px;height:30px;font-size:13px}.static-roadmap-rail{top:34px;bottom:34px}.static-roadmap-sign{border-radius:14px}.static-roadmap-sign-head{padding:13px 8px 13px 13px;gap:6px}.static-roadmap-release-title{font-size:17px}.static-roadmap-version{min-height:28px;padding:3px 8px;font-size:12px}.static-roadmap-status{padding:2px 7px;font-size:9.5px}.static-roadmap-anchor{width:28px;height:28px}.static-roadmap-parts{padding:10px}.static-roadmap-part-summary{padding:11px 12px}}",
+  "@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.static-roadmap-chevron{transition:none}}",
 ].join("");
 
 /** Static 404 document used by Cloudflare Pages for missing assets. */

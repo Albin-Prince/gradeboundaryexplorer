@@ -387,6 +387,13 @@ if (!roadmap.includes('data-roadmap-part="0.27.1"') || !roadmap.includes("data-r
   failures.push("roadmap page is missing its grouped timeline markup");
 }
 if (
+  !roadmap.includes("data-roadmap-road") ||
+  !roadmap.includes("static-roadmap-rail") ||
+  !roadmap.includes("static-roadmap-stops")
+) {
+  failures.push("roadmap page is missing its road and stops");
+}
+if (
   !roadmap.includes("data-roadmap-search") ||
   !roadmap.includes("Expand all") ||
   !roadmap.includes("Collapse all")
@@ -402,6 +409,10 @@ const sourcePartKeys = new Set(
 const staticReleaseCount = (roadmap.match(/data-roadmap-version="/g) ?? []).length;
 const staticPartCount = (roadmap.match(/data-roadmap-part="/g) ?? []).length;
 const staticEntryCount = (roadmap.match(/data-roadmap-tag="/g) ?? []).length;
+const staticStopCount = (roadmap.match(/data-roadmap-stop="true"/g) ?? []).length;
+const staticCurrentStops = (roadmap.match(/data-roadmap-state="current"/g) ?? []).length;
+const staticDoneStops = (roadmap.match(/data-roadmap-state="done"/g) ?? []).length;
+const newestRoadRelease = roadmapSource.releases[roadmapSource.releases.length - 1];
 if (staticReleaseCount !== roadmapSource.releases.length) {
   failures.push(
     `roadmap page has ${staticReleaseCount} releases but roadmap.json has ${roadmapSource.releases.length}`,
@@ -416,6 +427,22 @@ if (staticEntryCount !== roadmapSource.entries.length) {
   failures.push(
     `roadmap page has ${staticEntryCount} updates but roadmap.json has ${roadmapSource.entries.length}`,
   );
+}
+if (staticStopCount !== roadmapSource.releases.length) {
+  failures.push(
+    `roadmap page has ${staticStopCount} road stops but roadmap.json has ${roadmapSource.releases.length} releases`,
+  );
+}
+if (staticCurrentStops !== 1 || staticDoneStops !== roadmapSource.releases.length - 1) {
+  failures.push(
+    `roadmap page has ${staticCurrentStops} current and ${staticDoneStops} done stops; expected 1 current and ${roadmapSource.releases.length - 1} done`,
+  );
+}
+if (
+  newestRoadRelease &&
+  !roadmap.includes(`data-road-active-stop="v${newestRoadRelease.version}"`)
+) {
+  failures.push("roadmap page does not mark the newest road stop as active");
 }
 if (!roadmap.includes(`rel="canonical" href="${SITE_URL}/roadmap/"`)) {
   failures.push("roadmap page has the wrong canonical URL");

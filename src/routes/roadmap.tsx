@@ -1,12 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useMemo, useState, type MouseEvent } from "react";
-import { ArrowUpRight, ChevronDown, ListFilter, Search } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+} from "react";
+import { ArrowUpRight, Check, ChevronDown, Flag, ListFilter, Search } from "lucide-react";
 
 import {
   defaultOpenReleaseId,
   filterRoadmapReleases,
   formatRoadmapDate,
   parseRoadmapHash,
+  resolveRoadStopId,
   ROADMAP_ENTRIES,
   ROADMAP_RELEASES,
   ROADMAP_TAG_CLASSES,
@@ -14,6 +23,7 @@ import {
   ROADMAP_TAGS,
   ROADMAP_UPDATED,
   roadmapCounts,
+  roadmapStopState,
   type RoadmapFilter,
   type RoadmapTag,
 } from "@/lib/roadmap";
@@ -25,12 +35,26 @@ const FILTERS: RoadmapFilter[] = ["all", ...ROADMAP_TAGS];
 const NEWEST_RELEASE_ID = defaultOpenReleaseId();
 const TOTAL_PARTS = ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0);
 
+type RoadGeometry = {
+  top: number;
+  length: number;
+  fill: number;
+};
+
+type RoadStyle = CSSProperties & {
+  "--road-top": string;
+  "--road-length": string;
+  "--road-fill": string;
+};
+
+const EMPTY_ROAD: RoadGeometry = { top: 0, length: 0, fill: 0 };
+
 export const Route = createFileRoute("/roadmap")({
   head: () =>
     pageHead({
       title: `Roadmap — every change to Grade Explorer | ${SITE_NAME}`,
       description:
-        "The public roadmap for Grade Explorer: release milestones and numbered parts covering features, grade boundary data, past-paper libraries, study tools and revision notes from the first commit to now.",
+        "The public roadmap for Grade Explorer: a journey road of release milestones and numbered parts covering features, grade boundary data, past-paper libraries, study tools and revision notes from the first commit to now.",
       path: "/roadmap",
     }),
   component: RoadmapPage,
@@ -38,6 +62,18 @@ export const Route = createFileRoute("/roadmap")({
 
 function filterLabel(filter: RoadmapFilter): string {
   return filter === "all" ? "All updates" : ROADMAP_TAG_LABELS[filter];
+}
+
+function updateLabel(count: number): string {
+  return `${count} ${count === 1 ? "update" : "updates"}`;
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 function TagBadge({ tag }: { tag: RoadmapTag }) {
@@ -50,10 +86,6 @@ function TagBadge({ tag }: { tag: RoadmapTag }) {
   );
 }
 
-function updateLabel(count: number): string {
-  return `${count} ${count === 1 ? "update" : "updates"}`;
-}
-
 function RoadmapPage() {
   const [filter, setFilter] = useState<RoadmapFilter>("all");
   const [query, setQuery] = useState("");
@@ -61,6 +93,9 @@ function RoadmapPage() {
     () => new Set(NEWEST_RELEASE_ID ? [NEWEST_RELEASE_ID] : []),
   );
   const [openParts, setOpenParts] = useState<Set<string>>(() => new Set());
+  const [activeStopId, setActiveStopId] = useState<string | null>(NEWEST_RELEASE_ID);
+  const [roadGeometry, setRoadGeometry] = useState<RoadGeometry>(EMPTY_ROAD);
+  const roadRef = useRef<HTMLDivElement | null>(null);
 
   const counts = roadmapCounts();
   const visibleReleases = useMemo(
@@ -72,6 +107,82 @@ function RoadmapPage() {
     (total, release) => total + release.entryCount,
     0,
   );
+  const activeStop = useMemo(
+    () => resolveRoadStopId(activeStopId, visibleReleases),
+    [activeStopId, visibleReleases],
+  );
+
+  const scrollToId = useCallback((id: string) => {
+    if (typeof window === "undefined") return;
+    window.setTimeout(() => {
+      const element = document.getElementById(id);
+      if (!element) return;
+      element.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        block: "start",
+      });
+    }, 110);
+  }, []);
+
+  const measureRoad = useCallback(() => {
+    const road = roadRef.current;
+    if (!road || visibleReleases.length === 0) {
+      setRoadGeometry((previous) =>
+        previous.top === 0 && previous.length === 0 && previous.fill === 0 ? previous : EMPTY_ROAD,
+      );
+      return;
+    }
+    const firstId = visibleReleases[0].id;
+    const lastId = visibleReleases[visibleReleases.length - 1].id;
+    const firstNode = road.querySelector<HTMLElement>(`[data-road-node="${firstId}"]`);
+    const lastNode = road.querySelector<HTMLElement>(`[data-road-node="${lastId}"]`);
+    if (!firstNode || !lastNode) return;
+    const roadRect = road.getBoundingClientRect();
+    const centerFor = (node: HTMLElement) => {
+      const rect = node.getBoundingClientRect();
+      return rect.top - roadRect.top + rect.height / 2;
+    };
+    const firstCenter = centerFor(firstNode);
+    const lastCenter = centerFor(lastNode);
+    const single = firstId === lastId;
+    const top = single ? Math.max(firstCenter - 26, 4) : firstCenter;
+    const end = single ? firstCenter + 26 : lastCenter;
+    const length = Math.max(end - top, 0);
+    const activeNode = activeStop
+      ? road.querySelector<HTMLElement>(`[data-road-node="${activeStop}"]`)
+      : null;
+    const activeCenter = activeNode ? centerFor(activeNode) : null;
+    const fill = activeCenter === null ? 0 : Math.min(Math.max(activeCenter - top, 0), length);
+    const next: RoadGeometry = {
+      top: Math.round(top),
+      length: Math.round(length),
+      fill: Math.round(fill),
+    };
+    setRoadGeometry((previous) =>
+      previous.top === next.top && previous.length === next.length && previous.fill === next.fill
+        ? previous
+        : next,
+    );
+  }, [activeStop, visibleReleases]);
+
+  useEffect(() => {
+    measureRoad();
+    const timer = window.setTimeout(measureRoad, 180);
+    return () => window.clearTimeout(timer);
+  }, [measureRoad, openReleases, openParts]);
+
+  useEffect(() => {
+    const road = roadRef.current;
+    if (!road) return;
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => measureRoad()) : null;
+    observer?.observe(road);
+    window.addEventListener("resize", measureRoad);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measureRoad);
+    };
+  }, [measureRoad, visibleReleases.length]);
 
   const applySearchAndFilter = useCallback((nextFilter: RoadmapFilter, nextQuery: string) => {
     setFilter(nextFilter);
@@ -80,6 +191,7 @@ function RoadmapPage() {
     if (!active) {
       setOpenReleases(new Set(NEWEST_RELEASE_ID ? [NEWEST_RELEASE_ID] : []));
       setOpenParts(new Set());
+      setActiveStopId(NEWEST_RELEASE_ID);
       return;
     }
     const matches = filterRoadmapReleases(ROADMAP_RELEASES, nextFilter, nextQuery);
@@ -90,29 +202,25 @@ function RoadmapPage() {
       ]),
     );
     setOpenParts(new Set(matches.flatMap((release) => release.parts.map((part) => part.id))));
+    setActiveStopId(matches.length > 0 ? matches[matches.length - 1].id : null);
   }, []);
 
-  const openAnchor = useCallback((hash: string, scroll = true) => {
-    const target = parseRoadmapHash(hash);
-    if (!target) return false;
-    setFilter("all");
-    setQuery("");
-    setOpenReleases(new Set([...(NEWEST_RELEASE_ID ? [NEWEST_RELEASE_ID] : []), target.releaseId]));
-    setOpenParts(new Set(target.partId ? [target.partId] : []));
-    if (scroll && typeof window !== "undefined") {
-      window.setTimeout(() => {
-        const element = document.getElementById(target.partId ?? target.releaseId);
-        if (!element) return;
-        // Jump straight to the anchor even if the page's CSS prefers smooth scrolling.
-        const root = document.documentElement;
-        const previousBehavior = root.style.scrollBehavior;
-        root.style.scrollBehavior = "auto";
-        element.scrollIntoView({ block: "start" });
-        root.style.scrollBehavior = previousBehavior;
-      }, 80);
-    }
-    return true;
-  }, []);
+  const openAnchor = useCallback(
+    (hash: string, scroll = true) => {
+      const target = parseRoadmapHash(hash);
+      if (!target) return false;
+      setFilter("all");
+      setQuery("");
+      setOpenReleases(
+        new Set([...(NEWEST_RELEASE_ID ? [NEWEST_RELEASE_ID] : []), target.releaseId]),
+      );
+      setOpenParts(new Set(target.partId ? [target.partId] : []));
+      setActiveStopId(target.releaseId);
+      if (scroll) scrollToId(target.partId ?? target.releaseId);
+      return true;
+    },
+    [scrollToId],
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -138,13 +246,16 @@ function RoadmapPage() {
     openAnchor(hash, true);
   };
 
-  const toggleRelease = (id: string) => {
+  const toggleRelease = (releaseId: string) => {
+    const willOpen = !openReleases.has(releaseId);
+    setActiveStopId(releaseId);
     setOpenReleases((previous) => {
       const next = new Set(previous);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (next.has(releaseId)) next.delete(releaseId);
+      else next.add(releaseId);
       return next;
     });
+    if (willOpen) scrollToId(releaseId);
   };
 
   const togglePart = (id: string) => {
@@ -161,11 +272,25 @@ function RoadmapPage() {
     setOpenParts(
       new Set(visibleReleases.flatMap((release) => release.parts.map((part) => part.id))),
     );
+    setActiveStopId(
+      visibleReleases.length > 0 ? visibleReleases[visibleReleases.length - 1].id : null,
+    );
   };
 
   const collapseAll = () => {
     setOpenReleases(new Set());
     setOpenParts(new Set());
+    setActiveStopId(
+      visibleReleases.length > 0 ? visibleReleases[visibleReleases.length - 1].id : null,
+    );
+  };
+
+  const roadProgress =
+    roadGeometry.length > 0 ? Math.round((roadGeometry.fill / roadGeometry.length) * 100) : 0;
+  const roadStyle: RoadStyle = {
+    "--road-top": `${roadGeometry.top}px`,
+    "--road-length": `${roadGeometry.length}px`,
+    "--road-fill": `${roadGeometry.fill}px`,
   };
 
   return (
@@ -182,9 +307,9 @@ function RoadmapPage() {
           <p className="eyebrow mt-4">Public roadmap</p>
           <h1 className="mt-3">Roadmap</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Every milestone in Grade Explorer, oldest first. Open a release to see its numbered
-            parts, from the first build and board data to the latest revision notes. The site stays
-            free, with no paywall and no ads.
+            Follow the road through every milestone in Grade Explorer, from the first build at the
+            top to the current point at the bottom. Click a stop to open its numbered parts, or open
+            a part to see every update. The site stays free, with no paywall and no ads.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
             {ROADMAP_RELEASES.length} releases · {TOTAL_PARTS} parts · {ROADMAP_ENTRIES.length}{" "}
@@ -215,14 +340,14 @@ function RoadmapPage() {
               <button
                 type="button"
                 onClick={expandAll}
-                className="min-h-9 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                className="min-h-9 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-violet-400 hover:text-foreground"
               >
                 Expand all
               </button>
               <button
                 type="button"
                 onClick={collapseAll}
-                className="min-h-9 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                className="min-h-9 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-violet-400 hover:text-foreground"
               >
                 Collapse all
               </button>
@@ -248,8 +373,8 @@ function RoadmapPage() {
                   onClick={() => applySearchAndFilter(item, query)}
                   className={`min-h-9 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
                     active
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      ? "border-violet-700 bg-violet-700 text-white"
+                      : "border-border bg-card text-muted-foreground hover:border-violet-400 hover:text-foreground"
                   }`}
                 >
                   {filterLabel(item)}
@@ -267,17 +392,16 @@ function RoadmapPage() {
                 Showing <span className="font-semibold text-foreground">{visibleEntryCount}</span>{" "}
                 {visibleEntryCount === 1 ? "update" : "updates"} in{" "}
                 <span className="font-semibold text-foreground">{visibleReleases.length}</span>{" "}
-                {visibleReleases.length === 1 ? "release" : "releases"}
+                {visibleReleases.length === 1 ? "stop" : "stops"}
                 {filter === "all" ? "" : ` tagged ${ROADMAP_TAG_LABELS[filter]}`}
-                {query.trim() ? ` for “${query.trim()}”` : ""}. Matching releases and parts are
-                open.
+                {query.trim() ? ` for “${query.trim()}”` : ""}. Matching stops and parts are open.
               </>
             ) : (
               <>
                 Showing all{" "}
                 <span className="font-semibold text-foreground">{ROADMAP_RELEASES.length}</span>{" "}
-                releases, oldest first. Open a release to see its parts, or open a part to see every
-                update.
+                releases on the road, oldest first. Open a stop to see its parts, or open a part to
+                see every update.
               </>
             )}
           </p>
@@ -292,190 +416,238 @@ function RoadmapPage() {
             <button
               type="button"
               onClick={() => applySearchAndFilter("all", "")}
-              className="mt-4 inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-primary/40"
+              className="mt-4 inline-flex min-h-9 items-center rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-violet-400"
             >
               Clear filters
             </button>
           </div>
         ) : (
-          <div className="mt-6 space-y-4" data-roadmap-timeline>
-            {visibleReleases.map((release) => {
-              const isOpen = openReleases.has(release.id);
-              const partsId = `parts-${release.id}`;
-              return (
-                <article
-                  key={release.id}
-                  id={release.id}
-                  data-roadmap-version={release.version}
-                  className="card-panel scroll-mt-28 overflow-hidden"
-                >
-                  <div className="relative flex items-start gap-2 p-4 sm:gap-3 sm:p-5">
-                    <span className="font-mono-num inline-flex min-h-9 shrink-0 items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 text-sm font-semibold text-blue-900">
-                      {release.version}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="font-serif-display text-lg font-semibold leading-snug text-foreground sm:text-xl">
-                        <button
-                          type="button"
-                          onClick={() => toggleRelease(release.id)}
-                          aria-expanded={isOpen}
-                          aria-controls={isOpen ? partsId : undefined}
-                          className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-primary/50"
-                        >
-                          {release.title}
-                        </button>
-                      </h2>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-                        <time dateTime={release.date}>{formatRoadmapDate(release.date)}</time>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {release.partCount} {release.partCount === 1 ? "part" : "parts"}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{updateLabel(release.entryCount)}</span>
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                        {release.summary}
-                      </p>
-                    </div>
-                    <ChevronDown
-                      className={`mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
+          <div
+            ref={roadRef}
+            className="roadmap-road mt-6"
+            style={roadStyle}
+            data-roadmap-timeline
+            data-roadmap-road
+            data-road-active-stop={activeStop ?? undefined}
+            data-road-progress={roadProgress}
+            data-road-empty={visibleReleases.length === 0 ? "true" : undefined}
+          >
+            <div className="roadmap-rail" aria-hidden="true">
+              <div className="roadmap-rail-fill" />
+            </div>
+            <ol className="roadmap-stops" aria-label="Roadmap stops, oldest first">
+              {visibleReleases.map((release) => {
+                const isOpen = openReleases.has(release.id);
+                const isActive = activeStop === release.id;
+                const state = roadmapStopState(release.id, ROADMAP_RELEASES);
+                const isCurrent = state === "current";
+                const partsId = `parts-${release.id}`;
+                return (
+                  <li
+                    key={release.id}
+                    className={`roadmap-stop ${
+                      isCurrent ? "roadmap-stop--current" : "roadmap-stop--done"
+                    } ${isActive ? "roadmap-stop--active" : ""}`}
+                    data-roadmap-stop="true"
+                    data-roadmap-state={state}
+                    data-roadmap-active={isActive ? "true" : undefined}
+                    aria-current={isActive ? "step" : undefined}
+                  >
+                    <span
+                      className="roadmap-stop-node"
+                      data-road-node={release.id}
                       aria-hidden="true"
-                    />
-                    <a
-                      href={`#${release.id}`}
-                      onClick={(event) => handleAnchorClick(event, release.id)}
-                      aria-label={`Link to release ${release.version}`}
-                      title={`Link to #${release.id}`}
-                      className="font-mono-num relative z-10 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                     >
-                      #
-                    </a>
-                  </div>
-
-                  {isOpen && (
-                    <div
-                      id={partsId}
-                      className="border-t border-border bg-background/60 p-4 sm:p-5"
+                      {isCurrent ? <Flag /> : <Check />}
+                    </span>
+                    <article
+                      id={release.id}
+                      data-roadmap-version={release.version}
+                      data-roadmap-open={isOpen ? "true" : "false"}
+                      className={`roadmap-sign ${
+                        isCurrent ? "roadmap-sign--current" : "roadmap-sign--done"
+                      } ${isOpen ? "roadmap-sign--open" : ""} ${
+                        isActive ? "roadmap-sign--active" : ""
+                      }`}
                     >
-                      <ol className="space-y-3">
-                        {release.parts.map((part) => {
-                          const partOpen = openParts.has(part.id);
-                          const entriesId = `entries-${part.id}`;
-                          return (
-                            <li
-                              key={part.id}
-                              id={part.id}
-                              data-roadmap-part={part.number}
-                              className="scroll-mt-28 rounded-xl border border-border bg-card"
+                      <div className="roadmap-sign-head">
+                        <div className="roadmap-sign-main">
+                          <div className="roadmap-sign-topline">
+                            <span className="roadmap-version-badge">{release.version}</span>
+                            {isCurrent ? (
+                              <span className="roadmap-status roadmap-status--current">
+                                <Flag aria-hidden="true" />
+                                Current point
+                              </span>
+                            ) : (
+                              <span className="roadmap-status roadmap-status--done">
+                                <Check aria-hidden="true" />
+                                Done
+                              </span>
+                            )}
+                          </div>
+                          <h2 className="roadmap-sign-title">
+                            <button
+                              type="button"
+                              onClick={() => toggleRelease(release.id)}
+                              aria-expanded={isOpen}
+                              aria-controls={isOpen ? partsId : undefined}
+                              className="roadmap-stop-toggle"
                             >
-                              <div className="relative flex items-start gap-2 p-3 sm:gap-3 sm:p-4">
-                                <span className="font-mono-num mt-0.5 shrink-0 rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-foreground">
-                                  {part.number}
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                  <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
-                                    <button
-                                      type="button"
-                                      onClick={() => togglePart(part.id)}
-                                      aria-expanded={partOpen}
-                                      aria-controls={partOpen ? entriesId : undefined}
-                                      className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-primary/50"
-                                    >
-                                      {part.title}
-                                    </button>
-                                  </h3>
-                                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                                    <span className="mr-1 text-xs text-muted-foreground">
-                                      {updateLabel(part.entries.length)}
-                                    </span>
-                                    {part.tags.map((tag) => (
-                                      <TagBadge key={tag} tag={tag} />
-                                    ))}
-                                  </p>
-                                </div>
-                                <ChevronDown
-                                  className={`mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${
-                                    partOpen ? "rotate-180" : ""
-                                  }`}
-                                  aria-hidden="true"
-                                />
-                                <a
-                                  href={`#${part.id}`}
-                                  onClick={(event) => handleAnchorClick(event, part.id)}
-                                  aria-label={`Link to part ${part.number}`}
-                                  title={`Link to #${part.id}`}
-                                  className="font-mono-num relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                                >
-                                  #
-                                </a>
-                              </div>
+                              <span className="sr-only">Release {release.version}: </span>
+                              {release.title}
+                            </button>
+                          </h2>
+                          <p className="roadmap-sign-meta">
+                            <time dateTime={release.date}>{formatRoadmapDate(release.date)}</time>
+                            <span aria-hidden="true">·</span>
+                            <span>
+                              {release.partCount} {release.partCount === 1 ? "part" : "parts"}
+                            </span>
+                            <span aria-hidden="true">·</span>
+                            <span>{updateLabel(release.entryCount)}</span>
+                          </p>
+                          <p className="roadmap-sign-summary">{release.summary}</p>
+                        </div>
+                        <div className="roadmap-sign-controls">
+                          <ChevronDown
+                            className={`roadmap-chevron ${isOpen ? "roadmap-chevron--open" : ""}`}
+                            aria-hidden="true"
+                          />
+                          <a
+                            href={`#${release.id}`}
+                            onClick={(event) => handleAnchorClick(event, release.id)}
+                            aria-label={`Link to release ${release.version}`}
+                            title={`Link to #${release.id}`}
+                            className="roadmap-anchor"
+                          >
+                            #
+                          </a>
+                        </div>
+                      </div>
 
-                              {partOpen && (
-                                <div
-                                  id={entriesId}
-                                  className="border-t border-border px-3 pb-3 pt-3 sm:px-4 sm:pb-4"
+                      {isOpen && (
+                        <div id={partsId} className="roadmap-parts">
+                          <ol className="space-y-3">
+                            {release.parts.map((part) => {
+                              const partOpen = openParts.has(part.id);
+                              const entriesId = `entries-${part.id}`;
+                              return (
+                                <li
+                                  key={part.id}
+                                  id={part.id}
+                                  data-roadmap-part={part.number}
+                                  className="scroll-mt-28 overflow-hidden rounded-xl border border-border bg-card"
                                 >
-                                  <ol className="space-y-3">
-                                    {part.entries.map((entry, index) => (
-                                      <li
-                                        key={`${entry.date}-${entry.title}-${index}`}
-                                        data-roadmap-tag={entry.tag}
-                                        className="rounded-lg border border-border/80 bg-background/70 p-3 sm:p-4"
-                                      >
-                                        <article className="flex flex-col gap-2">
-                                          <div className="flex flex-wrap items-center gap-2">
-                                            <TagBadge tag={entry.tag} />
-                                            <time
-                                              dateTime={entry.date}
-                                              className="text-xs text-muted-foreground"
-                                            >
-                                              {formatRoadmapDate(entry.date)}
-                                            </time>
-                                          </div>
-                                          <h4 className="text-[15px] font-semibold leading-snug text-foreground">
-                                            {entry.title}
-                                          </h4>
-                                          <p className="text-sm leading-relaxed text-muted-foreground">
-                                            {entry.description}
-                                          </p>
-                                          {entry.commits && entry.commits.length > 0 && (
-                                            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                                              {entry.commits.map((hash) => (
-                                                <a
-                                                  key={hash}
-                                                  href={`${REPO_URL}/commit/${encodeURIComponent(hash)}`}
-                                                  target="_blank"
-                                                  rel="noreferrer"
-                                                  className="font-mono-num inline-flex items-center gap-1 text-primary hover:underline"
+                                  <div className="relative flex items-start gap-2 p-3 sm:gap-3 sm:p-4">
+                                    <span className="font-mono-num mt-0.5 shrink-0 rounded-md border border-violet-200 bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-900">
+                                      {part.number}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                      <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
+                                        <button
+                                          type="button"
+                                          onClick={() => togglePart(part.id)}
+                                          aria-expanded={partOpen}
+                                          aria-controls={partOpen ? entriesId : undefined}
+                                          className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-xl focus-visible:after:ring-2 focus-visible:after:ring-violet-500/50"
+                                        >
+                                          {part.title}
+                                        </button>
+                                      </h3>
+                                      <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                                        <span className="mr-1 text-xs text-muted-foreground">
+                                          {updateLabel(part.entries.length)}
+                                        </span>
+                                        {part.tags.map((tag) => (
+                                          <TagBadge key={tag} tag={tag} />
+                                        ))}
+                                      </p>
+                                    </div>
+                                    <ChevronDown
+                                      className={`mt-0.5 h-4 w-4 shrink-0 text-violet-600 transition-transform ${
+                                        partOpen ? "rotate-180" : ""
+                                      }`}
+                                      aria-hidden="true"
+                                    />
+                                    <a
+                                      href={`#${part.id}`}
+                                      onClick={(event) => handleAnchorClick(event, part.id)}
+                                      aria-label={`Link to part ${part.number}`}
+                                      title={`Link to #${part.id}`}
+                                      className="font-mono-num relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-violet-300 hover:text-violet-700"
+                                    >
+                                      #
+                                    </a>
+                                  </div>
+
+                                  {partOpen && (
+                                    <div
+                                      id={entriesId}
+                                      className="border-t border-border px-3 pb-3 pt-3 sm:px-4 sm:pb-4"
+                                    >
+                                      <ol className="space-y-3">
+                                        {part.entries.map((entry, index) => (
+                                          <li
+                                            key={`${entry.date}-${entry.title}-${index}`}
+                                            data-roadmap-tag={entry.tag}
+                                            className="rounded-lg border border-border/80 bg-background/70 p-3 sm:p-4"
+                                          >
+                                            <article className="flex flex-col gap-2">
+                                              <div className="flex flex-wrap items-center gap-2">
+                                                <TagBadge tag={entry.tag} />
+                                                <time
+                                                  dateTime={entry.date}
+                                                  className="text-xs text-muted-foreground"
                                                 >
-                                                  {hash.slice(0, 7)}
-                                                  <ArrowUpRight
-                                                    className="h-3 w-3"
-                                                    aria-hidden="true"
-                                                  />
-                                                  <span className="sr-only">commit on GitHub</span>
-                                                </a>
-                                              ))}
-                                            </p>
-                                          )}
-                                        </article>
-                                      </li>
-                                    ))}
-                                  </ol>
-                                </div>
-                              )}
-                            </li>
-                          );
-                        })}
-                      </ol>
-                    </div>
-                  )}
-                </article>
-              );
-            })}
+                                                  {formatRoadmapDate(entry.date)}
+                                                </time>
+                                              </div>
+                                              <h4 className="text-[15px] font-semibold leading-snug text-foreground">
+                                                {entry.title}
+                                              </h4>
+                                              <p className="text-sm leading-relaxed text-muted-foreground">
+                                                {entry.description}
+                                              </p>
+                                              {entry.commits && entry.commits.length > 0 && (
+                                                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                                                  {entry.commits.map((hash) => (
+                                                    <a
+                                                      key={hash}
+                                                      href={`${REPO_URL}/commit/${encodeURIComponent(hash)}`}
+                                                      target="_blank"
+                                                      rel="noreferrer"
+                                                      className="font-mono-num inline-flex items-center gap-1 text-primary hover:underline"
+                                                    >
+                                                      {hash.slice(0, 7)}
+                                                      <ArrowUpRight
+                                                        className="h-3 w-3"
+                                                        aria-hidden="true"
+                                                      />
+                                                      <span className="sr-only">
+                                                        commit on GitHub
+                                                      </span>
+                                                    </a>
+                                                  ))}
+                                                </p>
+                                              )}
+                                            </article>
+                                          </li>
+                                        ))}
+                                      </ol>
+                                    </div>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </div>
+                      )}
+                    </article>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         )}
       </div>

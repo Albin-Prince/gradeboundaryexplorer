@@ -334,6 +334,26 @@ export function defaultOpenReleaseId(releases: RoadmapRelease[] = ROADMAP_RELEAS
   return releases.length > 0 ? releases[releases.length - 1].id : null;
 }
 
+export type RoadmapStopState = "done" | "current";
+
+/** The newest release is the current point of the road; every older stop is done. */
+export function roadmapStopState(
+  releaseId: string,
+  releases: Array<Pick<RoadmapRelease, "id">> = ROADMAP_RELEASES,
+): RoadmapStopState {
+  const newestId = releases.length > 0 ? releases[releases.length - 1].id : null;
+  return releaseId === newestId ? "current" : "done";
+}
+
+/** Keep the chosen stop if it is visible; otherwise use the newest visible stop. */
+export function resolveRoadStopId(
+  activeStopId: string | null,
+  visibleReleases: Array<Pick<RoadmapRelease, "id">>,
+): string | null {
+  if (visibleReleases.some((release) => release.id === activeStopId)) return activeStopId;
+  return visibleReleases.length > 0 ? visibleReleases[visibleReleases.length - 1].id : null;
+}
+
 /** Resolve "#v0.7" or "#v0.7.1" to an existing release or part. */
 export function parseRoadmapHash(
   hash: string,

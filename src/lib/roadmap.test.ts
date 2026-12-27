@@ -11,10 +11,12 @@ import {
   parseRoadmapHash,
   partAnchorId,
   releaseAnchorId,
+  resolveRoadStopId,
   ROADMAP_ENTRIES,
   ROADMAP_RELEASES,
   ROADMAP_TAGS,
   roadmapCounts,
+  roadmapStopState,
   type RoadmapEntry,
 } from "./roadmap";
 
@@ -196,6 +198,27 @@ describe("roadmap grouping", () => {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
     expect(ROADMAP_TAGS.reduce((total, tag) => total + counts[tag], 0)).toBe(counts.all);
+  });
+});
+
+describe("roadmap road helpers", () => {
+  it("marks only the newest release as the current point of the road", () => {
+    expect(roadmapStopState("v0.27")).toBe("current");
+    expect(roadmapStopState("v0.26")).toBe("done");
+    expect(roadmapStopState("v0.1")).toBe("done");
+    expect(roadmapStopState("v0.1", [])).toBe("done");
+
+    const stops = [{ id: "v0.1" }, { id: "v0.2" }];
+    expect(roadmapStopState("v0.2", stops)).toBe("current");
+    expect(roadmapStopState("v0.1", stops)).toBe("done");
+  });
+
+  it("keeps a visible active stop and otherwise falls back to the newest visible stop", () => {
+    const visible = [{ id: "v0.7" }, { id: "v0.14" }];
+    expect(resolveRoadStopId("v0.7", visible)).toBe("v0.7");
+    expect(resolveRoadStopId("v0.27", visible)).toBe("v0.14");
+    expect(resolveRoadStopId(null, visible)).toBe("v0.14");
+    expect(resolveRoadStopId("v0.7", [])).toBeNull();
   });
 });
 
