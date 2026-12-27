@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Physical Education",
+  "spec": "J587",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "J587-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/physical-education/J587-course-overview.md",
+      "path": "gcse/ocr/physical-education/J587-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How Components 01, 02, 04 and 05 fit together, with marks, timings and revision priorities."
+    },
+    {
+      "specCode": "J587/01",
+      "title": "Component 01 Overview: Physical Factors",
+      "slug": "J587-component-1-overview",
+      "order": 2,
+      "file": "gcse/ocr/physical-education/J587-component-1-overview.md",
+      "path": "gcse/ocr/physical-education/J587-component-1-overview.md",
+      "tier": "GCSE",
+      "description": "Component 01 Overview: Physical Factors: Applied anatomy and physiology and physical training: content map and question practice."
+    },
+    {
+      "specCode": "1.1",
+      "title": "Applied Anatomy and Physiology",
+      "slug": "J587-applied-anatomy-and-physiology",
+      "order": 3,
+      "file": "gcse/ocr/physical-education/J587-applied-anatomy-and-physiology.md",
+      "path": "gcse/ocr/physical-education/J587-applied-anatomy-and-physiology.md",
+      "tier": "GCSE",
+      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems, energy systems and exercise."
+    },
+    {
+      "specCode": "1.2",
+      "title": "Physical Training",
+      "slug": "J587-physical-training",
+      "order": 4,
+      "file": "gcse/ocr/physical-education/J587-physical-training.md",
+      "path": "gcse/ocr/physical-education/J587-physical-training.md",
+      "tier": "GCSE",
+      "description": "Physical Training: Components of fitness, testing, training principles and methods, warm-up, cool-down and injury prevention."
+    },
+    {
+      "specCode": "J587/02",
+      "title": "Component 02 Overview: Socio-cultural Issues and Sports Psychology",
+      "slug": "J587-component-2-overview",
+      "order": 5,
+      "file": "gcse/ocr/physical-education/J587-component-2-overview.md",
+      "path": "gcse/ocr/physical-education/J587-component-2-overview.md",
+      "tier": "GCSE",
+      "description": "Component 02 Overview: Socio-cultural Issues and Sports Psychology: Content map for socio-cultural influences, sports psychology and health, fitness and well-being."
+    },
+    {
+      "specCode": "2.1",
+      "title": "Socio-cultural Influences",
+      "slug": "J587-socio-cultural-influences",
+      "order": 6,
+      "file": "gcse/ocr/physical-education/J587-socio-cultural-influences.md",
+      "path": "gcse/ocr/physical-education/J587-socio-cultural-influences.md",
+      "tier": "GCSE",
+      "description": "Socio-cultural Influences: Engagement patterns, commercialisation, media, technology and ethical issues in sport."
+    },
+    {
+      "specCode": "2.2",
+      "title": "Sports Psychology",
+      "slug": "J587-sports-psychology",
+      "order": 7,
+      "file": "gcse/ocr/physical-education/J587-sports-psychology.md",
+      "path": "gcse/ocr/physical-education/J587-sports-psychology.md",
+      "tier": "GCSE",
+      "description": "Sports Psychology: Skill classification, goal setting, guidance, feedback, arousal, motivation and aggression."
+    },
+    {
+      "specCode": "2.3",
+      "title": "Health, Fitness and Well-being",
+      "slug": "J587-health-fitness-and-wellbeing",
+      "order": 8,
+      "file": "gcse/ocr/physical-education/J587-health-fitness-and-wellbeing.md",
+      "path": "gcse/ocr/physical-education/J587-health-fitness-and-wellbeing.md",
+      "tier": "GCSE",
+      "description": "Health, Fitness and Well-being: Benefits of physical activity, diet, somatotypes, energy use and sedentary lifestyles."
+    },
+    {
+      "specCode": "J587/04",
+      "title": "Practical Performances",
+      "slug": "J587-practical-performances",
+      "order": 9,
+      "file": "gcse/ocr/physical-education/J587-practical-performances.md",
+      "path": "gcse/ocr/physical-education/J587-practical-performances.md",
+      "tier": "GCSE",
+      "description": "Practical Performances: Three activities across team and individual lists, skills and performance in competitive situations."
+    },
+    {
+      "specCode": "J587/05",
+      "title": "Analysing and Evaluating Performance",
+      "slug": "J587-analysing-and-evaluating-performance",
+      "order": 10,
+      "file": "gcse/ocr/physical-education/J587-analysing-and-evaluating-performance.md",
+      "path": "gcse/ocr/physical-education/J587-analysing-and-evaluating-performance.md",
+      "tier": "GCSE",
+      "description": "Analysing and Evaluating Performance: The written AEP task: evaluation, analysis, overview, assessment, movement analysis and action plan."
+    },
+    {
+      "specCode": "Both papers",
+      "title": "Use of Data and Exam Skills",
+      "slug": "J587-use-of-data-and-exam-skills",
+      "order": 11,
+      "file": "gcse/ocr/physical-education/J587-use-of-data-and-exam-skills.md",
+      "path": "gcse/ocr/physical-education/J587-use-of-data-and-exam-skills.md",
+      "tier": "GCSE",
+      "description": "Use of Data and Exam Skills: Data interpretation, calculations and extended-response exam technique."
+    },
+    {
+      "specCode": "All components",
+      "title": "Exam Planning and Timing",
+      "slug": "J587-exam-planning-and-timing",
+      "order": 12,
+      "file": "gcse/ocr/physical-education/J587-exam-planning-and-timing.md",
+      "path": "gcse/ocr/physical-education/J587-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks."
+    }
+  ]
+}

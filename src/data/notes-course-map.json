@@ -407,6 +407,13 @@
       "repoPath": "gcse/ocr/maths-higher"
     },
     {
+      "courseSlug": "ocr-physical-education",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Physical Education",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/physical-education"
+    },
+    {
       "courseSlug": "ocr-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Physics",
