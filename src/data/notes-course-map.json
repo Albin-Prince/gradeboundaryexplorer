@@ -64,6 +64,13 @@
       "repoPath": "gcse/aqa/religious-studies-a"
     },
     {
+      "courseSlug": "aqa-religious-studies-b",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Religious Studies B",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/religious-studies-b"
+    },
+    {
       "courseSlug": "biology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Biology",
