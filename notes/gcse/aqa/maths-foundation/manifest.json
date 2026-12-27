@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Mathematics",
+  "spec": "8300 Foundation",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8300",
+      "title": "Number",
+      "slug": "8300-number",
+      "order": 1,
+      "file": "gcse/aqa/maths-foundation/8300-number.md",
+      "path": "gcse/aqa/maths-foundation/8300-number.md",
+      "tier": "Foundation",
+      "description": "Ordering, four operations, factors, multiples, primes, powers, roots, standard form, fractions, decimals, units, rounding, error intervals and limits of accuracy."
+    },
+    {
+      "specCode": "8300",
+      "title": "Algebra Basics",
+      "slug": "8300-algebra-basics",
+      "order": 2,
+      "file": "gcse/aqa/maths-foundation/8300-algebra-basics.md",
+      "path": "gcse/aqa/maths-foundation/8300-algebra-basics.md",
+      "tier": "Foundation",
+      "description": "Algebraic notation, substitution, simplifying, expanding single and double brackets, factorising quadratics, rearranging formulas, identities and simple functions."
+    },
+    {
+      "specCode": "8300",
+      "title": "Equations and Inequalities",
+      "slug": "8300-equations-and-inequalities",
+      "order": 3,
+      "file": "gcse/aqa/maths-foundation/8300-equations-and-inequalities.md",
+      "path": "gcse/aqa/maths-foundation/8300-equations-and-inequalities.md",
+      "tier": "Foundation",
+      "description": "Solving linear equations, forming equations, factorised quadratic equations, simultaneous linear equations, and linear inequalities on a number line."
+    },
+    {
+      "specCode": "8300",
+      "title": "Sequences",
+      "slug": "8300-sequences",
+      "order": 4,
+      "file": "gcse/aqa/maths-foundation/8300-sequences.md",
+      "path": "gcse/aqa/maths-foundation/8300-sequences.md",
+      "tier": "Foundation",
+      "description": "Generating sequences from term-to-term and position-to-term rules, special sequences, the nth term of linear sequences, quadratic and geometric patterns."
+    },
+    {
+      "specCode": "8300",
+      "title": "Graphs",
+      "slug": "8300-graphs",
+      "order": 5,
+      "file": "gcse/aqa/maths-foundation/8300-graphs.md",
+      "path": "gcse/aqa/maths-foundation/8300-graphs.md",
+      "tier": "Foundation",
+      "description": "Coordinates, straight-line graphs and y = mx + c, quadratic, cubic and reciprocal graphs, real-life graphs and rates of change."
+    },
+    {
+      "specCode": "8300",
+      "title": "Ratio, Proportion and Rates",
+      "slug": "8300-ratio-proportion-and-rates",
+      "order": 6,
+      "file": "gcse/aqa/maths-foundation/8300-ratio-proportion-and-rates.md",
+      "path": "gcse/aqa/maths-foundation/8300-ratio-proportion-and-rates.md",
+      "tier": "Foundation",
+      "description": "Ratio notation and sharing, best value, direct and inverse proportion, compound units, speed, density, pressure, scale factors and similar shapes."
+    },
+    {
+      "specCode": "8300",
+      "title": "Percentages and Interest",
+      "slug": "8300-percentages-and-interest",
+      "order": 7,
+      "file": "gcse/aqa/maths-foundation/8300-percentages-and-interest.md",
+      "path": "gcse/aqa/maths-foundation/8300-percentages-and-interest.md",
+      "tier": "Foundation",
+      "description": "Fractions, decimals and percentages, percentage change with multipliers, reverse percentages, simple and compound interest, growth, decay and finance terms."
+    },
+    {
+      "specCode": "8300",
+      "title": "Geometry Basics and Angles",
+      "slug": "8300-geometry-basics-and-angles",
+      "order": 8,
+      "file": "gcse/aqa/maths-foundation/8300-geometry-basics-and-angles.md",
+      "path": "gcse/aqa/maths-foundation/8300-geometry-basics-and-angles.md",
+      "tier": "Foundation",
+      "description": "Angle facts, parallel lines, triangles, quadrilaterals, polygons, congruence, circle parts, coordinates, measuring and three-figure bearings."
+    },
+    {
+      "specCode": "8300",
+      "title": "Perimeter, Area and Volume",
+      "slug": "8300-perimeter-area-and-volume",
+      "order": 9,
+      "file": "gcse/aqa/maths-foundation/8300-perimeter-area-and-volume.md",
+      "path": "gcse/aqa/maths-foundation/8300-perimeter-area-and-volume.md",
+      "tier": "Foundation",
+      "description": "Units, perimeter and area of 2D shapes, circles, arcs and sectors, plans and elevations, surface area and volume of prisms, cylinders, cones, spheres and composite solids."
+    },
+    {
+      "specCode": "8300",
+      "title": "Pythagoras and Trigonometry",
+      "slug": "8300-pythagoras-and-trigonometry",
+      "order": 10,
+      "file": "gcse/aqa/maths-foundation/8300-pythagoras-and-trigonometry.md",
+      "path": "gcse/aqa/maths-foundation/8300-pythagoras-and-trigonometry.md",
+      "tier": "Foundation",
+      "description": "Pythagoras' theorem, labelling right-angled triangles, sine, cosine and tangent ratios, finding lengths and angles, elevation and depression, and exact trig values."
+    },
+    {
+      "specCode": "8300",
+      "title": "Transformations and Constructions",
+      "slug": "8300-transformations-and-constructions",
+      "order": 11,
+      "file": "gcse/aqa/maths-foundation/8300-transformations-and-constructions.md",
+      "path": "gcse/aqa/maths-foundation/8300-transformations-and-constructions.md",
+      "tier": "Foundation",
+      "description": "Ruler and compass constructions, loci, translations, reflections, rotations, enlargements, similarity and congruence, and basic column vectors."
+    },
+    {
+      "specCode": "8300",
+      "title": "Probability",
+      "slug": "8300-probability",
+      "order": 12,
+      "file": "gcse/aqa/maths-foundation/8300-probability.md",
+      "path": "gcse/aqa/maths-foundation/8300-probability.md",
+      "tier": "Foundation",
+      "description": "Probability scale, theoretical probability, expected outcomes, relative frequency, sample spaces, Venn diagrams, frequency trees and combined events."
+    },
+    {
+      "specCode": "8300",
+      "title": "Statistics",
+      "slug": "8300-statistics",
+      "order": 13,
+      "file": "gcse/aqa/maths-foundation/8300-statistics.md",
+      "path": "gcse/aqa/maths-foundation/8300-statistics.md",
+      "tier": "Foundation",
+      "description": "Sampling, tables and charts, pie charts, averages and spread, grouped data, comparing distributions, scatter graphs, correlation and lines of best fit."
+    }
+  ]
+}

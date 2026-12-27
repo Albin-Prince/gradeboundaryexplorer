@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-maths-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Mathematics (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/maths-foundation"
+    },
+    {
       "courseSlug": "biology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Biology",

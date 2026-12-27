@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Maths notes: AQA Foundation (8300)",
+      "description": "Added 13 original AQA GCSE Mathematics 8300 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and AQA spec references, with 17 original diagrams. Added the AQA GCSE Mathematics (Foundation) course at /courses/aqa-maths-foundation/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Biology notes: OCR Twenty First Century B Separate and Combined Science",
       "description": "Added 8 original OCR Twenty First Century B GCSE Biology notes for Separate Biology B (J257) and Combined Science B (J260) under gcse/ocr-b/biology/: chapters B1 You and your genes to B6 Life on Earth, plus B7 Ideas about Science and B8 Practical Skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All J257 PAGs 1-8 have their own section with method, variables, safety and expected result and a J260 mapping, with 10 original diagrams. Added the OCR GCSE Biology B (Twenty First Century) course at /courses/ocr-b-biology/ with its Study Notes section, and documented Biology coverage in the notes README."
     },
