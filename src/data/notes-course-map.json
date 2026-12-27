@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-art-and-design",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Art and Design",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/art-and-design"
+    },
+    {
       "courseSlug": "aqa-business",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Business",

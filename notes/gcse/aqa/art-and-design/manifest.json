@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Art and Design",
+  "spec": "8201–8206",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Endorsement Choices",
+      "slug": "8201-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/art-and-design/8201-course-overview.md",
+      "path": "gcse/aqa/art-and-design/8201-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Endorsement Choices: How the two components, four assessment objectives, endorsement titles and official codes fit together."
+    },
+    {
+      "specCode": "Component 1",
+      "title": "Component 1: Portfolio",
+      "slug": "8201-component-1-portfolio",
+      "order": 2,
+      "file": "gcse/aqa/art-and-design/8201-component-1-portfolio.md",
+      "path": "gcse/aqa/art-and-design/8201-component-1-portfolio.md",
+      "tier": "GCSE",
+      "description": "Component 1: Portfolio: Planning, building, selecting and presenting the sustained portfolio project for Component 1."
+    },
+    {
+      "specCode": "Component 2",
+      "title": "Component 2: Externally Set Assignment",
+      "slug": "8201-component-2-externally-set-assignment",
+      "order": 3,
+      "file": "gcse/aqa/art-and-design/8201-component-2-externally-set-assignment.md",
+      "path": "gcse/aqa/art-and-design/8201-component-2-externally-set-assignment.md",
+      "tier": "GCSE",
+      "description": "Component 2: Externally Set Assignment: Choosing a starting point, preparing ideas and using the supervised ten hours well in Component 2."
+    },
+    {
+      "specCode": "AO1–AO4",
+      "title": "Assessment Objectives and Mark Scheme",
+      "slug": "8201-assessment-objectives-and-mark-scheme",
+      "order": 4,
+      "file": "gcse/aqa/art-and-design/8201-assessment-objectives-and-mark-scheme.md",
+      "path": "gcse/aqa/art-and-design/8201-assessment-objectives-and-mark-scheme.md",
+      "tier": "GCSE",
+      "description": "Assessment Objectives and Mark Scheme: AO1 to AO4 in plain words, how marks are allocated and what separates a middle answer from a top portfolio."
+    },
+    {
+      "specCode": "AO3",
+      "title": "Recording Observations and Drawing",
+      "slug": "8201-recording-observations-and-drawing",
+      "order": 5,
+      "file": "gcse/aqa/art-and-design/8201-recording-observations-and-drawing.md",
+      "path": "gcse/aqa/art-and-design/8201-recording-observations-and-drawing.md",
+      "tier": "GCSE",
+      "description": "Recording Observations and Drawing: Drawing for different purposes, recording from observation and annotating ideas as work develops."
+    },
+    {
+      "specCode": "AO1",
+      "title": "Artist and Designer Research",
+      "slug": "8201-artist-and-designer-research",
+      "order": 6,
+      "file": "gcse/aqa/art-and-design/8201-artist-and-designer-research.md",
+      "path": "gcse/aqa/art-and-design/8201-artist-and-designer-research.md",
+      "tier": "GCSE",
+      "description": "Artist and Designer Research: Selecting, analysing and connecting artists, designers, craftspeople and cultural sources to personal intentions."
+    },
+    {
+      "specCode": "AO2",
+      "title": "Experimenting and Refining",
+      "slug": "8201-experimenting-and-refining",
+      "order": 7,
+      "file": "gcse/aqa/art-and-design/8201-experimenting-and-refining.md",
+      "path": "gcse/aqa/art-and-design/8201-experimenting-and-refining.md",
+      "tier": "GCSE",
+      "description": "Experimenting and Refining: Testing media, materials, techniques and processes, reviewing results and refining work with purpose."
+    },
+    {
+      "specCode": "AO1, AO2 and AO3",
+      "title": "Developing Personal Ideas",
+      "slug": "8201-developing-personal-ideas",
+      "order": 8,
+      "file": "gcse/aqa/art-and-design/8201-developing-personal-ideas.md",
+      "path": "gcse/aqa/art-and-design/8201-developing-personal-ideas.md",
+      "tier": "GCSE",
+      "description": "Developing Personal Ideas: Moving from a starting point to a personal line of enquiry through plans, trials and meaningful decisions."
+    },
+    {
+      "specCode": "AO4",
+      "title": "Presenting a Personal Response",
+      "slug": "8201-presenting-personal-response",
+      "order": 9,
+      "file": "gcse/aqa/art-and-design/8201-presenting-personal-response.md",
+      "path": "gcse/aqa/art-and-design/8201-presenting-personal-response.md",
+      "tier": "GCSE",
+      "description": "Presenting a Personal Response: Realising intentions in a resolved outcome, using visual language and presenting work for assessment."
+    },
+    {
+      "specCode": "All titles",
+      "title": "Endorsement Focus: Media, Materials and Processes",
+      "slug": "8201-endorsement-focus",
+      "order": 10,
+      "file": "gcse/aqa/art-and-design/8201-endorsement-focus.md",
+      "path": "gcse/aqa/art-and-design/8201-endorsement-focus.md",
+      "tier": "GCSE",
+      "description": "Endorsement Focus: Media, Materials and Processes: Quick-reference guide to every endorsement title, its areas of study, typical materials and evidence."
+    },
+    {
+      "specCode": "Components 1 and 2",
+      "title": "Planning, Annotation and Timing",
+      "slug": "8201-exam-planning-and-timing",
+      "order": 11,
+      "file": "gcse/aqa/art-and-design/8201-exam-planning-and-timing.md",
+      "path": "gcse/aqa/art-and-design/8201-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Planning, Annotation and Timing: A practical timetable for the portfolio and the ten supervised hours, plus annotation frames and checklists."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# GCSE subjects with no notes yet
+
+Built on 27 December 2026 from the subjects and boards listed on the site
+(`src/data/gcse-catalog.json`, `data/grade-boundaries-gcse.csv`) and the 2026
+GCSE entries for 16-year-olds in England (JCQ figures published by BelongED,
+comparable to the GOV.UK provisional entries table). Entries are for the whole
+subject group where JCQ groups titles together.
+
+The site lists GCSE subjects from AQA, Edexcel and OCR only. It does not list
+Cambridge National or BTEC Tech Award qualifications, so there are no notes to
+add for those.
+
+Combined Science is not listed here because the Biology, Chemistry and Physics
+notes are shared with Combined Science and marked `Combined and Separate`.
+OCR Twenty First Century Physics B (J259) and its Combined Science B (J260)
+mapping remain a documented separate gap in `notes/README.md`.
+
+## Ordered list (largest first)
+
+| Rank | Subject | Entries (2026) | Boards and official codes the site lists | Status |
+| --- | --- | --- | --- | --- |
+| 1 | Art and Design | 191,104 | AQA 8201 (Art, Craft and Design), 8202 (Fine Art), 8203 (Graphic Communication), 8204 (Textile Design), 8205 (Three-dimensional Design), 8206 (Photography); Edexcel 1AD0 (Art, Craft and Design), 1FA0 (Fine Art), 1GC0 (Graphic Communication), 1TE0 (Textile Design), 1TD0 (Three-dimensional Design), 1PY0 (Photography); OCR J170 (Art, Craft and Design), J171 (Fine Art), J172 (Graphic Communication), J173 (Photography), J174 (Textile Design), J175 (Three-dimensional Design), J176 (Critical and Contextual Studies; final assessment June 2028) | Next batch |
+| 2 | Physical Education | 79,727 | AQA 8582; Edexcel 1PE0 (and Short Course 3PE0); OCR J587 | Queued |
+| 3 | Design and Technology | 74,157 | AQA 8552; Edexcel 1DT0; OCR J310 | Queued |
+| 4 | Food Preparation and Nutrition | 52,530 | AQA 8585; OCR J309 | Queued |
+| 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Queued |
+| 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Queued |
+| 7 | Sociology | 29,113 | AQA 8192 | Queued |
+| 8 | Media Studies | 27,036 | AQA 8572; OCR J200 | Queued |
+| 9 | Statistics | 26,071 | AQA 8382F / 8382H; Edexcel 1ST0 (Foundation and Higher) | Queued |
+| 10 | Other modern and community languages | 22,583 | AQA Bengali 8638F/H, Chinese 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H, Urdu 8648F/H; Edexcel Arabic 1AA0, Chinese 1CN0, Greek 1GK0, Gujarati 1GU0, Italian 1IN0, Japanese 1JA0, Persian 1PN0, Portuguese 1PG0, Russian 1RU0, Turkish 1TU0, Urdu 1UR0 | Queued |
+| 11 | Psychology | 19,119 | AQA 8182; Edexcel 1PS0; OCR J203 | Queued |
+| 12 | Citizenship Studies | 16,819 | AQA 8100; Edexcel 1CS0; OCR J270 | Queued |
+| 13 | Latin | 7,268 | OCR J282 | Queued |
+| 14 | Economics | 7,100 | AQA 8136; OCR J205 | Queued |
+| 15 | Performing / Expressive Arts (Dance) | 6,855 | AQA 8236 (Dance) | Queued |
+| 16 | Classical Civilisation | 4,371 | OCR J199 | Queued |
+| 17 | Engineering | 2,039 | AQA 8852 | Queued |
+| 18 | Ancient History | 1,553 | OCR J198 | Queued |
+| 19 | Classical Greek | 720 | OCR J292 | Queued |
+| 20 | Astronomy | 526 | Edexcel 1AS0 | Queued |
+| 21 | Biblical Hebrew | 105 | Edexcel 1BH0 | Queued |
+
+Film Studies, Electronics and Geology have GCSE entries but are not listed on
+the site, so they are not in this list. Legacy language codes (AQA 8658, 8698,
+8668 and Edexcel 1FR0, 1SP0, 1GN0) stay uncovered as agreed. The AQA Computer
+Science 8520 and Edexcel 1CP1 legacy codes and OCR J276 are superseded by the
+current 8525, 1CP2 and J277 notes. Edexcel English Language 2.0 (1EN2) is a
+separate current specification that still needs its own notes.
