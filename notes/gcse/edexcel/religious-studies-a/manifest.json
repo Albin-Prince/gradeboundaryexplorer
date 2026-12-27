@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Religious Studies",
+  "spec": "1RA0",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1RA0",
+      "title": "Paper 1 Overview: Study of Religion",
+      "slug": "1RA0-paper-1-overview",
+      "order": 1,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-paper-1-overview.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 1 Overview: Study of Religion: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Paper 2 Overview: Study of Second Religion",
+      "slug": "1RA0-paper-2-overview",
+      "order": 2,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-paper-2-overview.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 2 Overview: Study of Second Religion: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Paper 3 Overview: Philosophy and Ethics",
+      "slug": "1RA0-paper-3-overview",
+      "order": 3,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-paper-3-overview.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-paper-3-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 3 Overview: Philosophy and Ethics: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Paper 4 Overview: Textual Studies",
+      "slug": "1RA0-paper-4-overview",
+      "order": 4,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-paper-4-overview.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-paper-4-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 4 Overview: Textual Studies: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Study of Religion: Skills for Any Religion",
+      "slug": "1RA0-study-of-religion-skills",
+      "order": 5,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-study-of-religion-skills.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-study-of-religion-skills.md",
+      "tier": "GCSE",
+      "description": "Study of Religion: Skills for Any Religion: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Christianity: Beliefs, Teachings and Practices",
+      "slug": "1RA0-christianity",
+      "order": 6,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-christianity.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-christianity.md",
+      "tier": "GCSE",
+      "description": "Christianity: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Islam: Beliefs, Teachings and Practices",
+      "slug": "1RA0-islam",
+      "order": 7,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-islam.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-islam.md",
+      "tier": "GCSE",
+      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Philosophy and Ethics: Content and Exam Skills",
+      "slug": "1RA0-philosophy-and-ethics",
+      "order": 8,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-philosophy-and-ethics.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-philosophy-and-ethics.md",
+      "tier": "GCSE",
+      "description": "Philosophy and Ethics: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Textual Studies: Mark's Gospel and The Qur'an",
+      "slug": "1RA0-textual-studies",
+      "order": 9,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-textual-studies.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-textual-studies.md",
+      "tier": "GCSE",
+      "description": "Textual Studies: Mark's Gospel and The Qur'an: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    },
+    {
+      "specCode": "1RA0",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "1RA0-exam-planning-and-timing",
+      "order": 10,
+      "file": "gcse/edexcel/religious-studies-a/1RA0-exam-planning-and-timing.md",
+      "path": "gcse/edexcel/religious-studies-a/1RA0-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies A."
+    }
+  ]
+}
