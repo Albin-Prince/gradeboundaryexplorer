@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Geography notes: AQA (8035)",
+      "description": "Added 13 original AQA GCSE Geography 8035 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, natural hazards, the living world, physical landscapes in the UK, urban issues and challenges, the changing economic world, resource management, fieldwork and geographical skills, issue evaluation, named case studies, and exam planning and timing. Every unit note has named case studies with a how-to-use box, exam-style guidance, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and issue-evaluation grids. Added the AQA GCSE Geography course at /courses/aqa-geography/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE History notes: OCR A (J410)",
       "description": "Added 10 original OCR GCSE History A (Explaining the Modern World) J410 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, period study, non-British depth study, British thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and linked historic environment sites and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-interpretation and essay-planning grids. Added the OCR GCSE History A course at /courses/ocr-history-a/ with its Study Notes section."
     },

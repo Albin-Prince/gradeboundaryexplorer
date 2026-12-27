@@ -15,6 +15,13 @@
       "repoPath": "gcse/aqa/english-literature"
     },
     {
+      "courseSlug": "aqa-geography",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Geography",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/geography"
+    },
+    {
       "courseSlug": "aqa-history",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE History",
