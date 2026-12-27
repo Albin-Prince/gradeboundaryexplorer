@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE History notes: AQA (8145)",
+      "description": "Added 9 original AQA GCSE History 8145 notes in specification order: Paper 1 and Paper 2 overviews, period study, wider world depth study, thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-evaluation and essay-planning grids. Added the AQA GCSE History course at /courses/aqa-history/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
       "tag": "fix",
       "title": "English notes scene fix and shared route rules",
       "description": "Corrected the Macbeth scene reference in the OCR GCSE English Literature Shakespeare note (Duncan praises Macbeth's castle in Act 1 Scene 6, not Act 1 Scene 4). Moved the flat Cloudflare Pages route configuration and wildcard matcher into scripts/route-rules.mjs, shared by the static build and check:build so the 17-rule contract has one source of truth."

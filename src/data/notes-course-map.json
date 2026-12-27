@@ -15,6 +15,13 @@
       "repoPath": "gcse/aqa/english-literature"
     },
     {
+      "courseSlug": "aqa-history",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE History",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/history"
+    },
+    {
       "courseSlug": "aqa-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Mathematics (Foundation)",
