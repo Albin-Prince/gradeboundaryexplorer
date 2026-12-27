@@ -29,7 +29,7 @@ AQA GCSE Drama 8261 is linear and untiered. Every student works towards grades 9
 | AO3 | Demonstrate knowledge and understanding of how drama and theatre is developed and performed | 30% |
 | AO4 | Analyse and evaluate your own work and the work of others | 20% |
 
-AO1 and AO4 are assessed through the devising log (20 marks each), AO2 through practical performance or design (20 marks in Component 2 and 20 marks for each extract in Component 3), and AO3 through the written paper.
+AO1 is assessed in Sections 1 and 2 of the devising log (20 marks each, 40 marks in total). AO2 is assessed through practical performance or design: 20 marks in Component 2 and 20 marks for each extract in Component 3 (60 marks in total). AO3 is assessed in the Component 1 written paper (60 marks). AO4 is assessed in Section 3 of the devising log (20 marks) and Section C of the Component 1 written paper (20 marks), 40 marks in total.
 
 ### Nine set plays
 

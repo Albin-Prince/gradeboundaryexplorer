@@ -37,7 +37,7 @@ A performance can be on any instrument or voice, including music technology wher
 
 ### Component 2: Composing (30%)
 
-You submit **two compositions**, each worth 30 marks and 30% of the non-exam assessment weighting:
+You submit **two compositions**, each worth 30 marks. Component 2 is worth 60 marks altogether and 30% of the GCSE:
 
 - **Composition 1:** written to a Pearson-set brief.
 - **Composition 2:** a free composition.

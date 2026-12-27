@@ -43,7 +43,7 @@ Section A of the written paper has four multiple-choice questions worth 4 marks 
 
 ### Stage positions
 
-Audience perspective matters. From the audience's view, **stage right (SR)** is on the right and **stage left (SL)** is on the left. Downstage (DS) is nearest the audience; upstage (US) is furthest away. Learn **DSR, DSC, DSL, SR, centre, SL, USR, USC and USL**, and use them when describing blocking and levels.
+Stage directions are always from the actor's point of view, facing the audience. **Stage right (SR)** is the actor's right, which is the audience's left. **Stage left (SL)** is the actor's left, which is the audience's right. Downstage (DS) is nearest the audience; upstage (US) is furthest away. Learn **DSR, DSC, DSL, SR, centre, SL, USR, USC and USL**, and use them when describing blocking and levels.
 
 ### Vocal and physical skills
 
@@ -79,7 +79,7 @@ Short-answer questions are marked point by point. A question that asks for two e
 
 ## 6. Exam tips
 
-1. Learn the difference between stage left and stage right from the audience's point of view.
+1. Learn that stage left and stage right are from the actor's point of view facing the audience, so they are the opposite of the audience's left and right.
 2. Make a flashcard for each theatre role and one task it performs.
 3. Link each staging type to one advantage and one challenge for performers.
 4. Describe a specific moment, not just a general skill: use pause, posture or eye contact in context.
@@ -89,7 +89,7 @@ Short-answer questions are marked point by point. A question that asks for two e
 
 | Mistake | Fix |
 | --- | --- |
-| Calling the audience's right 'stage left' | Stage left and stage right are always from the actor's point of view facing the audience |
+| Using the audience's left and right as stage directions | Stage right is the actor's right (the audience's left); stage left is the actor's left (the audience's right) |
 | Confusing upstage and downstage | Downstage is nearest the audience; upstage is furthest away |
 | Mixing up sound and lighting jobs | Lighting uses light and colour; sound uses music, effects and volume cues |
 | Listing terms without explaining their effect | Add a short 'so the audience feels...' after naming a skill |
