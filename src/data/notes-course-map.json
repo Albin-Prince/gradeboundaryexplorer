@@ -281,6 +281,13 @@
       "repoPath": "gcse/edexcel/spanish-higher"
     },
     {
+      "courseSlug": "ocr-art-and-design",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Art and Design",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/art-and-design"
+    },
+    {
       "courseSlug": "ocr-b-biology",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Biology B (Twenty First Century)",
