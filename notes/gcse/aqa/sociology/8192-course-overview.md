@@ -18,7 +18,7 @@ Each paper lasts **1 hour 45 minutes**, is worth **100 marks** and counts for **
 - **Paper 1 (8192/1):** Section A is Families. Section B is Education.
 - **Paper 2 (8192/2):** Section A is Crime and deviance. Section B is Social stratification.
 
-Each 50-mark section follows the same question pattern. There are **two 1-mark multiple-choice questions**, **two 3-mark describe questions**, **one 2-mark question based on an Item A data source**, **four 4-mark questions** where you identify and explain a point or discuss research methods, and **two 12-mark extended-response questions** of the "Discuss how far..." type. The marks add to 50 (2 + 6 + 2 + 16 + 24). You must answer every question; there is no choice of topic.
+AQA specifies that each 50-mark section has **two 1-mark multiple-choice questions**, seven short-answer questions worth no more than 4 marks, and **two 12-mark extended-response questions** of the "Discuss how far..." type. In recent papers, the short-answer questions typically include **two 3-mark describe questions**, **one 2-mark question based on an Item A data source** and **four 4-mark questions** where you identify and explain a point or discuss research methods; that common pattern adds to 50 marks (2 + 6 + 2 + 16 + 24). You must answer every question; there is no choice of topic.
 
 Sociological theory and research methods are not separate papers. They are woven through both papers, and you are expected to apply methods to the topic in front of you. Research methods are assessed across both papers in context, and methods questions appear in every section.
 

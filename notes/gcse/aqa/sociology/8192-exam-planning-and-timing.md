@@ -10,7 +10,9 @@
 | Weekly revision | Five or six short sessions | Mix key terms, named sociologists, methods-in-context practice and timed questions |
 | Final revision | Little and often | Active recall, 12-mark plans and at least one full timed paper per paper |
 
-Both papers are written exams. There is no coursework, so steady revision of knowledge, application and evaluation is the best preparation. The paper map `images/aqa/sociology/8192-paper-map.png` summarises the structure; the grid below helps you plan your week.
+Both papers are written exams. There is no coursework, so steady revision of knowledge, application and evaluation is the best preparation. The assessment map below summarises the structure; the planning grid later in this note helps you plan your week.
+
+![Assessment map](images/aqa/sociology/8192-paper-map.png)
 
 ## 2. What you need to know
 
@@ -24,7 +26,7 @@ Use a simple table with six short sessions (20–40 minutes each) and tick each 
 | Tuesday | Answer six short questions: 2 multiple choice, 2 describe (3 marks) and 2 identify-and-explain (4 marks) | Practises precise short answers |
 | Wednesday | Item A practice and one methods-in-context 4-mark question | Trains you to apply methods to a specific topic |
 | Thursday | Write a plan for one 12-mark "Discuss how far" question, then write one paragraph from each side | Builds AO2 and AO3 without tiring your hand |
-| Friday | Write one full 12-mark answer in timed conditions (about 12 minutes) and mark it | Trains extended writing and judgement |
+| Friday | Write one full 12-mark answer in timed conditions (about 10–11 minutes) and mark it | Trains extended writing and judgement |
 | Saturday | Review this week's mistakes and do a mixed set of questions from an earlier topic | Uses spaced practice to keep old topics fresh |
 | Sunday | Rest, or do light active recall such as flashcards for 15 minutes | Helps memory without cramming |
 
@@ -75,7 +77,7 @@ For each answer, name the method or issue, explain its effect, and link it back 
 
 Each paper lasts **1 hour 45 minutes (105 minutes)** and has two 50-mark sections. Aim to finish Section A in about 50 minutes, Section B in about 50 minutes, and keep about 5 minutes to check both sections. Do not let one question take too long: if you are stuck, write the best answer you can and move on.
 
-A useful timing plan for each 50-mark section:
+A useful timing plan for each 50-mark section, based on the common recent-paper pattern:
 
 | Part of the section | Questions | Marks | Suggested time |
 | --- | --- | --- | --- |
