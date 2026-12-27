@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Biology notes: Edexcel Separate and Combined Science",
+      "description": "Added 9 original Edexcel GCSE Biology notes for Separate Biology (1BI0) and Combined Science (1SC0), covering Topics 1 Key concepts in biology to 9 Ecosystems and material cycles. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 Edexcel Biology core practicals have their own section with method, variables, safety and expected result, with 11 original diagrams. Added the Edexcel GCSE Biology course at /courses/edexcel-biology/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Biology notes: AQA Separate and Combined Trilogy",
       "description": "Added 7 original AQA GCSE Biology notes for Separate Biology (8461) and Combined Science: Trilogy Biology (8464), covering 4.1 Cell biology to 4.7 Ecology. Each note has short sections, key terms, KaTeX, a worked example, exam tips, common mistakes and tier notes. All 10 AQA Biology required practicals have their own section with method, variables, safety and expected result, with 14 original diagrams. Added the AQA GCSE Biology course at /courses/biology/ with its Study Notes section."
     },

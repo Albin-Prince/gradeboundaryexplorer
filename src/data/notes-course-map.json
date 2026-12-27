@@ -15,6 +15,13 @@
       "repoPath": "gcse/aqa/chemistry"
     },
     {
+      "courseSlug": "edexcel-biology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Biology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/biology"
+    },
+    {
       "courseSlug": "edexcel-chemistry",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Chemistry",

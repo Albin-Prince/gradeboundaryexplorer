@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Biology",
+  "spec": "1BI0 / 1SC0",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1",
+      "title": "Key Concepts in Biology",
+      "slug": "1-key-concepts-in-biology",
+      "order": 1,
+      "file": "gcse/edexcel/biology/1-key-concepts-in-biology.md",
+      "path": "gcse/edexcel/biology/1-key-concepts-in-biology.md",
+      "tier": "Combined and Separate",
+      "description": "Cells, specialised cells, microscopy and magnification, enzymes, food tests, calorimetry, diffusion, osmosis and active transport, with core practicals 1.6, 1.10, 1.13B and 1.16."
+    },
+    {
+      "specCode": "2",
+      "title": "Cells and Control",
+      "slug": "2-cells-and-control",
+      "order": 2,
+      "file": "gcse/edexcel/biology/2-cells-and-control.md",
+      "path": "gcse/edexcel/biology/2-cells-and-control.md",
+      "tier": "Combined and Separate",
+      "description": "The cell cycle and mitosis, cancer, growth and percentiles, stem cells, neurones, synapses and reflex arcs, plus the brain and the eye (Separate Biology only)."
+    },
+    {
+      "specCode": "3",
+      "title": "Genetics",
+      "slug": "3-genetics",
+      "order": 3,
+      "file": "gcse/edexcel/biology/3-genetics.md",
+      "path": "gcse/edexcel/biology/3-genetics.md",
+      "tier": "Combined and Separate",
+      "description": "Sexual and asexual reproduction, meiosis, DNA and the genome, protein synthesis and variants, monohybrid inheritance, sex determination, ABO and sex-linked inheritance, variation, mutation and the Human Genome Project."
+    },
+    {
+      "specCode": "4",
+      "title": "Natural Selection and Genetic Modification",
+      "slug": "4-natural-selection-and-genetic-modification",
+      "order": 4,
+      "file": "gcse/edexcel/biology/4-natural-selection-and-genetic-modification.md",
+      "path": "gcse/edexcel/biology/4-natural-selection-and-genetic-modification.md",
+      "tier": "Combined and Separate",
+      "description": "Darwin and Wallace, evolution by natural selection, antibiotic resistance, evidence from fossils and stone tools, classification, selective breeding, tissue culture, genetic engineering and agricultural solutions."
+    },
+    {
+      "specCode": "5",
+      "title": "Health, Disease and the Development of Medicines",
+      "slug": "5-health-disease-and-the-development-of-medicines",
+      "order": 5,
+      "file": "gcse/edexcel/biology/5-health-disease-and-the-development-of-medicines.md",
+      "path": "gcse/edexcel/biology/5-health-disease-and-the-development-of-medicines.md",
+      "tier": "Combined and Separate",
+      "description": "Health and disease, pathogens, transmission, plant and human defences, the immune system and immunisation, antibiotics, core practical 5.18B, monoclonal antibodies, non-communicable disease and cardiovascular treatments."
+    },
+    {
+      "specCode": "6",
+      "title": "Plant Structures and Their Functions",
+      "slug": "6-plant-structures-and-their-functions",
+      "order": 6,
+      "file": "gcse/edexcel/biology/6-plant-structures-and-their-functions.md",
+      "path": "gcse/edexcel/biology/6-plant-structures-and-their-functions.md",
+      "tier": "Combined and Separate",
+      "description": "Photosynthesis, limiting factors and the inverse square law, core practical 6.5, leaf structure, root hair cells, xylem, phloem, transpiration, translocation, plant adaptations and plant hormones."
+    },
+    {
+      "specCode": "7",
+      "title": "Animal Coordination, Control and Homeostasis",
+      "slug": "7-animal-coordination-control-and-homeostasis",
+      "order": 7,
+      "file": "gcse/edexcel/biology/7-animal-coordination-control-and-homeostasis.md",
+      "path": "gcse/edexcel/biology/7-animal-coordination-control-and-homeostasis.md",
+      "tier": "Combined and Separate",
+      "description": "Endocrine glands, adrenalin, thyroxine, the menstrual cycle, contraception and ART, thermoregulation, blood glucose control and diabetes, BMI, and the urinary system, ADH and kidney failure (Separate Biology only)."
+    },
+    {
+      "specCode": "8",
+      "title": "Exchange and Transport in Animals",
+      "slug": "8-exchange-and-transport-in-animals",
+      "order": 8,
+      "file": "gcse/edexcel/biology/8-exchange-and-transport-in-animals.md",
+      "path": "gcse/edexcel/biology/8-exchange-and-transport-in-animals.md",
+      "tier": "Combined and Separate",
+      "description": "Surface area to volume ratio, alveoli, diffusion factors and Fick's law, blood, blood vessels, the heart, aerobic and anaerobic respiration, core practical 8.11 and cardiac output calculations."
+    },
+    {
+      "specCode": "9",
+      "title": "Ecosystems and Material Cycles",
+      "slug": "9-ecosystems-and-material-cycles",
+      "order": 9,
+      "file": "gcse/edexcel/biology/9-ecosystems-and-material-cycles.md",
+      "path": "gcse/edexcel/biology/9-ecosystems-and-material-cycles.md",
+      "tier": "Combined and Separate",
+      "description": "Levels of organisation, abiotic and biotic factors, interdependence, core practical 9.5 fieldwork, population estimates, energy transfer, biodiversity and human impacts, food security, carbon, water and nitrogen cycles, indicator species and decomposition."
+    }
+  ]
+}
