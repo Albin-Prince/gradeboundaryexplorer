@@ -134,6 +134,13 @@
       "repoPath": "gcse/aqa/chemistry"
     },
     {
+      "courseSlug": "edexcel-art-and-design",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Art and Design",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/art-and-design"
+    },
+    {
       "courseSlug": "edexcel-biology",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Biology",
