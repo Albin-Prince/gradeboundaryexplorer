@@ -78,6 +78,13 @@
       "repoPath": "gcse/edexcel/biology"
     },
     {
+      "courseSlug": "edexcel-business",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Business",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/business"
+    },
+    {
       "courseSlug": "edexcel-chemistry",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Chemistry",

@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Business notes: Edexcel (1BS0)",
+      "description": "Added 14 original Edexcel GCSE Business 1BS0 notes in specification order: Paper 1 and Paper 2 overviews, all ten Theme 1 and Theme 2 topics, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, case-study guidance, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the Edexcel GCSE Business course at /courses/edexcel-business/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Business notes: AQA (8132)",
       "description": "Added 10 original AQA GCSE Business 8132 notes in specification order: Paper 1 and Paper 2 overviews, business in the real world, influences on business, operations, human resources, marketing, finance, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the AQA GCSE Business course at /courses/aqa-business/ with its Study Notes section."
     },
