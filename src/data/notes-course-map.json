@@ -295,6 +295,13 @@
       "repoPath": "gcse/ocr/religious-studies"
     },
     {
+      "courseSlug": "ocr-religious-studies-short-course",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Religious Studies (Short Course)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/religious-studies-short-course"
+    },
+    {
       "courseSlug": "physics",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Physics",
