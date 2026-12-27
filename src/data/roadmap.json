@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE History notes: Edexcel (1HI0)",
+      "description": "Added 10 original Edexcel GCSE History 1HI0 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, thematic study and historic environment, period study, British depth study, modern depth study, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original paper-map and source-method diagrams. Added the Edexcel GCSE History course at /courses/edexcel-history/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE History notes: AQA (8145)",
       "description": "Added 9 original AQA GCSE History 8145 notes in specification order: Paper 1 and Paper 2 overviews, period study, wider world depth study, thematic study, British depth study and historic environment, sources and interpretations, significance change and continuity, and exam planning and timing. Set-option notes name the current options and work for any option, with practice sources, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original source-evaluation and essay-planning grids. Added the AQA GCSE History course at /courses/aqa-history/ with its Study Notes section."
     },
