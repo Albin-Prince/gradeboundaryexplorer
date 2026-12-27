@@ -25,7 +25,7 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 4 | Food Preparation and Nutrition | 52,530 | AQA 8585; OCR J309 | Live: AQA (10) and OCR (10) notes |
 | 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Live: AQA (11), Edexcel (10) and OCR (9) notes |
 | 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Live: AQA (10), Edexcel (10) and OCR (10) notes |
-| 7 | Sociology | 29,113 | AQA 8192 | Queued |
+| 7 | Sociology | 29,113 | AQA 8192 | Live: AQA (29 notes). Edexcel and OCR skipped: Edexcel does not currently offer GCSE Sociology (1SC0 is GCSE Combined Science); OCR does not offer GCSE Sociology (J695 is not a current OCR GCSE Sociology code; legacy J696 was withdrawn, final assessment summer 2018). |
 | 8 | Media Studies | 27,036 | AQA 8572; OCR J200 | Queued |
 | 9 | Statistics | 26,071 | AQA 8382F / 8382H; Edexcel 1ST0 (Foundation and Higher) | Queued |
 | 10 | Other modern and community languages | 22,583 | AQA Bengali 8638F/H, Chinese 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H, Urdu 8648F/H; Edexcel Arabic 1AA0, Chinese 1CN0, Greek 1GK0, Gujarati 1GU0, Italian 1IN0, Japanese 1JA0, Persian 1PN0, Portuguese 1PG0, Russian 1RU0, Turkish 1TU0, Urdu 1UR0 | Queued |
@@ -40,6 +40,8 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 19 | Classical Greek | 720 | OCR J292 | Queued |
 | 20 | Astronomy | 526 | Edexcel 1AS0 | Queued |
 | 21 | Biblical Hebrew | 105 | Edexcel 1BH0 | Queued |
+
+Sociology is live for AQA 8192 only. Edexcel does not currently offer GCSE Sociology: Pearson's current GCSE subject list has no Sociology, and **1SC0** is Edexcel GCSE Combined Science (Foundation and Higher). OCR does not offer GCSE Sociology either: **J695** is not a current OCR GCSE Sociology code, and OCR withdrew legacy GCSE Sociology **J696**, with final assessment in summer 2018. There are no Edexcel or OCR GCSE Sociology notes.
 
 Film Studies, Electronics and Geology have GCSE entries but are not listed on
 the site, so they are not in this list. Legacy language codes (AQA 8658, 8698,

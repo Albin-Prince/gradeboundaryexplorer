@@ -344,6 +344,7 @@ for (const [course, sampleNeedle] of [
   ["aqa-music", "Study Pieces"],
   ["edexcel-music", "Instrumental Music 1700–1820"],
   ["ocr-music", "Rhythms of the World"],
+  ["aqa-sociology", "The Sociological Approach"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -376,14 +377,14 @@ if (!roadmap.includes("Public roadmap page added")) {
 }
 if (
   !roadmap.includes('data-roadmap-version="0.1"') ||
-  !roadmap.includes('data-roadmap-version="0.27"')
+  !roadmap.includes('data-roadmap-version="0.28"')
 ) {
   failures.push("roadmap page is missing its numbered top-level releases");
 }
-if (!roadmap.includes('id="v0.27.1"') || !roadmap.includes('href="#v0.27.1"')) {
+if (!roadmap.includes('id="v0.28.1"') || !roadmap.includes('href="#v0.28.1"')) {
   failures.push("roadmap page is missing sub-item anchor links");
 }
-if (!roadmap.includes('data-roadmap-part="0.27.1"') || !roadmap.includes("data-roadmap-timeline")) {
+if (!roadmap.includes('data-roadmap-part="0.28.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
 if (

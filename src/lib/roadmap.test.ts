@@ -122,21 +122,21 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 157 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(157);
-    expect(ROADMAP_RELEASES).toHaveLength(27);
+  it("keeps all 160 tracker entries exactly once with their original data", () => {
+    expect(rawEntries).toHaveLength(160);
+    expect(ROADMAP_RELEASES).toHaveLength(28);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
-      Array.from({ length: 27 }, (_, index) => `0.${index + 1}`),
+      Array.from({ length: 28 }, (_, index) => `0.${index + 1}`),
     );
     expect(ROADMAP_RELEASES.map((release) => release.id)).toEqual(
-      Array.from({ length: 27 }, (_, index) => `v0.${index + 1}`),
+      Array.from({ length: 28 }, (_, index) => `v0.${index + 1}`),
     );
 
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(157);
-    expect(ROADMAP_ENTRIES).toHaveLength(157);
+    expect(grouped).toHaveLength(160);
+    expect(ROADMAP_ENTRIES).toHaveLength(160);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -174,8 +174,8 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(97);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(97);
+    expect(totalParts).toBe(100);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(100);
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -187,14 +187,14 @@ describe("roadmap grouping", () => {
   });
 
   it("starts with only the newest release eligible to be open", () => {
-    expect(defaultOpenReleaseId()).toBe("v0.27");
+    expect(defaultOpenReleaseId()).toBe("v0.28");
     expect(defaultOpenReleaseId(ROADMAP_RELEASES.slice(0, 1))).toBe("v0.1");
     expect(defaultOpenReleaseId([])).toBeNull();
   });
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(157);
+    expect(counts.all).toBe(160);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -204,8 +204,8 @@ describe("roadmap grouping", () => {
 
 describe("roadmap road helpers", () => {
   it("marks only the newest release as the current point of the road", () => {
-    expect(roadmapStopState("v0.27")).toBe("current");
-    expect(roadmapStopState("v0.26")).toBe("done");
+    expect(roadmapStopState("v0.28")).toBe("current");
+    expect(roadmapStopState("v0.27")).toBe("done");
     expect(roadmapStopState("v0.1")).toBe("done");
     expect(roadmapStopState("v0.1", [])).toBe("done");
 
@@ -255,12 +255,13 @@ describe("roadmap road helpers", () => {
 
 describe("roadmap numbering helpers", () => {
   it("gives a new milestone the next top-level number", () => {
-    expect(nextTopLevelVersion()).toBe("0.28");
+    expect(nextTopLevelVersion()).toBe("0.29");
     expect(nextTopLevelVersion([])).toBe("0.1");
     expect(nextTopLevelVersion([{ version: "0.9" }, { version: "0.10" }])).toBe("0.11");
   });
 
   it("gives a new subject set under an open release the next sub-number", () => {
+    expect(nextSubNumber("0.28")).toBe(4);
     expect(nextSubNumber("0.27")).toBe(4);
     expect(nextSubNumber("0.25")).toBe(3);
     expect(nextSubNumber("0.1")).toBe(3);
@@ -304,6 +305,11 @@ describe("roadmap anchors", () => {
     expect(parseRoadmapHash("#v0.27.3")).toMatchObject({
       releaseId: "v0.27",
       partId: "v0.27.3",
+      subNumber: 3,
+    });
+    expect(parseRoadmapHash("#v0.28.3")).toMatchObject({
+      releaseId: "v0.28",
+      partId: "v0.28.3",
       subNumber: 3,
     });
     expect(parseRoadmapHash("v0.13")).toMatchObject({ releaseId: "v0.13" });

@@ -141,6 +141,13 @@
       "repoPath": "gcse/aqa/religious-studies-b"
     },
     {
+      "courseSlug": "aqa-sociology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Sociology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/sociology"
+    },
+    {
       "courseSlug": "aqa-spanish-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Spanish (Foundation)",

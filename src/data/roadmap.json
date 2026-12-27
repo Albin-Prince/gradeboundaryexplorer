@@ -162,9 +162,42 @@
       "title": "GCSE Music notes",
       "summary": "Music notes for AQA, Edexcel and OCR.",
       "date": "2026-12-27"
+    },
+    {
+      "version": "0.28",
+      "title": "GCSE Sociology notes",
+      "summary": "Sociology notes for AQA 8192, with Edexcel and OCR availability checked and documented.",
+      "date": "2026-12-27"
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Sociology notes: OCR (J695 not current; J696 withdrawn)",
+      "description": "Checked OCR's current GCSE qualifications: OCR does not offer GCSE Sociology. Legacy OCR GCSE Sociology J696 was withdrawn, with final assessment in summer 2018, and J695 is not a current OCR GCSE Sociology code; OCR's Sociology provision is at A Level. No OCR GCSE Sociology notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.28",
+      "subNumber": 3,
+      "partTitle": "OCR (J695)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Sociology notes: Edexcel (1SC0 is Combined Science)",
+      "description": "Checked Pearson's current GCSE specifications: Edexcel does not currently offer GCSE Sociology. The code 1SC0 is Edexcel GCSE Combined Science (Foundation and Higher), not Sociology. No Edexcel GCSE Sociology notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.28",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1SC0)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Sociology notes: AQA (8192)",
+      "description": "Added 29 original AQA GCSE Sociology notes (8192): Course Overview and Assessment; The Sociological Approach; Social Structures, Social Processes and Social Issues; Functions of Families; Family Forms; Conjugal Role Relationships; Changing Relationships within Families; Criticisms of Families; Divorce; Roles and Functions of Education; The Relationship between Education and Capitalism; Educational Achievement; Processes within Schools; The Social Construction of Crime and Deviance; Social Control; Criminal and Deviant Behaviour; Data on Crime; Functionalist Theory of Stratification; Socio-economic Class; Life Chances; Poverty as a Social Issue; Power and Authority; Power Relationships; Research Design and Sampling; Research Methods: Questionnaires, Interviews and Observations; Data, Sources and Interpreting Statistics; Practical and Ethical Issues in Research; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and all nine sections. Added two original diagrams (assessment map and revision and exam planning grid) and the AQA GCSE Sociology course at /courses/aqa-sociology/ with its Study Notes section.",
+      "version": "0.28",
+      "subNumber": 1,
+      "partTitle": "AQA (8192)"
+    },
     {
       "date": "2026-12-27",
       "tag": "notes",
