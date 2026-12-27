@@ -43,6 +43,13 @@
       "repoPath": "gcse/ocr-b/chemistry"
     },
     {
+      "courseSlug": "ocr-biology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Biology A (Gateway)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/biology"
+    },
+    {
       "courseSlug": "ocr-chemistry",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Chemistry A (Gateway)",

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Biology",
+  "spec": "J247 / J250",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "B1",
+      "title": "Cell level systems",
+      "slug": "b1-cell-level-systems",
+      "order": 1,
+      "file": "gcse/ocr/biology/b1-cell-level-systems.md",
+      "path": "gcse/ocr/biology/b1-cell-level-systems.md",
+      "tier": "Combined and Separate",
+      "description": "Cells, microscopy, DNA and protein synthesis, enzymes, respiration, photosynthesis and biological molecules."
+    },
+    {
+      "specCode": "B2",
+      "title": "Scaling up",
+      "slug": "b2-scaling-up",
+      "order": 2,
+      "file": "gcse/ocr/biology/b2-scaling-up.md",
+      "path": "gcse/ocr/biology/b2-scaling-up.md",
+      "tier": "Combined and Separate",
+      "description": "Diffusion, osmosis, active transport, mitosis, stem cells, the heart, blood, plant transport, transpiration and potometers."
+    },
+    {
+      "specCode": "B3",
+      "title": "Organism level systems",
+      "slug": "b3-organism-level-systems",
+      "order": 3,
+      "file": "gcse/ocr/biology/b3-organism-level-systems.md",
+      "path": "gcse/ocr/biology/b3-organism-level-systems.md",
+      "tier": "Combined and Separate",
+      "description": "Nervous and endocrine systems, the eye and brain, plant hormones, blood glucose, temperature control, kidneys and ADH."
+    },
+    {
+      "specCode": "B4",
+      "title": "Community level systems",
+      "slug": "b4-community-level-systems",
+      "order": 4,
+      "file": "gcse/ocr/biology/b4-community-level-systems.md",
+      "path": "gcse/ocr/biology/b4-community-level-systems.md",
+      "tier": "Combined and Separate",
+      "description": "Ecosystems, carbon and water cycles, decomposers, decay, abiotic and biotic factors, food chains, trophic levels and biomass."
+    },
+    {
+      "specCode": "B5",
+      "title": "Genes, inheritance and selection",
+      "slug": "b5-genes-inheritance-and-selection",
+      "order": 5,
+      "file": "gcse/ocr/biology/b5-genes-inheritance-and-selection.md",
+      "path": "gcse/ocr/biology/b5-genes-inheritance-and-selection.md",
+      "tier": "Combined and Separate",
+      "description": "Genomes, DNA variants, meiosis, Punnett squares, sex determination, natural selection, evolution and classification."
+    },
+    {
+      "specCode": "B6",
+      "title": "Global challenges",
+      "slug": "b6-global-challenges",
+      "order": 6,
+      "file": "gcse/ocr/biology/b6-global-challenges.md",
+      "path": "gcse/ocr/biology/b6-global-challenges.md",
+      "tier": "Combined and Separate",
+      "description": "Field sampling, biodiversity, food security, selective breeding, genetic engineering, disease, immunity, vaccines and medicine."
+    },
+    {
+      "specCode": "B7",
+      "title": "Practical skills",
+      "slug": "b7-practical-skills",
+      "order": 7,
+      "file": "gcse/ocr/biology/b7-practical-skills.md",
+      "path": "gcse/ocr/biology/b7-practical-skills.md",
+      "tier": "Combined and Separate",
+      "description": "Working scientifically, data and graphs, safety and summaries of the eight J247 PAGs and five J250 biology PAGs."
+    }
+  ]
+}
