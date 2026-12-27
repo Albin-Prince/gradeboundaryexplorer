@@ -127,6 +127,13 @@
       "repoPath": "gcse/ocr/english-language"
     },
     {
+      "courseSlug": "ocr-english-literature",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE English Literature",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/english-literature"
+    },
+    {
       "courseSlug": "ocr-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Mathematics (Foundation)",

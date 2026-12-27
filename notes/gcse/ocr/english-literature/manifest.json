@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "English Literature",
+  "spec": "J352",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J352",
+      "title": "Paper 1 (Component 01) Overview: Exploring Modern and Literary Heritage Texts",
+      "slug": "J352-paper-1-overview",
+      "order": 1,
+      "file": "gcse/ocr/english-literature/J352-paper-1-overview.md",
+      "path": "gcse/ocr/english-literature/J352-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper map, timings, marks, question order and assessment objectives for Component 01: modern prose or drama and 19th-century prose."
+    },
+    {
+      "specCode": "J352",
+      "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare",
+      "slug": "J352-paper-2-overview",
+      "order": 2,
+      "file": "gcse/ocr/english-literature/J352-paper-2-overview.md",
+      "path": "gcse/ocr/english-literature/J352-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper map, timings, marks, question order and assessment objectives for Component 02: poetry across time and Shakespeare."
+    },
+    {
+      "specCode": "J352",
+      "title": "Shakespeare: How to Write About Your Play",
+      "slug": "J352-shakespeare",
+      "order": 3,
+      "file": "gcse/ocr/english-literature/J352-shakespeare.md",
+      "path": "gcse/ocr/english-literature/J352-shakespeare.md",
+      "tier": "GCSE",
+      "description": "Text-agnostic guide to Section B Shakespeare with an extract-based or discursive question, a Macbeth worked example, character, theme, context, structure and planning."
+    },
+    {
+      "specCode": "J352",
+      "title": "19th-Century Prose: How to Write About Your Text",
+      "slug": "J352-19th-century-novel",
+      "order": 4,
+      "file": "gcse/ocr/english-literature/J352-19th-century-novel.md",
+      "path": "gcse/ocr/english-literature/J352-19th-century-novel.md",
+      "tier": "GCSE",
+      "description": "Guide to Section B 19th-century prose with an extract-based or discursive question, an A Christmas Carol worked example, and all six OCR set text choices."
+    },
+    {
+      "specCode": "J352",
+      "title": "Modern Prose or Drama: How to Write About Your Text",
+      "slug": "J352-modern-text",
+      "order": 5,
+      "file": "gcse/ocr/english-literature/J352-modern-text.md",
+      "path": "gcse/ocr/english-literature/J352-modern-text.md",
+      "tier": "GCSE",
+      "description": "Guide to Section A modern prose or drama: comparing an extract with an unseen modern extract and writing about the rest of your text, with an An Inspector Calls worked example."
+    },
+    {
+      "specCode": "J352",
+      "title": "Poetry Anthology: How to Write About Your Cluster",
+      "slug": "J352-poetry-anthology",
+      "order": 6,
+      "file": "gcse/ocr/english-literature/J352-poetry-anthology.md",
+      "path": "gcse/ocr/english-literature/J352-poetry-anthology.md",
+      "tier": "GCSE",
+      "description": "Guide to Section A poetry: comparing a named cluster poem with an unseen poem and writing about one other poem, using the Conflict cluster as a worked example."
+    },
+    {
+      "specCode": "J352",
+      "title": "Unseen Poetry: How to Compare and Analyse",
+      "slug": "J352-unseen-poetry",
+      "order": 7,
+      "file": "gcse/ocr/english-literature/J352-unseen-poetry.md",
+      "path": "gcse/ocr/english-literature/J352-unseen-poetry.md",
+      "tier": "GCSE",
+      "description": "How OCR embeds unseen poetry and unseen extracts, how to read and annotate an unseen text, and how to compare it with a named poem or studied extract."
+    },
+    {
+      "specCode": "J352",
+      "title": "Using Quotations",
+      "slug": "J352-using-quotations",
+      "order": 8,
+      "file": "gcse/ocr/english-literature/J352-using-quotations.md",
+      "path": "gcse/ocr/english-literature/J352-using-quotations.md",
+      "tier": "GCSE",
+      "description": "How to choose, remember, embed and analyse short quotations for closed-book OCR English Literature answers across both components."
+    },
+    {
+      "specCode": "J352",
+      "title": "Planning Under Time",
+      "slug": "J352-planning-under-time",
+      "order": 9,
+      "file": "gcse/ocr/english-literature/J352-planning-under-time.md",
+      "path": "gcse/ocr/english-literature/J352-planning-under-time.md",
+      "tier": "GCSE",
+      "description": "Overall timings, checkpoints, planning grids and paragraph patterns for every OCR J352 question, including worked essay plans."
+    }
+  ]
+}

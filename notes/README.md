@@ -51,7 +51,7 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 
 ## What is here today
 
-GCSE notes cover Physics, Chemistry, Biology and Mathematics. Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier.
+GCSE notes cover Physics, Chemistry, Biology, Mathematics, English Language and English Literature. Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier. English covers AQA, Edexcel and OCR for both English Language and English Literature.
 
 ### Physics
 
@@ -97,6 +97,26 @@ Each Mathematics board and tier has one `manifest.json` with topics in specifica
 Every note has short sections, key terms defined, KaTeX maths, a worked example where it helps, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, variables, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
 
 To publish a note or a manifest change, push to `gbe-notes`, then run `npm run notes:sync && npm run build` and deploy the site. The build uses the local `notes/` snapshot to create a static page, sitemap entry and embedded note data for each topic. New notes do not have a worker fallback at their note URL until the site is rebuilt.
+
+### English Language
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/english-language/`) | GCSE English Language 8700 | 11 | Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Files are named `8700-<slug>.md`. |
+| **Edexcel** (`gcse/edexcel/english-language/`) | GCSE English Language 1EN0 | 11 | Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Files are named `1EN0-<slug>.md`. |
+| **OCR** (`gcse/ocr/english-language/`) | GCSE English Language J351 | 11 | Component 01 and Component 02 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Files are named `J351-<slug>.md`. |
+
+Every Language note has simple English, short sections, key terms, a mark scheme in plain words, exam tips, common mistakes and model sentence starters. Each course has two original diagrams in `images/<board>/english-language/` (a planning grid and a comparison grid).
+
+### English Literature
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/english-literature/`) | GCSE English Literature 8702 | 9 | Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Files are named `8702-<slug>.md`. |
+| **Edexcel** (`gcse/edexcel/english-literature/`) | GCSE English Literature 1ET0 | 9 | Paper 1 and Paper 2 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Files are named `1ET0-<slug>.md`. |
+| **OCR** (`gcse/ocr/english-literature/`) | GCSE English Literature J352 | 9 | Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Files are named `J352-<slug>.md`. |
+
+Set-text notes are text-agnostic where the board offers choices: each has a worked example from a common set text and names the other choices so students can apply the method to their own text. Every Literature note has simple English, short sections, key terms, a mark scheme in plain words, exam tips, common mistakes, short quotations and model paragraphs or sentence starters. Each course has two original diagrams in `images/<board>/english-literature/` (an essay planning grid and a poetry comparison grid).
 
 ## Caching and updates
 

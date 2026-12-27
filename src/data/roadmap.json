@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE English Literature notes: OCR (J352)",
+      "description": "Added 9 original OCR GCSE English Literature J352 notes in specification order: Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the OCR GCSE English Literature course at /courses/ocr-english-literature/ with its Study Notes section, and documented all six GCSE English courses in the notes README."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE English Language notes: OCR (J351)",
       "description": "Added 11 original OCR GCSE English Language J351 notes in specification order: Component 01 and Component 02 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the OCR GCSE English Language course at /courses/ocr-english-language/ with its Study Notes section."
     },
