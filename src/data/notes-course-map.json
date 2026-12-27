@@ -225,6 +225,13 @@
       "repoPath": "gcse/edexcel/religious-studies-b"
     },
     {
+      "courseSlug": "edexcel-spanish-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Spanish (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/spanish-foundation"
+    },
+    {
       "courseSlug": "ocr-b-biology",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Biology B (Twenty First Century)",
