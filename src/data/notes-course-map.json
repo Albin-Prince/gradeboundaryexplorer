@@ -260,6 +260,13 @@
       "repoPath": "gcse/edexcel/physical-education"
     },
     {
+      "courseSlug": "edexcel-physical-education-short-course",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Physical Education (Short Course)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/physical-education-short-course"
+    },
+    {
       "courseSlug": "edexcel-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Physics",

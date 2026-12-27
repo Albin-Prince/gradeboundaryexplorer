@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Physical Education (Short Course)",
+  "spec": "3PE0",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "3PE0",
+      "title": "Course Overview and Assessment",
+      "slug": "3PE0-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-course-overview.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How the theory paper and practical performance fit together for the Short Course."
+    },
+    {
+      "specCode": "3PE0/01",
+      "title": "Component 1: Theory",
+      "slug": "3PE0-component-1-theory",
+      "order": 2,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-component-1-theory.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-component-1-theory.md",
+      "tier": "GCSE",
+      "description": "Component 1: Theory: Content map for anatomy and physiology, movement analysis, health and well-being, and use of data."
+    },
+    {
+      "specCode": "Topic 1",
+      "title": "Applied Anatomy and Physiology",
+      "slug": "3PE0-applied-anatomy-and-physiology",
+      "order": 3,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-applied-anatomy-and-physiology.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-applied-anatomy-and-physiology.md",
+      "tier": "GCSE",
+      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems and energy use in sport."
+    },
+    {
+      "specCode": "Topics 2 and 3",
+      "title": "Movement Analysis and Health",
+      "slug": "3PE0-movement-analysis-and-health",
+      "order": 4,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-movement-analysis-and-health.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-movement-analysis-and-health.md",
+      "tier": "GCSE",
+      "description": "Movement Analysis and Health: Lever systems, planes and axes, health, fitness and well-being for performance."
+    },
+    {
+      "specCode": "3PE0/02",
+      "title": "Component 2: Practical Performance",
+      "slug": "3PE0-practical-performance",
+      "order": 5,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-practical-performance.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-practical-performance.md",
+      "tier": "GCSE",
+      "description": "Component 2: Practical Performance: Two activities, one team and one individual, each worth 35 marks."
+    },
+    {
+      "specCode": "All components",
+      "title": "Exam Planning and Timing",
+      "slug": "3PE0-exam-planning-and-timing",
+      "order": 6,
+      "file": "gcse/edexcel/physical-education-short-course/3PE0-exam-planning-and-timing.md",
+      "path": "gcse/edexcel/physical-education-short-course/3PE0-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks."
+    }
+  ]
+}
