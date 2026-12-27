@@ -148,6 +148,13 @@
       "repoPath": "gcse/ocr/english-literature"
     },
     {
+      "courseSlug": "ocr-history-a",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE History A (Explaining the Modern World)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/history-a"
+    },
+    {
       "courseSlug": "ocr-history-b",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE History B (Schools History Project)",
