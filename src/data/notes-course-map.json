@@ -148,6 +148,13 @@
       "repoPath": "gcse/ocr/english-literature"
     },
     {
+      "courseSlug": "ocr-history-b",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE History B (Schools History Project)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/history-b"
+    },
+    {
       "courseSlug": "ocr-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Mathematics (Foundation)",
