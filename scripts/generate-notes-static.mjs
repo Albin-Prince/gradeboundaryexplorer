@@ -25,7 +25,7 @@ await build({
   outfile: LIB_FILE,
   logLevel: "error",
 });
-const { renderNoteMarkdown, extractNoteDescription } = await import(
+const { renderNoteMarkdown, extractNoteDescription, parseNotesManifest } = await import(
   `${pathToFileURL(LIB_FILE).href}?t=${Date.now()}`
 );
 
@@ -53,16 +53,14 @@ function clipDescription(value, max = 160) {
   return `${clipped.replace(/[\s,.;:—-]+$/, "")}…`;
 }
 
-function qualificationLabel(course) {
-  return [course.manifest.board, course.manifest.qualification, course.manifest.subject]
-    .filter(Boolean)
-    .join(" ");
+function qualificationLabel(manifest) {
+  return [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ");
 }
 
-function buildListPage(course) {
+function buildListPage(course, manifest) {
   const base = topicBase(course);
-  const label = qualificationLabel(course) || course.courseTitle;
-  const spec = course.manifest.spec ? ` (${course.manifest.spec})` : "";
+  const label = qualificationLabel(manifest) || course.courseTitle;
+  const spec = manifest.spec ? ` (${manifest.spec})` : "";
   const count = course.topics.length;
   const title = `${label} revision notes${spec} | Grade Explorer`;
   const description = `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples. No paywall and no ads.`;
@@ -96,14 +94,24 @@ function buildListPage(course) {
       { name: course.courseTitle, path: `/courses/${course.courseSlug}` },
       { name: course.sectionTitle, path: base },
     ],
+    // Embedded in the static HTML so the hydrated list page needs no worker call.
+    hydration: {
+      kind: "list",
+      courseSlug: course.courseSlug,
+      sectionSlug: course.sectionSlug,
+      courseTitle: course.courseTitle,
+      sectionTitle: course.sectionTitle,
+      repoPath: course.repoPath,
+      manifest,
+    },
     main,
   };
 }
 
-function buildTopicPage(course, topic, index) {
+function buildTopicPage(course, topic, index, manifest) {
   const base = topicBase(course);
-  const label = qualificationLabel(course) || course.courseTitle;
-  const spec = course.manifest.spec ? ` (${course.manifest.spec})` : "";
+  const label = qualificationLabel(manifest) || course.courseTitle;
+  const spec = manifest.spec ? ` (${manifest.spec})` : "";
   const raw = fs.readFileSync(topic.markdownPath, "utf8");
   const rendered = renderNoteMarkdown(raw, topic.file, {
     mathOutput: "mathml",
@@ -167,6 +175,18 @@ function buildTopicPage(course, topic, index) {
       { name: course.sectionTitle, path: base },
       { name: topic.title, path: `${base}/${topic.slug}` },
     ],
+    // Embedded in the static HTML so the hydrated note page needs no worker call.
+    hydration: {
+      kind: "note",
+      courseSlug: course.courseSlug,
+      sectionSlug: course.sectionSlug,
+      courseTitle: course.courseTitle,
+      sectionTitle: course.sectionTitle,
+      repoPath: course.repoPath,
+      topicSlug: topic.slug,
+      manifest,
+      markdown: raw,
+    },
     main,
   };
 }
@@ -175,9 +195,10 @@ const pages = {};
 const courseReport = [];
 for (const course of loadNoteCourses()) {
   const base = topicBase(course);
-  pages[base] = buildListPage(course);
+  const manifest = parseNotesManifest(course.manifest);
+  pages[base] = buildListPage(course, manifest);
   course.topics.forEach((topic, index) => {
-    pages[`${base}/${topic.slug}`] = buildTopicPage(course, topic, index);
+    pages[`${base}/${topic.slug}`] = buildTopicPage(course, topic, index, manifest);
   });
   courseReport.push({ base, topics: course.topics.length });
 }

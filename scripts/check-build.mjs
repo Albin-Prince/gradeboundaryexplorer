@@ -202,6 +202,49 @@ if (
 if (!firstNote.includes('data-static-page="1"')) {
   failures.push("Static note page is missing the static-page marker");
 }
+{
+  const match = firstNote.match(
+    /<script id="gbe-static-hydration" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  if (!match) {
+    failures.push("Static note page has no embedded note hydration data");
+  } else {
+    try {
+      const hydration = JSON.parse(match[1]);
+      if (
+        hydration.kind !== "note" ||
+        hydration.topicSlug !== "4.5.1-forces-and-their-interactions" ||
+        typeof hydration.markdown !== "string" ||
+        hydration.markdown.length === 0 ||
+        !Array.isArray(hydration.manifest?.topics) ||
+        hydration.manifest.topics.length === 0
+      ) {
+        failures.push("Static note hydration data is incomplete");
+      }
+    } catch {
+      failures.push("Static note hydration data is not valid JSON");
+    }
+  }
+  const listMatch = notesList.match(
+    /<script id="gbe-static-hydration" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  if (!listMatch) {
+    failures.push("Static notes list page has no embedded manifest data");
+  } else {
+    try {
+      const hydration = JSON.parse(listMatch[1]);
+      if (
+        hydration.kind !== "list" ||
+        !Array.isArray(hydration.manifest?.topics) ||
+        hydration.manifest.topics.length === 0
+      ) {
+        failures.push("Static notes list hydration data is incomplete");
+      }
+    } catch {
+      failures.push("Static notes list hydration data is not valid JSON");
+    }
+  }
+}
 if (
   matchesInclude("/courses/physics/study-notes") ||
   matchesInclude("/courses/physics/study-notes/")

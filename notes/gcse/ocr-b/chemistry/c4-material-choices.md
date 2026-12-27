@@ -197,7 +197,7 @@ Rusting can be prevented by stopping oxygen or water from reaching the iron. Met
 
 Sacrificial protection works because zinc and magnesium are higher than iron in the reactivity series. They lose electrons more easily than iron and protect it until they are used up.
 
-## Required practical: measuring density to compare materials
+## Practical investigation: measuring density to compare materials
 
 ### Method
 
@@ -260,4 +260,4 @@ The densities should be close to the accepted values: aluminium is about $2.7\ \
 - **J258 Separate Chemistry:** C4.1–C4.5, including C4.2 types of polymers, the separate-only alloy detail, corrosion and sacrificial protection, and the separate-only outcomes in C4.1 and C4.5.
 - **J260 Combined Science:** C4.1 choosing materials, C4.3 bonding and structure, C4.4 nanoparticles and C4.5 end-of-life products are included (renumbered in J260). C4.2 types of polymers is Separate Chemistry only and is not required for J260.
 - **Higher tier:** OCR marks some outcomes as Higher tier only, including calculations involving surface area to volume ratio and explaining properties using bonding and structure.
-- **Required practicals:** Chapter C4 does not have its own PAG. PAG 3 separation techniques and PAG 4 distillation support the analysis of materials in Chapter C5 and Chapter C1.
+- **Required practicals:** Chapter C4 has no PAG. The density practical is a classroom investigation that supports C4.1 and the separate-only outcomes on choosing materials. PAG 3 separation techniques and PAG 4 distillation support the analysis of materials in Chapter C5 and Chapter C1.

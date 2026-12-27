@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronRight, RefreshCw } from "lucide-react";
 import type { NoteTopic } from "@/lib/notes";
 import { notesErrorMessage, notesManifestQueryOptions } from "@/lib/notes-client";
+import { readStaticNoteHydration } from "@/lib/static-page";
 
 type NotesTopicsProps = {
   courseSlug: string;
@@ -119,9 +120,19 @@ export function NotesTopics({
   repoPath,
 }: NotesTopicsProps) {
   const options = notesManifestQueryOptions(repoPath);
+  const hydration = readStaticNoteHydration();
+  const initialManifest =
+    hydration &&
+    hydration.kind === "list" &&
+    hydration.courseSlug === courseSlug &&
+    hydration.sectionSlug === sectionSlug &&
+    hydration.repoPath === repoPath
+      ? hydration.manifest
+      : undefined;
   const query = useQuery({
     ...options,
-    enabled: Boolean(repoPath) && typeof window !== "undefined",
+    ...(initialManifest ? { initialData: initialManifest, initialDataUpdatedAt: Date.now() } : {}),
+    enabled: Boolean(repoPath) && typeof window !== "undefined" && !initialManifest,
   });
 
   if (!repoPath) {

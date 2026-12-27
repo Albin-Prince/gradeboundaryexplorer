@@ -74,9 +74,11 @@ OCR Twenty First Century Physics B (J259) and Combined Science B (J260) are not 
 
 Every note has short sections, key terms defined, KaTeX maths, a worked example, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
 
+To publish a note or a manifest change, push to `gbe-notes`, then run `npm run notes:sync && npm run build` and deploy the site. The build uses the local `notes/` snapshot to create a static page, sitemap entry and embedded note data for each topic. New notes do not have a worker fallback at their note URL until the site is rebuilt.
+
 ## Caching and updates
 
-The site fetches files through jsDelivr at `@latest` and falls back to raw GitHub at `@main`. `@main` on jsDelivr can serve an old copy of a changed file for up to 12 hours even after a purge, so the site uses `@latest`, which follows HEAD and supports purging. The site caches manifests and notes for about 10 minutes in its Cloudflare worker, at the edge and in the browser. Every push to `main` runs `.github/workflows/purge-jsdelivr.yml`, which calls the jsDelivr purge API for each changed Markdown, manifest or image file on both `@latest` and `@main`. Changes then appear as soon as the site cache expires.
+Static note list and note pages are built from the local `notes/` snapshot. They embed their manifest and Markdown, and each note page renders its maths as MathML, so the page makes no worker request. Text changes on a static page appear after the next site build and deploy. Images on static pages load from jsDelivr and update after the purge below. Dynamic routes (course pages, sign-in, admin and the notes API used by client-side navigation) fetch files through jsDelivr at `@latest` and fall back to raw GitHub at `@main`. `@main` on jsDelivr can serve an old copy of a changed file for up to 12 hours even after a purge, so the site uses `@latest`, which follows HEAD and supports purging. The worker caches manifests and notes for about 10 minutes in memory, at the edge and in the browser. Every push to `main` runs `.github/workflows/purge-jsdelivr.yml`, which calls the jsDelivr purge API for each changed Markdown, manifest or image file on both `@latest` and `@main`.
 
 You can also purge a single file by hand:
 

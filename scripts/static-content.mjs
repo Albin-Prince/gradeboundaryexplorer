@@ -1895,6 +1895,7 @@ function pageFor(pathname) {
       description: notePage.description,
       canonical: pageUrl(path),
       jsonLd,
+      hydration: notePage.hydration,
       body: pageHtml({
         breadcrumbs: notePage.breadcrumbs,
         eyebrow: notePage.eyebrow,
@@ -2116,7 +2117,20 @@ export function buildStaticHtml(shell, pathname) {
   // Mark the document so the client shell knows it is already static and does
   // not call worker functions for the footer page list or visit tracking.
   html = html.replace(/<html\b([^>]*)>/, '<html$1 data-static-page="1">');
-  return { html: normaliseInternalLinks(html), page };
+  html = normaliseInternalLinks(html);
+  if (page.hydration) {
+    // Note list and note pages carry their manifest and Markdown so the
+    // hydrated client needs no worker request for the page content.
+    const payload = JSON.stringify(page.hydration)
+      .replace(/</g, "\\u003c")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+    html = html.replace(
+      "</body>",
+      '<script id="gbe-static-hydration" type="application/json">' + payload + "</script>\n</body>",
+    );
+  }
+  return { html, page };
 }
 
 export { REVIEWED };

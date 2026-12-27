@@ -7,6 +7,7 @@ import { PapersView } from "@/components/courses/PapersView";
 import { NotesTopics } from "@/components/courses/NotesTopics";
 import { isScienceCourse, sciencePaperSubgroups } from "@/lib/science-tiers";
 import { pageHead } from "@/lib/seo";
+import { readStaticNoteHydration } from "@/lib/static-page";
 
 type PaperButton = {
   id: string;
@@ -69,13 +70,26 @@ export const Route = createFileRoute("/courses/$slug/$section/")({
 function SectionPage() {
   const { slug, section } = Route.useParams();
   const fn = useServerFn(getSectionPublic);
+  const hydration = readStaticNoteHydration();
+  const staticData: SectionData | null =
+    hydration &&
+    hydration.kind === "list" &&
+    hydration.courseSlug === slug &&
+    hydration.sectionSlug === section
+      ? {
+          course: { slug: hydration.courseSlug, title: hydration.courseTitle },
+          section: { title: hydration.sectionTitle, kind: "notes" },
+          notesRepoPath: hydration.repoPath,
+        }
+      : null;
   const q = useQuery({
     queryKey: ["section", slug, section],
     queryFn: () => fn({ data: { courseSlug: slug, sectionSlug: section } }),
+    enabled: !staticData,
     retry: false,
   });
 
-  const data = q.data as unknown as SectionData | undefined;
+  const data = staticData ?? (q.data as unknown as SectionData | undefined);
   const sectionTitle = data?.section.title;
   const courseTitle = data?.course.title;
   const kindLabel = data?.section.kind === "papers" ? "Past papers" : "Revision notes";
@@ -101,7 +115,9 @@ function SectionPage() {
     };
   }, [sectionTitle, courseTitle, kindLabel]);
 
-  if (q.isLoading) return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
+  if (!data && q.isLoading) {
+    return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
+  }
   if (loadFailed) {
     return (
       <div className="p-6">

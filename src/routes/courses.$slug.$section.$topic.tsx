@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { getSectionPublic } from "@/lib/courses.functions";
 import { NoteReader } from "@/components/courses/NoteReader";
 import { pageHead } from "@/lib/seo";
+import { readStaticNoteHydration } from "@/lib/static-page";
 
 type SectionData = {
   course: { slug: string; title: string };
@@ -46,13 +47,27 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
 function TopicPage() {
   const { slug, section, topic } = Route.useParams();
   const fn = useServerFn(getSectionPublic);
+  const hydration = readStaticNoteHydration();
+  const staticData: SectionData | null =
+    hydration &&
+    hydration.kind === "note" &&
+    hydration.courseSlug === slug &&
+    hydration.sectionSlug === section &&
+    hydration.topicSlug === topic
+      ? {
+          course: { slug: hydration.courseSlug, title: hydration.courseTitle },
+          section: { title: hydration.sectionTitle, kind: "notes" },
+          notesRepoPath: hydration.repoPath,
+        }
+      : null;
   const q = useQuery({
     queryKey: ["section", slug, section],
     queryFn: () => fn({ data: { courseSlug: slug, sectionSlug: section } }),
+    enabled: !staticData,
     retry: false,
   });
 
-  const data = q.data as unknown as SectionData | undefined;
+  const data = staticData ?? (q.data as unknown as SectionData | undefined);
   const loadFailed = q.isError && !isNotFoundError(q.error) && !data;
   const kindLabel = data?.section.kind === "papers" ? "Past papers" : "Revision notes";
 
@@ -65,7 +80,9 @@ function TopicPage() {
     };
   }, [data, kindLabel]);
 
-  if (q.isLoading) return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
+  if (!data && q.isLoading) {
+    return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
+  }
   if (loadFailed) {
     return (
       <div className="p-6">

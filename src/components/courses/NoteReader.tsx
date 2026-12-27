@@ -17,6 +17,7 @@ import {
   notesManifestQueryOptions,
   sanitizeNoteHtml,
 } from "@/lib/notes-client";
+import { readStaticNoteHydration } from "@/lib/static-page";
 
 type NoteReaderProps = {
   courseSlug: string;
@@ -277,9 +278,18 @@ export function NoteReader({
   topicSlug,
 }: NoteReaderProps) {
   const hasRepo = Boolean(repoPath);
+  const hydration = readStaticNoteHydration();
+  const staticNote =
+    hydration &&
+    hydration.kind === "note" &&
+    hydration.repoPath === repoPath &&
+    hydration.topicSlug === topicSlug
+      ? hydration
+      : null;
   const manifestQuery = useQuery({
     ...notesManifestQueryOptions(repoPath),
-    enabled: hasRepo && typeof window !== "undefined",
+    ...(staticNote ? { initialData: staticNote.manifest, initialDataUpdatedAt: Date.now() } : {}),
+    enabled: hasRepo && typeof window !== "undefined" && !staticNote,
   });
 
   const found = manifestQuery.data ? findTopicBySlug(manifestQuery.data, topicSlug) : null;
@@ -289,10 +299,12 @@ export function NoteReader({
   const prev = index > 0 ? topics[index - 1] : null;
   const next = index >= 0 && index < topics.length - 1 ? topics[index + 1] : null;
   const topicFile = topic?.file ?? "";
+  const staticMarkdown = staticNote?.markdown;
 
   const noteQuery = useQuery({
     ...noteQueryOptions(topicFile),
-    enabled: Boolean(found) && typeof window !== "undefined",
+    ...(staticMarkdown ? { initialData: staticMarkdown, initialDataUpdatedAt: Date.now() } : {}),
+    enabled: Boolean(found) && typeof window !== "undefined" && !staticMarkdown,
   });
   const markdown = noteQuery.data;
   const articleRef = useRef<HTMLDivElement>(null);
