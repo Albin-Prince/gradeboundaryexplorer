@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "English Language",
+  "spec": "J351",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J351",
+      "title": "Paper 1 (Component 01) Overview: Communicating Information and Ideas",
+      "slug": "J351-paper-1-overview",
+      "order": 1,
+      "file": "gcse/ocr/english-language/J351-paper-1-overview.md",
+      "path": "gcse/ocr/english-language/J351-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "What the 2-hour Component 01 paper tests: two unseen non-fiction texts, questions 1 to 4, marks, transactional writing and what the examiner wants."
+    },
+    {
+      "specCode": "J351",
+      "title": "Paper 2 (Component 02) Overview: Exploring Effects and Impact",
+      "slug": "J351-paper-2-overview",
+      "order": 2,
+      "file": "gcse/ocr/english-language/J351-paper-2-overview.md",
+      "path": "gcse/ocr/english-language/J351-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "What the 2-hour Component 02 paper tests: two unseen prose-fiction texts, questions 1 to 4, marks, creative writing and what the examiner wants."
+    },
+    {
+      "specCode": "J351",
+      "title": "Reading: Retrieval and Short Answers",
+      "slug": "J351-reading-retrieval",
+      "order": 3,
+      "file": "gcse/ocr/english-language/J351-reading-retrieval.md",
+      "path": "gcse/ocr/english-language/J351-reading-retrieval.md",
+      "tier": "GCSE",
+      "description": "How to answer the 4-mark Q1 retrieval question on both components, with examples, mark scheme in plain words and exam tips."
+    },
+    {
+      "specCode": "J351",
+      "title": "Reading: Language and Structure Analysis",
+      "slug": "J351-reading-language-and-structure",
+      "order": 4,
+      "file": "gcse/ocr/english-language/J351-reading-language-and-structure.md",
+      "path": "gcse/ocr/english-language/J351-reading-language-and-structure.md",
+      "tier": "GCSE",
+      "description": "How to analyse language and structure for the 6-mark and 12-mark AO2 questions on both papers, with models and common mistakes."
+    },
+    {
+      "specCode": "J351",
+      "title": "Reading: Evaluation",
+      "slug": "J351-reading-evaluation",
+      "order": 5,
+      "file": "gcse/ocr/english-language/J351-reading-evaluation.md",
+      "path": "gcse/ocr/english-language/J351-reading-evaluation.md",
+      "tier": "GCSE",
+      "description": "How to answer the 18-mark Q4 how-far-do-you-agree question on both components, covering evaluation, comparison, planning and model sentences."
+    },
+    {
+      "specCode": "J351",
+      "title": "Reading: Comparison and Synthesis",
+      "slug": "J351-reading-comparison",
+      "order": 6,
+      "file": "gcse/ocr/english-language/J351-reading-comparison.md",
+      "path": "gcse/ocr/english-language/J351-reading-comparison.md",
+      "tier": "GCSE",
+      "description": "How to synthesise similarities across both texts and compare writers' ideas and perspectives, with comparison connectives and worked examples."
+    },
+    {
+      "specCode": "J351",
+      "title": "Creative Writing",
+      "slug": "J351-creative-writing",
+      "order": 7,
+      "file": "gcse/ocr/english-language/J351-creative-writing.md",
+      "path": "gcse/ocr/english-language/J351-creative-writing.md",
+      "tier": "GCSE",
+      "description": "How to plan, structure and write the 40-mark creative writing task on Component 02, with techniques, a model paragraph and mark scheme advice."
+    },
+    {
+      "specCode": "J351",
+      "title": "Transactional Writing",
+      "slug": "J351-transactional-writing",
+      "order": 8,
+      "file": "gcse/ocr/english-language/J351-transactional-writing.md",
+      "path": "gcse/ocr/english-language/J351-transactional-writing.md",
+      "tier": "GCSE",
+      "description": "How to plan and write the 40-mark transactional writing task on Component 01, covering form, audience, purpose, rhetoric and a model paragraph."
+    },
+    {
+      "specCode": "J351",
+      "title": "Writing Accuracy: Spelling, Punctuation and Grammar",
+      "slug": "J351-writing-accuracy",
+      "order": 9,
+      "file": "gcse/ocr/english-language/J351-writing-accuracy.md",
+      "path": "gcse/ocr/english-language/J351-writing-accuracy.md",
+      "tier": "GCSE",
+      "description": "How to earn the 16 AO6 marks on each paper with varied sentences, secure punctuation, accurate spelling, precise vocabulary and proofreading."
+    },
+    {
+      "specCode": "J351",
+      "title": "Spoken Language Endorsement",
+      "slug": "J351-spoken-language",
+      "order": 10,
+      "file": "gcse/ocr/english-language/J351-spoken-language.md",
+      "path": "gcse/ocr/english-language/J351-spoken-language.md",
+      "tier": "GCSE",
+      "description": "How the OCR J351 Spoken Language endorsement works, covering AO7 to AO9, presentation planning, answering questions and Pass, Merit and Distinction criteria."
+    },
+    {
+      "specCode": "J351",
+      "title": "Exam Planning and Timing",
+      "slug": "J351-exam-planning-and-timing",
+      "order": 11,
+      "file": "gcse/ocr/english-language/J351-exam-planning-and-timing.md",
+      "path": "gcse/ocr/english-language/J351-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "A question-by-question timing plan for both 2-hour OCR J351 papers, with planning routines for Q4 and Section B and what to do if time runs short."
+    }
+  ]
+}
