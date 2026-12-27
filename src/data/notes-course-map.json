@@ -43,6 +43,13 @@
       "repoPath": "gcse/edexcel/chemistry"
     },
     {
+      "courseSlug": "edexcel-maths-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Mathematics (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/maths-foundation"
+    },
+    {
       "courseSlug": "edexcel-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Physics",

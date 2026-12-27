@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Mathematics",
+  "spec": "1MA1 Foundation",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1MA1",
+      "title": "Number",
+      "slug": "1MA1-number",
+      "order": 1,
+      "file": "gcse/edexcel/maths-foundation/1MA1-number.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-number.md",
+      "tier": "Foundation",
+      "description": "Ordering numbers, the four operations, place value, primes, factors, powers and roots, standard form, fractions and decimals, measures, rounding, estimation and error intervals."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Algebra Basics",
+      "slug": "1MA1-algebra-basics",
+      "order": 2,
+      "file": "gcse/edexcel/maths-foundation/1MA1-algebra-basics.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-algebra-basics.md",
+      "tier": "Foundation",
+      "description": "Algebraic notation and vocabulary, substitution, collecting like terms, expanding brackets, factorising quadratics, rearranging formulae, identities and input-output functions."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Equations and Inequalities",
+      "slug": "1MA1-equations-and-inequalities",
+      "order": 3,
+      "file": "gcse/edexcel/maths-foundation/1MA1-equations-and-inequalities.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-equations-and-inequalities.md",
+      "tier": "Foundation",
+      "description": "Solving linear equations, forming equations from problems, simultaneous equations, quadratic equations by factorising, graphical solutions and linear inequalities on a number line."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Sequences",
+      "slug": "1MA1-sequences",
+      "order": 4,
+      "file": "gcse/edexcel/maths-foundation/1MA1-sequences.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-sequences.md",
+      "tier": "Foundation",
+      "description": "Term-to-term and position-to-term rules, special sequences, linear nth terms, geometric progressions and recognising quadratic sequences from second differences."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Graphs",
+      "slug": "1MA1-graphs",
+      "order": 5,
+      "file": "gcse/edexcel/maths-foundation/1MA1-graphs.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-graphs.md",
+      "tier": "Foundation",
+      "description": "Coordinates, straight-line graphs, gradient and intercept, y = mx + c, parallel lines, quadratic graphs and roots, cubic and reciprocal graphs, and real-life graphs."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Ratio, Proportion and Rates",
+      "slug": "1MA1-ratio-proportion-and-rates",
+      "order": 6,
+      "file": "gcse/edexcel/maths-foundation/1MA1-ratio-proportion-and-rates.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-ratio-proportion-and-rates.md",
+      "tier": "Foundation",
+      "description": "Ratio notation, sharing in a ratio, fractions of amounts, scale factors and maps, direct and inverse proportion, compound measures, unit conversion and rate-of-change graphs."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Percentages and Interest",
+      "slug": "1MA1-percentages-and-interest",
+      "order": 7,
+      "file": "gcse/edexcel/maths-foundation/1MA1-percentages-and-interest.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-percentages-and-interest.md",
+      "tier": "Foundation",
+      "description": "Fractions, decimals and percentages, multipliers, percentage increase and decrease, percentage change, reverse percentages, simple interest, compound interest and depreciation."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Geometry Basics and Angles",
+      "slug": "1MA1-geometry-basics-and-angles",
+      "order": 8,
+      "file": "gcse/edexcel/maths-foundation/1MA1-geometry-basics-and-angles.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-geometry-basics-and-angles.md",
+      "tier": "Foundation",
+      "description": "Angle facts, parallel lines, triangles and quadrilaterals, symmetry, polygon angles, congruence, circle definitions, coordinates, scale drawings and bearings."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Perimeter, Area and Volume",
+      "slug": "1MA1-perimeter-area-and-volume",
+      "order": 9,
+      "file": "gcse/edexcel/maths-foundation/1MA1-perimeter-area-and-volume.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-perimeter-area-and-volume.md",
+      "tier": "Foundation",
+      "description": "Perimeter and area of 2D shapes, circles, arcs and sectors, 3D solids, plans and elevations, surface area and volume, units of measure, and similarity and scale factors."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Pythagoras and Trigonometry",
+      "slug": "1MA1-pythagoras-and-trigonometry",
+      "order": 10,
+      "file": "gcse/edexcel/maths-foundation/1MA1-pythagoras-and-trigonometry.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-pythagoras-and-trigonometry.md",
+      "tier": "Foundation",
+      "description": "Pythagoras' theorem, the trigonometric ratios SOHCAHTOA, finding sides and angles in right-angled triangles, real-life problems and exact trigonometric values."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Transformations and Constructions",
+      "slug": "1MA1-transformations-and-constructions",
+      "order": 11,
+      "file": "gcse/edexcel/maths-foundation/1MA1-transformations-and-constructions.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-transformations-and-constructions.md",
+      "tier": "Foundation",
+      "description": "Reflection, rotation, translation and enlargement including fractional scale factors, describing transformations, similar shapes, ruler-and-compass constructions, loci and column vectors."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Probability",
+      "slug": "1MA1-probability",
+      "order": 12,
+      "file": "gcse/edexcel/maths-foundation/1MA1-probability.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-probability.md",
+      "tier": "Foundation",
+      "description": "The probability scale, relative frequency, expected outcomes, exhaustive and mutually exclusive events, sample space diagrams, Venn diagrams and tree diagrams for independent and dependent events."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Statistics",
+      "slug": "1MA1-statistics",
+      "order": 13,
+      "file": "gcse/edexcel/maths-foundation/1MA1-statistics.md",
+      "path": "gcse/edexcel/maths-foundation/1MA1-statistics.md",
+      "tier": "Foundation",
+      "description": "Sampling and populations, frequency tables, bar charts, pie charts, pictograms, line charts, mean, median, mode, modal class, range, outliers, scatter graphs, correlation and lines of best fit."
+    }
+  ]
+}
