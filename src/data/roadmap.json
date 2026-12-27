@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE English Language notes: AQA (8700)",
+      "description": "Added 11 original AQA GCSE English Language 8700 notes in specification order: Paper 1 and Paper 2 overviews, reading retrieval, language and structure, evaluation, comparison, creative writing, transactional writing, writing accuracy, spoken language, and exam planning and timing. Every note has key terms, mark scheme in plain words, exam tips, common mistakes and model sentence starters, with two original planning and comparison grids. Added the AQA GCSE English Language course at /courses/aqa-english-language/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
       "tag": "feature",
       "title": "Flat routing rules for notes and courses",
       "description": "Replaced the per-course _routes.json include list (51 rules and growing with every new course) with a flat 17-rule configuration: dynamic APIs, one /courses/* wildcard for course and paper pages, and wildcard exclusions for /courses/*/study-notes/* plus the pre-rendered GCSE and A-Level course hubs. Static note lists and note pages stay pre-rendered on the CDN with no worker requests, and the rule count no longer grows when notes or courses are added."

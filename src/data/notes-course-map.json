@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-english-language",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE English Language",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/english-language"
+    },
+    {
       "courseSlug": "aqa-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Mathematics (Foundation)",
