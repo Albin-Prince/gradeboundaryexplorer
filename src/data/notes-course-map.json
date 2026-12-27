@@ -50,6 +50,13 @@
       "repoPath": "gcse/aqa/geography"
     },
     {
+      "courseSlug": "aqa-german-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE German (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/german-foundation"
+    },
+    {
       "courseSlug": "aqa-history",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE History",
