@@ -92,6 +92,13 @@
       "repoPath": "gcse/edexcel/geography-a"
     },
     {
+      "courseSlug": "edexcel-geography-b",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Geography B",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/geography-b"
+    },
+    {
       "courseSlug": "edexcel-history",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE History",

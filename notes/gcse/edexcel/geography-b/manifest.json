@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Geography",
+  "spec": "1GB0",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1GB0",
+      "title": "Paper 1 Overview: Global Geographical Issues",
+      "slug": "1GB0-paper-1-overview",
+      "order": 1,
+      "file": "gcse/edexcel/geography-b/1GB0-paper-1-overview.md",
+      "path": "gcse/edexcel/geography-b/1GB0-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 1 structure, timing, marks, three 30-mark sections, SPaG, command words and examiner expectations for Edexcel Geography B."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Paper 2 Overview: UK Geographical Issues",
+      "slug": "1GB0-paper-2-overview",
+      "order": 2,
+      "file": "gcse/edexcel/geography-b/1GB0-paper-2-overview.md",
+      "path": "gcse/edexcel/geography-b/1GB0-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 2 structure, 1 hour 45 minutes from 2026, UK physical and human sections, fieldwork choices, eight-mark questions and SPaG."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Paper 3 Overview: People and Environment Issues",
+      "slug": "1GB0-paper-3-overview",
+      "order": 3,
+      "file": "gcse/edexcel/geography-b/1GB0-paper-3-overview.md",
+      "path": "gcse/edexcel/geography-b/1GB0-paper-3-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 3 structure, resource booklet, biosphere, forests and energy sections, and the 12-mark decision-making question."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Hazardous Earth",
+      "slug": "1GB0-hazardous-earth",
+      "order": 4,
+      "file": "gcse/edexcel/geography-b/1GB0-hazardous-earth.md",
+      "path": "gcse/edexcel/geography-b/1GB0-hazardous-earth.md",
+      "tier": "GCSE",
+      "description": "Global atmospheric circulation, climate change, tropical cyclones and tectonic hazards with named developed and developing case studies."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Development Dynamics",
+      "slug": "1GB0-development-dynamics",
+      "order": 5,
+      "file": "gcse/edexcel/geography-b/1GB0-development-dynamics.md",
+      "path": "gcse/edexcel/geography-b/1GB0-development-dynamics.md",
+      "tier": "GCSE",
+      "description": "Development indicators, causes of global inequality, development theories, globalisation and an emerging-country case study using India."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Challenges of an Urbanising World",
+      "slug": "1GB0-challenges-of-an-urbanising-world",
+      "order": 6,
+      "file": "gcse/edexcel/geography-b/1GB0-challenges-of-an-urbanising-world.md",
+      "path": "gcse/edexcel/geography-b/1GB0-challenges-of-an-urbanising-world.md",
+      "tier": "GCSE",
+      "description": "Rapid urbanisation, rural-urban migration, megacities, opportunities and challenges with a Mumbai megacity case study."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "The UK's Evolving Physical Landscape",
+      "slug": "1GB0-uk-evolving-physical-landscape",
+      "order": 7,
+      "file": "gcse/edexcel/geography-b/1GB0-uk-evolving-physical-landscape.md",
+      "path": "gcse/edexcel/geography-b/1GB0-uk-evolving-physical-landscape.md",
+      "tier": "GCSE",
+      "description": "UK geology, coastal change and conflict, river processes and pressures, flood risk and management with Holderness and River Severn examples."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "The UK's Evolving Human Landscape",
+      "slug": "1GB0-uk-evolving-human-landscape",
+      "order": 8,
+      "file": "gcse/edexcel/geography-b/1GB0-uk-evolving-human-landscape.md",
+      "path": "gcse/edexcel/geography-b/1GB0-uk-evolving-human-landscape.md",
+      "tier": "GCSE",
+      "description": "UK population, migration, economic change, rural areas and a Birmingham case study of a changing major UK city."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Geographical Investigations: Fieldwork",
+      "slug": "1GB0-geographical-investigations",
+      "order": 9,
+      "file": "gcse/edexcel/geography-b/1GB0-geographical-investigations.md",
+      "path": "gcse/edexcel/geography-b/1GB0-geographical-investigations.md",
+      "tier": "GCSE",
+      "description": "Fieldwork enquiry cycle, coastal and river physical investigations, urban and rural human investigations, data skills and evaluation."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "People and the Biosphere",
+      "slug": "1GB0-people-and-the-biosphere",
+      "order": 10,
+      "file": "gcse/edexcel/geography-b/1GB0-people-and-the-biosphere.md",
+      "path": "gcse/edexcel/geography-b/1GB0-people-and-the-biosphere.md",
+      "tier": "GCSE",
+      "description": "Biomes, ecosystem processes, human dependence on ecosystem goods and services, human impacts and sustainable management."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Forests Under Threat",
+      "slug": "1GB0-forests-under-threat",
+      "order": 11,
+      "file": "gcse/edexcel/geography-b/1GB0-forests-under-threat.md",
+      "path": "gcse/edexcel/geography-b/1GB0-forests-under-threat.md",
+      "tier": "GCSE",
+      "description": "Tropical rainforest and taiga characteristics, adaptations, threats and sustainable management with named forest examples."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Consuming Energy Resources",
+      "slug": "1GB0-consuming-energy-resources",
+      "order": 12,
+      "file": "gcse/edexcel/geography-b/1GB0-consuming-energy-resources.md",
+      "path": "gcse/edexcel/geography-b/1GB0-consuming-energy-resources.md",
+      "tier": "GCSE",
+      "description": "Renewable and non-renewable energy, energy mix, energy security, environmental impacts and sustainable energy choices."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Making Geographical Decisions: Paper 3 Section D",
+      "slug": "1GB0-making-geographical-decisions",
+      "order": 13,
+      "file": "gcse/edexcel/geography-b/1GB0-making-geographical-decisions.md",
+      "path": "gcse/edexcel/geography-b/1GB0-making-geographical-decisions.md",
+      "tier": "GCSE",
+      "description": "How to answer the 12-mark decision-making question using the resource booklet, own knowledge, evaluation of all three options and a clear judgement."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Case Studies: Named Examples to Learn",
+      "slug": "1GB0-case-studies",
+      "order": 14,
+      "file": "gcse/edexcel/geography-b/1GB0-case-studies.md",
+      "path": "gcse/edexcel/geography-b/1GB0-case-studies.md",
+      "tier": "GCSE",
+      "description": "Learnable table of named case studies and located examples across all three papers with key facts and exam links."
+    },
+    {
+      "specCode": "1GB0",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "1GB0-exam-planning-and-timing",
+      "order": 15,
+      "file": "gcse/edexcel/geography-b/1GB0-exam-planning-and-timing.md",
+      "path": "gcse/edexcel/geography-b/1GB0-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Timing plans for all three papers, command words, structures for 8-mark and 12-mark answers, model answers and common exam mistakes."
+    }
+  ]
+}
