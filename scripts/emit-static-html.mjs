@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { buildStaticHtml, notFoundPageHtml } from "./static-content.mjs";
+import { FLAT_EXCLUDE_RULES, FLAT_INCLUDE_RULES } from "./route-rules.mjs";
 
 const dist = path.resolve(process.cwd(), "dist");
 // Cloudflare Pages serves 404.html with a real 404 status for unknown paths
@@ -72,41 +73,15 @@ for (const route of new Set(routes)) {
 // Cloudflare Pages routing: narrow include list, no per-page exclude rules.
 // ---------------------------------------------------------------------------
 
-/** Routes that always need server-side code (APIs, auth, admin, CMS pages). */
-const BASE_INCLUDES = [
-  "/api/*",
-  "/_serverFn/*",
-  "/p/*",
-  "/auth",
-  "/auth/*",
-  "/viewer",
-  "/viewer/*",
-  "/profile",
-  "/profile/*",
-  "/admin",
-  "/admin/*",
-];
-
-// Flat Cloudflare Pages routing, independent of course and note counts.
-//
-// `/courses/*` sends dynamic course overviews and paper sections to the worker,
-// so new courses need no new rule. `exclude` takes priority over `include`:
-// one wildcard exclusion keeps every notes list and note page on the CDN, and
-// two more keep the pre-rendered GCSE and A-Level course hubs on the CDN.
-const COURSE_INCLUDES = ["/courses/*"];
-const COURSE_EXCLUDES = [
-  "/courses/*/study-notes/*",
-  "/courses/gcse/*",
-  "/courses/a-level/*",
-  "/courses",
-  "/courses/",
-];
+// Flat Cloudflare Pages routing lives in scripts/route-rules.mjs so the
+// build step and check:build share one configuration, independent of course
+// and note counts.
 
 const routesFile = path.join(dist, "_routes.json");
 if (fs.existsSync(routesFile)) {
   const config = JSON.parse(fs.readFileSync(routesFile, "utf8"));
-  const include = [...new Set([...BASE_INCLUDES, ...COURSE_INCLUDES])];
-  const exclude = [...new Set(COURSE_EXCLUDES)];
+  const include = [...FLAT_INCLUDE_RULES];
+  const exclude = [...FLAT_EXCLUDE_RULES];
   const total = include.length + exclude.length;
   if (total > 100) {
     throw new Error(`_routes.json needs ${total} rules, above Cloudflare's 100-rule limit.`);

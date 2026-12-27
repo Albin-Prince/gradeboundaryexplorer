@@ -9,6 +9,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE_URL, DATA_CHECKED } from "../site.config.js";
+import {
+  COURSE_INCLUDES,
+  FLAT_EXCLUDE_RULES,
+  FLAT_INCLUDE_RULES,
+  FLAT_RULE_LIMIT,
+  NOTE_WILDCARD,
+  createRouteMatcher,
+} from "./route-rules.mjs";
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
@@ -42,47 +50,38 @@ const includeRules = Array.isArray(routeConfig.include) ? routeConfig.include : 
 const excludeRules = Array.isArray(routeConfig.exclude) ? routeConfig.exclude : [];
 const routeRules = includeRules.length + excludeRules.length;
 if (routeRules > 100) failures.push(`_routes.json has ${routeRules} rules; Cloudflare allows 100`);
-if (routeRules > 25) {
+if (routeRules > FLAT_RULE_LIMIT) {
   failures.push(
-    `_routes.json has ${routeRules} rules; flat routing must stay at 25 or fewer, with no per-course or per-note rules`,
+    `_routes.json has ${routeRules} rules; flat routing must stay at ${FLAT_RULE_LIMIT} or fewer, with no per-course or per-note rules`,
   );
 }
+const expectedIncludes = new Set(FLAT_INCLUDE_RULES);
+const expectedExcludes = new Set(FLAT_EXCLUDE_RULES);
+for (const rule of FLAT_INCLUDE_RULES) {
+  if (!includeRules.includes(rule)) failures.push(`_routes.json include is missing ${rule}`);
+}
+for (const rule of FLAT_EXCLUDE_RULES) {
+  if (!excludeRules.includes(rule)) failures.push(`_routes.json exclude is missing ${rule}`);
+}
+const extraIncludes = includeRules.filter((rule) => !expectedIncludes.has(rule));
+if (extraIncludes.length > 0) {
+  failures.push(`_routes.json has unexpected include rules: ${extraIncludes.join(", ")}`);
+}
+const extraExcludes = excludeRules.filter((rule) => !expectedExcludes.has(rule));
+if (extraExcludes.length > 0) {
+  failures.push(`_routes.json has unexpected exclude rules: ${extraExcludes.join(", ")}`);
+}
 const courseIncludes = includeRules.filter((rule) => rule.startsWith("/courses"));
-if (courseIncludes.length !== 1 || courseIncludes[0] !== "/courses/*") {
+if (courseIncludes.length !== 1 || courseIncludes[0] !== COURSE_INCLUDES[0]) {
   failures.push("_routes.json must route all course pages with the single /courses/* wildcard");
 }
 const noteExcludes = excludeRules.filter((rule) => rule.includes("study-notes"));
-if (noteExcludes.length !== 1 || noteExcludes[0] !== "/courses/*/study-notes/*") {
+if (noteExcludes.length !== 1 || noteExcludes[0] !== NOTE_WILDCARD) {
   failures.push(
     "_routes.json must keep every note page on the CDN with the single /courses/*/study-notes/* wildcard",
   );
 }
-function matchesRule(pattern, pathname) {
-  const source = pattern
-    .split("*")
-    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join(".*");
-  if (new RegExp(`^${source}$`).test(pathname)) return true;
-  // Cloudflare's `/foo/*` also matches `/foo`; do the same for a trailing wildcard.
-  if (pattern.endsWith("/*")) {
-    const bare = pattern
-      .slice(0, -2)
-      .split("*")
-      .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-      .join(".*");
-    return new RegExp(`^${bare}$`).test(pathname);
-  }
-  return false;
-}
-function matchesInclude(pathname) {
-  return includeRules.some((pattern) => matchesRule(pattern, pathname));
-}
-function matchesExclude(pathname) {
-  return excludeRules.some((pattern) => matchesRule(pattern, pathname));
-}
-function routesToWorker(pathname) {
-  return matchesInclude(pathname) && !matchesExclude(pathname);
-}
+const { matchesExclude, routesToWorker } = createRouteMatcher(includeRules, excludeRules);
 if (!includeRules.includes("/api/*")) failures.push("_routes.json include is missing /api/*");
 if (!includeRules.includes("/_serverFn/*")) {
   failures.push("_routes.json include is missing /_serverFn/*");

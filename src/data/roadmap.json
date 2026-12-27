@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "tag": "fix",
+      "title": "English notes scene fix and shared route rules",
+      "description": "Corrected the Macbeth scene reference in the OCR GCSE English Literature Shakespeare note (Duncan praises Macbeth's castle in Act 1 Scene 6, not Act 1 Scene 4). Moved the flat Cloudflare Pages route configuration and wildcard matcher into scripts/route-rules.mjs, shared by the static build and check:build so the 17-rule contract has one source of truth."
+    },
+    {
+      "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE English Literature notes: OCR (J352)",
       "description": "Added 9 original OCR GCSE English Literature J352 notes in specification order: Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Set-text notes are text-agnostic with a worked example and the full choice list, short quotations, key terms, mark scheme in plain words, exam tips, common mistakes and model paragraphs, with two original essay-planning and poetry-comparison grids. Added the OCR GCSE English Literature course at /courses/ocr-english-literature/ with its Study Notes section, and documented all six GCSE English courses in the notes README."
