@@ -6,7 +6,9 @@ GCSE entries for 16-year-olds in England (JCQ figures published by BelongED,
 comparable to the GOV.UK provisional entries table). Entries are for the whole
 subject group where JCQ groups titles together.
 
-The site lists GCSE subjects from AQA, Edexcel and OCR only. It does not list
+The boundary datasets and subject catalogue list GCSE subjects from AQA, Edexcel
+and OCR only. Study-note courses can also exist for Eduqas and WJEC where those
+boards offer the subject, as they do for Media Studies. The site does not list
 Cambridge National or BTEC Tech Award qualifications, so there are no notes to
 add for those.
 
@@ -26,7 +28,7 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Live: AQA (11), Edexcel (10) and OCR (9) notes |
 | 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Live: AQA (10), Edexcel (10) and OCR (10) notes |
 | 7 | Sociology | 29,113 | AQA 8192 | Live: AQA (29 notes). Edexcel and OCR skipped: Edexcel does not currently offer GCSE Sociology (1SC0 is GCSE Combined Science); OCR does not offer GCSE Sociology (J695 is not a current OCR GCSE Sociology code; legacy J696 was withdrawn, final assessment summer 2018). |
-| 8 | Media Studies | 27,036 | AQA 8572; OCR J200 | Queued |
+| 8 | Media Studies | 27,036 | AQA 8572; OCR J200; Eduqas C680; WJEC 3680QS (Wales only; final assessment June 2027) | Live: AQA (13), OCR (16), Eduqas (14) and WJEC (11) notes. Edexcel and CCEA skipped: Edexcel does not offer GCSE Media Studies (1BS0 is GCSE Business); CCEA does not offer GCSE Media Studies (it offers GCSE Moving Image Arts 5350). |
 | 9 | Statistics | 26,071 | AQA 8382F / 8382H; Edexcel 1ST0 (Foundation and Higher) | Queued |
 | 10 | Other modern and community languages | 22,583 | AQA Bengali 8638F/H, Chinese 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H, Urdu 8648F/H; Edexcel Arabic 1AA0, Chinese 1CN0, Greek 1GK0, Gujarati 1GU0, Italian 1IN0, Japanese 1JA0, Persian 1PN0, Portuguese 1PG0, Russian 1RU0, Turkish 1TU0, Urdu 1UR0 | Queued |
 | 11 | Psychology | 19,119 | AQA 8182; Edexcel 1PS0; OCR J203 | Queued |
@@ -42,6 +44,8 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 21 | Biblical Hebrew | 105 | Edexcel 1BH0 | Queued |
 
 Sociology is live for AQA 8192 only. Edexcel does not currently offer GCSE Sociology: Pearson's current GCSE subject list has no Sociology, and **1SC0** is Edexcel GCSE Combined Science (Foundation and Higher). OCR does not offer GCSE Sociology either: **J695** is not a current OCR GCSE Sociology code, and OCR withdrew legacy GCSE Sociology **J696**, with final assessment in summer 2018. There are no Edexcel or OCR GCSE Sociology notes.
+
+Media Studies is live for AQA 8572, OCR J200, Eduqas C680 and WJEC 3680QS. WJEC 3680QS is a Wales-only legacy qualification with its final full assessment in June 2027, a post-16 resit opportunity in January 2028, no new Year 10 intake from September 2026 and replacement by WJEC GCSE Digital Media and Film from September 2026; its notes and roadmap entries carry that warning. Edexcel and CCEA do not offer GCSE Media Studies: Edexcel's **1BS0** is GCSE Business, and CCEA offers GCSE Moving Image Arts **5350** instead. There are no Edexcel or CCEA GCSE Media Studies notes.
 
 Film Studies, Electronics and Geology have GCSE entries but are not listed on
 the site, so they are not in this list. Legacy language codes (AQA 8658, 8698,

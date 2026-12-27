@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Media Studies",
+  "spec": "J200",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J200",
+      "title": "Course Overview and Assessment",
+      "slug": "J200-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/media-studies/J200-course-overview.md",
+      "path": "gcse/ocr/media-studies/J200-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How the two written papers, the non-exam assessment, set products, assessment objectives and practical revision fit together."
+    },
+    {
+      "specCode": "Media language",
+      "title": "Media Language",
+      "slug": "J200-media-language",
+      "order": 2,
+      "file": "gcse/ocr/media-studies/J200-media-language.md",
+      "path": "gcse/ocr/media-studies/J200-media-language.md",
+      "tier": "GCSE",
+      "description": "Media Language: Semiotics, technical and print codes, narrative, Propp, genre, intertextuality, technology and how to analyse set products."
+    },
+    {
+      "specCode": "Media representations",
+      "title": "Media Representations",
+      "slug": "J200-media-representations",
+      "order": 3,
+      "file": "gcse/ocr/media-studies/J200-media-representations.md",
+      "path": "gcse/ocr/media-studies/J200-media-representations.md",
+      "tier": "GCSE",
+      "description": "Media Representations: Mediation, selection, stereotypes, under-representation, gender and feminist perspectives, ideology and audience interpretation."
+    },
+    {
+      "specCode": "Media industries",
+      "title": "Media Industries",
+      "slug": "J200-media-industries",
+      "order": 4,
+      "file": "gcse/ocr/media-studies/J200-media-industries.md",
+      "path": "gcse/ocr/media-studies/J200-media-industries.md",
+      "tier": "GCSE",
+      "description": "Media Industries: Production, ownership, conglomerates, vertical integration, convergence, funding, globalisation and regulation."
+    },
+    {
+      "specCode": "Media audiences",
+      "title": "Media Audiences",
+      "slug": "J200-media-audiences",
+      "order": 5,
+      "file": "gcse/ocr/media-studies/J200-media-audiences.md",
+      "path": "gcse/ocr/media-studies/J200-media-audiences.md",
+      "tier": "GCSE",
+      "description": "Media Audiences: Targeting, categorisation, marketing, audience technologies, active and passive audiences, Uses and Gratifications and changing responses."
+    },
+    {
+      "specCode": "Contexts",
+      "title": "Contexts of Media",
+      "slug": "J200-contexts-of-media",
+      "order": 6,
+      "file": "gcse/ocr/media-studies/J200-contexts-of-media.md",
+      "path": "gcse/ocr/media-studies/J200-contexts-of-media.md",
+      "tier": "GCSE",
+      "description": "Contexts of Media: Social, cultural, historical and political contexts and how they shape set products from the 1960s to the present day."
+    },
+    {
+      "specCode": "Set products",
+      "title": "Set Products and Texts Guide",
+      "slug": "J200-set-products-and-texts",
+      "order": 7,
+      "file": "gcse/ocr/media-studies/J200-set-products-and-texts.md",
+      "path": "gcse/ocr/media-studies/J200-set-products-and-texts.md",
+      "tier": "GCSE",
+      "description": "Set Products and Texts Guide: Every OCR J200 set product, which framework areas it covers, centre-chosen editions and current set-product updates."
+    },
+    {
+      "specCode": "J200/01",
+      "title": "Component 01 Section A: Television — Vigil and The Avengers",
+      "slug": "J200-component-01-television",
+      "order": 8,
+      "file": "gcse/ocr/media-studies/J200-component-01-television.md",
+      "path": "gcse/ocr/media-studies/J200-component-01-television.md",
+      "tier": "GCSE",
+      "description": "Component 01 Section A: Television — Vigil and The Avengers: In-depth comparison of contemporary and historical television across the framework and contexts, with unseen extract practice."
+    },
+    {
+      "specCode": "J200/01",
+      "title": "Component 01 Section B: Promoting Media — The Lego Movie",
+      "slug": "J200-component-01-promoting-media",
+      "order": 9,
+      "file": "gcse/ocr/media-studies/J200-component-01-promoting-media.md",
+      "path": "gcse/ocr/media-studies/J200-component-01-promoting-media.md",
+      "tier": "GCSE",
+      "description": "Component 01 Section B: Promoting Media — The Lego Movie: Film as industry, the poster campaign and UK trailer as advertising and marketing, and the tie-in video game."
+    },
+    {
+      "specCode": "J200/02",
+      "title": "Component 02 Section A: Magazines — MOJO",
+      "slug": "J200-component-02-magazines",
+      "order": 10,
+      "file": "gcse/ocr/media-studies/J200-component-02-magazines.md",
+      "path": "gcse/ocr/media-studies/J200-component-02-magazines.md",
+      "tier": "GCSE",
+      "description": "Component 02 Section A: Magazines — MOJO: Magazine covers, house style, representation, Bauer Media ownership, niche audiences and how to compare an unseen cover."
+    },
+    {
+      "specCode": "J200/02",
+      "title": "Component 02 Section A: Music Videos — Comparative Study",
+      "slug": "J200-component-02-music-videos",
+      "order": 11,
+      "file": "gcse/ocr/media-studies/J200-component-02-music-videos.md",
+      "path": "gcse/ocr/media-studies/J200-component-02-music-videos.md",
+      "tier": "GCSE",
+      "description": "Component 02 Section A: Music Videos — Comparative Study: Media language, representation and audiences across all four OCR set pairs and how to compare them."
+    },
+    {
+      "specCode": "J200/02",
+      "title": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge",
+      "slug": "J200-component-02-radio",
+      "order": 12,
+      "file": "gcse/ocr/media-studies/J200-component-02-radio.md",
+      "path": "gcse/ocr/media-studies/J200-component-02-radio.md",
+      "tier": "GCSE",
+      "description": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge: Public service broadcasting, Radio 1's audience, the Live Lounge format, regulation and online presence."
+    },
+    {
+      "specCode": "J200/02",
+      "title": "Component 02 Section B: The News — The Observer Online and Newspaper Covers",
+      "slug": "J200-component-02-the-news",
+      "order": 13,
+      "file": "gcse/ocr/media-studies/J200-component-02-the-news.md",
+      "path": "gcse/ocr/media-studies/J200-component-02-the-news.md",
+      "tier": "GCSE",
+      "description": "Component 02 Section B: The News — The Observer Online and Newspaper Covers: Online news and social feeds, historical and contemporary front covers, ownership, funding and regulation."
+    },
+    {
+      "specCode": "J200/03 or J200/04",
+      "title": "Non-Exam Assessment: Creating Media",
+      "slug": "J200-non-exam-assessment",
+      "order": 14,
+      "file": "gcse/ocr/media-studies/J200-non-exam-assessment.md",
+      "path": "gcse/ocr/media-studies/J200-non-exam-assessment.md",
+      "tier": "GCSE",
+      "description": "Non-Exam Assessment: Creating Media: The four annual briefs, Statement of Intent, research and planning, originality rules, marking criteria and common pitfalls."
+    },
+    {
+      "specCode": "J200/01 and J200/02",
+      "title": "Exam Skills and Command Words",
+      "slug": "J200-exam-skills-and-command-words",
+      "order": 15,
+      "file": "gcse/ocr/media-studies/J200-exam-skills-and-command-words.md",
+      "path": "gcse/ocr/media-studies/J200-exam-skills-and-command-words.md",
+      "tier": "GCSE",
+      "description": "Exam Skills and Command Words: The question pattern in both papers, how to handle the TV extract, stepped questions, extended responses and evidence-led analysis."
+    },
+    {
+      "specCode": "J200/01 and J200/02",
+      "title": "Exam Planning and Timing",
+      "slug": "J200-exam-planning-and-timing",
+      "order": 16,
+      "file": "gcse/ocr/media-studies/J200-exam-planning-and-timing.md",
+      "path": "gcse/ocr/media-studies/J200-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: A weekly revision plan, set-product revision grids, active recall, timed practice and timing plans for both OCR papers."
+    }
+  ]
+}

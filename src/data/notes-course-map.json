@@ -113,6 +113,13 @@
       "repoPath": "gcse/aqa/maths-higher"
     },
     {
+      "courseSlug": "aqa-media-studies",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Media Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/media-studies"
+    },
+    {
       "courseSlug": "aqa-music",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Music",
@@ -358,6 +365,13 @@
       "repoPath": "gcse/edexcel/spanish-higher"
     },
     {
+      "courseSlug": "eduqas-media-studies",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Eduqas GCSE Media Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/eduqas/media-studies"
+    },
+    {
       "courseSlug": "ocr-art-and-design",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Art and Design",
@@ -484,6 +498,13 @@
       "repoPath": "gcse/ocr/maths-higher"
     },
     {
+      "courseSlug": "ocr-media-studies",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Media Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/media-studies"
+    },
+    {
       "courseSlug": "ocr-music",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Music",
@@ -524,6 +545,13 @@
       "courseTitle": "AQA GCSE Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/physics"
+    },
+    {
+      "courseSlug": "wjec-media-studies",
+      "sectionSlug": "study-notes",
+      "courseTitle": "WJEC GCSE Media Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/wjec/media-studies"
     }
   ]
 }

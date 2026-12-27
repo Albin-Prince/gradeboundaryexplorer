@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Media Studies",
+  "spec": "8572",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8572",
+      "title": "Course Overview and Assessment",
+      "slug": "8572-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/media-studies/8572-course-overview.md",
+      "path": "gcse/aqa/media-studies/8572-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How Media One, Media Two and the NEA fit together, with marks, timings, assessment objectives, current CSPs and revision priorities."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Close Study Products and Exam Series Guide",
+      "slug": "8572-3.1-close-study-products",
+      "order": 2,
+      "file": "gcse/aqa/media-studies/8572-3.1-close-study-products.md",
+      "path": "gcse/aqa/media-studies/8572-3.1-close-study-products.md",
+      "tier": "GCSE",
+      "description": "Close Study Products and Exam Series Guide: What CSPs are, which products are set for 2027 and 2028, how they are examined and how to track annual changes."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Set Products: Television, Newspapers, Online Media and Video Games",
+      "slug": "8572-3.1-television-newspapers-online",
+      "order": 3,
+      "file": "gcse/aqa/media-studies/8572-3.1-television-newspapers-online.md",
+      "path": "gcse/aqa/media-studies/8572-3.1-television-newspapers-online.md",
+      "tier": "GCSE",
+      "description": "Set Products: Television, Newspapers, Online Media and Video Games: Doctor Who, His Dark Materials, the Daily Mirror and The Times, Marcus Rashford, Kim Kardashian, Lara Croft Go and Blackpink The Game across the framework."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Set Products: Magazines, Advertising, Film, Radio and Music Video",
+      "slug": "8572-3.1-magazines-advertising-film-radio",
+      "order": 4,
+      "file": "gcse/aqa/media-studies/8572-3.1-magazines-advertising-film-radio.md",
+      "path": "gcse/aqa/media-studies/8572-3.1-magazines-advertising-film-radio.md",
+      "tier": "GCSE",
+      "description": "Set Products: Magazines, Advertising, Film, Radio and Music Video: Tatler and Heat, Galaxy, NHS Represent and OMO, Black Widow and I, Daniel Blake, Radio 1 and KISS, Arctic Monkeys and Blackpink."
+    },
+    {
+      "specCode": "3.2",
+      "title": "Contexts of the Media",
+      "slug": "8572-3.2-contexts-of-the-media",
+      "order": 5,
+      "file": "gcse/aqa/media-studies/8572-3.2-contexts-of-the-media.md",
+      "path": "gcse/aqa/media-studies/8572-3.2-contexts-of-the-media.md",
+      "tier": "GCSE",
+      "description": "Contexts of the Media: Social, cultural, historical and political contexts, context of production and reception, and how to link context to CSP evidence."
+    },
+    {
+      "specCode": "3.3",
+      "title": "Extended Response and Synopticity",
+      "slug": "8572-3.3-extended-response-and-synopticity",
+      "order": 6,
+      "file": "gcse/aqa/media-studies/8572-3.3-extended-response-and-synopticity.md",
+      "path": "gcse/aqa/media-studies/8572-3.3-extended-response-and-synopticity.md",
+      "tier": "GCSE",
+      "description": "Extended Response and Synopticity: How to build sustained arguments, draw together the whole course, use CSP evidence and reach judgements in extended answers."
+    },
+    {
+      "specCode": "3.4",
+      "title": "Media Language",
+      "slug": "8572-3.4-media-language",
+      "order": 7,
+      "file": "gcse/aqa/media-studies/8572-3.4-media-language.md",
+      "path": "gcse/aqa/media-studies/8572-3.4-media-language.md",
+      "tier": "GCSE",
+      "description": "Media Language: Semiotics, connotation and denotation, choice and mode of address, Propp and narrative, technology, codes, genre and intertextuality."
+    },
+    {
+      "specCode": "3.5",
+      "title": "Media Representations",
+      "slug": "8572-3.5-media-representations",
+      "order": 8,
+      "file": "gcse/aqa/media-studies/8572-3.5-media-representations.md",
+      "path": "gcse/aqa/media-studies/8572-3.5-media-representations.md",
+      "tier": "GCSE",
+      "description": "Media Representations: Re-presentation, gender and feminist perspectives, stereotypes, misrepresentation, viewpoints, contexts and audience interpretation."
+    },
+    {
+      "specCode": "3.6",
+      "title": "Media Industries",
+      "slug": "8572-3.6-media-industries",
+      "order": 9,
+      "file": "gcse/aqa/media-studies/8572-3.6-media-industries.md",
+      "path": "gcse/aqa/media-studies/8572-3.6-media-industries.md",
+      "tier": "GCSE",
+      "description": "Media Industries: Production, ownership, vertical and horizontal integration, convergence, funding, globalisation, UK regulators and digital challenges."
+    },
+    {
+      "specCode": "3.7",
+      "title": "Media Audiences",
+      "slug": "8572-3.7-media-audiences",
+      "order": 10,
+      "file": "gcse/aqa/media-studies/8572-3.7-media-audiences.md",
+      "path": "gcse/aqa/media-studies/8572-3.7-media-audiences.md",
+      "tier": "GCSE",
+      "description": "Media Audiences: Uses and gratifications, targeting and categorisation, BARB, RAJAR, PAMCo and Nielsen, reception theories, fandom and changing responses."
+    },
+    {
+      "specCode": "3.8",
+      "title": "Non-Exam Assessment: Creating a Media Product",
+      "slug": "8572-3.8-non-exam-assessment",
+      "order": 11,
+      "file": "gcse/aqa/media-studies/8572-3.8-non-exam-assessment.md",
+      "path": "gcse/aqa/media-studies/8572-3.8-non-exam-assessment.md",
+      "tier": "GCSE",
+      "description": "Non-Exam Assessment: Creating a Media Product: Briefs, Statement of Intent, eight forms, original-material rules, marking criteria and planning."
+    },
+    {
+      "specCode": "8572/1 and 8572/2",
+      "title": "Exam Skills and Command Words",
+      "slug": "8572-exam-skills-and-command-words",
+      "order": 12,
+      "file": "gcse/aqa/media-studies/8572-exam-skills-and-command-words.md",
+      "path": "gcse/aqa/media-studies/8572-exam-skills-and-command-words.md",
+      "tier": "GCSE",
+      "description": "Exam Skills and Command Words: Command words, question types, unseen source and extract analysis, CSP use, timing and worked answers."
+    },
+    {
+      "specCode": "8572/1 and 8572/2",
+      "title": "Exam Planning and Timing",
+      "slug": "8572-exam-planning-and-timing",
+      "order": 13,
+      "file": "gcse/aqa/media-studies/8572-exam-planning-and-timing.md",
+      "path": "gcse/aqa/media-studies/8572-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: A nine-week revision plan, CSP grids, active revision, timing plans for both papers and balancing the NEA."
+    }
+  ]
+}

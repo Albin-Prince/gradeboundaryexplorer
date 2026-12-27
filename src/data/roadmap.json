@@ -78,7 +78,7 @@
     {
       "version": "0.13",
       "title": "GCSE Humanities notes",
-      "summary": "History, Geography, Religious Studies, Sociology and Business notes for all boards.",
+      "summary": "History, Geography, Religious Studies, Sociology, Business and Media Studies notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -1704,6 +1704,60 @@
       "version": "0.11",
       "subNumber": 3,
       "partTitle": "Chemistry"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: CCEA (not offered; Moving Image Arts 5350)",
+      "description": "Checked CCEA's current GCSE qualifications: CCEA does not offer GCSE Media Studies. CCEA's related creative qualification is GCSE Moving Image Arts 5350. No CCEA GCSE Media Studies notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: Edexcel (not offered; 1BS0 is Business)",
+      "description": "Checked Pearson's current GCSE specifications: Edexcel does not offer GCSE Media Studies. The code 1BS0 is Edexcel GCSE Business, not Media Studies. No Edexcel GCSE Media Studies notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: WJEC (3680QS; final cohort)",
+      "description": "Added 11 original WJEC GCSE Media Studies 3680QS notes (Welsh-medium 3680CS, Wales only) in specification order: Course Overview and Assessment; Set Texts and Product Choices; Media Language and Representation; Media Industries and Audiences; Unit 1 Section A Representations in advertising, video games and newspapers; Unit 1 Section B Music; Unit 2 Section A Wales on Television; Unit 2 Section B Contemporary Hollywood Film; Unit 3 Creating Media; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, exam tips, common mistakes and a worked example, and the notes carry the final-cohort warning: final full assessment June 2027, post-16 resit January 2028, no new Year 10 intake from September 2026, replaced by WJEC GCSE Digital Media and Film. Added two original diagrams (paper map and planning grid) and the WJEC GCSE Media Studies course at /courses/wjec-media-studies/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: Eduqas (C680)",
+      "description": "Added 14 original Eduqas GCSE Media Studies C680 notes in specification order: Course Overview and Assessment; Set Products and Annual Changes 2027–2028; Media Language; Media Representation; Media Industries; Media Audiences; Media Contexts and Synopticity; Component 1 Section A Print Set Products; Component 1 Section B Industries and Audiences Set Products; Component 2 Section A Television; Component 2 Section B Music; Component 3 Creating Media Products; Exam Skills and Command Words; Exam Planning and Timing. Set-product notes track the 2027 products and the 2028 newspaper change (The Guardian 6 May 2025 and The Sun 22 March 2025), This Girl Can ending in 2026, and Desert Island Discs replacing The Archers in Section B. Each note has key terms, exam tips, common mistakes and a worked example. Added two original diagrams (paper map and planning grid) and the Eduqas GCSE Media Studies course at /courses/eduqas-media-studies/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: OCR (J200)",
+      "description": "Added 16 original OCR GCSE Media Studies J200 notes in specification order: Course Overview and Assessment; Media Language; Media Representations; Media Industries; Media Audiences; Contexts of Media; Set Products and Texts Guide; Component 01 Section A Television (Vigil and The Avengers); Component 01 Section B Promoting Media (The Lego Movie); Component 02 Section A Magazines (MOJO); Component 02 Section A Music Videos; Component 02 Section A Radio (BBC Radio 1 Live Lounge); Component 02 Section B The News (The Observer online and newspaper covers); Non-Exam Assessment; Exam Skills and Command Words; Exam Planning and Timing. Set-product notes track Version 5.1 (October 2026), the optional music-video pairs and the Observer/Tortoise Media observer.co.uk update from first teaching September 2025 and first assessment June 2027. Each note has key terms, exam tips, common mistakes and a worked example. Added two original diagrams (paper map and planning grid) and the OCR GCSE Media Studies course at /courses/ocr-media-studies/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Media Studies notes: AQA (8572)",
+      "description": "Added 13 original AQA GCSE Media Studies 8572 notes in specification order: Course Overview and Assessment; Close Study Products and Exam Series Guide; Set Products for television, newspapers, online media and video games; Set Products for magazines, advertising, film, radio and music video; Contexts of the Media; Extended Response and Synopticity; Media Language; Media Representations; Media Industries; Media Audiences; Non-Exam Assessment: Creating a Media Product; Exam Skills and Command Words; Exam Planning and Timing. Set-product notes track the 2027 CSPs, including Blackpink The Game for 2027 only (replaced by LEGO Fortnite from 2028), and flag details to confirm with the secure CSP booklet. Each note has key terms, exam tips, common mistakes and a worked example, with the media language, representation, industries and audiences framework where it applies. Added two original diagrams (paper map and planning grid) and the AQA GCSE Media Studies course at /courses/aqa-media-studies/ with its Study Notes section.",
+      "version": "0.13",
+      "subNumber": 6,
+      "partTitle": "Media Studies"
     }
   ]
 }

@@ -123,8 +123,8 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 160 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(160);
+  it("keeps all 166 tracker entries exactly once with their original data", () => {
+    expect(rawEntries).toHaveLength(166);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(160);
-    expect(ROADMAP_ENTRIES).toHaveLength(160);
+    expect(grouped).toHaveLength(166);
+    expect(ROADMAP_ENTRIES).toHaveLength(166);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -185,8 +185,8 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(55);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(55);
+    expect(totalParts).toBe(56);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(56);
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -213,7 +213,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(160);
+    expect(counts.all).toBe(166);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -291,7 +291,7 @@ describe("roadmap numbering helpers", () => {
   it("gives a new subject set inside a notes group the next sub-number", () => {
     expect(nextSubNumber("0.11")).toBe(7);
     expect(nextSubNumber("0.12")).toBe(4);
-    expect(nextSubNumber("0.13")).toBe(6);
+    expect(nextSubNumber("0.13")).toBe(7);
     expect(nextSubNumber("0.14")).toBe(8);
     expect(nextSubNumber("0.15")).toBe(1);
     expect(nextSubNumber("0.1")).toBe(3);
@@ -341,6 +341,11 @@ describe("roadmap anchors", () => {
       releaseId: "v0.13",
       partId: "v0.13.4",
       subNumber: 4,
+    });
+    expect(parseRoadmapHash("#v0.13.6")).toMatchObject({
+      releaseId: "v0.13",
+      partId: "v0.13.6",
+      subNumber: 6,
     });
     expect(parseRoadmapHash("#v0.14.7")).toMatchObject({
       releaseId: "v0.14",
@@ -442,7 +447,7 @@ describe("GCSE notes grouping", () => {
     }
   });
 
-  it("groups GCSE Humanities notes into History, Geography, Religious Studies, Sociology and Business", () => {
+  it("groups GCSE Humanities notes into History, Geography, Religious Studies, Sociology, Business and Media Studies", () => {
     const humanities = stop("0.13");
     expect(humanities).toMatchObject({ title: "GCSE Humanities notes", subjectGroups: true });
     expect(humanities?.parts.map((part) => part.title)).toEqual([
@@ -451,14 +456,25 @@ describe("GCSE notes grouping", () => {
       "Religious Studies",
       "Sociology",
       "Business",
+      "Media Studies",
     ]);
-    expect(humanities?.parts.map((part) => part.entries.length)).toEqual([4, 5, 6, 3, 3]);
+    expect(humanities?.parts.map((part) => part.entries.length)).toEqual([4, 5, 6, 3, 3, 6]);
     const sociology = humanities?.parts.find((part) => part.title === "Sociology");
     expect(sociology?.id).toBe("v0.13.4");
     expect(sociology?.entries.map((entry) => entry.title)).toEqual([
       "GCSE Sociology notes: AQA (8192)",
       "GCSE Sociology notes: Edexcel (1SC0 is Combined Science)",
       "GCSE Sociology notes: OCR (J695 not current; J696 withdrawn)",
+    ]);
+    const media = humanities?.parts.find((part) => part.title === "Media Studies");
+    expect(media?.id).toBe("v0.13.6");
+    expect(media?.entries.map((entry) => entry.title)).toEqual([
+      "GCSE Media Studies notes: AQA (8572)",
+      "GCSE Media Studies notes: OCR (J200)",
+      "GCSE Media Studies notes: Eduqas (C680)",
+      "GCSE Media Studies notes: WJEC (3680QS; final cohort)",
+      "GCSE Media Studies notes: Edexcel (not offered; 1BS0 is Business)",
+      "GCSE Media Studies notes: CCEA (not offered; Moving Image Arts 5350)",
     ]);
   });
 

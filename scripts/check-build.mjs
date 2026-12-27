@@ -345,6 +345,10 @@ for (const [course, sampleNeedle] of [
   ["edexcel-music", "Instrumental Music 1700–1820"],
   ["ocr-music", "Rhythms of the World"],
   ["aqa-sociology", "The Sociological Approach"],
+  ["aqa-media-studies", "Close Study Products"],
+  ["ocr-media-studies", "The Lego Movie"],
+  ["eduqas-media-studies", "Set Products and Annual Changes"],
+  ["wjec-media-studies", "Wales on Television"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -399,7 +403,7 @@ if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
 if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
-for (const subject of ["Maths", "French", "Sociology", "Drama", "Computer Science"]) {
+for (const subject of ["Maths", "French", "Sociology", "Media Studies", "Drama", "Computer Science"]) {
   if (!roadmap.includes(`>${subject}<`)) {
     failures.push(`roadmap page is missing the ${subject} subject set`);
   }
@@ -474,7 +478,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 160 || staticPartCount !== 55 || staticStopCount !== 15) {
+if (staticEntryCount !== 166 || staticPartCount !== 56 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );
