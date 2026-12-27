@@ -13,7 +13,7 @@ images/<board>/<subject>/                     images used by those notes
 ```
 
 - `<board>` is lowercase: `aqa`, `edexcel`, `ocr`, …
-- `<subject>` is lowercase: `physics`, `mathematics`, …
+- `<subject>` is lowercase, such as `physics`, `chemistry`, `biology`, or `maths-foundation` / `maths-higher` for Mathematics.
 - `<speccode>-<slug>` starts with the specification code (`4.5.1`, `8463`, …) followed by a short slug of the topic title.
 - Subject manifests use this shape:
 
@@ -51,7 +51,7 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 
 ## What is here today
 
-GCSE notes cover Physics, Chemistry and Biology for AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest.
+GCSE notes cover Physics, Chemistry, Biology and Mathematics. Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier.
 
 ### Physics
 
@@ -80,6 +80,19 @@ OCR Twenty First Century Physics B (J259) and Combined Science B (J260) are not 
 | **Edexcel** (`gcse/edexcel/biology/`) | Separate Biology 1BI0 · Combined Science 1SC0 | 9 | Topics 1–9 in order: key concepts in biology, cells and control, genetics, natural selection and genetic modification, health, disease and the development of medicines, plant structures and their functions, animal coordination, control and homeostasis, exchange and transport in animals, ecosystems and material cycles. Separate-only (B) and Higher-tier content is labelled inside each note. All 8 Edexcel Biology core practicals have their own sections. |
 | **OCR Gateway A** (`gcse/ocr/biology/`) | Separate Biology A J247 · Combined Science A J250 | 7 | Topics B1 Cell level systems, B2 Scaling up, B3 Organism level systems, B4 Community level systems, B5 Genes, inheritance and selection, B6 Global challenges and B7 Practical skills (all 8 J247 PAGs; J250 PAGs B1–B5). Separate-only and Higher-tier content is labelled inside each note. |
 | **OCR Twenty First Century B** (`gcse/ocr-b/biology/`) | Separate Biology B J257 · Combined Science B J260 | 8 | Chapters B1 You and your genes, B2 Keeping healthy, B3 Living together – food and ecosystems, B4 Using food and controlling growth, B5 The human body – staying alive, B6 Life on Earth – past, present and future, B7 Ideas about Science and B8 Practical Skills. J260 maps the chapters and calls the skills chapters BCP7 and BCP8. All J257 PAGs 1–8 are covered with the J260 mapping. |
+
+### Mathematics
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA Foundation** (`gcse/aqa/maths-foundation/`) | GCSE Mathematics 8300 (Foundation) | 13 | 13 topics in 8300 specification order: Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Files are named `8300-<slug>.md`. Higher-only content that builds on Foundation ideas is noted in the tier notes. |
+| **AQA Higher** (`gcse/aqa/maths-higher/`) | GCSE Mathematics 8300 (Higher) | 17 | 17 topics in 8300 specification order, adding Further Algebra and Proof, Further Graphs and Functions, Percentages, Interest and Growth, Circle Theorems, Transformations, Similarity and Constructions, and Vectors to the Foundation topic set. Higher-only content is labelled inside each note, and files are named `8300-<slug>.md`. |
+| **Edexcel Foundation** (`gcse/edexcel/maths-foundation/`) | GCSE Mathematics 1MA1 (Foundation) | 13 | 13 topics in 1MA1 specification order: Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Files are named `1MA1-<slug>.md`. |
+| **Edexcel Higher** (`gcse/edexcel/maths-higher/`) | GCSE Mathematics 1MA1 (Higher) | 17 | 17 topics in 1MA1 specification order, adding Further Algebra and Proof, Further Graphs and Functions, Percentages, Interest and Growth, Circle Theorems, Transformations, Similarity and Constructions, and Vectors to the Foundation topic set. Higher-only content is labelled inside each note, and files are named `1MA1-<slug>.md`. |
+| **OCR Foundation** (`gcse/ocr/maths-foundation/`) | GCSE Mathematics J560 (Foundation) | 13 | 13 topics in J560 specification order: Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Files are named `J560-<slug>.md`. |
+| **OCR Higher** (`gcse/ocr/maths-higher/`) | GCSE Mathematics J560 (Higher) | 17 | 17 topics in J560 specification order, adding Further Algebra and Proof, Further Graphs and Functions, Percentages, Interest and Growth, Circle Theorems, Transformations, Similarity and Constructions, and Vectors to the Foundation topic set. Higher-only content is labelled inside each note, and files are named `J560-<slug>.md`. |
+
+Each Mathematics board and tier has one `manifest.json` with topics in specification order. Every Mathematics note has key terms and formulas, KaTeX maths, two worked examples (one easy, one exam-style), exam tips, common mistakes, tier notes, a list of the specification references it covers and original diagrams in `images/<board>/maths-<tier>/`.
 
 Every note has short sections, key terms defined, KaTeX maths, a worked example where it helps, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, variables, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
 
