@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR B",
+  "subject": "Biology",
+  "spec": "J257 / J260",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "B1",
+      "title": "You and Your Genes",
+      "slug": "b1-you-and-your-genes",
+      "order": 1,
+      "file": "gcse/ocr-b/biology/b1-you-and-your-genes.md",
+      "path": "gcse/ocr-b/biology/b1-you-and-your-genes.md",
+      "tier": "Combined and Separate",
+      "description": "DNA, genes and the genome, protein synthesis, genetic inheritance and crosses, sex determination, gene technology and genetic testing."
+    },
+    {
+      "specCode": "B2",
+      "title": "Keeping Healthy",
+      "slug": "b2-keeping-healthy",
+      "order": 2,
+      "file": "gcse/ocr-b/biology/b2-keeping-healthy.md",
+      "path": "gcse/ocr-b/biology/b2-keeping-healthy.md",
+      "tier": "Combined and Separate",
+      "description": "Communicable diseases, body defences, vaccination, lifestyle and health, treating disease, drug trials and PAG 6 and PAG 7."
+    },
+    {
+      "specCode": "B3",
+      "title": "Living Together – Food and Ecosystems",
+      "slug": "b3-living-together-food-and-ecosystems",
+      "order": 3,
+      "file": "gcse/ocr-b/biology/b3-living-together-food-and-ecosystems.md",
+      "path": "gcse/ocr-b/biology/b3-living-together-food-and-ecosystems.md",
+      "tier": "Combined and Separate",
+      "description": "Photosynthesis, limiting factors, transport in plants, transport across membranes, ecosystems, biomass, decomposition and field sampling."
+    },
+    {
+      "specCode": "B4",
+      "title": "Using Food and Controlling Growth",
+      "slug": "b4-using-food-and-controlling-growth",
+      "order": 4,
+      "file": "gcse/ocr-b/biology/b4-using-food-and-controlling-growth.md",
+      "path": "gcse/ocr-b/biology/b4-using-food-and-controlling-growth.md",
+      "tier": "Combined and Separate",
+      "description": "Aerobic and anaerobic respiration, electron microscopy, cell cycle, mitosis, meiosis, stem cells and plant growth hormones."
+    },
+    {
+      "specCode": "B5",
+      "title": "The Human Body – Staying Alive",
+      "slug": "b5-the-human-body-staying-alive",
+      "order": 5,
+      "file": "gcse/ocr-b/biology/b5-the-human-body-staying-alive.md",
+      "path": "gcse/ocr-b/biology/b5-the-human-body-staying-alive.md",
+      "tier": "Combined and Separate",
+      "description": "Exchange surfaces, heart and blood vessels, nervous system, reflexes, hormones, homeostasis, reproduction hormones, diabetes and the eye."
+    },
+    {
+      "specCode": "B6",
+      "title": "Life on Earth – Past, Present and Future",
+      "slug": "b6-life-on-earth-past-present-and-future",
+      "order": 6,
+      "file": "gcse/ocr-b/biology/b6-life-on-earth-past-present-and-future.md",
+      "path": "gcse/ocr-b/biology/b6-life-on-earth-past-present-and-future.md",
+      "tier": "Combined and Separate",
+      "description": "Natural selection, evidence for evolution, sexual and asexual reproduction, classification and biodiversity conservation."
+    },
+    {
+      "specCode": "B7",
+      "title": "Ideas about Science",
+      "slug": "b7-ideas-about-science",
+      "order": 7,
+      "file": "gcse/ocr-b/biology/b7-ideas-about-science.md",
+      "path": "gcse/ocr-b/biology/b7-ideas-about-science.md",
+      "tier": "Combined and Separate",
+      "description": "Scientific investigations, variables, data analysis, uncertainty, correlation, peer review and how science and technology affect society."
+    },
+    {
+      "specCode": "B8",
+      "title": "Practical Skills",
+      "slug": "b8-practical-skills",
+      "order": 8,
+      "file": "gcse/ocr-b/biology/b8-practical-skills.md",
+      "path": "gcse/ocr-b/biology/b8-practical-skills.md",
+      "tier": "Combined and Separate",
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, safety, and summaries of Biology PAGs 1–8 and J260 PAGs B1–B5."
+    }
+  ]
+}

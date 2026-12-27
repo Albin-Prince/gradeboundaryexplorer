@@ -51,7 +51,7 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 
 ## What is here today
 
-GCSE notes cover Physics and Chemistry for AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest.
+GCSE notes cover Physics, Chemistry and Biology for AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest.
 
 ### Physics
 
@@ -72,7 +72,16 @@ OCR Twenty First Century Physics B (J259) and Combined Science B (J260) are not 
 | **OCR Gateway A** (`gcse/ocr/chemistry/`) | Separate Chemistry A J248 · Combined Science A J250 | 7 | Topics C1–C6 in order, plus C7 Practical skills (8 PAGs for J248; J250 uses CS7 with 5 chemistry PAGs). Separate-only content (for example C4.2 ion tests, C5.1 monitoring, C6.1 industrial processes and C6.2 organic chemistry) is labelled. |
 | **OCR Twenty First Century B** (`gcse/ocr-b/chemistry/`) | Separate Chemistry B J258 · Combined Science B J260 | 8 | Chapters C1–C8 in the Twenty First Century chapter structure: air and water, chemical patterns, chemicals of the natural environment, material choices, chemical analysis, making useful chemicals, ideas about science and practical skills. J260 maps C1–C6 unchanged and calls the skills chapters BCP7 and BCP8. |
 
-Every note has short sections, key terms defined, KaTeX maths, a worked example, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
+### Biology
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/biology/`) | Separate Biology 8461 · Combined Science: Trilogy 8464 (biology 4.1–4.7) | 7 | Topics 4.1 Cell biology, 4.2 Organisation, 4.3 Infection and response, 4.4 Bioenergetics, 4.5 Homeostasis and response, 4.6 Inheritance, variation and evolution and 4.7 Ecology. Separate-only and Higher-tier content is labelled inside each note. All 10 AQA Biology required practicals have their own sections with Trilogy numbering noted where it differs. |
+| **Edexcel** (`gcse/edexcel/biology/`) | Separate Biology 1BI0 · Combined Science 1SC0 | 9 | Topics 1–9 in order: key concepts in biology, cells and control, genetics, natural selection and genetic modification, health, disease and the development of medicines, plant structures and their functions, animal coordination, control and homeostasis, exchange and transport in animals, ecosystems and material cycles. Separate-only (B) and Higher-tier content is labelled inside each note. All 8 Edexcel Biology core practicals have their own sections. |
+| **OCR Gateway A** (`gcse/ocr/biology/`) | Separate Biology A J247 · Combined Science A J250 | 7 | Topics B1 Cell level systems, B2 Scaling up, B3 Organism level systems, B4 Community level systems, B5 Genes, inheritance and selection, B6 Global challenges and B7 Practical skills (all 8 J247 PAGs; J250 PAGs B1–B5). Separate-only and Higher-tier content is labelled inside each note. |
+| **OCR Twenty First Century B** (`gcse/ocr-b/biology/`) | Separate Biology B J257 · Combined Science B J260 | 8 | Chapters B1 You and your genes, B2 Keeping healthy, B3 Living together – food and ecosystems, B4 Using food and controlling growth, B5 The human body – staying alive, B6 Life on Earth – past, present and future, B7 Ideas about Science and B8 Practical Skills. J260 maps the chapters and calls the skills chapters BCP7 and BCP8. All J257 PAGs 1–8 are covered with the J260 mapping. |
+
+Every note has short sections, key terms defined, KaTeX maths, a worked example where it helps, exam tips, common mistakes and a tier and specification section. Required practicals and PAGs have their own sections with method, variables, safety and expected result. More topics can be added with a Markdown file and a manifest entry. Every diagram is an original small PNG in `images/<board>/<subject>/` and is linked with a relative path.
 
 To publish a note or a manifest change, push to `gbe-notes`, then run `npm run notes:sync && npm run build` and deploy the site. The build uses the local `notes/` snapshot to create a static page, sitemap entry and embedded note data for each topic. New notes do not have a worker fallback at their note URL until the site is rebuilt.
 

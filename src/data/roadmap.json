@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Biology notes: OCR Twenty First Century B Separate and Combined Science",
+      "description": "Added 8 original OCR Twenty First Century B GCSE Biology notes for Separate Biology B (J257) and Combined Science B (J260) under gcse/ocr-b/biology/: chapters B1 You and your genes to B6 Life on Earth, plus B7 Ideas about Science and B8 Practical Skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All J257 PAGs 1-8 have their own section with method, variables, safety and expected result and a J260 mapping, with 10 original diagrams. Added the OCR GCSE Biology B (Twenty First Century) course at /courses/ocr-b-biology/ with its Study Notes section, and documented Biology coverage in the notes README."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Biology notes: OCR Gateway A Separate and Combined Science",
       "description": "Added 7 original OCR Gateway A GCSE Biology notes for Separate Biology (J247) and Combined Science A (J250), covering B1 Cell level systems to B6 Global challenges plus B7 Practical skills. Each note has short sections, key terms, KaTeX, worked examples, exam tips, common mistakes and tier notes. All 8 J247 PAGs and the J250 PAG map have their own section with method, variables, safety and expected result, with 16 original diagrams. Added the OCR GCSE Biology A (Gateway) course at /courses/ocr-biology/ with its Study Notes section."
     },
