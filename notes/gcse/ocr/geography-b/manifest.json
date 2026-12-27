@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR B",
+  "subject": "Geography",
+  "spec": "J384",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J384",
+      "title": "Paper 1 Overview: Our Natural World",
+      "slug": "J384-paper-1-overview",
+      "order": 1,
+      "file": "gcse/ocr/geography-b/J384-paper-1-overview.md",
+      "path": "gcse/ocr/geography-b/J384-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Structure, timing, question types, assessment objectives and revision plan for OCR Geography B Paper 1 Our Natural World."
+    },
+    {
+      "specCode": "J384",
+      "title": "Paper 2 Overview: People and Society",
+      "slug": "J384-paper-2-overview",
+      "order": 2,
+      "file": "gcse/ocr/geography-b/J384-paper-2-overview.md",
+      "path": "gcse/ocr/geography-b/J384-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Structure, timing, question types, case study demands and exam approach for OCR Geography B Paper 2 People and Society."
+    },
+    {
+      "specCode": "J384",
+      "title": "Paper 3 Overview: Geographical Exploration",
+      "slug": "J384-paper-3-overview",
+      "order": 3,
+      "file": "gcse/ocr/geography-b/J384-paper-3-overview.md",
+      "path": "gcse/ocr/geography-b/J384-paper-3-overview.md",
+      "tier": "GCSE",
+      "description": "Synoptic structure, resource booklet, geographical skills and decision-making exercise for OCR Geography B Paper 3."
+    },
+    {
+      "specCode": "J384",
+      "title": "Global Hazards",
+      "slug": "J384-global-hazards",
+      "order": 4,
+      "file": "gcse/ocr/geography-b/J384-global-hazards.md",
+      "path": "gcse/ocr/geography-b/J384-global-hazards.md",
+      "tier": "GCSE",
+      "description": "Weather and tectonic hazards: atmospheric circulation, tropical storms, drought, plate boundaries, case studies and hazard mitigation."
+    },
+    {
+      "specCode": "J384",
+      "title": "Changing Climate",
+      "slug": "J384-changing-climate",
+      "order": 5,
+      "file": "gcse/ocr/geography-b/J384-changing-climate.md",
+      "path": "gcse/ocr/geography-b/J384-changing-climate.md",
+      "tier": "GCSE",
+      "description": "Evidence for climate change, natural and human causes, the greenhouse effect, and 21st-century impacts on the world and the UK."
+    },
+    {
+      "specCode": "J384",
+      "title": "Distinctive Landscapes",
+      "slug": "J384-distinctive-landscapes",
+      "order": 6,
+      "file": "gcse/ocr/geography-b/J384-distinctive-landscapes.md",
+      "path": "gcse/ocr/geography-b/J384-distinctive-landscapes.md",
+      "tier": "GCSE",
+      "description": "UK landscapes, geomorphic processes, coastal and river landforms, and the Holderness Coast and River Tees case studies."
+    },
+    {
+      "specCode": "J384",
+      "title": "Sustaining Ecosystems",
+      "slug": "J384-sustaining-ecosystems",
+      "order": 7,
+      "file": "gcse/ocr/geography-b/J384-sustaining-ecosystems.md",
+      "path": "gcse/ocr/geography-b/J384-sustaining-ecosystems.md",
+      "tier": "GCSE",
+      "description": "Global ecosystems, tropical rainforest and polar environments, human impacts and sustainable management case studies."
+    },
+    {
+      "specCode": "J384",
+      "title": "Urban Futures",
+      "slug": "J384-urban-futures",
+      "order": 8,
+      "file": "gcse/ocr/geography-b/J384-urban-futures.md",
+      "path": "gcse/ocr/geography-b/J384-urban-futures.md",
+      "tier": "GCSE",
+      "description": "Global urbanisation, megacities, urban trends in ACs, EDCs and LIDCs, with London and Lagos as contrasting city case studies."
+    },
+    {
+      "specCode": "J384",
+      "title": "Dynamic Development",
+      "slug": "J384-dynamic-development",
+      "order": 9,
+      "file": "gcse/ocr/geography-b/J384-dynamic-development.md",
+      "path": "gcse/ocr/geography-b/J384-dynamic-development.md",
+      "tier": "GCSE",
+      "description": "Measuring development, uneven development, Rostow's model, and Ethiopia as an LIDC case study with SDGs, trade and aid."
+    },
+    {
+      "specCode": "J384",
+      "title": "UK in the 21st Century",
+      "slug": "J384-uk-in-the-21st-century",
+      "order": 10,
+      "file": "gcse/ocr/geography-b/J384-uk-in-the-21st-century.md",
+      "path": "gcse/ocr/geography-b/J384-uk-in-the-21st-century.md",
+      "tier": "GCSE",
+      "description": "UK physical and human geography, population change, the ageing population, economic hubs and the UK's global political and cultural role."
+    },
+    {
+      "specCode": "J384",
+      "title": "Resource Reliance",
+      "slug": "J384-resource-reliance",
+      "order": 11,
+      "file": "gcse/ocr/geography-b/J384-resource-reliance.md",
+      "path": "gcse/ocr/geography-b/J384-resource-reliance.md",
+      "tier": "GCSE",
+      "description": "Food, energy and water demand, food security, Malthus and Boserup, and India's Green Revolution and food security policies."
+    },
+    {
+      "specCode": "J384",
+      "title": "Fieldwork and Geographical Skills",
+      "slug": "J384-fieldwork-and-geographical-skills",
+      "order": 12,
+      "file": "gcse/ocr/geography-b/J384-fieldwork-and-geographical-skills.md",
+      "path": "gcse/ocr/geography-b/J384-fieldwork-and-geographical-skills.md",
+      "tier": "GCSE",
+      "description": "Physical and human fieldwork enquiries, sampling, data presentation, statistical skills, maps and critical evaluation for OCR J384."
+    },
+    {
+      "specCode": "J384",
+      "title": "Decision-Making Exercise: Paper 3",
+      "slug": "J384-decision-making-exercise",
+      "order": 13,
+      "file": "gcse/ocr/geography-b/J384-decision-making-exercise.md",
+      "path": "gcse/ocr/geography-b/J384-decision-making-exercise.md",
+      "tier": "GCSE",
+      "description": "How to read the Paper 3 resource booklet, weigh up options, evaluate evidence and write a justified decision for OCR Geography B."
+    },
+    {
+      "specCode": "J384",
+      "title": "Case Studies: Named Examples to Learn",
+      "slug": "J384-case-studies",
+      "order": 14,
+      "file": "gcse/ocr/geography-b/J384-case-studies.md",
+      "path": "gcse/ocr/geography-b/J384-case-studies.md",
+      "tier": "GCSE",
+      "description": "Learnable table of named examples for every OCR Geography B topic, with locations, key facts, management and exam use."
+    },
+    {
+      "specCode": "J384",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "J384-exam-planning-and-timing",
+      "order": 15,
+      "file": "gcse/ocr/geography-b/J384-exam-planning-and-timing.md",
+      "path": "gcse/ocr/geography-b/J384-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Timing plans, command words, extended-answer structure, model paragraphs and final revision checks for all three OCR J384 papers."
+    }
+  ]
+}

@@ -169,6 +169,13 @@
       "repoPath": "gcse/ocr/english-literature"
     },
     {
+      "courseSlug": "ocr-geography-b",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Geography B (Geography for Enquiring Minds)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/geography-b"
+    },
+    {
       "courseSlug": "ocr-history-a",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE History A (Explaining the Modern World)",
