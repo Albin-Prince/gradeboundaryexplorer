@@ -232,6 +232,13 @@
       "repoPath": "gcse/edexcel/spanish-foundation"
     },
     {
+      "courseSlug": "edexcel-spanish-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Spanish (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/spanish-higher"
+    },
+    {
       "courseSlug": "ocr-b-biology",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Biology B (Twenty First Century)",

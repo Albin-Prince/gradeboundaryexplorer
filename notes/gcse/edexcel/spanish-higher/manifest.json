@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Spanish",
+  "spec": "1SP1H",
+  "tier": "Higher",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1SP1H",
+      "title": "Course and Exam Overview",
+      "slug": "1SP1H-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-course-overview.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-course-overview.md",
+      "tier": "Higher",
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "My Personal World",
+      "slug": "1SP1H-my-personal-world",
+      "order": 2,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-my-personal-world.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-my-personal-world.md",
+      "tier": "Higher",
+      "description": "My Personal World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Lifestyle and Wellbeing",
+      "slug": "1SP1H-lifestyle-and-wellbeing",
+      "order": 3,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-lifestyle-and-wellbeing.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-lifestyle-and-wellbeing.md",
+      "tier": "Higher",
+      "description": "Lifestyle and Wellbeing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "My Neighbourhood",
+      "slug": "1SP1H-my-neighbourhood",
+      "order": 4,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-my-neighbourhood.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-my-neighbourhood.md",
+      "tier": "Higher",
+      "description": "My Neighbourhood: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Media and Technology",
+      "slug": "1SP1H-media-and-technology",
+      "order": 5,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-media-and-technology.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-media-and-technology.md",
+      "tier": "Higher",
+      "description": "Media and Technology: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Studying and My Future",
+      "slug": "1SP1H-studying-and-my-future",
+      "order": 6,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-studying-and-my-future.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-studying-and-my-future.md",
+      "tier": "Higher",
+      "description": "Studying and My Future: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Travel and Tourism",
+      "slug": "1SP1H-travel-and-tourism",
+      "order": 7,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-travel-and-tourism.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-travel-and-tourism.md",
+      "tier": "Higher",
+      "description": "Travel and Tourism: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Paper 1: Speaking Exam Technique",
+      "slug": "1SP1H-paper-1-speaking",
+      "order": 8,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-paper-1-speaking.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-paper-1-speaking.md",
+      "tier": "Higher",
+      "description": "Paper 1: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Paper 2: Listening Exam Technique",
+      "slug": "1SP1H-paper-2-listening",
+      "order": 9,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-paper-2-listening.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-paper-2-listening.md",
+      "tier": "Higher",
+      "description": "Paper 2: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Paper 3: Reading Exam Technique",
+      "slug": "1SP1H-paper-3-reading",
+      "order": 10,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-paper-3-reading.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-paper-3-reading.md",
+      "tier": "Higher",
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Paper 4: Writing Exam Technique",
+      "slug": "1SP1H-paper-4-writing",
+      "order": 11,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-paper-4-writing.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-paper-4-writing.md",
+      "tier": "Higher",
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    },
+    {
+      "specCode": "1SP1H",
+      "title": "Grammar and Vocabulary Guide",
+      "slug": "1SP1H-grammar-and-vocabulary-guide",
+      "order": 12,
+      "file": "gcse/edexcel/spanish-higher/1SP1H-grammar-and-vocabulary-guide.md",
+      "path": "gcse/edexcel/spanish-higher/1SP1H-grammar-and-vocabulary-guide.md",
+      "tier": "Higher",
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Spanish (Higher)."
+    }
+  ]
+}
