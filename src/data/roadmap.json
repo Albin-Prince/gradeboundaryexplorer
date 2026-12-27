@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Computer Science notes: AQA (8525)",
+      "description": "Added 12 original AQA GCSE Computer Science 8525 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming fundamentals, data representation, computer systems and Boolean logic, networks, cyber security, relational databases and SQL, legal ethical and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, the 2027 specification content changes, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the AQA GCSE Computer Science course at /courses/aqa-computer-science/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Geography notes: OCR A (J383)",
       "description": "Added 12 original OCR GCSE Geography A (Geographical Themes) J383 notes in specification order: Paper 1, Paper 2 and Paper 3 overviews, landscapes of the UK, people of the UK, UK environmental challenges, ecosystems of the planet, people of the planet, environmental threats to our planet, fieldwork and geographical skills, named case studies, and exam planning and timing. Unit notes include named case studies with a how-to-use box, model answers, key terms, mark scheme in plain words, exam tips and common mistakes, with two original fieldwork-cycle and case-study grids. OCR's official code for Geography A is J383. Added the OCR GCSE Geography A course at /courses/ocr-geography-a/ with its Study Notes section."
     },

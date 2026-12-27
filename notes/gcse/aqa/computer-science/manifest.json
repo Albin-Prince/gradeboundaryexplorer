@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Computer Science",
+  "spec": "8525",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8525",
+      "title": "Paper 1 Overview: Computational Thinking and Programming Skills",
+      "slug": "8525-paper-1-overview",
+      "order": 1,
+      "file": "gcse/aqa/computer-science/8525-paper-1-overview.md",
+      "path": "gcse/aqa/computer-science/8525-paper-1-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 1 format, timing, question types, assessment objectives, language choices and how to earn marks."
+    },
+    {
+      "specCode": "8525",
+      "title": "Paper 2 Overview: Computing Concepts",
+      "slug": "8525-paper-2-overview",
+      "order": 2,
+      "file": "gcse/aqa/computer-science/8525-paper-2-overview.md",
+      "path": "gcse/aqa/computer-science/8525-paper-2-overview.md",
+      "tier": "GCSE",
+      "description": "Paper 2 format, timing, question types, SQL and theory coverage, assessment objectives and exam technique."
+    },
+    {
+      "specCode": "8525",
+      "title": "Algorithms and Computational Thinking",
+      "slug": "8525-algorithms",
+      "order": 3,
+      "file": "gcse/aqa/computer-science/8525-algorithms.md",
+      "path": "gcse/aqa/computer-science/8525-algorithms.md",
+      "tier": "GCSE",
+      "description": "Decomposition, abstraction, pseudocode, flowcharts, trace tables, efficiency, linear and binary search, bubble and merge sort."
+    },
+    {
+      "specCode": "8525",
+      "title": "Programming Fundamentals",
+      "slug": "8525-programming",
+      "order": 4,
+      "file": "gcse/aqa/computer-science/8525-programming.md",
+      "path": "gcse/aqa/computer-science/8525-programming.md",
+      "tier": "GCSE",
+      "description": "Data types, programming constructs, arithmetic, data structures, string handling, subroutines, validation, authentication and testing."
+    },
+    {
+      "specCode": "8525",
+      "title": "Data Representation: Binary, Hex and Data Units",
+      "slug": "8525-data-representation",
+      "order": 5,
+      "file": "gcse/aqa/computer-science/8525-data-representation.md",
+      "path": "gcse/aqa/computer-science/8525-data-representation.md",
+      "tier": "GCSE",
+      "description": "Number bases, worked binary, denary and hex conversions, units, binary arithmetic, character sets, images, sound and compression."
+    },
+    {
+      "specCode": "8525",
+      "title": "Computer Systems, Architecture and Boolean Logic",
+      "slug": "8525-computer-systems",
+      "order": 6,
+      "file": "gcse/aqa/computer-science/8525-computer-systems.md",
+      "path": "gcse/aqa/computer-science/8525-computer-systems.md",
+      "tier": "GCSE",
+      "description": "Hardware, software, Boolean logic, translators, CPU architecture, memory, storage, cloud storage and embedded systems."
+    },
+    {
+      "specCode": "8525",
+      "title": "Computer Networks and Protocols",
+      "slug": "8525-networks",
+      "order": 7,
+      "file": "gcse/aqa/computer-science/8525-networks.md",
+      "path": "gcse/aqa/computer-science/8525-networks.md",
+      "tier": "GCSE",
+      "description": "Network types, wired and wireless connections, network protocols, TCP/IP model and network security methods."
+    },
+    {
+      "specCode": "8525",
+      "title": "Cyber Security",
+      "slug": "8525-cyber-security",
+      "order": 8,
+      "file": "gcse/aqa/computer-science/8525-cyber-security.md",
+      "path": "gcse/aqa/computer-science/8525-cyber-security.md",
+      "tier": "GCSE",
+      "description": "Cyber security threats, social engineering, malware, penetration testing and methods to detect and prevent attacks."
+    },
+    {
+      "specCode": "8525",
+      "title": "Relational Databases and SQL",
+      "slug": "8525-databases",
+      "order": 9,
+      "file": "gcse/aqa/computer-science/8525-databases.md",
+      "path": "gcse/aqa/computer-science/8525-databases.md",
+      "tier": "GCSE",
+      "description": "Database concepts, primary and foreign keys, reducing redundancy, and SQL SELECT, INSERT, UPDATE and DELETE queries."
+    },
+    {
+      "specCode": "8525",
+      "title": "Legal, Ethical and Environmental Impacts",
+      "slug": "8525-legal-ethical-and-environmental",
+      "order": 10,
+      "file": "gcse/aqa/computer-science/8525-legal-ethical-and-environmental.md",
+      "path": "gcse/aqa/computer-science/8525-legal-ethical-and-environmental.md",
+      "tier": "GCSE",
+      "description": "Ethical, legal, privacy and environmental issues of digital technology, with balanced exam-style evaluation."
+    },
+    {
+      "specCode": "8525",
+      "title": "Programming Project Skills: Design, Test and Refine",
+      "slug": "8525-programming-project-skills",
+      "order": 11,
+      "file": "gcse/aqa/computer-science/8525-programming-project-skills.md",
+      "path": "gcse/aqa/computer-science/8525-programming-project-skills.md",
+      "tier": "GCSE",
+      "description": "Requirements, decomposition, design, coding, test data, debugging and evaluation skills for exam-style programming."
+    },
+    {
+      "specCode": "8525",
+      "title": "Exam Planning, Timing and Model Answers",
+      "slug": "8525-exam-planning-and-timing",
+      "order": 12,
+      "file": "gcse/aqa/computer-science/8525-exam-planning-and-timing.md",
+      "path": "gcse/aqa/computer-science/8525-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Revision plan, timing per paper and question, command words, answer planning, model answers and final checks."
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-computer-science",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Computer Science",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/computer-science"
+    },
+    {
       "courseSlug": "aqa-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE English Language",
