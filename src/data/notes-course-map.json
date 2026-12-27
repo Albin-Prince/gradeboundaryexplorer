@@ -85,6 +85,13 @@
       "repoPath": "gcse/aqa/religious-studies-b"
     },
     {
+      "courseSlug": "aqa-spanish-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Spanish (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/spanish-foundation"
+    },
+    {
       "courseSlug": "biology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Biology",
