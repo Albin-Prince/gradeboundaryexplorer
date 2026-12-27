@@ -360,7 +360,7 @@ export function parseRoadmapHash(
   return null;
 }
 
-/** Next top-level version: 0.25 -> 0.26. A new milestone always opens a new top-level version. */
+/** Next top-level version. A new milestone always opens a new top-level version. */
 export function nextTopLevelVersion(
   releases: Array<Pick<RoadmapReleaseInfo, "version">> = ROADMAP_RELEASES,
 ): string {
@@ -374,7 +374,7 @@ export function nextTopLevelVersion(
   return `0.${highestMinor + 1}`;
 }
 
-/** Next sub-number inside a release: 0.25 -> 3. A new subject set uses the open release. */
+/** Next sub-number inside a release. A new subject set uses the open release. */
 export function nextSubNumber(version: string, entries: RoadmapEntry[] = ROADMAP_ENTRIES): number {
   const used = entries.filter((entry) => entry.version === version).map((entry) => entry.subNumber);
   return used.length > 0 ? Math.max(...used) + 1 : 1;

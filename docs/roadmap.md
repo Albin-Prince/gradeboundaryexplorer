@@ -20,11 +20,13 @@ renders what is in that file; do not edit roadmap groups in the page component.
 ## Numbering rules
 
 1. **New milestone → next top-level number.** A new major stage gets the next top-level release
-   (`0.26` after `0.25`). Add it to `releases` and give its entries that `version`. The helper
-   `nextTopLevelVersion()` in `src/lib/roadmap.ts` returns the next number.
+   (`0.28` after `0.27`; Drama and Music are `0.26` and `0.27`). Add it to `releases` and give its
+   entries that `version`. The helper `nextTopLevelVersion()` in `src/lib/roadmap.ts` returns the
+   next number.
 2. **New subject set under an open release → next sub-number.** When more parts arrive under the
    current release, keep the same `version` and give the new subject or board set the next
-   `subNumber` (`0.25.3` after `0.25.2`). The helper `nextSubNumber(version)` returns it.
+   `subNumber` (`0.27.4` after `0.27.3`; for example, a fourth board or part added to Music). The
+   helper `nextSubNumber(version)` returns it.
 3. **Fold small changes.** Fixes, refactors and deploy steps belong in the matching existing part
    or one final "fixes and deploy" part of the release. Do not create a top-level release or a new
    sub-item for every small change.

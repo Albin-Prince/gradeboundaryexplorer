@@ -23,8 +23,8 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 2 | Physical Education | 79,727 | AQA 8582; Edexcel 1PE0 (and Short Course 3PE0); OCR J587 | Live: AQA (12), Edexcel (12), Edexcel Short Course (6) and OCR (12) notes |
 | 3 | Design and Technology | 74,157 | AQA 8552; Edexcel 1DT0; OCR J310 | Live: AQA (9), Edexcel (9) and OCR (9) notes |
 | 4 | Food Preparation and Nutrition | 52,530 | AQA 8585; OCR J309 | Live: AQA (10) and OCR (10) notes |
-| 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Queued |
-| 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Queued |
+| 5 | Drama | 47,029 | AQA 8261; Edexcel 1DR0; OCR J316 | Live: AQA (11), Edexcel (10) and OCR (9) notes |
+| 6 | Music | 33,038 | AQA 8271; Edexcel 1MU0; OCR J536 | Live: AQA (10), Edexcel (10) and OCR (10) notes |
 | 7 | Sociology | 29,113 | AQA 8192 | Queued |
 | 8 | Media Studies | 27,036 | AQA 8572; OCR J200 | Queued |
 | 9 | Statistics | 26,071 | AQA 8382F / 8382H; Edexcel 1ST0 (Foundation and Higher) | Queued |

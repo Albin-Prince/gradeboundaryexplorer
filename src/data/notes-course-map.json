@@ -29,6 +29,13 @@
       "repoPath": "gcse/aqa/design-and-technology"
     },
     {
+      "courseSlug": "aqa-drama",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Drama",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/drama"
+    },
+    {
       "courseSlug": "aqa-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE English Language",
@@ -104,6 +111,13 @@
       "courseTitle": "AQA GCSE Mathematics (Higher)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/maths-higher"
+    },
+    {
+      "courseSlug": "aqa-music",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Music",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/music"
     },
     {
       "courseSlug": "aqa-physical-education",
@@ -197,6 +211,13 @@
       "repoPath": "gcse/edexcel/design-and-technology"
     },
     {
+      "courseSlug": "edexcel-drama",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Drama",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/drama"
+    },
+    {
       "courseSlug": "edexcel-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE English Language",
@@ -272,6 +293,13 @@
       "courseTitle": "Edexcel GCSE Mathematics (Higher)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/maths-higher"
+    },
+    {
+      "courseSlug": "edexcel-music",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Music",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/music"
     },
     {
       "courseSlug": "edexcel-physical-education",
@@ -379,6 +407,13 @@
       "repoPath": "gcse/ocr/design-and-technology"
     },
     {
+      "courseSlug": "ocr-drama",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Drama",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/drama"
+    },
+    {
       "courseSlug": "ocr-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE English Language",
@@ -440,6 +475,13 @@
       "courseTitle": "OCR GCSE Mathematics (Higher)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/maths-higher"
+    },
+    {
+      "courseSlug": "ocr-music",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Music",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/music"
     },
     {
       "courseSlug": "ocr-physical-education",

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Music",
+  "spec": "8271",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "8271-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/music/8271-course-overview.md",
+      "path": "gcse/aqa/music/8271-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How the listening exam, solo and ensemble performance and two compositions fit together, with marks, weightings and areas of study."
+    },
+    {
+      "specCode": "Area of Study 1",
+      "title": "Area of Study 1: Western Classical Tradition 1650–1910",
+      "slug": "8271-area-of-study-1-western-classical-tradition",
+      "order": 2,
+      "file": "gcse/aqa/music/8271-area-of-study-1-western-classical-tradition.md",
+      "path": "gcse/aqa/music/8271-area-of-study-1-western-classical-tradition.md",
+      "tier": "GCSE",
+      "description": "Area of Study 1: Western Classical Tradition 1650–1910: Baroque, Classical and Romantic genres, musical elements, ornaments, cadences and the Beethoven study piece."
+    },
+    {
+      "specCode": "Area of Study 2",
+      "title": "Area of Study 2: Popular Music",
+      "slug": "8271-area-of-study-2-popular-music",
+      "order": 3,
+      "file": "gcse/aqa/music/8271-area-of-study-2-popular-music.md",
+      "path": "gcse/aqa/music/8271-area-of-study-2-popular-music.md",
+      "tier": "GCSE",
+      "description": "Area of Study 2: Popular Music: Broadway, rock, film and gaming music and pop styles, with rhythm, harmony, structure, sonority and production terms."
+    },
+    {
+      "specCode": "Area of Study 3",
+      "title": "Area of Study 3: Traditional Music",
+      "slug": "8271-area-of-study-3-traditional-music",
+      "order": 4,
+      "file": "gcse/aqa/music/8271-area-of-study-3-traditional-music.md",
+      "path": "gcse/aqa/music/8271-area-of-study-3-traditional-music.md",
+      "tier": "GCSE",
+      "description": "Area of Study 3: Traditional Music: Blues, African and Caribbean fusion, contemporary Latin music, British folk and Esperanza Spalding's set songs."
+    },
+    {
+      "specCode": "Area of Study 4",
+      "title": "Area of Study 4: Western Classical Tradition since 1910",
+      "slug": "8271-area-of-study-4-western-classical-since-1910",
+      "order": 5,
+      "file": "gcse/aqa/music/8271-area-of-study-4-western-classical-since-1910.md",
+      "path": "gcse/aqa/music/8271-area-of-study-4-western-classical-since-1910.md",
+      "tier": "GCSE",
+      "description": "Area of Study 4: Western Classical Tradition since 1910: Copland, British composers, Kodály and Bartók, minimalism and Bartók's Hungarian Pictures."
+    },
+    {
+      "specCode": "Component 1 Section B",
+      "title": "Study Pieces for AoS1–4",
+      "slug": "8271-study-pieces",
+      "order": 6,
+      "file": "gcse/aqa/music/8271-study-pieces.md",
+      "path": "gcse/aqa/music/8271-study-pieces.md",
+      "tier": "GCSE",
+      "description": "Study Pieces for AoS1–4: Beethoven's Symphony No. 1, Queen's three songs, Esperanza Spalding's three songs and Bartók's Hungarian Pictures movements."
+    },
+    {
+      "specCode": "8271/P",
+      "title": "Performing Music (Component 2)",
+      "slug": "8271-performing-music",
+      "order": 7,
+      "file": "gcse/aqa/music/8271-performing-music.md",
+      "path": "gcse/aqa/music/8271-performing-music.md",
+      "tier": "GCSE",
+      "description": "Performing Music (Component 2): The solo and ensemble requirements, 4-minute combined minimum, ensemble balance, rehearsal and assessment criteria."
+    },
+    {
+      "specCode": "8271/C",
+      "title": "Composing Music (Component 3)",
+      "slug": "8271-composing-music",
+      "order": 8,
+      "file": "gcse/aqa/music/8271-composing-music.md",
+      "path": "gcse/aqa/music/8271-composing-music.md",
+      "tier": "GCSE",
+      "description": "Composing Music (Component 3): The set brief and free composition, 3-minute combined minimum, four-element rule, structure, development and recording."
+    },
+    {
+      "specCode": "8271/W",
+      "title": "Exam Skills and Command Words",
+      "slug": "8271-exam-skills-and-command-words",
+      "order": 9,
+      "file": "gcse/aqa/music/8271-exam-skills-and-command-words.md",
+      "path": "gcse/aqa/music/8271-exam-skills-and-command-words.md",
+      "tier": "GCSE",
+      "description": "Exam Skills and Command Words: Listening technique, notation reading, command words, precise musical vocabulary and extended-answer structure."
+    },
+    {
+      "specCode": "All components",
+      "title": "Exam Planning and Timing",
+      "slug": "8271-exam-planning-and-timing",
+      "order": 10,
+      "file": "gcse/aqa/music/8271-exam-planning-and-timing.md",
+      "path": "gcse/aqa/music/8271-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: A weekly revision plan, listening maps, exam timing, NEA milestones and final checks."
+    }
+  ]
+}

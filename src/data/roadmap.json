@@ -150,9 +150,75 @@
       "title": "GCSE Food Preparation and Nutrition notes",
       "summary": "Food Preparation and Nutrition notes for AQA and OCR.",
       "date": "2026-12-27"
+    },
+    {
+      "version": "0.26",
+      "title": "GCSE Drama notes",
+      "summary": "Drama notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
+    },
+    {
+      "version": "0.27",
+      "title": "GCSE Music notes",
+      "summary": "Music notes for AQA, Edexcel and OCR.",
+      "date": "2026-12-27"
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Music notes: OCR (J536)",
+      "description": "Added 10 original OCR GCSE Music notes (J536): Course Overview and Assessment; The Concerto Through Time; Rhythms of the World; Film Music; Conventions of Pop; Musical Elements and Listening Skills; Performing Music; Composing Music; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Music course at /courses/ocr-music/ with its Study Notes section.",
+      "version": "0.27",
+      "subNumber": 3,
+      "partTitle": "OCR (J536)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Music notes: Edexcel (1MU0)",
+      "description": "Added 10 original Edexcel GCSE Music notes (1MU0): Course Overview and Assessment; Instrumental Music 1700–1820; Vocal Music; Music for Stage and Screen; Fusions; Musical Elements and Vocabulary; Performing Music (Component 1); Composing Music (Component 2); Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Music course at /courses/edexcel-music/ with its Study Notes section.",
+      "version": "0.27",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1MU0)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Music notes: AQA (8271)",
+      "description": "Added 10 original AQA GCSE Music notes (8271): Course Overview and Assessment; Area of Study 1: Western Classical Tradition 1650–1910; Area of Study 2: Popular Music; Area of Study 3: Traditional Music; Area of Study 4: Western Classical Tradition since 1910; Study Pieces for AoS1–4; Performing Music (Component 2); Composing Music (Component 3); Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Music course at /courses/aqa-music/ with its Study Notes section.",
+      "version": "0.27",
+      "subNumber": 1,
+      "partTitle": "AQA (8271)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Drama notes: OCR (J316)",
+      "description": "Added 9 original OCR GCSE Drama notes (J316): Course Overview and Assessment; Theatre Roles, Staging and Performance Skills; Devising Drama: Stimulus, Portfolio and Evaluation; Devising Drama: Performance or Design; Presenting and Performing Texts; Set Text Study (Written Exam Section A); Live Theatre Evaluation (Written Exam Section B); Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the OCR GCSE Drama course at /courses/ocr-drama/ with its Study Notes section.",
+      "version": "0.26",
+      "subNumber": 3,
+      "partTitle": "OCR (J316)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Drama notes: Edexcel (1DR0)",
+      "description": "Added 10 original Edexcel GCSE Drama notes (1DR0): Course Overview and Assessment; Theatre Roles, Staging and Performance Skills; Component 1 Devising: Portfolio; Component 1 Devising: Performance or Design; Component 2 Performance from Text; Component 3 Section A: Bringing Texts to Life; Component 3 Set Texts: List A and List B; Component 3 Section B: Live Theatre Evaluation; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the Edexcel GCSE Drama course at /courses/edexcel-drama/ with its Study Notes section.",
+      "version": "0.26",
+      "subNumber": 2,
+      "partTitle": "Edexcel (1DR0)"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Drama notes: AQA (8261)",
+      "description": "Added 11 original AQA GCSE Drama notes (8261): Course Overview and Assessment; Theatre Roles and Terminology; Set Play Study: Context, Plot and Characters; Set Play: Directing, Acting and Design Questions; Live Theatre Evaluation; Devising Drama: Stimulus, Research and Log; Devising Drama: Log Analysis, Evaluation and Performance; Texts in Practice: Two Extracts; Performance Skills and Design Choices; Exam Skills and Command Words; Exam Planning and Timing. Each note has key terms, a mark scheme in plain words, exam tips, common mistakes, a worked example with a model answer, and two original assessment map and revision planning diagrams. Added the AQA GCSE Drama course at /courses/aqa-drama/ with its Study Notes section.",
+      "version": "0.26",
+      "subNumber": 1,
+      "partTitle": "AQA (8261)"
+    },
     {
       "date": "2026-12-27",
       "tag": "notes",

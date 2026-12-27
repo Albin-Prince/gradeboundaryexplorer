@@ -338,6 +338,12 @@ for (const [course, sampleNeedle] of [
   ["edexcel-chemistry", "Formulae, Equations and Hazards"],
   ["ocr-chemistry", "Practical Skills"],
   ["ocr-b-chemistry", "Ideas about Science"],
+  ["aqa-drama", "Theatre Roles and Terminology"],
+  ["edexcel-drama", "Performance from Text"],
+  ["ocr-drama", "Presenting and Performing Texts"],
+  ["aqa-music", "Study Pieces"],
+  ["edexcel-music", "Instrumental Music 1700–1820"],
+  ["ocr-music", "Rhythms of the World"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -370,14 +376,14 @@ if (!roadmap.includes("Public roadmap page added")) {
 }
 if (
   !roadmap.includes('data-roadmap-version="0.1"') ||
-  !roadmap.includes('data-roadmap-version="0.25"')
+  !roadmap.includes('data-roadmap-version="0.27"')
 ) {
   failures.push("roadmap page is missing its numbered top-level releases");
 }
-if (!roadmap.includes('id="v0.25.1"') || !roadmap.includes('href="#v0.25.1"')) {
+if (!roadmap.includes('id="v0.27.1"') || !roadmap.includes('href="#v0.27.1"')) {
   failures.push("roadmap page is missing sub-item anchor links");
 }
-if (!roadmap.includes('data-roadmap-part="0.25.1"') || !roadmap.includes("data-roadmap-timeline")) {
+if (!roadmap.includes('data-roadmap-part="0.27.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
 if (
