@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Mathematics",
+  "spec": "J560 Foundation",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "J560",
+      "title": "Number",
+      "slug": "J560-number",
+      "order": 1,
+      "file": "gcse/ocr/maths-foundation/J560-number.md",
+      "path": "gcse/ocr/maths-foundation/J560-number.md",
+      "tier": "Foundation",
+      "description": "Integers, place value, factors and multiples, fractions, decimals, powers, standard form, rounding, estimation and limits of accuracy."
+    },
+    {
+      "specCode": "J560",
+      "title": "Algebra Basics",
+      "slug": "J560-algebra-basics",
+      "order": 2,
+      "file": "gcse/ocr/maths-foundation/J560-algebra-basics.md",
+      "path": "gcse/ocr/maths-foundation/J560-algebra-basics.md",
+      "tier": "Foundation",
+      "description": "Algebra vocabulary, collecting like terms, expanding and factorising, substitution, formulae, changing the subject and function machines."
+    },
+    {
+      "specCode": "J560",
+      "title": "Equations and Inequalities",
+      "slug": "J560-equations-and-inequalities",
+      "order": 3,
+      "file": "gcse/ocr/maths-foundation/J560-equations-and-inequalities.md",
+      "path": "gcse/ocr/maths-foundation/J560-equations-and-inequalities.md",
+      "tier": "Foundation",
+      "description": "Linear equations, quadratic equations by factorising, simultaneous linear equations, graphical solutions and linear inequalities on a number line."
+    },
+    {
+      "specCode": "J560",
+      "title": "Sequences",
+      "slug": "J560-sequences",
+      "order": 4,
+      "file": "gcse/ocr/maths-foundation/J560-sequences.md",
+      "path": "gcse/ocr/maths-foundation/J560-sequences.md",
+      "tier": "Foundation",
+      "description": "Term-to-term rules, the nth term of arithmetic sequences, using nth-term formulae and triangular, square and cube numbers."
+    },
+    {
+      "specCode": "J560",
+      "title": "Graphs",
+      "slug": "J560-graphs",
+      "order": 5,
+      "file": "gcse/ocr/maths-foundation/J560-graphs.md",
+      "path": "gcse/ocr/maths-foundation/J560-graphs.md",
+      "tier": "Foundation",
+      "description": "Coordinates, tables of values, straight-line graphs y = mx + c, parallel lines, quadratic graphs, graph transformations and real-life graphs."
+    },
+    {
+      "specCode": "J560",
+      "title": "Ratio, Proportion and Rates",
+      "slug": "J560-ratio-proportion-and-rates",
+      "order": 6,
+      "file": "gcse/ocr/maths-foundation/J560-ratio-proportion-and-rates.md",
+      "path": "gcse/ocr/maths-foundation/J560-ratio-proportion-and-rates.md",
+      "tier": "Foundation",
+      "description": "Simplifying and sharing in ratios, direct and inverse proportion, and rates including speed, unit pricing and pay."
+    },
+    {
+      "specCode": "J560",
+      "title": "Percentages and Interest",
+      "slug": "J560-percentages-and-interest",
+      "order": 7,
+      "file": "gcse/ocr/maths-foundation/J560-percentages-and-interest.md",
+      "path": "gcse/ocr/maths-foundation/J560-percentages-and-interest.md",
+      "tier": "Foundation",
+      "description": "Fraction, decimal and percentage conversions, percentage change with multipliers, reverse percentages, simple interest, compound interest and depreciation."
+    },
+    {
+      "specCode": "J560",
+      "title": "Geometry Basics and Angles",
+      "slug": "J560-geometry-basics-and-angles",
+      "order": 8,
+      "file": "gcse/ocr/maths-foundation/J560-geometry-basics-and-angles.md",
+      "path": "gcse/ocr/maths-foundation/J560-geometry-basics-and-angles.md",
+      "tier": "Foundation",
+      "description": "Angle facts, triangles, quadrilaterals, polygons, circle vocabulary, 3D solids, plans and elevations, scale drawings and bearings."
+    },
+    {
+      "specCode": "J560",
+      "title": "Perimeter, Area and Volume",
+      "slug": "J560-perimeter-area-and-volume",
+      "order": 9,
+      "file": "gcse/ocr/maths-foundation/J560-perimeter-area-and-volume.md",
+      "path": "gcse/ocr/maths-foundation/J560-perimeter-area-and-volume.md",
+      "tier": "Foundation",
+      "description": "Units, perimeter, arcs, area of triangles and quadrilaterals, circles and sectors, surface area and volume of solids including cylinders, cones and spheres."
+    },
+    {
+      "specCode": "J560",
+      "title": "Pythagoras and Trigonometry",
+      "slug": "J560-pythagoras-and-trigonometry",
+      "order": 10,
+      "file": "gcse/ocr/maths-foundation/J560-pythagoras-and-trigonometry.md",
+      "path": "gcse/ocr/maths-foundation/J560-pythagoras-and-trigonometry.md",
+      "tier": "Foundation",
+      "description": "Pythagoras' theorem in right-angled triangles, the trigonometric ratios sin, cos and tan, missing sides and angles, and exact values."
+    },
+    {
+      "specCode": "J560",
+      "title": "Transformations and Constructions",
+      "slug": "J560-transformations-and-constructions",
+      "order": 11,
+      "file": "gcse/ocr/maths-foundation/J560-transformations-and-constructions.md",
+      "path": "gcse/ocr/maths-foundation/J560-transformations-and-constructions.md",
+      "tier": "Foundation",
+      "description": "Ruler and compass constructions, loci, reflections, rotations, translations, column vectors, congruence, similarity and enlargements."
+    },
+    {
+      "specCode": "J560",
+      "title": "Probability",
+      "slug": "J560-probability",
+      "order": 12,
+      "file": "gcse/ocr/maths-foundation/J560-probability.md",
+      "path": "gcse/ocr/maths-foundation/J560-probability.md",
+      "tier": "Foundation",
+      "description": "The probability scale, equally likely outcomes, relative frequency, expected frequency, sample spaces, Venn diagrams, two-way tables and tree diagrams."
+    },
+    {
+      "specCode": "J560",
+      "title": "Statistics",
+      "slug": "J560-statistics",
+      "order": 13,
+      "file": "gcse/ocr/maths-foundation/J560-statistics.md",
+      "path": "gcse/ocr/maths-foundation/J560-statistics.md",
+      "tier": "Foundation",
+      "description": "Sampling and bias, charts and tables, averages and range, grouped frequency estimates, misleading graphs, scatter diagrams, correlation and outliers."
+    }
+  ]
+}

@@ -92,6 +92,13 @@
       "repoPath": "gcse/ocr/chemistry"
     },
     {
+      "courseSlug": "ocr-maths-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Mathematics (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/maths-foundation"
+    },
+    {
       "courseSlug": "ocr-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Physics",
