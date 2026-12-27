@@ -7,7 +7,7 @@
 | Component 1: Principles of Design and Technology (1DT0/1A–1F) | 1 h 45 min | 100 | 50% | Written exam: Section A core content (40 marks, including 10 marks of calculation) and Section B chosen material category (60 marks, including 5 marks of calculation) |
 | Component 2: Non-examined assessment (1DT0/02) | Project | 100 | 50% | Design and make project from Pearson's contextual challenge: Investigate (16), Design (42), Make (36), Evaluate (6) |
 
-The qualification is linear and untiered, so every student sits the same exam and can achieve grades 9 to 1. The written paper is worth half the GCSE and the design and make project is worth the other half.
+The qualification is linear and untiered, so every student follows the same assessment structure and can achieve grades 9 to 1. The written paper is worth half the GCSE and the design and make project is worth the other half.
 
 ## 2. What you need to know
 

@@ -77,7 +77,7 @@ NEA criteria use levels of response and a best-fit approach. A middle Investigat
 2. Write specification points that can be measured and tested.
 3. Show your best-fit evidence clearly with headings matching the four parts.
 4. Record testing, modifications and user feedback as they happen.
-6. Write the evaluation against your original specification criteria, not after the fact.
+5. Write the evaluation against your original specification criteria, not after the fact.
 
 ## 7. Common mistakes
 
