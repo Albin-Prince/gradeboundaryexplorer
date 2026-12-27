@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { getSectionPublic } from "@/lib/courses.functions";
 import { NoteReader } from "@/components/courses/NoteReader";
+import { extractNoteDescription, findTopicBySlug } from "@/lib/notes";
 import { pageHead } from "@/lib/seo";
 import { readStaticNoteHydration } from "@/lib/static-page";
 
@@ -35,6 +36,29 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
     const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "course";
     const section = /^[a-z0-9-]+$/.test(params.section) ? params.section : "section";
     const topic = /^[A-Za-z0-9._-]+$/.test(params.topic) ? params.topic : "note";
+    const hydration = readStaticNoteHydration();
+    if (
+      hydration &&
+      hydration.kind === "note" &&
+      hydration.courseSlug === params.slug &&
+      hydration.sectionSlug === params.section &&
+      hydration.topicSlug === params.topic
+    ) {
+      const found = findTopicBySlug(hydration.manifest, params.topic);
+      if (found) {
+        const manifest = hydration.manifest;
+        const label =
+          [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ") ||
+          hydration.courseTitle;
+        const specPrefix = found.topic.specCode ? `${found.topic.specCode} ` : "";
+        const title = `${specPrefix}${found.topic.title} — ${label} revision notes | Grade Explorer`;
+        const description =
+          found.topic.description ||
+          (hydration.markdown ? extractNoteDescription(hydration.markdown, 155) : "") ||
+          `Revision notes for ${found.topic.title} (${hydration.courseTitle}) on Grade Explorer.`;
+        return pageHead({ title, description, path: `/courses/${slug}/${section}/${topic}` });
+      }
+    }
     return pageHead({
       title: "Revision note — Grade Explorer",
       description: "Free GCSE and A-level revision notes on Grade Explorer.",

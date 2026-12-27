@@ -57,6 +57,25 @@ export const Route = createFileRoute("/courses/$slug/$section/")({
   head: ({ params }) => {
     const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "course";
     const section = /^[a-z0-9-]+$/.test(params.section) ? params.section : "section";
+    const hydration = readStaticNoteHydration();
+    if (
+      hydration &&
+      hydration.kind === "list" &&
+      hydration.courseSlug === params.slug &&
+      hydration.sectionSlug === params.section
+    ) {
+      const manifest = hydration.manifest;
+      const label =
+        [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ") ||
+        hydration.courseTitle;
+      const spec = manifest.spec ? ` (${manifest.spec})` : "";
+      const count = manifest.topics.length;
+      return pageHead({
+        title: `${label} revision notes${spec} | Grade Explorer`,
+        description: `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples.`,
+        path: `/courses/${slug}/${section}`,
+      });
+    }
     return pageHead({
       title: "Past papers and revision notes — Grade Explorer",
       description:
