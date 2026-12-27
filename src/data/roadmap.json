@@ -3,6 +3,12 @@
   "entries": [
     {
       "date": "2026-12-27",
+      "tag": "feature",
+      "title": "Flat routing rules for notes and courses",
+      "description": "Replaced the per-course _routes.json include list (51 rules and growing with every new course) with a flat 17-rule configuration: dynamic APIs, one /courses/* wildcard for course and paper pages, and wildcard exclusions for /courses/*/study-notes/* plus the pre-rendered GCSE and A-Level course hubs. Static note lists and note pages stay pre-rendered on the CDN with no worker requests, and the rule count no longer grows when notes or courses are added."
+    },
+    {
+      "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE Maths notes: KaTeX inequality fix",
       "description": "Replaced raw less-than and greater-than signs inside KaTeX formulas with lt and gt across 37 GCSE Mathematics notes, fixing parse errors on six live note pages so inequalities render correctly. No wording or mathematics changed."

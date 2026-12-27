@@ -42,33 +42,79 @@ const includeRules = Array.isArray(routeConfig.include) ? routeConfig.include : 
 const excludeRules = Array.isArray(routeConfig.exclude) ? routeConfig.exclude : [];
 const routeRules = includeRules.length + excludeRules.length;
 if (routeRules > 100) failures.push(`_routes.json has ${routeRules} rules; Cloudflare allows 100`);
-if (routeRules > 60) {
+if (routeRules > 25) {
   failures.push(
-    `_routes.json has ${routeRules} rules; static pages should use the narrow include list, not per-page rules`,
+    `_routes.json has ${routeRules} rules; flat routing must stay at 25 or fewer, with no per-course or per-note rules`,
+  );
+}
+const courseIncludes = includeRules.filter((rule) => rule.startsWith("/courses"));
+if (courseIncludes.length !== 1 || courseIncludes[0] !== "/courses/*") {
+  failures.push("_routes.json must route all course pages with the single /courses/* wildcard");
+}
+const noteExcludes = excludeRules.filter((rule) => rule.includes("study-notes"));
+if (noteExcludes.length !== 1 || noteExcludes[0] !== "/courses/*/study-notes/*") {
+  failures.push(
+    "_routes.json must keep every note page on the CDN with the single /courses/*/study-notes/* wildcard",
   );
 }
 function matchesRule(pattern, pathname) {
+  const source = pattern
+    .split("*")
+    .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join(".*");
+  if (new RegExp(`^${source}$`).test(pathname)) return true;
+  // Cloudflare's `/foo/*` also matches `/foo`; do the same for a trailing wildcard.
   if (pattern.endsWith("/*")) {
-    const prefix = pattern.slice(0, -1);
-    return pathname.startsWith(prefix) || pathname === pattern.slice(0, -2);
+    const bare = pattern
+      .slice(0, -2)
+      .split("*")
+      .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join(".*");
+    return new RegExp(`^${bare}$`).test(pathname);
   }
-  return pathname === pattern;
+  return false;
 }
 function matchesInclude(pathname) {
   return includeRules.some((pattern) => matchesRule(pattern, pathname));
+}
+function matchesExclude(pathname) {
+  return excludeRules.some((pattern) => matchesRule(pattern, pathname));
+}
+function routesToWorker(pathname) {
+  return matchesInclude(pathname) && !matchesExclude(pathname);
 }
 if (!includeRules.includes("/api/*")) failures.push("_routes.json include is missing /api/*");
 if (!includeRules.includes("/_serverFn/*")) {
   failures.push("_routes.json include is missing /_serverFn/*");
 }
-if (!matchesInclude("/courses/physics") || !matchesInclude("/courses/physics/")) {
+if (!routesToWorker("/courses/physics") || !routesToWorker("/courses/physics/")) {
   failures.push("_routes.json does not route dynamic course pages to the worker");
 }
-if (matchesInclude("/gcse/aqa/mathematics/")) {
-  failures.push("static GCSE pages must not be matched by _routes.json include");
+if (
+  !routesToWorker("/courses/physics/past-papers") ||
+  !routesToWorker("/courses/physics/past-papers/")
+) {
+  failures.push("_routes.json does not route dynamic paper sections to the worker");
 }
-if (matchesInclude("/assets/app.js") || matchesInclude("/data/gcse.json")) {
-  failures.push("static assets must not be matched by _routes.json include");
+for (const staticPath of [
+  "/courses",
+  "/courses/",
+  "/courses/gcse",
+  "/courses/gcse/",
+  "/courses/gcse/aqa/",
+  "/courses/a-level",
+  "/courses/a-level/",
+  "/courses/a-level/aqa/",
+]) {
+  if (routesToWorker(staticPath)) {
+    failures.push(`_routes.json routes static course hub ${staticPath} to the worker`);
+  }
+}
+if (routesToWorker("/gcse/aqa/mathematics/")) {
+  failures.push("static GCSE pages must not be routed to the worker");
+}
+if (routesToWorker("/assets/app.js") || routesToWorker("/data/gcse.json")) {
+  failures.push("static assets must not be routed to the worker");
 }
 
 const notFound = read("404.html");
@@ -78,7 +124,7 @@ if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
 if (!notFound.includes('name="robots" content="noindex"')) {
   failures.push("dist/404.html is not marked noindex");
 }
-if (matchesInclude("/404.html")) {
+if (routesToWorker("/404.html")) {
   failures.push("_routes.json must not route /404.html to the worker");
 }
 
@@ -202,17 +248,18 @@ if (
 if (!firstNote.includes('data-static-page="1"')) {
   failures.push("Static note page is missing the static-page marker");
 }
-if (
-  matchesInclude("/courses/physics/study-notes") ||
-  matchesInclude("/courses/physics/study-notes/")
-) {
-  failures.push("_routes.json routes the static notes topic list to the worker");
-}
-if (
-  matchesInclude("/courses/physics/study-notes/4.5.1-forces-and-their-interactions") ||
-  matchesInclude("/courses/physics/study-notes/4.5.1-forces-and-their-interactions/")
-) {
-  failures.push("_routes.json routes the static first note to the worker");
+for (const staticPath of [
+  "/courses/physics/study-notes",
+  "/courses/physics/study-notes/",
+  "/courses/physics/study-notes/4.5.1-forces-and-their-interactions",
+  "/courses/physics/study-notes/4.5.1-forces-and-their-interactions/",
+]) {
+  if (routesToWorker(staticPath)) {
+    failures.push(`_routes.json routes static notes page ${staticPath} to the worker`);
+  }
+  if (!matchesExclude(staticPath)) {
+    failures.push(`_routes.json note wildcard does not cover ${staticPath}`);
+  }
 }
 try {
   const notesStatic = JSON.parse(
@@ -223,8 +270,11 @@ try {
   if (notePaths.length === 0) failures.push("notes-static.json has no static note pages");
   let hydrated = 0;
   for (const notePath of notePaths) {
-    if (matchesInclude(notePath) || matchesInclude(`${notePath}/`)) {
+    if (routesToWorker(notePath) || routesToWorker(`${notePath}/`)) {
       failures.push(`_routes.json routes static note page ${notePath} to the worker`);
+    }
+    if (!matchesExclude(notePath) || !matchesExclude(`${notePath}/`)) {
+      failures.push(`_routes.json note wildcard does not cover ${notePath}`);
     }
     const page = notePages[notePath];
     const htmlPath = path.join(dist, notePath, "index.html");
@@ -331,7 +381,7 @@ if (!roadmap.includes('data-static-page="1"')) {
 if (!roadmap.includes('href="/roadmap/"')) {
   failures.push("roadmap page footer has no roadmap link");
 }
-if (matchesInclude("/roadmap") || matchesInclude("/roadmap/")) {
+if (routesToWorker("/roadmap") || routesToWorker("/roadmap/")) {
   failures.push("_routes.json routes the static roadmap page to the worker");
 }
 
