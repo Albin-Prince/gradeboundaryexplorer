@@ -169,6 +169,13 @@
       "repoPath": "gcse/ocr/chemistry"
     },
     {
+      "courseSlug": "ocr-computer-science",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Computer Science",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/computer-science"
+    },
+    {
       "courseSlug": "ocr-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE English Language",

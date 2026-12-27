@@ -13,7 +13,7 @@ images/<board>/<subject>/                     images used by those notes
 ```
 
 - `<board>` is lowercase: `aqa`, `edexcel`, `ocr`, …
-- `<subject>` is lowercase, such as `physics`, `chemistry`, `biology`, or `maths-foundation` / `maths-higher` for Mathematics.
+- `<subject>` is lowercase, such as `physics`, `chemistry`, `biology`, `maths-foundation` / `maths-higher` for Mathematics, `history`, `geography`, `geography-a` / `geography-b`, or `computer-science`.
 - `<speccode>-<slug>` starts with the specification code (`4.5.1`, `8463`, …) followed by a short slug of the topic title.
 - Subject manifests use this shape:
 
@@ -51,7 +51,7 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 
 ## What is here today
 
-GCSE notes cover Physics, Chemistry, Biology, Mathematics, English Language and English Literature. Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier. English covers AQA, Edexcel and OCR for both English Language and English Literature.
+GCSE notes cover Physics, Chemistry, Biology, Mathematics, English Language, English Literature, History, Geography and Computer Science. Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier. English covers AQA, Edexcel and OCR for both English Language and English Literature. History covers AQA 8145, Edexcel 1HI0, OCR B J411 and OCR A J410. Geography covers AQA 8035, Edexcel A 1GA0, Edexcel B 1GB0, OCR B J384 and OCR A J383. Computer Science covers AQA 8525, Edexcel 1CP2 and OCR J277.
 
 ### Physics
 
@@ -117,6 +117,39 @@ Every Language note has simple English, short sections, key terms, a mark scheme
 | **OCR** (`gcse/ocr/english-literature/`) | GCSE English Literature J352 | 9 | Component 01 and Component 02 overviews, Shakespeare, the 19th-century novel, modern text, poetry anthology, unseen poetry, using quotations, and planning under time. Files are named `J352-<slug>.md`. |
 
 Set-text notes are text-agnostic where the board offers choices: each has a worked example from a common set text and names the other choices so students can apply the method to their own text. Every Literature note has simple English, short sections, key terms, a mark scheme in plain words, exam tips, common mistakes, short quotations and model paragraphs or sentence starters. Each course has two original diagrams in `images/<board>/english-literature/` (an essay planning grid and a poetry comparison grid).
+
+### History
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/history/`) | GCSE History 8145 | 9 | Paper 1 and Paper 2 overviews; period study, wider world depth study, thematic study, and British depth study with historic environment skills notes that work for any option; sources and interpretations method with exam-style guidance; significance, change and continuity method; exam planning and timing. Files are named `8145-<slug>.md`. |
+| **Edexcel** (`gcse/edexcel/history/`) | GCSE History 1HI0 | 10 | Paper 1, Paper 2 and Paper 3 overviews; thematic study and historic environment, period study, British depth study and modern depth study skills notes that work for any option; sources and interpretations method with exam-style guidance; significance, change and continuity method; exam planning and timing. Files are named `1HI0-<slug>.md`. |
+| **OCR B** (`gcse/ocr/history-b/`) | GCSE History B (Schools History Project) J411 | 11 | Paper 1, Paper 2 and Paper 3 overviews; thematic study, British depth study, History Around Us site study, world period study and world depth study skills notes that work for any option or site; sources and interpretations method with exam-style guidance; significance, change and continuity method; exam planning and timing. Files are named `J411-<slug>.md`. |
+| **OCR A** (`gcse/ocr/history-a/`) | GCSE History A (Explaining the Modern World) J410 | 10 | Paper 1, Paper 2 and Paper 3 overviews; period study, non-British depth study, British thematic study, and British depth study with historic environment skills notes that work for any option; sources and interpretations method with exam-style guidance; significance, change and continuity method; exam planning and timing. Files are named `J410-<slug>.md`. |
+
+Set-option notes name the current options on each board and teach the skills for that section, so they still apply if a school's options change. Every History note has simple English, short sections, key terms, a mark scheme in plain words, exam tips, common mistakes and practice material. Each course has two original diagrams in `images/<board>/history/` (essay planning or paper question maps, and source or interpretation method grids).
+
+### Geography
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/geography/`) | GCSE Geography 8035 | 13 | Paper 1, Paper 2 and Paper 3 overviews; The Challenge of Natural Hazards, The Living World, Physical Landscapes in the UK, Urban Issues and Challenges, The Changing Economic World, The Challenge of Resource Management; fieldwork and geographical skills; Paper 3 issue evaluation; case studies with named examples; exam planning and timing. Files are named `8035-<slug>.md`. |
+| **Edexcel A** (`gcse/edexcel/geography-a/`) | GCSE Geography A 1GA0 | 12 | Paper 1, Paper 2 and Paper 3 overviews; Changing Landscapes of the UK, Weather Hazards and Climate Change, Ecosystems, Biodiversity and Management, Changing Cities, Global Development, Resource Management; fieldwork and UK challenges; case studies with named examples; exam planning and timing. Files are named `1GA0-<slug>.md`. |
+| **Edexcel B** (`gcse/edexcel/geography-b/`) | GCSE Geography B 1GB0 | 15 | Paper 1, Paper 2 and Paper 3 overviews; Hazardous Earth, Development Dynamics, Challenges of an Urbanising World, The UK's Evolving Physical Landscape, The UK's Evolving Human Landscape, Geographical Investigations: Fieldwork, People and the Biosphere, Forests Under Threat, Consuming Energy Resources; Paper 3 Making Geographical Decisions; case studies with named examples; exam planning and timing. Files are named `1GB0-<slug>.md`. |
+| **OCR B** (`gcse/ocr/geography-b/`) | GCSE Geography B (Geography for Enquiring Minds) J384 | 15 | Paper 1, Paper 2 and Paper 3 overviews; Global Hazards, Changing Climate, Distinctive Landscapes, Sustaining Ecosystems, Urban Futures, Dynamic Development, UK in the 21st Century, Resource Reliance; fieldwork and geographical skills; Paper 3 decision-making exercise; case studies with named examples; exam planning and timing. Files are named `J384-<slug>.md`. |
+| **OCR A** (`gcse/ocr/geography-a/`) | GCSE Geography A (Geographical Themes) J383 | 12 | Paper 1, Paper 2 and Paper 3 overviews; Landscapes of the UK, People of the UK, UK Environmental Challenges, Ecosystems of the Planet, People of the Planet, Environmental Threats to Our Planet; fieldwork and geographical skills; case studies with named examples; exam planning and timing. Files are named `J383-<slug>.md`. |
+
+OCR Geography A uses the official code **J383** and OCR Geography B uses the official code **J384**. Every Geography note has simple English, short sections, key terms, a mark scheme in plain words, exam tips and common mistakes. Case study notes give named examples students can learn. Each course has two original diagrams in `images/<board>/geography*/` (fieldwork enquiry cycle or decision-making grids, and a paper map or case study grid).
+
+### Computer Science
+
+| Board and course | Specification | Notes | Coverage |
+| --- | --- | --- | --- |
+| **AQA** (`gcse/aqa/computer-science/`) | GCSE Computer Science 8525 | 12 | Paper 1 and Paper 2 overviews; algorithms and computational thinking; programming fundamentals; data representation (binary, hex and data units); computer systems, architecture and Boolean logic; computer networks and protocols; cyber security; relational databases and SQL; legal, ethical and environmental impacts; programming project skills (design, test and refine); exam planning, timing and model answers. Files are named `8525-<slug>.md`. |
+| **Edexcel** (`gcse/edexcel/computer-science/`) | GCSE Computer Science 1CP2 | 12 | Paper 1 and Paper 2 overviews; algorithms and computational thinking; programming fundamentals in Python; data representation; computer systems, architecture and Boolean logic; networks and protocols; cyber security; relational databases and SQL (enrichment: not assessed in 1CP2); legal, ethical and environmental impacts; programming project skills; exam planning, timing and model answers. Files are named `1CP2-<slug>.md`. |
+| **OCR** (`gcse/ocr/computer-science/`) | GCSE Computer Science J277 | 12 | Paper 1 and Paper 2 overviews; algorithms and computational thinking; programming fundamentals and robust programs; data representation; computer systems, architecture and Boolean logic; networks and protocols; cyber security; relational databases and SQL; legal, ethical, cultural and environmental impacts; programming project skills; exam planning, timing and model answers. Files are named `J277-<slug>.md`. |
+
+Every Computer Science note has simple English, short sections, key terms, a mark scheme in plain words, exam tips, common mistakes, fenced code samples (Python 3 and SQL) and worked binary and hexadecimal examples where relevant. AQA 8525 notes flag content removed from the current specification for first exam in 2027. Each course has two original diagrams in `images/<board>/computer-science/` (a binary-search flowchart and a binary and hexadecimal place-value chart). The Edexcel 1CP2 databases note is extra enrichment because databases and SQL are not assessed in 1CP2.
 
 ## Caching and updates
 
