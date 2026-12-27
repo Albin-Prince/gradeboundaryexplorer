@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Food Preparation and Nutrition",
+  "spec": "J309",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "J309-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-course-overview.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course Overview and Assessment: How the written paper and the two non-exam assessment tasks fit together, with marks, timings and revision priorities."
+    },
+    {
+      "specCode": "Content area A",
+      "title": "Food, Nutrition and Health",
+      "slug": "J309-food-nutrition-and-health",
+      "order": 2,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-nutrition-and-health.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-nutrition-and-health.md",
+      "tier": "GCSE",
+      "description": "Food, Nutrition and Health: Macronutrients, micronutrients, energy and nutritional needs across life stages, diet-related health and balanced diets."
+    },
+    {
+      "specCode": "Content area C",
+      "title": "Food Science",
+      "slug": "J309-food-science",
+      "order": 3,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-science.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-science.md",
+      "tier": "GCSE",
+      "description": "Food Science: Cooking methods, heat transfer, and the functional and chemical properties of ingredients such as proteins, carbohydrates and fats."
+    },
+    {
+      "specCode": "Content area C and D",
+      "title": "Food Safety",
+      "slug": "J309-food-safety",
+      "order": 4,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-safety.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-safety.md",
+      "tier": "GCSE",
+      "description": "Food Safety: Microorganisms, food poisoning, food storage, temperatures, cross-contamination, personal hygiene and kitchen safety."
+    },
+    {
+      "specCode": "Content area B",
+      "title": "Food Choice",
+      "slug": "J309-food-choice",
+      "order": 5,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-choice.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-choice.md",
+      "tier": "GCSE",
+      "description": "Food Choice: Factors that affect food choice, including culture, religion, cost, availability, health, ethics, advertising and food labelling."
+    },
+    {
+      "specCode": "Content area B",
+      "title": "Food Provenance and Sustainability",
+      "slug": "J309-food-provenance",
+      "order": 6,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-provenance.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-provenance.md",
+      "tier": "GCSE",
+      "description": "Food Provenance and Sustainability: Where food comes from, food miles, seasonality, farming, processing, food waste, fair trade and environmental impact."
+    },
+    {
+      "specCode": "Content area D",
+      "title": "Food Preparation Skills and Cooking Methods",
+      "slug": "J309-food-preparation-skills",
+      "order": 7,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-preparation-skills.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-preparation-skills.md",
+      "tier": "GCSE",
+      "description": "Food Preparation Skills and Cooking Methods: Knife skills, weighing and measuring, equipment, cooking methods, sauce making, dough, raising agents, setting mixtures and presentation."
+    },
+    {
+      "specCode": "J309/02–05",
+      "title": "Non-Exam Assessment: Food Investigation and Food Preparation",
+      "slug": "J309-nea-food-investigation-and-preparation",
+      "order": 8,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-nea-food-investigation-and-preparation.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-nea-food-investigation-and-preparation.md",
+      "tier": "GCSE",
+      "description": "Non-Exam Assessment: Food Investigation and Food Preparation: How to plan, carry out, record and evaluate the food investigation and food preparation assessment tasks."
+    },
+    {
+      "specCode": "J309/01",
+      "title": "Exam Skills and Command Words",
+      "slug": "J309-exam-skills-and-command-words",
+      "order": 9,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-exam-skills-and-command-words.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-exam-skills-and-command-words.md",
+      "tier": "GCSE",
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, data questions and applied food examples."
+    },
+    {
+      "specCode": "All components",
+      "title": "Exam Planning and Timing",
+      "slug": "J309-exam-planning-and-timing",
+      "order": 10,
+      "file": "gcse/ocr/food-preparation-and-nutrition/J309-exam-planning-and-timing.md",
+      "path": "gcse/ocr/food-preparation-and-nutrition/J309-exam-planning-and-timing.md",
+      "tier": "GCSE",
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, NEA milestones and final checks."
+    }
+  ]
+}
