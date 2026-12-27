@@ -60,6 +60,10 @@ function ReadingFrame({
 }) {
   const title = heading ?? topic?.title ?? sectionTitle;
   const tag = eyebrow ?? (topic?.specCode ? `Spec ${topic.specCode}` : "Revision notes");
+  // Built static notes reload the pre-rendered CDN page, so clicking between
+  // built notes makes no worker request. An unbuilt notes section uses the
+  // client fetch fallback instead.
+  const reloadStatic = Boolean(readStaticNoteHydration());
   return (
     <div>
       <section className="hero-surface">
@@ -79,6 +83,7 @@ function ReadingFrame({
             <Link
               to="/courses/$slug/$section/"
               params={{ slug: courseSlug, section: sectionSlug }}
+              reloadDocument={reloadStatic}
               className="hover:text-primary"
             >
               {sectionTitle}
@@ -92,6 +97,7 @@ function ReadingFrame({
             <Link
               to="/courses/$slug/$section/"
               params={{ slug: courseSlug, section: sectionSlug }}
+              reloadDocument={reloadStatic}
               className="btn btn-outline btn-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -143,12 +149,14 @@ function Pager({
   prev: NoteTopic | null;
   next: NoteTopic | null;
 }) {
+  const reloadStatic = Boolean(readStaticNoteHydration());
   return (
     <nav aria-label="Topic navigation" className="grid grid-cols-2 gap-2 sm:gap-3">
       {prev ? (
         <Link
           to="/courses/$slug/$section/$topic/"
           params={{ slug: courseSlug, section: sectionSlug, topic: prev.slug }}
+          reloadDocument={reloadStatic}
           aria-label={`Previous topic: ${prev.title}`}
           className="card-panel card-hover flex min-h-14 min-w-0 items-center gap-2 p-3"
         >
@@ -173,6 +181,7 @@ function Pager({
         <Link
           to="/courses/$slug/$section/$topic/"
           params={{ slug: courseSlug, section: sectionSlug, topic: next.slug }}
+          reloadDocument={reloadStatic}
           aria-label={`Next topic: ${next.title}`}
           className="card-panel card-hover flex min-h-14 min-w-0 items-center justify-end gap-2 p-3 text-right"
         >
@@ -459,6 +468,7 @@ export function NoteReader({
             <Link
               to="/courses/$slug/$section/"
               params={{ slug: courseSlug, section: sectionSlug }}
+              reloadDocument={Boolean(staticNote)}
               className="btn btn-primary btn-sm"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />

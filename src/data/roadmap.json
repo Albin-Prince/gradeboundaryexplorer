@@ -5,7 +5,7 @@
       "date": "2026-12-26",
       "tag": "fix",
       "title": "Static note pages embed their note data and need no worker call",
-      "description": "Static topic-list and note pages now carry their manifest, section details and Markdown in the pre-rendered HTML. The hydrated page uses that data and skips the section server function and /api/notes, so a static note page makes zero worker requests. Client fetching stays as the fallback for notes added after the build."
+      "description": "Static topic-list and note pages now carry their manifest, section details and Markdown in the pre-rendered HTML. The hydrated page uses that data and skips the section server function and /api/notes, and links between built notes load the CDN page, so opening and moving between built notes makes zero worker requests. A note added after the build needs a site rebuild because there is no worker route for its URL."
     },
     {
       "date": "2026-12-26",

@@ -153,6 +153,7 @@ function TopicPage() {
         <Link
           to="/courses/$slug/$section/"
           params={{ slug, section }}
+          reloadDocument={Boolean(staticData)}
           className="mt-3 inline-block text-blue-500 hover:underline"
         >
           ← Back to {data.section.title}

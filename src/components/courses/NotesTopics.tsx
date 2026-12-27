@@ -62,17 +62,20 @@ function TopicRow({
   sectionSlug,
   topic,
   index,
+  reloadStatic,
 }: {
   courseSlug: string;
   sectionSlug: string;
   topic: NoteTopic;
   index: number;
+  reloadStatic: boolean;
 }) {
   return (
     <li>
       <Link
         to="/courses/$slug/$section/$topic/"
         params={{ slug: courseSlug, section: sectionSlug, topic: topic.slug }}
+        reloadDocument={reloadStatic}
         className="card-panel card-hover group flex min-h-14 items-center gap-3 p-4 sm:gap-4 sm:p-5"
       >
         <span
@@ -211,6 +214,7 @@ export function NotesTopics({
             sectionSlug={sectionSlug}
             topic={topic}
             index={index}
+            reloadStatic={Boolean(initialManifest)}
           />
         ))}
       </ol>

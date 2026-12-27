@@ -202,49 +202,6 @@ if (
 if (!firstNote.includes('data-static-page="1"')) {
   failures.push("Static note page is missing the static-page marker");
 }
-{
-  const match = firstNote.match(
-    /<script id="gbe-static-hydration" type="application\/json">([\s\S]*?)<\/script>/,
-  );
-  if (!match) {
-    failures.push("Static note page has no embedded note hydration data");
-  } else {
-    try {
-      const hydration = JSON.parse(match[1]);
-      if (
-        hydration.kind !== "note" ||
-        hydration.topicSlug !== "4.5.1-forces-and-their-interactions" ||
-        typeof hydration.markdown !== "string" ||
-        hydration.markdown.length === 0 ||
-        !Array.isArray(hydration.manifest?.topics) ||
-        hydration.manifest.topics.length === 0
-      ) {
-        failures.push("Static note hydration data is incomplete");
-      }
-    } catch {
-      failures.push("Static note hydration data is not valid JSON");
-    }
-  }
-  const listMatch = notesList.match(
-    /<script id="gbe-static-hydration" type="application\/json">([\s\S]*?)<\/script>/,
-  );
-  if (!listMatch) {
-    failures.push("Static notes list page has no embedded manifest data");
-  } else {
-    try {
-      const hydration = JSON.parse(listMatch[1]);
-      if (
-        hydration.kind !== "list" ||
-        !Array.isArray(hydration.manifest?.topics) ||
-        hydration.manifest.topics.length === 0
-      ) {
-        failures.push("Static notes list hydration data is incomplete");
-      }
-    } catch {
-      failures.push("Static notes list hydration data is not valid JSON");
-    }
-  }
-}
 if (
   matchesInclude("/courses/physics/study-notes") ||
   matchesInclude("/courses/physics/study-notes/")
@@ -261,12 +218,62 @@ try {
   const notesStatic = JSON.parse(
     fs.readFileSync(path.join(process.cwd(), "scripts/.cache/notes-static.json"), "utf8"),
   );
-  const notePaths = Object.keys(notesStatic?.pages ?? {});
+  const notePages = notesStatic?.pages ?? {};
+  const notePaths = Object.keys(notePages);
   if (notePaths.length === 0) failures.push("notes-static.json has no static note pages");
+  let hydrated = 0;
   for (const notePath of notePaths) {
     if (matchesInclude(notePath) || matchesInclude(`${notePath}/`)) {
       failures.push(`_routes.json routes static note page ${notePath} to the worker`);
     }
+    const page = notePages[notePath];
+    const htmlPath = path.join(dist, notePath, "index.html");
+    if (!fs.existsSync(htmlPath)) {
+      failures.push(`missing static note page ${notePath}/index.html`);
+      continue;
+    }
+    const html = fs.readFileSync(htmlPath, "utf8");
+    const match = html.match(
+      /<script id="gbe-static-hydration" type="application\/json">([\s\S]*?)<\/script>/,
+    );
+    if (!match) {
+      failures.push(`static note page ${notePath} has no embedded note hydration data`);
+      continue;
+    }
+    let hydration;
+    try {
+      hydration = JSON.parse(match[1]);
+    } catch {
+      failures.push(`static note page ${notePath} has invalid embedded note hydration data`);
+      continue;
+    }
+    const expected = page?.hydration;
+    const kind = page?.kind;
+    let valid =
+      Boolean(expected) &&
+      kind === expected.kind &&
+      hydration.kind === kind &&
+      hydration.courseSlug === expected.courseSlug &&
+      hydration.sectionSlug === expected.sectionSlug &&
+      hydration.repoPath === expected.repoPath &&
+      hydration.courseTitle === expected.courseTitle &&
+      hydration.sectionTitle === expected.sectionTitle &&
+      Array.isArray(hydration.manifest?.topics) &&
+      hydration.manifest.topics.length > 0;
+    if (kind === "note") {
+      valid =
+        valid &&
+        hydration.topicSlug === expected.topicSlug &&
+        typeof hydration.markdown === "string" &&
+        hydration.markdown.length > 0;
+    }
+    if (valid) hydrated += 1;
+    else failures.push(`static note page ${notePath} has incomplete or mismatched hydration data`);
+  }
+  if (hydrated !== notePaths.length) {
+    failures.push(
+      `only ${hydrated} of ${notePaths.length} static note pages have valid embedded note data`,
+    );
   }
 } catch {
   failures.push("missing scripts/.cache/notes-static.json for static note routes check");
