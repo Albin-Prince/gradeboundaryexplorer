@@ -176,6 +176,13 @@
       "repoPath": "gcse/ocr/biology"
     },
     {
+      "courseSlug": "ocr-business",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Business",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/business"
+    },
+    {
       "courseSlug": "ocr-chemistry",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Chemistry A (Gateway)",
