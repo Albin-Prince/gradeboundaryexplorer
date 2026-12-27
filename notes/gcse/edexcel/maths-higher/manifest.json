@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Mathematics",
+  "spec": "1MA1 Higher",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1MA1",
+      "title": "Number",
+      "slug": "1MA1-number",
+      "order": 1,
+      "file": "gcse/edexcel/maths-higher/1MA1-number.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-number.md",
+      "tier": "Higher",
+      "description": "Indices, fractional indices, standard form, surds, bounds and error intervals, recurring decimals and the product rule for counting."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Algebra Basics",
+      "slug": "1MA1-algebra-basics",
+      "order": 2,
+      "file": "gcse/edexcel/maths-higher/1MA1-algebra-basics.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-algebra-basics.md",
+      "tier": "Higher",
+      "description": "Algebraic notation, collecting like terms, expanding, factorising, algebraic fractions and rearranging formulae."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Further Algebra and Proof",
+      "slug": "1MA1-further-algebra-and-proof",
+      "order": 3,
+      "file": "gcse/edexcel/maths-higher/1MA1-further-algebra-and-proof.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-further-algebra-and-proof.md",
+      "tier": "Higher",
+      "description": "Algebraic fractions, identities, algebraic proof, and inverse and composite functions in function notation."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Equations and Inequalities",
+      "slug": "1MA1-equations-and-inequalities",
+      "order": 4,
+      "file": "gcse/edexcel/maths-higher/1MA1-equations-and-inequalities.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-equations-and-inequalities.md",
+      "tier": "Higher",
+      "description": "Linear and quadratic equations, completing the square, the quadratic formula, simultaneous equations, and linear and quadratic inequalities."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Sequences",
+      "slug": "1MA1-sequences",
+      "order": 5,
+      "file": "gcse/edexcel/maths-higher/1MA1-sequences.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-sequences.md",
+      "tier": "Higher",
+      "description": "Term-to-term and position-to-term rules, special sequences, nth term of linear and quadratic sequences and geometric sequences."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Graphs",
+      "slug": "1MA1-graphs",
+      "order": 6,
+      "file": "gcse/edexcel/maths-higher/1MA1-graphs.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-graphs.md",
+      "tier": "Higher",
+      "description": "Coordinates, straight-line graphs, gradients, parallel and perpendicular lines, quadratic graphs, turning points and coordinate geometry."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Further Graphs and Functions",
+      "slug": "1MA1-further-graphs-and-functions",
+      "order": 7,
+      "file": "gcse/edexcel/maths-higher/1MA1-further-graphs-and-functions.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-further-graphs-and-functions.md",
+      "tier": "Higher",
+      "description": "Exponential and trigonometric graphs, graph transformations, tangent gradients, areas under curves, circle equations and iteration."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Ratio, Proportion and Rates",
+      "slug": "1MA1-ratio-proportion-and-rates",
+      "order": 8,
+      "file": "gcse/edexcel/maths-higher/1MA1-ratio-proportion-and-rates.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-ratio-proportion-and-rates.md",
+      "tier": "Higher",
+      "description": "Ratio and sharing, scale factors, direct and inverse proportion, compound units, rates of change and similar shapes."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Percentages, Interest and Growth",
+      "slug": "1MA1-percentages-interest-and-growth",
+      "order": 9,
+      "file": "gcse/edexcel/maths-higher/1MA1-percentages-interest-and-growth.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-percentages-interest-and-growth.md",
+      "tier": "Higher",
+      "description": "Percentage change and multipliers, reverse percentages, simple and compound interest, growth, decay and iterative percentage processes."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Geometry Basics and Angles",
+      "slug": "1MA1-geometry-basics-and-angles",
+      "order": 10,
+      "file": "gcse/edexcel/maths-higher/1MA1-geometry-basics-and-angles.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-geometry-basics-and-angles.md",
+      "tier": "Higher",
+      "description": "Angle facts, parallel lines, polygons, triangles and quadrilaterals, circle parts, 3D shape properties, plans, elevations and bearings."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Perimeter, Area and Volume",
+      "slug": "1MA1-perimeter-area-and-volume",
+      "order": 11,
+      "file": "gcse/edexcel/maths-higher/1MA1-perimeter-area-and-volume.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-perimeter-area-and-volume.md",
+      "tier": "Higher",
+      "description": "Area and perimeter of 2D shapes, arcs and sectors, prisms, cylinders, cones, spheres, composite solids and units."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Pythagoras and Trigonometry",
+      "slug": "1MA1-pythagoras-and-trigonometry",
+      "order": 12,
+      "file": "gcse/edexcel/maths-higher/1MA1-pythagoras-and-trigonometry.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-pythagoras-and-trigonometry.md",
+      "tier": "Higher",
+      "description": "Pythagoras in 2D and 3D, right-angled trigonometry, exact values, the sine and cosine rules and the area formula."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Circle Theorems",
+      "slug": "1MA1-circle-theorems",
+      "order": 13,
+      "file": "gcse/edexcel/maths-higher/1MA1-circle-theorems.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-circle-theorems.md",
+      "tier": "Higher",
+      "description": "Angle at the centre, angles in the same segment, semicircles, cyclic quadrilaterals, tangent properties, alternate segment theorem and proofs."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Transformations, Similarity and Constructions",
+      "slug": "1MA1-transformations-similarity-and-constructions",
+      "order": 14,
+      "file": "gcse/edexcel/maths-higher/1MA1-transformations-similarity-and-constructions.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-transformations-similarity-and-constructions.md",
+      "tier": "Higher",
+      "description": "Translations, reflections, rotations, enlargements, combined transformations, congruence, similarity, scale factors, constructions and loci."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Vectors",
+      "slug": "1MA1-vectors",
+      "order": 15,
+      "file": "gcse/edexcel/maths-higher/1MA1-vectors.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-vectors.md",
+      "tier": "Higher",
+      "description": "Column vectors, vector arithmetic, resultants, position vectors, midpoint and ratio results, parallel and collinear points and vector proofs."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Probability",
+      "slug": "1MA1-probability",
+      "order": 16,
+      "file": "gcse/edexcel/maths-higher/1MA1-probability.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-probability.md",
+      "tier": "Higher",
+      "description": "Theoretical and experimental probability, sample spaces, tree diagrams, Venn diagrams and conditional probability."
+    },
+    {
+      "specCode": "1MA1",
+      "title": "Statistics",
+      "slug": "1MA1-statistics",
+      "order": 17,
+      "file": "gcse/edexcel/maths-higher/1MA1-statistics.md",
+      "path": "gcse/edexcel/maths-higher/1MA1-statistics.md",
+      "tier": "Higher",
+      "description": "Sampling, charts, averages and spread, quartiles, box plots, cumulative frequency graphs, histograms, scatter graphs and correlation."
+    }
+  ]
+}

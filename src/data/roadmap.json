@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Maths notes: Edexcel Higher (1MA1)",
+      "description": "Added 17 original Edexcel GCSE Mathematics 1MA1 Higher tier notes in 1MA1-topic files, covering Number, Algebra Basics, Further Algebra and Proof, Equations and Inequalities, Sequences, Graphs, Further Graphs and Functions, Ratio, Proportion and Rates, Percentages, Interest and Growth, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Circle Theorems, Transformations, Similarity and Constructions, Vectors, Probability and Statistics. Every note has KaTeX formulas, two worked examples (easy and exam-style), exam tips, common mistakes, Higher tier notes and Edexcel spec references, with 28 original diagrams. Added the Edexcel GCSE Mathematics (Higher) course at /courses/edexcel-maths-higher/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Maths notes: Edexcel Foundation (1MA1)",
       "description": "Added 13 original Edexcel GCSE Mathematics 1MA1 Foundation tier notes grouped into Number, Algebra Basics, Equations and Inequalities, Sequences, Graphs, Ratio, Proportion and Rates, Percentages and Interest, Geometry Basics and Angles, Perimeter, Area and Volume, Pythagoras and Trigonometry, Transformations and Constructions, Probability and Statistics. Every note has key terms and formulas in KaTeX, two worked examples (easy and exam-style), exam tips, common mistakes, tier notes and Edexcel spec references, with 36 original diagrams. Added the Edexcel GCSE Mathematics (Foundation) course at /courses/edexcel-maths-foundation/ with its Study Notes section."
     },
