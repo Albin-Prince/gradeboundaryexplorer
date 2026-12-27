@@ -580,10 +580,6 @@ details[open] .series-chevron {
   transition: height 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.roadmap-road[data-road-empty="true"] .roadmap-rail {
-  display: none;
-}
-
 .roadmap-stops {
   margin: 0;
   padding: 0;
@@ -616,10 +612,6 @@ details[open] .series-chevron {
 .roadmap-stop--active::before {
   height: 3px;
   background: #6d28d9;
-}
-
-.roadmap-road[data-road-empty="true"] .roadmap-stop::before {
-  display: none;
 }
 
 .roadmap-stop-node {
@@ -1017,6 +1009,7 @@ details[open] .series-chevron {
   .roadmap-stop-node,
   .roadmap-sign,
   .roadmap-chevron,
+  .roadmap-part-chevron,
   .roadmap-anchor {
     transition: none;
   }

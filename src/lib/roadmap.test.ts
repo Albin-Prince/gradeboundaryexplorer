@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import raw from "../data/roadmap.json";
 import {
   buildRoadmapReleases,
+  computeRoadGeometry,
   defaultOpenReleaseId,
   filterRoadmapReleases,
   formatRoadmapDate,
@@ -219,6 +220,36 @@ describe("roadmap road helpers", () => {
     expect(resolveRoadStopId("v0.27", visible)).toBe("v0.14");
     expect(resolveRoadStopId(null, visible)).toBe("v0.14");
     expect(resolveRoadStopId("v0.7", [])).toBeNull();
+  });
+
+  it("fills the road from the first stop to the active stop", () => {
+    expect(
+      computeRoadGeometry({ firstCenter: 40, lastCenter: 5021, activeCenter: 2339, single: false }),
+    ).toEqual({ top: 40, length: 4981, fill: 2299 });
+    expect(
+      computeRoadGeometry({ firstCenter: 40, lastCenter: 5021, activeCenter: 5021, single: false }),
+    ).toEqual({ top: 40, length: 4981, fill: 4981 });
+  });
+
+  it("clamps the fill inside the road when the active node is outside the range", () => {
+    expect(
+      computeRoadGeometry({ firstCenter: 40, lastCenter: 400, activeCenter: 10, single: false }),
+    ).toEqual({ top: 40, length: 360, fill: 0 });
+    expect(
+      computeRoadGeometry({ firstCenter: 40, lastCenter: 400, activeCenter: 900, single: false }),
+    ).toEqual({ top: 40, length: 360, fill: 360 });
+    expect(
+      computeRoadGeometry({ firstCenter: 40, lastCenter: 400, activeCenter: null, single: false }),
+    ).toEqual({ top: 40, length: 360, fill: 0 });
+  });
+
+  it("draws a short centered road stub when search leaves one stop", () => {
+    expect(
+      computeRoadGeometry({ firstCenter: 36, lastCenter: 36, activeCenter: 36, single: true }),
+    ).toEqual({ top: 10, length: 52, fill: 26 });
+    expect(
+      computeRoadGeometry({ firstCenter: 18, lastCenter: 18, activeCenter: 18, single: true }),
+    ).toEqual({ top: 4, length: 40, fill: 14 });
   });
 });
 

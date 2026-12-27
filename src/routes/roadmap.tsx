@@ -11,6 +11,7 @@ import {
 import { ArrowUpRight, Check, ChevronDown, Flag, ListFilter, Search } from "lucide-react";
 
 import {
+  computeRoadGeometry,
   defaultOpenReleaseId,
   filterRoadmapReleases,
   formatRoadmapDate,
@@ -24,6 +25,7 @@ import {
   ROADMAP_UPDATED,
   roadmapCounts,
   roadmapStopState,
+  type RoadGeometry,
   type RoadmapFilter,
   type RoadmapTag,
 } from "@/lib/roadmap";
@@ -34,12 +36,6 @@ const REPO_URL = "https://github.com/Albin-Prince/gradeboundaryexplorer";
 const FILTERS: RoadmapFilter[] = ["all", ...ROADMAP_TAGS];
 const NEWEST_RELEASE_ID = defaultOpenReleaseId();
 const TOTAL_PARTS = ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0);
-
-type RoadGeometry = {
-  top: number;
-  length: number;
-  fill: number;
-};
 
 type RoadStyle = CSSProperties & {
   "--road-top": string;
@@ -96,6 +92,7 @@ function RoadmapPage() {
   const [activeStopId, setActiveStopId] = useState<string | null>(NEWEST_RELEASE_ID);
   const [roadGeometry, setRoadGeometry] = useState<RoadGeometry>(EMPTY_ROAD);
   const roadRef = useRef<HTMLDivElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
 
   const counts = roadmapCounts();
   const visibleReleases = useMemo(
@@ -114,15 +111,32 @@ function RoadmapPage() {
 
   const scrollToId = useCallback((id: string) => {
     if (typeof window === "undefined") return;
-    window.setTimeout(() => {
+    if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    const scroll = (allowRetry: boolean) => {
       const element = document.getElementById(id);
-      if (!element) return;
+      if (!element) {
+        if (allowRetry) {
+          scrollTimerRef.current = window.setTimeout(() => scroll(false), 140);
+        } else {
+          scrollTimerRef.current = null;
+        }
+        return;
+      }
+      scrollTimerRef.current = null;
       element.scrollIntoView({
         behavior: prefersReducedMotion() ? "auto" : "smooth",
         block: "start",
       });
-    }, 110);
+    };
+    scrollTimerRef.current = window.setTimeout(() => scroll(true), 110);
   }, []);
+
+  useEffect(
+    () => () => {
+      if (scrollTimerRef.current !== null) window.clearTimeout(scrollTimerRef.current);
+    },
+    [],
+  );
 
   const measureRoad = useCallback(() => {
     const road = roadRef.current;
@@ -142,22 +156,15 @@ function RoadmapPage() {
       const rect = node.getBoundingClientRect();
       return rect.top - roadRect.top + rect.height / 2;
     };
-    const firstCenter = centerFor(firstNode);
-    const lastCenter = centerFor(lastNode);
-    const single = firstId === lastId;
-    const top = single ? Math.max(firstCenter - 26, 4) : firstCenter;
-    const end = single ? firstCenter + 26 : lastCenter;
-    const length = Math.max(end - top, 0);
     const activeNode = activeStop
       ? road.querySelector<HTMLElement>(`[data-road-node="${activeStop}"]`)
       : null;
-    const activeCenter = activeNode ? centerFor(activeNode) : null;
-    const fill = activeCenter === null ? 0 : Math.min(Math.max(activeCenter - top, 0), length);
-    const next: RoadGeometry = {
-      top: Math.round(top),
-      length: Math.round(length),
-      fill: Math.round(fill),
-    };
+    const next = computeRoadGeometry({
+      firstCenter: centerFor(firstNode),
+      lastCenter: centerFor(lastNode),
+      activeCenter: activeNode ? centerFor(activeNode) : null,
+      single: firstId === lastId,
+    });
     setRoadGeometry((previous) =>
       previous.top === next.top && previous.length === next.length && previous.fill === next.fill
         ? previous
@@ -206,7 +213,7 @@ function RoadmapPage() {
   }, []);
 
   const openAnchor = useCallback(
-    (hash: string, scroll = true) => {
+    (hash: string) => {
       const target = parseRoadmapHash(hash);
       if (!target) return false;
       setFilter("all");
@@ -216,7 +223,7 @@ function RoadmapPage() {
       );
       setOpenParts(new Set(target.partId ? [target.partId] : []));
       setActiveStopId(target.releaseId);
-      if (scroll) scrollToId(target.partId ?? target.releaseId);
+      scrollToId(target.partId ?? target.releaseId);
       return true;
     },
     [scrollToId],
@@ -225,7 +232,7 @@ function RoadmapPage() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const handleHashChange = () => {
-      openAnchor(window.location.hash, true);
+      openAnchor(window.location.hash);
     };
     if (window.location.hash) handleHashChange();
     window.addEventListener("hashchange", handleHashChange);
@@ -243,7 +250,7 @@ function RoadmapPage() {
     if (window.location.hash !== hash) {
       window.history.pushState(null, "", hash);
     }
-    openAnchor(hash, true);
+    openAnchor(hash);
   };
 
   const toggleRelease = (releaseId: string) => {
@@ -332,7 +339,7 @@ function RoadmapPage() {
                 value={query}
                 onChange={(event) => applySearchAndFilter(filter, event.target.value)}
                 placeholder="Search releases, subjects, boards and fixes"
-                className="min-h-10 w-full rounded-full border border-border bg-background py-2 pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:outline-none"
+                className="min-h-10 w-full rounded-full border border-border bg-background py-2 pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50"
                 data-roadmap-search
               />
             </label>
@@ -430,7 +437,6 @@ function RoadmapPage() {
             data-roadmap-road
             data-road-active-stop={activeStop ?? undefined}
             data-road-progress={roadProgress}
-            data-road-empty={visibleReleases.length === 0 ? "true" : undefined}
           >
             <div className="roadmap-rail" aria-hidden="true">
               <div className="roadmap-rail-fill" />
@@ -565,7 +571,7 @@ function RoadmapPage() {
                                       </p>
                                     </div>
                                     <ChevronDown
-                                      className={`mt-0.5 h-4 w-4 shrink-0 text-violet-600 transition-transform ${
+                                      className={`roadmap-part-chevron mt-0.5 h-4 w-4 shrink-0 text-violet-600 transition-transform ${
                                         partOpen ? "rotate-180" : ""
                                       }`}
                                       aria-hidden="true"

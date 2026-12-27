@@ -354,6 +354,37 @@ export function resolveRoadStopId(
   return visibleReleases.length > 0 ? visibleReleases[visibleReleases.length - 1].id : null;
 }
 
+export type RoadGeometry = {
+  top: number;
+  length: number;
+  fill: number;
+};
+
+export type RoadGeometryInput = {
+  /** Distance from the road top to the first visible node centre, in px. */
+  firstCenter: number;
+  /** Distance from the road top to the last visible node centre, in px. */
+  lastCenter: number;
+  /** Distance from the road top to the active node centre, in px. */
+  activeCenter: number | null;
+  /** True when only one stop is visible, so the road becomes a short stub. */
+  single: boolean;
+};
+
+/** Measure the road rail and its fill up to the active stop. */
+export function computeRoadGeometry({
+  firstCenter,
+  lastCenter,
+  activeCenter,
+  single,
+}: RoadGeometryInput): RoadGeometry {
+  const top = single ? Math.max(firstCenter - 26, 4) : firstCenter;
+  const end = single ? firstCenter + 26 : lastCenter;
+  const length = Math.max(end - top, 0);
+  const fill = activeCenter === null ? 0 : Math.min(Math.max(activeCenter - top, 0), length);
+  return { top: Math.round(top), length: Math.round(length), fill: Math.round(fill) };
+}
+
 /** Resolve "#v0.7" or "#v0.7.1" to an existing release or part. */
 export function parseRoadmapHash(
   hash: string,
