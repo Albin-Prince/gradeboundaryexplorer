@@ -1,6 +1,13 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-business",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Business",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/business"
+    },
+    {
       "courseSlug": "aqa-computer-science",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Computer Science",

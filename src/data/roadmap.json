@@ -4,6 +4,12 @@
     {
       "date": "2026-12-27",
       "tag": "notes",
+      "title": "GCSE Business notes: AQA (8132)",
+      "description": "Added 10 original AQA GCSE Business 8132 notes in specification order: Paper 1 and Paper 2 overviews, business in the real world, influences on business, operations, human resources, marketing, finance, business calculations and quantitative skills, and exam planning and timing. Each note has key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original exam-plan and calculations diagrams. Added the AQA GCSE Business course at /courses/aqa-business/ with its Study Notes section."
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
       "title": "GCSE Computer Science notes: OCR (J277)",
       "description": "Added 12 original OCR GCSE Computer Science J277 notes in specification order: Paper 1 and Paper 2 overviews, algorithms, programming and robust programs, data representation, computer systems and Boolean logic, networks, cyber security, databases and SQL, legal ethical cultural and environmental impacts, programming project skills, and exam planning and timing. Includes Python 3 and SQL fenced code samples, worked binary/hex conversions, OCR Exam Reference Language comparisons, model answers, key terms, mark scheme in plain words, exam tips, common mistakes and two original flowchart and place-value diagrams. Added the OCR GCSE Computer Science course at /courses/ocr-computer-science/ with its Study Notes section."
     },
