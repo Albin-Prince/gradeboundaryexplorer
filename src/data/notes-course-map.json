@@ -148,6 +148,13 @@
       "repoPath": "gcse/edexcel/french-foundation"
     },
     {
+      "courseSlug": "edexcel-french-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE French (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/french-higher"
+    },
+    {
       "courseSlug": "edexcel-geography-a",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Geography A",
