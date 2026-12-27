@@ -253,6 +253,13 @@
       "repoPath": "gcse/edexcel/maths-higher"
     },
     {
+      "courseSlug": "edexcel-physical-education",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Physical Education",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/physical-education"
+    },
+    {
       "courseSlug": "edexcel-physics",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Physics",
