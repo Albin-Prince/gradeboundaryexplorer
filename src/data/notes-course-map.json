@@ -57,6 +57,13 @@
       "repoPath": "gcse/aqa/german-foundation"
     },
     {
+      "courseSlug": "aqa-german-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE German (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/german-higher"
+    },
+    {
       "courseSlug": "aqa-history",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE History",
