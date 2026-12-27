@@ -2319,9 +2319,9 @@ export function buildStaticHtml(shell, pathname) {
   let html = shell;
   const titleTag = "<title data-static-head>" + esc(page.title) + "</title>";
   if (html.includes("<title>Grade Explorer</title>")) {
-    html = html.replace("<title>Grade Explorer</title>", titleTag);
+    html = html.replace("<title>Grade Explorer</title>", () => titleTag);
   } else {
-    html = html.replace("</head>", titleTag + "\n</head>");
+    html = html.replace("</head>", () => titleTag + "\n</head>");
   }
   const jsonLd = Array.isArray(page.jsonLd) ? page.jsonLd : page.jsonLd ? [page.jsonLd] : [];
   const head = [
@@ -2346,11 +2346,11 @@ export function buildStaticHtml(shell, pathname) {
     ),
     "<style data-static-css>" + STATIC_CSS + "</style>",
   ].join("\n");
-  html = html.replace("</head>", head + "\n</head>");
+  html = html.replace("</head>", () => head + "\n</head>");
   if (!html.includes('<div id="root"></div>')) {
     throw new Error("could not find #root in the shell for " + pathname);
   }
-  html = html.replace('<div id="root"></div>', '<div id="root">' + page.body + "</div>");
+  html = html.replace('<div id="root"></div>', () => '<div id="root">' + page.body + "</div>");
   // Mark the document so the client shell knows it is already static and does
   // not call worker functions for the footer page list or visit tracking.
   html = html.replace(/<html\b([^>]*)>/, '<html$1 data-static-page="1">');
@@ -2364,7 +2364,7 @@ export function buildStaticHtml(shell, pathname) {
       .replace(/\u2029/g, "\\u2029");
     html = html.replace(
       "</body>",
-      '<script id="gbe-static-hydration" type="application/json">' + payload + "</script>\n</body>",
+      () => '<script id="gbe-static-hydration" type="application/json">' + payload + "</script>\n</body>",
     );
   }
   return { html, page };
