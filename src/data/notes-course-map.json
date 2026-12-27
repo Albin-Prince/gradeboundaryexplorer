@@ -169,11 +169,25 @@
       "repoPath": "gcse/aqa/spanish-higher"
     },
     {
+      "courseSlug": "aqa-statistics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Statistics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/statistics"
+    },
+    {
       "courseSlug": "biology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Biology",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/biology"
+    },
+    {
+      "courseSlug": "ccea-statistics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "CCEA GCSE Statistics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ccea/statistics"
     },
     {
       "courseSlug": "chemistry",
@@ -363,6 +377,13 @@
       "courseTitle": "Edexcel GCSE Spanish (Higher)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/spanish-higher"
+    },
+    {
+      "courseSlug": "edexcel-statistics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Statistics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/statistics"
     },
     {
       "courseSlug": "eduqas-media-studies",

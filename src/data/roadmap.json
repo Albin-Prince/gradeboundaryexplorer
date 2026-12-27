@@ -64,7 +64,7 @@
     {
       "version": "0.11",
       "title": "GCSE Core notes",
-      "summary": "Maths, Biology, Chemistry, Physics and English notes for all boards, plus the notes platform and static pages that deliver them.",
+      "summary": "Maths, Statistics, Biology, Chemistry, Physics and English notes for all boards, plus the notes platform and static pages that deliver them.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -1758,6 +1758,60 @@
       "version": "0.13",
       "subNumber": 6,
       "partTitle": "Media Studies"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: Eduqas (not offered)",
+      "description": "Checked Eduqas's current GCSE qualifications: Eduqas does not currently offer GCSE Statistics. No Eduqas GCSE Statistics notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: WJEC (not offered)",
+      "description": "Checked WJEC's current GCSE qualifications: WJEC does not currently offer GCSE Statistics. No WJEC GCSE Statistics notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: OCR (not offered)",
+      "description": "Checked OCR's current GCSE qualifications: OCR does not currently offer GCSE Statistics. No OCR GCSE Statistics notes were added; the gap is recorded in notes/README.md and docs/gcse-notes-gaps.md.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: CCEA (2260)",
+      "description": "Added 17 original CCEA GCSE Statistics 2260 notes in specification order: Course Overview and Assessment; Statistical Enquiry Cycle, Planning and Data Collection; Problems with Data, Bias and Data Cleaning; Types of Data; Tables, Charts and Diagrams; Histograms, Cumulative Frequency and Box Plots; Averages, Spread and Outliers; Time Series, Moving Averages and Index Numbers; Scatter Diagrams, Correlation and Regression; Reasoning, Interpreting and Discussing Results; Probability; Normal Distribution and Standardised Scores; Binomial Distribution and Statistics in Real Life; Pre-Release Case Study: Northern Ireland Data; Formulae and Calculator Guide; Exam Skills and Command Words; Exam Planning and Timing. Covers the unitised structure, the Unit 2 Northern Ireland pre-release case study (2027 theme: Waste Management in Northern Ireland), Foundation with no formula sheet and Higher with a formula sheet limited to standard deviation and Spearman's rank. Added three original diagrams (paper map, formula guide and planning grid) and the CCEA GCSE Statistics course at /courses/ccea-statistics/ with its Study Notes section.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: Edexcel (1ST0)",
+      "description": "Added 17 original Edexcel GCSE Statistics 1ST0 notes in specification order: Course Overview and Assessment; Statistical Enquiry Cycle and Planning; Types of Data and Collecting Data; Populations, Samples and Sampling; Tabulation, Diagrams and Representation; Measures of Central Tendency and Dispersion; Further Summary Statistics: Index Numbers and Rates of Change; Scatter Diagrams and Correlation; Time Series; Quality Assurance and Control Charts; Estimation and Capture–Recapture; Probability and Risk; Probability Diagrams, Conditional Probability and Experimental Probability; Normal and Binomial Distributions; Formulae and Calculator Guide; Exam Skills and Command Words; Exam Planning and Timing. Covers the two 1 hour 30 minute papers, Foundation with no formula sheet and Higher with the page 2 formula sheet (skewness, standard deviation, Spearman's rank and rates of change), and the rule that there is no pre-release or large data set. Uses specification numbering 3p.01–3p.13. Added three original diagrams (paper map, formula guide and planning grid) and the Edexcel GCSE Statistics course at /courses/edexcel-statistics/ with its Study Notes section.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
+    },
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE Statistics notes: AQA (8382)",
+      "description": "Added 18 original AQA GCSE Statistics 8382 notes in specification order: Course Overview and Assessment; Planning and the Statistical Enquiry Cycle; Types of Data and Data Collection; Populations, Samples and Sampling; Questionnaires, Experiments and Data Cleaning; Tables, Charts and Pictorial Representation; Graphs, Cumulative Frequency, Histograms and Box Plots; Choosing, Comparing and Critiquing Representations; Averages, Spread and Outliers; Skewness and Comparing Data Sets; Scatter Diagrams, Correlation and Regression; Time Series, Rates of Change and Index Numbers; Probability and Probability Diagrams; Binomial and Normal Distributions, Quality Assurance and Standardised Scores; Estimation, Sample Size and Capture–Recapture; Formulae and Calculator Guide; Exam Skills and Command Words; Exam Planning and Timing. Covers both 1 hour 45 minute papers, the statistical enquiry cycle, Appendix 1 formulae that must be learned versus those that may be given, and the rules that there is no formula sheet, no pre-release and no large data set. Added three original diagrams (paper map, formula guide and planning grid) and the AQA GCSE Statistics course at /courses/aqa-statistics/ with its Study Notes section.",
+      "version": "0.11",
+      "subNumber": 7,
+      "partTitle": "Statistics"
     }
   ]
 }
