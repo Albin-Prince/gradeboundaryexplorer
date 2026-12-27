@@ -36,6 +36,13 @@
       "repoPath": "gcse/aqa/french-foundation"
     },
     {
+      "courseSlug": "aqa-french-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE French (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/french-higher"
+    },
+    {
       "courseSlug": "aqa-geography",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Geography",
