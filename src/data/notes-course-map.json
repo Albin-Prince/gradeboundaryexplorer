@@ -8,11 +8,39 @@
       "repoPath": "gcse/aqa/art-and-design"
     },
     {
+      "courseSlug": "aqa-bengali-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Bengali (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/bengali-foundation"
+    },
+    {
+      "courseSlug": "aqa-bengali-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Bengali (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/bengali-higher"
+    },
+    {
       "courseSlug": "aqa-business",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Business",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/business"
+    },
+    {
+      "courseSlug": "aqa-chinese-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Chinese (Mandarin) (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/chinese-foundation"
+    },
+    {
+      "courseSlug": "aqa-chinese-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Chinese (Mandarin) (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/chinese-higher"
     },
     {
       "courseSlug": "aqa-computer-science",
@@ -99,6 +127,20 @@
       "repoPath": "gcse/aqa/history"
     },
     {
+      "courseSlug": "aqa-italian-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Italian (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/italian-foundation"
+    },
+    {
+      "courseSlug": "aqa-italian-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Italian (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/italian-higher"
+    },
+    {
       "courseSlug": "aqa-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Mathematics (Foundation)",
@@ -120,6 +162,20 @@
       "repoPath": "gcse/aqa/media-studies"
     },
     {
+      "courseSlug": "aqa-modern-hebrew-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Modern Hebrew (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/modern-hebrew-foundation"
+    },
+    {
+      "courseSlug": "aqa-modern-hebrew-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Modern Hebrew (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/modern-hebrew-higher"
+    },
+    {
       "courseSlug": "aqa-music",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Music",
@@ -127,11 +183,39 @@
       "repoPath": "gcse/aqa/music"
     },
     {
+      "courseSlug": "aqa-panjabi-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Panjabi (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/panjabi-foundation"
+    },
+    {
+      "courseSlug": "aqa-panjabi-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Panjabi (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/panjabi-higher"
+    },
+    {
       "courseSlug": "aqa-physical-education",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Physical Education",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/physical-education"
+    },
+    {
+      "courseSlug": "aqa-polish-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Polish (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/polish-foundation"
+    },
+    {
+      "courseSlug": "aqa-polish-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Polish (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/polish-higher"
     },
     {
       "courseSlug": "aqa-religious-studies-a",
@@ -174,6 +258,20 @@
       "courseTitle": "AQA GCSE Statistics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/statistics"
+    },
+    {
+      "courseSlug": "aqa-urdu-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Urdu (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/urdu-foundation"
+    },
+    {
+      "courseSlug": "aqa-urdu-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Urdu (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/urdu-higher"
     },
     {
       "courseSlug": "biology",

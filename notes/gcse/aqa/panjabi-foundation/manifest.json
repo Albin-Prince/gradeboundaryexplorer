@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Panjabi",
+  "spec": "8683F",
+  "tier": "Foundation",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8683F",
+      "title": "Course and Exam Overview",
+      "slug": "8683F-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/panjabi-foundation/8683F-course-overview.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-course-overview.md",
+      "tier": "Foundation",
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Theme 1: Identity and Culture",
+      "slug": "8683F-theme-1-identity-and-culture",
+      "order": 2,
+      "file": "gcse/aqa/panjabi-foundation/8683F-theme-1-identity-and-culture.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-theme-1-identity-and-culture.md",
+      "tier": "Foundation",
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Theme 2: Local, National, International and Global Areas of Interest",
+      "slug": "8683F-theme-2-local-national-international-and-global-areas-of-interest",
+      "order": 3,
+      "file": "gcse/aqa/panjabi-foundation/8683F-theme-2-local-national-international-and-global-areas-of-interest.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-theme-2-local-national-international-and-global-areas-of-interest.md",
+      "tier": "Foundation",
+      "description": "Theme 2: Local, National, International and Global Areas of Interest: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Theme 3: Current and Future Study and Employment",
+      "slug": "8683F-theme-3-current-and-future-study-and-employment",
+      "order": 4,
+      "file": "gcse/aqa/panjabi-foundation/8683F-theme-3-current-and-future-study-and-employment.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-theme-3-current-and-future-study-and-employment.md",
+      "tier": "Foundation",
+      "description": "Theme 3: Current and Future Study and Employment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Paper 1: Listening Exam Technique",
+      "slug": "8683F-paper-1-listening",
+      "order": 5,
+      "file": "gcse/aqa/panjabi-foundation/8683F-paper-1-listening.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-paper-1-listening.md",
+      "tier": "Foundation",
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Paper 2: Speaking Exam Technique",
+      "slug": "8683F-paper-2-speaking",
+      "order": 6,
+      "file": "gcse/aqa/panjabi-foundation/8683F-paper-2-speaking.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-paper-2-speaking.md",
+      "tier": "Foundation",
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Paper 3: Reading Exam Technique",
+      "slug": "8683F-paper-3-reading",
+      "order": 7,
+      "file": "gcse/aqa/panjabi-foundation/8683F-paper-3-reading.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-paper-3-reading.md",
+      "tier": "Foundation",
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Paper 4: Writing Exam Technique",
+      "slug": "8683F-paper-4-writing",
+      "order": 8,
+      "file": "gcse/aqa/panjabi-foundation/8683F-paper-4-writing.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-paper-4-writing.md",
+      "tier": "Foundation",
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    },
+    {
+      "specCode": "8683F",
+      "title": "Grammar and Vocabulary Guide",
+      "slug": "8683F-grammar-and-vocabulary-guide",
+      "order": 9,
+      "file": "gcse/aqa/panjabi-foundation/8683F-grammar-and-vocabulary-guide.md",
+      "path": "gcse/aqa/panjabi-foundation/8683F-grammar-and-vocabulary-guide.md",
+      "tier": "Foundation",
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Panjabi (Foundation)."
+    }
+  ]
+}

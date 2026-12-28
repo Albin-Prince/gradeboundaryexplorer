@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Italian",
+  "spec": "8633H",
+  "tier": "Higher",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "8633H",
+      "title": "Course and Exam Overview",
+      "slug": "8633H-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/italian-higher/8633H-course-overview.md",
+      "path": "gcse/aqa/italian-higher/8633H-course-overview.md",
+      "tier": "Higher",
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Theme 1: Identity and Culture",
+      "slug": "8633H-theme-1-identity-and-culture",
+      "order": 2,
+      "file": "gcse/aqa/italian-higher/8633H-theme-1-identity-and-culture.md",
+      "path": "gcse/aqa/italian-higher/8633H-theme-1-identity-and-culture.md",
+      "tier": "Higher",
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Theme 2: Local, National, International and Global Areas of Interest",
+      "slug": "8633H-theme-2-local-national-international-and-global-areas-of-interest",
+      "order": 3,
+      "file": "gcse/aqa/italian-higher/8633H-theme-2-local-national-international-and-global-areas-of-interest.md",
+      "path": "gcse/aqa/italian-higher/8633H-theme-2-local-national-international-and-global-areas-of-interest.md",
+      "tier": "Higher",
+      "description": "Theme 2: Local, National, International and Global Areas of Interest: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Theme 3: Current and Future Study and Employment",
+      "slug": "8633H-theme-3-current-and-future-study-and-employment",
+      "order": 4,
+      "file": "gcse/aqa/italian-higher/8633H-theme-3-current-and-future-study-and-employment.md",
+      "path": "gcse/aqa/italian-higher/8633H-theme-3-current-and-future-study-and-employment.md",
+      "tier": "Higher",
+      "description": "Theme 3: Current and Future Study and Employment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Paper 1: Listening Exam Technique",
+      "slug": "8633H-paper-1-listening",
+      "order": 5,
+      "file": "gcse/aqa/italian-higher/8633H-paper-1-listening.md",
+      "path": "gcse/aqa/italian-higher/8633H-paper-1-listening.md",
+      "tier": "Higher",
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Paper 2: Speaking Exam Technique",
+      "slug": "8633H-paper-2-speaking",
+      "order": 6,
+      "file": "gcse/aqa/italian-higher/8633H-paper-2-speaking.md",
+      "path": "gcse/aqa/italian-higher/8633H-paper-2-speaking.md",
+      "tier": "Higher",
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Paper 3: Reading Exam Technique",
+      "slug": "8633H-paper-3-reading",
+      "order": 7,
+      "file": "gcse/aqa/italian-higher/8633H-paper-3-reading.md",
+      "path": "gcse/aqa/italian-higher/8633H-paper-3-reading.md",
+      "tier": "Higher",
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Paper 4: Writing Exam Technique",
+      "slug": "8633H-paper-4-writing",
+      "order": 8,
+      "file": "gcse/aqa/italian-higher/8633H-paper-4-writing.md",
+      "path": "gcse/aqa/italian-higher/8633H-paper-4-writing.md",
+      "tier": "Higher",
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    },
+    {
+      "specCode": "8633H",
+      "title": "Grammar and Vocabulary Guide",
+      "slug": "8633H-grammar-and-vocabulary-guide",
+      "order": 9,
+      "file": "gcse/aqa/italian-higher/8633H-grammar-and-vocabulary-guide.md",
+      "path": "gcse/aqa/italian-higher/8633H-grammar-and-vocabulary-guide.md",
+      "tier": "Higher",
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Italian (Higher)."
+    }
+  ]
+}

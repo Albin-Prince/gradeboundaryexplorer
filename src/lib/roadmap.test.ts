@@ -123,8 +123,8 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 172 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(172);
+  it("keeps all 173 tracker entries exactly once with their original data", () => {
+    expect(rawEntries).toHaveLength(173);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(172);
-    expect(ROADMAP_ENTRIES).toHaveLength(172);
+    expect(grouped).toHaveLength(173);
+    expect(ROADMAP_ENTRIES).toHaveLength(173);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -185,8 +185,8 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(57);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(57);
+    expect(totalParts).toBe(58);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(58);
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -213,7 +213,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(172);
+    expect(counts.all).toBe(173);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -290,7 +290,7 @@ describe("roadmap numbering helpers", () => {
 
   it("gives a new subject set inside a notes group the next sub-number", () => {
     expect(nextSubNumber("0.11")).toBe(8);
-    expect(nextSubNumber("0.12")).toBe(4);
+    expect(nextSubNumber("0.12")).toBe(5);
     expect(nextSubNumber("0.13")).toBe(7);
     expect(nextSubNumber("0.14")).toBe(8);
     expect(nextSubNumber("0.15")).toBe(1);
@@ -452,14 +452,24 @@ describe("GCSE notes grouping", () => {
   it("groups GCSE Languages notes by language with every board inside", () => {
     const languages = stop("0.12");
     expect(languages).toMatchObject({ title: "GCSE Languages notes", subjectGroups: true });
-    expect(languages?.parts.map((part) => part.title)).toEqual(["French", "Spanish", "German"]);
-    expect(languages?.parts.map((part) => part.entries.length)).toEqual([4, 4, 4]);
-    for (const part of languages?.parts ?? []) {
+    expect(languages?.parts.map((part) => part.title)).toEqual([
+      "French",
+      "Spanish",
+      "German",
+      "Other modern and community languages",
+    ]);
+    expect(languages?.parts.map((part) => part.entries.length)).toEqual([4, 4, 4, 1]);
+    for (const part of languages?.parts.slice(0, 3) ?? []) {
       expect(part.entries.some((entry) => entry.title.includes("AQA"))).toBe(true);
       expect(part.entries.some((entry) => entry.title.includes("Edexcel"))).toBe(true);
       expect(part.entries.some((entry) => entry.title.includes("Foundation"))).toBe(true);
       expect(part.entries.some((entry) => entry.title.includes("Higher"))).toBe(true);
     }
+    const community = languages?.parts[3];
+    expect(community?.entries).toHaveLength(1);
+    expect(community?.entries[0].title).toContain("AQA");
+    expect(community?.entries[0].title).toContain("Foundation and Higher");
+    expect(community?.entries[0].description).toContain("Edexcel");
   });
 
   it("groups GCSE Humanities notes into History, Geography, Religious Studies, Sociology, Business and Media Studies", () => {
@@ -589,10 +599,10 @@ describe("roadmap filtering and search inside sub-items", () => {
     expect(core[0].parts).toHaveLength(7);
     expect(core[0].entryCount).toBe(39);
 
-    const languages = filterRoadmapReleases(ROADMAP_RELEASES, "all", "Foundation and Higher tier");
+    const languages = filterRoadmapReleases(ROADMAP_RELEASES, "all", "French, Spanish and German notes");
     expect(languages.map((release) => release.id)).toEqual(["v0.12"]);
-    expect(languages[0].parts).toHaveLength(3);
-    expect(languages[0].entryCount).toBe(12);
+    expect(languages[0].parts).toHaveLength(4);
+    expect(languages[0].entryCount).toBe(13);
   });
 
   it("opens only the matching subject and entries for a subject search", () => {

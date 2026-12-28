@@ -71,7 +71,7 @@
     {
       "version": "0.12",
       "title": "GCSE Languages notes",
-      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier.",
+      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier, plus AQA notes for 7 other modern and community languages.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,15 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-27",
+      "tag": "notes",
+      "title": "GCSE other modern and community languages notes: AQA Foundation and Higher (14 courses)",
+      "description": "Added 126 original AQA GCSE notes for 7 other modern and community languages at Foundation and Higher tier: Bengali 8638F/H, Chinese (Mandarin) 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H and Urdu 8648F/H. Each course has 9 notes: course overview, the three AQA themes (Identity and culture; Local, national, international and global areas of interest; Current and future study and employment) with listening, speaking, reading and writing practice, vocabulary and grammar, one exam-technique note per paper (Listening, Speaking, Reading, Writing), and a grammar and vocabulary guide. Notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original diagrams per course (paper map and four-skills grid). Added the 14 AQA course pages and Study Notes sections. Edexcel (11 languages) is still to come; CCEA, Eduqas, WJEC and OCR do not offer a GCSE in this group.",
+      "version": "0.12",
+      "subNumber": 4,
+      "partTitle": "Other modern and community languages"
+    },
     {
       "date": "2026-12-26",
       "tag": "deploy",
