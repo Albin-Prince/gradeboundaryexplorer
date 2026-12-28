@@ -285,7 +285,7 @@ export function SubjectSearchPanel({
   return (
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 xl:hidden"
+      className="fixed inset-0 z-[95]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="subject-search-title"

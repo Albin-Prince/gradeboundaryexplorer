@@ -2008,9 +2008,168 @@ function roadmapPage() {
   };
 }
 
+function studyToolsHubBody() {
+  const tools = [
+    ["Grade calculator", "/predictor/", "Turn a raw mock mark into a grade for every published series."],
+    ["Compare boundaries", "/explorer/", "Line up boards, subjects and series side by side."],
+    ["Grade boundary lookup", "/study-tools/boundary-lookup/", "Pick a board, subject and year to see every grade threshold."],
+    ["What mark do I need?", "/study-tools/mark-needed/", "Reverse calculator: choose a grade and series to see the minimum mark."],
+    ["Old to new grade converter", "/study-tools/grade-converter/", "Compare what a grade needed in an older series with the newest series."],
+    ["Study planner and exam countdown", "/planner/", "Add exam dates and weekly hours for a week-by-week revision plan."],
+    ["My progress tracker", "/mocks/", "Log mocks, papers and tests and watch your grades improve."],
+  ];
+  return (
+    '<div class="static-grid">' +
+    tools
+      .map(
+        ([title, href, detail]) =>
+          '<a class="static-card" href="' +
+          href +
+          '"><h2>' +
+          esc(title) +
+          '</h2><p class="static-muted">' +
+          esc(detail) +
+          '</p><span class="static-link">Open tool →</span></a>',
+      )
+      .join("") +
+    "</div>" +
+    '<section class="static-card static-section"><h2>Not built yet: exam timetable view</h2><p class="static-muted">A timetable view needs an official dataset of exam dates by board, subject and paper. The site does not hold that data yet. Add your own exam dates in the <a href="/planner/">study planner</a> for a countdown and revision plan.</p></section>'
+  );
+}
+
+function studyToolsPage() {
+  return {
+    title: "Study tools — free GCSE and A-Level revision helpers | Grade Explorer",
+    description:
+      "Free study tools: grade boundary lookup by board and year, a what-mark-do-I-need reverse calculator, an old-to-new grade converter, the grade calculator, study planner and progress tracker.",
+    canonical: pageUrl("/study-tools"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study tools" }],
+      eyebrow: "Study tools",
+      h1: "Study tools",
+      lede: "Small, fast helpers built on the same official grade boundaries as the rest of Grade Explorer. Everything is free, needs no account and shows no ads.",
+      main: studyToolsHubBody(),
+    }),
+  };
+}
+
+function boundaryLookupPage() {
+  return {
+    title: "Grade boundary lookup by board and year | Grade Explorer",
+    description:
+      "Look up the minimum mark for every grade in any published GCSE or A-Level series. Choose qualification, board, subject, tier and year to see the official grade boundaries.",
+    canonical: pageUrl("/study-tools/boundary-lookup"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Boundary lookup", path: "/study-tools/boundary-lookup" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Boundary lookup" },
+      ],
+      eyebrow: "Boundary lookup",
+      h1: "Grade boundary lookup",
+      lede: "Choose a board, subject and series to see the minimum mark for every grade, exactly as the official boundary table records it.",
+      main:
+        '<div class="static-card"><h2>What you can look up</h2><p class="static-muted">Every GCSE and A-Level subject in the archive, across AQA, Edexcel and OCR, with separate tier and route rows where boards publish them. Pick a series to see each grade, the minimum raw mark and the percentage of the total.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/boundary-lookup/">Open the boundary lookup</a><a class="static-btn" href="/study-tools/mark-needed/">What mark do I need?</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function markNeededPage() {
+  return {
+    title: "What mark do I need for grade X? Reverse grade calculator | Grade Explorer",
+    description:
+      "Reverse grade calculator: choose your board, subject, tier, series and target grade to see the exact minimum mark you need, taken straight from the official grade boundaries.",
+    canonical: pageUrl("/study-tools/mark-needed"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "What mark do I need?", path: "/study-tools/mark-needed" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "What mark do I need?" },
+      ],
+      eyebrow: "Reverse calculator",
+      h1: "What mark do I need for grade X?",
+      lede: "Pick the grade you are aiming for and the series you are sitting to see the exact minimum mark and percentage from the official grade boundaries.",
+      main:
+        '<div class="static-card"><h2>Grade to mark, in reverse</h2><p class="static-muted">Choose your qualification, board, subject, tier or route, series and target grade. The tool returns the lowest mark awarded that grade in that series, with the full boundary table for context. It uses the same boundary rows as the grade calculator, so the answer is exact, not an estimate.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mark-needed/">Open the reverse calculator</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function gradeConverterPage() {
+  return {
+    title: "Old and new grade converter — compare grade boundaries by year | Grade Explorer",
+    description:
+      "Convert a GCSE 9-1 or A-Level grade between an older series and the newest series. See the minimum mark each grade needed in both years and what an old mark would earn today.",
+    canonical: pageUrl("/study-tools/grade-converter"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Old and new grade converter", path: "/study-tools/grade-converter" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Old ↔ new grade converter" },
+      ],
+      eyebrow: "Old ↔ new",
+      h1: "Old ↔ new grade converter",
+      lede: "Compare what each 9–1 grade (or A*–E grade at A-Level) needed in an older series with the newest series, using the site's published grade boundaries. You can also see what an old mark would earn in the new series.",
+      main:
+        '<div class="static-card"><h2>Compare any two series</h2><p class="static-muted">Choose a subject, tier or route, an old series and a new series. The converter shows the minimum mark for your chosen grade in both years, the grade your old mark would earn in the new series, and a full grade-by-grade comparison table. When a series used a different total, marks are scaled proportionally, just like the grade calculator.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter/">Open the grade converter</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function studyNotesPage() {
+  return {
+    title: "Study notes — free GCSE revision notes by subject | Grade Explorer",
+    description:
+      "Free GCSE revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
+    canonical: pageUrl("/study-notes"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study notes", path: "/study-notes" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study notes" }],
+      eyebrow: "Revision notes",
+      h1: "Study Notes",
+      lede: "Free GCSE revision notes, written topic by topic with clear explanations and worked examples. Choose a subject group or jump straight to a subject. No paywall and no ads.",
+      main:
+        '<div class="static-cards">' +
+        '<a class="static-card" href="/study-notes/#group-core"><strong>Core</strong><span class="static-muted">Maths, sciences, English and statistics</span></a>' +
+        '<a class="static-card" href="/study-notes/#group-languages"><strong>Languages</strong><span class="static-muted">Modern, community and classical languages</span></a>' +
+        '<a class="static-card" href="/study-notes/#group-humanities"><strong>Humanities</strong><span class="static-muted">History, geography, RS, business and more</span></a>' +
+        '<a class="static-card" href="/study-notes/#group-extras"><strong>Extras</strong><span class="static-muted">Arts, technology, social sciences and others</span></a>' +
+        "</div>" +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/study-notes/">Open study notes</a><a class="static-btn" href="/courses/">Past papers</a><a class="static-btn" href="/study-tools/">Study tools</a></div>',
+    }),
+  };
+}
+
 function pageFor(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return homePage();
+  if (path === "/study-notes") return studyNotesPage();
+  if (path === "/study-tools") return studyToolsPage();
+  if (path === "/study-tools/boundary-lookup") return boundaryLookupPage();
+  if (path === "/study-tools/mark-needed") return markNeededPage();
+  if (path === "/study-tools/grade-converter") return gradeConverterPage();
   if (path === "/roadmap") return roadmapPage();
   if (path === "/gcse") return gcsePage();
   if (path === "/courses") return coursesPage();

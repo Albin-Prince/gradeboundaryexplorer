@@ -1,139 +1,199 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { BookOpenCheck, ChevronDown, GraduationCap, Menu, Search, X } from "lucide-react";
+import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import { BookOpenCheck, ChevronDown, GraduationCap, Menu, Search } from "lucide-react";
 
-import { useSession } from "@/hooks/useSession";
 import { GCSE_LATEST_YEAR } from "@/lib/gcse-years";
 import { DATA_CHECKED } from "@/lib/site";
-import { SubjectSearch, SubjectSearchPanel } from "./SubjectSearch";
+import { SubjectSearchPanel } from "./SubjectSearch";
 import { UserMenu } from "./UserMenu";
+import { MobileNav } from "./nav/MobileNav";
+import { MenuPanelContent, type PanelId } from "./nav/MenuPanels";
 
-const PRIMARY = [
-  { label: "Grade boundaries", to: "/gcse/" },
-  { label: "Past papers", to: "/courses/", exact: true },
-  { label: "A-Level", to: "/courses/a-level/" },
-] as const;
+type NavItem = {
+  id: string;
+  label: string;
+  to: "/gcse/" | "/courses/" | "/courses/gcse/" | "/courses/a-level/" | "/predictor/" | "/study-notes/" | "/study-tools/";
+  panel: PanelId | null;
+};
 
-const TOOLS = [
-  { label: "Compare boundaries", to: "/explorer/", detail: "Boards, tiers and years side by side" },
-  { label: "Grade calculator", to: "/predictor/", detail: "Turn a mark into a grade" },
-  { label: "My progress", to: "/mocks/", detail: "Mocks, papers and tests" },
-  { label: "Study planner", to: "/planner/", detail: "Week-by-week plan and exam countdown" },
+const NAV_ITEMS: NavItem[] = [
+  { id: "grade-boundaries", label: "Grade Boundaries", to: "/gcse/", panel: "grade-boundaries" },
+  { id: "past-papers", label: "Past Papers", to: "/courses/", panel: "past-papers" },
+  { id: "gcse", label: "GCSE", to: "/courses/gcse/", panel: "gcse" },
+  { id: "a-level", label: "A Level", to: "/courses/a-level/", panel: "a-level" },
+  { id: "grade-calculator", label: "Grade Calculator", to: "/predictor/", panel: null },
+  { id: "study-notes", label: "Study Notes", to: "/study-notes/", panel: "study-notes" },
+  { id: "study-tools", label: "Study Tools", to: "/study-tools/", panel: "study-tools" },
 ];
+
+function cleanPath(pathname: string): string {
+  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+}
+
+function isNavActive(id: string, path: string): boolean {
+  if (id === "grade-boundaries") return path === "/gcse" || path.startsWith("/gcse/") || path === "/explorer" || path.startsWith("/explorer/");
+  if (id === "past-papers") return path === "/courses";
+  if (id === "gcse") return path === "/courses/gcse" || path.startsWith("/courses/gcse/");
+  if (id === "a-level") return path === "/courses/a-level" || path.startsWith("/courses/a-level/");
+  if (id === "grade-calculator") return path === "/predictor" || path.endsWith("/calculator");
+  if (id === "study-notes") return path === "/study-notes" || path.includes("/study-notes");
+  if (id === "study-tools")
+    return path === "/study-tools" || path.startsWith("/study-tools/") || path === "/planner" || path === "/mocks";
+  return false;
+}
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const searchStr = useRouterState({ select: (s) => s.location.searchStr });
-  const fullHref = useRouterState({ select: (s) => s.location.href });
-  const session = useSession();
-  const [open, setOpen] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
+  const [menuValue, setMenuValue] = useState("");
+  const [compact, setCompact] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const toolsRef = useRef<HTMLDivElement>(null);
-  const toolsButtonRef = useRef<HTMLButtonElement>(null);
-  const toolsMenuRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const initialToolFocus = useRef(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
+  const menuValueRef = useRef(menuValue);
+  const openTimerRef = useRef<number | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+  const pendingFocusRef = useRef<"first" | "last" | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const searchButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+
+  const path = cleanPath(pathname);
+
+  const clearOpenTimer = useCallback(() => {
+    if (openTimerRef.current !== null) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+  }, []);
+
+  const clearCloseTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const cancelTimers = useCallback(() => {
+    clearOpenTimer();
+    clearCloseTimer();
+  }, [clearOpenTimer, clearCloseTimer]);
+
+  const closeMenu = useCallback(() => {
+    cancelTimers();
+    pendingFocusRef.current = null;
+    setMenuValue("");
+  }, [cancelTimers]);
+
+  const handleValueChange = useCallback(
+    (next: string) => {
+      if (next === "") {
+        clearOpenTimer();
+        pendingFocusRef.current = null;
+      }
+      setMenuValue(next);
+    },
+    [clearOpenTimer],
+  );
+
+  const openNow = useCallback(
+    (value: string, focus: "first" | "last" | null = null) => {
+      cancelTimers();
+      pendingFocusRef.current = focus;
+      setMenuValue(value);
+    },
+    [cancelTimers],
+  );
+
+  const queueOpen = useCallback(
+    (value: string) => {
+      if (menuValueRef.current === value) {
+        clearCloseTimer();
+        return;
+      }
+      clearCloseTimer();
+      if (menuValueRef.current) {
+        // A panel is already open: switch straight away, like a mega menu.
+        clearOpenTimer();
+        pendingFocusRef.current = null;
+        setMenuValue(value);
+        return;
+      }
+      if (openTimerRef.current !== null) return;
+      openTimerRef.current = window.setTimeout(() => {
+        openTimerRef.current = null;
+        pendingFocusRef.current = null;
+        setMenuValue(value);
+      }, 110);
+    },
+    [clearCloseTimer, clearOpenTimer],
+  );
+
+  const queueClose = useCallback(() => {
+    clearOpenTimer();
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      pendingFocusRef.current = null;
+      setMenuValue("");
+    }, 160);
+  }, [clearCloseTimer, clearOpenTimer]);
 
   useEffect(() => {
-    setOpen(false);
-    setToolsOpen(false);
+    menuValueRef.current = menuValue;
+  }, [menuValue]);
+
+  // Close every overlay when the route changes.
+  useEffect(() => {
+    cancelTimers();
+    pendingFocusRef.current = null;
+    setMenuValue("");
     setSearchOpen(false);
-  }, [pathname]);
+    setMobileOpen(false);
+  }, [pathname, cancelTimers]);
 
-  const toolItems = () =>
-    Array.from(toolsMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+  // Clean up hover timers on unmount.
+  useEffect(() => cancelTimers, [cancelTimers]);
 
-  const focusToolItem = (index: number) => {
-    const items = toolItems();
-    if (items.length === 0) return;
-    const next = ((index % items.length) + items.length) % items.length;
-    items[next]?.focus();
-  };
-
-  const openTools = (focusIndex: number) => {
-    initialToolFocus.current = focusIndex;
-    setToolsOpen(true);
-  };
-
-  // Move focus into the menu when it opens from click or the keyboard. Focus
-  // directly in the effect (not in requestAnimationFrame) so it also works
-  // when the tab is in the background.
+  // Compact sticky bar after a short scroll with a subtle shadow.
   useEffect(() => {
-    if (!toolsOpen) return;
-    const items = Array.from(
-      toolsMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [],
-    );
-    if (items.length === 0) return;
-    const requested = initialToolFocus.current;
-    const index = requested < 0 ? items.length - 1 : Math.min(requested, items.length - 1);
-    items[index]?.focus();
-  }, [toolsOpen]);
+    const onScroll = () => setCompact(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
+  // Move focus into the panel when a menu was opened with ArrowDown/ArrowUp.
   useEffect(() => {
-    if (!toolsOpen) return;
-    const onDown = (event: MouseEvent) => {
-      if (toolsRef.current && !toolsRef.current.contains(event.target as Node)) setToolsOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
-  }, [toolsOpen]);
-
-  useEffect(() => {
-    if (!open && !toolsOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (toolsOpen) {
-        setToolsOpen(false);
-        toolsButtonRef.current?.focus();
-      }
-      if (open) {
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, toolsOpen]);
-
-  // URLs carry a trailing slash; compare paths with it removed.
-  const trimSlash = (value: string) => (value.length > 1 ? value.replace(/\/+$/, "") : value);
-  const isActive = (to: string, exact = false) => {
-    const path = trimSlash(pathname);
-    const target = trimSlash(to);
-    return exact ? path === target : path === target || path.startsWith(target + "/");
-  };
-  const isALevelExplorerActive =
-    isActive("/explorer/") && /(?:^|[?&])qual=A-Level(?:&|$)/.test(searchStr);
-  const isToolActive = (to: string) =>
-    trimSlash(to) === "/explorer" ? isActive(to) && !isALevelExplorerActive : isActive(to);
-  const toolActive = TOOLS.some((item) => isToolActive(item.to));
-  const nextPath = pathname === "/auth" || pathname === "/auth/" ? "/" : fullHref;
-
-  const navLinkClass = (active: boolean) =>
-    `pressable rounded-md px-2.5 py-1.5 text-[14px] font-medium transition-colors ${
-      active
-        ? "bg-[#eff6ff] text-[#1e40af] font-semibold"
-        : "text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
-    }`;
-  const mobileLinkClass = (active: boolean) =>
-    `flex items-center justify-between rounded-md px-3 py-2.5 text-[14.5px] font-medium transition-colors ${
-      active ? "bg-[#eff6ff] text-[#1e40af] font-semibold" : "text-[#334155] hover:bg-[#f1f5f9]"
-    }`;
+    if (!menuValue || !pendingFocusRef.current) return;
+    const direction = pendingFocusRef.current;
+    pendingFocusRef.current = null;
+    const frame = window.requestAnimationFrame(() => {
+      const panel = panelRef.current;
+      if (!panel) return;
+      const items = Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.tabIndex >= 0 && element.offsetParent !== null);
+      const target = direction === "last" ? items[items.length - 1] : items[0];
+      target?.focus();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [menuValue]);
 
   return (
     <>
-      <div className="border-b border-slate-800 bg-[#0f172a] text-slate-300">
+      <div className="border-b border-violet-950 bg-[#2e1065] text-violet-200">
         <div className="mx-auto flex min-h-8 w-full max-w-7xl items-center justify-between gap-3 px-4 py-1 text-[12px] sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
-            <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-sky-300" aria-hidden="true" />
+            <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-violet-300" aria-hidden="true" />
             <p className="truncate">
               <span className="font-medium text-white">
                 June {GCSE_LATEST_YEAR} series verified
               </span>
-              <span className="hidden text-slate-400 sm:inline">
+              <span className="hidden text-violet-300 sm:inline">
                 {" "}
                 · Official AQA, Pearson Edexcel &amp; OCR publications · Checked {DATA_CHECKED}
               </span>
@@ -141,153 +201,180 @@ export function SiteHeader() {
           </div>
           <Link
             to="/gcse/"
-            className="shrink-0 font-medium text-sky-300 transition-colors hover:text-white hover:underline"
+            className="shrink-0 rounded font-medium text-violet-200 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
           >
             Browse GCSE →
           </Link>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-[#e2e8f0] bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-4 sm:px-6">
+      <header
+        className={`sticky top-0 z-40 border-b border-violet-100 bg-white transition-shadow duration-200 ${
+          compact ? "shadow-[0_8px_22px_-14px_rgba(76,29,149,0.45)]" : ""
+        }`}
+      >
+        <div
+          className={`mx-auto flex w-full max-w-7xl items-center gap-2 px-4 transition-[height] duration-200 sm:px-6 xl:gap-3 ${
+            compact ? "h-14" : "h-16"
+          }`}
+        >
           <Link
             to="/"
-            className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-md py-1 sm:min-h-0"
+            className="flex min-h-10 shrink-0 items-center gap-2 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 xl:gap-2.5"
             aria-label="Grade Explorer home"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-[#0f172a] text-white">
-              <GraduationCap className="h-[17px] w-[17px]" aria-hidden="true" />
+            <span
+              className={`grid shrink-0 place-items-center rounded-lg bg-gradient-to-br from-violet-700 to-violet-900 text-white transition-all duration-200 ${
+                compact ? "h-8 w-8" : "h-8 w-8 xl:h-9 xl:w-9"
+              }`}
+            >
+              <GraduationCap
+                className={`text-white transition-all duration-200 ${compact ? "h-[16px] w-[16px]" : "h-[17px] w-[17px] xl:h-[18px] xl:w-[18px]"}`}
+                aria-hidden="true"
+              />
             </span>
-            <span className="font-serif-display text-[19px] font-semibold tracking-tight text-[#0f172a]">
+            <span className="font-serif-display whitespace-nowrap text-[18px] font-semibold tracking-tight text-violet-950 xl:text-[19px]">
               Grade Explorer
             </span>
           </Link>
 
-          <nav aria-label="Main" className="ml-3 hidden items-center gap-1 lg:flex">
-            <Link
-              to="/gcse/"
-              aria-current={isActive("/gcse/") ? "page" : undefined}
-              className={navLinkClass(isActive("/gcse/"))}
+          <div className="hidden min-w-0 xl:flex xl:items-center">
+            <NavigationMenuPrimitive.Root
+              aria-label="Main"
+              value={menuValue}
+              onValueChange={handleValueChange}
+              activationMode="manual"
+              delayDuration={120}
+              skipDelayDuration={200}
+              className="static"
             >
-              Grade boundaries
-            </Link>
-            <Link
-              to="/explorer/"
-              search={{ qual: "A-Level" }}
-              aria-current={isALevelExplorerActive ? "page" : undefined}
-              className={navLinkClass(isALevelExplorerActive)}
-            >
-              A-Level boundaries
-            </Link>
-            {PRIMARY.filter((item) => item.to !== "/gcse/").map((item) => {
-              const active = isActive(item.to, "exact" in item ? item.exact : false);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  aria-current={active ? "page" : undefined}
-                  className={navLinkClass(active)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-            <div ref={toolsRef} className="relative">
-              <button
-                ref={toolsButtonRef}
-                type="button"
-                onClick={() => {
-                  if (toolsOpen) setToolsOpen(false);
-                  else openTools(0);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowDown") {
-                    event.preventDefault();
-                    openTools(0);
+              <NavigationMenuPrimitive.List className="flex items-center gap-0.5">
+                {NAV_ITEMS.map((item) => {
+                  const active = isNavActive(item.id, path);
+                  if (!item.panel) {
+                    return (
+                      <li key={item.id}>
+                        <Link
+                          to={item.to}
+                          onClick={closeMenu}
+                          onFocus={() => {
+                            if (menuValueRef.current) closeMenu();
+                          }}
+                          aria-current={active ? "page" : undefined}
+                          className={`pressable inline-flex h-9 items-center rounded-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
+                            active
+                              ? "bg-violet-100 text-violet-900"
+                              : "text-slate-700 hover:bg-violet-50 hover:text-violet-900"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    );
                   }
-                  if (event.key === "ArrowUp") {
-                    event.preventDefault();
-                    openTools(-1);
-                  }
-                }}
-                aria-expanded={toolsOpen}
-                aria-haspopup="menu"
-                aria-controls="site-tools-menu"
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[14px] font-medium transition-colors ${
-                  toolActive
-                    ? "bg-[#eff6ff] font-semibold text-[#1e40af]"
-                    : "text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]"
-                }`}
-              >
-                Tools
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${toolsOpen ? "rotate-180" : ""}`}
-                  aria-hidden="true"
-                />
-              </button>
-              {toolsOpen ? (
-                <div
-                  ref={toolsMenuRef}
-                  id="site-tools-menu"
-                  role="menu"
-                  aria-label="Tools"
-                  onKeyDown={(event) => {
-                    const items = toolItems();
-                    const current = items.indexOf(document.activeElement as HTMLElement);
-                    if (event.key === "ArrowDown") {
-                      event.preventDefault();
-                      focusToolItem(current + 1);
-                    } else if (event.key === "ArrowUp") {
-                      event.preventDefault();
-                      focusToolItem(current - 1);
-                    } else if (event.key === "Home") {
-                      event.preventDefault();
-                      focusToolItem(0);
-                    } else if (event.key === "End") {
-                      event.preventDefault();
-                      focusToolItem(items.length - 1);
-                    } else if (event.key === "Escape") {
-                      event.preventDefault();
-                      setToolsOpen(false);
-                      toolsButtonRef.current?.focus();
-                    } else if (event.key === "Tab") {
-                      setToolsOpen(false);
-                    }
-                  }}
-                  className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white p-1.5 shadow-lg"
-                >
-                  {TOOLS.map((item) => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      role="menuitem"
-                      tabIndex={-1}
-                      onClick={() => setToolsOpen(false)}
-                      className="block rounded-md px-3 py-2 transition-colors hover:bg-[#f8fafc] focus:bg-[#f8fafc] focus:outline-none"
+                  const open = menuValue === item.id;
+                  const panelId = item.panel;
+                  return (
+                    <NavigationMenuPrimitive.Item
+                      key={item.id}
+                      value={item.id}
+                      className="static"
+                      onPointerEnter={(event) => {
+                        if (event.pointerType === "mouse") queueOpen(item.id);
+                      }}
+                      onPointerLeave={(event) => {
+                        if (event.pointerType === "mouse") queueClose();
+                      }}
                     >
-                      <span className="block text-sm font-semibold text-[#0f172a]">
-                        {item.label}
-                      </span>
-                      <span className="block text-xs text-[#475569]">{item.detail}</span>
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </nav>
+                      <div className="flex items-center">
+                        <Link
+                          to={item.to}
+                          onClick={closeMenu}
+                          onFocus={() => {
+                            if (menuValueRef.current && menuValueRef.current !== item.id) closeMenu();
+                          }}
+                          aria-current={active ? "page" : undefined}
+                          className={`pressable inline-flex h-9 items-center rounded-l-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
+                            active || open
+                              ? "bg-violet-100 text-violet-900"
+                              : "text-slate-700 hover:bg-violet-50 hover:text-violet-900"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                        <NavigationMenuPrimitive.Trigger
+                          ref={(element) => {
+                            triggerRefs.current[item.id] = element;
+                          }}
+                          aria-label={`${item.label} menu`}
+                          onClick={cancelTimers}
+                          onFocus={() => {
+                            if (menuValueRef.current && menuValueRef.current !== item.id) closeMenu();
+                          }}
+                          onKeyDown={(event) => {
+                            if (
+                              (event.key === "ArrowDown" || event.key === "ArrowUp") &&
+                              menuValueRef.current !== item.id
+                            ) {
+                              event.preventDefault();
+                              openNow(item.id, event.key === "ArrowDown" ? "first" : "last");
+                            }
+                          }}
+                          className={`pressable inline-flex h-9 w-6 items-center justify-center rounded-r-lg transition-colors data-[state=open]:bg-violet-100 data-[state=open]:text-violet-900 ${
+                            active || open
+                              ? "bg-violet-100 text-violet-900"
+                              : "text-violet-500 hover:bg-violet-50 hover:text-violet-900"
+                          }`}
+                        >
+                          <ChevronDown
+                            className="h-3.5 w-3.5 transition-transform duration-150 data-[state=open]:rotate-180"
+                            aria-hidden="true"
+                          />
+                        </NavigationMenuPrimitive.Trigger>
+                      </div>
+                      <NavigationMenuPrimitive.Content
+                        data-menu-panel={panelId}
+                        className="w-full bg-white focus:outline-none"
+                      >
+                        <MenuPanelContent panel={panelId} onNavigate={closeMenu} />
+                      </NavigationMenuPrimitive.Content>
+                    </NavigationMenuPrimitive.Item>
+                  );
+                })}
+              </NavigationMenuPrimitive.List>
 
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <SubjectSearch />
+              <div
+                className={`absolute inset-x-0 top-full z-50 px-3 pt-1.5 sm:px-6 ${
+                  menuValue ? "pointer-events-auto" : "pointer-events-none"
+                }`}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse") clearCloseTimer();
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse") queueClose();
+                }}
+              >
+                <NavigationMenuPrimitive.Viewport
+                  ref={panelRef}
+                  className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-[0_24px_60px_-20px_rgba(76,29,149,0.5)] transition-[height] duration-150 ease-out"
+                  style={{ height: "var(--radix-navigation-menu-viewport-height)" }}
+                />
+              </div>
+            </NavigationMenuPrimitive.Root>
+          </div>
+
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2">
             <button
+              ref={searchButtonRef}
               type="button"
               onClick={(event) => {
-                // Focus explicitly so closing the dialog returns focus here even
-                // in browsers that do not focus buttons on mouse click.
                 event.currentTarget.focus();
+                closeMenu();
                 setSearchOpen(true);
               }}
-              className="grid h-11 w-11 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] sm:h-9 sm:w-9 xl:hidden"
-              aria-label="Search GCSE or A-Level subjects"
+              className="pressable grid h-10 w-10 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:h-9 xl:w-9"
+              aria-label="Search subjects and qualifications"
+              title="Search"
             >
               <Search className="h-[17px] w-[17px]" aria-hidden="true" />
             </button>
@@ -295,114 +382,24 @@ export function SiteHeader() {
             <button
               ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen((value) => !value)}
-              className="grid h-11 w-11 place-items-center rounded-md border border-[#e2e8f0] text-[#334155] transition-colors hover:bg-[#f1f5f9] sm:h-9 sm:w-9 lg:hidden"
-              aria-expanded={open}
-              aria-controls="site-mobile-nav"
-              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={(event) => {
+                event.currentTarget.focus();
+                closeMenu();
+                setMobileOpen(true);
+              }}
+              className="pressable grid h-10 w-10 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:hidden"
+              aria-expanded={mobileOpen}
+              aria-haspopup="dialog"
+              aria-label="Open menu"
             >
-              {open ? (
-                <X className="h-4.5 w-4.5" aria-hidden="true" />
-              ) : (
-                <Menu className="h-4.5 w-4.5" aria-hidden="true" />
-              )}
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
           </div>
         </div>
-
-        {open ? (
-          <div id="site-mobile-nav" className="border-t border-[#e2e8f0] bg-white lg:hidden">
-            <nav aria-label="Mobile" className="mx-auto w-full max-w-7xl px-4 py-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setSearchOpen(true);
-                }}
-                className="mb-2 flex w-full items-center gap-2 rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-3 py-2.5 text-left text-[14.5px] font-medium text-[#334155]"
-              >
-                <Search className="h-4 w-4 text-[#475569]" aria-hidden="true" />
-                Search GCSE or A-Level subjects
-              </button>
-              <Link
-                to="/gcse/"
-                onClick={() => setOpen(false)}
-                aria-current={isActive("/gcse/") ? "page" : undefined}
-                className={mobileLinkClass(isActive("/gcse/"))}
-              >
-                Grade boundaries
-                {isActive("/gcse/") ? (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1e40af]" aria-hidden="true" />
-                ) : null}
-              </Link>
-              <Link
-                to="/explorer/"
-                search={{ qual: "A-Level" }}
-                onClick={() => setOpen(false)}
-                aria-current={isALevelExplorerActive ? "page" : undefined}
-                className={mobileLinkClass(isALevelExplorerActive)}
-              >
-                A-Level boundaries
-                {isALevelExplorerActive ? (
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#1e40af]" aria-hidden="true" />
-                ) : null}
-              </Link>
-              {PRIMARY.filter((item) => item.to !== "/gcse/").map((item) => {
-                const active = isActive(item.to, "exact" in item ? item.exact : false);
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className={mobileLinkClass(active)}
-                  >
-                    {item.label}
-                    {active ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1e40af]" aria-hidden="true" />
-                    ) : null}
-                  </Link>
-                );
-              })}
-              <p className="mt-4 px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-[#475569]">
-                Tools
-              </p>
-              {TOOLS.map((item) => {
-                const active = isToolActive(item.to);
-                return (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    aria-current={active ? "page" : undefined}
-                    className={mobileLinkClass(active)}
-                  >
-                    {item.label}
-                    {active ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#1e40af]" aria-hidden="true" />
-                    ) : null}
-                  </Link>
-                );
-              })}
-            </nav>
-            {session === null ? (
-              <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 border-t border-[#e2e8f0] px-4 py-3">
-                <span className="text-xs text-[#475569]">Open academic reference</span>
-                <Link
-                  to="/auth/"
-                  search={{ next: nextPath }}
-                  onClick={() => setOpen(false)}
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-[#1e40af]"
-                >
-                  Sign in or register
-                </Link>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
       </header>
 
-      <SubjectSearchPanel open={searchOpen} onClose={closeSearch} returnFocusRef={menuButtonRef} />
+      <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} onSearch={() => setSearchOpen(true)} />
+      <SubjectSearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} returnFocusRef={searchButtonRef} />
     </>
   );
 }

@@ -31,6 +31,11 @@ import { Route as CoursesALevelRouteImport } from './routes/courses.a-level'
 import { Route as CoursesGcseRouteImport } from './routes/courses.gcse'
 import { Route as GcseIndexRouteImport } from './routes/gcse.index'
 import { Route as PSlugRouteImport } from './routes/p.$slug'
+import { Route as StudyNotesIndexRouteImport } from './routes/study-notes.index'
+import { Route as StudyToolsIndexRouteImport } from './routes/study-tools.index'
+import { Route as StudyToolsBoundaryLookupRouteImport } from './routes/study-tools.boundary-lookup'
+import { Route as StudyToolsGradeConverterRouteImport } from './routes/study-tools.grade-converter'
+import { Route as StudyToolsMarkNeededRouteImport } from './routes/study-tools.mark-needed'
 import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
 import { Route as CoursesSlugSectionRouteImport } from './routes/courses.$slug.$section'
 import { Route as CoursesALevelIndexRouteImport } from './routes/courses.a-level.index'
@@ -154,6 +159,33 @@ const PSlugRoute = PSlugRouteImport.update({
   path: '/p/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyNotesIndexRoute = StudyNotesIndexRouteImport.update({
+  id: '/study-notes/',
+  path: '/study-notes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyToolsIndexRoute = StudyToolsIndexRouteImport.update({
+  id: '/study-tools/',
+  path: '/study-tools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyToolsBoundaryLookupRoute =
+  StudyToolsBoundaryLookupRouteImport.update({
+    id: '/study-tools/boundary-lookup',
+    path: '/study-tools/boundary-lookup',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StudyToolsGradeConverterRoute =
+  StudyToolsGradeConverterRouteImport.update({
+    id: '/study-tools/grade-converter',
+    path: '/study-tools/grade-converter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StudyToolsMarkNeededRoute = StudyToolsMarkNeededRouteImport.update({
+  id: '/study-tools/mark-needed',
+  path: '/study-tools/mark-needed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CoursesSlugIndexRoute = CoursesSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -241,9 +273,14 @@ export interface FileRoutesByFullPath {
   '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
+  '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
+  '/study-notes/': typeof StudyNotesIndexRoute
+  '/study-tools/': typeof StudyToolsIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRouteWithChildren
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
@@ -273,9 +310,14 @@ export interface FileRoutesByTo {
   '/admin/footer': typeof AdminFooterRoute
   '/admin/topics': typeof AdminTopicsRoute
   '/p/$slug': typeof PSlugRoute
+  '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/gcse': typeof GcseIndexRoute
+  '/study-notes': typeof StudyNotesIndexRoute
+  '/study-tools': typeof StudyToolsIndexRoute
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
   '/courses/$slug': typeof CoursesSlugIndexRoute
@@ -309,9 +351,14 @@ export interface FileRoutesById {
   '/courses/a-level': typeof CoursesALevelRouteWithChildren
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
+  '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
+  '/study-notes/': typeof StudyNotesIndexRoute
+  '/study-tools/': typeof StudyToolsIndexRoute
   '/courses/$slug/$section': typeof CoursesSlugSectionRouteWithChildren
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
@@ -347,9 +394,14 @@ export interface FileRouteTypes {
     | '/courses/a-level'
     | '/courses/gcse'
     | '/p/$slug'
+    | '/study-tools/boundary-lookup'
+    | '/study-tools/grade-converter'
+    | '/study-tools/mark-needed'
     | '/admin/'
     | '/courses/'
     | '/gcse/'
+    | '/study-notes/'
+    | '/study-tools/'
     | '/courses/$slug/$section'
     | '/courses/a-level/$board'
     | '/courses/gcse/$board'
@@ -379,9 +431,14 @@ export interface FileRouteTypes {
     | '/admin/footer'
     | '/admin/topics'
     | '/p/$slug'
+    | '/study-tools/boundary-lookup'
+    | '/study-tools/grade-converter'
+    | '/study-tools/mark-needed'
     | '/admin'
     | '/courses'
     | '/gcse'
+    | '/study-notes'
+    | '/study-tools'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
     | '/courses/$slug'
@@ -414,9 +471,14 @@ export interface FileRouteTypes {
     | '/courses/a-level'
     | '/courses/gcse'
     | '/p/$slug'
+    | '/study-tools/boundary-lookup'
+    | '/study-tools/grade-converter'
+    | '/study-tools/mark-needed'
     | '/admin/'
     | '/courses/'
     | '/gcse/'
+    | '/study-notes/'
+    | '/study-tools/'
     | '/courses/$slug/$section'
     | '/courses/a-level/$board'
     | '/courses/gcse/$board'
@@ -448,8 +510,13 @@ export interface RootRouteChildren {
   AdminFooterRoute: typeof AdminFooterRoute
   AdminTopicsRoute: typeof AdminTopicsRoute
   PSlugRoute: typeof PSlugRoute
+  StudyToolsBoundaryLookupRoute: typeof StudyToolsBoundaryLookupRoute
+  StudyToolsGradeConverterRoute: typeof StudyToolsGradeConverterRoute
+  StudyToolsMarkNeededRoute: typeof StudyToolsMarkNeededRoute
   AdminIndexRoute: typeof AdminIndexRoute
   GcseIndexRoute: typeof GcseIndexRoute
+  StudyNotesIndexRoute: typeof StudyNotesIndexRoute
+  StudyToolsIndexRoute: typeof StudyToolsIndexRoute
   GcseBoardSubjectRoute: typeof GcseBoardSubjectRoute
   GcseBoardIndexRoute: typeof GcseBoardIndexRoute
   GcseBoardSubjectCalculatorRoute: typeof GcseBoardSubjectCalculatorRoute
@@ -609,6 +676,41 @@ declare module '@tanstack/react-router' {
       path: '/p/$slug'
       fullPath: '/p/$slug'
       preLoaderRoute: typeof PSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-notes/': {
+      id: '/study-notes/'
+      path: '/study-notes'
+      fullPath: '/study-notes/'
+      preLoaderRoute: typeof StudyNotesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/': {
+      id: '/study-tools/'
+      path: '/study-tools'
+      fullPath: '/study-tools/'
+      preLoaderRoute: typeof StudyToolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/boundary-lookup': {
+      id: '/study-tools/boundary-lookup'
+      path: '/study-tools/boundary-lookup'
+      fullPath: '/study-tools/boundary-lookup'
+      preLoaderRoute: typeof StudyToolsBoundaryLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/grade-converter': {
+      id: '/study-tools/grade-converter'
+      path: '/study-tools/grade-converter'
+      fullPath: '/study-tools/grade-converter'
+      preLoaderRoute: typeof StudyToolsGradeConverterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/mark-needed': {
+      id: '/study-tools/mark-needed'
+      path: '/study-tools/mark-needed'
+      fullPath: '/study-tools/mark-needed'
+      preLoaderRoute: typeof StudyToolsMarkNeededRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/$slug/': {
@@ -817,8 +919,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminFooterRoute: AdminFooterRoute,
   AdminTopicsRoute: AdminTopicsRoute,
   PSlugRoute: PSlugRoute,
+  StudyToolsBoundaryLookupRoute: StudyToolsBoundaryLookupRoute,
+  StudyToolsGradeConverterRoute: StudyToolsGradeConverterRoute,
+  StudyToolsMarkNeededRoute: StudyToolsMarkNeededRoute,
   AdminIndexRoute: AdminIndexRoute,
   GcseIndexRoute: GcseIndexRoute,
+  StudyNotesIndexRoute: StudyNotesIndexRoute,
+  StudyToolsIndexRoute: StudyToolsIndexRoute,
   GcseBoardSubjectRoute: GcseBoardSubjectRoute,
   GcseBoardIndexRoute: GcseBoardIndexRoute,
   GcseBoardSubjectCalculatorRoute: GcseBoardSubjectCalculatorRoute,

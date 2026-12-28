@@ -85,6 +85,11 @@ export default defineConfig(() => {
     { path: pagePath("/mocks") },
     { path: pagePath("/planner") },
     { path: pagePath("/roadmap") },
+    { path: pagePath("/study-notes") },
+    { path: pagePath("/study-tools") },
+    { path: pagePath("/study-tools/boundary-lookup") },
+    { path: pagePath("/study-tools/mark-needed") },
+    { path: pagePath("/study-tools/grade-converter") },
     { path: pagePath("/courses/gcse") },
     ...["AQA", "Edexcel", "OCR"].map((board) => ({
       path: pagePath(`/courses/gcse/${slug(board)}`),

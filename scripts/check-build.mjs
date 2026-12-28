@@ -589,6 +589,32 @@ if (!sitemap.includes("/courses/aqa-engineering/study-notes/8852-course-overview
   failures.push("sitemap is missing an AQA Engineering note page");
 }
 
+// Study notes index and Study Tools helpers are static pages with no worker call.
+for (const [route, h1] of [
+  ["study-notes", "Study Notes"],
+  ["study-tools", "Study tools"],
+  ["study-tools/boundary-lookup", "Grade boundary lookup"],
+  ["study-tools/mark-needed", "What mark do I need for grade X?"],
+  ["study-tools/grade-converter", "Old ↔ new grade converter"],
+]) {
+  const html = read(`${route}/index.html`);
+  if (!html.includes("<title data-static-head>")) {
+    failures.push(`static page ${route} has no static title`);
+  }
+  if (!html.includes(`<h1>${h1}</h1>`)) {
+    failures.push(`static page ${route} is missing its static heading`);
+  }
+  if (!html.includes('data-static-page="1"')) {
+    failures.push(`static page ${route} is missing the static-page marker`);
+  }
+  if (routesToWorker(`/${route}/`)) {
+    failures.push(`_routes.json routes static page /${route}/ to the worker`);
+  }
+  if (!sitemap.includes(`${SITE_URL}/${route}/`)) {
+    failures.push(`sitemap is missing /${route}/`);
+  }
+}
+
 if (failures.length > 0) {
   console.error("Build check failed:");
   for (const failure of failures) console.error(` - ${failure}`);
