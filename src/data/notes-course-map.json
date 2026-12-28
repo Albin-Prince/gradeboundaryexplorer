@@ -295,6 +295,20 @@
       "repoPath": "gcse/aqa/chemistry"
     },
     {
+      "courseSlug": "edexcel-arabic-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Arabic (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/arabic-foundation"
+    },
+    {
+      "courseSlug": "edexcel-arabic-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Arabic (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/arabic-higher"
+    },
+    {
       "courseSlug": "edexcel-art-and-design",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Art and Design",
@@ -321,6 +335,20 @@
       "courseTitle": "Edexcel GCSE Chemistry",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/chemistry"
+    },
+    {
+      "courseSlug": "edexcel-chinese-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Chinese (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/chinese-foundation"
+    },
+    {
+      "courseSlug": "edexcel-chinese-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Chinese (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/chinese-higher"
     },
     {
       "courseSlug": "edexcel-computer-science",
@@ -400,11 +428,67 @@
       "repoPath": "gcse/edexcel/german-higher"
     },
     {
+      "courseSlug": "edexcel-greek-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Greek (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/greek-foundation"
+    },
+    {
+      "courseSlug": "edexcel-greek-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Greek (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/greek-higher"
+    },
+    {
+      "courseSlug": "edexcel-gujarati-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Gujarati (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/gujarati-foundation"
+    },
+    {
+      "courseSlug": "edexcel-gujarati-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Gujarati (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/gujarati-higher"
+    },
+    {
       "courseSlug": "edexcel-history",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE History",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/history"
+    },
+    {
+      "courseSlug": "edexcel-italian-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Italian (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/italian-foundation"
+    },
+    {
+      "courseSlug": "edexcel-italian-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Italian (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/italian-higher"
+    },
+    {
+      "courseSlug": "edexcel-japanese-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Japanese (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/japanese-foundation"
+    },
+    {
+      "courseSlug": "edexcel-japanese-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Japanese (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/japanese-higher"
     },
     {
       "courseSlug": "edexcel-maths-foundation",

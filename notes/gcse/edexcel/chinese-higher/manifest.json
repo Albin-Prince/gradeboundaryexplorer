@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Chinese",
+  "spec": "1CN0H",
+  "tier": "Higher",
+  "updated": "2026-12-27",
+  "topics": [
+    {
+      "specCode": "1CN0H",
+      "title": "Course and Exam Overview",
+      "slug": "1CN0H-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-course-overview.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-course-overview.md",
+      "tier": "Higher",
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Theme 1: Identity and Culture",
+      "slug": "1CN0H-theme-1-identity-and-culture",
+      "order": 2,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-theme-1-identity-and-culture.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-theme-1-identity-and-culture.md",
+      "tier": "Higher",
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Theme 2: Local Area, Holiday and Travel",
+      "slug": "1CN0H-theme-2-local-area-holiday-and-travel",
+      "order": 3,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-theme-2-local-area-holiday-and-travel.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-theme-2-local-area-holiday-and-travel.md",
+      "tier": "Higher",
+      "description": "Theme 2: Local Area, Holiday and Travel: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Theme 3: School",
+      "slug": "1CN0H-theme-3-school",
+      "order": 4,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-theme-3-school.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-theme-3-school.md",
+      "tier": "Higher",
+      "description": "Theme 3: School: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Theme 4: Future Aspirations, Study and Work",
+      "slug": "1CN0H-theme-4-future-aspirations-study-and-work",
+      "order": 5,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-theme-4-future-aspirations-study-and-work.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-theme-4-future-aspirations-study-and-work.md",
+      "tier": "Higher",
+      "description": "Theme 4: Future Aspirations, Study and Work: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Theme 5: International and Global Dimension",
+      "slug": "1CN0H-theme-5-international-and-global-dimension",
+      "order": 6,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-theme-5-international-and-global-dimension.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-theme-5-international-and-global-dimension.md",
+      "tier": "Higher",
+      "description": "Theme 5: International and Global Dimension: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Paper 1: Listening Exam Technique",
+      "slug": "1CN0H-paper-1-listening",
+      "order": 7,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-paper-1-listening.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-paper-1-listening.md",
+      "tier": "Higher",
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Paper 2: Speaking Exam Technique",
+      "slug": "1CN0H-paper-2-speaking",
+      "order": 8,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-paper-2-speaking.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-paper-2-speaking.md",
+      "tier": "Higher",
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Paper 3: Reading Exam Technique",
+      "slug": "1CN0H-paper-3-reading",
+      "order": 9,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-paper-3-reading.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-paper-3-reading.md",
+      "tier": "Higher",
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Paper 4: Writing Exam Technique",
+      "slug": "1CN0H-paper-4-writing",
+      "order": 10,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-paper-4-writing.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-paper-4-writing.md",
+      "tier": "Higher",
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    },
+    {
+      "specCode": "1CN0H",
+      "title": "Grammar and Vocabulary Guide",
+      "slug": "1CN0H-grammar-and-vocabulary-guide",
+      "order": 11,
+      "file": "gcse/edexcel/chinese-higher/1CN0H-grammar-and-vocabulary-guide.md",
+      "path": "gcse/edexcel/chinese-higher/1CN0H-grammar-and-vocabulary-guide.md",
+      "tier": "Higher",
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Chinese (Higher)."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "releases": [
     {
       "version": "0.1",
@@ -71,7 +71,7 @@
     {
       "version": "0.12",
       "title": "GCSE Languages notes",
-      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier, plus AQA notes for 7 other modern and community languages.",
+      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier, plus AQA notes for 7 other modern and community languages and Edexcel notes for 6 other modern and community languages (Arabic, Chinese, Greek, Gujarati, Italian and Japanese).",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -100,10 +100,19 @@
   ],
   "entries": [
     {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE other modern and community languages notes: Edexcel Foundation and Higher (6 languages, 12 courses)",
+      "description": "Added 132 original Edexcel GCSE notes for 6 other modern and community languages at Foundation and Higher tier: Arabic 1AA0F/H, Chinese 1CN0F/H, Greek 1GK0F/H, Gujarati 1GU0F/H, Italian 1IN0F/H and Japanese 1JA0F/H. Each course has 11 notes (the five compulsory Edexcel themes plus an overview, four paper notes and a grammar guide; all 11 Edexcel languages will give 242 notes): course overview, the five Edexcel themes (Identity and culture; Local area, holiday and travel; School; Future aspirations, study and work; International and global dimension) with listening, speaking, reading and writing practice, vocabulary and grammar, one exam-technique note per paper (Listening, Speaking, Reading, Writing), and a grammar and vocabulary guide. Notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original diagrams per course (paper map and four-skills grid). Added the 12 Edexcel course pages and Study Notes sections. All six languages are current Edexcel GCSE offers; Gujarati was first taught in September 2018 with first certification in June 2020, while the other five were first taught in September 2017 with first certification in June 2019. Edexcel's remaining 5 languages (Persian, Portuguese, Russian, Turkish and Urdu) are still to come.",
+      "version": "0.12",
+      "subNumber": 4,
+      "partTitle": "Other modern and community languages"
+    },
+    {
       "date": "2026-12-27",
       "tag": "notes",
       "title": "GCSE other modern and community languages notes: AQA Foundation and Higher (14 courses)",
-      "description": "Added 126 original AQA GCSE notes for 7 other modern and community languages at Foundation and Higher tier: Bengali 8638F/H, Chinese (Mandarin) 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H and Urdu 8648F/H. Each course has 9 notes: course overview, the three AQA themes (Identity and culture; Local, national, international and global areas of interest; Current and future study and employment) with listening, speaking, reading and writing practice, vocabulary and grammar, one exam-technique note per paper (Listening, Speaking, Reading, Writing), and a grammar and vocabulary guide. Notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original diagrams per course (paper map and four-skills grid). Added the 14 AQA course pages and Study Notes sections. Edexcel (11 languages) is still to come; CCEA, Eduqas, WJEC and OCR do not offer a GCSE in this group.",
+      "description": "Added 126 original AQA GCSE notes for 7 other modern and community languages at Foundation and Higher tier: Bengali 8638F/H, Chinese (Mandarin) 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H and Urdu 8648F/H. Each course has 9 notes: course overview, the three AQA themes (Identity and culture; Local, national, international and global areas of interest; Current and future study and employment) with listening, speaking, reading and writing practice, vocabulary and grammar, one exam-technique note per paper (Listening, Speaking, Reading, Writing), and a grammar and vocabulary guide. Notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original diagrams per course (paper map and four-skills grid). Added the 14 AQA course pages and Study Notes sections. The first six Edexcel languages (Arabic, Chinese, Greek, Gujarati, Italian and Japanese) are covered in the next entry; Edexcel's remaining 5 languages are still to come; CCEA, Eduqas, WJEC and OCR do not offer a GCSE in this group.",
       "version": "0.12",
       "subNumber": 4,
       "partTitle": "Other modern and community languages"
