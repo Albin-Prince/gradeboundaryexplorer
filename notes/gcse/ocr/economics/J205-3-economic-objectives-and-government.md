@@ -6,102 +6,116 @@
 | --- | --- |
 | Course | OCR GCSE Economics J205 (grades 9–1, linear, untiered) |
 | This topic | 3. Economic Objectives and the Role of Government |
-| Assessment | Component J205/01 (1h30, 80 marks) and J205/02 (1h30, 80 marks) |
-| Question styles | Section A multiple choice, case-study short answers, calculations, 6-mark analyse and 6-mark evaluate |
-| Key skill | Use economic terms precisely and apply them to a given figure or extract |
+| Assessment | J205/02 (1h30, 80 marks): Section A 20 multiple-choice questions, Section B three 20-mark case studies, 50% of the GCSE |
+| Question styles | Case-study data questions, calculations, 2–3 mark explain, 6-mark analyse, starred 6-mark evaluate |
+| Key skill | Link a policy tool to an objective, then say what could go wrong |
 
-Growth, unemployment, income distribution, price stability, fiscal, monetary and supply-side policy and market failure.
+This topic asks what the government wants the economy to do, what tools it has, and why the tools do not always work. It covers four objectives (growth, employment, a more equal income distribution, stable prices), fiscal, monetary and supply-side policy, and market failure.
 
 ## 2. What you need to know
 
-### Core ideas
+### The four objectives
 
-- **Scarcity:** resources are limited but wants are unlimited, so every economy must choose.
-- **Opportunity cost:** the next best alternative given up when a choice is made.
-- **Ceteris paribus:** all other things being equal; used when one factor changes in a model.
-- **Markets:** buyers and sellers meet to exchange goods and services; price signals allocate resources.
-- **Incentives:** changes in price, tax, subsidy or interest rates change behaviour.
+| Objective | How it is measured | What "good" looks like | Main obstacle |
+| --- | --- | --- | --- |
+| Economic growth | Real GDP, or real GDP per capita, change over a year | Steady positive growth that keeps up with population | Slow productivity growth; environmental limits |
+| Full employment | Unemployment rate (Labour Force Survey: people without work, actively seeking work and available to start; Claimant Count: people claiming unemployment-related benefits) | Low unemployment with low inactivity | Structural and frictional unemployment cannot reach zero |
+| Income distribution | Gini coefficient (0 = equal, 100 = one person has all income); share of income by quintile | A falling Gini, so the gap narrows | Tax changes and benefit cuts can reverse progress |
+| Price stability | CPI inflation, target 2% (Bank of England remit) | Close to 2%, not zero | Cost shocks and wage-price spirals |
 
-### Causes, effects and analysis
+### Market failure
 
-| Cause | Effect | Who is affected |
-| --- | --- | --- |
-| Change in demand or supply | Price and quantity move to a new equilibrium | Consumers and producers |
-| Government policy | Changes costs, incentives or demand | Households, firms, taxpayers |
-| Competition or market power | Changes price, choice and efficiency | Consumers and smaller firms |
-| Externalities | Private decisions cause social costs or benefits | Third parties and society |
+The price mechanism fails when the private cost or benefit of a decision differs from the social cost or benefit.
 
-### Figures and calculations
+| Failure | What goes wrong | Example | Tool |
+| --- | --- | --- | --- |
+| Negative externality | Social cost > private cost, so too much is produced | Air pollution from road freight | Fuel duty, congestion charge, emissions caps |
+| Positive externality | Social benefit > private benefit, so too little is produced | Training that benefits later employers | Subsidy, free training scheme |
+| Merit good | Under-consumed because people under-value it | Active travel, further education | Subsidy, information campaign, free provision |
+| Demerit good | Over-consumed because the cost is ignored | Sugary drinks, gambling | Tax, minimum age, advertising limits |
+| Public good | Not provided by the market because of free riders | Street lighting, flood defences | Direct government spending |
+| Information failure | Buyer or seller cannot judge quality or cost | Loan mis-selling | Regulation, compulsory disclosure |
 
-Show working. Use the formula, substitute the numbers, give the answer with the correct unit.
+### Policy tools
 
-- Percentage change = (new − old) ÷ old × 100
-- Average cost = total cost ÷ output
-- Profit = total revenue − total cost
+- **Fiscal policy** — the government's use of tax and spending to change total demand. Expansionary: cut income tax or raise infrastructure spending. Contractionary: raise VAT or freeze public pay.
+- **Monetary policy** — the Bank of England's use of the bank rate and other measures to keep inflation near 2%. Lower rates encourage borrowing and spending; higher rates cool demand.
+- **Supply-side policy** — measures that raise the productive capacity of the economy: education and training, infrastructure, lower corporation tax, deregulation.
+- **Policy conflicts** — one tool can fix one objective and damage another. A tax rise cuts inflation but may raise unemployment.
+
+### Applying it: fuel duty and externalities
+
+A finance ministry raises fuel duty by 10p a litre. Petrol is price inelastic, so sales fall from 40 million litres a month to 38 million. Fuel duty revenue rises from £400 million to £418 million a month.
+
+The duty is a market-based tool for the negative externality of emissions: drivers now pay more of the social cost, so the private cost moves closer to the social cost, and the quantity consumed falls. But the 10p rise is a regressive step: lower-income households spend a bigger share of income on fuel, so the Gini coefficient may rise. Revenue could fund public transport, which has positive externalities, to offset this.
+
+Why it earns marks: it names the market failure, uses the price mechanism, applies both sides to the data, and gives a judgement.
 
 ## 3. What the examiner wants
 
-- **AO1 (35%):** accurate definitions and key terms.
-- **AO2 (35%):** apply knowledge to the figure, extract or scenario; quote data.
-- **AO3 (30%):** analyse chains of reasoning, weigh both sides and reach a justified judgement.
-- Use the command word: **explain** gives reasons; **analyse** links cause to effect; **evaluate** or **assess** gives both sides and a decision.
+- **AO1 (35%):** define growth, inflation, the Gini coefficient, marginal tax rate, supply-side policy and externality.
+- **AO2 (35%):** apply the tool to the case study: quote the rate change, the percentage of income spent or the fall in sales.
+- **AO3 (30%):** analyse with a chain (rate change → cost change → behaviour change → objective), then weigh the strengths and weaknesses.
+
+For a 6-mark **evaluate** question, give a benefit of the policy, a drawback of the same policy, and a final judgement that depends on evidence from the case study. A starred question means the examiner expects both sides and a supported conclusion.
 
 ## 4. Mark scheme in plain words
 
 | Question type | How marks are awarded |
 | --- | --- |
-| Multiple choice | Right or wrong; no marks for blank answers |
-| State / define (1–2) | One clear point or a precise definition |
-| Explain (2–3) | A point plus development or an economic reason |
-| Calculate (2–3) | Correct answer with working shown |
-| Analyse (6) | Two linked chains of reasoning applied to context, or one well-developed chain with evidence |
-| Assess / evaluate (6–9) | Both sides, evidence from the figure or extract, and a supported judgement |
-| Extended judgement (15, AQA) | Sustained argument using both items and own knowledge, with a clear conclusion |
+| Multiple choice (Section A) | One mark for the correct option; a blank earns nothing |
+| 2–3 mark explain | One mark for a point, another for developing it with a reason or an example from the case study |
+| Calculate | Marks for the formula or method, then for the correct answer with the unit |
+| 6-mark analyse | Two linked chains of reasoning applied to the case study, or one chain developed in detail with data |
+| 6-mark evaluate (starred) | Knowledge and context applied, a chain on each side, then a supported judgement |
+| 20-mark case study | Marks spread across the shorter parts and the 6-mark analyse and 6-mark evaluate parts; the case-study data must be used, not just the general idea |
 
-Top-level answers address the question directly, use economic terms correctly, quote evidence and explain **why** it matters.
+It is not enough to say "taxes reduce demand". Say who pays the tax, how their spending or cost changes, and how that moves the objective.
 
 ## 5. Worked example
 
-**Practice question:** A firm raises the price of its product by 10%. Sales fall by 20%. Calculate the price elasticity of demand and explain what the result means for the firm's revenue. [4 marks]
+A government proposes a 3% rise in the basic rate of income tax to fund a new training programme for low-skilled workers. Explain one reason why this may conflict with the objective of economic growth. [4 marks]
 
-**Model answer:** PED = % change in quantity demanded ÷ % change in price = −20 ÷ 10 = −2. Demand is price elastic because the value is greater than 1 in absolute terms. A price rise therefore reduces total revenue: the percentage fall in sales is larger than the percentage rise in price. The firm should consider lowering price or improving non-price factors such as quality and branding.
+**Model answer:** A higher income tax reduces take-home pay, so households have less disposable income. With less to spend, consumption falls, and because consumption is the largest part of aggregate demand, GDP growth slows in the short run. The government must decide whether the short-run slowing is worth the long-run gain in productive capacity.
 
-**Why it earns marks:** The calculation is shown, the answer is interpreted using the correct term (price elastic), and the effect on revenue is explained.
+**Why it earns marks:** The answer gives a cause, a mechanism (disposable income → consumption → aggregate demand) and a clear link to the objective. It also balances short run and long run, which suits the 4-mark band.
 
 ## 6. Exam tips
 
-1. **Read the figure or extract first.** Underline two or three facts you can quote in your answer.
-2. **Define key terms in one sentence** before explaining.
-3. **Use the command word.** Explain = reasons; analyse = linked chain; evaluate = both sides plus judgement.
-4. **Show every calculation step** and add the unit.
-5. **Spend about one minute per mark** and keep time for the extended answer.
-6. **Use real examples** from the UK economy, but always link them back to the question.
+1. Link every policy to one named objective; "helps the economy" is too vague.
+2. Use the case-study numbers: tax rates, percentages, income figures.
+3. Name the time lag: fiscal policy takes months to show in GDP data.
+4. For evaluate questions, pick the strongest argument for the case study, not the most general one.
+5. Do not confuse monetary policy (Bank of England, bank rate) with fiscal policy (government, tax and spending).
 
 ## 7. Common mistakes
 
 | Mistake | Correction |
 | --- | --- |
-| Describing a change instead of explaining it | Say **why** the change happens and what it causes |
-| Listing points with no link | Link each point to the next effect and to the question |
-| Giving a one-sided evaluation | Give both sides and a supported judgement |
-| Forgetting units in calculations | Always write %, £ or units |
-| Confusing a movement along a curve with a shift | A price change moves along the curve; other factors shift it |
+| Saying the Bank of England raises taxes | The Bank sets bank rate; the government sets tax and spending |
+| Calling a change in tax a change in demand only | Tax also changes costs for firms and incentives to work |
+| Saying inflation is always bad for everyone | Borrowers can gain if inflation is above the interest rate; savers lose |
+| Treating the Gini coefficient as a percentage | It runs from 0 (equal) to 100 (very unequal) |
+| Ignoring the market failure in policy answers | Name the externality, merit good or information failure first |
 
 ## 8. Key terms
 
 | Term | Meaning |
 | --- | --- |
-| Economic problem | How to allocate scarce resources to unlimited wants |
-| Opportunity cost | The next best alternative given up |
-| Market | Where buyers and sellers exchange goods and services |
-| Demand | The quantity consumers are willing and able to buy at each price |
-| Supply | The quantity producers are willing and able to sell at each price |
-| Equilibrium price | The price where demand equals supply |
-| Elasticity | How responsive quantity is to a change in price or income |
-| Productivity | Output per unit of input, such as output per worker |
-| Externalities | Costs or benefits affecting third parties |
+| Economic growth | An increase in real GDP over time |
+| Macroeconomic objective | A goal the government sets for the whole economy |
+| Unemployment | People able and willing to work who do not have a job |
+| Income distribution | How a country's income is shared among its households |
+| Gini coefficient | A measure of inequality from 0 (equal) to 100 (unequal) |
+| Price stability | Keeping inflation low and predictable, near the 2% target |
+| Fiscal policy | Government use of taxation and spending to manage demand |
+| Monetary policy | Central bank use of the bank rate to control inflation |
+| Supply-side policy | Measures that raise the productive potential of the economy |
+| Market failure | When the free market produces the wrong amount of a good |
+| Externality | A cost or benefit to a third party not in the price |
+| Merit good | A good whose social benefit is greater than private benefit |
 
 ## 9. Specification links
 
-- OCR J205: Topics 1–4; Component J205/01 and J205/02; AO1 35%, AO2 35%, AO3 30%.
-- Cross-topic links: use demand and supply in every market question; link policy to objectives; link trade to exchange rates.
+- OCR J205: Topic 3 (Economic objectives and the role of government); assessed mainly in J205/02; AO1 35%, AO2 35%, AO3 30%.
+- Links back to Topic 2 (demand, supply, elasticity) and forward to Topic 4 (trade, exchange rates).
