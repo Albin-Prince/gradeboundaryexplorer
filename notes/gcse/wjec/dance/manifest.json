@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "WJEC",
+  "subject": "Dance",
+  "spec": "3910QS",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "3910QS-course-overview",
+      "order": 1,
+      "file": "gcse/wjec/dance/3910QS-course-overview.md",
+      "path": "gcse/wjec/dance/3910QS-course-overview.md",
+      "tier": "GCSE",
+      "description": "How WJEC GCSE Dance 3910QS / 3910CS is assessed: Units 1, 2 and 3, marks, weightings, assessment objectives, the current set works, and key facts for the first cohort (2026-2028, Wales only)."
+    },
+    {
+      "specCode": "Unit 1",
+      "title": "Unit 1 Choreography and the Reflective Log",
+      "slug": "3910QS-unit-1-choreography",
+      "order": 2,
+      "file": "gcse/wjec/dance/3910QS-unit-1-choreography.md",
+      "path": "gcse/wjec/dance/3910QS-unit-1-choreography.md",
+      "tier": "GCSE",
+      "description": "Unit 1 Choreography: the WJEC stimulus, solo and group choreography, RADS content, choreographic and structural devices and structures, the mark scheme and how to write the Reflective Log."
+    },
+    {
+      "specCode": "Unit 2",
+      "title": "Unit 2 Performance and Performance Skills",
+      "slug": "3910QS-unit-2-performance",
+      "order": 3,
+      "file": "gcse/wjec/dance/3910QS-unit-2-performance.md",
+      "path": "gcse/wjec/dance/3910QS-unit-2-performance.md",
+      "tier": "GCSE",
+      "description": "Unit 2 Performance: two repertoire pieces in different styles, one solo, the WJEC physical, technical and expressive skills, the 36-mark grid and performance preparation."
+    },
+    {
+      "specCode": "Unit 3",
+      "title": "Unit 3 Dance Appreciation: Set Works and Exam Skills",
+      "slug": "3910QS-unit-3-dance-appreciation",
+      "order": 4,
+      "file": "gcse/wjec/dance/3910QS-unit-3-dance-appreciation.md",
+      "path": "gcse/wjec/dance/3910QS-unit-3-dance-appreciation.md",
+      "tier": "GCSE",
+      "description": "Unit 3 Dance Appreciation: the digital exam sections, the current set works (Rygbi: Annwyl (Dear), the longer and shorter choices, the unseen work), how to analyse works and answer extended questions."
+    }
+  ]
+}

@@ -57,6 +57,13 @@
       "repoPath": "gcse/aqa/computer-science"
     },
     {
+      "courseSlug": "aqa-dance",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Dance",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/dance"
+    },
+    {
       "courseSlug": "aqa-design-and-technology",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Design and Technology",
@@ -881,6 +888,13 @@
       "courseTitle": "AQA GCSE Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/physics"
+    },
+    {
+      "courseSlug": "wjec-dance",
+      "sectionSlug": "study-notes",
+      "courseTitle": "WJEC GCSE Dance",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/wjec/dance"
     },
     {
       "courseSlug": "wjec-media-studies",

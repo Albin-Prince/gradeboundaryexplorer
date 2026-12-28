@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Dance",
+  "spec": "8236",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "8236-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/dance/8236-course-overview.md",
+      "path": "gcse/aqa/dance/8236-course-overview.md",
+      "tier": "GCSE",
+      "description": "How AQA GCSE Dance 8236 is assessed: both components, the performance and choreography tasks, the three sections of the written paper, the six current professional works, assessment objectives and a revision plan."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Component 1 Performance: Solo, Set Phrases and Duet/Trio",
+      "slug": "8236-component-1-performance",
+      "order": 2,
+      "file": "gcse/aqa/dance/8236-component-1-performance.md",
+      "path": "gcse/aqa/dance/8236-component-1-performance.md",
+      "tier": "GCSE",
+      "description": "Component 1 Performance: the four set phrases (breathe, flux, shift, scoop) at 105 BPM, how the two remaining phrases create the duet/trio, the four mental-skills marks, programme notes and NEA evidence rules."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Performance Skills: Physical, Technical, Expressive and Mental",
+      "slug": "8236-performance-skills",
+      "order": 3,
+      "file": "gcse/aqa/dance/8236-performance-skills.md",
+      "path": "gcse/aqa/dance/8236-performance-skills.md",
+      "tier": "GCSE",
+      "description": "Physical, technical, expressive and mental performance skills as listed in the AQA specification, how each is shown, how the grids reward them and how Section A tests them."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Safe Practice: Warming Up, Cooling Down and Safe Dancewear",
+      "slug": "8236-safe-practice",
+      "order": 4,
+      "file": "gcse/aqa/dance/8236-safe-practice.md",
+      "path": "gcse/aqa/dance/8236-safe-practice.md",
+      "tier": "GCSE",
+      "description": "Safe working practices for AQA GCSE Dance: warming up, cooling down, nutrition, hydration, safe execution, dancewear and footwear, jewellery and hair, and Section A safe-practice questions."
+    },
+    {
+      "specCode": "3.2",
+      "title": "Component 1 Choreography: Processes, Devices and Structure",
+      "slug": "8236-component-1-choreography",
+      "order": 5,
+      "file": "gcse/aqa/dance/8236-component-1-choreography.md",
+      "path": "gcse/aqa/dance/8236-component-1-choreography.md",
+      "tier": "GCSE",
+      "description": "Component 1 Choreography: the AQA stimulus task, solo and group options, choreographic processes, action, dynamic, spatial and relationship content, devices, structure, aural setting and performance environments."
+    },
+    {
+      "specCode": "3.3",
+      "title": "Component 2 Dance Appreciation: Exam Skills and Structure",
+      "slug": "8236-component-2-dance-appreciation",
+      "order": 6,
+      "file": "gcse/aqa/dance/8236-component-2-dance-appreciation.md",
+      "path": "gcse/aqa/dance/8236-component-2-dance-appreciation.md",
+      "tier": "GCSE",
+      "description": "Component 2 Dance Appreciation (8236/W): the three sections, marks and timings, mark scheme in plain words, how Section C tests four of the six works, and how to answer 6-mark and 12-mark questions."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "The Six Professional Works: Anthology Overview",
+      "slug": "8236-professional-works-overview",
+      "order": 7,
+      "file": "gcse/aqa/dance/8236-professional-works-overview.md",
+      "path": "gcse/aqa/dance/8236-professional-works-overview.md",
+      "tier": "GCSE",
+      "description": "The six current AQA professional works compared: choreographer, company, style, dancers, staging, aural setting and themes, with the features-of-production framework and comparative vocabulary for Section C."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: Artificial Things (Stopgap Dance Company, Lucy Bennett)",
+      "slug": "8236-artificial-things",
+      "order": 8,
+      "file": "gcse/aqa/dance/8236-artificial-things.md",
+      "path": "gcse/aqa/dance/8236-artificial-things.md",
+      "tier": "GCSE",
+      "description": "Artificial Things by Stopgap Dance Company and Lucy Bennett: context, intent, choreographic content, aural setting, set, lighting, costume and key moments for Section C questions."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: A Linha Curva (Rambert Dance Company, Itzik Galili)",
+      "slug": "8236-a-linha-curva",
+      "order": 9,
+      "file": "gcse/aqa/dance/8236-a-linha-curva.md",
+      "path": "gcse/aqa/dance/8236-a-linha-curva.md",
+      "tier": "GCSE",
+      "description": "A Linha Curva by Rambert Dance Company and Itzik Galili: Brazilian stimulus, samba and capoeira fusion, ensemble formations, lighting grid, costumes, aural setting and key moments."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: Infra (The Royal Ballet, Wayne McGregor)",
+      "slug": "8236-infra",
+      "order": 10,
+      "file": "gcse/aqa/dance/8236-infra.md",
+      "path": "gcse/aqa/dance/8236-infra.md",
+      "tier": "GCSE",
+      "description": "Infra by The Royal Ballet and Wayne McGregor: urban life beneath the surface, Julian Opie set, Lucy Carter lighting, Max Richter score, duets, movement style and key moments."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: Shadows (Phoenix Dance Theatre, Christopher Bruce)",
+      "slug": "8236-shadows",
+      "order": 11,
+      "file": "gcse/aqa/dance/8236-shadows.md",
+      "path": "gcse/aqa/dance/8236-shadows.md",
+      "tier": "GCSE",
+      "description": "Shadows by Phoenix Dance Theatre and Christopher Bruce: the family dynamic, Arvo Part stimulus, end-stage staging, lighting states, costume, choreographic content and key moments."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: Within Her Eyes (James Cousins Company, James Cousins)",
+      "slug": "8236-within-her-eyes",
+      "order": 12,
+      "file": "gcse/aqa/dance/8236-within-her-eyes.md",
+      "path": "gcse/aqa/dance/8236-within-her-eyes.md",
+      "tier": "GCSE",
+      "description": "Within Her Eyes by James Cousins Company and James Cousins: the dance-for-camera reworking of There We Have Been, site-sensitive locations, contact work, camera, natural light and key moments."
+    },
+    {
+      "specCode": "3.3.2",
+      "title": "Professional Work: Emancipation of Expressionism (Boy Blue Entertainment, Kenrick H2O Sandy)",
+      "slug": "8236-emancipation-of-expressionism",
+      "order": 13,
+      "file": "gcse/aqa/dance/8236-emancipation-of-expressionism.md",
+      "path": "gcse/aqa/dance/8236-emancipation-of-expressionism.md",
+      "tier": "GCSE",
+      "description": "Emancipation of Expressionism by Boy Blue Entertainment and Kenrick H2O Sandy: hip hop styles, four-part structure, signature motifs, aural setting, lighting, costume and Section C comparisons."
+    }
+  ]
+}

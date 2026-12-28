@@ -33,7 +33,7 @@ The notes work is regrouped into five stops (`0.11`–`0.15`):
 | `0.11` | GCSE Core notes       | `0.11.1` Maths, `0.11.2` Biology, `0.11.3` Chemistry, `0.11.4` Physics, `0.11.5` English, `0.11.6` Notes platform, `0.11.7` Statistics                                                                        |
 | `0.12` | GCSE Languages notes  | `0.12.1` French, `0.12.2` Spanish, `0.12.3` German, `0.12.4` Other modern and community languages                                                                                          |
 | `0.13` | GCSE Humanities notes | `0.13.1` History, `0.13.2` Geography, `0.13.3` Religious Studies, `0.13.4` Sociology, `0.13.5` Business, `0.13.6` Media Studies                                            |
-| `0.14` | GCSE Extras notes     | `0.14.1` Art and Design, `0.14.2` Design and Technology, `0.14.3` Food Preparation and Nutrition, `0.14.4` Drama, `0.14.5` Music, `0.14.6` Physical Education, `0.14.7` Computer Science, `0.14.8` Psychology, `0.14.9` Citizenship Studies, `0.14.10` Latin, `0.14.11` Economics |
+| `0.14` | GCSE Extras notes     | `0.14.1` Art and Design, `0.14.2` Design and Technology, `0.14.3` Food Preparation and Nutrition, `0.14.4` Drama, `0.14.5` Music, `0.14.6` Physical Education, `0.14.7` Computer Science, `0.14.8` Psychology, `0.14.9` Citizenship Studies, `0.14.10` Latin, `0.14.11` Economics, `0.14.12` Dance |
 | `0.15` | A-level notes         | Planned stop, not started yet; no subjects or entries                                                                                                                                    |
 
 `0.14` is the current point of the road and the stop that starts open. `0.15` is the planned
@@ -55,7 +55,7 @@ per subject covering all boards; the board names stay in the entry title and des
 2. **New subject set inside an existing notes group → next sub-number in that group.** Keep
    the group's `version` and give the new subject the next `subNumber` in that stop
    (`nextSubNumber("0.11")` gives `8` after Maths, Biology, Chemistry, Physics, English,
-   Notes platform and Statistics; `nextSubNumber("0.14")` gives `11` after the ten Extras subjects, Art and Design through Latin, and `12` after Economics). Give
+   Notes platform and Statistics; `nextSubNumber("0.14")` gives `11` after the ten Extras subjects, Art and Design through Latin, `12` after Economics and `13` after Dance). Give
    every entry for that subject the same `version`, `subNumber` and `partTitle`.
 3. **New board or note set for an existing subject → a new entry in that subject's existing
    sub-item.** Do not create a new sub-number and do not open a new stop. Add the entry with

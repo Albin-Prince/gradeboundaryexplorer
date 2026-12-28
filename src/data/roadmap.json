@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin and Economics notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics and Dance notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,24 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Dance notes: WJEC (3910QS; first assessment 2028)",
+      "description": "Added 4 original WJEC GCSE Dance 3910QS notes for the new Wales-only qualification: course overview and assessment; Unit 1 Choreography and the Reflective Log; Unit 2 Performance and Performance Skills; Unit 3 Dance Appreciation, Set Works and Exam Skills. Notes cover the 96-mark Unit 1 (solo 1:30-2:00 or group 2:00-4:00 choreography plus the Reflective Log: Creativity 24, Movement Material 30, Outcome 30, Reflective Log 12), the 72-mark Unit 2 (two repertoire pieces in different styles, one solo, each out of 36 for Physical, Technical and Expression), the 1-hour-45-minute digital Unit 3 exam (72 marks; sample section marks 19/20/18/15), the current set works (compulsory Rygbi: Annwyl (Dear); longer works The Mad Hatter's Tea Party, Fagin's Twist, Pinocchio; shorter works Dust, Ripple, Henge; an unseen work), and the RADS and choreographic device content, with key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (units and set works map; Unit 3 exam and set works map). Added the WJEC GCSE Dance course page and Study Notes section. Official check: WJEC 3910QS (English medium) / 3910CS (Welsh medium), QN C00/5167/3, regulated by Qualifications Wales; teaching from September 2026, first award summer 2028; not available to centres in England. No past papers, grade boundaries or examiner reports exist yet; public sample assessment materials exist for Units 1-3.",
+      "version": "0.14",
+      "subNumber": 12,
+      "partTitle": "Dance"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Dance notes: AQA (8236)",
+      "description": "Added 13 original AQA GCSE Dance 8236 notes in specification order: course overview and assessment; Component 1 Performance: Solo, Set Phrases and Duet/Trio; Performance Skills (physical, technical, expressive and mental); Safe Practice; Component 1 Choreography: Processes, Devices and Structure; Component 2 Dance Appreciation: Exam Skills and Structure; The Six Professional Works: Anthology Overview; and one full note for each current work: Artificial Things (Stopgap Dance Company, Lucy Bennett), A Linha Curva (Rambert Dance Company, Itzik Galili), Infra (The Royal Ballet, Wayne McGregor), Shadows (Phoenix Dance Theatre, Christopher Bruce), Within Her Eyes (James Cousins Company, James Cousins) and Emancipation of Expressionism (Boy Blue Entertainment, Kenrick H2O Sandy). Notes cover the four set phrases (breathe, flux, shift, scoop) at 105 BPM, the duet/trio rules, the 40-mark choreography grid, the 80-mark written paper (Section A 30, Section B 18, Section C 32) and the current-year set works, with key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (components and anthology map; choreographic process map). Added the AQA GCSE Dance course page and Study Notes section. Official check: AQA 8236 is current for June 2027 (specification v1.3, June 2026; QAN 601/8549/1; first teaching September 2016, first exams June 2018; entry code 6G27; written paper 14 June 2027 PM, NEA deadline 7 May 2027) and is the only GCSE Dance available to centres in England; Edexcel, OCR, CCEA and Eduqas do not offer GCSE Dance. All six set works are unchanged for 2026/2027; Section C examines four of the six in different combinations each year. AQA Dance past papers, mark schemes and examiner reports (2022-2025) and grade boundaries (2018-2026) were verified in the datasets.",
+      "version": "0.14",
+      "subNumber": 12,
+      "partTitle": "Dance"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",
