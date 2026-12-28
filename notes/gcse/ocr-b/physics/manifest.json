@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR B",
+  "subject": "Physics",
+  "spec": "J259 / J260",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "P1",
+      "title": "Radiation and Waves",
+      "slug": "p1-radiation-and-waves",
+      "order": 1,
+      "file": "gcse/ocr-b/physics/p1-radiation-and-waves.md",
+      "path": "gcse/ocr-b/physics/p1-radiation-and-waves.md",
+      "tier": "Combined and Separate",
+      "description": "The electromagnetic spectrum, ionising radiation and risk, climate change, wave properties and behaviour, and refraction and sound in materials."
+    },
+    {
+      "specCode": "P2",
+      "title": "Sustainable Energy",
+      "slug": "p2-sustainable-energy",
+      "order": 2,
+      "file": "gcse/ocr-b/physics/p2-sustainable-energy.md",
+      "path": "gcse/ocr-b/physics/p2-sustainable-energy.md",
+      "tier": "Combined and Separate",
+      "description": "Energy stores and transfers, electrical energy and efficiency, Sankey diagrams, electricity generation, fossil fuels, nuclear power, renewables and electrical safety."
+    },
+    {
+      "specCode": "P3",
+      "title": "Electric Circuits",
+      "slug": "p3-electric-circuits",
+      "order": 3,
+      "file": "gcse/ocr-b/physics/p3-electric-circuits.md",
+      "path": "gcse/ocr-b/physics/p3-electric-circuits.md",
+      "tier": "Combined and Separate",
+      "description": "Charge, current, potential difference and resistance, I-V characteristics, series and parallel circuits, power, magnetic fields, motors, electromagnetic induction and transformers."
+    },
+    {
+      "specCode": "P4",
+      "title": "Explaining Motion",
+      "slug": "p4-explaining-motion",
+      "order": 4,
+      "file": "gcse/ocr-b/physics/p4-explaining-motion.md",
+      "path": "gcse/ocr-b/physics/p4-explaining-motion.md",
+      "tier": "Combined and Separate",
+      "description": "Forces and Newton's third law, speed, acceleration and motion graphs, resultant forces, Newton's laws, momentum, moments, work, kinetic and potential energy and power."
+    },
+    {
+      "specCode": "P5",
+      "title": "Radioactive Materials",
+      "slug": "p5-radioactive-materials",
+      "order": 5,
+      "file": "gcse/ocr-b/physics/p5-radioactive-materials.md",
+      "path": "gcse/ocr-b/physics/p5-radioactive-materials.md",
+      "tier": "Combined and Separate",
+      "description": "Atomic structure, alpha, beta, gamma and neutron radiation, decay equations, half-life, background radiation, contamination and irradiation, medical uses, nuclear fission and fusion."
+    },
+    {
+      "specCode": "P6",
+      "title": "Matter – Models and Explanations",
+      "slug": "p6-matter-models-and-explanations",
+      "order": 6,
+      "file": "gcse/ocr-b/physics/p6-matter-models-and-explanations.md",
+      "path": "gcse/ocr-b/physics/p6-matter-models-and-explanations.md",
+      "tier": "Combined and Separate",
+      "description": "Density, specific heat capacity, specific latent heat, particle model and changes of state, gas pressure, Hooke's law and elastic energy, fluid pressure and the Big Bang model."
+    },
+    {
+      "specCode": "P7",
+      "title": "Ideas about Science",
+      "slug": "p7-ideas-about-science",
+      "order": 7,
+      "file": "gcse/ocr-b/physics/p7-ideas-about-science.md",
+      "path": "gcse/ocr-b/physics/p7-ideas-about-science.md",
+      "tier": "Combined and Separate",
+      "description": "Scientific investigations, variables, accuracy, precision and validity, data analysis, uncertainty, models, peer review, risk and benefits, ethics and scientific communication."
+    },
+    {
+      "specCode": "P8",
+      "title": "Practical Skills",
+      "slug": "p8-practical-skills",
+      "order": 8,
+      "file": "gcse/ocr-b/physics/p8-practical-skills.md",
+      "path": "gcse/ocr-b/physics/p8-practical-skills.md",
+      "tier": "Combined and Separate",
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, graph drawing, and the physics PAGs 1-8 with example practicals and exam technique."
+    }
+  ]
+}

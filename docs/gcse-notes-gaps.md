@@ -16,7 +16,8 @@ add for those.
 Combined Science is not listed here because the Biology, Chemistry and Physics
 notes are shared with Combined Science and marked `Combined and Separate`.
 OCR Twenty First Century Physics B (J259) and its Combined Science B (J260)
-mapping remain a documented separate gap in `notes/README.md`.
+are now covered by the `ocr-b-physics` course (`gcse/ocr-b/physics/`, 8 notes
+marked Combined and Separate and shared with Combined Science).
 
 ## Ordered list (largest first)
 
@@ -40,9 +41,9 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 16 | Classical Civilisation | 4,371 | OCR J199 | Live: OCR (7 notes). AQA, Edexcel, WJEC/Eduqas and CCEA do not offer a current GCSE Classical Civilisation. |
 | 17 | Engineering | 2,039 | AQA 8852 | Live: AQA (8 notes) |
 | 18 | Ancient History | 1,553 | OCR J198 | Live: OCR (10 notes). AQA, Edexcel, Eduqas, WJEC and CCEA do not offer GCSE Ancient History: AQA and Pearson did not submit a reformed GCSE Ancient History (Pearson's legacy A-level Ancient History was withdrawn, last exam summer 2018, final resit summer 2019); Eduqas and WJEC have no Ancient History specification; AQA never offered a GCSE Ancient History; Ancient History requirements were set only by Ofqual (not Qualifications Wales or CCEA Regulation), so there is no WJEC or CCEA version; OCR's legacy GCSE J151 had its final assessment in summer 2018. |
-| 19 | Classical Greek | 720 | OCR J292 | Queued |
-| 20 | Astronomy | 526 | Edexcel 1AS0 | Queued |
-| 21 | Biblical Hebrew | 105 | Edexcel 1BH0 | Queued |
+| 19 | Classical Greek | 720 | OCR J292 | Live: OCR (9 notes) |
+| 20 | Astronomy | 526 | Edexcel 1AS0 | Live: Edexcel (10 notes) |
+| 21 | Biblical Hebrew | 105 | Edexcel 1BH0 | Live: Edexcel (10 notes) |
 
 Sociology is live for AQA 8192 only. Edexcel does not currently offer GCSE Sociology: Pearson's current GCSE subject list has no Sociology, and **1SC0** is Edexcel GCSE Combined Science (Foundation and Higher). OCR does not offer GCSE Sociology either: **J695** is not a current OCR GCSE Sociology code, and OCR withdrew legacy GCSE Sociology **J696**, with final assessment in summer 2018. There are no Edexcel or OCR GCSE Sociology notes.
 
@@ -68,5 +69,14 @@ Film Studies, Electronics and Geology have GCSE entries but are not listed on
 the site, so they are not in this list. Legacy language codes (AQA 8658, 8698,
 8668 and Edexcel 1FR0, 1SP0, 1GN0) stay uncovered as agreed. The AQA Computer
 Science 8520 and Edexcel 1CP1 legacy codes and OCR J276 are superseded by the
-current 8525, 1CP2 and J277 notes. Edexcel English Language 2.0 (1EN2) is a
-separate current specification that still needs its own notes.
+current 8525, 1CP2 and J277 notes.
+
+Classical Greek is live for OCR J292 (9 notes). The notes follow the old J292 specification Version 1.7 (July 2026), the final assessment for the 2026/27 cohort in June 2027 (J292/01 12 May PM; J292/02–03 24 May PM; J292/04–05 8 June PM; J292/06 14 June PM). OCR's new J292 specification starts teaching in September 2026 with first assessment in Summer 2028; students starting Year 10 in September 2026 follow the new specification, so the notes carry a clear warning. AQA and Pearson Edexcel (whose GCSE Greek 1GK0 is Modern Greek) do not offer GCSE Classical Greek; OCR J292 is the main current GCSE Classical Greek specification for centres in England.
+
+Astronomy is live for Edexcel 1AS0 (10 notes). Pearson Edexcel is the only board offering GCSE Astronomy. Specification Issue 3 (December 2024; QN 603/0244/6) is current for June 2027; the qualification has two 1-hour 45-minute, 100-mark papers (1AS0/01 Naked-eye Astronomy and 1AS0/02 Telescopic Astronomy, 50% each; ten compulsory questions), AO1 40%, AO2 40%, AO3 20%, and compulsory unaided and aided observation tasks with the centre Observation Statement due by 15 April. June 2027 dates: 27 May PM and 11 June AM.
+
+Biblical Hebrew is live for Edexcel 1BH0 (10 notes). Pearson Edexcel is the only board offering GCSE Biblical Hebrew; AQA's GCSE Hebrew is Modern Hebrew. Specification Issue 3 (September 2026; QN 603/3183/5) is current for June 2027; the qualification has two 2-hour, 100-mark components (1BH0/01 Language and 1BH0/02 Literature, 50% each). The set texts for 2026–2028 are Genesis 41–43 and II Kings 4–7 (called Kings in the specification). June 2027 dates: 10 May AM and 19 May PM.
+
+Edexcel English Language 2.0 (1EN2) is live as its own course (`edexcel-english-language-2`, 10 notes), separate from Edexcel English Language 1EN0. Pearson specification Issue 3 (October 2025; QN 603/7223/0; first certification June 2022) is current for June 2027: two 1-hour 55-minute, 80-mark papers (1EN2/01 Non-Fiction Texts and 1EN2/02 Contemporary Texts, 50% each) plus the separately reported Spoken Language Endorsement 1EN2/03 (Pass, Merit or Distinction). June 2027 dates: 1EN2/01 24 May AM and 1EN2/02 8 June AM. Only Pearson Edexcel offers 1EN2; AQA 8700, OCR J351 and WJEC/Eduqas are different GCSE English Language specifications.
+
+OCR Twenty First Century Science Physics B is live as `ocr-b-physics` (8 notes, P1–P8, tier Combined and Separate), covering both separate Physics B J259 and the physics chapters of Combined Science B J260. It was verified against the OCR J259 and J260 specifications Version 5.0 (July 2026): J259 has Foundation papers 01/02 and Higher papers 03/04 (1 hour 45 minutes, 90 marks, 50% each); J260 has physics papers 03/07 (95 marks, 26.4%) and Combined Science papers 04/08 (75 marks, 20%). June 2027 dates: 25 May AM (J259/01, /03 and J260/03, /07), 10 June AM (J260/04, /08) and 18 June AM (J259/02, /04). Only OCR offers these specifications.

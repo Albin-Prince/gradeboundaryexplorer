@@ -353,6 +353,11 @@ for (const [course, sampleNeedle] of [
   ["edexcel-statistics", "Statistical Enquiry Cycle and Planning"],
   ["ccea-statistics", "Statistical Enquiry Cycle, Planning and Data Collection"],
   ["aqa-engineering", "Engineering Materials and Their Properties"],
+  ["ocr-classical-greek", "Tales from Herodotus"],
+  ["edexcel-astronomy", "Exploring the Moon and Solar Astronomy"],
+  ["edexcel-biblical-hebrew", "Naaman and Gehazi"],
+  ["edexcel-english-language-2", "Spoken Language Endorsement"],
+  ["ocr-b-physics", "Radiation and Waves"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -407,7 +412,7 @@ if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
 if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
-for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies", "Latin", "Economics", "Dance", "Engineering", "Ancient History", "Classical Civilisation"]) {
+for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies", "Latin", "Economics", "Dance", "Engineering", "Ancient History", "Classical Civilisation", "Classical Greek", "Astronomy", "Biblical Hebrew", "English Language 2.0", "Physics B (Twenty First Century Science)"]) {
   if (!roadmap.includes(`>${subject}<`)) {
     failures.push(`roadmap page is missing the ${subject} subject set`);
   }
@@ -482,7 +487,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 192 || staticPartCount !== 66 || staticStopCount !== 15) {
+if (staticEntryCount !== 197 || staticPartCount !== 71 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );
@@ -587,6 +592,20 @@ if (!sitemap.includes("/courses/aqa-engineering/study-notes/")) {
 }
 if (!sitemap.includes("/courses/aqa-engineering/study-notes/8852-course-overview/")) {
   failures.push("sitemap is missing an AQA Engineering note page");
+}
+for (const [course, topic] of [
+  ["ocr-classical-greek", "J292-06-olympic-games"],
+  ["edexcel-astronomy", "1AS0-topics-15-16-galaxy-and-cosmology"],
+  ["edexcel-biblical-hebrew", "1BH0-kings-6-7-siege-and-deliverance"],
+  ["edexcel-english-language-2", "1EN2-spoken-language-endorsement"],
+  ["ocr-b-physics", "p8-practical-skills"],
+]) {
+  if (!sitemap.includes(`/courses/${course}/study-notes/`)) {
+    failures.push(`sitemap is missing the ${course} notes topic list`);
+  }
+  if (!sitemap.includes(`/courses/${course}/study-notes/${topic}/`)) {
+    failures.push(`sitemap is missing a ${course} note page`);
+  }
 }
 
 // Study notes index and Study Tools helpers are static pages with no worker call.

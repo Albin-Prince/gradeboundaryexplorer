@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Astronomy",
+  "spec": "1AS0",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "1AS0",
+      "title": "Course Overview and Assessment",
+      "slug": "1AS0-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/astronomy/1AS0-course-overview.md",
+      "path": "gcse/edexcel/astronomy/1AS0-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course structure, both written papers, assessment objectives, observational requirement and Observation Statement, June 2027 exam dates and a revision plan."
+    },
+    {
+      "specCode": "1AS0",
+      "title": "Astronomy Skills and Exam Technique",
+      "slug": "1AS0-astronomy-skills-and-exam-technique",
+      "order": 2,
+      "file": "gcse/edexcel/astronomy/1AS0-astronomy-skills-and-exam-technique.md",
+      "path": "gcse/edexcel/astronomy/1AS0-astronomy-skills-and-exam-technique.md",
+      "tier": "GCSE",
+      "description": "Command words, mathematical skills, formulae and data sheet, graphs, units, observational skills, image artefacts, errors and worked examples."
+    },
+    {
+      "specCode": "T1–T2",
+      "title": "Topics 1–2: Planet Earth and the Lunar Disc",
+      "slug": "1AS0-topics-01-02-planet-earth-and-lunar-disc",
+      "order": 3,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-01-02-planet-earth-and-lunar-disc.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-01-02-planet-earth-and-lunar-disc.md",
+      "tier": "GCSE",
+      "description": "Earth's shape and internal structure, latitude and longitude, atmosphere and skyglow; the Moon's surface features, named lunar landmarks, synchronous rotation and libration."
+    },
+    {
+      "specCode": "T3–T4",
+      "title": "Topics 3–4: Earth–Moon–Sun System and Time",
+      "slug": "1AS0-topics-03-04-earth-moon-sun-and-time",
+      "order": 4,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-03-04-earth-moon-sun-and-time.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-03-04-earth-moon-sun-and-time.md",
+      "tier": "GCSE",
+      "description": "Relative sizes and distances, Eratosthenes and Aristarchus, tides, precession and archaeoastronomy, eclipses; sidereal and synodic time, the Equation of Time, lunar phases, seasons, time zones and longitude."
+    },
+    {
+      "specCode": "T5–T6",
+      "title": "Topics 5–6: Solar System and Celestial Observation",
+      "slug": "1AS0-topics-05-06-solar-system-and-celestial-observation",
+      "order": 5,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-05-06-solar-system-and-celestial-observation.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-05-06-solar-system-and-celestial-observation.md",
+      "tier": "GCSE",
+      "description": "Safe solar observation, the ecliptic, planets and retrograde motion, meteors and planetary configurations; naked-eye objects, constellations and pointers, celestial and horizon coordinates, sidereal time, circumpolar stars and visibility."
+    },
+    {
+      "specCode": "T7–T8",
+      "title": "Topics 7–8: Early Models and Planetary Motion",
+      "slug": "1AS0-topics-07-08-early-models-and-planetary-motion",
+      "order": 6,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-07-08-early-models-and-planetary-motion.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-07-08-early-models-and-planetary-motion.md",
+      "tier": "GCSE",
+      "description": "Ancient astronomy and alignments, geocentric models and epicycles, the scale of the Solar System; Brahe, Copernicus and Kepler, elliptical orbits, Kepler's third law and Newton's law of gravitation."
+    },
+    {
+      "specCode": "T9–T10",
+      "title": "Topics 9–10: Exploring the Moon and Solar Astronomy",
+      "slug": "1AS0-topics-09-10-moon-exploration-and-solar-astronomy",
+      "order": 7,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-09-10-moon-exploration-and-solar-astronomy.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-09-10-moon-exploration-and-solar-astronomy.md",
+      "tier": "GCSE",
+      "description": "The Moon's interior and far side, escape velocity, theories of the Moon's origin; the Sun's interior and atmosphere, fusion, sunspots, solar rotation, the solar cycle, solar wind and the magnetosphere."
+    },
+    {
+      "specCode": "T11–T12",
+      "title": "Topics 11–12: Exploring the Solar System and Planetary Formation",
+      "slug": "1AS0-topics-11-12-solar-system-exploration-and-planetary-formation",
+      "order": 8,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-11-12-solar-system-exploration-and-planetary-formation.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-11-12-solar-system-exploration-and-planetary-formation.md",
+      "tier": "GCSE",
+      "description": "Solar System bodies, comets, planetary characteristics, transits of Venus, telescopes and space probes; gravitational and tidal interactions, Roche limit, exoplanet detection, habitable zones, Drake equation and SETI."
+    },
+    {
+      "specCode": "T13–T14",
+      "title": "Topics 13–14: Exploring Starlight and Stellar Evolution",
+      "slug": "1AS0-topics-13-14-starlight-and-stellar-evolution",
+      "order": 9,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-13-14-starlight-and-stellar-evolution.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-13-14-starlight-and-stellar-evolution.md",
+      "tier": "GCSE",
+      "description": "Magnitude, distance modulus, spectra, spectral classes, Hertzsprung–Russell diagram, parallax, variable stars, telescopes across the spectrum; star formation, pressure balance, life cycles, white dwarfs, neutron stars and black holes."
+    },
+    {
+      "specCode": "T15–T16",
+      "title": "Topics 15–16: Our Place in the Galaxy and Cosmology",
+      "slug": "1AS0-topics-15-16-galaxy-and-cosmology",
+      "order": 10,
+      "file": "gcse/edexcel/astronomy/1AS0-topics-15-16-galaxy-and-cosmology.md",
+      "path": "gcse/edexcel/astronomy/1AS0-topics-15-16-galaxy-and-cosmology.md",
+      "tier": "GCSE",
+      "description": "The Milky Way, 21 cm radio observations, the Local Group, Hubble classification, active galaxies; redshift, Hubble's law, the age and size of the Universe, Big Bang evidence, CMB, dark matter, dark energy and the fate of the Universe."
+    }
+  ]
+}

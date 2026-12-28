@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics, Dance, Engineering, Ancient History and Classical Civilisation notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics, Dance, Engineering, Ancient History, Classical Civilisation, Classical Greek, Astronomy, Biblical Hebrew, English Language 2.0 and Physics B (Twenty First Century Science) notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,51 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.14",
+      "subNumber": 20,
+      "partTitle": "Physics B (Twenty First Century Science)",
+      "title": "GCSE Physics B (Twenty First Century Science) notes: OCR (J259 / J260)",
+      "description": "Added 8 original OCR GCSE Physics B (Twenty First Century Science) notes for the chapters P1 Radiation and Waves, P2 Sustainable Energy, P3 Electric Circuits, P4 Explaining Motion, P5 Radioactive Materials, P6 Matter – Models and Explanations, P7 Ideas about Science and P8 Practical Skills. The notes cover both separate Physics B J259 (Foundation J259/01 Breadth and J259/02 Depth; Higher J259/03 Breadth and J259/04 Depth; 1 hour 45 minutes, 90 marks, 50% each) and Combined Science B J260 (Physics components 03/07, 95 marks, 26.4%; Combined Science components 04/08, 75 marks, 20%; tier mark rules for both Foundation and Higher). Verified against the OCR J259 and J260 specifications Version 5.0 (July 2026), including required practicals (PAGs), equations and data-sheet rules for 2027. June 2027 dates: J259/01 and /03 and J260/03 and /07 on 25 May AM; J260/04 and /08 on 10 June AM; J259/02 and /04 on 18 June AM. Added the OCR GCSE Physics B (Twenty First Century) course page and Study Notes section. OCR is the only board offering these OCR B Twenty First Century Science specifications; AQA and Edexcel offer different Physics specifications."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.14",
+      "subNumber": 19,
+      "partTitle": "English Language 2.0",
+      "title": "GCSE English Language 2.0 notes: Edexcel (1EN2)",
+      "description": "Added 10 original Edexcel GCSE English Language 2.0 (1EN2) notes: course overview and assessment; Paper 1 reading of 19th-century non-fiction; Paper 1 transactional writing; Paper 2 reading of contemporary fiction and literary non-fiction; Paper 2 imaginative writing; language and structure analysis; comparing texts and synthesis; spelling, punctuation, grammar and vocabulary; the Spoken Language Endorsement (1EN2/03); and exam skills with model answers. Covers both 1 hour 55 minute, 80-mark papers (1EN2/01 Non-Fiction Texts and 1EN2/02 Contemporary Texts, 50% each), Section A reading (six questions, 40 marks, AO1 10%, AO2 15%, AO3 10%, AO4 15%) and Section B writing (one task from two, 40 marks, AO5 30% and AO6 20%), with the Spoken Language Endorsement reported separately as Pass, Merit or Distinction. Verified against Pearson specification Issue 3 (October 2025; QN 603/7223/0; first certification June 2022). June 2027 dates: 1EN2/01 on 24 May AM and 1EN2/02 on 8 June AM. 1EN2 is a current specification separate from 1EN0 and is offered only by Pearson Edexcel; AQA 8700, OCR J351 and WJEC/Eduqas are different GCSE English Language specifications. Added the Edexcel GCSE English Language 2.0 course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.14",
+      "subNumber": 18,
+      "partTitle": "Biblical Hebrew",
+      "title": "GCSE Biblical Hebrew notes: Edexcel (1BH0)",
+      "description": "Added 10 original Edexcel GCSE Biblical Hebrew (1BH0) notes: course overview and assessment; Component 1 language comprehension and translation skills; Biblical Hebrew grammar and vocabulary; the set texts Genesis 41, Genesis 42–43, II Kings 4, II Kings 5 and II Kings 6–7; literary features and comparing the set texts; and exam skills with model answers. Covers both 2-hour, 100-mark components (1BH0/01 Language and 1BH0/02 Literature, 50% each), the Component 1 Section A comprehension and Section B grammar-or-Hebrew-composition choice, the 2026–2028 set texts (Genesis 41–43 and II Kings 4–7, called Kings in the specification), and AO weightings AO1 50%, AO2 25% and AO3 25%. Verified against Pearson specification Issue 3 (September 2026; QN 603/3183/5). June 2027 dates: 1BH0/01 on 10 May AM and 1BH0/02 on 19 May PM. Pearson Edexcel is the only board offering GCSE Biblical Hebrew; AQA offers Modern Hebrew, not Biblical Hebrew. Added the Edexcel GCSE Biblical Hebrew course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.14",
+      "subNumber": 17,
+      "partTitle": "Astronomy",
+      "title": "GCSE Astronomy notes: Edexcel (1AS0)",
+      "description": "Added 10 original Edexcel GCSE Astronomy (1AS0) notes: course overview and assessment; astronomy skills and exam technique; and topic notes covering all 16 specification topics in pairs (Topics 1–2 Planet Earth and the Lunar Disc; 3–4 Earth–Moon–Sun System and Time; 5–6 Solar System and Celestial Observation; 7–8 Early Models and Planetary Motion; 9–10 Exploring the Moon and Solar Astronomy; 11–12 Exploring the Solar System and Planetary Formation; 13–14 Exploring Starlight and Stellar Evolution; 15–16 Our Place in the Galaxy and Cosmology). Covers both 1 hour 45 minute, 100-mark papers (1AS0/01 Naked-eye Astronomy and 1AS0/02 Telescopic Astronomy, 50% each; ten compulsory questions), AO1 40%, AO2 40% and AO3 20%, the formulae and data sheet, and the mandatory unaided and aided observation tasks with the centre Observation Statement due by 15 April. Verified against Pearson specification Issue 3 (December 2024; QN 603/0244/6). June 2027 dates: 1AS0/01 on 27 May PM and 1AS0/02 on 11 June AM. Pearson Edexcel is the only board offering GCSE Astronomy. Added the Edexcel GCSE Astronomy course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.14",
+      "subNumber": 16,
+      "partTitle": "Classical Greek",
+      "title": "GCSE Classical Greek notes: OCR (J292)",
+      "description": "Added 9 original OCR GCSE Classical Greek (J292) notes for the June 2027 cohort, the final assessment of the pre-2028 specification (Version 1.7, July 2026): course overview and assessment; exam skills and technique; the compulsory J292/01 Language paper; the 2027 set texts for J292/02 Prose Literature A (Herodotus), J292/03 Prose Literature B (Lysias 1), J292/04 Verse Literature A (Odyssey 10) and J292/05 Verse Literature B (Euripides, Trojan Women); and the J292/06 Literature and Culture topics Athenian Society and The Olympic Games. Each note warns clearly that a new J292 specification starts teaching in September 2026 with first assessment in Summer 2028, so the 2026/27 Year 11 cohort sits the old specification in June 2027. Covers the compulsory 1 hour 30 minute, 100-mark Language paper (50%) plus any two 1-hour, 50-mark literature or culture options (25% each), with June 2027 dates (J292/01 12 May PM; J292/02–03 24 May PM; J292/04–05 8 June PM; J292/06 14 June PM), key terms, mark-scheme guidance, worked examples, exam tips and common mistakes. Verified against the OCR J292 specification, prescribed sources and June 2027 timetable. OCR J292 is the main current GCSE Classical Greek specification for centres in England; AQA and Pearson Edexcel (whose GCSE Greek 1GK0 is Modern Greek) do not offer it. Added the OCR GCSE Classical Greek course page and Study Notes section."
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

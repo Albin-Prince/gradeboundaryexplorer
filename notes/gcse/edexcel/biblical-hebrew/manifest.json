@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Biblical Hebrew",
+  "spec": "1BH0",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "1BH0",
+      "title": "Course Overview and Assessment",
+      "slug": "1BH0-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-course-overview.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course structure, both written components, set texts for 2026–2028, assessment objectives, June 2027 exam dates and a revision plan."
+    },
+    {
+      "specCode": "1BH0/01",
+      "title": "Component 1 Language: Comprehension and Translation Skills",
+      "slug": "1BH0-component-1-language-skills",
+      "order": 2,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-component-1-language-skills.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-component-1-language-skills.md",
+      "tier": "GCSE",
+      "description": "How Component 1 is structured, how to answer the comprehension questions, how to translate unseen passages into English, and how to choose between the grammar and Hebrew composition options."
+    },
+    {
+      "specCode": "1BH0/01",
+      "title": "Biblical Hebrew Grammar and Vocabulary",
+      "slug": "1BH0-hebrew-grammar-and-vocabulary",
+      "order": 3,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-hebrew-grammar-and-vocabulary.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-hebrew-grammar-and-vocabulary.md",
+      "tier": "GCSE",
+      "description": "The grammar, morphology, pointing and syntax required for Component 1, with accurate Hebrew examples, the verb stems and the clause types that appear in unseen passages."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Set Text 1: Genesis 41 — Joseph Rises to Power",
+      "slug": "1BH0-genesis-41-joseph-rises",
+      "order": 4,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-genesis-41-joseph-rises.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-genesis-41-joseph-rises.md",
+      "tier": "GCSE",
+      "description": "Pharaoh's dreams, Joseph's interpretation and rise to power, key Hebrew words, themes, literary features and exam-style questions on Genesis 41."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Set Text 1: Genesis 42–43 — Famine, Testing and Reunion",
+      "slug": "1BH0-genesis-42-43-famine-and-reunion",
+      "order": 5,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-genesis-42-43-famine-and-reunion.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-genesis-42-43-famine-and-reunion.md",
+      "tier": "GCSE",
+      "description": "The first journey to Egypt, Joseph's testing of his brothers, the return of the money, Judah's pledge and the feast in Genesis 42–43."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Set Text 2: II Kings 4 — Miracles of Provision and Life",
+      "slug": "1BH0-kings-4-miracles-of-provision-and-life",
+      "order": 6,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-kings-4-miracles-of-provision-and-life.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-kings-4-miracles-of-provision-and-life.md",
+      "tier": "GCSE",
+      "description": "The widow's oil, the Shunammite woman's son, the pot of death and the feeding of a hundred in II Kings 4, with themes, literary features and exam practice."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Set Text 2: II Kings 5 — Naaman and Gehazi",
+      "slug": "1BH0-kings-5-naaman-and-gehazi",
+      "order": 7,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-kings-5-naaman-and-gehazi.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-kings-5-naaman-and-gehazi.md",
+      "tier": "GCSE",
+      "description": "Naaman's healing in the Jordan, Elisha's refusal of gifts, Gehazi's greed and the consequences in II Kings 5."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Set Text 2: II Kings 6–7 — Siege and Deliverance",
+      "slug": "1BH0-kings-6-7-siege-and-deliverance",
+      "order": 8,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-kings-6-7-siege-and-deliverance.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-kings-6-7-siege-and-deliverance.md",
+      "tier": "GCSE",
+      "description": "The floating axe head, the heavenly army at Dothan, the siege of Samaria, the four lepers and the fulfilment of Elisha's prophecy in II Kings 6–7."
+    },
+    {
+      "specCode": "1BH0/02",
+      "title": "Literary Features and Comparing the Set Texts",
+      "slug": "1BH0-literary-features-and-comparison",
+      "order": 9,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-literary-features-and-comparison.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-literary-features-and-comparison.md",
+      "tier": "GCSE",
+      "description": "Literary style, grammar in the set texts, themes and values, and how to compare Genesis 41–43 with II Kings 4–7 for Section C."
+    },
+    {
+      "specCode": "1BH0",
+      "title": "Exam Skills and Model Answers",
+      "slug": "1BH0-exam-skills-and-model-answers",
+      "order": 10,
+      "file": "gcse/edexcel/biblical-hebrew/1BH0-exam-skills-and-model-answers.md",
+      "path": "gcse/edexcel/biblical-hebrew/1BH0-exam-skills-and-model-answers.md",
+      "tier": "GCSE",
+      "description": "Command words, timing for both papers, how to structure 9-mark and 12-mark answers, model answers, and common mistakes to avoid."
+    }
+  ]
+}

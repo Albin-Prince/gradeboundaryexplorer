@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "English Language 2.0",
+  "spec": "1EN2",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "1EN2",
+      "title": "Course Overview and Assessment",
+      "slug": "1EN2-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/english-language-2/1EN2-course-overview.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-course-overview.md",
+      "tier": "GCSE",
+      "description": "Course structure, both papers, question breakdown, assessment objectives and weightings, the Spoken Language Endorsement, June 2027 exam dates and a revision plan."
+    },
+    {
+      "specCode": "1EN2/01",
+      "title": "Paper 1 Reading: 19th-Century Non-Fiction",
+      "slug": "1EN2-paper-1-reading-19th-century-non-fiction",
+      "order": 2,
+      "file": "gcse/edexcel/english-language-2/1EN2-paper-1-reading-19th-century-non-fiction.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-paper-1-reading-19th-century-non-fiction.md",
+      "tier": "GCSE",
+      "description": "Reading two unseen 19th-century non-fiction texts: retrieval, inference, evaluation and language analysis for Questions 1 to 6, with Victorian context and worked answers."
+    },
+    {
+      "specCode": "1EN2/01",
+      "title": "Paper 1 Writing: Transactional Writing",
+      "slug": "1EN2-paper-1-writing-transactional",
+      "order": 3,
+      "file": "gcse/edexcel/english-language-2/1EN2-paper-1-writing-transactional.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-paper-1-writing-transactional.md",
+      "tier": "GCSE",
+      "description": "Transactional writing for letters, articles, speeches, reports, reviews, formal emails and blogs: planning, tone, structure, rhetorical devices, model answer and AO5/AO6 mark scheme."
+    },
+    {
+      "specCode": "1EN2/02",
+      "title": "Paper 2 Reading: Contemporary Texts",
+      "slug": "1EN2-paper-2-reading-contemporary-texts",
+      "order": 4,
+      "file": "gcse/edexcel/english-language-2/1EN2-paper-2-reading-contemporary-texts.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-paper-2-reading-contemporary-texts.md",
+      "tier": "GCSE",
+      "description": "Reading unseen 20th- and 21st-century fiction and literary non-fiction: Questions 1 to 6, language and structure analysis, synthesis, comparison of ideas and perspectives, and worked answers."
+    },
+    {
+      "specCode": "1EN2/02",
+      "title": "Paper 2 Writing: Imaginative Writing",
+      "slug": "1EN2-paper-2-writing-imaginative",
+      "order": 5,
+      "file": "gcse/edexcel/english-language-2/1EN2-paper-2-writing-imaginative.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-paper-2-writing-imaginative.md",
+      "tier": "GCSE",
+      "description": "Imaginative and narrative writing for Questions 7 and 8: planning, narrative voice, structure, descriptive craft, openings and endings, model response and AO5/AO6 mark scheme."
+    },
+    {
+      "specCode": "1EN2",
+      "title": "Language and Structure Analysis",
+      "slug": "1EN2-language-and-structure-analysis",
+      "order": 6,
+      "file": "gcse/edexcel/english-language-2/1EN2-language-and-structure-analysis.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-language-and-structure-analysis.md",
+      "tier": "GCSE",
+      "description": "Subject terminology, writing about words, phrases, language and structure, explaining effects, and avoiding feature spotting, with model analytical paragraphs for both papers."
+    },
+    {
+      "specCode": "1EN2/02",
+      "title": "Comparing Texts and Synthesis",
+      "slug": "1EN2-comparing-texts-and-synthesis",
+      "order": 7,
+      "file": "gcse/edexcel/english-language-2/1EN2-comparing-texts-and-synthesis.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-comparing-texts-and-synthesis.md",
+      "tier": "GCSE",
+      "description": "Paper 2 Question 5 synthesis of three similarities with evidence from both texts and Question 6 comparison of writers' ideas and perspectives, with comparison vocabulary and model answers."
+    },
+    {
+      "specCode": "1EN2",
+      "title": "Spelling, Punctuation, Grammar and Vocabulary",
+      "slug": "1EN2-spag-and-writing-accuracy",
+      "order": 8,
+      "file": "gcse/edexcel/english-language-2/1EN2-spag-and-writing-accuracy.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-spag-and-writing-accuracy.md",
+      "tier": "GCSE",
+      "description": "AO6 writing accuracy: sentence structures, punctuation, paragraphing, cohesion, vocabulary choice, spelling rules, common errors and proofreading for both writing sections."
+    },
+    {
+      "specCode": "1EN2/03",
+      "title": "Spoken Language Endorsement",
+      "slug": "1EN2-spoken-language-endorsement",
+      "order": 9,
+      "file": "gcse/edexcel/english-language-2/1EN2-spoken-language-endorsement.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-spoken-language-endorsement.md",
+      "tier": "GCSE",
+      "description": "The separately reported Spoken Language Endorsement: presentation formats, audience, timing, Pass, Merit and Distinction criteria, planning, delivery and responding to questions."
+    },
+    {
+      "specCode": "1EN2",
+      "title": "Exam Skills and Model Answers",
+      "slug": "1EN2-exam-skills-and-model-answers",
+      "order": 10,
+      "file": "gcse/edexcel/english-language-2/1EN2-exam-skills-and-model-answers.md",
+      "path": "gcse/edexcel/english-language-2/1EN2-exam-skills-and-model-answers.md",
+      "tier": "GCSE",
+      "description": "Timing plans for both 1 hour 55 minute papers, command words, planning and proofreading routines, model answers and examiner-report lessons for June 2027."
+    }
+  ]
+}
