@@ -369,7 +369,7 @@ export function StudyNotesPanel({ onNavigate }: { onNavigate?: () => void }) {
         <div>
           <GroupTitle>Study notes</GroupTitle>
           <p className="mt-0.5 font-serif-display text-2xl font-semibold text-violet-950">
-            Free GCSE revision notes
+            Free GCSE and A-level revision notes
           </p>
           <p className="mt-1 text-[13px] text-slate-600">
             <span className="font-mono-num font-semibold text-slate-800">{NOTES_COURSE_COUNT}</span>{" "}

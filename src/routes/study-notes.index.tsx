@@ -8,9 +8,9 @@ import { notesIndexGroups, notesShortcuts } from "@/lib/nav-data";
 export const Route = createFileRoute("/study-notes/")({
   head: () =>
     pageHead({
-      title: `Study notes — free GCSE revision notes by subject | ${SITE_NAME}`,
+      title: `Study notes — free GCSE and A-level revision notes by subject | ${SITE_NAME}`,
       description:
-        "Free GCSE revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
+        "Free GCSE and A-level revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
       path: "/study-notes",
     }),
   component: StudyNotesPage,
@@ -29,13 +29,14 @@ function StudyNotesPage() {
           <p className="eyebrow">Revision notes</p>
           <h1 className="mt-3">Study Notes</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Free GCSE revision notes, written topic by topic with clear explanations and worked
-            examples. Choose a subject group or jump straight to a subject. No paywall and no ads.
+            Free GCSE and A-level revision notes, written topic by topic with clear explanations and
+            worked examples. A-level notes are grouped into chapters and expandable topics. Choose a
+            subject group or jump straight to a subject. No paywall and no ads.
           </p>
           <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
             <span className="chip font-mono-num">{TOTAL_COURSES} courses</span>
             <span className="chip font-mono-num">{TOTAL_SUBJECTS} subjects</span>
-            <span className="chip">GCSE · AQA, Edexcel, OCR and more</span>
+            <span className="chip">GCSE &amp; A-Level · AQA, Edexcel, OCR and more</span>
           </div>
         </div>
       </section>

@@ -2160,9 +2160,9 @@ function gradeConverterPage() {
 
 function studyNotesPage() {
   return {
-    title: "Study notes — free GCSE revision notes by subject | Grade Explorer",
+    title: "Study notes — free GCSE and A-level revision notes by subject | Grade Explorer",
     description:
-      "Free GCSE revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
+      "Free GCSE and A-level revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
     canonical: pageUrl("/study-notes"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -2172,7 +2172,7 @@ function studyNotesPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study notes" }],
       eyebrow: "Revision notes",
       h1: "Study Notes",
-      lede: "Free GCSE revision notes, written topic by topic with clear explanations and worked examples. Choose a subject group or jump straight to a subject. No paywall and no ads.",
+      lede: "Free GCSE and A-level revision notes, written topic by topic with clear explanations and worked examples. A-level notes are grouped into chapters and expandable topics. Choose a subject group or jump straight to a subject. No paywall and no ads.",
       main:
         '<div class="static-cards">' +
         '<a class="static-card" href="/study-notes/#group-core"><strong>Core</strong><span class="static-muted">Maths, sciences, English and statistics</span></a>' +
