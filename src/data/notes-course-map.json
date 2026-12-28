@@ -792,6 +792,13 @@
       "repoPath": "gcse/ocr/history-b"
     },
     {
+      "courseSlug": "ocr-latin",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Latin",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/latin"
+    },
+    {
       "courseSlug": "ocr-maths-foundation",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Mathematics (Foundation)",

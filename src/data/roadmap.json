@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology and Citizenship Studies notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies and Latin notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,15 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Latin notes: OCR (J282)",
+      "description": "Added 10 original OCR GCSE Latin J282 notes in specification order: course overview and assessment; Component 01 Language (comprehension, translation and exam skills); Grammar Reference (accidence and syntax); Vocabulary Guide (DVL and RVL, including the complete 125-entry Restricted Vocabulary List); Prose Literature A (Gellius, Attic Nights 5.14 and Pliny, Letters 9.33); Prose Literature B (Apuleius, Metamorphoses 5.21–25 and 26–27); Verse Literature A (Ovid, Metamorphoses 4.55–166); Verse Literature B (Virgil, Aeneid 2.1–56 and 2.195–253); and Literature and Culture: Myths and Beliefs and The Romans in Britain, with their prescribed sources and source-analysis, evaluation and extended-response skills. All notes have key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (component and set-text map, and noun case table with the language paper route). Added the OCR Latin course page and Study Notes section. Official check: OCR J282 is current for June 2027 in OCR's General Qualification Entry Codes 2026/27 (specification v2.0, June 2026; first assessment 2018; QAN 601/8124/2); it is not withdrawn. Component 01 Language is compulsory (100 marks, 1 hour 30 minutes, 50%); students choose any two of Components 02–06 (each 50 marks, 1 hour, 25%); AO1 50%, AO2 25%, AO3 25%; no coursework. Fifth set-text cycle for examinations 2027–2028: Gellius 5.14 (omitting sed in his ... sui venditator) and Pliny 9.33 (omitting quamquam non est opus ... sunt vera minuantur); Apuleius 5.21–25 (from Psyche relicta sola to herbis exposuit) and 26–27; Ovid 4.55–166; Virgil, Aeneid 2.1–56 and 2.195–253; Literature and Culture: Myths and Beliefs and The Romans in Britain (changed from the 2025/26 cycle).",
+      "version": "0.14",
+      "subNumber": 10,
+      "partTitle": "Latin"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",
