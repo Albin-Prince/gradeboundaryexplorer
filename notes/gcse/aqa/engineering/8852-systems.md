@@ -47,6 +47,13 @@ $$n_{\text{out}} = n_{\text{in}} \times \frac{T_{\text{in}}}{T_{\text{out}}}$$
 
 If the output gear is bigger (more teeth), the output turns slower but with more torque. If the output gear is smaller, it turns faster but with less torque. A chain and sprocket works the same way: the ratio depends on the sprocket teeth, not the chain.
 
+![Mechanical systems: gear train and four-bar linkage](images/aqa/engineering/gear-and-linkage.png)
+
+The diagram above shows a two-gear train (driver and driven) and a four-bar linkage (crank, coupler and rocker). Gears reverse the direction of rotation and set the speed ratio; a four-bar linkage turns continuous rotation into oscillation.
+
+
+
+
 ### Cams and followers
 A **cam** is a specially shaped rotating part that makes a **follower** move in a particular way.
 - What it does: turns rotary motion into a controlled reciprocating motion with a specific timing and lift.

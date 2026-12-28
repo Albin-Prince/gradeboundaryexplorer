@@ -25,6 +25,10 @@ The GCSE is made of two components:
 
 Total scaled mark = **120 + 80 = 200**. Each component is scaled by ×1, so raw marks and scaled marks are the same.
 
+![GCSE Engineering 8852: how the qualification is structured](images/aqa/engineering/qualification-structure.png)
+
+The diagram above shows the two components (written paper 60% and NEA 40%) and the six subject-content sections that feed both. The written paper mostly assesses Sections 1–6; the NEA builds the practical engineering skills (Section 6) on top of the other sections.
+
 **The NEA brief:** AQA sets a brief and releases it on **1 June in the academic year before the year you submit the NEA**. The brief changes every year, so you must use the brief for the year you are entered. It gives a broad context and usually three examples of how the brief might be fulfilled — you can follow an example or devise your own, with no extra credit either way.
 
 For the NEA you spend about **30 hours** producing:

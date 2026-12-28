@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics and Dance notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics, Dance and Engineering notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -116,6 +116,33 @@
       "version": "0.14",
       "subNumber": 12,
       "partTitle": "Dance"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Engineering notes: AQA (8852) — course overview and assessment",
+      "description": "Added the AQA GCSE Engineering 8852 course overview note and the assessment and mark-scheme note. The course overview covers what the qualification is (specification for first teaching in 2017, exams from 2019, untiered 9-1, not available to private candidates), the two components (written paper 8852/W, 2 hours, 120 marks, 60%; NEA 8852/C, 80 marks, 40%; total scaled mark 200), the six subject-content sections, and a typical revision plan. The assessment and mark-scheme note covers the written paper format, the NEA brief, portfolio, evidence and rules, the assessment objectives and weightings (AO1 25%, AO2 50%, AO3 25%), and the six NEA assessment criteria with their mark bands (15/15/15/15/10/10; sections 1-4 banded L1-L3, sections 5-6 banded L1-L5).",
+      "version": "0.14",
+      "subNumber": 13,
+      "partTitle": "Engineering"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Engineering notes: AQA (8852) — materials, manufacturing, systems, testing, drawing/CAD and NEA",
+      "description": "Added 6 original AQA GCSE Engineering 8852 notes in specification order: Engineering materials and their properties (Section 3.1); manufacturing processes (Section 3.2); systems — mechanical, electrical, electronic, structural and pneumatic (Section 3.3); testing, investigation and calculations (Section 3.4); drawing, CAD and practical engineering skills (Section 3.6); and the NEA engineering design task (8852/C). Notes cover the full 8852 subject content, rewritten in our own words with AQA cited as the source, each with key terms, a plain-words mark scheme, a worked example, exam tips and common mistakes, and specification/tier notes (Engineering is untiered, with no Foundation/Higher tier). The course also has two original diagrams in images/aqa/engineering/ (a gear train and four-bar linkage diagram, and a qualification-structure diagram).",
+      "version": "0.14",
+      "subNumber": 13,
+      "partTitle": "Engineering"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Engineering notes: AQA (8852) — exam dates, grade boundaries, past-paper resources, manifest and course wiring",
+      "description": "Added the exam dates and grade-boundaries note (2026/27 dates: NEA submission 7 May 2027, written paper Friday 11 June 2027 morning; brief released 1 June 2026; results 19 August 2027; boundaries June 2019-2026, max 200; 2027 estimate labelled clearly as an estimate), the past-paper and exam-resources note (AQA assessment-resources page; June 2019 QP+MS, no ER; June 2022-2025 QP+MS+ER; June 2026 not public yet; NEA has no public QP/MS), and the course manifest with all 8 notes. Wired the course into Supabase (migration 20261228071000_add_aqa_engineering_course.sql, sort_order 127), src/data/notes-course-map.json, notes/README.md, docs/gcse-notes-gaps.md and docs/roadmap.md.",
+      "version": "0.14",
+      "subNumber": 13,
+      "partTitle": "Engineering"
     },
     {
       "date": "2026-12-28",

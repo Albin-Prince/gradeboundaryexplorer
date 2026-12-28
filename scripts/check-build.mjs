@@ -481,7 +481,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 186 || staticPartCount !== 63 || staticStopCount !== 15) {
+if (staticEntryCount !== 189 || staticPartCount !== 64 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );

@@ -38,7 +38,7 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 14 | Economics | 7,100 | AQA 8136; OCR J205 | Live: AQA (12 notes) and OCR (5 notes). Edexcel, WJEC and Eduqas do not offer a current UK GCSE Economics. CCEA 4410 is being withdrawn (final cohort September 2028, final award 2030) and is not covered. |
 | 15 | Performing / Expressive Arts (Dance) | 6,855 | AQA 8236 (Dance); WJEC 3910QS / 3910CS (Wales only, teaching from 2026) | Live: AQA (13 notes) and WJEC (4 notes). Edexcel, OCR, CCEA and Eduqas do not offer GCSE Dance: Edexcel KS4 dance is the BTEC Tech Award in Performing Arts (dance approach); OCR's dance-capable GCSE Expressive Arts J367 had its final assessment in summer 2017; CCEA lists no GCSE Dance; Eduqas has no Ofqual GCSE Dance. WJEC 3910QS/3910CS is a new Wales-only GCSE (first assessment summer 2028). |
 | 16 | Classical Civilisation | 4,371 | OCR J199 | Queued |
-| 17 | Engineering | 2,039 | AQA 8852 | Queued |
+| 17 | Engineering | 2,039 | AQA 8852 | Live: AQA (8 notes) |
 | 18 | Ancient History | 1,553 | OCR J198 | Queued |
 | 19 | Classical Greek | 720 | OCR J292 | Queued |
 | 20 | Astronomy | 526 | Edexcel 1AS0 | Queued |

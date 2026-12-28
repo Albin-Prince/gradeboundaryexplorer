@@ -85,6 +85,13 @@
       "repoPath": "gcse/aqa/economics"
     },
     {
+      "courseSlug": "aqa-engineering",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Engineering",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/engineering"
+    },
+    {
       "courseSlug": "aqa-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE English Language",
