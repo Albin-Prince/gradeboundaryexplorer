@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science and Psychology notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology and Citizenship Studies notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,33 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Citizenship Studies notes: OCR (J270)",
+      "description": "Added 6 original OCR GCSE Citizenship Studies J270 notes in specification order: course overview and assessment plus Section 1 (Rights, the Law and the Legal System in England and Wales), Section 2 in two parts (Democracy, Government and the Constitution; Economy, Media, Participation and Politics Beyond the UK), Section 3 (The UK and the Wider World) and Section 4 (Citizenship Action and Exam Skills). Notes cover the six OCR Citizenship Action stages, source and scenario questions, Component 02 synoptic and own-action 12-mark answers, and Component 03 8- and 12-mark evaluations, with key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (component and topic map, Citizenship Action and exam skills flow). Added the OCR Citizenship Studies course page and Study Notes section. Official check: OCR J270 is current for June 2027 in OCR's entry codes (specification v2.0, January 2026; first assessment 2018, QAN 601/8418/8); it is not withdrawn. Three externally assessed written components: 01 (50 marks, 50 minutes, 25%), 02 (100 marks, 1 hour 45 minutes, 50%) and 03 (50 marks, 1 hour, 25%); AO1 30%, AO2 30%, AO3 40%; Citizenship Action is worth 15% of the GCSE and there is no controlled assessment.",
+      "version": "0.14",
+      "subNumber": 9,
+      "partTitle": "Citizenship Studies"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Citizenship Studies notes: Edexcel (1CS0)",
+      "description": "Added 7 original Edexcel GCSE Citizenship Studies 1CS0 notes in specification order: course overview and assessment, source questions and exam skills, and all five themes (A Living Together in the UK; B Democracy at Work in the UK; C Law and Justice; D Power and Influence; E Taking Citizenship Action). Notes cover the 6-mark source tasks, Paper 1 Section D source analysis and 15-mark cross-theme question, Paper 2 own citizenship action (24 marks, 15% of GCSE) and final 10- and 15-mark AO3 questions, with key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (paper and topic map, source and extended-answer route). Added the Edexcel Citizenship Studies course page and Study Notes section. Official check: Edexcel 1CS0 is current for June 2027 in the Pearson GCSE information manual 2026/2027 (specification Issue 2, September 2022; first teaching September 2016, first certification June 2018, QN 601/8244/1); it is not withdrawn. Two 1-hour-45-minute papers (80 marks, 50% each), AO1 30%, AO2 30%, AO3 40%; citizenship action is worth 15% of the GCSE and centres must submit the Taking Citizenship Action Form.",
+      "version": "0.14",
+      "subNumber": 9,
+      "partTitle": "Citizenship Studies"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Citizenship Studies notes: AQA (8100)",
+      "description": "Added 6 original AQA GCSE Citizenship Studies 8100 notes in specification order: course overview and assessment plus all five content sections (Citizenship Skills, Processes and Methods; Life in Modern Britain; Rights and Responsibilities; Politics and Participation; Active Citizenship). Notes cover source question skills (4-mark source questions in the content themes and the 8-mark source question in Active Citizenship), the six-stage own citizenship investigation and the 12-mark investigation task, with key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (paper and topic map, source and investigation flow). Added the AQA Citizenship Studies course page and Study Notes section. Official check: AQA 8100 is current for 2026/2027 and is listed in the AQA entry codes booklet 2026/27 (specification v1.1, 6 October 2022; first teaching September 2016, first exams June 2018, QAN 601/8595/8); it is not withdrawn. Two 1-hour-45-minute papers (80 marks, 50% each), AO1 30%, AO2 30%, AO3 40%; the investigation is worth 15% of the GCSE.",
+      "version": "0.14",
+      "subNumber": 9,
+      "partTitle": "Citizenship Studies"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

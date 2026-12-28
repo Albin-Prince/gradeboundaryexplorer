@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "Edexcel",
+  "subject": "Citizenship Studies",
+  "spec": "1CS0",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "1CS0-course-overview",
+      "order": 1,
+      "file": "gcse/edexcel/citizenship/1CS0-course-overview.md",
+      "path": "gcse/edexcel/citizenship/1CS0-course-overview.md",
+      "tier": "GCSE",
+      "description": "How Edexcel GCSE Citizenship Studies 1CS0 is assessed: both papers, Themes A–E, source questions, citizenship action, assessment objectives and a revision plan."
+    },
+    {
+      "specCode": "Exam skills",
+      "title": "Source Questions and Exam Skills",
+      "slug": "1CS0-source-questions-and-exam-skills",
+      "order": 2,
+      "file": "gcse/edexcel/citizenship/1CS0-source-questions-and-exam-skills.md",
+      "path": "gcse/edexcel/citizenship/1CS0-source-questions-and-exam-skills.md",
+      "tier": "GCSE",
+      "description": "How to read and use sources, write 6-mark source answers, analyse sources in Q7, and plan 12-mark, 15-mark and 10-mark extended answers for Edexcel 1CS0."
+    },
+    {
+      "specCode": "Theme A",
+      "title": "Living Together in the UK",
+      "slug": "1CS0-theme-a-living-together-in-the-uk",
+      "order": 3,
+      "file": "gcse/edexcel/citizenship/1CS0-theme-a-living-together-in-the-uk.md",
+      "path": "gcse/edexcel/citizenship/1CS0-theme-a-living-together-in-the-uk.md",
+      "tier": "GCSE",
+      "description": "The UK’s constituent parts, identity and migration, rights and responsibilities, everyday life and living together, and the media and wider world."
+    },
+    {
+      "specCode": "Theme B",
+      "title": "Democracy at Work in the UK",
+      "slug": "1CS0-theme-b-democracy-at-work-in-the-uk",
+      "order": 4,
+      "file": "gcse/edexcel/citizenship/1CS0-theme-b-democracy-at-work-in-the-uk.md",
+      "path": "gcse/edexcel/citizenship/1CS0-theme-b-democracy-at-work-in-the-uk.md",
+      "tier": "GCSE",
+      "description": "Democracy and elections, voting systems, Parliament and Government, the Prime Minister and Cabinet, devolution and local government, and the UK constitution."
+    },
+    {
+      "specCode": "Theme C",
+      "title": "Law and Justice",
+      "slug": "1CS0-theme-c-law-and-justice",
+      "order": 5,
+      "file": "gcse/edexcel/citizenship/1CS0-theme-c-law-and-justice.md",
+      "path": "gcse/edexcel/citizenship/1CS0-theme-c-law-and-justice.md",
+      "tier": "GCSE",
+      "description": "The rule of law, sources of law, criminal and civil law, courts and legal personnel, police and sentencing, human rights and citizen action in the legal system."
+    },
+    {
+      "specCode": "Theme D",
+      "title": "Power and Influence",
+      "slug": "1CS0-theme-d-power-and-influence",
+      "order": 6,
+      "file": "gcse/edexcel/citizenship/1CS0-theme-d-power-and-influence.md",
+      "path": "gcse/edexcel/citizenship/1CS0-theme-d-power-and-influence.md",
+      "tier": "GCSE",
+      "description": "Power and authority, media and public opinion, pressure groups and campaigning, influencing decision-makers, and the UK’s relations with the EU and wider world."
+    },
+    {
+      "specCode": "Theme E",
+      "title": "Taking Citizenship Action",
+      "slug": "1CS0-theme-e-taking-citizenship-action",
+      "order": 7,
+      "file": "gcse/edexcel/citizenship/1CS0-theme-e-taking-citizenship-action.md",
+      "path": "gcse/edexcel/citizenship/1CS0-theme-e-taking-citizenship-action.md",
+      "tier": "GCSE",
+      "description": "The citizenship action requirement, team and title rules, all six stages of the investigation and action, and the Paper 2 Section A exam tasks."
+    }
+  ]
+}

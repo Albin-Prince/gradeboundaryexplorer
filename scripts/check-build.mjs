@@ -406,7 +406,7 @@ if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
 if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
-for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology"]) {
+for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies"]) {
   if (!roadmap.includes(`>${subject}<`)) {
     failures.push(`roadmap page is missing the ${subject} subject set`);
   }
@@ -481,7 +481,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 178 || staticPartCount !== 59 || staticStopCount !== 15) {
+if (staticEntryCount !== 181 || staticPartCount !== 60 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );

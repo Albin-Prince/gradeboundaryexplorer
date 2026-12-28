@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Citizenship Studies",
+  "spec": "8100",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "8100-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/citizenship/8100-course-overview.md",
+      "path": "gcse/aqa/citizenship/8100-course-overview.md",
+      "tier": "GCSE",
+      "description": "How AQA GCSE Citizenship Studies 8100 is assessed: both papers, all five content sections, source questions, the citizenship investigation, assessment objectives and a revision plan."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Citizenship Skills, Processes and Methods",
+      "slug": "8100-3.1-citizenship-skills-processes-and-methods",
+      "order": 2,
+      "file": "gcse/aqa/citizenship/8100-3.1-citizenship-skills-processes-and-methods.md",
+      "path": "gcse/aqa/citizenship/8100-3.1-citizenship-skills-processes-and-methods.md",
+      "tier": "GCSE",
+      "description": "Citizenship skills, processes and methods, primary and secondary research, evaluating evidence, and the source question skills needed for 4-mark and 8-mark AQA questions."
+    },
+    {
+      "specCode": "3.2",
+      "title": "Life in Modern Britain",
+      "slug": "8100-3.2-life-in-modern-britain",
+      "order": 3,
+      "file": "gcse/aqa/citizenship/8100-3.2-life-in-modern-britain.md",
+      "path": "gcse/aqa/citizenship/8100-3.2-life-in-modern-britain.md",
+      "tier": "GCSE",
+      "description": "Principles and values of British society, identity and multiculturalism, media and free press, the UK in international organisations and how citizens make their voice heard."
+    },
+    {
+      "specCode": "3.3",
+      "title": "Rights and Responsibilities",
+      "slug": "8100-3.3-rights-and-responsibilities",
+      "order": 4,
+      "file": "gcse/aqa/citizenship/8100-3.3-rights-and-responsibilities.md",
+      "path": "gcse/aqa/citizenship/8100-3.3-rights-and-responsibilities.md",
+      "tier": "GCSE",
+      "description": "Why society needs law, rights and responsibilities in the legal system, how law develops, universal human rights and how citizens bring about change in the legal system."
+    },
+    {
+      "specCode": "3.4",
+      "title": "Politics and Participation",
+      "slug": "8100-3.4-politics-and-participation",
+      "order": 5,
+      "file": "gcse/aqa/citizenship/8100-3.4-politics-and-participation.md",
+      "path": "gcse/aqa/citizenship/8100-3.4-politics-and-participation.md",
+      "tier": "GCSE",
+      "description": "Political power in the UK, local and devolved government, Parliament, Government, the monarchy, civil service, other political systems and how citizens bring about political change."
+    },
+    {
+      "specCode": "3.5",
+      "title": "Active Citizenship",
+      "slug": "8100-3.5-active-citizenship",
+      "order": 6,
+      "file": "gcse/aqa/citizenship/8100-3.5-active-citizenship.md",
+      "path": "gcse/aqa/citizenship/8100-3.5-active-citizenship.md",
+      "tier": "GCSE",
+      "description": "Citizenship action, analysing the actions of others, the six stages of the AQA investigation, and the Paper 1 Section A source and own-investigation exam tasks."
+    }
+  ]
+}

@@ -43,6 +43,13 @@
       "repoPath": "gcse/aqa/chinese-higher"
     },
     {
+      "courseSlug": "aqa-citizenship",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Citizenship Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/citizenship"
+    },
+    {
       "courseSlug": "aqa-computer-science",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Computer Science",
@@ -356,6 +363,13 @@
       "courseTitle": "Edexcel GCSE Chinese (Higher)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/chinese-higher"
+    },
+    {
+      "courseSlug": "edexcel-citizenship",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Citizenship Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/citizenship"
     },
     {
       "courseSlug": "edexcel-computer-science",
@@ -699,6 +713,13 @@
       "courseTitle": "OCR GCSE Chemistry A (Gateway)",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/chemistry"
+    },
+    {
+      "courseSlug": "ocr-citizenship",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Citizenship Studies",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/citizenship"
     },
     {
       "courseSlug": "ocr-computer-science",

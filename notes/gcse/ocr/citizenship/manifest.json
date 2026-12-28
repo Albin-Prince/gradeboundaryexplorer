@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Citizenship Studies",
+  "spec": "J270",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "J270-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/citizenship/J270-course-overview.md",
+      "path": "gcse/ocr/citizenship/J270-course-overview.md",
+      "tier": "GCSE",
+      "description": "How OCR GCSE Citizenship Studies J270 is assessed: Components 01, 02 and 03, all four content sections, the synoptic question, Citizenship Action and a revision plan."
+    },
+    {
+      "specCode": "Section 1",
+      "title": "Rights, the Law and the Legal System in England and Wales",
+      "slug": "J270-section-1-rights-law-and-the-legal-system",
+      "order": 2,
+      "file": "gcse/ocr/citizenship/J270-section-1-rights-law-and-the-legal-system.md",
+      "path": "gcse/ocr/citizenship/J270-section-1-rights-law-and-the-legal-system.md",
+      "tier": "GCSE",
+      "description": "Rights and responsibilities, civil and criminal law, courts, legal personnel, juries, sentencing and the legal system in England and Wales."
+    },
+    {
+      "specCode": "Section 2 (2.1–2.3)",
+      "title": "Democracy, Government and the Constitution",
+      "slug": "J270-section-2-democracy-and-government",
+      "order": 3,
+      "file": "gcse/ocr/citizenship/J270-section-2-democracy-and-government.md",
+      "path": "gcse/ocr/citizenship/J270-section-2-democracy-and-government.md",
+      "tier": "GCSE",
+      "description": "Democracy, elections and voting; national, local, regional and devolved government; Parliament, Government and the British constitution."
+    },
+    {
+      "specCode": "Section 2 (2.4–2.7)",
+      "title": "Economy, Media, Participation and Politics Beyond the UK",
+      "slug": "J270-section-2-economy-media-participation-and-politics-beyond-the-uk",
+      "order": 4,
+      "file": "gcse/ocr/citizenship/J270-section-2-economy-media-participation-and-politics-beyond-the-uk.md",
+      "path": "gcse/ocr/citizenship/J270-section-2-economy-media-participation-and-politics-beyond-the-uk.md",
+      "tier": "GCSE",
+      "description": "Taxation and public spending, the media and free press, citizenship participation, and democracy and politics beyond the UK."
+    },
+    {
+      "specCode": "Section 3",
+      "title": "The UK and the Wider World",
+      "slug": "J270-section-3-the-uk-and-the-wider-world",
+      "order": 5,
+      "file": "gcse/ocr/citizenship/J270-section-3-the-uk-and-the-wider-world.md",
+      "path": "gcse/ocr/citizenship/J270-section-3-the-uk-and-the-wider-world.md",
+      "tier": "GCSE",
+      "description": "Identities and diversity in UK society, migration and community cohesion, and the UK’s relations with the wider world and international organisations."
+    },
+    {
+      "specCode": "Section 4",
+      "title": "Citizenship Action and Exam Skills",
+      "slug": "J270-section-4-citizenship-action",
+      "order": 6,
+      "file": "gcse/ocr/citizenship/J270-section-4-citizenship-action.md",
+      "path": "gcse/ocr/citizenship/J270-section-4-citizenship-action.md",
+      "tier": "GCSE",
+      "description": "The Citizenship Action requirement, the six OCR stages, primary and secondary research, scenarios and 12-mark Citizenship Action exam answers."
+    }
+  ]
+}
