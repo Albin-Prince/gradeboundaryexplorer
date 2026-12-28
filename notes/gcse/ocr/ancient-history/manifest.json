@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Ancient History",
+  "spec": "J198",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "J198-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/ancient-history/J198-course-overview.md",
+      "path": "gcse/ocr/ancient-history/J198-course-overview.md",
+      "tier": "GCSE",
+      "description": "How OCR GCSE Ancient History J198 is assessed: the two 2-hour papers, the period-study and depth-study structure, all eight current options, AO weightings, grade boundaries and a revision plan."
+    },
+    {
+      "specCode": "Exam skills",
+      "title": "Ancient Sources, Second-Order Concepts and Exam Skills",
+      "slug": "J198-ancient-sources-and-exam-skills",
+      "order": 2,
+      "file": "gcse/ocr/ancient-history/J198-ancient-sources-and-exam-skills.md",
+      "path": "gcse/ocr/ancient-history/J198-ancient-sources-and-exam-skills.md",
+      "tier": "GCSE",
+      "description": "How to use ancient literary and archaeological sources, answer what-can-we-learn and how-accurate questions, apply the second-order concepts and plan 15-, 20- and 25-mark essays for both J198 papers."
+    },
+    {
+      "specCode": "Period study",
+      "title": "The Persian Empire, 559–465 BC",
+      "slug": "J198-persian-empire",
+      "order": 3,
+      "file": "gcse/ocr/ancient-history/J198-persian-empire.md",
+      "path": "gcse/ocr/ancient-history/J198-persian-empire.md",
+      "tier": "GCSE",
+      "description": "Compulsory J198/01 period study: Cyrus the Great, Cambyses II, Darius the Great and Xerxes I, from the rise of Persia to Thermopylae, Salamis and Eurymedon."
+    },
+    {
+      "specCode": "Depth study B",
+      "title": "From Tyranny to Democracy, 546–483 BC",
+      "slug": "J198-from-tyranny-to-democracy",
+      "order": 4,
+      "file": "gcse/ocr/ancient-history/J198-from-tyranny-to-democracy.md",
+      "path": "gcse/ocr/ancient-history/J198-from-tyranny-to-democracy.md",
+      "tier": "GCSE",
+      "description": "J198/01 Section B Greek depth study: the Peisistratids, Polycrates of Samos, Cleisthenes and the birth of Athenian democracy, and democracy in action down to Marathon."
+    },
+    {
+      "specCode": "Depth study C",
+      "title": "Athens in the Age of Pericles, 462–429 BC",
+      "slug": "J198-athens-age-of-pericles",
+      "order": 5,
+      "file": "gcse/ocr/ancient-history/J198-athens-age-of-pericles.md",
+      "path": "gcse/ocr/ancient-history/J198-athens-age-of-pericles.md",
+      "tier": "GCSE",
+      "description": "J198/01 Section C Greek depth study: Athenian democracy in action, Pericles and Sparta, the Athenian Empire, the Acropolis building programme, religion and festivals, and the position of women."
+    },
+    {
+      "specCode": "Depth study D",
+      "title": "Alexander the Great, 356–323 BC",
+      "slug": "J198-alexander-the-great",
+      "order": 6,
+      "file": "gcse/ocr/ancient-history/J198-alexander-the-great.md",
+      "path": "gcse/ocr/ancient-history/J198-alexander-the-great.md",
+      "tier": "GCSE",
+      "description": "J198/01 Section D Greek depth study: Alexander's upbringing and character, his campaigns from the Granicus to the Hyphasis, his key relationships, and the Macedonian army."
+    },
+    {
+      "specCode": "Longer period study",
+      "title": "The foundations of Rome: from kingship to republic, 753–440 BC",
+      "slug": "J198-foundations-of-rome",
+      "order": 7,
+      "file": "gcse/ocr/ancient-history/J198-foundations-of-rome.md",
+      "path": "gcse/ocr/ancient-history/J198-foundations-of-rome.md",
+      "tier": "GCSE",
+      "description": "Compulsory J198/02 longer period study: the legendary and Etruscan kings, the origins of the Republic, and the struggle of the orders from 753 to 440 BC."
+    },
+    {
+      "specCode": "Depth study B",
+      "title": "Hannibal and the Second Punic War, 218–201 BC",
+      "slug": "J198-hannibal-second-punic-war",
+      "order": 8,
+      "file": "gcse/ocr/ancient-history/J198-hannibal-second-punic-war.md",
+      "path": "gcse/ocr/ancient-history/J198-hannibal-second-punic-war.md",
+      "tier": "GCSE",
+      "description": "J198/02 Section B Roman depth study: the causes of the war, Hannibal's leadership and victories, Rome's response from Fabius to Scipio, and the Battle of Zama."
+    },
+    {
+      "specCode": "Depth study C",
+      "title": "Cleopatra: Rome and Egypt, 69–30 BC",
+      "slug": "J198-cleopatra-rome-and-egypt",
+      "order": 9,
+      "file": "gcse/ocr/ancient-history/J198-cleopatra-rome-and-egypt.md",
+      "path": "gcse/ocr/ancient-history/J198-cleopatra-rome-and-egypt.md",
+      "tier": "GCSE",
+      "description": "J198/02 Section C Roman depth study: Cleopatra's life and character, her rule of Egypt, her relationships with Caesar and Mark Antony, and the Battle of Actium."
+    },
+    {
+      "specCode": "Depth study D",
+      "title": "Britannia: from conquest to province, AD 43–c.84",
+      "slug": "J198-britannia",
+      "order": 10,
+      "file": "gcse/ocr/ancient-history/J198-britannia.md",
+      "path": "gcse/ocr/ancient-history/J198-britannia.md",
+      "tier": "GCSE",
+      "description": "J198/02 Section D Roman depth study: Claudius' invasion, the policies of the Roman governors, cooperation and Romanisation, and resistance from Caratacus to Calgacus."
+    }
+  ]
+}
