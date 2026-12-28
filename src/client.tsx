@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 
+import { installPressFeedback } from "./lib/press-feedback";
 import { getRouter } from "./router";
 import { startInstance } from "./start";
 
@@ -18,6 +19,9 @@ const container = document.getElementById("root");
 // build or a stored preference so every visit looks the same.
 document.documentElement.classList.remove("dark");
 document.documentElement.style.colorScheme = "light";
+
+// One delegated listener gives every button the shared tactile press effect.
+installPressFeedback();
 
 // Static builds ship real content and metadata for crawlers and no-JS
 // visitors. Remove that layer before React mounts so the app head is the only

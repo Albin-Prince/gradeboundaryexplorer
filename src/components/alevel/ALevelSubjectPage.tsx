@@ -466,7 +466,7 @@ function MaterialDocLink({
       rel="noopener noreferrer"
       title={`${link.label} — ${board} A-Level ${subject}, ${paperLabel}, ${series}`}
       aria-label={`${link.label} — ${board} A-Level ${subject}, ${paperLabel}, ${series} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
+      className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
     >
       {link.key === "audio" ? (
         <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -514,7 +514,7 @@ function DocLink({
       rel="noopener noreferrer"
       title={`${label}${zip ? " (ZIP download)" : ""} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
       aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
-      className={`inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
+      className={`pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
         docKey === "ms"
           ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
           : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"

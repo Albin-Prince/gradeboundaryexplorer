@@ -513,7 +513,7 @@ function HomePage() {
               </Link>
               <Link
                 to="/mocks/"
-                className="inline-flex items-center justify-center rounded-md border border-slate-600 bg-slate-800/60 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"
+                className="pressable inline-flex items-center justify-center rounded-md border border-slate-600 bg-slate-800/60 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"
               >
                 Progress ledger
               </Link>

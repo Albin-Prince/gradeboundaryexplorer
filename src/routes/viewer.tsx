@@ -209,7 +209,7 @@ function ViewerPage() {
             to={backPath as "/gcse/"}
             aria-label="Back"
             title="Back"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-xs font-semibold transition-colors hover:bg-muted sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
+            className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border text-xs font-semibold transition-colors hover:bg-muted sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5"
           >
             <ArrowLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Back</span>
@@ -235,7 +235,7 @@ function ViewerPage() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Open PDF in new tab"
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-[#1e3a8a] sm:h-auto sm:px-3 sm:py-1.5"
+          className="pressable inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary px-2.5 text-xs font-semibold text-primary-foreground transition-colors hover:bg-[#1e3a8a] sm:h-auto sm:px-3 sm:py-1.5"
         >
           <ExternalLink className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Open in new tab</span>
@@ -246,7 +246,7 @@ function ViewerPage() {
           download={downloadName}
           aria-label="Download PDF"
           title="Download PDF"
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border text-xs font-semibold transition-colors hover:bg-muted sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
+          className="pressable inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border text-xs font-semibold transition-colors hover:bg-muted sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
         >
           <Download className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Download</span>
@@ -270,7 +270,7 @@ function ViewerPage() {
                   to="/viewer/"
                   search={withSearch({ src: doc.url, doc: doc.key, split: nextSplit })}
                   replace
-                  className={`inline-flex min-h-11 shrink-0 items-center rounded px-3 text-xs font-semibold transition-colors sm:min-h-0 sm:py-1 ${
+                  className={`pressable inline-flex min-h-11 shrink-0 items-center rounded px-3 text-xs font-semibold transition-colors sm:min-h-0 sm:py-1 ${
                     isActive
                       ? "bg-card text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground"

@@ -162,7 +162,7 @@ export function UserMenu() {
         <Link
           to="/auth/"
           search={{ mode: "signup", next: nextPath }}
-          className="inline-flex h-11 items-center rounded-md bg-[#1e40af] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a] sm:h-9"
+          className="pressable inline-flex h-11 items-center rounded-md bg-[#1e40af] px-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e3a8a] sm:h-9"
         >
           Register
         </Link>

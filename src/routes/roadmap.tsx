@@ -561,7 +561,7 @@ function RoadmapPage() {
                             onClick={(event) => handleAnchorClick(event, release.id)}
                             aria-label={`Link to stop ${release.version}`}
                             title={`Link to #${release.id}`}
-                            className="roadmap-anchor"
+                            className="roadmap-anchor pressable"
                           >
                             #
                           </a>
@@ -628,7 +628,7 @@ function RoadmapPage() {
                                         onClick={(event) => handleAnchorClick(event, part.id)}
                                         aria-label={`Link to ${release.subjectGroups ? "subject" : "part"} ${part.number}`}
                                         title={`Link to #${part.id}`}
-                                        className="font-mono-num relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-violet-300 hover:text-violet-700"
+                                        className="pressable font-mono-num relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm text-muted-foreground transition-colors hover:border-violet-300 hover:text-violet-700"
                                       >
                                         #
                                       </a>

@@ -113,7 +113,7 @@ export function SiteHeader() {
   const nextPath = pathname === "/auth" || pathname === "/auth/" ? "/" : fullHref;
 
   const navLinkClass = (active: boolean) =>
-    `rounded-md px-2.5 py-1.5 text-[14px] font-medium transition-colors ${
+    `pressable rounded-md px-2.5 py-1.5 text-[14px] font-medium transition-colors ${
       active
         ? "bg-[#eff6ff] text-[#1e40af] font-semibold"
         : "text-[#334155] hover:bg-[#f1f5f9] hover:text-[#0f172a]"

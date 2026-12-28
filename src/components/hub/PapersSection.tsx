@@ -519,7 +519,7 @@ function MaterialDocLink({ link, base }: { link: MaterialLink; base: string }) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
+      className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
       title={title}
       aria-label={`${link.label} — ${base} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
     >

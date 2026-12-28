@@ -10,7 +10,7 @@ export function ThemeToggle() {
   return (
     <Link
       to="/admin/analytics/"
-      className="hidden items-center gap-2 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary sm:inline-flex"
+      className="pressable hidden items-center gap-2 rounded-md border border-border bg-white px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary hover:text-primary sm:inline-flex"
       title="Open visitor analytics"
     >
       <span aria-hidden="true">📊</span>
