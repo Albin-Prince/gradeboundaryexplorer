@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics, Dance and Engineering notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science, Psychology, Citizenship Studies, Latin, Economics, Dance, Engineering, Ancient History and Classical Civilisation notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,33 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Classical Civilisation notes: AQA, Edexcel, WJEC/Eduqas and CCEA (not offered)",
+      "description": "Checked the current GCSE Classical Civilisation offers. OCR J199 is the only current GCSE Classical Civilisation for centres in England (specification Version 2.0, February 2026; QAN 603/0768/7; first assessment 2019). AQA has no current GCSE or A-level Classical Civilisation (its legacy short course ended in summer 2018); Pearson Edexcel does not offer it; WJEC/Eduqas and CCEA do not list a current GCSE Classical Civilisation. No notes are written for boards that do not offer the qualification.",
+      "version": "0.14",
+      "subNumber": 15,
+      "partTitle": "Classical Civilisation"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Classical Civilisation notes: OCR (J199)",
+      "description": "Added 7 original OCR GCSE Classical Civilisation J199 notes: course overview and assessment; source skills and exam technique; the two Thematic Study options Myth and Religion (J199/11) and Women in the Ancient World (J199/12); and the three Literature and Culture options The Homeric World (J199/21), Roman City Life (J199/22) and War and Warfare (J199/23). Each component note covers every topic and all prescribed literary and visual/material sources for June 2027, with Greece/Rome comparison, key terms, a plain-words mark scheme (8-mark AO1 4 + AO2 4; 15-mark AO1 5 + AO2 10), worked examples, examiner-report tips and common mistakes. Each paper is 1 hour 30 minutes, 90 marks and 50% (AO1 60%, AO2 40% overall); entry options A-F pair one Thematic Study with one Literature and Culture option. Added the OCR GCSE Classical Civilisation course page and Study Notes section, plus two original diagrams in images/ocr/classical-civilisation/. Official OCR past papers, mark schemes and examiner reports (June 2022-2025 and November 2021; June 2026 not published yet) were verified in the datasets.",
+      "version": "0.14",
+      "subNumber": 15,
+      "partTitle": "Classical Civilisation"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Ancient History notes: OCR (J198)",
+      "description": "Added 10 original OCR GCSE Ancient History J198 notes in specification order: course overview and assessment; ancient sources, second-order concepts and exam skills; the compulsory period study The Persian Empire, 559–465 BC; the three Greek depth studies From Tyranny to Democracy, 546–483 BC, Athens in the Age of Pericles, 462–429 BC and Alexander the Great, 356–323 BC; the compulsory longer period study The foundations of Rome: from kingship to republic, 753–440 BC; and the three Roman depth studies Hannibal and the Second Punic War, 218–201 BC, Cleopatra: Rome and Egypt, 69–30 BC and Britannia: from conquest to province, AD 43–c.84. Notes cover both 2-hour papers (J198/01 Greece and Persia and J198/02 Rome and its neighbours; 100 marks + 5 SPaG each, 50% each; Section A Q1–Q5 and one depth study from Sections B/C/D Q6–Q20), the AO weightings (AO1 45%, AO2 25%, AO3 30%), the prescribed sources (Appendix 5d–5i), the current June 2026 and June 2027 options (all three Greek and all three Roman depth studies are set; no option codes or restrictions), June 2027 dates (J198/01 14 May 2027 PM; J198/02 24 May 2027 PM), key terms, mark scheme in plain words, worked examples, exam tips and common mistakes, plus two original diagrams (paper structure and options map; source analysis and essay plan grid). Added the OCR GCSE Ancient History course page and Study Notes section. Official check: OCR J198 is the only UK GCSE Ancient History (specification v2.0, November 2025; QAN 603/0664/6; first teaching September 2017, first assessment 2019; entry code 6A27 for June 2027); AQA, Edexcel, Eduqas, WJEC and CCEA do not offer GCSE Ancient History. Official OCR past papers, mark schemes and examiner reports (June 2023–June 2025 with codes 01/02; June 2022 and November 2021 with adapted codes 11/12/21/22) and grade boundaries (2019, 2022–2026) were verified in the datasets; June 2026 papers are not published yet.",
+      "version": "0.14",
+      "subNumber": 14,
+      "partTitle": "Ancient History"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

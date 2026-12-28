@@ -694,6 +694,13 @@
       "repoPath": "gcse/eduqas/media-studies"
     },
     {
+      "courseSlug": "ocr-ancient-history",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Ancient History",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/ancient-history"
+    },
+    {
       "courseSlug": "ocr-art-and-design",
       "sectionSlug": "study-notes",
       "courseTitle": "OCR GCSE Art and Design",
@@ -741,6 +748,13 @@
       "courseTitle": "OCR GCSE Citizenship Studies",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/citizenship"
+    },
+    {
+      "courseSlug": "ocr-classical-civilisation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Classical Civilisation",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/classical-civilisation"
     },
     {
       "courseSlug": "ocr-computer-science",

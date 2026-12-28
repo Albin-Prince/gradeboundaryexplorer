@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Classical Civilisation",
+  "spec": "J199",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "Full specification",
+      "title": "Course Overview and Assessment",
+      "slug": "J199-course-overview",
+      "order": 1,
+      "file": "gcse/ocr/classical-civilisation/J199-course-overview.md",
+      "path": "gcse/ocr/classical-civilisation/J199-course-overview.md",
+      "tier": "GCSE",
+      "description": "How OCR GCSE Classical Civilisation J199 is assessed: the five components, entry options A-F, paper structure, AO weightings, grade boundaries, the June 2027 timetable and essay instruction change, board offers and a revision plan."
+    },
+    {
+      "specCode": "Exam skills",
+      "title": "Source Skills and Exam Technique",
+      "slug": "J199-exam-skills",
+      "order": 2,
+      "file": "gcse/ocr/classical-civilisation/J199-exam-skills.md",
+      "path": "gcse/ocr/classical-civilisation/J199-exam-skills.md",
+      "tier": "GCSE",
+      "description": "How to read literary and visual/material sources, judge provenance and reliability, compare Greece and Rome, and answer short, 8-mark (AO1 4 + AO2 4) and 15-mark (AO1 5 + AO2 10) questions in OCR J199."
+    },
+    {
+      "specCode": "J199/11",
+      "title": "Myth and Religion",
+      "slug": "J199-11-myth-and-religion",
+      "order": 3,
+      "file": "gcse/ocr/classical-civilisation/J199-11-myth-and-religion.md",
+      "path": "gcse/ocr/classical-civilisation/J199-11-myth-and-religion.md",
+      "tier": "GCSE",
+      "description": "Thematic Study: Greek and Roman gods, Heracles/Hercules, temples and priests, foundation myths, festivals, myth and symbols of power, death and burial, and journeys to the underworld, with all prescribed sources."
+    },
+    {
+      "specCode": "J199/12",
+      "title": "Women in the Ancient World",
+      "slug": "J199-12-women-in-the-ancient-world",
+      "order": 4,
+      "file": "gcse/ocr/classical-civilisation/J199-12-women-in-the-ancient-world.md",
+      "path": "gcse/ocr/classical-civilisation/J199-12-women-in-the-ancient-world.md",
+      "tier": "GCSE",
+      "description": "Thematic Study: women of legend, young women, women in the home, 'improper' women, women and religion, women and power, warrior women and women to be feared in Greece and Rome, with all prescribed sources."
+    },
+    {
+      "specCode": "J199/21",
+      "title": "The Homeric World",
+      "slug": "J199-21-the-homeric-world",
+      "order": 5,
+      "file": "gcse/ocr/classical-civilisation/J199-21-the-homeric-world.md",
+      "path": "gcse/ocr/classical-civilisation/J199-21-the-homeric-world.md",
+      "tier": "GCSE",
+      "description": "Literature and Culture: the Mycenaean world (sites, palaces, everyday life, art, Linear B, tombs) and Homer's Odyssey Books 9, 10, 19, 21 and 22, with all prescribed sources."
+    },
+    {
+      "specCode": "J199/22",
+      "title": "Roman City Life",
+      "slug": "J199-22-roman-city-life",
+      "order": 6,
+      "file": "gcse/ocr/classical-civilisation/J199-22-roman-city-life.md",
+      "path": "gcse/ocr/classical-civilisation/J199-22-roman-city-life.md",
+      "tier": "GCSE",
+      "description": "Literature and Culture: Roman housing, home and family, society, and leisure and entertainment, with Horace, Juvenal, Petronius and Pliny, and all prescribed visual/material and literary sources."
+    },
+    {
+      "specCode": "J199/23",
+      "title": "War and Warfare",
+      "slug": "J199-23-war-and-warfare",
+      "order": 7,
+      "file": "gcse/ocr/classical-civilisation/J199-23-war-and-warfare.md",
+      "path": "gcse/ocr/classical-civilisation/J199-23-war-and-warfare.md",
+      "tier": "GCSE",
+      "description": "Literature and Culture: Sparta and Athens at war, the Roman Imperial military, Thermopylae, Salamis, Actium and Trajan's Dacian campaigns, with Homer, Tyrtaeus, Virgil and Horace and all prescribed sources."
+    }
+  ]
+}
