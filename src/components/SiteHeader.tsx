@@ -398,7 +398,12 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileNav open={mobileOpen} onOpenChange={setMobileOpen} onSearch={() => setSearchOpen(true)} />
+      <MobileNav
+        open={mobileOpen}
+        onOpenChange={setMobileOpen}
+        onSearch={() => setSearchOpen(true)}
+        returnFocusRef={menuButtonRef}
+      />
       <SubjectSearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} returnFocusRef={searchButtonRef} />
     </>
   );

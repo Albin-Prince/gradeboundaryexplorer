@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { ViewerPdfLink } from "@/components/viewer/ViewerPdfLink";
 import { GRADE_COLORS, type SubjectData } from "@/lib/grade-utils";
 import { availableGrades, boundarySource, sortedYears } from "@/lib/subjects";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
@@ -217,15 +218,14 @@ export function BoundariesTable({ qual, board, data, tier, option }: Props) {
                 return (
                   <td key={year} className="px-4 py-2.5 text-right text-xs">
                     {url ? (
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={seriesSourceLabel(board, year) + " PDF"}
+                      <ViewerPdfLink
+                        url={url}
+                        label={seriesSourceLabel(board, year) + " (PDF)"}
+                        ariaLabel={seriesSourceLabel(board, year) + " PDF"}
                         className="inline-flex min-h-11 items-center px-1 font-semibold text-primary underline-offset-2 hover:underline sm:min-h-0"
                       >
                         PDF ↗
-                      </a>
+                      </ViewerPdfLink>
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}

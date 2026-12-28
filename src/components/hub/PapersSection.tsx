@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, FileText, Headphones, RotateCw } from "lucide-react";
 
 import { useServerFn } from "@tanstack/react-start";
+import { ViewerPdfLink } from "@/components/viewer/ViewerPdfLink";
 import { getSubjectPapers } from "@/lib/papers.functions";
 import {
   countDocuments,
@@ -458,14 +459,13 @@ function MissingPapersContent({
       <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{note}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         {hasSample ? (
-          <a
-            href={resource!.sample}
-            target="_blank"
-            rel="noopener noreferrer"
+          <ViewerPdfLink
+            url={resource!.sample!}
+            label={`${name} sample assessment materials (PDF)`}
             className="btn btn-primary btn-sm"
           >
             Sample assessment materials (PDF) ↗
-          </a>
+          </ViewerPdfLink>
         ) : (
           <a
             href={assessment}

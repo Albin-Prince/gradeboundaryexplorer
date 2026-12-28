@@ -5,6 +5,7 @@ import { BoundariesTrendChart } from "@/components/hub/BoundariesTrendChart";
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { PaperOnlyHub } from "@/components/hub/PaperOnlyHub";
 import { PapersSection } from "@/components/hub/PapersSection";
+import { ViewerPdfLink } from "@/components/viewer/ViewerPdfLink";
 import { boardTheme } from "@/lib/board-theme";
 import { subjectLabel } from "@/lib/catalog";
 import { gradesFor, type SubjectData } from "@/lib/grade-utils";
@@ -384,14 +385,14 @@ function BoundaryHubPage({
                   {!science || hasBoundaries ? (
                     <p className="mt-1 text-xs text-muted-foreground">
                       Source:{" "}
-                      <a
-                        href={sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
+                      <ViewerPdfLink
+                        url={sourceUrl}
+                        label={sourceLabel}
+                        backPath={subjectPath}
                         className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
                       >
                         {sourceLabel} ↗
-                      </a>{" "}
+                      </ViewerPdfLink>{" "}
                       · Checked {DATA_CHECKED} ·{" "}
                       <a
                         href={reportHref}

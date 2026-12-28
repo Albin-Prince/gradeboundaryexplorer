@@ -140,7 +140,7 @@ describe("/api/paper", () => {
     expect(cache.put).not.toHaveBeenCalled();
   });
 
-  it("never caches error responses", async () => {
+  it("never caches error responses and gives a plain offline message for missing files", async () => {
     const fetchMock = vi.fn(async () => new Response("missing", { status: 404 }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -149,11 +149,96 @@ describe("/api/paper", () => {
     expect(response.status).toBe(404);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(response.headers.get("x-paper-cache")).toBeNull();
+    expect(await response.json()).toEqual({ error: "This file is not online from the board yet." });
     expect(cache.put).not.toHaveBeenCalled();
 
     const second = await paperProxy(event(urlFor()));
     expect(second.status).toBe(404);
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("treats a removed upstream file as offline and other upstream failures as server errors", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("gone", { status: 410 })),
+    );
+    const gone = await paperProxy(event(urlFor()));
+    expect(gone.status).toBe(404);
+    expect(await gone.json()).toEqual({ error: "This file is not online from the board yet." });
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("blocked", { status: 403 })),
+    );
+    const blocked = await paperProxy(event(urlFor()));
+    expect(blocked.status).toBe(502);
+    expect(await blocked.json()).toEqual({
+      error: "The board's server did not return this file.",
+    });
+    expect(cache.put).not.toHaveBeenCalled();
+  });
+
+  it("ignores malformed or multi-range headers and serves the full PDF", async () => {
+    const fetchMock = vi.fn(async () => pdfResponse());
+    vi.stubGlobal("fetch", fetchMock);
+
+    const multi = await paperProxy(event(urlFor(), { headers: { Range: "bytes=0-1, 4-5" } }));
+    expect(multi.status).toBe(200);
+    expect(multi.headers.get("x-paper-cache")).toBe("MISS");
+    expect(new Uint8Array(await multi.arrayBuffer())).toEqual(PDF_BYTES);
+
+    const backwards = await paperProxy(
+      event(urlFor(), { headers: { Range: "bytes=5-2" } }),
+    );
+    expect(backwards.status).toBe(200);
+
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(new Headers(init.headers).get("range")).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("accepts a case-insensitive PDF content type and rejects non-PDF responses", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(PDF_BYTES, {
+            status: 200,
+            headers: {
+              "content-type": "Application/PDF",
+              "content-length": String(PDF_BYTES.byteLength),
+            },
+          }),
+      ),
+    );
+    const ok = await paperProxy(event(urlFor()));
+    expect(ok.status).toBe(200);
+    expect(ok.headers.get("content-type")).toBe("application/pdf");
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>login</html>", { status: 200, headers: { "content-type": "text/html" } })),
+    );
+    const html = await paperProxy(event(urlFor("&v=2")));
+    expect(html.status).toBe(415);
+    expect(await html.json()).toEqual({ error: "That link is not a PDF." });
+  });
+
+  it("refuses redirects away from allow-listed board hosts", async () => {
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(null, {
+          status: 302,
+          headers: { location: "https://evil.example/paper.pdf" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await paperProxy(event(urlFor()));
+    expect(response.status).toBe(502);
+    expect(await response.json()).toEqual({ error: "The board's link could not be opened." });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(cache.put).not.toHaveBeenCalled();
   });
 
   it("rejects methods other than GET and HEAD with 405", async () => {

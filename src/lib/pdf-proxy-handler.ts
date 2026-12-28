@@ -28,6 +28,18 @@ const PASSTHROUGH = [
 const MAX_REDIRECTS = 3;
 const MAX_BYTES = 25 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
+const OFFLINE_ERROR = "This file is not online from the board yet.";
+const SINGLE_RANGE = /^bytes=(?:\d+-\d*|-\d+)$/;
+
+/** Only one well-formed byte range is forwarded; anything else falls back to the full file. */
+function normalizeRange(header: string | null): string | null {
+  if (!header) return null;
+  const value = header.trim();
+  if (!SINGLE_RANGE.test(value)) return null;
+  const [start, end] = value.slice("bytes=".length).split("-");
+  if (start && end && Number(start) > Number(end)) return null;
+  return value;
+}
 const CACHE_CONTROL_FULL = "public, max-age=604800, s-maxage=604800, stale-while-revalidate=86400";
 const CACHE_CONTROL_NO_STORE = "no-store";
 
@@ -177,7 +189,7 @@ export default async function paperProxy(event: ProxyEvent): Promise<Response> {
     requestUrl.searchParams.get("filename") || requestUrl.searchParams.get("src") || src,
   );
 
-  const rangeHeader = event.req.headers.get("range");
+  const rangeHeader = normalizeRange(event.req.headers.get("range"));
   const isRange = Boolean(rangeHeader);
   const cacheable = method === "GET" && !isRange;
   const cache = cacheable ? defaultEdgeCache() : null;
@@ -210,19 +222,24 @@ export default async function paperProxy(event: ProxyEvent): Promise<Response> {
       }
       return jsonError("The board's server did not respond.", 502);
     }
-    if (!upstream) return jsonError("Paper unavailable", 502);
+    if (!upstream) {
+      return jsonError("The board's link could not be opened.", 502);
+    }
     if (!upstream.ok) {
+      const status = upstream.status;
       void upstream.body?.cancel().catch(() => undefined);
-      return jsonError("Paper unavailable", upstream.status === 404 ? 404 : 502);
+      if (status === 404 || status === 410) return jsonError(OFFLINE_ERROR, 404);
+      return jsonError("The board's server did not return this file.", 502);
     }
 
-    const type = upstream.headers.get("content-type") ?? "";
+    const type = (upstream.headers.get("content-type") ?? "").toLowerCase();
     if (!type.includes("pdf")) {
       void upstream.body?.cancel().catch(() => undefined);
       return jsonError("That link is not a PDF.", 415);
     }
 
-    const declaredLength = Number(upstream.headers.get("content-length"));
+    const declaredHeader = upstream.headers.get("content-length");
+    const declaredLength = declaredHeader === null ? NaN : Number(declaredHeader);
     if (Number.isFinite(declaredLength) && declaredLength > MAX_BYTES) {
       void upstream.body?.cancel().catch(() => undefined);
       return jsonError("This PDF is too large to open here.", 413);

@@ -9,6 +9,7 @@ import {
   ALEVEL_REPORT_EMAIL,
   aLevelBoundaryExplorerPath,
   aLevelBoundarySubjects,
+  aLevelSubjectPath,
   loadALevelSubject,
   type ALevelDocumentKind,
   type ALevelPaper,
@@ -16,7 +17,13 @@ import {
   type ALevelSeries,
 } from "@/lib/a-level-papers";
 import { boardTheme } from "@/lib/board-theme";
-import { isZipDocument, materialLinkKind, materialLinks, type MaterialLink } from "@/lib/papers";
+import {
+  docViewerLinks,
+  documentLinkKind,
+  materialLinkKind,
+  materialLinks,
+  type MaterialLink,
+} from "@/lib/papers";
 import { getPaperTopic, splitTopics, topicOverridesFromRows } from "@/lib/topics";
 import { listPaperTopics } from "@/lib/topics.functions";
 
@@ -93,8 +100,8 @@ export function ALevelSubjectPage({
           <h1 className="mt-3">{subject.name} A-Level past papers</h1>
           <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Official {board} examination series indexed for {subject.name}, separating question
-            papers, mark schemes, and examiner reports. Files open directly from {board}&rsquo;s
-            repository.
+            papers, mark schemes, and examiner reports. PDFs open in the in-site viewer, with a
+            direct link on {board}&rsquo;s repository.
           </p>
         </div>
       </section>
@@ -264,6 +271,7 @@ export function ALevelSubjectPage({
                       series={series}
                       board={board}
                       subject={subject.name}
+                      backPath={aLevelSubjectPath(board, subject.slug)}
                       defaultOpen={index === 0}
                       showSpec={data.specs.length > 1}
                       topicOverrides={topicOverrides}
@@ -292,6 +300,7 @@ function SeriesCard({
   series,
   board,
   subject,
+  backPath,
   defaultOpen,
   showSpec,
   topicOverrides,
@@ -299,6 +308,7 @@ function SeriesCard({
   series: ALevelSeries;
   board: string;
   subject: string;
+  backPath: string;
   defaultOpen: boolean;
   showSpec: boolean;
   topicOverrides: Record<string, string>;
@@ -414,6 +424,7 @@ function SeriesCard({
                           board={board}
                           subject={subject}
                           series={series.label}
+                          backPath={backPath}
                         />
                       </td>
                     ))}
@@ -486,6 +497,7 @@ function DocLink({
   board,
   subject,
   series,
+  backPath,
 }: {
   paper: ALevelPaper;
   docKey: ALevelDocumentKind;
@@ -494,9 +506,10 @@ function DocLink({
   board: string;
   subject: string;
   series: string;
+  backPath: string;
 }) {
-  const href = paper[docKey];
-  if (!href) {
+  const links = docViewerLinks(paper, docKey);
+  if (!links) {
     return (
       <span
         className="inline-flex rounded-md border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
@@ -506,20 +519,17 @@ function DocLink({
       </span>
     );
   }
-  const zip = isZipDocument(href);
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={`${label}${zip ? " (ZIP download)" : ""} — ${board} A-Level ${subject}, ${paper.label}, ${series}`}
-      aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
-      className={`pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
-        docKey === "ms"
-          ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
-          : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"
-      }`}
-    >
+  const kind = documentLinkKind(links.src);
+  const zip = kind === "zip";
+  const base = `${board} A-Level ${subject} · ${series} · ${paper.label}`;
+  const title = `${label}${zip ? " (ZIP download)" : ""} — ${board} A-Level ${subject}, ${paper.label}, ${series}`;
+  const className = `pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-semibold transition-colors sm:min-h-0 ${
+    docKey === "ms"
+      ? "border-teal-200 bg-teal-50/70 text-teal-800 hover:border-teal-500 hover:bg-teal-50"
+      : "border-border bg-white text-foreground hover:border-primary hover:bg-accent hover:text-primary"
+  }`;
+  const body = (
+    <>
       <FileText className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="hidden sm:inline">
         {label}
@@ -529,6 +539,35 @@ function DocLink({
         {short}
         {zip ? " ZIP" : ""}
       </span>
-    </a>
+    </>
+  );
+  if (kind !== "viewer") {
+    return (
+      <a
+        href={links.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={title}
+        aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
+        className={className}
+      >
+        {body}
+      </a>
+    );
+  }
+  return (
+    <Link
+      to="/viewer/"
+      search={{
+        ...links,
+        title: `${base} · ${label}`.slice(0, 180),
+        base,
+        back: backPath,
+      }}
+      title={title}
+      className={className}
+    >
+      {body}
+    </Link>
   );
 }

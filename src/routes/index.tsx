@@ -22,6 +22,7 @@ import { boardTheme } from "@/lib/board-theme";
 import { boardRange, hasSubject, listBoards, listSubjects, subjectLabel } from "@/lib/catalog";
 import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 import { listPinned } from "@/lib/mocks.functions";
+import { ViewerPdfLink } from "@/components/viewer/ViewerPdfLink";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 import { pageHead } from "@/lib/seo";
 import { DATA_CHECKED, SITE_NAME } from "@/lib/site";
@@ -262,14 +263,14 @@ function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               {highlightSource ? (
-                <a
-                  href={highlightSource}
-                  target="_blank"
-                  rel="noreferrer"
+                <ViewerPdfLink
+                  url={highlightSource}
+                  label={seriesSourceLabel(highlight.board, highlight.year) + " (PDF)"}
+                  backPath="/"
                   className="font-medium text-[#475569] underline-offset-2 hover:text-[#1e40af] hover:underline"
                 >
                   {seriesSourceLabel(highlight.board, highlight.year)} (PDF) ↗
-                </a>
+                </ViewerPdfLink>
               ) : null}
             </div>
           </div>

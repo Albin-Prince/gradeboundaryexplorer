@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { ArrowRight, ChevronDown, GraduationCap, Search, X } from "lucide-react";
 
@@ -407,10 +407,12 @@ export function MobileNav({
   open,
   onOpenChange,
   onSearch,
+  returnFocusRef,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSearch: () => void;
+  returnFocusRef?: RefObject<HTMLElement | null>;
 }) {
   const session = useSession();
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -433,6 +435,10 @@ export function MobileNav({
         <DialogPrimitive.Overlay className="fixed inset-0 z-[80] bg-violet-950/50" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            returnFocusRef?.current?.focus();
+          }}
           className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden bg-white shadow-2xl outline-none"
         >
           <DialogPrimitive.Title className="sr-only">Grade Explorer menu</DialogPrimitive.Title>

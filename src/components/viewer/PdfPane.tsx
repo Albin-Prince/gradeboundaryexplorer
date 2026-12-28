@@ -8,6 +8,9 @@ import { recallPosition, rememberPosition } from "@/lib/viewer-memory";
 const PAD = 12;
 const GAP = 12;
 const ZOOM_STEP = 0.2;
+const LOAD_TIMEOUT_MS = 30_000;
+const LOAD_ERROR = "This document could not be loaded here.";
+const OFFLINE_ERROR = "This file is not online from the board yet.";
 
 const proxyUrl = (src: string) => `/api/paper?src=${encodeURIComponent(src)}`;
 
@@ -25,6 +28,7 @@ export function PdfPane({ src }: { src: string }) {
   const [zoom, setZoom] = useState(1);
   const [page, setPage] = useState(1);
   const [visible, setVisible] = useState({ from: 1, to: 3 });
+  const [attempt, setAttempt] = useState(0);
 
   const scroller = useRef<HTMLDivElement | null>(null);
   const restored = useRef(false);
@@ -42,6 +46,7 @@ export function PdfPane({ src }: { src: string }) {
 
   useEffect(() => {
     let cancelled = false;
+    let controller: AbortController | null = null;
     let loadingTask: PDFDocumentLoadingTask | null = null;
     let doc: PDFDocumentProxy | null = null;
     loadedRef.current = false;
@@ -60,7 +65,46 @@ export function PdfPane({ src }: { src: string }) {
         // Fetch one full response so /api/paper can cache the complete PDF at
         // the Cloudflare edge and the browser can reuse it for seven days,
         // instead of issuing many uncached Range requests per document.
-        loadingTask = pdfjs.getDocument({ url: proxyUrl(src), disableRange: true });
+        controller = new AbortController();
+        const timer = window.setTimeout(() => controller?.abort(), LOAD_TIMEOUT_MS);
+        let response: Response;
+        try {
+          response = await fetch(proxyUrl(src), { signal: controller.signal });
+        } catch {
+          if (cancelled) return;
+          setError(
+            controller.signal.aborted
+              ? "The board's server took too long to respond. Try again in a moment."
+              : LOAD_ERROR,
+          );
+          return;
+        } finally {
+          window.clearTimeout(timer);
+        }
+        if (cancelled) return;
+        if (!response.ok) {
+          // A missing file always gets the plain "not online" message, never
+          // the proxy's internal wording.
+          let message = response.status === 404 ? OFFLINE_ERROR : LOAD_ERROR;
+          if (response.status !== 404) {
+            try {
+              const type = response.headers.get("content-type") ?? "";
+              if (type.toLowerCase().includes("json")) {
+                const data = (await response.json()) as { error?: unknown };
+                if (typeof data?.error === "string" && data.error.trim().length > 0) {
+                  message = data.error;
+                }
+              }
+            } catch {
+              // Keep the status-based message when the body is not readable JSON.
+            }
+          }
+          if (!cancelled) setError(message);
+          return;
+        }
+        const data = new Uint8Array(await response.arrayBuffer());
+        if (cancelled) return;
+        loadingTask = pdfjs.getDocument({ data });
         doc = await loadingTask.promise;
         if (cancelled) return;
         const first = await doc.getPage(1);
@@ -70,12 +114,17 @@ export function PdfPane({ src }: { src: string }) {
         loadedRef.current = true;
         setPdf(doc);
       } catch {
-        if (!cancelled) setError("This document could not be loaded here.");
+        if (!cancelled) setError(LOAD_ERROR);
       }
     })();
 
     return () => {
       cancelled = true;
+      try {
+        controller?.abort();
+      } catch {
+        // already torn down
+      }
       try {
         const task = loadingTask;
         if (task) void task.destroy().catch(() => {});
@@ -83,7 +132,7 @@ export function PdfPane({ src }: { src: string }) {
         // already torn down
       }
     };
-  }, [src]);
+  }, [src, attempt]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -254,7 +303,11 @@ export function PdfPane({ src }: { src: string }) {
         className="relative min-h-0 w-full flex-1 overflow-auto overscroll-contain"
       >
         {!pdf && !error && (
-          <div className="absolute inset-0 grid place-items-center gap-2 text-sm text-white/70">
+          <div
+            role="status"
+            aria-live="polite"
+            className="absolute inset-0 grid place-items-center gap-2 text-sm text-white/70"
+          >
             <span className="flex items-center gap-2">
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               Loading document…
@@ -264,19 +317,33 @@ export function PdfPane({ src }: { src: string }) {
 
         {error && (
           <div className="absolute inset-0 grid place-items-center p-6">
-            <div className="max-w-xs rounded-xl bg-card p-5 text-center shadow-lg">
+            <div
+              role="alert"
+              className="max-w-sm rounded-xl bg-card p-5 text-center shadow-lg"
+            >
               <p className="text-sm font-semibold">{error}</p>
               <p className="mt-1 text-xs text-muted-foreground">
-                The file still opens fine on the board's own site.
+                {error === OFFLINE_ERROR
+                  ? "The board has not published this file, or has removed it. Try again later."
+                  : "Try again, or open the file directly on the board's own site."}
               </p>
-              <a
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-sm mt-3 min-h-11 sm:min-h-0"
-              >
-                Open the PDF
-              </a>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAttempt((value) => value + 1)}
+                  className="pressable btn btn-primary btn-sm min-h-11 sm:min-h-0"
+                >
+                  Retry
+                </button>
+                <a
+                  href={src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm min-h-11 sm:min-h-0"
+                >
+                  Open in new tab
+                </a>
+              </div>
             </div>
           </div>
         )}
