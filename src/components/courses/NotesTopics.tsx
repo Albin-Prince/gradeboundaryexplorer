@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, ChevronRight, RefreshCw } from "lucide-react";
-import type { NoteTopic } from "@/lib/notes";
+import { groupNoteTopics, type NoteTopic } from "@/lib/notes";
 import { notesErrorMessage, notesManifestQueryOptions } from "@/lib/notes-client";
 import { readStaticNoteHydration } from "@/lib/static-page";
 
@@ -195,32 +195,126 @@ export function NotesTopics({
   const boardLabel = [manifest?.board, manifest?.qualification, manifest?.subject]
     .filter(Boolean)
     .join(" · ");
+  const chapters = groupNoteTopics(topics);
 
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <p>
           <span className="font-semibold text-foreground">{topics.length}</span>{" "}
-          {topics.length === 1 ? "topic" : "topics"} in {sectionTitle}
+          {chapters ? (topics.length === 1 ? "note" : "notes") : topics.length === 1 ? "topic" : "topics"}{" "}
+          {chapters ? "across" : "in"}{" "}
+          {chapters ? `${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"} in ` : ""}
+          {sectionTitle}
           {boardLabel ? <span> · {boardLabel}</span> : null}
         </p>
         {manifest?.spec && <span className="chip font-mono-num">Spec {manifest.spec}</span>}
       </div>
-      <ol className="space-y-3">
-        {topics.map((topic, index) => (
-          <TopicRow
-            key={topic.slug}
-            courseSlug={courseSlug}
-            sectionSlug={sectionSlug}
-            topic={topic}
-            index={index}
-            reloadStatic={Boolean(initialManifest)}
-          />
-        ))}
-      </ol>
+      {chapters ? (
+        <div className="space-y-5">
+          {chapters.map((chapter, chapterIndex) => (
+            <section
+              key={`${chapter.code}-${chapter.title}-${chapterIndex}`}
+              className="card-panel overflow-hidden"
+            >
+              <header className="flex items-start gap-3 border-b border-border bg-[#eff6ff] px-4 py-4 sm:px-5">
+                {chapter.code ? (
+                  <span className="chip font-mono-num shrink-0">{chapter.code}</span>
+                ) : (
+                  <BookOpen className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                )}
+                <div className="min-w-0">
+                  <h2 className="font-serif-display text-lg font-semibold leading-tight text-foreground sm:text-xl">
+                    {chapter.title}
+                  </h2>
+                  <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                    {chapter.topics.length} {chapter.topics.length === 1 ? "topic" : "topics"} ·{" "}
+                    {chapter.noteCount} {chapter.noteCount === 1 ? "note" : "notes"}
+                  </p>
+                </div>
+              </header>
+              <div>
+                {chapter.topics.map((group, groupIndex) => (
+                  <details
+                    key={`${group.code}-${group.title}-${groupIndex}`}
+                    className="group border-t border-border first:border-t-0"
+                  >
+                    <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted/50 sm:px-5 [&::-webkit-details-marker]:hidden">
+                      <span className="chip font-mono-num min-w-0 max-w-[38%] whitespace-normal break-words text-left text-[11px] leading-snug sm:max-w-[240px]">
+                        {group.code || "Topic"}
+                      </span>
+                      <span className="min-w-0 flex-1 leading-snug">{group.title}</span>
+                      <span className="shrink-0 text-[11px] font-semibold text-muted-foreground">
+                        {group.notes.length} {group.notes.length === 1 ? "note" : "notes"}
+                      </span>
+                      <ChevronRight
+                        className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <ul className="space-y-2 border-t border-border/60 bg-muted/20 px-4 py-3 sm:px-5">
+                      {group.notes.map((note) => (
+                        <li key={note.slug}>
+                          <Link
+                            to="/courses/$slug/$section/$topic/"
+                            params={{
+                              slug: courseSlug,
+                              section: sectionSlug,
+                              topic: note.slug,
+                            }}
+                            reloadDocument={Boolean(initialManifest)}
+                            className="group/note flex items-start gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:border-primary/40 hover:bg-muted/40"
+                          >
+                            <span className="chip font-mono-num min-w-0 max-w-[38%] whitespace-normal break-words text-left text-[11px] leading-snug sm:max-w-[200px]">
+                              {note.specCode || "Note"}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block font-semibold leading-snug text-foreground group-hover/note:text-primary">
+                                {note.title}
+                              </span>
+                              {note.tier && (
+                                <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wide text-primary/80">
+                                  {note.tier}
+                                </span>
+                              )}
+                              {note.description && (
+                                <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">
+                                  {note.description}
+                                </span>
+                              )}
+                            </span>
+                            <ChevronRight
+                              className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover/note:translate-x-0.5 group-hover/note:text-primary"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <ol className="space-y-3">
+          {topics.map((topic, index) => (
+            <TopicRow
+              key={topic.slug}
+              courseSlug={courseSlug}
+              sectionSlug={sectionSlug}
+              topic={topic}
+              index={index}
+              reloadStatic={Boolean(initialManifest)}
+            />
+          ))}
+        </ol>
+      )}
       <p className="mt-5 text-xs text-muted-foreground">
-        Tap a topic to read the note. Notes are free to read and work on phones, tablets and
-        computers.
+        {chapters
+          ? "Open a topic to see its notes. Notes are free to read and work on phones, tablets and computers."
+          : "Tap a topic to read the note. Notes are free to read and work on phones, tablets and computers."}
       </p>
     </div>
   );

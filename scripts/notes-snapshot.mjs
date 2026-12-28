@@ -78,6 +78,10 @@ export function loadNoteCourses() {
         slug,
         description: typeof item.description === "string" ? item.description.trim() : "",
         tier: typeof item.tier === "string" ? item.tier.trim() : "",
+        chapterCode: typeof item.chapterCode === "string" ? item.chapterCode.trim() : "",
+        chapterTitle: typeof item.chapterTitle === "string" ? item.chapterTitle.trim() : "",
+        topicCode: typeof item.topicCode === "string" ? item.topicCode.trim() : "",
+        topicTitle: typeof item.topicTitle === "string" ? item.topicTitle.trim() : "",
         markdownPath,
       });
     }

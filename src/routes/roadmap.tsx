@@ -53,7 +53,7 @@ export const Route = createFileRoute("/roadmap")({
     pageHead({
       title: `Roadmap — every change to Grade Explorer | ${SITE_NAME}`,
       description:
-        "The public roadmap for Grade Explorer: a journey road of milestones with grouped GCSE notes stops for core, languages, humanities and extras, a planned A-level notes stop, and earlier releases from the first commit to now.",
+        "The public roadmap for Grade Explorer: a journey road of milestones with grouped GCSE and A-level notes stops, and earlier releases from the first commit to now.",
       path: "/roadmap",
     }),
   component: RoadmapPage,
@@ -312,10 +312,10 @@ function RoadmapPage() {
           <h1 className="mt-3">Roadmap</h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             Follow the road through every milestone in Grade Explorer, from the first build at the
-            top to the current point at the bottom. GCSE notes are grouped into stops: open a stop
-            to see its subjects, then open a subject to see its boards and notes. A-level notes are
-            the planned stop after them, not started yet. The site stays free, with no paywall and
-            no ads.
+            top to the current point at the bottom. GCSE and A-level notes are grouped into stops:
+            open a stop to see its subjects, then open a subject to see its boards and notes. A-level
+            notes add chapters and expandable topics. The site stays free, with no paywall and no
+            ads.
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
             {ROADMAP_RELEASES.length} stops · {TOTAL_PARTS} subjects and parts ·{" "}
@@ -416,8 +416,8 @@ function RoadmapPage() {
                 Showing all{" "}
                 <span className="font-semibold text-foreground">{ROADMAP_RELEASES.length}</span>{" "}
                 stops on the road, oldest first ({ROADMAP_RELEASES.length - PLANNED_STOP_COUNT}{" "}
-                shipped, {PLANNED_STOP_COUNT} planned). Open a GCSE notes stop to see its subjects,
-                then open a subject to see its boards and notes.
+                shipped{PLANNED_STOP_COUNT ? `, ${PLANNED_STOP_COUNT} planned` : ""}). Open a notes
+                stop to see its subjects, then open a subject to see its boards and notes.
               </>
             )}
           </p>
@@ -576,8 +576,8 @@ function RoadmapPage() {
                                 {release.title} are planned but not started yet.
                               </p>
                               <p className="mt-1">
-                                Subject sets, boards and notes will appear here when the first
-                                A-level notes are added.
+                                Subject sets, boards and notes will appear here when this stop
+                                starts.
                               </p>
                             </div>
                           ) : (

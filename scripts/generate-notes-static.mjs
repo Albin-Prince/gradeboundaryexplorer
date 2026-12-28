@@ -25,9 +25,8 @@ await build({
   outfile: LIB_FILE,
   logLevel: "error",
 });
-const { renderNoteMarkdown, extractNoteDescription, parseNotesManifest } = await import(
-  `${pathToFileURL(LIB_FILE).href}?t=${Date.now()}`
-);
+const { renderNoteMarkdown, extractNoteDescription, parseNotesManifest, groupNoteTopics } =
+  await import(`${pathToFileURL(LIB_FILE).href}?t=${Date.now()}`);
 
 function esc(value) {
   return String(value ?? "")
@@ -64,17 +63,51 @@ function buildListPage(course, manifest) {
   const count = course.topics.length;
   const title = `${label} revision notes${spec} | Grade Explorer`;
   const description = `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples. No paywall and no ads.`;
-  const items = course.topics
-    .map(
-      (topic) =>
-        `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}${topic.tier ? `<span class="static-note-tier">${esc(topic.tier)}</span>` : ""}</span></a></li>`,
-    )
-    .join("");
+  const noteLink = (topic) =>
+    `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}${topic.tier ? `<span class="static-note-tier">${esc(topic.tier)}</span>` : ""}</span></a></li>`;
+  const chapters = groupNoteTopics(course.topics);
+  let intro;
+  let list;
+  if (chapters) {
+    const topicCount = chapters.reduce((total, chapter) => total + chapter.topics.length, 0);
+    intro = `${count} free spec-point ${count === 1 ? "note" : "notes"} across ${chapters.length} ${chapters.length === 1 ? "chapter" : "chapters"} and ${topicCount} ${topicCount === 1 ? "topic" : "topics"} for ${esc(label)}${esc(spec)}. Open a topic to see its notes — they work on phones, tablets and computers.`;
+    list =
+      `<div class="static-note-chapters">` +
+      chapters
+        .map((chapter) => {
+          const topicWord = chapter.topics.length === 1 ? "topic" : "topics";
+          const noteWord = chapter.noteCount === 1 ? "note" : "notes";
+          const topics = chapter.topics
+            .map((group) => {
+              const groupWord = group.notes.length === 1 ? "note" : "notes";
+              return (
+                `<details class="static-note-topic"><summary>` +
+                `<span class="static-note-topic-code">${esc(group.code || "Topic")}</span>` +
+                `<span class="static-note-topic-title">${esc(group.title)}</span>` +
+                `<span class="static-note-topic-count">${group.notes.length} ${groupWord}</span>` +
+                `</summary><ul class="static-note-list static-note-sublist">${group.notes.map(noteLink).join("")}</ul></details>`
+              );
+            })
+            .join("");
+          return (
+            `<section class="static-note-chapter">` +
+            `<header class="static-note-chapter-head">` +
+            (chapter.code
+              ? `<span class="static-note-chapter-code">${esc(chapter.code)}</span>`
+              : "") +
+            `<div><h2>${esc(chapter.title)}</h2>` +
+            `<p class="static-note-chapter-count">${chapter.topics.length} ${topicWord} · ${chapter.noteCount} ${noteWord}</p></div>` +
+            `</header><div class="static-note-topics">${topics}</div></section>`
+          );
+        })
+        .join("") +
+      `</div>`;
+  } else {
+    intro = `${count} free revision ${count === 1 ? "topic" : "topics"} for ${esc(label)}${esc(spec)}. Choose a topic to open its notes — they work on phones, tablets and computers.`;
+    list = `<ol class="static-note-list">${course.topics.map(noteLink).join("")}</ol>`;
+  }
   const main =
-    `<div class="static-card">` +
-    `<p class="static-muted">${count} free revision ${count === 1 ? "topic" : "topics"} for ${esc(label)}${esc(spec)}. Choose a topic to open its notes — they work on phones, tablets and computers.</p>` +
-    `<ol class="static-note-list">${items}</ol>` +
-    `</div>`;
+    `<div class="static-card">` + `<p class="static-muted">${intro}</p>` + list + `</div>`;
   return {
     kind: "list",
     title,

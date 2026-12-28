@@ -92,13 +92,57 @@
     {
       "version": "0.15",
       "title": "A-level notes",
-      "summary": "Planned stop for A-level revision notes. Not started yet; subject sets will be added when A-level notes work begins.",
-      "date": "2026-12-27",
-      "status": "planned",
+      "summary": "AQA A-Level Mathematics, Biology, Chemistry and Physics notes, plus Edexcel A-Level Mathematics, organised into chapters and expandable topics.",
+      "date": "2026-12-28",
       "subjectGroups": true
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.15",
+      "subNumber": 1,
+      "partTitle": "AQA Mathematics",
+      "title": "A-level Mathematics notes: AQA (7357)",
+      "description": "Added 44 original AQA A-Level Mathematics 7357 notes: course overview and assessment plus 43 study notes across 21 chapters. Notes follow the AQA numbering: OT1–OT3 overarching themes; 3.2 A Proof; 3.3 B Algebra and functions; 3.4 C Coordinate geometry; 3.5 D Sequences and series; 3.6 E Trigonometry; 3.7 F Exponentials and logarithms; 3.8 G Differentiation; 3.9 H Integration; 3.10 I Numerical methods; 3.11 J Vectors; 3.12 K Statistical sampling; 3.13 L Data presentation and interpretation; 3.14 M Probability; 3.15 N Statistical distributions; 3.16 O Statistical hypothesis testing; 3.17 P Quantities and units in mechanics; 3.18 Q Kinematics; 3.19 R Forces and Newton's laws; 3.20 S Moments; and 3.21.1 Large data set. Verified against AQA 7357 Specification Version 1.3 (31 January 2018): three 2-hour, 100-mark papers (7357/1 Pure, 7357/2 Pure and Statistics, 7357/3 Pure and Mechanics; 33.3% each), AO1 48–52%, AO2 23–27%, AO3 23–27%; June 2027 papers on 26 May PM, 9 June PM and 16 June PM. Added the chapter/topic sub-notes layout and the AQA A-Level Mathematics course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.15",
+      "subNumber": 2,
+      "partTitle": "AQA Biology",
+      "title": "A-level Biology notes: AQA (7402)",
+      "description": "Added 40 original AQA A-Level Biology 7402 notes: course overview and assessment plus one leaf note for every numbered section 3.1.1–3.8.4 (39 study notes across 8 chapters). Covers Biological molecules, Cells, Organisms exchange substances with their environment, Genetic information, variation and relationships between organisms, Energy transfers in and between organisms, Organisms respond to changes in their environments, Genetics, populations, evolution and ecosystems, and The control of gene expression, including the required practicals. Verified against AQA 7402 Specification Version 1.6 (July 2026): Paper 1 and Paper 2 (2 hours, 91 marks, 35% each) and Paper 3 (2 hours, 78 marks, 30%; 25-mark essay), AO1 30–35%, AO2 40–45%, AO3 25–30%, separate Practical Endorsement 7402/C; June 2027 papers on 7 June PM, 14 June PM and 18 June AM. Added the AQA A-Level Biology course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.15",
+      "subNumber": 3,
+      "partTitle": "AQA Chemistry",
+      "title": "A-level Chemistry notes: AQA (7405)",
+      "description": "Added 72 original AQA A-Level Chemistry 7405 notes across 4 chapters: course overview and assessment, Physical chemistry (3.1), Inorganic chemistry (3.2) and Organic chemistry (3.3), covering every numbered section and sub-section, required practicals and A-level-only content. Verified against AQA 7405 Specification Version 1.2 (July 2026): Paper 1 Inorganic and Physical (2 hours, 105 marks, 35%), Paper 2 Organic and Physical (2 hours, 105 marks, 35%) and Paper 3 any content and practical skills (2 hours, 90 marks, 30%); AO1 30%, AO2 45%, AO3 25%; June 2027 papers on 28 May AM, 10 June AM and 17 June AM; separate Practical Endorsement 7405/C. Added the AQA A-Level Chemistry course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.15",
+      "subNumber": 4,
+      "partTitle": "AQA Physics",
+      "title": "A-level Physics notes: AQA (7408)",
+      "description": "Added 50 original AQA A-Level Physics 7408 notes: course overview plus 49 leaf notes covering all compulsory chapters 3.1–3.8 and all five optional units 3.9 Astrophysics, 3.10 Medical physics, 3.11 Engineering physics, 3.12 Turning points in physics and 3.13 Electronics, including the 12 required practicals. Verified against AQA 7408 Specification Version 1.4 (July 2026): Paper 1 and Paper 2 (2 hours, 85 marks, 34% each; 60 short/long marks plus 25 multiple choice) and Paper 3 (2 hours, 80 marks, 32%; 45-mark compulsory practical/data section plus 35-mark optional unit); AO1 33%, AO2 42%, AO3 25%; separate Practical Endorsement 7408/C; one optional unit entered. Added the AQA A-Level Physics course page and Study Notes section."
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "version": "0.15",
+      "subNumber": 5,
+      "partTitle": "Edexcel Mathematics",
+      "title": "A-level Mathematics notes: Edexcel (9MA0)",
+      "description": "Added 45 original Pearson Edexcel A-Level Mathematics 9MA0 notes: course overview and assessment plus Pure Mathematics topics 1–10, Statistics topics 1–5, Mechanics topics 6–9 and the large data set. Verified against Pearson Edexcel 9MA0 Specification Issue 4 (February 2020): three 2-hour, 100-mark papers (9MA0/01 and 9MA0/02 Pure Mathematics; 9MA0/03 Statistics and Mechanics, 50 marks each section; 33.33% each), AO1 48–52%, AO2 23–27%, AO3 23–27%; June 2027 papers on 26 May PM, 9 June PM and 16 June PM. Added the Edexcel A-Level Mathematics course page and Study Notes section."
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

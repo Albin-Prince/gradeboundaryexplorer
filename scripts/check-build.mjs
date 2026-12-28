@@ -358,6 +358,11 @@ for (const [course, sampleNeedle] of [
   ["edexcel-biblical-hebrew", "Naaman and Gehazi"],
   ["edexcel-english-language-2", "Spoken Language Endorsement"],
   ["ocr-b-physics", "Radiation and Waves"],
+  ["aqa-a-level-mathematics", "Overarching themes"],
+  ["aqa-a-level-biology", "Biological molecules"],
+  ["aqa-a-level-chemistry", "Inorganic chemistry"],
+  ["aqa-a-level-physics", "Particles and radiation"],
+  ["edexcel-a-level-mathematics", "Algebra and functions"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -369,6 +374,24 @@ for (const [course, sampleNeedle] of [
   if (!list.includes(`rel="canonical" href="${SITE_URL}/courses/${course}/study-notes/"`)) {
     failures.push(`${course} notes topic list has the wrong canonical URL`);
   }
+}
+
+const alevelNotesList = read("courses/aqa-a-level-mathematics/study-notes/index.html");
+for (const needle of [
+  "static-note-chapters",
+  "static-note-chapter-head",
+  "static-note-chapter-count",
+  "static-note-topic",
+  "<details class=\"static-note-topic\">",
+  "href=\"/courses/aqa-a-level-mathematics/study-notes/ot1-ot3-overarching-themes/\"",
+]) {
+  if (!alevelNotesList.includes(needle)) {
+    failures.push(`A-level notes list is missing ${needle}`);
+  }
+}
+const aqaMathsALevel = read("courses/a-level/aqa/mathematics/index.html");
+if (!aqaMathsALevel.includes("/courses/aqa-a-level-mathematics/study-notes/")) {
+  failures.push("AQA A-Level Mathematics subject page does not link to its study notes");
 }
 
 const roadmap = read("roadmap/index.html");
@@ -403,8 +426,11 @@ for (const group of [
 ]) {
   if (!roadmap.includes(group)) failures.push(`roadmap page is missing the ${group} stop`);
 }
-if (!roadmap.includes("Not started yet") || !roadmap.includes('data-roadmap-state="planned"')) {
-  failures.push("roadmap page is missing its planned A-level notes stop");
+if (
+  !roadmap.includes('data-roadmap-state="current"') ||
+  !roadmap.includes("A-level Mathematics notes: AQA (7357)")
+) {
+  failures.push("roadmap page is missing its shipped A-level notes stop");
 }
 if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
   failures.push("roadmap page is missing subject anchor links");
@@ -412,7 +438,7 @@ if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
 if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
-for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies", "Latin", "Economics", "Dance", "Engineering", "Ancient History", "Classical Civilisation", "Classical Greek", "Astronomy", "Biblical Hebrew", "English Language 2.0", "Physics B (Twenty First Century Science)"]) {
+for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies", "Latin", "Economics", "Dance", "Engineering", "Ancient History", "Classical Civilisation", "Classical Greek", "Astronomy", "Biblical Hebrew", "English Language 2.0", "Physics B (Twenty First Century Science)", "AQA Mathematics", "AQA Biology", "AQA Chemistry", "AQA Physics", "Edexcel Mathematics"]) {
   if (!roadmap.includes(`>${subject}<`)) {
     failures.push(`roadmap page is missing the ${subject} subject set`);
   }
@@ -476,10 +502,10 @@ if (
   staticCurrentStops !== 1 ||
   staticDoneStops !== shippedRoadReleases.length - 1 ||
   staticPlannedStops !== plannedRoadReleases.length ||
-  plannedRoadReleases.length !== 1
+  plannedRoadReleases.length !== 0
 ) {
   failures.push(
-    `roadmap page has ${staticCurrentStops} current, ${staticDoneStops} done and ${staticPlannedStops} planned stops; expected 1 current, ${shippedRoadReleases.length - 1} done and 1 planned`,
+    `roadmap page has ${staticCurrentStops} current, ${staticDoneStops} done and ${staticPlannedStops} planned stops; expected 1 current, ${shippedRoadReleases.length - 1} done and 0 planned`,
   );
 }
 if (staticRailSegments !== staticDoneStops) {
@@ -487,7 +513,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 197 || staticPartCount !== 71 || staticStopCount !== 15) {
+if (staticEntryCount !== 202 || staticPartCount !== 76 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );
@@ -599,6 +625,11 @@ for (const [course, topic] of [
   ["edexcel-biblical-hebrew", "1BH0-kings-6-7-siege-and-deliverance"],
   ["edexcel-english-language-2", "1EN2-spoken-language-endorsement"],
   ["ocr-b-physics", "p8-practical-skills"],
+  ["aqa-a-level-mathematics", "ot1-ot3-overarching-themes"],
+  ["aqa-a-level-biology", "3-1-1-monomers-and-polymers"],
+  ["aqa-a-level-chemistry", "3-1-1-atomic-structure"],
+  ["aqa-a-level-physics", "3-1-1-si-units-measurements-and-estimation"],
+  ["edexcel-a-level-mathematics", "pure-1-1-proof"],
 ]) {
   if (!sitemap.includes(`/courses/${course}/study-notes/`)) {
     failures.push(`sitemap is missing the ${course} notes topic list`);

@@ -8,6 +8,7 @@ import {
   fetchNoteBinary,
   fetchNoteText,
   findTopicBySlug,
+  groupNoteTopics,
   jsDelivrUrl,
   manifestRepoPath,
   normalizeNoteImagePath,
@@ -122,6 +123,55 @@ describe("manifest parsing", () => {
     expect(() => parseNotesManifest("not json")).toThrow();
     expect(() => parseNotesManifest("[]")).toThrow();
     expect(() => parseNotesManifest({ topics: "nope" })).toThrow();
+  });
+
+  it("keeps chapter and topic metadata and groups structured topics", () => {
+    const manifest = parseNotesManifest({
+      version: 2,
+      topics: [
+        {
+          specCode: "3.1.1",
+          title: "Monomers and polymers",
+          file: "a-level/aqa/biology/3-1-1-monomers-and-polymers.md",
+          chapterCode: "3.1",
+          chapterTitle: "Biological molecules",
+          topicCode: "3.1.1",
+          topicTitle: "Monomers and polymers",
+          tier: "A-Level",
+        },
+        {
+          specCode: "3.1.2",
+          title: "Carbohydrates",
+          file: "a-level/aqa/biology/3-1-2-carbohydrates.md",
+          chapterCode: "3.1",
+          chapterTitle: "Biological molecules",
+          topicCode: "3.1.2",
+          topicTitle: "Carbohydrates",
+          tier: "A-Level",
+        },
+        {
+          specCode: "3.2.1",
+          title: "Cell structure",
+          file: "a-level/aqa/biology/3-2-1-cell-structure.md",
+          chapterCode: "3.2",
+          chapterTitle: "Cells",
+          topicCode: "3.2.1",
+          topicTitle: "Cell structure",
+          tier: "A-Level",
+        },
+      ],
+    });
+    expect(manifest.topics[0]).toMatchObject({
+      chapterCode: "3.1",
+      chapterTitle: "Biological molecules",
+      topicCode: "3.1.1",
+      topicTitle: "Monomers and polymers",
+    });
+    const chapters = groupNoteTopics(manifest.topics);
+    expect(chapters?.map((chapter) => chapter.title)).toEqual(["Biological molecules", "Cells"]);
+    expect(chapters?.[0].topics).toHaveLength(2);
+    expect(chapters?.[0].noteCount).toBe(2);
+    expect(groupNoteTopics(parseNotesManifest(manifestJson).topics)).toBeNull();
   });
 });
 

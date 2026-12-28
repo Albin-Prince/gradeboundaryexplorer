@@ -140,6 +140,15 @@ const ALEVEL_SOURCES = {
   Edexcel: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
   OCR: "https://www.ocr.org.uk/qualifications/past-paper-finder/",
 };
+const ALEVEL_STUDY_NOTES = {
+  AQA: {
+    mathematics: "aqa-a-level-mathematics",
+    biology: "aqa-a-level-biology",
+    chemistry: "aqa-a-level-chemistry",
+    physics: "aqa-a-level-physics",
+  },
+  Edexcel: { mathematics: "edexcel-a-level-mathematics" },
+};
 const GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 
 function slugify(value) {
@@ -1584,6 +1593,20 @@ function aLevelSubjectPage(board, subject) {
         "Checked " + REVIEWED,
       ],
       main:
+        (() => {
+          const notesCourse = ALEVEL_STUDY_NOTES[board.name]?.[subject.slug];
+          return notesCourse
+            ? '<div class="static-card" style="margin-bottom:16px"><h2>Free study notes</h2><p class="static-muted">Revise ' +
+                esc(subject.name) +
+                ' with free ' +
+                esc(board.name) +
+                ' A-Level spec-point notes, organised by chapter and topic.</p><div class="static-actions"><a class="static-btn static-primary" href="/courses/' +
+                esc(notesCourse) +
+                '/study-notes/">Open ' +
+                esc(subject.name) +
+                ' study notes →</a></div></div>'
+            : '';
+        })() +
         '<div class="static-card">' +
         aLevelSeriesTable(data, board.name, subject.name) +
         '<p class="static-source">Source: <a href="' +
@@ -1827,7 +1850,7 @@ function roadmapPage() {
       const partsHtml = isPlanned
         ? '<div class="static-roadmap-planned"><strong>' +
           esc(release.title) +
-          " are planned but not started yet.</strong><p>Subject sets, boards and notes will appear here when the first A-level notes are added.</p></div>"
+          " are planned but not started yet.</strong><p>Subject sets, boards and notes will appear here when this stop starts.</p></div>"
         : release.parts
             .map((part) => {
               const entriesHtml = part.entries
@@ -1965,13 +1988,13 @@ function roadmapPage() {
     releases.length +
     "</strong> stops (<strong>" +
     shippedReleases.length +
-    "</strong> shipped, <strong>" +
-    plannedReleases.length +
-    "</strong> planned), <strong>" +
+    "</strong> shipped" +
+    (plannedReleases.length ? ", <strong>" + plannedReleases.length + "</strong> planned" : "") +
+    "), <strong>" +
     totalParts +
     "</strong> subjects and parts, and <strong>" +
     entries.length +
-    "</strong> updates on the road, oldest first. Open a GCSE notes stop to see its subjects, then open a subject to see its boards and notes.</p>" +
+    "</strong> updates on the road, oldest first. Open a notes stop to see its subjects, then open a subject to see its boards and notes.</p>" +
     '<div class="static-roadmap-road" data-roadmap-timeline data-roadmap-road' +
     (activeRelease ? ' data-road-active-stop="' + esc(activeRelease.id) + '"' : "") +
     '><div class="static-roadmap-rail" aria-hidden="true"></div>' +
@@ -1981,7 +2004,7 @@ function roadmapPage() {
   return {
     title: "Roadmap — every change to Grade Explorer | Grade Explorer",
     description:
-      "The public roadmap for Grade Explorer: milestones with grouped GCSE notes stops for core, languages, humanities and extras, a planned A-level notes stop, and earlier releases from the first commit to now.",
+      "The public roadmap for Grade Explorer: milestones with grouped GCSE and A-level notes stops, and earlier releases from the first commit to now.",
     canonical: pageUrl("/roadmap"),
     jsonLd: [
       {
@@ -2002,7 +2025,7 @@ function roadmapPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Roadmap" }],
       eyebrow: "Public roadmap",
       h1: "Roadmap",
-      lede: "Follow the road through every milestone in Grade Explorer, from the first build at the top to the current point at the bottom. GCSE notes are grouped into stops: open a stop to see its subjects, then open a subject to see its boards and notes. A-level notes are the planned stop after them, not started yet. The site stays free, with no paywall and no ads.",
+      lede: "Follow the road through every milestone in Grade Explorer, from the first build at the top to the current point at the bottom. GCSE and A-level notes are grouped into stops: open a stop to see its subjects, then open a subject to see its boards and notes. A-level notes add chapters and expandable topics. The site stays free, with no paywall and no ads.",
       main,
     }),
   };
@@ -2341,6 +2364,25 @@ export const STATIC_CSS = [
   ".static-note-toc a:hover{background:#f1f5f9;color:var(--ink)}",
   ".static-toc-l3{padding-left:12px}.static-toc-l4{padding-left:24px}",
   ".static-note-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}",
+  ".static-note-chapters{display:grid;gap:18px;margin-top:18px}",
+  ".static-note-chapter{border:1px solid var(--line);border-radius:10px;background:#f8fafc;overflow:hidden}",
+  ".static-note-chapter-head{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;background:#eff6ff;border-bottom:1px solid var(--line)}",
+  ".static-note-chapter-code{font:700 12px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e3a8a;background:#dbeafe;border:1px solid #bfdbfe;border-radius:5px;padding:5px 8px;white-space:nowrap;flex:0 0 auto}",
+  ".static-note-chapter-head h2{font-family:'Newsreader',Georgia,serif;font-size:19px;letter-spacing:-.02em;margin:0;color:var(--ink)}",
+  ".static-note-chapter-count{margin:3px 0 0;color:var(--muted);font-size:12.5px;font-weight:600}",
+  ".static-note-topics{padding:4px 12px 8px;background:#fff}",
+  ".static-note-topic{border-top:1px solid var(--line);padding:0}",
+  ".static-note-topic:first-child{border-top:0}",
+  ".static-note-topic summary{display:flex;align-items:center;gap:10px;padding:12px 6px;cursor:pointer;list-style:none;font-weight:600;font-size:14px;color:var(--ink)}",
+  ".static-note-topic summary::-webkit-details-marker{display:none}",
+  ".static-note-topic summary:hover{color:var(--blue)}",
+  ".static-note-topic summary::after{content:'+';margin-left:auto;color:var(--muted);font-size:18px;line-height:1;font-weight:600}",
+  ".static-note-topic[open] summary::after{content:'−'}",
+  ".static-note-topic-code{font:600 11.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:4px;padding:4px 7px;white-space:normal;overflow-wrap:anywhere;max-width:38%;flex:0 0 auto}",
+  ".static-note-topic-title{min-width:0;flex:1;overflow-wrap:anywhere}",
+  ".static-note-topic-count{color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;margin-left:auto}",
+  ".static-note-sublist{margin:0 0 12px;padding:0 0 0 6px;gap:8px}",
+  ".static-note-sublist a{padding:10px 12px;background:#f8fafc}",
   ".static-note-list a{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:8px;background:#fff;text-decoration:none;color:var(--ink);font-weight:600;min-width:0}",
   ".static-note-list a:hover{border-color:#94a3b8;background:#f8fafc}",
   ".static-note-title{min-width:0;flex:1;overflow-wrap:anywhere}",

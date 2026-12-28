@@ -58,9 +58,31 @@ for (const course of courses) {
     );
   }
   const rawItems = Array.isArray(course.manifest.topics) ? course.manifest.topics : [];
+  const hierarchyRequired =
+    Number(course.manifest.version) >= 2 ||
+    rawItems.some(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        ["chapterCode", "chapterTitle", "topicCode", "topicTitle"].some((key) => key in item),
+    );
+  const slugs = new Set();
   for (const [index, rawItem] of rawItems.entries()) {
     if (!rawItem || typeof rawItem !== "object") continue;
     const label = String(rawItem.file ?? rawItem.path ?? rawItem.title ?? "unnamed topic");
+    if (typeof rawItem.slug === "string" && rawItem.slug.trim()) {
+      if (slugs.has(rawItem.slug.trim())) {
+        failures.push(`duplicate manifest slug ${rawItem.slug.trim()}: ${label}`);
+      }
+      slugs.add(rawItem.slug.trim());
+    }
+    if (hierarchyRequired) {
+      for (const key of ["chapterCode", "chapterTitle", "topicCode", "topicTitle"]) {
+        if (typeof rawItem[key] !== "string" || !rawItem[key].trim()) {
+          failures.push(`manifest entry has no ${key}: ${label}`);
+        }
+      }
+    }
     if (typeof rawItem.slug !== "string" || !rawItem.slug.trim()) {
       failures.push(`manifest entry has no slug: ${label}`);
     }

@@ -34,6 +34,24 @@ export type NoteTopic = {
   description?: string;
   /** Optional tier label from the manifest, e.g. "Combined and Separate" or "Separate only". */
   tier?: string;
+  /** Optional chapter grouping fields used by A-level manifests (manifest v2). */
+  chapterCode?: string;
+  chapterTitle?: string;
+  topicCode?: string;
+  topicTitle?: string;
+};
+
+export type NoteTopicGroup = {
+  code: string;
+  title: string;
+  notes: NoteTopic[];
+};
+
+export type NoteChapter = {
+  code: string;
+  title: string;
+  topics: NoteTopicGroup[];
+  noteCount: number;
 };
 
 export type NotesManifest = {
@@ -215,6 +233,10 @@ export function parseNotesManifest(raw: unknown): NotesManifest {
     seen.add(unique);
     const description = typeof t.description === "string" ? t.description.trim() : undefined;
     const tier = typeof t.tier === "string" ? t.tier.trim() : undefined;
+    const chapterCode = typeof t.chapterCode === "string" ? t.chapterCode.trim() : undefined;
+    const chapterTitle = typeof t.chapterTitle === "string" ? t.chapterTitle.trim() : undefined;
+    const topicCode = typeof t.topicCode === "string" ? t.topicCode.trim() : undefined;
+    const topicTitle = typeof t.topicTitle === "string" ? t.topicTitle.trim() : undefined;
     topics.push({
       specCode,
       title,
@@ -222,6 +244,10 @@ export function parseNotesManifest(raw: unknown): NotesManifest {
       slug: unique,
       ...(description ? { description } : {}),
       ...(tier ? { tier } : {}),
+      ...(chapterCode ? { chapterCode } : {}),
+      ...(chapterTitle ? { chapterTitle } : {}),
+      ...(topicCode ? { topicCode } : {}),
+      ...(topicTitle ? { topicTitle } : {}),
     });
   }
   const str = (v: unknown) => (typeof v === "string" ? v : undefined);
@@ -234,6 +260,41 @@ export function parseNotesManifest(raw: unknown): NotesManifest {
     updated: str(obj.updated),
     topics,
   };
+}
+
+/**
+ * Groups chapter/topic manifests into chapters, each with expandable topic groups.
+ * Returns null when the manifest has no chapter/topic metadata so callers can
+ * keep the flat topic list used by GCSE notes.
+ */
+export function groupNoteTopics(topics: NoteTopic[]): NoteChapter[] | null {
+  if (!topics.some((topic) => topic.chapterTitle || topic.topicTitle)) return null;
+  const chapters: NoteChapter[] = [];
+  const chapterIndex = new Map<string, NoteChapter>();
+  const topicIndex = new Map<string, NoteTopicGroup>();
+  for (const topic of topics) {
+    const chapterCode = topic.chapterCode ?? "";
+    const chapterTitle = topic.chapterTitle ?? "Other topics";
+    const chapterKey = `${chapterCode}\u0000${chapterTitle}`;
+    let chapter = chapterIndex.get(chapterKey);
+    if (!chapter) {
+      chapter = { code: chapterCode, title: chapterTitle, topics: [], noteCount: 0 };
+      chapterIndex.set(chapterKey, chapter);
+      chapters.push(chapter);
+    }
+    const topicCode = topic.topicCode ?? topic.specCode;
+    const topicTitle = topic.topicTitle ?? topic.title;
+    const topicKey = `${chapterKey}\u0000${topicCode}\u0000${topicTitle}`;
+    let group = topicIndex.get(topicKey);
+    if (!group) {
+      group = { code: topicCode, title: topicTitle, notes: [] };
+      topicIndex.set(topicKey, group);
+      chapter.topics.push(group);
+    }
+    group.notes.push(topic);
+    chapter.noteCount += 1;
+  }
+  return chapters;
 }
 
 export function findTopicBySlug(

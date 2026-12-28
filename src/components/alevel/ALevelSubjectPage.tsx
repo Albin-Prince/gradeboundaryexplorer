@@ -9,6 +9,7 @@ import {
   ALEVEL_REPORT_EMAIL,
   aLevelBoundaryExplorerPath,
   aLevelBoundarySubjects,
+  aLevelStudyNotesCourse,
   aLevelSubjectPath,
   loadALevelSubject,
   type ALevelDocumentKind,
@@ -48,6 +49,7 @@ export function ALevelSubjectPage({
   const data = query.data;
   const theme = boardTheme(board);
   const boundarySubjects = aLevelBoundarySubjects(board, subject.slug);
+  const studyNotesCourse = aLevelStudyNotesCourse(board, subject.slug);
   const reportHref = `mailto:${ALEVEL_REPORT_EMAIL}?subject=${encodeURIComponent(
     `${board} A-Level ${subject.name} paper link correction`,
   )}`;
@@ -185,6 +187,23 @@ export function ALevelSubjectPage({
 
           {/* Main content column */}
           <div className="min-w-0 space-y-5">
+            {studyNotesCourse ? (
+              <div className="card-panel border-l-4 border-l-emerald-600 p-4 text-sm leading-6">
+                <p className="font-semibold text-foreground">Free study notes</p>
+                <p className="mt-1 text-muted-foreground">
+                  Revise {subject.name} with free {board} A-Level spec-point notes, organised by
+                  chapter and topic.
+                </p>
+                <Link
+                  to="/courses/$slug/$section/"
+                  params={{ slug: studyNotesCourse, section: "study-notes" }}
+                  className="btn btn-primary btn-sm mt-3"
+                >
+                  Open {subject.name} study notes →
+                </Link>
+              </div>
+            ) : null}
+
             {boundarySubjects.length > 0 ? (
               <div className="card-panel border-l-4 border-l-[#1e40af] p-4 text-sm leading-6">
                 <p className="font-semibold text-foreground">A-Level grade boundaries</p>

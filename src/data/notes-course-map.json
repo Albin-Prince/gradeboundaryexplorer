@@ -1,6 +1,34 @@
 {
   "courses": [
     {
+      "courseSlug": "aqa-a-level-biology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Biology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/biology"
+    },
+    {
+      "courseSlug": "aqa-a-level-chemistry",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Chemistry",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/chemistry"
+    },
+    {
+      "courseSlug": "aqa-a-level-mathematics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Mathematics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/mathematics"
+    },
+    {
+      "courseSlug": "aqa-a-level-physics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Physics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/physics"
+    },
+    {
       "courseSlug": "aqa-art-and-design",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Art and Design",
@@ -328,6 +356,13 @@
       "courseTitle": "AQA GCSE Chemistry",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/chemistry"
+    },
+    {
+      "courseSlug": "edexcel-a-level-mathematics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel A-Level Mathematics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/edexcel/mathematics"
     },
     {
       "courseSlug": "edexcel-arabic-foundation",

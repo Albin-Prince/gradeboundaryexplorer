@@ -7,9 +7,11 @@ This public repository stores the notes as plain Markdown so they can be edited 
 ## Repository layout
 
 ```
-gcse/<board>/<subject>/<speccode>-<slug>.md   one Markdown file per topic
-gcse/<board>/<subject>/manifest.json          ordered topic list for the subject
-images/<board>/<subject>/                     images used by those notes
+gcse/<board>/<subject>/<speccode>-<slug>.md      GCSE notes: one Markdown file per topic
+gcse/<board>/<subject>/manifest.json             GCSE ordered topic list for the subject
+a-level/<board>/<subject>/<speccode>-<slug>.md   A-level notes: one Markdown file per spec point
+a-level/<board>/<subject>/manifest.json          A-level manifest v2 with chapters and topics
+images/<board>/<subject>/                        images used by those notes
 ```
 
 - `<board>` is lowercase: `aqa`, `edexcel`, `ocr`, …
@@ -42,6 +44,8 @@ images/<board>/<subject>/                     images used by those notes
 
 Topic order in `manifest.json` is the order shown on the site. Each topic carries `order` (its 1-based position), `path` (the repo-root path to the Markdown file) and `file` (the same path, kept for compatibility with older code). Each topic also carries `slug` (the URL segment), `specCode`, `tier` (for example `Combined and Separate` or `Separate only`) and a short `description`.
 
+A-level manifests use `"version": 2` and add four grouping fields to every topic: `chapterCode`, `chapterTitle`, `topicCode` and `topicTitle`. The site shows a chapter header with topic and note counts, then expandable topic groups with the small spec-point notes inside. GCSE manifests stay on version 1 without chapter fields and keep their flat topic list.
+
 ## Writing notes
 
 - Use standard Markdown: `##`/`###` headings become the table of contents, tables and lists are supported.
@@ -50,6 +54,8 @@ Topic order in `manifest.json` is the order shown on the site. Each topic carrie
 - Raw HTML is escaped by the site, so Markdown is all you need.
 
 ## What is here today
+
+A-level notes are live for five subjects: AQA A-Level Mathematics 7357 (44 notes, 22 chapters including Course overview), AQA A-Level Biology 7402 (40 notes, 9 chapters, one leaf note per numbered section 3.1.1–3.8.4), AQA A-Level Chemistry 7405 (72 notes, 4 chapters, covering Physical, Inorganic and Organic chemistry in specification order), AQA A-Level Physics 7408 (50 notes, 14 chapters, covering compulsory chapters 3.1–3.8 and all five optional units 3.9–3.13) and Edexcel A-Level Mathematics 9MA0 (45 notes, 21 chapters, covering Pure Mathematics, Statistics, Mechanics and the large data set). All A-level notes use manifest v2 with chapters and expandable topics. They are student revision aids checked against the current specifications for 2027; always check the official specification for your exams.
 
 GCSE notes cover Physics, Chemistry, Biology, Mathematics, English Language, English Literature, History, Geography, Computer Science, Business, Religious Studies, Sociology, Media Studies, Psychology, Citizenship Studies, Economics, Engineering, Latin, Dance, Ancient History, Classical Civilisation, Classical Greek, Astronomy, Biblical Hebrew, Edexcel English Language 2.0, OCR B Physics and Languages (French, Spanish, German and other modern and community languages). Physics, Chemistry and Biology cover AQA, Edexcel, OCR Gateway A and OCR Twenty First Century B, for both Combined Science and Separate (Triple) qualifications. Notes shared by both qualifications are marked `Combined and Separate`; topics or sections that are Separate only are marked in the note and in the manifest. Mathematics covers AQA 8300, Edexcel 1MA1 and OCR J560 at both Foundation and Higher tier. English covers AQA, Edexcel and OCR for both English Language and English Literature. History covers AQA 8145, Edexcel 1HI0, OCR B J411 and OCR A J410. Geography covers AQA 8035, Edexcel A 1GA0, Edexcel B 1GB0, OCR B J384 and OCR A J383. Computer Science covers AQA 8525, Edexcel 1CP2 and OCR J277. Business covers AQA 8132, Edexcel 1BS0 and OCR J204. Religious Studies covers AQA A 8062, AQA B 8063, Edexcel A 1RA0, Edexcel B 1RB0, OCR J625 (full course) and OCR J125 (Short Course). Languages cover AQA and Edexcel French, Spanish and German at Foundation and Higher: AQA 8652F/H, 8692F/H, 8662F/H and Edexcel 1FR1F/H, 1SP1F/H, 1GN1F/H. AQA other modern and community languages are live at Foundation and Higher: Bengali 8638F/H, Chinese (Mandarin) 8673F/H, Italian 8633F/H, Modern Hebrew 8678F/H, Panjabi 8683F/H, Polish 8688F/H and Urdu 8648F/H. Edexcel GCSE other modern and community languages are live at Foundation and Higher for all 11 languages: Arabic 1AA0, Chinese 1CN0, Greek 1GK0, Gujarati 1GU0, Italian 1IN0, Japanese 1JA0, Persian 1PN0, Portuguese 1PG0, Russian 1RU0, Turkish 1TU0 and Urdu 1UR0 (22 courses, 11 notes each, 242 notes). CCEA, Eduqas, WJEC and OCR do not offer a GCSE in this group; OCR also does not offer GCSE French, Spanish or German, so there are no OCR GCSE language notes for these courses. Legacy language codes (AQA 8658/8698/8668 and Edexcel 1FR0/1SP0/1GN0) are legacy specs and are not covered. Art and Design covers AQA 8201–8206, Edexcel 1AD0, 1FA0, 1GC0, 1TE0, 1TD0, 1PY0 and OCR J170–J176, with all endorsement titles listed in each course. Physical Education covers AQA 8582, Edexcel 1PE0, Edexcel Short Course 3PE0 and OCR J587. Design and Technology covers AQA 8552, Edexcel 1DT0 and OCR J310. Food Preparation and Nutrition covers AQA 8585 and OCR J309. Drama covers AQA 8261, Edexcel 1DR0 and OCR J316. Music covers AQA 8271, Edexcel 1MU0 and OCR J536. Sociology covers AQA 8192. Edexcel does not currently offer GCSE Sociology (1SC0 is GCSE Combined Science) and OCR has withdrawn GCSE Sociology (J696, final assessment summer 2018; J695 is not a current OCR GCSE Sociology code), so there are no Edexcel or OCR GCSE Sociology notes. Media Studies covers AQA 8572, OCR J200, Eduqas C680 and WJEC 3680QS (Wales only, final cohort); Edexcel and CCEA do not offer GCSE Media Studies, so there are no notes for them. Statistics covers AQA 8382, Edexcel 1ST0 and CCEA 2260; OCR, WJEC and Eduqas do not currently offer GCSE Statistics, so there are no notes for them. Psychology covers AQA 8182, Edexcel 1PS0 and OCR J203 (three courses, 29 notes). Citizenship Studies covers AQA 8100, Edexcel 1CS0 and OCR J270 (three courses, 19 notes). Latin covers OCR J282 (one course, 10 notes).
 

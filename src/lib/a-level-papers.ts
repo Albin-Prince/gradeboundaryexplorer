@@ -185,6 +185,26 @@ export function aLevelSubjectPath(board: string, subject: string): string {
   return `/courses/a-level/${board.toLowerCase()}/${subject}/`;
 }
 
+const ALEVEL_STUDY_NOTES_COURSES: Record<string, Record<string, string>> = {
+  AQA: {
+    mathematics: "aqa-a-level-mathematics",
+    biology: "aqa-a-level-biology",
+    chemistry: "aqa-a-level-chemistry",
+    physics: "aqa-a-level-physics",
+  },
+  Edexcel: { mathematics: "edexcel-a-level-mathematics" },
+};
+
+/** Course slug for a published A-level study-notes set, when one exists. */
+export function aLevelStudyNotesCourse(
+  boardName: string,
+  subjectSlug: string,
+): string | undefined {
+  const board = aLevelBoard(boardName);
+  if (!board) return undefined;
+  return ALEVEL_STUDY_NOTES_COURSES[board.name]?.[subjectSlug];
+}
+
 export async function loadALevelSubject(
   board: string,
   subject: string,
