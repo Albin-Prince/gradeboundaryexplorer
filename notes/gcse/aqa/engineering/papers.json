@@ -1,0 +1,115 @@
+{
+  "board": "AQA",
+  "subject": "Engineering",
+  "page": "https://www.aqa.org.uk/subjects/engineering/gcse/engineering-8852/assessment-resources",
+  "specs": [
+    {
+      "code": "8852",
+      "label": "Specification 8852"
+    }
+  ],
+  "series": [
+    {
+      "id": "2019-june",
+      "label": "June 2019",
+      "year": 2019,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2019.june.AQA-8852W-QP-JUN19_PDF/58a3e0e652f3905149c60a2dfd63340b9e7d8acd.pdf",
+          "ms": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2019.june.AQA-8852W-MS-JUN19_PDF/0f6fe02846c166c0af28d271a967d6daf6dcf6fd.pdf",
+          "er": null,
+          "topic": "Written paper"
+        }
+      ]
+    },
+    {
+      "id": "2022-june",
+      "label": "June 2022",
+      "year": 2022,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8852W-QP-JUN22_PDF/39c5051b7b13ed955fd6e4472e9614eca6fc0ec9.pdf",
+          "ms": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8852W-MS-JUN22_PDF/bcf4d8661230090490f291c616eb94d5e1d99256.pdf",
+          "er": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2022.june.AQA-8852W-ER-JUN22_PDF/801cb247659a042f2988b5e226a70781dcf7e3bb.pdf",
+          "topic": "Written paper"
+        }
+      ]
+    },
+    {
+      "id": "2023-june",
+      "label": "June 2023",
+      "year": 2023,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8852W-QP-JUN23_PDF/2e07463b9ae306d638eefe38cbc27ec696c6f120.pdf",
+          "ms": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8852W-MS-JUN23_PDF/c05efdba638d6cee9d6910fcee1dd2f1ed21b3d3.pdf",
+          "er": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2023.june.AQA-8852W-ER-JUN23_PDF/52b83b57cb63e879e9fd448232b9b790e46b88af.pdf",
+          "topic": "Written paper"
+        }
+      ]
+    },
+    {
+      "id": "2024-june",
+      "label": "June 2024",
+      "year": 2024,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8852W-QP-JUN24_PDF/9df2efba694b09c977811de0824460301eba7d9a.pdf",
+          "ms": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8852W-MS-JUN24_PDF/ade5b43f2aa5dd82b7d005f9ce230b0ddb5cd7c8.pdf",
+          "er": "https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-8852W-ER-JUN24_PDF/3c2ff9c688e9a887bf5ae40932c285499e05e6e0.pdf",
+          "topic": "Written paper"
+        }
+      ]
+    },
+    {
+      "id": "2025-june",
+      "label": "June 2025",
+      "year": 2025,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": "https://www.aqa.org.uk/files/fHDU1dLPgDwvQhfFoLI2hU/0bf5d86746f44ba8fb0001cb3d760052cdf8428e.pdf",
+          "ms": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JXXd5/138fdc66f9949ae0f24b27988a32c6da5bf8495e.pdf",
+          "er": "https://www.aqa.org.uk/files/2vT3LmcUzNO62qpl9JXUbX/6e46df27988e4a9260e88d8a5c96377241bf65bb.pdf",
+          "topic": "Written paper"
+        }
+      ]
+    },
+    {
+      "id": "2026-june",
+      "label": "June 2026",
+      "year": 2026,
+      "month": "June",
+      "papers": [
+        {
+          "code": "W",
+          "label": "Paper 1: Written paper (8852/W)",
+          "spec": "8852",
+          "qp": null,
+          "ms": null,
+          "er": null,
+          "topic": "Written paper"
+        }
+      ]
+    }
+  ]
+}
