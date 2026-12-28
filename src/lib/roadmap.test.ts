@@ -568,26 +568,6 @@ describe("GCSE notes grouping", () => {
       "GCSE Economics notes: AQA (8136)",
       "GCSE Economics notes: OCR (J205)",
     ]);
-    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
-      "GCSE Economics notes: AQA (8136)",
-      "GCSE Economics notes: OCR (J205)",
-    ]);
-    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
-      "GCSE Economics notes: AQA (8136)",
-      "GCSE Economics notes: OCR (J205)",
-    ]);
-    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
-      "GCSE Economics notes: AQA (8136)",
-      "GCSE Economics notes: OCR (J205)",
-    ]);
-    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
-      "GCSE Economics notes: AQA (8136)",
-      "GCSE Economics notes: OCR (J205)",
-    ]);
-    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
-      "GCSE Economics notes: AQA (8136)",
-      "GCSE Economics notes: OCR (J205)",
-    ]);
     expect(extras?.parts[11].entries.map((entry) => entry.title)).toEqual([
       "GCSE Dance notes: AQA (8236)",
       "GCSE Dance notes: WJEC (3910QS; first assessment 2028)",

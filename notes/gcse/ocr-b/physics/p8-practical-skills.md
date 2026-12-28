@@ -64,9 +64,9 @@ Read scales at eye level to avoid parallax error. For a liquid meniscus, read at
 | PAG 5 Energy | Measure energy changes and transfers such as work done, temperature changes | Determine the specific heat capacity of a metal | P6.1 |
 | PAG 6 Circuit components | Measure current, potential difference and resistance; explore I–V characteristics of circuit elements | Investigate the I–V characteristics of a lamp, diode, LDR and thermistor | P3.2 |
 | PAG 7 Series and parallel circuits | Use circuit diagrams to construct and check series and parallel circuits | Investigate brightness of bulbs in series and parallel; resistance of a wire | P3.3 |
-| PAG 8 Interactions of waves | Observe interactions of waves with matter; measure reflection and refraction | Investigate reflection off a plane mirror and refraction through a prism | P1.4 (Separate only) |
+| PAG 8 Interactions of waves | Observe interactions of waves with matter; measure reflection and refraction | Investigate reflection off a plane mirror and refraction through a prism | P1 note (PAG P4 in J260; P1.4 Separate only) |
 
-For **J260 Combined Science**, the physics PAGs are mapped as PAG P1–PAG P6: P1 density, P2 springs, P3 motion, P4 waves (including wave interactions), P5 energy, P6 circuits (both component characteristics and series/parallel). P1.4 and the separate-only PAG 8 content are not required in Combined Science.
+For **J260 Combined Science**, the physics PAGs are mapped as PAG P1–PAG P6: P1 density, P2 springs, P3 motion, P4 waves (including reflection off a plane mirror and refraction through prisms), P5 energy, P6 circuits (both component characteristics and series/parallel). The P1.4 theory content on lenses, ultrasound and seismic techniques is Separate Physics only and is not required in Combined Science; the wave interaction practicals are still required as part of PAG P4.
 
 ## 4. Practical detail and reliability
 
@@ -82,7 +82,7 @@ For **J260 Combined Science**, the physics PAGs are mapped as PAG P1–PAG P6: P
 
 **Circuits (PAG 6 and PAG 7):** connect ammeters in series and voltmeters in parallel; check polarity; start with the variable resistor at maximum resistance. For I–V characteristics, record both positive and negative values by reversing connections. Use a protective resistor with a diode or LED. For resistance of a wire, keep current low so the wire does not heat up; measure length with a metre rule. For bulbs in series and parallel, use identical bulbs and compare brightness and meter readings.
 
-**Wave interactions (PAG 8, Separate Physics):** draw a line for the normal on paper, place the mirror or prism on it, and trace incident and reflected/refracted rays using two pins lined up. Measure angles with a protractor from the normal. Keep the ray narrow and avoid grazing angles where the ray is hard to see.
+**Wave interactions (PAG 8 in Separate Physics; PAG P4 in Combined Science):** draw a line for the normal on paper, place the mirror or prism on it, and trace incident and reflected/refracted rays using two pins lined up. Measure angles with a protractor from the normal. Keep the ray narrow and avoid grazing angles where the ray is hard to see.
 
 ## Exam tips
 
@@ -107,7 +107,7 @@ For **J260 Combined Science**, the physics PAGs are mapped as PAG P1–PAG P6: P
 
 ## Tier and specification notes
 
-- **J259 Separate Physics:** PAG 1–PAG 8; at least eight practical activities covering all apparatus and techniques; PAG 8 interaction of waves (reflection and refraction of light) is separate only.
-- **J260 Combined Science:** PAG P1–PAG P6; at least sixteen practical activities across the three sciences; P1.4 and the separate-only wave interactions are not required.
+- **J259 Separate Physics:** PAG 1–PAG 8; at least eight practical activities covering all apparatus and techniques; PAG 8 interactions of waves (reflection and refraction of light) is separate only in J259 numbering.
+- **J260 Combined Science:** PAG P1–PAG P6; at least sixteen practical activities across the three sciences; PAG P4 includes the wave interaction practicals (reflection off a plane mirror and refraction through prisms), while the P1.4 theory content is not required.
 - **Foundation and Higher:** both tiers are assessed on practical skills in the written papers; Higher tier questions may ask for evaluation of methods and quantitative uncertainty.
 - **Ideas about Science:** P7 and P8 are assessed together in questions about experimental design, data quality and conclusions.

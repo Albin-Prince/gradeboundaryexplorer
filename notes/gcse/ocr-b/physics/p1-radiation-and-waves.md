@@ -115,11 +115,11 @@ Sound and ultrasound are used where light cannot go. In **ultrasound imaging** p
 | Diffraction | Spreading of waves as they pass a gap or obstacle |
 | Ultrasound | Sound with frequency above 20 kHz, used in imaging and detection |
 
-## Required practical: waves (PAG 4) and wave interactions (PAG 8)
+## Required practical: waves (PAG 4) and wave interactions (PAG 8; PAG P4 in J260)
 
 **PAG 4 – Waves:** use a ripple tank (or a vibrating string or sound generator) to measure speed, frequency and wavelength. Measure the wavelength from a photograph or scale, measure the frequency from the number of waves passing a point in a set time, then calculate $v = f\lambda$. Keep the depth and temperature of water constant for a fair comparison. Light a stroboscope at the same frequency to "freeze" the wave crests.
 
-**PAG 8 – Interactions of waves (Separate Physics):** investigate the reflection of light off a plane mirror by measuring angles of incidence and reflection, and the refraction of light through a prism by tracing incident and emergent rays on paper. Place pins so they line up along the rays and join them to trace the path. Draw the normal at each boundary and measure angles with a protractor. For reflection, keep the mirror vertical and the ray narrow; for refraction, keep the prism fixed and avoid large angles where the emergent ray becomes weak.
+**PAG 8 – Interactions of waves (Separate Physics):** investigate the reflection of light off a plane mirror by measuring angles of incidence and reflection, and the refraction of light through a prism by tracing incident and emergent rays on paper. Place pins so they line up along the rays and join them to trace the path. Draw the normal at each boundary and measure angles with a protractor. For reflection, keep the mirror vertical and the ray narrow; for refraction, keep the prism fixed and avoid large angles where the emergent ray becomes weak. In **J260 Combined Science**, these reflection and refraction practicals are required as part of **PAG P4**; only the P1.4 theory on lenses, ultrasound and seismic techniques is separate-only.
 
 ## Exam tips
 
@@ -142,6 +142,6 @@ Sound and ultrasound are used where light cannot go. In **ultrasound imaging** p
 ## Tier and specification notes
 
 - **J259 Separate Physics:** P1.1, P1.2, P1.3 and P1.4. P1.4 light and sound meeting materials (lenses, prisms, ultrasound and seismic techniques) is separate only.
-- **J260 Combined Science:** P1.1–P1.3 only. P1.4 is not required.
+- **J260 Combined Science:** P1.1–P1.3 only. P1.4 is not required, but the reflection and refraction practical is still assessed as part of PAG P4.
 - **Foundation and Higher:** higher-tier statements in the specification are printed in bold; be ready for multi-step calculations on wave speed and energy transfer in Higher papers.
 - **Ideas about Science:** this chapter is a common context for evaluating risks, correlation and cause, and computer models (see P7).

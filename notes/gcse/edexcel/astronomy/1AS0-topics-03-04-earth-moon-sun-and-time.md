@@ -23,7 +23,7 @@ The Earth–Moon–Sun system spans a huge range of scales. Useful figures from 
 | Mean Earth–Moon distance | 380 000 km |
 | One astronomical unit (mean Earth–Sun distance) | 1.5 × 10⁸ km |
 
-Ratios make these numbers manageable. The Sun's diameter is 1.4 × 10⁶ ÷ 13 000 ≈ 108 times the Earth's diameter (about 109). The Earth–Sun distance is 1.5 × 10⁸ ÷ 380 000 ≈ 395 times the Earth–Moon distance. The Moon's diameter is about 0.27 times the Earth's diameter. A useful scale model: if the Earth were a 13 cm ball, the Moon would be a 3.5 cm ball about 3.8 m away, and the Sun would be a ball 1.4 km across about 15 km away.
+Ratios make these numbers manageable. The Sun's diameter is 1.4 × 10⁶ ÷ 13 000 ≈ 108 times the Earth's diameter (about 109). The Earth–Sun distance is 1.5 × 10⁸ ÷ 380 000 ≈ 395 times the Earth–Moon distance. The Moon's diameter is about 0.27 times the Earth's diameter. A useful scale model: if the Earth were a 13 cm ball, the Moon would be a 3.5 cm ball about 3.8 m away, and the Sun would be a ball about 14 m across about 1.5 km away.
 
 Although the Sun is about 400 times wider than the Moon, it is also about 400 times farther away. That is why the Sun and Moon appear almost exactly the same angular size (about 0.5°) in our sky — a coincidence that makes total solar eclipses possible.
 

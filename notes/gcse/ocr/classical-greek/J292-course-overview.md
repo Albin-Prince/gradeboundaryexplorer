@@ -52,7 +52,7 @@ Each optional paper is worth AO2 12.5% and AO3 12.5% of the whole GCSE. Every op
 
 ### Entry options
 
-OCR lists eleven entry options. Each combines Component 01 with two optional components:
+OCR lists ten entry options. Each combines Component 01 with two optional components:
 
 | Entry code | Components |
 | --- | --- |
