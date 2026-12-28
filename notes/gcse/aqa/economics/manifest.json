@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Economics",
+  "spec": "8136",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "8136",
+      "title": "3.1.1 Economic Foundations and Economic Choices",
+      "slug": "8136-1.1-economic-foundations-and-choice",
+      "order": 1,
+      "file": "gcse/aqa/economics/8136-1.1-economic-foundations-and-choice.md",
+      "path": "gcse/aqa/economics/8136-1.1-economic-foundations-and-choice.md",
+      "tier": "GCSE",
+      "description": "Economic activity, needs and wants, scarcity, opportunity cost, factors of production (land, labour, capital, enterprise) and the basic economic problem."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.1.2 Resource Allocation, Sectors and Specialisation",
+      "slug": "8136-1.2-resource-allocation-and-sectors",
+      "order": 2,
+      "file": "gcse/aqa/economics/8136-1.2-resource-allocation-and-sectors.md",
+      "path": "gcse/aqa/economics/8136-1.2-resource-allocation-and-sectors.md",
+      "tier": "GCSE",
+      "description": "How markets allocate resources, primary, secondary and tertiary sectors, specialisation, division of labour and exchange."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.1.3 How Prices Are Determined: Demand, Supply and Equilibrium",
+      "slug": "8136-1.3-prices-demand-supply-equilibrium",
+      "order": 3,
+      "file": "gcse/aqa/economics/8136-1.3-prices-demand-supply-equilibrium.md",
+      "path": "gcse/aqa/economics/8136-1.3-prices-demand-supply-equilibrium.md",
+      "tier": "GCSE",
+      "description": "Demand and supply curves, shifts and movements, equilibrium price, intermarket relationships and elasticity of demand and supply."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.1.4 Production, Costs, Revenue and Profit",
+      "slug": "8136-1.4-production-costs-revenue-profit",
+      "order": 4,
+      "file": "gcse/aqa/economics/8136-1.4-production-costs-revenue-profit.md",
+      "path": "gcse/aqa/economics/8136-1.4-production-costs-revenue-profit.md",
+      "tier": "GCSE",
+      "description": "Fixed and variable costs, total and average cost, revenue, profit, productivity and economies of scale."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.1.5 Competitive and Concentrated Markets",
+      "slug": "8136-1.5-competitive-and-concentrated-markets",
+      "order": 5,
+      "file": "gcse/aqa/economics/8136-1.5-competitive-and-concentrated-markets.md",
+      "path": "gcse/aqa/economics/8136-1.5-competitive-and-concentrated-markets.md",
+      "tier": "GCSE",
+      "description": "Market structures, competition and monopoly power, the labour market and how competition affects producers and consumers."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.1.6 Market Failure and Externalities",
+      "slug": "8136-1.6-market-failure-and-externalities",
+      "order": 6,
+      "file": "gcse/aqa/economics/8136-1.6-market-failure-and-externalities.md",
+      "path": "gcse/aqa/economics/8136-1.6-market-failure-and-externalities.md",
+      "tier": "GCSE",
+      "description": "Misallocation of resources, positive and negative externalities, merit and demerit goods and government responses."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.2.1 Introduction to the National Economy",
+      "slug": "8136-2.1-national-economy-interest-rates-and-government-finances",
+      "order": 7,
+      "file": "gcse/aqa/economics/8136-2.1-national-economy-interest-rates-and-government-finances.md",
+      "path": "gcse/aqa/economics/8136-2.1-national-economy-interest-rates-and-government-finances.md",
+      "tier": "GCSE",
+      "description": "Circular flow, interest rates and saving, borrowing, spending and investment, government income and expenditure."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.2.2 Government Economic Objectives",
+      "slug": "8136-2.2-government-objectives",
+      "order": 8,
+      "file": "gcse/aqa/economics/8136-2.2-government-objectives.md",
+      "path": "gcse/aqa/economics/8136-2.2-government-objectives.md",
+      "tier": "GCSE",
+      "description": "Economic growth, employment and unemployment, inflation, balance of payments and distribution of income, with trade-offs."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.2.3 How the Government Manages the Economy",
+      "slug": "8136-2.3-managing-the-economy-policy",
+      "order": 9,
+      "file": "gcse/aqa/economics/8136-2.3-managing-the-economy-policy.md",
+      "path": "gcse/aqa/economics/8136-2.3-managing-the-economy-policy.md",
+      "tier": "GCSE",
+      "description": "Fiscal, monetary and supply-side policy, and policies to correct externalities, with strengths, weaknesses and exam evaluation."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.2.4 International Trade and the Global Economy",
+      "slug": "8136-2.4-international-trade-globalisation-and-exchange-rates",
+      "order": 10,
+      "file": "gcse/aqa/economics/8136-2.4-international-trade-globalisation-and-exchange-rates.md",
+      "path": "gcse/aqa/economics/8136-2.4-international-trade-globalisation-and-exchange-rates.md",
+      "tier": "GCSE",
+      "description": "Why countries trade, exchange rates, free-trade agreements and the European Union, globalisation benefits and drawbacks."
+    },
+    {
+      "specCode": "8136",
+      "title": "3.2.5 The Role of Money and Financial Markets",
+      "slug": "8136-2.5-money-and-financial-markets",
+      "order": 11,
+      "file": "gcse/aqa/economics/8136-2.5-money-and-financial-markets.md",
+      "path": "gcse/aqa/economics/8136-2.5-money-and-financial-markets.md",
+      "tier": "GCSE",
+      "description": "Functions of money, banks, building societies and insurance, the financial sector's importance and regulation."
+    },
+    {
+      "specCode": "8136",
+      "title": "Exam Skills: MCQs, Calculations, Data Response and Extended Answers",
+      "slug": "8136-exam-skills",
+      "order": 12,
+      "file": "gcse/aqa/economics/8136-exam-skills.md",
+      "path": "gcse/aqa/economics/8136-exam-skills.md",
+      "tier": "GCSE",
+      "description": "How 8136/1 and 8136/2 are structured, command words, calculations, drawing diagrams, the 6-, 9- and 15-mark answers and grade boundaries."
+    }
+  ]
+}

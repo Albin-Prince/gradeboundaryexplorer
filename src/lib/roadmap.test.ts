@@ -124,7 +124,7 @@ describe("roadmap grouping", () => {
   });
 
   it("keeps all 182 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(182);
+    expect(rawEntries).toHaveLength(184);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(182);
-    expect(ROADMAP_ENTRIES).toHaveLength(182);
+    expect(grouped).toHaveLength(184);
+    expect(ROADMAP_ENTRIES).toHaveLength(184);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -185,8 +185,8 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(61);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(61);
+    expect(totalParts).toBe(62);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(62);
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -213,7 +213,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(182);
+    expect(counts.all).toBe(184);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -292,7 +292,7 @@ describe("roadmap numbering helpers", () => {
     expect(nextSubNumber("0.11")).toBe(8);
     expect(nextSubNumber("0.12")).toBe(5);
     expect(nextSubNumber("0.13")).toBe(7);
-    expect(nextSubNumber("0.14")).toBe(11);
+    expect(nextSubNumber("0.14")).toBe(12);
     expect(nextSubNumber("0.15")).toBe(1);
     expect(nextSubNumber("0.1")).toBe(3);
     expect(nextSubNumber("0.99")).toBe(1);
@@ -518,7 +518,7 @@ describe("GCSE notes grouping", () => {
     ]);
   });
 
-  it("groups GCSE Extras notes into Art, D&T, Food, Drama, Music, PE, Computer Science, Psychology, Citizenship Studies and Latin", () => {
+  it("groups GCSE Extras notes into Art, D&T, Food, Drama, Music, PE, Computer Science, Psychology, Citizenship Studies, Latin and Economics", () => {
     const extras = stop("0.14");
     expect(extras).toMatchObject({ title: "GCSE Extras notes", subjectGroups: true });
     expect(extras?.parts.map((part) => part.title)).toEqual([
@@ -532,8 +532,9 @@ describe("GCSE notes grouping", () => {
       "Psychology",
       "Citizenship Studies",
       "Latin",
+      "Economics",
     ]);
-    expect(extras?.parts.map((part) => part.entries.length)).toEqual([3, 3, 2, 3, 3, 4, 3, 3, 3, 1]);
+    expect(extras?.parts.map((part) => part.entries.length)).toEqual([3, 3, 2, 3, 3, 4, 3, 3, 3, 1, 2]);
     expect(extras?.parts[6].entries.map((entry) => entry.title)).toEqual([
       "GCSE Computer Science notes: AQA (8525)",
       "GCSE Computer Science notes: Edexcel (1CP2)",
@@ -551,6 +552,30 @@ describe("GCSE notes grouping", () => {
     ]);
     expect(extras?.parts[9].entries.map((entry) => entry.title)).toEqual([
       "GCSE Latin notes: OCR (J282)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
+    ]);
+    expect(extras?.parts[10].entries.map((entry) => entry.title)).toEqual([
+      "GCSE Economics notes: AQA (8136)",
+      "GCSE Economics notes: OCR (J205)",
     ]);
   });
 

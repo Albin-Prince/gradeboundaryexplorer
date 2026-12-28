@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "OCR",
+  "subject": "Economics",
+  "spec": "J205",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "J205",
+      "title": "1. Introduction to Economics",
+      "slug": "J205-1-introduction-to-economics",
+      "order": 1,
+      "file": "gcse/ocr/economics/J205-1-introduction-to-economics.md",
+      "path": "gcse/ocr/economics/J205-1-introduction-to-economics.md",
+      "tier": "GCSE",
+      "description": "Main economic groups, factors of production, the basic economic problem, opportunity cost and economic choices."
+    },
+    {
+      "specCode": "J205",
+      "title": "2. The Role of Markets and Money",
+      "slug": "J205-2-role-of-markets-and-money",
+      "order": 2,
+      "file": "gcse/ocr/economics/J205-2-role-of-markets-and-money.md",
+      "path": "gcse/ocr/economics/J205-2-role-of-markets-and-money.md",
+      "tier": "GCSE",
+      "description": "Markets, demand, supply, equilibrium price, elasticity, competition, production costs, the labour market and money."
+    },
+    {
+      "specCode": "J205",
+      "title": "3. Economic Objectives and the Role of Government",
+      "slug": "J205-3-economic-objectives-and-government",
+      "order": 3,
+      "file": "gcse/ocr/economics/J205-3-economic-objectives-and-government.md",
+      "path": "gcse/ocr/economics/J205-3-economic-objectives-and-government.md",
+      "tier": "GCSE",
+      "description": "Growth, unemployment, income distribution, price stability, fiscal, monetary and supply-side policy and market failure."
+    },
+    {
+      "specCode": "J205",
+      "title": "4. International Trade and the Global Economy",
+      "slug": "J205-4-international-trade-and-global-economy",
+      "order": 4,
+      "file": "gcse/ocr/economics/J205-4-international-trade-and-global-economy.md",
+      "path": "gcse/ocr/economics/J205-4-international-trade-and-global-economy.md",
+      "tier": "GCSE",
+      "description": "Importance of trade, balance of payments, exchange rates, globalisation and economic development."
+    },
+    {
+      "specCode": "J205",
+      "title": "Exam Skills: Multiple Choice, Case Studies, Calculations and Evaluation",
+      "slug": "J205-exam-skills",
+      "order": 5,
+      "file": "gcse/ocr/economics/J205-exam-skills.md",
+      "path": "gcse/ocr/economics/J205-exam-skills.md",
+      "tier": "GCSE",
+      "description": "How J205/01 and J205/02 are structured, Section A multiple choice, the 20-mark case-study questions, 6-mark analyse and evaluate answers and grade boundaries."
+    }
+  ]
+}

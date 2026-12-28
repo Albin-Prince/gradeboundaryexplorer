@@ -35,7 +35,7 @@ mapping remain a documented separate gap in `notes/README.md`.
 | 11 | Psychology | 19,119 | AQA 8182; Edexcel 1PS0; OCR J203 | Live: AQA (9 notes), Edexcel (12 notes) and OCR (8 notes) |
 | 12 | Citizenship Studies | 16,819 | AQA 8100; Edexcel 1CS0; OCR J270 | Live: AQA (6 notes), Edexcel (7 notes) and OCR (6 notes) |
 | 13 | Latin | 7,268 | OCR J282 | Live: OCR (10 notes) |
-| 14 | Economics | 7,100 | AQA 8136; OCR J205 | Queued |
+| 14 | Economics | 7,100 | AQA 8136; OCR J205 | Live: AQA (12 notes) and OCR (5 notes). Edexcel, WJEC and Eduqas do not offer a current UK GCSE Economics. CCEA 4410 is being withdrawn (final cohort September 2028, final award 2030) and is not covered. |
 | 15 | Performing / Expressive Arts (Dance) | 6,855 | AQA 8236 (Dance) | Queued |
 | 16 | Classical Civilisation | 4,371 | OCR J199 | Queued |
 | 17 | Engineering | 2,039 | AQA 8852 | Queued |

@@ -71,6 +71,13 @@
       "repoPath": "gcse/aqa/drama"
     },
     {
+      "courseSlug": "aqa-economics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Economics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/economics"
+    },
+    {
       "courseSlug": "aqa-english-language",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE English Language",
@@ -741,6 +748,13 @@
       "courseTitle": "OCR GCSE Drama",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/drama"
+    },
+    {
+      "courseSlug": "ocr-economics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Economics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/economics"
     },
     {
       "courseSlug": "ocr-english-language",
