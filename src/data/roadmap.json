@@ -85,7 +85,7 @@
     {
       "version": "0.14",
       "title": "GCSE Extras notes",
-      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education and Computer Science notes for all boards.",
+      "summary": "Art and Design, Design and Technology, Food Preparation and Nutrition, Drama, Music, Physical Education, Computer Science and Psychology notes for all boards.",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,33 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Psychology notes: OCR (J203)",
+      "description": "Added 8 original OCR GCSE Psychology J203 notes in specification order: course overview and assessment plus all seven compulsory topics (Criminal Psychology; Development; Psychological Problems; Social Influence; Memory; Sleep and Dreaming; Research Methods). Notes include key terms, mark scheme in plain words, worked examples, exam tips, common mistakes and named studies with aims, procedures, findings and evaluation, with two original diagrams (paper and topic map, research methods enquiry flow). Added the OCR Psychology course page and Study Notes section. Official check: OCR J203 is current in specification version 2.0 (July 2026; first assessment 2019, QAN 603/1109/5); it is not withdrawn. Each component is 1 hour 30 minutes (90 marks, 50%), with three 24-mark topics and an 18-mark Research Methods section (Component 01: design an investigation; Component 02: novel source) plus a 13-mark synoptic essay in Section C.",
+      "version": "0.14",
+      "subNumber": 8,
+      "partTitle": "Psychology"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Psychology notes: Edexcel (1PS0)",
+      "description": "Added 12 original Edexcel GCSE Psychology 1PS0 notes in specification order: course overview and assessment, all five compulsory Paper 1 topics (Development; Memory; Psychological Problems; Brain and Neuropsychology; Social Influence), all five optional Paper 2 topics (Criminal Psychology; The Self; Perception; Sleep and Dreaming; Language, Thought and Communication) and Research Methods (Topic 11). Covering all five options supports every school choice. Notes include key terms, mark scheme in plain words, worked examples, exam tips, common mistakes and named studies with aims, procedures, findings and evaluation, with two original diagrams (paper and topic map, research methods enquiry flow). Added the Edexcel Psychology course page and Study Notes section. Official check: Edexcel 1PS0 is current for June 2027 in the Pearson GCSE information manual 2026/2027 (first teaching September 2017, first certification June 2019, QN 603/0890/4); it is not withdrawn. Paper 1 is 1 hour 45 minutes (98 marks, 55%); Paper 2 is 1 hour 20 minutes (79 marks, 45%) and answers compulsory Research Methods plus two of the five optional topics.",
+      "version": "0.14",
+      "subNumber": 8,
+      "partTitle": "Psychology"
+    },
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE Psychology notes: AQA (8182)",
+      "description": "Added 9 original AQA GCSE Psychology 8182 notes in specification order: course overview and assessment plus all eight compulsory topics (Memory; Perception; Development; Research Methods; Social Influence; Language, Thought and Communication; Brain and Neuropsychology; Psychological Problems). Notes include key terms, mark scheme in plain words, worked examples, exam tips, common mistakes and named studies with aims, procedures, findings and evaluation, with two original diagrams (paper and topic map, research methods enquiry flow). Added the AQA Psychology course page and Study Notes section. Official check: AQA 8182 is current for 2026/2027 and is listed in the AQA entry codes booklet 2026/27 (first teaching September 2017, first exams June 2019, QAN 603/0932/5, specification version 1.1 October 2021); it is not withdrawn. AQA has two 1-hour-45-minute papers (100 marks, 50% each) with four 25-mark sections each and no optional topics.",
+      "version": "0.14",
+      "subNumber": 8,
+      "partTitle": "Psychology"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

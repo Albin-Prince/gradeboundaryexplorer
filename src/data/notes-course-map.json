@@ -218,6 +218,13 @@
       "repoPath": "gcse/aqa/polish-higher"
     },
     {
+      "courseSlug": "aqa-psychology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA GCSE Psychology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/aqa/psychology"
+    },
+    {
       "courseSlug": "aqa-religious-studies-a",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA GCSE Religious Studies A",
@@ -561,6 +568,13 @@
       "repoPath": "gcse/edexcel/portuguese-higher"
     },
     {
+      "courseSlug": "edexcel-psychology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Psychology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/psychology"
+    },
+    {
       "courseSlug": "edexcel-religious-studies-a",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Religious Studies A",
@@ -797,6 +811,13 @@
       "courseTitle": "OCR GCSE Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/ocr/physics"
+    },
+    {
+      "courseSlug": "ocr-psychology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR GCSE Psychology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/ocr/psychology"
     },
     {
       "courseSlug": "ocr-religious-studies",
