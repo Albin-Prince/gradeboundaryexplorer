@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "qualification": "GCSE",
+  "board": "AQA",
+  "subject": "Engineering",
+  "spec": "8852",
+  "updated": "2026-12-28",
+  "topics": [
+    {
+      "specCode": "8852",
+      "title": "Course Overview",
+      "slug": "8852-course-overview",
+      "order": 1,
+      "file": "gcse/aqa/engineering/8852-course-overview.md",
+      "path": "gcse/aqa/engineering/8852-course-overview.md",
+      "tier": "GCSE",
+      "description": "What AQA GCSE Engineering 8852 is, how it is assessed (written paper 8852/W and NEA 8852/C), the six subject-content sections, and a typical revision plan."
+    },
+    {
+      "specCode": "8852",
+      "title": "Assessment and Mark Scheme",
+      "slug": "8852-assessment-and-mark-scheme",
+      "order": 2,
+      "file": "gcse/aqa/engineering/8852-assessment-and-mark-scheme.md",
+      "path": "gcse/aqa/engineering/8852-assessment-and-mark-scheme.md",
+      "tier": "GCSE",
+      "description": "How the written paper and NEA are marked, the assessment objectives and weightings, and the six NEA assessment criteria with their mark bands."
+    },
+    {
+      "specCode": "3.1",
+      "title": "Engineering Materials and Their Properties",
+      "slug": "8852-materials-and-their-properties",
+      "order": 3,
+      "file": "gcse/aqa/engineering/8852-materials-and-their-properties.md",
+      "path": "gcse/aqa/engineering/8852-materials-and-their-properties.md",
+      "tier": "GCSE",
+      "description": "Materials and their properties, metals and alloys, polymers, composites, other materials, material costs and supply, and the factors that influence design."
+    },
+    {
+      "specCode": "3.2",
+      "title": "Manufacturing Processes",
+      "slug": "8852-manufacturing-processes",
+      "order": 4,
+      "file": "gcse/aqa/engineering/8852-manufacturing-processes.md",
+      "path": "gcse/aqa/engineering/8852-manufacturing-processes.md",
+      "tier": "GCSE",
+      "description": "Additive manufacturing, material removal, shaping, casting and moulding, joining and assembly, heat and chemical treatment, and surface finishing."
+    },
+    {
+      "specCode": "3.3",
+      "title": "Systems",
+      "slug": "8852-systems",
+      "order": 5,
+      "file": "gcse/aqa/engineering/8852-systems.md",
+      "path": "gcse/aqa/engineering/8852-systems.md",
+      "tier": "GCSE",
+      "description": "Mechanical, electrical, electronic, structural and pneumatic systems, with block diagrams, gear ratios and factor of safety."
+    },
+    {
+      "specCode": "3.4",
+      "title": "Testing, Investigation and Calculations",
+      "slug": "8852-testing-and-investigation",
+      "order": 6,
+      "file": "gcse/aqa/engineering/8852-testing-and-investigation.md",
+      "path": "gcse/aqa/engineering/8852-testing-and-investigation.md",
+      "tier": "GCSE",
+      "description": "Modelling and calculating, testing materials and structures, aerodynamics, and how to design a test."
+    },
+    {
+      "specCode": "3.6",
+      "title": "Drawing, CAD and Practical Engineering Skills",
+      "slug": "8852-drawing-cad-and-practical-skills",
+      "order": 7,
+      "file": "gcse/aqa/engineering/8852-drawing-cad-and-practical-skills.md",
+      "path": "gcse/aqa/engineering/8852-drawing-cad-and-practical-skills.md",
+      "tier": "GCSE",
+      "description": "Engineering drawings and conventions, CAD and CNC/CAM, problem solving, selecting and using tools and materials, testing, and production planning."
+    },
+    {
+      "specCode": "8852/C",
+      "title": "NEA Engineering Design Task",
+      "slug": "8852-nea-design-task",
+      "order": 8,
+      "file": "gcse/aqa/engineering/8852-nea-design-task.md",
+      "path": "gcse/aqa/engineering/8852-nea-design-task.md",
+      "tier": "GCSE",
+      "description": "The AQA-set NEA brief, what students produce, the evidence, the six assessment criteria, feedback and rules, and how to get marks."
+    }
+  ]
+}

@@ -352,6 +352,7 @@ for (const [course, sampleNeedle] of [
   ["aqa-statistics", "Planning and the Statistical Enquiry Cycle"],
   ["edexcel-statistics", "Statistical Enquiry Cycle and Planning"],
   ["ccea-statistics", "Statistical Enquiry Cycle, Planning and Data Collection"],
+  ["aqa-engineering", "Engineering Materials and Their Properties"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -580,6 +581,12 @@ if (
 }
 if (!sitemap.includes("/courses/ocr-b-chemistry/study-notes/c8-practical-skills/")) {
   failures.push("sitemap is missing an OCR B Chemistry note page");
+}
+if (!sitemap.includes("/courses/aqa-engineering/study-notes/")) {
+  failures.push("sitemap is missing the AQA Engineering notes topic list");
+}
+if (!sitemap.includes("/courses/aqa-engineering/study-notes/8852-course-overview/")) {
+  failures.push("sitemap is missing an AQA Engineering note page");
 }
 
 if (failures.length > 0) {
