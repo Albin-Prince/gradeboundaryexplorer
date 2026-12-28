@@ -71,7 +71,7 @@
     {
       "version": "0.12",
       "title": "GCSE Languages notes",
-      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier, plus AQA notes for 7 other modern and community languages and Edexcel notes for 6 other modern and community languages (Arabic, Chinese, Greek, Gujarati, Italian and Japanese).",
+      "summary": "French, Spanish and German notes for AQA and Edexcel at Foundation and Higher tier, plus AQA notes for 7 other modern and community languages and Edexcel notes for all 11 other modern and community languages (Arabic, Chinese, Greek, Gujarati, Italian, Japanese, Persian, Portuguese, Russian, Turkish and Urdu).",
       "date": "2026-12-27",
       "subjectGroups": true
     },
@@ -99,6 +99,15 @@
     }
   ],
   "entries": [
+    {
+      "date": "2026-12-28",
+      "tag": "notes",
+      "title": "GCSE other modern and community languages notes: Edexcel final 5 languages, Foundation and Higher (10 courses) - group complete",
+      "description": "Added 110 original Edexcel GCSE notes for the final 5 modern and community languages at Foundation and Higher tier: Persian 1PN0F/H, Portuguese 1PG0F/H, Russian 1RU0F/H, Turkish 1TU0F/H and Urdu 1UR0F/H. Each course has 11 notes (the five compulsory Edexcel themes plus an overview, four paper notes and a grammar and vocabulary guide): course overview, the five Edexcel themes (Identity and culture; Local area, holiday and travel; School; Future aspirations, study and work; International and global dimension) with listening, speaking, reading and writing practice, vocabulary and grammar, one exam-technique note per paper (Listening, Speaking, Reading, Writing), and a grammar and vocabulary guide. Notes include key terms, mark scheme in plain words, exam tips, common mistakes, worked examples and model answers, with two original diagrams per course (paper map and four-skills grid). Added the 10 Edexcel course pages and Study Notes sections. Official check: all five languages are current Edexcel GCSE offers and none is withdrawn (Edexcel 2026/2027 GCSE information manual, 2026 MFL admin support guide and 2027 speaking windows). Persian, Portuguese and Turkish were first taught in September 2018 with first certification in June 2020; Russian and Urdu were first taught in September 2017 with first certification in June 2019. Portuguese Paper 3 is 45 minutes Foundation / 1 hour Higher and Paper 4 is 1 hour 15 minutes Foundation / 1 hour 20 minutes Higher. With these 10 courses, the Edexcel modern and community languages group is complete: 11 languages, 22 courses and 242 notes.",
+      "version": "0.12",
+      "subNumber": 4,
+      "partTitle": "Other modern and community languages"
+    },
     {
       "date": "2026-12-28",
       "tag": "notes",

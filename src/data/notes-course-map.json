@@ -512,6 +512,20 @@
       "repoPath": "gcse/edexcel/music"
     },
     {
+      "courseSlug": "edexcel-persian-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Persian (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/persian-foundation"
+    },
+    {
+      "courseSlug": "edexcel-persian-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Persian (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/persian-higher"
+    },
+    {
       "courseSlug": "edexcel-physical-education",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Physical Education",
@@ -533,6 +547,20 @@
       "repoPath": "gcse/edexcel/physics"
     },
     {
+      "courseSlug": "edexcel-portuguese-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Portuguese (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/portuguese-foundation"
+    },
+    {
+      "courseSlug": "edexcel-portuguese-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Portuguese (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/portuguese-higher"
+    },
+    {
       "courseSlug": "edexcel-religious-studies-a",
       "sectionSlug": "study-notes",
       "courseTitle": "Edexcel GCSE Religious Studies A",
@@ -545,6 +573,20 @@
       "courseTitle": "Edexcel GCSE Religious Studies B",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/religious-studies-b"
+    },
+    {
+      "courseSlug": "edexcel-russian-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Russian (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/russian-foundation"
+    },
+    {
+      "courseSlug": "edexcel-russian-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Russian (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/russian-higher"
     },
     {
       "courseSlug": "edexcel-spanish-foundation",
@@ -566,6 +608,34 @@
       "courseTitle": "Edexcel GCSE Statistics",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/edexcel/statistics"
+    },
+    {
+      "courseSlug": "edexcel-turkish-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Turkish (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/turkish-foundation"
+    },
+    {
+      "courseSlug": "edexcel-turkish-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Turkish (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/turkish-higher"
+    },
+    {
+      "courseSlug": "edexcel-urdu-foundation",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Urdu (Foundation)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/urdu-foundation"
+    },
+    {
+      "courseSlug": "edexcel-urdu-higher",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel GCSE Urdu (Higher)",
+      "sectionTitle": "Study Notes",
+      "repoPath": "gcse/edexcel/urdu-higher"
     },
     {
       "courseSlug": "eduqas-media-studies",

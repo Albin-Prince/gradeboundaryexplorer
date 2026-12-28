@@ -123,8 +123,8 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 174 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(174);
+  it("keeps all 175 tracker entries exactly once with their original data", () => {
+    expect(rawEntries).toHaveLength(175);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(174);
-    expect(ROADMAP_ENTRIES).toHaveLength(174);
+    expect(grouped).toHaveLength(175);
+    expect(ROADMAP_ENTRIES).toHaveLength(175);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -213,7 +213,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(174);
+    expect(counts.all).toBe(175);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -458,7 +458,7 @@ describe("GCSE notes grouping", () => {
       "German",
       "Other modern and community languages",
     ]);
-    expect(languages?.parts.map((part) => part.entries.length)).toEqual([4, 4, 4, 2]);
+    expect(languages?.parts.map((part) => part.entries.length)).toEqual([4, 4, 4, 3]);
     for (const part of languages?.parts.slice(0, 3) ?? []) {
       expect(part.entries.some((entry) => entry.title.includes("AQA"))).toBe(true);
       expect(part.entries.some((entry) => entry.title.includes("Edexcel"))).toBe(true);
@@ -466,12 +466,23 @@ describe("GCSE notes grouping", () => {
       expect(part.entries.some((entry) => entry.title.includes("Higher"))).toBe(true);
     }
     const community = languages?.parts[3];
-    expect(community?.entries).toHaveLength(2);
-    const edexcelCommunity = community?.entries.find((entry) => entry.title.includes("Edexcel"));
+    expect(community?.entries).toHaveLength(3);
+    const edexcelCommunity = community?.entries.filter((entry) =>
+      entry.title.includes("Edexcel"),
+    );
+    expect(edexcelCommunity).toHaveLength(2);
+    const edexcelFirstSix = edexcelCommunity?.find((entry) => entry.description.includes("132"));
+    const edexcelFinalFive = edexcelCommunity?.find((entry) => entry.description.includes("110"));
     const aqaCommunity = community?.entries.find((entry) => entry.title.includes("AQA"));
-    expect(edexcelCommunity?.title).toContain("Foundation and Higher");
-    expect(edexcelCommunity?.description).toContain("132");
-    expect(edexcelCommunity?.description).toContain("Persian");
+    expect(edexcelFirstSix?.title).toContain("Foundation and Higher");
+    expect(edexcelFirstSix?.description).toContain("Persian");
+    expect(edexcelFinalFive?.title).toContain("Foundation and Higher");
+    expect(edexcelFinalFive?.title).toContain("group complete");
+    expect(edexcelFinalFive?.description).toContain("Persian");
+    expect(edexcelFinalFive?.description).toContain("Portuguese");
+    expect(edexcelFinalFive?.description).toContain("Turkish");
+    expect(edexcelFinalFive?.description).toContain("Urdu");
+    expect(edexcelFinalFive?.description).toContain("242");
     expect(aqaCommunity?.title).toContain("Foundation and Higher");
     expect(aqaCommunity?.description).toContain("Edexcel");
   });
@@ -606,7 +617,7 @@ describe("roadmap filtering and search inside sub-items", () => {
     const languages = filterRoadmapReleases(ROADMAP_RELEASES, "all", "French, Spanish and German notes");
     expect(languages.map((release) => release.id)).toEqual(["v0.12"]);
     expect(languages[0].parts).toHaveLength(4);
-    expect(languages[0].entryCount).toBe(14);
+    expect(languages[0].entryCount).toBe(15);
   });
 
   it("opens only the matching subject and entries for a subject search", () => {
