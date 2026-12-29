@@ -51,13 +51,7 @@ function isNavActive(id: string, path: string): boolean {
   if (id === "a-level") return path === "/courses/a-level" || path.startsWith("/courses/a-level/");
   if (id === "grade-calculator") return path === "/predictor" || path.endsWith("/calculator");
   if (id === "study-notes") return path === "/study-notes" || path.includes("/study-notes");
-  if (id === "study-tools")
-    return (
-      path === "/study-tools" ||
-      path.startsWith("/study-tools/") ||
-      path === "/planner" ||
-      path === "/mocks"
-    );
+  if (id === "study-tools") return path === "/study-tools" || path.startsWith("/study-tools/");
   return false;
 }
 

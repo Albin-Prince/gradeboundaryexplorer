@@ -1296,9 +1296,10 @@ details[open] .series-chevron {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  /* Show only the note: hide the header, footer, breadcrumbs, table of
-     contents, pager and tool buttons with a visibility mask. */
-  body * {
+  /* Show only the note on note pages: hide the header, footer, breadcrumbs,
+     table of contents, pager and tool buttons with a visibility mask. Other
+     pages (such as the revision planner) print their own content instead. */
+  :where(body:has(.note-article)) * {
     visibility: hidden !important;
   }
   .note-article,

@@ -83,8 +83,6 @@ export default defineConfig(() => {
     { path: pagePath("/explorer") },
     { path: pagePath("/predictor") },
     { path: pagePath("/courses") },
-    { path: pagePath("/mocks") },
-    { path: pagePath("/planner") },
     { path: pagePath("/roadmap") },
     { path: pagePath("/study-notes") },
     { path: pagePath("/study-tools") },

@@ -62,15 +62,15 @@ const SECONDARY = [
     icon: Calculator,
   },
   {
-    title: "Progress Ledger",
-    desc: "Record mocks, individual papers, and class tests by subject",
-    to: "/mocks/",
+    title: "Mock Tracker",
+    desc: "Record mocks, see your trend, estimated grade and weak topics",
+    to: "/study-tools/mock-tracker/",
     icon: LineChart,
   },
   {
     title: "Study Planner",
     desc: "Exam countdown and a week-by-week plan from your weak topics",
-    to: "/planner/",
+    to: "/study-tools/revision-planner/",
     icon: CalendarDays,
   },
 ] as const;
@@ -147,6 +147,64 @@ function HomePage() {
             <h1 className="mt-4 text-[2.2rem] font-semibold leading-[1.1] tracking-[-0.025em] text-[#0f172a] sm:text-5xl">
               Verified grade boundaries, past papers &amp; mark analysis.
             </h1>
+
+            <div className="mt-4 rounded-xl border border-[#bfdbfe] bg-white/95 p-3 shadow-sm sm:mt-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1e40af]">
+                  Start here · 6 weeks to go?
+                </p>
+                <p className="text-xs font-semibold text-[#0f172a]">
+                  Your next step: pick your board and subject
+                </p>
+              </div>
+              <ol className="mt-2.5 grid grid-cols-2 gap-2">
+                <li>
+                  <Link
+                    to="/explorer/"
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-[#1e40af] bg-[#1e40af] px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1e3a8a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e40af] focus-visible:ring-offset-2"
+                  >
+                    <span className="font-mono-num grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white/20 text-[11px] font-bold">
+                      1
+                    </span>
+                    <span className="min-w-0">Pick board &amp; subject</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/study-tools/boundary-lookup/"
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-2 text-xs font-semibold text-[#0f172a] transition-colors hover:border-[#1e40af] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e40af] focus-visible:ring-offset-2"
+                  >
+                    <span className="font-mono-num grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#dbeafe] text-[11px] font-bold text-[#1e40af]">
+                      2
+                    </span>
+                    <span className="min-w-0">Check boundaries</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/courses/"
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-2 text-xs font-semibold text-[#0f172a] transition-colors hover:border-[#1e40af] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e40af] focus-visible:ring-offset-2"
+                  >
+                    <span className="font-mono-num grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#dbeafe] text-[11px] font-bold text-[#1e40af]">
+                      3
+                    </span>
+                    <span className="min-w-0">Open past papers</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/study-notes/"
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-2 text-xs font-semibold text-[#0f172a] transition-colors hover:border-[#1e40af] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1e40af] focus-visible:ring-offset-2"
+                  >
+                    <span className="font-mono-num grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#dbeafe] text-[11px] font-bold text-[#1e40af]">
+                      4
+                    </span>
+                    <span className="min-w-0">Revise with notes</span>
+                  </Link>
+                </li>
+              </ol>
+            </div>
+
             <p className="mt-4 max-w-xl text-[15.5px] leading-7 text-[#475569]">
               Structured academic reference compiled directly from AQA, Pearson Edexcel, and OCR
               boundary releases. Look up historical thresholds, convert mock marks, and open
@@ -328,8 +386,11 @@ function HomePage() {
                   Your Pinned Subjects
                 </h2>
               </div>
-              <Link to="/mocks/" className="text-xs font-semibold text-[#1e40af] hover:underline">
-                Open progress ledger →
+              <Link
+                to="/study-tools/mock-tracker/"
+                className="text-xs font-semibold text-[#1e40af] hover:underline"
+              >
+                Open mock tracker →
               </Link>
             </div>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -518,10 +579,10 @@ function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                to="/mocks/"
+                to="/study-tools/mock-tracker/"
                 className="pressable inline-flex items-center justify-center rounded-md border border-slate-600 bg-slate-800/60 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-slate-400 hover:bg-slate-800"
               >
-                Progress ledger
+                Mock tracker
               </Link>
             </div>
           </div>

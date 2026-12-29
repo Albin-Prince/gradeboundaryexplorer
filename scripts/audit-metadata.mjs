@@ -259,7 +259,8 @@ if (process.argv.includes("--json")) {
     "/roadmap/",
     "/courses/a-level/aqa/biology/",
     "/predictor/",
-    "/mocks/",
+    "/study-tools/mock-tracker/",
+    "/study-tools/revision-planner/",
   ];
   for (const rel of samples) {
     const key = rel === "/" ? "/" : rel.replace(/\/$/, "");

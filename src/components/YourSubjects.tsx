@@ -53,7 +53,7 @@ export function YourSubjects({
             Edit subjects
           </button>
           <a
-            href="/mocks/"
+            href="/study-tools/mock-tracker/"
             className="inline-flex min-h-11 items-center text-xs font-semibold text-[#1e40af] hover:underline sm:min-h-0"
           >
             Track mock results →

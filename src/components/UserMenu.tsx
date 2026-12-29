@@ -244,13 +244,13 @@ export function UserMenu() {
               My profile
             </Link>
             <Link
-              to="/mocks/"
+              to="/study-tools/mock-tracker/"
               role="menuitem"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               <BarChart3 className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-              My progress
+              Mock tracker
             </Link>
           </div>
           <div className="border-t border-border p-1.5">

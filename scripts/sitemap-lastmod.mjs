@@ -179,19 +179,18 @@ export function createSitemapLastmodMap() {
     latestMtime(
       "src/routes/study-tools.mock-tracker.tsx",
       "src/components/mocks/MockTrackerPage.tsx",
+      "src/components/mocks/tracker.tsx",
     ),
   );
   add(
     map,
     "/study-tools/revision-planner",
-    latestMtime("src/routes/study-tools.revision-planner.tsx", "src/routes/planner.tsx"),
+    latestMtime(
+      "src/routes/study-tools.revision-planner.tsx",
+      "src/components/planner/PlannerScreen.tsx",
+      "src/lib/planner.ts",
+    ),
   );
-  add(
-    map,
-    "/mocks",
-    latestMtime("src/routes/mocks.tsx", "src/components/mocks/MockTrackerPage.tsx"),
-  );
-  add(map, "/planner", latestMtime("src/routes/planner.tsx", "src/lib/planner.ts"));
 
   for (const board of ["AQA", "Edexcel", "OCR"]) {
     const boardSlug = slug(board);

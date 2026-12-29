@@ -31,7 +31,7 @@ const NAV_PRIMARY: NavItem[] = [
   { label: "Grade boundaries", to: "/gcse/", icon: BarChart3 },
   { label: "Grade calculator", to: "/predictor/", icon: Sparkles },
   { label: "Past papers", to: "/courses/", icon: BookOpen },
-  { label: "My progress", to: "/mocks/", icon: LineChart, authOnly: true },
+  { label: "Mock tracker", to: "/study-tools/mock-tracker/", icon: LineChart, authOnly: true },
 ];
 
 type SidebarPage = {

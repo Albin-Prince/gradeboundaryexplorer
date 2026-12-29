@@ -967,6 +967,61 @@ export function buildStudyPlan(
 }
 
 /* ------------------------------------------------------------------ */
+/* Plan export                                                         */
+/* ------------------------------------------------------------------ */
+
+function csvCell(value: string | number | null | undefined): string {
+  const text = value == null ? "" : String(value);
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+/** Downloadable CSV of the full plan. Every week is included, even when the screen shows one week. */
+export function planToCsv(plan: StudyPlan): string {
+  const header = ["Week", "Start date", "End date", "Subject", "Topic", "Focus", "Hours", "Link"];
+  const rows: Array<Array<string | number>> = [header];
+  for (const week of plan.weeks) {
+    for (const exam of week.exams) {
+      rows.push([
+        week.weekNumber,
+        week.startDate,
+        week.endDate,
+        exam.label,
+        "Exam",
+        "Exam day",
+        0,
+        "",
+      ]);
+    }
+    if (week.blocks.length === 0) {
+      rows.push([
+        week.weekNumber,
+        week.startDate,
+        week.endDate,
+        "",
+        "No active subjects this week",
+        "",
+        0,
+        "",
+      ]);
+      continue;
+    }
+    for (const block of week.blocks) {
+      rows.push([
+        week.weekNumber,
+        week.startDate,
+        week.endDate,
+        block.label,
+        block.topic,
+        block.weak ? "Weak topic" : "Core",
+        block.hours,
+        block.topicHref || block.notesHref || "",
+      ]);
+    }
+  }
+  return rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+}
+
+/* ------------------------------------------------------------------ */
 /* Guest mock storage (read by the planner page for weak topics)       */
 /* ------------------------------------------------------------------ */
 

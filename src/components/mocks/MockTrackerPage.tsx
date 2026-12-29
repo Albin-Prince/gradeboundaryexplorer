@@ -18,7 +18,7 @@ import { getTermsStatus } from "@/lib/terms.functions";
 import { rememberTermsNext } from "@/lib/terms";
 
 import { WeakTopicsPanel } from "@/components/topics/WeakTopicsPanel";
-import { academicYearOf, isTestEntry } from "@/lib/mocks-utils";
+import { academicYearOf, isTestEntry, resolveYearFilter } from "@/lib/mocks-utils";
 import {
   listPinned,
   addPinned,
@@ -68,7 +68,7 @@ function toMarkRecord(value: unknown): Record<string, number> {
 }
 
 export function MockTrackerPage({
-  signInHref = "/mocks/",
+  signInHref = "/study-tools/mock-tracker/",
   showHero = true,
 }: {
   signInHref?: string;
@@ -273,6 +273,19 @@ function MocksTracker({
       .sort()
       .reverse();
   }, [allMocks]);
+  // Deleting the last mock in the selected year removes that year from the
+  // options; fall back to all results instead of showing an empty tracker.
+  const activeYearFilter = resolveYearFilter(yearFilter, yearOptions);
+  useEffect(() => {
+    if (activeYearFilter !== yearFilter) setYearFilter("all");
+  }, [activeYearFilter, yearFilter]);
+  const yearFilteredMocks = useMemo(
+    () =>
+      activeYearFilter === "all"
+        ? allMocks
+        : allMocks.filter((entry) => academicYearOf(entry.mock_date ?? "") === activeYearFilter),
+    [allMocks, activeYearFilter],
+  );
   const existingKeys = useMemo(
     () =>
       allMocks.map((entry) => ({
@@ -882,14 +895,16 @@ function MocksTracker({
           testCount={testCount}
         />
 
-        {allMocks.length > 0 ? <WeakTopicsPanel mocks={allMocks} limit={5} /> : null}
+        {yearFilteredMocks.length > 0 ? (
+          <WeakTopicsPanel mocks={yearFilteredMocks} limit={5} />
+        ) : null}
 
         {yearOptions.length > 1 ? (
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
               Academic year
               <select
-                value={yearFilter}
+                value={activeYearFilter}
                 onChange={(event) => setYearFilter(event.target.value)}
                 aria-label="Filter by academic year"
                 className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
@@ -902,9 +917,9 @@ function MocksTracker({
                 ))}
               </select>
             </label>
-            {yearFilter !== "all" ? (
+            {activeYearFilter !== "all" ? (
               <span className="text-[11px] text-[var(--text-muted)]">
-                Showing results sat in {yearFilter}.
+                Showing results sat in {activeYearFilter}.
               </span>
             ) : null}
           </div>
@@ -918,14 +933,14 @@ function MocksTracker({
 
         <MockProgress
           mocks={allMocks}
-          yearFilter={yearFilter}
+          yearFilter={activeYearFilter}
           onDelete={(entry) => setDeleting(entry)}
           onEdit={(entry) => setEditing(entry)}
           onLogResult={(entry) => startLog(entry, "mock")}
         />
         <TestProgress
           mocks={allMocks}
-          yearFilter={yearFilter}
+          yearFilter={activeYearFilter}
           onDelete={(entry) => setDeleting(entry)}
           onEdit={(entry) => setEditing(entry)}
           onLogResult={(entry) => startLog(entry, "test")}

@@ -231,7 +231,7 @@ function PageView() {
   const [accepted, setAccepted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const [nextPath, setNextPath] = useState("/mocks/");
+  const [nextPath, setNextPath] = useState("/study-tools/mock-tracker/");
   const contentRef = useRef<HTMLDivElement>(null);
   const session = useSession();
   const getStatus = useServerFn(getTermsStatus);

@@ -69,11 +69,11 @@ export function BoundaryTable({
                   </td>
                   <td className="font-mono-num py-2 pr-3 font-semibold text-slate-900">
                     {row.mark == null ? (
-                      <span className="text-xs font-normal text-slate-500">Not awarded</span>
+                      <span className="text-xs font-normal text-slate-600">Not awarded</span>
                     ) : (
                       <>
                         {row.mark}{" "}
-                        <span className="text-xs font-normal text-slate-500">/ {maxMark}</span>
+                        <span className="text-xs font-normal text-slate-600">/ {maxMark}</span>
                       </>
                     )}
                   </td>

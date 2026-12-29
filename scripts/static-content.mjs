@@ -489,7 +489,7 @@ function footer() {
     '<li><a href="/predictor/">Grade calculator</a></li>' +
     '<li><a href="/courses/">Past papers &amp; notes</a></li>' +
     '<li><a href="/courses/a-level/">A-Level past papers</a></li>' +
-    '<li><a href="/mocks/">My progress</a></li>' +
+    '<li><a href="/study-tools/mock-tracker/">My progress</a></li>' +
     '<li><a href="/roadmap/">Roadmap</a></li></ul></nav>' +
     '<nav class="static-footer-col" aria-label="Resources"><h2>Resources</h2><ul>' +
     '<li><a href="/gcse/">All GCSE boundaries</a></li>' +
@@ -498,7 +498,7 @@ function footer() {
     '<li><a href="/p/report-a-bug-feedback/">Report a bug or feedback</a></li>' +
     '<li><a href="/p/terms-and-privacy/">Terms &amp; privacy</a></li></ul></nav>' +
     '<nav class="static-footer-col" aria-label="Dashboard"><h2>Dashboard</h2><ul>' +
-    '<li><a href="/mocks/">My progress</a></li>' +
+    '<li><a href="/study-tools/mock-tracker/">My progress</a></li>' +
     '<li><a href="/auth/">Log in</a></li>' +
     '<li><a href="/auth/?mode=signup">Sign up free</a></li>' +
     '<li><a href="/profile/">Profile</a></li></ul></nav>' +
@@ -1624,83 +1624,6 @@ function aLevelSubjectPage(board, subject) {
   };
 }
 
-function mocksPage() {
-  const latest = latestSeries("AQA", "Mathematics");
-  const samples = [142, 166, 192].map((mark) => ({
-    mark,
-    grade: latest ? gradeForMark(mark, latest.boundaries) : "—",
-  }));
-  return {
-    title: "My progress: mock exams, papers and tests",
-    description: clipDescription(
-      "See how progress tracking works before you sign in: log full mocks, individual papers and tests, then compare percentages and grades across the year.",
-      DESCRIPTION_MAX,
-    ),
-    canonical: pageUrl("/mocks"),
-    jsonLd: breadcrumbJson([
-      { name: "Home", path: "/" },
-      { name: "My progress", path: "/mocks" },
-    ]),
-    body: pageHtml({
-      breadcrumbs: [{ label: "Home", href: "/" }, { label: "My progress" }],
-      eyebrow: "Your progress",
-      h1: "My progress",
-      lede: "Track full mocks, single papers and class tests by subject. See the grade your latest mock would have earned, then check what you need next.",
-      badges: ["Sample data", "Free account to save"],
-      main:
-        '<div class="static-grid"><section class="static-card"><h2>AQA GCSE Mathematics · Higher</h2><p class="static-muted">Sample mocks · ' +
-        GCSE_LATEST_YEAR +
-        " series · out of " +
-        esc(latest?.maxMark ?? 240) +
-        "</p>" +
-        '<div class="static-scroll" tabindex="0" role="region" aria-label="Data table"><table class="static-table"><thead><tr><th scope=\"col\">Mock</th><th scope=\"col\">Mark</th><th scope=\"col\">Grade</th></tr></thead><tbody>' +
-        samples
-          .map(
-            (sample, index) =>
-              "<tr><td>Mock " +
-              (index + 1) +
-              '</td><td class="static-num">' +
-              sample.mark +
-              " / " +
-              esc(latest?.maxMark ?? 240) +
-              '</td><td><span class="static-grade-pill">' +
-              esc(sample.grade) +
-              "</span></td></tr>",
-          )
-          .join("") +
-        '</tbody></table></div><p class="static-muted">The live tracker keeps the subjects you pin, stores each result, and charts the trend across the year.</p><div class="static-actions"><a class="static-btn static-primary" href="/auth/">Sign in to save your progress</a><a class="static-btn" href="/predictor/">Calculate a grade first</a></div></section>' +
-        toolsCard("Try it without an account") +
-        "</div>",
-    }),
-  };
-}
-
-function plannerPage() {
-  return {
-    title: "Study planner and exam countdown",
-    description: clipDescription(
-      "Build a week-by-week study plan from your exam dates, subjects, weekly hours and weakest topics. Works without an account, then syncs when you sign in.",
-      DESCRIPTION_MAX,
-    ),
-    canonical: pageUrl("/planner"),
-    jsonLd: breadcrumbJson([
-      { name: "Home", path: "/" },
-      { name: "Study planner", path: "/planner" },
-    ]),
-    body: pageHtml({
-      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study planner" }],
-      eyebrow: "Study planner",
-      h1: "Study planner and exam countdown",
-      lede: "Add your subjects, exam dates and weekly study hours. The planner turns your dates, hours and weakest topics into a week-by-week schedule, and the home page shows a countdown to each exam.",
-      badges: ["Free", "Works without an account"],
-      main:
-        '<div class="static-grid"><section class="static-card"><h2>How the planner works</h2><ul class="static-list"><li>Choose each subject you are sitting.</li><li>Set the exam date and how many hours a week you can study.</li><li>Get a week-by-week plan that puts your weakest topics first as the exam gets closer.</li></ul><p class="static-muted">Your plan is saved in this browser straight away. Sign in to sync it with your account and keep it across devices.</p><div class="static-actions"><a class="static-btn static-primary" href="/mocks/">Log a mock result</a><a class="static-btn" href="/gcse/">Browse GCSE subjects</a></div></section>' +
-        toolsCard("Plan from real boundaries") +
-        "</div>",
-    }),
-  };
-}
-
 function breadcrumbJson(items) {
   return {
     "@context": "https://schema.org",
@@ -2445,8 +2368,6 @@ function pageFor(pathname) {
   if (path === "/courses/a-level") return aLevelPage();
   if (path === "/explorer") return explorerPage();
   if (path === "/predictor") return predictorPage();
-  if (path === "/mocks") return mocksPage();
-  if (path === "/planner") return plannerPage();
   let match = path.match(/^\/gcse\/([^/]+)\/([^/]+)\/calculator$/);
   if (match) {
     const found = SUBJECTS.get(match[1] + "/" + match[2]);

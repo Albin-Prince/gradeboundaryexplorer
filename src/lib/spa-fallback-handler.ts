@@ -12,6 +12,11 @@ import { withSecurityHeaders } from "./security-headers";
  * a 308 redirect to the trailing-slash URL.
  */
 
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/mocks": "/study-tools/mock-tracker/",
+  "/planner": "/study-tools/revision-planner/",
+};
+
 const EXACT_ROUTES = new Set([
   "/",
   "/gcse",
@@ -20,8 +25,6 @@ const EXACT_ROUTES = new Set([
   "/courses",
   "/courses/gcse",
   "/courses/a-level",
-  "/mocks",
-  "/planner",
   "/roadmap",
   "/auth",
   "/viewer",
@@ -98,6 +101,22 @@ export default function spaFallbackHandler(event: NitroRequestEvent): Response |
     return undefined;
   }
   const { pathname } = url;
+
+  // Old tool URLs send visitors to the canonical study-tools pages with a
+  // permanent redirect, keeping any query string intact.
+  const legacyPath = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : "/";
+  const legacyTarget = LEGACY_REDIRECTS[legacyPath];
+  if (legacyTarget) {
+    const method = event.req.method.toUpperCase();
+    if (method === "GET" || method === "HEAD") {
+      return withSecurityHeaders(
+        new Response(null, {
+          status: 308,
+          headers: { location: `${legacyTarget}${url.search}` },
+        }),
+      );
+    }
+  }
 
   if (bypassesSpaFallback(pathname)) return undefined;
 

@@ -120,6 +120,11 @@ if (routesToWorker("/gcse/aqa/mathematics/")) {
 if (routesToWorker("/assets/app.js") || routesToWorker("/data/gcse.json")) {
   failures.push("static assets must not be routed to the worker");
 }
+for (const legacy of ["/mocks", "/mocks/", "/planner", "/planner/"]) {
+  if (!routesToWorker(legacy)) {
+    failures.push(`_routes.json must route legacy ${legacy} to the worker for its redirect`);
+  }
+}
 
 const notFound = read("404.html");
 if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
@@ -485,11 +490,13 @@ if (routesToWorker("/roadmap") || routesToWorker("/roadmap/")) {
 const calculator = read("predictor/index.html");
 if (!calculator.includes("<h1>Grade calculator</h1>"))
   failures.push("calculator page has no visible H1");
-const mocks = read("mocks/index.html");
-if (!mocks.includes("Sample mocks")) failures.push("mocks page has no sample dashboard");
-const planner = read("planner/index.html");
-if (!planner.includes("Study planner and exam countdown"))
-  failures.push("planner page is missing its static content");
+for (const legacy of ["mocks", "planner"]) {
+  if (fs.existsSync(path.join(dist, legacy, "index.html"))) {
+    failures.push(
+      `legacy page dist/${legacy}/index.html should be removed (redirect is in the worker)`,
+    );
+  }
+}
 if (!fs.existsSync(path.join(dist, "og-default.png")))
   failures.push("missing default social image dist/og-default.png");
 

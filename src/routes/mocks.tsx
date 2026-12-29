@@ -1,19 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { MockTrackerPage } from "@/components/mocks/MockTrackerPage";
-import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
-
+/** Legacy /mocks URL: keep old links working by sending them to the study-tools tracker. */
 export const Route = createFileRoute("/mocks")({
-  head: () =>
-    pageHead({
-      title: "My progress: mock exams, papers and tests",
-      description:
-        "See how progress tracking works before you sign in: log full mocks, individual papers and tests, then compare percentages and grades across the year.",
-      path: "/mocks",
-      jsonLd: breadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "My progress", path: "/mocks" },
-      ]),
-    }),
-  component: MockTrackerPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/study-tools/mock-tracker/", replace: true });
+  },
+  component: MocksRedirectPage,
 });
+
+function MocksRedirectPage() {
+  return null;
+}

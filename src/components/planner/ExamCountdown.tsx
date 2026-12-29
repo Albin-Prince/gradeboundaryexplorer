@@ -84,7 +84,7 @@ export function ExamCountdown({
           </h2>
         </div>
         <Link
-          to="/planner/"
+          to="/study-tools/revision-planner/"
           className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#1e40af] hover:underline"
         >
           Open study planner

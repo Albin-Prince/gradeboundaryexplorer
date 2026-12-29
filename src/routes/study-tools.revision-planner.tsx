@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
-import { PlannerScreen } from "./planner";
+import { PlannerScreen } from "@/components/planner/PlannerScreen";
 
 export const Route = createFileRoute("/study-tools/revision-planner")({
   head: () =>
@@ -20,5 +20,5 @@ export const Route = createFileRoute("/study-tools/revision-planner")({
 });
 
 function RevisionPlannerPage() {
-  return <PlannerScreen variant="study-tool" />;
+  return <PlannerScreen />;
 }

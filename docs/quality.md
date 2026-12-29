@@ -43,7 +43,7 @@ JSON-LD sample: Home has Organization, WebSite and BreadcrumbList; GCSE subject 
 
 ## Sitemap and robots
 
-- `dist/sitemap.xml` has 8,570 URLs, all unique, all with trailing slashes and `lastmod` from the newest source file mtime for each URL (`scripts/sitemap-lastmod.mjs`). `scripts/check-build.mjs` compares every `lastmod` with the source mtime map and fails on missing, invalid, future or wrong dates.
+- `dist/sitemap.xml` has 8,570 URLs, all unique, all with trailing slashes and `lastmod` from the newest source file mtime for each URL (`scripts/sitemap-lastmod.mjs`). `scripts/check-build.mjs` compares every `lastmod` with the source mtime map and fails on missing, invalid, future or wrong dates. (Phase 12 removed the legacy `/mocks` and `/planner` duplicates from the build and sitemap, leaving 8,568 URLs; see `docs/phase-12.md`.)
 - `public/robots.txt` allows the public site, disallows private surfaces (`/admin`, `/auth`, `/profile`, `/viewer`) and points to `https://gradeboundaryexplorer.pages.dev/sitemap.xml`.
 - Live check on the final production deployment (`https://gradeboundaryexplorer.pages.dev`, `f6d3a117`): sitemap returned HTTP 200, `application/xml`, 1,612,001 bytes, fetched in 574 ms. 8,570 unique URLs, 0 duplicate URLs, 0 missing/invalid/future `lastmod` values (7,834 entries dated 2026-12-29 and 736 dated 2026-12-28, from real source mtimes), 0 off-site URLs. A sample of 100 URLs (home, 94 note pages, 3 GCSE pages, 2 course pages) returned 100/100 HTTP 200 responses (min 51 ms, median 201 ms, max 525 ms).
 
@@ -86,7 +86,7 @@ Code-level audit fixes across the site:
 
 ### Visual check
 
-I inspected the final live screenshots (captured on the final deployment `f6d3a117` after skipping onboarding, saved as gitignored `.cache/final-shots/home-1280.png` at 1280×900 and `.cache/final-shots/home-390.png` at 390×844). At 1280 px, the top bar, header navigation, hero copy, search field, calls to action, stats, reference snapshot with six grade tiles, four shortcut cards and the start of the Examination Boards section render without unintended overlap or clipping. At 390 px, the header, hero, search field, calls to action, stats and the top of the reference snapshot card fit cleanly: the hero stacks, the search placeholder truncates inside the field as normal, the reference card continues below the fold, and there is no horizontal scroll. The onboarding dialog no longer masks the page.
+I inspected the final live screenshots (captured on the final deployment `f6d3a117` after skipping onboarding by `scripts/capture-screenshots.mjs`, saved under gitignored `.cache/final-shots/` as `home-1280.png` at 1280×900 and `home-390.png` at 390×844). At 1280 px, the top bar, header navigation, hero copy, search field, calls to action, stats, reference snapshot with six grade tiles, four shortcut cards and the start of the Examination Boards section render without unintended overlap or clipping. At 390 px, the header, hero, search field, calls to action, stats and the top of the reference snapshot card fit cleanly: the hero stacks, the search placeholder truncates inside the field as normal, the reference card continues below the fold, and there is no horizontal scroll. The onboarding dialog no longer masks the page.
 
 ## Still open / limits
 
@@ -94,7 +94,7 @@ I inspected the final live screenshots (captured on the final deployment `f6d3a1
 - **No manual screen-reader or physical-device pass**: coverage is automated axe/Lighthouse checks in Chrome, keyboard traversal and 390/1280 px viewport checks. A short NVDA/VoiceOver check is still worthwhile before claiming screen-reader sign-off.
 - Note-page Markdown tables have header scopes and a labelled scroll region but no per-table captions; the note title and surrounding heading provide context.
 - Lighthouse was run for the accessibility category only, not SEO or performance. No performance score was collected in this pass, and performance was not chased.
-- The Lighthouse, browser/Tab, sitemap and screenshot check scripts used for closing verification live in gitignored `.cache/`; `scripts/a11y-audit.mjs` is committed. Moving the other check scripts into `scripts/` would make repeat runs easier for a maintainer.
+- The check scripts are committed in `scripts/`: `a11y-audit.mjs`, `check-live.mjs` (browser and Tab checks), `check-lighthouse.mjs`, `check-sitemap-live.mjs`, `capture-screenshots.mjs` and `audit-metadata.mjs`. Their reports and screenshots still go to gitignored `.cache/` output folders.
 
 ## Checks run
 

@@ -34,11 +34,12 @@ import {
   tierBoundaryData,
 } from "@/lib/science-tiers";
 import { hubPath, subjectSlug } from "@/lib/subject-urls";
-import { parseCsvLine, toResultsCsv } from "@/lib/mocks-csv";
+import { parseCsvLine, toAllMocksCsv, toResultsCsv } from "@/lib/mocks-csv";
 import {
   academicYearOf,
   COLOR_PALETTE,
   downloadTextFile,
+  gapToBoundary,
   isDuplicateLabel,
   isFutureDate,
   isTestEntry,
@@ -195,6 +196,7 @@ type MockChartPoint = {
   label: string;
   kind: string;
   percent: number;
+  trend: number;
   mark: number;
   maxMark: number;
   color: string;
@@ -335,8 +337,19 @@ function formatDate(value: string, opts: Intl.DateTimeFormatOptions): string {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-GB", opts);
 }
 
-function formatMockDate(value: string): string {
-  return formatDate(value, { month: "short", year: "2-digit" });
+/** Chart axis label: day and month, plus a short year when the chart spans years. */
+function chartDateLabeller(dates: Array<string | null | undefined>): (value: string) => string {
+  const years = new Set(
+    dates.map((date) => String(date ?? "").slice(0, 4)).filter((year) => /^\d{4}$/.test(year)),
+  );
+  const includeYear = years.size > 1;
+  return (value: string) =>
+    formatDate(
+      value,
+      includeYear
+        ? { day: "numeric", month: "short", year: "2-digit" }
+        : { day: "numeric", month: "short" },
+    );
 }
 
 function formatLongDate(value: string): string {
@@ -1546,13 +1559,24 @@ export function MockProgress({
   const activeKey = groups.some(([key]) => key === selected) ? selected : (groups[0]?.[0] ?? "");
   const activeGroup = groups.find(([key]) => key === activeKey) ?? groups[0];
 
+  function exportAllMocks() {
+    const suffix =
+      yearFilter && yearFilter !== "all"
+        ? yearFilter.replace(/[^0-9a-z]+/gi, "-").replace(/^-+|-+$/g, "")
+        : "all-mocks";
+    downloadTextFile(`mock-tracker-${suffix}.csv`, toAllMocksCsv(entries), "text/csv");
+  }
+
   if (!entries.length) {
     return (
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-10 text-center">
-        <h2 className="text-sm font-semibold">No mocks yet</h2>
+        <h2 className="text-sm font-semibold">
+          {yearFilter !== "all" ? `No mocks in ${yearFilter}` : "No mocks yet"}
+        </h2>
         <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--text-muted)]">
-          Log a full mock, one paper, or both papers together. Your results will appear here as a
-          percentage, so different papers stay comparable.
+          {yearFilter !== "all"
+            ? "Choose All years, or another academic year, to see your other results."
+            : "Log a full mock, one paper, or both papers together. Your results will appear here as a percentage, so different papers stay comparable."}
         </p>
       </section>
     );
@@ -1567,9 +1591,20 @@ export function MockProgress({
             Percentages of the marks available, so every paper is comparable.
           </p>
         </div>
-        {groups.length > 1 && activeKey ? (
-          <SubjectPicker groups={groups} value={activeKey} onChange={setSelected} />
-        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={exportAllMocks}
+            title="Download every recorded mock and paper across all subjects as CSV"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--border)] px-3 text-xs font-medium text-[var(--text-muted)] transition hover:border-[var(--primary)] hover:text-[var(--primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] sm:min-h-0 sm:py-1.5"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            Export all mocks (CSV)
+          </button>
+          {groups.length > 1 && activeKey ? (
+            <SubjectPicker groups={groups} value={activeKey} onChange={setSelected} />
+          ) : null}
+        </div>
       </div>
       {activeGroup ? (
         <MockSubjectSection
@@ -1624,34 +1659,37 @@ function MockSubjectSection({
   const latestTotal = overallOf(latest);
   const latestKind = entryKind(latest);
   const latestIsEstimate = latestKind !== "Full mock";
-  const scaledLatest =
-    latestTotal.max === latestMax
-      ? latestTotal.mark
-      : latestTotal.mark > 0 && latestTotal.max > 0
-        ? (latestTotal.mark / latestTotal.max) * latestMax
-        : 0;
-  const latestGrade =
-    subjData && boundaryYear != null && latestMax > 0
-      ? gradeForMark(Math.round(scaledLatest), latestBoundaries, first.qual)
-      : "?";
+  const hasBoundaries = Boolean(subjData && boundaryYear != null && latestMax > 0);
+  const scaledLatest = hasBoundaries
+    ? Math.round((latestTotal.mark / latestTotal.max) * latestMax)
+    : 0;
+  const latestGrade = hasBoundaries
+    ? gradeForMark(scaledLatest, latestBoundaries, first.qual)
+    : "?";
   useEffect(() => {
     saveTargetGrade(
       { qual: first.qual, board: first.board, subject: first.subject, tier: first.tier },
       targetGrade,
     );
   }, [first.qual, first.board, first.subject, first.tier, targetGrade]);
-  const targetBoundary = targetGrade ? Number(latestBoundaries[targetGrade]) : NaN;
-  const targetPercent =
-    Number.isFinite(targetBoundary) && latestMax > 0
-      ? Math.round((targetBoundary / latestMax) * 100)
+  const targetGap =
+    targetGrade && latestBoundaries[targetGrade] != null
+      ? gapToBoundary(latestTotal, latestBoundaries[targetGrade], latestMax)
       : null;
-  const toTarget = targetPercent != null ? targetPercent - latestTotal.percent : null;
+  const targetBoundary = targetGap ? targetGap.boundaryMark : NaN;
+  const targetPercent = targetGap ? targetGap.boundaryPercent : null;
+  const toTarget = targetGap ? targetGap.percentGap : null;
+  const targetMarksOnPaper =
+    targetGap && targetGap.markGap > 0 && latestTotal.max !== latestMax
+      ? Math.max(1, Math.ceil((targetGap.markGap / latestMax) * latestTotal.max - 1e-9))
+      : null;
 
+  const chartDate = chartDateLabeller(sorted.map((m) => m.mock_date));
   const baseChartData = sorted.map((m) => {
     const total = overallOf(m);
     return {
       date: m.mock_date,
-      dateLabel: formatMockDate(m.mock_date),
+      dateLabel: chartDate(m.mock_date),
       label: m.mock_label,
       kind: entryKind(m),
       percent: total.percent,
@@ -1679,22 +1717,15 @@ function MockSubjectSection({
       : gradeIndex === -1 && grades.length > 0
         ? grades[grades.length - 1]
         : null;
-  const nextBoundary = nextGrade != null ? Number(latestBoundaries[nextGrade]) : NaN;
-  const nextPercent =
-    nextGrade != null && Number.isFinite(nextBoundary) && latestMax > 0
-      ? Math.round((nextBoundary / latestMax) * 100)
-      : null;
-  const nextMarksNeeded =
-    nextGrade != null &&
-    Number.isFinite(nextBoundary) &&
-    subjData &&
-    boundaryYear != null &&
-    latestMax > 0
-      ? Math.max(0, nextBoundary - Math.round(scaledLatest))
-      : null;
+  const nextGap =
+    nextGrade != null ? gapToBoundary(latestTotal, latestBoundaries[nextGrade], latestMax) : null;
+  const nextBoundary = nextGap ? nextGap.boundaryMark : NaN;
+  const nextPercent = nextGap ? nextGap.boundaryPercent : null;
+  const nextMarksNeeded = nextGap ? Math.max(0, nextGap.markGap) : null;
+  const nextPercentGap = nextGap ? Math.max(0, Math.ceil(nextGap.percentGap)) : null;
   const nextMarksOnPaper =
-    nextMarksNeeded != null && latestMax > 0
-      ? Math.max(0, Math.ceil((nextMarksNeeded / latestMax) * latestTotal.max - 1e-9))
+    nextGap && nextGap.markGap > 0 && latestTotal.max !== latestMax
+      ? Math.max(1, Math.ceil((nextGap.markGap / latestMax) * latestTotal.max - 1e-9))
       : null;
   const activeGrade = grades.includes(selectedGrade)
     ? selectedGrade
@@ -1742,7 +1773,7 @@ function MockSubjectSection({
         <div className="flex items-center gap-3">
           <div className="text-right">
             <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
-              Latest
+              Latest {latestKind.toLowerCase()}
             </p>
             <p className="mt-0.5 text-sm font-semibold tabular-nums">
               {latestTotal.mark}
@@ -1751,15 +1782,16 @@ function MockSubjectSection({
                 {latestTotal.percent}%
               </span>
             </p>
-            {boundaryYear != null ? (
-              <GradeBasis
-                year={boundaryYear}
-                estimated={latestIsEstimate}
-                subject={subjectLabel(first.board, first.subject)}
-              />
-            ) : null}
+            <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+              {boundaryYear != null ? `On ${boundaryYear} boundaries` : "No boundaries yet"}
+            </p>
+            <span className="sr-only">
+              {latestIsEstimate ? "Estimated real grade: " : "Real grade: "}
+              {latestGrade}
+            </span>
           </div>
           <span
+            aria-hidden="true"
             className="grid h-10 min-w-10 place-items-center rounded-full px-2 text-base font-bold text-white shadow-sm"
             style={{ background: GRADE_COLORS[latestGrade] ?? "#3b82f6" }}
           >
@@ -1807,10 +1839,13 @@ function MockSubjectSection({
         ) : null}
         <span className="sr-only" role="status">
           Best {best} percent. Average {average} percent across {chartData.length} results.
+          {latestGrade !== "?"
+            ? ` Estimated real grade ${latestGrade} on ${boundaryYear} boundaries.`
+            : ""}
           {toTarget != null && targetGrade
             ? toTarget <= 0
               ? ` On track for grade ${targetGrade}.`
-              : ` ${toTarget} points below grade ${targetGrade}.`
+              : ` ${Math.max(0, targetGap?.markGap ?? 0)} marks and ${Math.max(0, Math.ceil(toTarget))} percentage points below grade ${targetGrade}.`
             : ""}
           {nextGrade && nextMarksNeeded != null && nextMarksNeeded > 0
             ? ` ${nextMarksNeeded} marks needed for grade ${nextGrade}.`
@@ -1818,61 +1853,120 @@ function MockSubjectSection({
         </span>
       </div>
 
-      {nextGrade && nextMarksNeeded != null && nextPercent != null ? (
-        <div className="px-5 pt-3 sm:px-6">
-          <p className="rounded-lg border border-[var(--border)] bg-[var(--table-head-bg)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
-            {nextMarksNeeded <= 0 ? (
-              <>
-                Latest result meets the grade {nextGrade} boundary ({nextBoundary}/{latestMax}).
-              </>
-            ) : (
-              <>
-                <strong className="font-semibold text-[var(--text-main)]">
-                  {nextMarksNeeded} more {nextMarksNeeded === 1 ? "mark" : "marks"}
-                </strong>{" "}
-                on the {latestMax}-mark total needed for grade {nextGrade} — boundary {nextBoundary}
-                /{latestMax} ({nextPercent}%).
-                {latestTotal.max !== latestMax && nextMarksOnPaper != null ? (
-                  <>
-                    {" "}
-                    That is about {nextMarksOnPaper} more{" "}
-                    {nextMarksOnPaper === 1 ? "mark" : "marks"} on this {latestTotal.max}-mark{" "}
-                    {latestKind.toLowerCase()}.
-                  </>
-                ) : null}
-              </>
-            )}
-          </p>
-        </div>
-      ) : grades.length > 0 && latestGrade === grades[0] ? (
-        <div className="px-5 pt-3 sm:px-6">
-          <p className="rounded-lg border border-[var(--border)] bg-[var(--table-head-bg)] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-muted)]">
-            Top grade reached — the latest result is at grade {latestGrade}.
-          </p>
-        </div>
-      ) : null}
+      {boundaryYear != null && latestMax > 0 && grades.length > 0 ? (
+        <div className="mx-5 mt-4 space-y-2 sm:mx-6">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--table-head-bg)] p-3.5 sm:p-4">
+            <p className="text-sm font-semibold leading-snug text-[var(--text-main)]">
+              Estimated real grade:{" "}
+              <span
+                className="inline-flex min-w-7 items-center justify-center rounded px-1.5 py-0.5 text-xs font-bold text-white"
+                style={{ background: GRADE_COLORS[latestGrade] ?? "#3b82f6" }}
+              >
+                {latestGrade}
+              </span>{" "}
+              <span className="font-normal text-[var(--text-muted)]">
+                on {boundaryYear} boundaries
+              </span>
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+              {latestIsEstimate ? (
+                <>
+                  Your latest {latestKind.toLowerCase()} ({latestTotal.mark}/{latestTotal.max},{" "}
+                  {latestTotal.percent}%) is scaled to the {latestMax}-mark qualification:{" "}
+                  <strong className="font-semibold text-[var(--text-main)]">
+                    {scaledLatest}/{latestMax}
+                  </strong>
+                  .{" "}
+                </>
+              ) : (
+                <>
+                  Your latest full mock is{" "}
+                  <strong className="font-semibold text-[var(--text-main)]">
+                    {latestTotal.mark}/{latestTotal.max} ({latestTotal.percent}%)
+                  </strong>
+                  .{" "}
+                </>
+              )}
+              Grade {latestGrade} is the grade this result would earn on the {boundaryYear}{" "}
+              {first.board} {first.qual} {subjectLabel(first.board, first.subject)} {displayName}{" "}
+              boundaries for the whole qualification (all papers, {latestMax} marks). This is an
+              estimate, not an official grade.
+            </p>
+          </div>
 
-      {targetGrade && targetPercent != null && toTarget != null ? (
-        <div className="px-5 pt-3 sm:px-6">
-          <p
-            className={`rounded-lg border px-3 py-2 text-[11px] leading-relaxed ${
-              toTarget <= 0
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                : "border-[var(--border)] bg-[var(--table-head-bg)] text-[var(--text-muted)]"
-            }`}
-          >
-            {toTarget <= 0 ? (
-              <>
-                On track for grade {targetGrade} — latest {latestTotal.percent}% meets the{" "}
-                {targetPercent}% boundary.
-              </>
-            ) : (
-              <>
-                To reach grade {targetGrade}: need {targetBoundary}/{latestMax} ({targetPercent}%) —{" "}
-                {toTarget}% above your latest result.
-              </>
-            )}
-          </p>
+          {nextGrade && nextGap && nextMarksNeeded != null && nextPercent != null ? (
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
+              {nextMarksNeeded <= 0 ? (
+                <>
+                  Latest result meets the grade {nextGrade} boundary ({nextBoundary}/{latestMax},{" "}
+                  {nextPercent}%).
+                </>
+              ) : (
+                <>
+                  <strong className="font-semibold text-[var(--text-main)]">
+                    Next step: {nextMarksNeeded} more {nextMarksNeeded === 1 ? "mark" : "marks"} for
+                    grade {nextGrade}
+                  </strong>{" "}
+                  — you need {nextBoundary}/{latestMax} ({nextPercent}%) on the full qualification,
+                  which is {nextPercentGap}{" "}
+                  {nextPercentGap === 1 ? "percentage point" : "percentage points"} above your
+                  latest {latestTotal.percent}%.
+                  {latestTotal.max !== latestMax && nextMarksOnPaper != null ? (
+                    <>
+                      {" "}
+                      That is about {nextMarksOnPaper} more{" "}
+                      {nextMarksOnPaper === 1 ? "mark" : "marks"} on this {latestTotal.max}-mark{" "}
+                      {latestKind.toLowerCase()}.
+                    </>
+                  ) : null}
+                </>
+              )}
+            </p>
+          ) : grades.length > 0 && latestGrade === grades[0] ? (
+            <p className="rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3.5 py-3 text-xs leading-relaxed text-[var(--text-muted)]">
+              Top grade reached — the latest result is at grade {latestGrade}.
+            </p>
+          ) : null}
+
+          {targetGrade && targetGap && targetPercent != null && toTarget != null ? (
+            <p
+              className={`rounded-lg border px-3.5 py-3 text-xs leading-relaxed ${
+                targetGap.onTrack
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+                  : "border-[var(--border)] bg-[var(--card-bg)] text-[var(--text-muted)]"
+              }`}
+            >
+              {targetGap.onTrack ? (
+                <>
+                  <strong className="font-semibold">Target grade {targetGrade} met</strong> — your
+                  latest {latestTotal.percent}% meets the {targetPercent}% boundary (
+                  {targetBoundary}/{latestMax}).
+                  {targetGap.markGap < 0
+                    ? ` You are ${Math.abs(targetGap.markGap)} ${Math.abs(targetGap.markGap) === 1 ? "mark" : "marks"} above it.`
+                    : ""}
+                </>
+              ) : (
+                <>
+                  <strong className="font-semibold text-[var(--text-main)]">
+                    Target grade {targetGrade}: {targetGap.markGap}{" "}
+                    {targetGap.markGap === 1 ? "mark" : "marks"} away
+                  </strong>{" "}
+                  — you need {targetBoundary}/{latestMax} ({targetPercent}%), which is{" "}
+                  {Math.max(0, Math.ceil(toTarget))}{" "}
+                  {Math.ceil(toTarget) === 1 ? "percentage point" : "percentage points"} above your
+                  latest {latestTotal.percent}%.
+                  {latestTotal.max !== latestMax && targetMarksOnPaper != null ? (
+                    <>
+                      {" "}
+                      That is about {targetMarksOnPaper} more{" "}
+                      {targetMarksOnPaper === 1 ? "mark" : "marks"} on this {latestTotal.max}-mark{" "}
+                      {latestKind.toLowerCase()}.
+                    </>
+                  ) : null}
+                </>
+              )}
+            </p>
+          ) : null}
         </div>
       ) : null}
 
@@ -1912,6 +2006,26 @@ function MockSubjectSection({
             </div>
             <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
           </div>
+          <ul
+            className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[var(--text-muted)]"
+            aria-label="Chart legend"
+          >
+            <li className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#3b82f6]" aria-hidden="true" />
+              Result
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-0.5 w-4 rounded bg-[#2563eb]" aria-hidden="true" />
+              Trend line
+            </li>
+            <li className="inline-flex items-center gap-1.5">
+              <span
+                className="h-0 w-4 border-t border-dashed border-[#64748b]"
+                aria-hidden="true"
+              />
+              Average
+            </li>
+          </ul>
           <div className="mt-2" style={{ width: "100%", height: 240 }} aria-hidden="true">
             <ResponsiveContainer>
               <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
@@ -1920,6 +2034,8 @@ function MockSubjectSection({
                   dataKey="dateLabel"
                   stroke="var(--text-muted)"
                   tick={{ fontSize: 10 }}
+                  tickMargin={4}
+                  minTickGap={10}
                   tickLine={false}
                   axisLine={false}
                   interval="preserveStartEnd"
@@ -1945,9 +2061,9 @@ function MockSubjectSection({
                   type="monotone"
                   dataKey="trend"
                   name="Trend"
-                  stroke="#cbd5e1"
-                  strokeWidth={1.5}
-                  strokeDasharray="5 4"
+                  stroke="#2563eb"
+                  strokeWidth={2}
+                  strokeDasharray="6 4"
                   isAnimationActive={false}
                   dot={false}
                 />
@@ -1955,7 +2071,7 @@ function MockSubjectSection({
                   type="monotone"
                   dataKey="percent"
                   name="% of total"
-                  stroke="#94a3b8"
+                  stroke="#475569"
                   strokeWidth={1.5}
                   isAnimationActive={false}
                   dot={(props: ChartDotProps) => {
@@ -1979,14 +2095,15 @@ function MockSubjectSection({
             </ResponsiveContainer>
           </div>
           <ChartDataTable
-            caption="Mock and paper results over time"
-            columns={["Date", "Result", "Type", "Mark", "Percent"]}
+            caption="Mock and paper results over time, including the trend line"
+            columns={["Date", "Result", "Type", "Mark", "Percent", "Trend"]}
             rows={chartData.map((point) => [
               point.dateLabel,
               point.label,
               point.kind,
               `${point.mark}/${point.maxMark}`,
               `${point.percent}%`,
+              `${point.trend}%`,
             ])}
           />
         </div>
@@ -2138,33 +2255,6 @@ function MockSubjectSection({
         </ul>
       </div>
     </section>
-  );
-}
-
-/** Which series the grade was read from, and why, without a hover-only tooltip. */
-function GradeBasis({
-  year,
-  estimated,
-  subject,
-}: {
-  year: number | null;
-  estimated: boolean;
-  subject: string;
-}) {
-  return (
-    <details className="group/basis mt-0.5">
-      <summary className="cursor-pointer list-none text-[10px] text-[var(--text-muted)] underline decoration-dotted underline-offset-2 [&::-webkit-details-marker]:hidden">
-        {estimated ? "Estimated grade" : "Grade"}
-        {year != null ? " on " + year + " boundaries" : ""}
-      </summary>
-      <p className="ml-auto mt-1 max-w-[15rem] text-left text-[10px] leading-relaxed text-[var(--text-muted)]">
-        {estimated
-          ? "Paper and combined-paper results are scaled to the full qualification total before grading. "
-          : ""}
-        Graded on the {year ?? "latest published"} grade boundaries for {subject}, which are the
-        newest series we hold — not necessarily the year this result was sat.
-      </p>
-    </details>
   );
 }
 
@@ -2425,8 +2515,8 @@ export function BulkImport({
           </p>
         ) : (
           <p className="text-[11px] text-[var(--text-muted)]">
-            Up to 200 rows. Exported CSV files work too. Extra columns: qual, board, subject, tier,
-            notes.
+            Up to 200 rows. Exported CSV files import as overall results (paper splits are not
+            restored). Extra columns: qual, board, subject, tier, notes.
           </p>
         )}
       </div>
@@ -2448,8 +2538,10 @@ function MockTooltip({ active, payload }: TooltipPayload<MockChartPoint>) {
         {point.label}
       </div>
       <div className="mt-1 text-[var(--text-muted)]">
-        {point.dateLabel} · {point.kind} · {point.mark}/{point.maxMark} · {point.percent}%
+        {formatLongDate(point.date)} · {point.kind} · {point.mark}/{point.maxMark} · {point.percent}
+        %
       </div>
+      <div className="mt-1 text-[var(--text-muted)]">Trend line: {point.trend}%</div>
       {point.p1 && (
         <div className="mt-1">
           Paper 1: {point.p1.mark}/{point.p1.max} ({point.p1.percent}%)
@@ -2776,10 +2868,13 @@ export function TestProgress({
   if (!tests.length) {
     return (
       <section className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] px-5 py-10 text-center">
-        <h2 className="text-sm font-semibold">No tests yet</h2>
+        <h2 className="text-sm font-semibold">
+          {yearFilter !== "all" ? `No tests in ${yearFilter}` : "No tests yet"}
+        </h2>
         <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--text-muted)]">
-          Add a class test with its own out-of total and topic. Each test is plotted as a percentage
-          of its own marks.
+          {yearFilter !== "all"
+            ? "Choose All years, or another academic year, to see your other results."
+            : "Add a class test with its own out-of total and topic. Each test is plotted as a percentage of its own marks."}
         </p>
       </section>
     );
@@ -2827,11 +2922,12 @@ function TestSubjectSection({
     const byDate = (a.mock_date || "").localeCompare(b.mock_date || "");
     return byDate !== 0 ? byDate : (a.created_at || "").localeCompare(b.created_at || "");
   });
+  const testChartDate = chartDateLabeller(sorted.map((test) => test.mock_date));
   const chartData = sorted.map((test) => {
     const total = overallOf(test);
     return {
       date: test.mock_date,
-      dateLabel: formatMockDate(test.mock_date),
+      dateLabel: testChartDate(test.mock_date),
       label: test.mock_label,
       topic: test.notes || "",
       percent: total.percent,
@@ -3046,7 +3142,7 @@ function TestTooltip({ active, payload }: TooltipPayload<TestChartPoint>) {
         {point.label}
       </div>
       <div className="mt-1 text-[var(--text-muted)]">
-        {point.dateLabel} · {point.mark}/{point.maxMark} · {point.percent}%
+        {formatLongDate(point.date)} · {point.mark}/{point.maxMark} · {point.percent}%
       </div>
       {point.topic && <div className="mt-1">{point.topic}</div>}
     </div>

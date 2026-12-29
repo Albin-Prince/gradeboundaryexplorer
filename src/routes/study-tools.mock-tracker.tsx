@@ -26,7 +26,7 @@ function StudyMockTrackerPage() {
       <ToolHero
         eyebrow="Study tools"
         title="Mock exam tracker"
-        lede="Record mock results by subject, compare each paper with the current grade boundaries, and see the grade your latest mock would earn. Free, with no ads."
+        lede="Record mock results by subject, track the trend across mocks, see an estimated real grade against current boundaries, find your weakest topics and export your own results as CSV. Free, with no ads."
         current="Mock exam tracker"
       />
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">

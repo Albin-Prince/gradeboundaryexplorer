@@ -24,6 +24,11 @@ export const BASE_INCLUDES = [
   "/profile/*",
   "/admin",
   "/admin/*",
+  // Legacy duplicate pages now redirect in the worker to their study-tools URLs.
+  "/mocks",
+  "/mocks/*",
+  "/planner",
+  "/planner/*",
 ];
 
 /** The single include rule that sends dynamic course pages to the worker. */

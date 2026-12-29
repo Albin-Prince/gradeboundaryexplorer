@@ -23,8 +23,8 @@ const TOOLS = [
   { label: "Grade calculator", to: "/predictor/" },
   { label: "Past papers & notes", to: "/courses/" },
   { label: "A-Level past papers", to: "/courses/a-level/" },
-  { label: "My progress", to: "/mocks/" },
-  { label: "Study planner", to: "/planner/" },
+  { label: "Mock tracker", to: "/study-tools/mock-tracker/" },
+  { label: "Revision planner", to: "/study-tools/revision-planner/" },
   { label: "Roadmap", to: "/roadmap/" },
 ] as const;
 

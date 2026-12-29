@@ -76,11 +76,65 @@ export function saveTargetGrade(
 }
 
 export function academicYearOf(date: string): string {
-  const year = Number((date ?? "").slice(0, 4));
-  if (!Number.isFinite(year)) return "Unknown";
-  const month = Number((date ?? "").slice(5, 7));
+  const match = /^(\d{4})-(\d{2})/.exec(date ?? "");
+  if (!match) return "Unknown";
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  if (!Number.isFinite(year) || year < 1900 || month < 1 || month > 12) return "Unknown";
   const start = month >= 9 ? year : year - 1;
   return `${start}–${String(start + 1).slice(2)}`;
+}
+
+/**
+ * Keep the selected academic year only while it still has results. A year that
+ * disappears (for example after deleting its last mock) falls back to "all".
+ */
+export function resolveYearFilter(yearFilter: string, years: string[]): string {
+  return yearFilter === "all" || years.includes(yearFilter) ? yearFilter : "all";
+}
+
+export type BoundaryGap = {
+  scaledMark: number;
+  boundaryMark: number;
+  boundaryPercent: number;
+  markGap: number;
+  percentGap: number;
+  onTrack: boolean;
+};
+
+/**
+ * Compare a student's latest result with one boundary on the qualification
+ * total. `markGap` is positive when the student is short of the boundary;
+ * `percentGap` is positive when their rounded percentage is below it.
+ */
+export function gapToBoundary(
+  latest: { mark: number; max: number; percent: number },
+  boundaryMark: number | null | undefined,
+  qualificationMax: number,
+): BoundaryGap | null {
+  if (
+    boundaryMark == null ||
+    !Number.isFinite(boundaryMark) ||
+    !Number.isFinite(qualificationMax) ||
+    qualificationMax <= 0
+  ) {
+    return null;
+  }
+  const safeMark = Number.isFinite(latest.mark) ? latest.mark : 0;
+  const safeMax = Number.isFinite(latest.max) && latest.max > 0 ? latest.max : 1;
+  const safePercent = Number.isFinite(latest.percent) ? latest.percent : 0;
+  const scaledMark = Math.round((safeMark / safeMax) * qualificationMax);
+  const boundaryPercent = Math.round((boundaryMark / qualificationMax) * 100);
+  const markGap = boundaryMark - scaledMark;
+  const percentGap = boundaryPercent - safePercent;
+  return {
+    scaledMark,
+    boundaryMark,
+    boundaryPercent,
+    markGap,
+    percentGap,
+    onTrack: markGap <= 0,
+  };
 }
 
 export function trendPercents(values: number[]): number[] {

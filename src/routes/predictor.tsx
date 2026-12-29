@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import { Info } from "lucide-react";
 
 import { boardTheme } from "@/lib/board-theme";
+import { GradeTargetAnswer } from "@/components/study-tools/GradeTargetAnswer";
+import { availableGrades, suggestTargetGrade } from "@/lib/grade-answer";
 import { subjectLabel } from "@/lib/catalog";
 import { GCSE_LATEST_YEAR } from "@/lib/gcse-years";
 import {
@@ -56,9 +58,33 @@ function Predictor() {
   const [tier, setTier] = useState("Higher");
   const [option, setOption] = useState("");
   const [mark, setMark] = useState<number | "">(142);
+  const [targetGrade, setTargetGrade] = useState("");
+  const markInputRef = useRef<HTMLInputElement>(null);
   const exampleBoundaries = DATA.GCSE?.AQA?.Mathematics?.years?.Higher?.[GCSE_LATEST_YEAR] ?? {};
   const exampleGrade = gradeForMark(142, exampleBoundaries, "GCSE");
   const [isExample, setIsExample] = useState(true);
+
+  const loadExample = () => {
+    setQual("GCSE");
+    setBoard("AQA");
+    setSubject("Mathematics");
+    setTier("Higher");
+    setOption("");
+    setMark(142);
+    setTargetGrade("");
+    setIsExample(true);
+  };
+
+  const startBlank = () => {
+    setQual("");
+    setBoard("");
+    setSubject("");
+    setTier("");
+    setOption("");
+    setMark("");
+    setTargetGrade("");
+    setIsExample(false);
+  };
 
   const quals = Object.keys(DATA);
   const boards = qual ? Object.keys(DATA[qual]) : [];
@@ -138,23 +164,40 @@ function Predictor() {
     null,
   );
 
-  // Marks needed for next grade on the latest published series
-  const nextBoundaryNote = useMemo(() => {
-    if (!yearsData || enteredMark === null || !latestRow || !latest) return null;
-    const latestBounds = yearsData[latestRow.year];
-    if (!latestBounds) return null;
-    const idx = order.indexOf(latest);
-    const targetIdx = idx === -1 ? order.length - 1 : idx - 1;
-    if (targetIdx < 0) return `Meets the top awarded grade (${latest}) in ${latestRow.year}.`;
-    const nextGrade = order[targetIdx];
-    const threshold = latestBounds[nextGrade];
-    if (threshold == null) return null;
-    const diff = threshold - enteredMark;
-    return diff > 0
-      ? `${diff} mark${diff === 1 ? "" : "s"} below Grade ${nextGrade} in ${latestRow.year} (threshold ${threshold}/${latestRow.seriesMax}).`
-      : null;
-  }, [yearsData, enteredMark, latestRow, latest, order]);
-
+  // Target-grade answer on the latest published series.
+  const publishedYearNumbers = useMemo(
+    () =>
+      yearsData
+        ? Object.keys(yearsData)
+            .map(Number)
+            .sort((a, b) => a - b)
+        : [],
+    [yearsData],
+  );
+  const latestPublishedYear = publishedYearNumbers[publishedYearNumbers.length - 1] ?? null;
+  const latestPublishedBounds =
+    latestPublishedYear != null ? (yearsData?.[String(latestPublishedYear)] ?? {}) : {};
+  const latestPublishedMax =
+    latestPublishedYear != null
+      ? Number(yearMax?.[String(latestPublishedYear)] ?? maxMark)
+      : maxMark;
+  const targetAvailable = availableGrades(order, latestPublishedBounds);
+  const resolvedTargetGrade = targetAvailable.includes(targetGrade)
+    ? targetGrade
+    : suggestTargetGrade(order, latestPublishedBounds, latest);
+  const latestEnteredMark =
+    enteredMark != null && maxMark > 0 && latestPublishedMax > 0
+      ? latestPublishedMax === maxMark
+        ? enteredMark
+        : Math.round((enteredMark / maxMark) * latestPublishedMax)
+      : enteredMark;
+  const targetTierLabel = selectedOption
+    ? `Route ${selectedOption}`
+    : qual === "A-Level"
+      ? undefined
+      : effectiveTier && effectiveTier !== "Overall"
+        ? `${effectiveTier} tier`
+        : effectiveTier || undefined;
   const theme = boardTheme(board);
 
   return (
@@ -188,18 +231,10 @@ function Predictor() {
             </span>
             <button
               type="button"
-              onClick={() => {
-                setQual("");
-                setBoard("");
-                setSubject("");
-                setTier("");
-                setOption("");
-                setMark("");
-                setIsExample(false);
-              }}
+              onClick={startBlank}
               className="inline-flex min-h-11 items-center px-1 font-semibold underline underline-offset-2 hover:text-primary sm:min-h-0"
             >
-              Clear sample
+              Start blank
             </button>
           </div>
         ) : null}
@@ -215,6 +250,7 @@ function Predictor() {
                 setSubject("");
                 setTier("");
                 setOption("");
+                setTargetGrade("");
                 setIsExample(false);
               }}
               options={quals}
@@ -227,6 +263,7 @@ function Predictor() {
                 setSubject("");
                 setTier("");
                 setOption("");
+                setTargetGrade("");
                 setIsExample(false);
               }}
               options={boards}
@@ -241,9 +278,14 @@ function Predictor() {
                 // Science subjects open on their main tier (Higher for separate
                 // sciences, Foundation for a Foundation-only OCR entry).
                 setTier(
-                  next && isGcseScience(qual, v) ? scienceDefaultTier(defaultTier(next), v) : "",
+                  next
+                    ? isGcseScience(qual, v)
+                      ? scienceDefaultTier(defaultTier(next), v)
+                      : defaultTier(next)
+                    : "",
                 );
                 setOption("");
+                setTargetGrade("");
                 setIsExample(false);
               }}
               options={subjects}
@@ -258,6 +300,7 @@ function Predictor() {
               onChange={(v) => {
                 setTier(v);
                 setOption("");
+                setTargetGrade("");
                 setIsExample(false);
               }}
               options={tiers}
@@ -268,6 +311,7 @@ function Predictor() {
               value={selectedOption}
               onChange={(v) => {
                 setOption(v);
+                setTargetGrade("");
                 setIsExample(false);
               }}
               options={routes}
@@ -282,6 +326,7 @@ function Predictor() {
                 Your mark
               </label>
               <input
+                ref={markInputRef}
                 id="predictor-mark"
                 type="number"
                 inputMode="numeric"
@@ -299,7 +344,7 @@ function Predictor() {
                   setIsExample(false);
                 }}
                 placeholder={maxMark ? `/ ${maxMark}` : "—"}
-                className="font-mono-num w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-semibold outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
+                className="font-mono-num min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base font-semibold outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 sm:text-sm"
               />
             </div>
           </div>
@@ -323,6 +368,31 @@ function Predictor() {
           ) : null}
         </div>
 
+        {hasBoundaries && yearsData && latestPublishedYear != null ? (
+          <GradeTargetAnswer
+            className="mt-5"
+            board={board}
+            qual={qual}
+            name={name}
+            tierLabel={targetTierLabel}
+            year={latestPublishedYear}
+            maxMark={latestPublishedMax}
+            gradeOrder={order}
+            boundaries={latestPublishedBounds}
+            targetGrade={resolvedTargetGrade}
+            onTargetGradeChange={setTargetGrade}
+            currentMark={latestEnteredMark}
+            markLabel="Your raw mock mark"
+            markNote={
+              enteredMark == null
+                ? `Enter your raw mock mark above (out of ${maxMark}) to see how far you are from Grade ${resolvedTargetGrade || "X"}.`
+                : latestEnteredMark !== enteredMark
+                  ? `Your mark ${enteredMark}/${maxMark} is converted to ${latestEnteredMark}/${latestPublishedMax} for the ${latestPublishedYear} boundaries.`
+                  : `Using your raw mark of ${enteredMark}/${maxMark} on the latest published ${latestPublishedYear} series, not the projection.`
+            }
+          />
+        ) : null}
+
         {hasBoundaries && yearsData && enteredMark !== null ? (
           <div className="card-panel mt-6 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
@@ -339,11 +409,6 @@ function Predictor() {
                   Bar height indicates the boundary percentage for that awarded grade; the indigo
                   rule indicates your score.
                 </p>
-                {nextBoundaryNote ? (
-                  <p className="mt-2 inline-block rounded border border-border bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-foreground">
-                    {nextBoundaryNote}
-                  </p>
-                ) : null}
               </div>
               <div className="flex gap-2">
                 {[
@@ -499,18 +564,94 @@ function Predictor() {
                 : "No tier has boundaries recorded for this subject yet."}
             </p>
           </div>
-        ) : (
-          <div className="card-panel mt-6 flex flex-col items-start gap-4 p-8 sm:p-10">
-            <h2 className="font-serif-display text-xl font-semibold">
-              Select a specification to begin
-            </h2>
+        ) : hasBoundaries && yearsData && enteredMark === null ? (
+          <div className="card-panel mt-6 flex flex-col items-start gap-4 p-6 sm:p-8">
+            <p className="eyebrow">Step 3 of 3</p>
+            <h2 className="font-serif-display text-xl font-semibold">Enter your raw mock mark</h2>
             <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Choose a qualification, awarding body, and subject above, then enter your raw mock
-              mark to inspect historical equivalents.
+              Your specification is selected. Enter the mark from your mock or paper in the “Your
+              mark” box above (out of {maxMark}) to see the grade in every published series.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/gcse/" className="btn btn-primary btn-sm">
-                Browse grade boundaries
+              <button
+                type="button"
+                onClick={() => markInputRef.current?.focus()}
+                className="btn btn-primary btn-sm"
+              >
+                Enter my mark
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMark(Math.round(maxMark * 0.6));
+                  setIsExample(false);
+                }}
+                className="btn btn-outline btn-sm"
+              >
+                Try a sample mark
+              </button>
+            </div>
+          </div>
+        ) : qual && board && subject && effectiveTier && source ? (
+          <div className="card-panel mt-6 flex flex-col items-start gap-4 p-6 sm:p-8">
+            <p className="eyebrow">No boundaries yet</p>
+            <h2 className="font-serif-display text-xl font-semibold">
+              No published grade boundaries for this selection
+            </h2>
+            <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+              We do not have boundary rows for {board} {qual} {name}
+              {targetTierLabel ? ` (${targetTierLabel})` : ""} yet. Try another tier, subject or
+              board above.
+            </p>
+            <Link to="/explorer/" className="btn btn-outline btn-sm">
+              Compare boundaries for another subject
+            </Link>
+          </div>
+        ) : (
+          <div className="card-panel mt-6 p-6 sm:p-8">
+            <p className="eyebrow">Start here</p>
+            <h2 className="font-serif-display mt-2 text-2xl font-semibold">
+              Turn a mock mark into a grade in three steps
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Choose your specification above, enter your raw mock mark, and see the grade it would
+              have earned in each published series.
+            </p>
+            <ol className="mt-5 grid gap-3 md:grid-cols-3">
+              <li className="min-w-0 rounded-md border border-border bg-card p-4">
+                <span className="font-mono-num inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-700 text-xs font-bold text-white">
+                  1
+                </span>
+                <h3 className="mt-2 text-sm font-semibold">Choose qualification and board</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Pick GCSE or A-Level, then AQA, Edexcel or OCR.
+                </p>
+              </li>
+              <li className="min-w-0 rounded-md border border-border bg-card p-4">
+                <span className="font-mono-num inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-700 text-xs font-bold text-white">
+                  2
+                </span>
+                <h3 className="mt-2 text-sm font-semibold">Choose subject and tier</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  Choose the exact specification, tier or route you are sitting.
+                </p>
+              </li>
+              <li className="min-w-0 rounded-md border border-border bg-card p-4">
+                <span className="font-mono-num inline-flex h-7 w-7 items-center justify-center rounded-full bg-violet-700 text-xs font-bold text-white">
+                  3
+                </span>
+                <h3 className="mt-2 text-sm font-semibold">Enter your raw mock mark</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                  See the grade, the mark you need for your target, and how far away it is.
+                </p>
+              </li>
+            </ol>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <button type="button" onClick={loadExample} className="btn btn-primary btn-sm">
+                Try the worked example (AQA GCSE Maths)
+              </button>
+              <Link to="/gcse/" className="btn btn-outline btn-sm">
+                Browse GCSE subjects
               </Link>
               <Link to="/explorer/" className="btn btn-outline btn-sm">
                 Compare boundaries
@@ -554,7 +695,7 @@ function Sel({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-medium outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
+        className="min-h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base font-medium outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 sm:text-sm"
       >
         <option value="">{placeholder ?? "Select..."}</option>
         {options.map((o) => (

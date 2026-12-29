@@ -21,6 +21,7 @@ import {
   notesTierOptionsForSubject,
   notesTopicsForSubject,
   parsePlanner,
+  planToCsv,
   plannerForMetadata,
   plannerSubjectLabel,
   plannersEqual,
@@ -545,6 +546,52 @@ describe("guest mock reader for weak topics", () => {
       [],
     );
     expect(readGuestMocks(null)).toEqual([]);
+  });
+});
+
+describe("planToCsv", () => {
+  it("exports every week with weak topics, exam rows and escaped cells", () => {
+    const weak = [
+      weakTopic({
+        topic: 'Algebra, brackets "x"',
+        percent: 25,
+      }),
+    ];
+    const plan = buildStudyPlan(planner([subject("Mathematics", "2027-01-05")], 6), weak, NOW);
+    const csv = planToCsv(plan);
+    expect(csv.split("\r\n")[0]).toBe(
+      '"Week","Start date","End date","Subject","Topic","Focus","Hours","Link"',
+    );
+    expect(csv).toContain('"Weak topic"');
+    expect(csv).toContain('"Algebra, brackets ""x"""');
+    expect(csv).toContain('"Exam"');
+    expect(csv).toContain('"Exam day"');
+    const dataRows = csv.split("\r\n").slice(1);
+    expect(dataRows.length).toBeGreaterThan(1);
+    for (const row of dataRows) {
+      expect(row.startsWith('"')).toBe(true);
+    }
+  });
+
+  it("exports a clear empty-week row when there are no blocks", () => {
+    const csv = planToCsv({
+      today: "2026-12-26",
+      weeks: [
+        {
+          weekNumber: 1,
+          startDate: "2026-12-26",
+          endDate: "2027-01-01",
+          totalHours: 0,
+          blocks: [],
+          exams: [],
+        },
+      ],
+      totalHours: 0,
+      nextExam: null,
+      examCount: 0,
+      note: null,
+    });
+    expect(csv).toContain('"No active subjects this week"');
   });
 });
 

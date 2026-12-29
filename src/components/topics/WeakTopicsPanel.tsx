@@ -61,7 +61,6 @@ export function WeakTopicsPanel({
               <a
                 href={item.href}
                 className="group flex min-h-11 items-center justify-between gap-3 rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-3 py-2.5 transition-colors hover:border-[#94a3b8] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e40af]"
-                aria-label={`${item.topic} — ${item.percent}% in ${item.subject}, ${item.qual} ${item.board}. Open papers`}
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#1e40af]">
@@ -84,11 +83,26 @@ export function WeakTopicsPanel({
                     aria-hidden="true"
                   />
                 </span>
+                <span className="sr-only"> Open papers covering {item.topic}</span>
               </a>
             </li>
           ))}
         </ol>
       )}
+      {shown.length > 0 ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#e2e8f0] pt-3">
+          <p className="text-[11px] leading-relaxed text-[#475569]">
+            The revision planner puts these weak topics first when it builds your week.
+          </p>
+          <a
+            href="/study-tools/revision-planner/"
+            className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#1e40af] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1e40af]"
+          >
+            Open revision planner
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
+      ) : null}
     </section>
   );
 }

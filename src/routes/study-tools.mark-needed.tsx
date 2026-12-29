@@ -4,13 +4,14 @@ import { useState } from "react";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { gradesFor } from "@/lib/grade-utils";
-import { boundaryRowsForYear, markNeededForGrade } from "@/lib/study-tools";
+import { boundaryRowsForYear, markNeededForGrade, seriesMax } from "@/lib/study-tools";
+import { GradeTargetAnswer } from "@/components/study-tools/GradeTargetAnswer";
 import {
   SelectField,
   SubjectControls,
   useSubjectSelection,
 } from "@/components/study-tools/SubjectControls";
-import { BoundaryTable, GradeBadge, pctLabel } from "@/components/study-tools/BoundaryTable";
+import { BoundaryTable } from "@/components/study-tools/BoundaryTable";
 import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 
 export const Route = createFileRoute("/study-tools/mark-needed")({
@@ -34,6 +35,7 @@ function MarkNeededPage() {
   const { state, resolved, name, theme } = selection;
   const [yearState, setYearState] = useState<number | null>(null);
   const [gradeState, setGradeState] = useState<string>("");
+  const [currentMark, setCurrentMark] = useState<number | "">("");
   const year =
     yearState != null && resolved.years.includes(yearState)
       ? yearState
@@ -104,44 +106,39 @@ function MarkNeededPage() {
         </ToolCard>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <ToolCard className="flex flex-col justify-center border-violet-200 bg-violet-50/50">
-            {needed && year != null && resolved.source ? (
-              <>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-violet-700">
-                  {state.board} {state.qual} {name} · {year} · {routeLabel}
-                </p>
-                <p className="mt-2 flex flex-wrap items-center gap-2 font-serif-display text-2xl font-semibold text-violet-950">
-                  <span>You need grade</span>
-                  <GradeBadge grade={needed.grade} className="h-9 min-w-9 text-base" />
-                </p>
-                <p className="mt-3 font-serif-display text-5xl font-semibold tracking-tight text-violet-950 sm:text-6xl">
-                  <span className="font-mono-num">{needed.mark}</span>
-                  <span className="font-mono-num text-2xl font-medium text-slate-500">
-                    {" "}
-                    / {needed.maxMark}
-                  </span>
-                </p>
-                <p className="mt-1 text-sm font-semibold text-violet-800">
-                  marks · {pctLabel(needed.pct)} of the total
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  This is the lowest mark awarded grade {needed.grade} in {year}. Anything below it
-                  drops to the next grade down.
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="font-serif-display text-2xl font-semibold text-violet-950">
-                  No boundary for that combination
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {resolved.source && year != null
-                    ? `Grade ${grade || "—"} was not awarded in ${year} for this selection. Pick another grade, series or tier.`
-                    : "This subject or tier has no published boundary rows in the archive yet."}
-                </p>
-              </>
-            )}
-          </ToolCard>
+          {resolved.source && year != null ? (
+            <GradeTargetAnswer
+              className="flex flex-col justify-center border-violet-200 bg-violet-50/50"
+              board={state.board}
+              qual={state.qual}
+              name={name}
+              tierLabel={routeLabel}
+              year={year}
+              maxMark={needed?.maxMark ?? seriesMax(resolved.source, year)}
+              gradeOrder={allGrades}
+              boundaries={boundaries}
+              targetGrade={grade}
+              onTargetGradeChange={setGradeState}
+              currentMark={currentMark === "" ? null : currentMark}
+              onCurrentMarkChange={setCurrentMark}
+              markLabel="Your mock mark (optional)"
+              markNote={
+                availableGrades.length > 0
+                  ? `Enter a mark out of ${needed?.maxMark ?? seriesMax(resolved.source, year)} to see exactly how many marks and percentage points separate you from Grade ${grade || "X"}.`
+                  : undefined
+              }
+              showTargetSelect={false}
+            />
+          ) : (
+            <ToolCard className="flex flex-col justify-center border-violet-200 bg-violet-50/50">
+              <h2 className="font-serif-display text-2xl font-semibold text-violet-950">
+                No boundary for that combination
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                This subject or tier has no published boundary rows in the archive yet.
+              </p>
+            </ToolCard>
+          )}
 
           <ToolCard>
             <h2 className="font-serif-display text-xl font-semibold text-violet-950">
