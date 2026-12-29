@@ -71,6 +71,9 @@ const rawEntries = (
       tag: string;
       title: string;
       description: string;
+      version: string;
+      subNumber: number;
+      partTitle: string;
       commits?: string[];
     }>;
   }
