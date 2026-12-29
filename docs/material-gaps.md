@@ -2,6 +2,8 @@
 
 Audited on 29 December 2026. Scope: all **153 courses** in the notes course map.
 
+> **Follow-up status (29 December 2026).** The AQA English specification mismatch in the tables below was fixed in the follow-up commit: `scripts/build-alevel-papers.mjs` now maps 7702 to English Language, 7707 to English Language and Literature, and 7712 to English Literature A, and the subject files were rebuilt. English Literature A now serves its 7712 page with 6 series, 22 paper rows and 52 documents. The 44 Edexcel extra-time recordings were also imported into a new `audioExtra` link on the matching rows (41 rows; the three Chinese rows that publish both Cantonese and Mandarin recordings keep the first as the extra-time link; the alternate language is listed in the audit tables). Tables below keep the audit-time findings.
+
 ## What was checked
 
 - Every course in the notes map: 16 A-level and 137 GCSE courses.
@@ -20,7 +22,7 @@ Audited on 29 December 2026. Scope: all **153 courses** in the notes course map.
 ## Confirmed gaps filled in this pass
 
 - **AQA GCSE (65 documents filled)**: 35 missing documents added to existing rows and 15 new sample-set rows created for French 8652, German 8662 and Spanish 8692, covering 30 confirmed sample QP/MS/speaking items. Three confirmed entries were already present or duplicated. One new exception rule (`aqa-gcse-sample-2024-mfl-reading-writing-speaking`) documents the sample-set examiner reports and speaking papers that AQA does not publish.
-- **Edexcel GCSE (67 audio recordings filled)**: the primary listening recording was added to every Paper 1 row that lacked audio for 2018–2021. Three rows already had audio. Another **44 extra-time recordings** were confirmed, but the local paper schema stores one audio link per paper, so they are recorded here and not imported. One Russian June 2019 Paper 1H recording URL is a `.wav` file with spaces; the data validator rejects it, so that gap stays open and unconfirmed.
+- **Edexcel GCSE (67 primary audio and 41 extra-time audio rows filled)**: the primary listening recording was added to every Paper 1 row that lacked audio for 2018–2021. Three rows already had audio. Another **44 extra-time recordings** were confirmed and added to a new `audioExtra` link on 41 paper rows; three Chinese rows each publish both Cantonese and Mandarin extra-time recordings, so the first is attached and the alternate language is noted in the tables. One Russian June 2019 Paper 1H recording URL is a `.wav` file with spaces; the data validator rejects it, so that gap stays open and unconfirmed.
 - **Confirmed but not imported**:
   - **14 Edexcel whole-series ZIP bundles** (12 Science June 2018 tier bundles and 2 Mathematics June 2018 bundles). These are series-level archives, not single-paper PDFs, so they are not put into QP buttons.
   - **39 Edexcel sample-assessment files** for the new French 1FR1, German 1GN1 and Spanish 1SP1 specifications. Those three courses have no paper rows yet.
@@ -29,16 +31,16 @@ Audited on 29 December 2026. Scope: all **153 courses** in the notes course map.
 
 ## Highest-priority finding
 
-**AQA A-level English Literature A has the wrong qualification data.** The notes course is specification **7712**, but `public/data/a-level/aqa/english-literature-a.json` holds **7702 English Language** papers and points to the 7702 assessment page. This is a specification mismatch, not a missing link. It needs a full re-import from the official 7712 page: https://www.aqa.org.uk/subjects/english/a-level/english-7712/assessment-resources. Old 7702 sample links were not added to the 7712 course.
+**Resolved: AQA A-level English Literature A had the wrong qualification data.** At audit time the notes course was specification **7712**, but `public/data/a-level/aqa/english-literature-a.json` held **7702 English Language** papers and pointed to the 7702 assessment page. The follow-up fixed the spec-to-subject mapping in `scripts/build-alevel-papers.mjs` and rebuilt the files from the official page https://www.aqa.org.uk/subjects/english/a-level/english-7712/assessment-resources. English Literature A now has 6 series, 22 paper rows and 52 documents for 7712; English Language correctly uses 7702, and English Language and Literature uses 7707.
 
 ## Coverage summary
 
 | Group | Courses audited | Result |
 | --- | ---: | --- |
-| AQA A-level | 11 | 441 paper rows; 144 recorded gaps; 7702/7712 mismatch found; 4 NEA links confirmed elsewhere |
+| AQA A-level | 11 | 441 paper rows; 144 recorded gaps; 7702/7712 mismatch found and since fixed; 4 NEA links confirmed elsewhere |
 | Edexcel and OCR A-level | 5 | 122 paper rows; 12 gap rows; 4 OCR NEA moderator reports confirmed |
 | AQA GCSE | 47 | 969 paper rows; 534 missing items; 65 filled; 15 new sample rows |
-| Edexcel GCSE | 54 | 48 paper subjects plus 3 new MFL specs; 1,125 gap rows; 67 audio fills; 167 confirmed URLs |
+| Edexcel GCSE | 54 | 48 paper subjects plus 3 new MFL specs; 1,125 gap rows; 67 primary audio fills + 41 extra-time fills; 167 confirmed URLs |
 | OCR GCSE | 29 notes courses plus 8 papers-only subjects | 880 paper rows; 224 missing documents; 0 unconfirmed |
 | Small-board GCSE | 7 | OCR-B 72 ER gaps confirmed; WJEC/Eduqas/CCEA have no local paper data |
 
@@ -66,14 +68,14 @@ Audited: 29 December 2026. Scope: all 11 AQA A-level courses (notes and paper da
 | AQA A-Level Geography | 7037 | 7037 | 6 | 16 | 10 | Not applicable | OK |
 | AQA A-Level History | 7042 | 7042 | 6 | 175 | 81 | Not applicable | OK |
 | AQA A-Level Psychology | 7182 | 7182 | 6 | 19 | 3 | Not applicable | OK |
-| AQA A-Level English Literature A | 7712 | 7702 | 6 | 16 | 14 | Not applicable | **Spec mismatch (7712 notes vs 7702 papers)** |
+| AQA A-Level English Literature A | 7712 | 7712 | 6 | 22 | 14 | Not applicable | Resolved: re-imported from 7712 (was 7702 mismatch) |
 | AQA A-Level Further Mathematics | 7367 | 7367 | 7 | 35 | 11 | Not applicable | OK |
 
 **Totals:** 11 courses, 441 paper rows, 144 missing-document gaps. All 144 gaps match a recorded exception in `docs/remaining-gaps.csv`. Official subject pages checked live: all 11 returned HTTP 200.
 
-## Confirmed fillable gap
+## Confirmed fillable gap (resolved in follow-up)
 
-- **AQA A-Level English Literature A (`aqa-a-level-english-literature`)**: the notes are specification **7712**, but `public/data/a-level/aqa/english-literature-a.json` contains **AQA 7702 English Language** papers, with page `https://www.aqa.org.uk/subjects/english/a-level/english-7702/assessment-resources`. The official 7712 page is live at https://www.aqa.org.uk/subjects/english/a-level/english-7712/assessment-resources and publishes 7712 papers, mark schemes and examiner reports. This needs a re-import from 7712, not an incremental link fill.
+- **AQA A-Level English Literature A (`aqa-a-level-english-literature`)**: at audit time the notes were specification **7712**, but `public/data/a-level/aqa/english-literature-a.json` contained **AQA 7702 English Language** papers, with page `https://www.aqa.org.uk/subjects/english/a-level/english-7702/assessment-resources`. The official 7712 page is live at https://www.aqa.org.uk/subjects/english/a-level/english-7712/assessment-resources and publishes 7712 papers, mark schemes and examiner reports. The follow-up fixed the spec mapping and rebuilt the subject files from 7712 (see the status note at the top).
 - Sample confirmed 7712 documents: June 2025 Paper 2A question paper https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPNWna/c32a39508283bafd8a759e8993848fd44fef2b3d.pdf ; June 2025 Paper 1 mark scheme https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPNPa0/68da4a0fbf2fb34d761e745de7a29568c82129a5.pdf ; June 2025 Paper 2B examiner report https://www.aqa.org.uk/files/cRIpdimsSKiybuSFvPNhMq/8613dabbc492c306571785d633a6462eac79df2c.pdf .
 
 ## Verification notes

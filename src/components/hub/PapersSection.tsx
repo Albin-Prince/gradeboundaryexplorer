@@ -523,7 +523,7 @@ function MaterialDocLink({ link, base }: { link: MaterialLink; base: string }) {
       title={title}
       aria-label={`${link.label} — ${base} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
     >
-      {link.key === "audio" ? (
+      {link.key === "audio" || link.key === "audioExtra" ? (
         <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       ) : (
         <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

@@ -652,7 +652,7 @@
       "id": "aqa-al-single-gaps",
       "level": "AL",
       "board": "AQA",
-      "subject": "^(Economics|English Literature A|Philosophy|Polish|Sociology|Spanish)$",
+      "subject": "^(Economics|English Language|Philosophy|Polish|Sociology|Spanish)$",
       "series": "^(June 2024|June 2025)$",
       "docs": [
         "er"

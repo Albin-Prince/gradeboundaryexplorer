@@ -27,9 +27,9 @@ function slugify(value) {
 }
 
 const AQA_SUBJECT = {
-  7702: "English Literature A",
-  7707: "English Language",
-  7712: "English Language and Literature",
+  7702: "English Language",
+  7707: "English Language and Literature",
+  7712: "English Literature A",
   7717: "English Literature B",
   7357: "Mathematics",
   7367: "Further Mathematics",

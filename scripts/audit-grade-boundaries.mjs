@@ -1280,7 +1280,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   // Language materials (audio, transcript, speaking packs, teacher scripts) are
   // separate link fields on language paper rows. Validate every URL is official
   // board HTTPS and open directly, and require the material exception files.
-  const MATERIAL_FIELDS = ["audio", "transcript", "speaking", "script"];
+  const MATERIAL_FIELDS = ["audio", "audioExtra", "transcript", "speaking", "script"];
   const MATERIAL_LEVEL_HOSTS = [
     /(^|\.)aqa\.org\.uk$/i,
     /(^|\.)ocr\.org\.uk$/i,
@@ -1302,6 +1302,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   };
   const materialCounts = {
     audio: 0,
+    audioExtra: 0,
     transcript: 0,
     speaking: 0,
     script: 0,
@@ -1367,7 +1368,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
     }
   }
   console.log(
-    `language materials: ${materialCounts.audio} audio, ${materialCounts.transcript} transcripts, ` +
+    `language materials: ${materialCounts.audio} audio, ${materialCounts.audioExtra} extra-time audio, ${materialCounts.transcript} transcripts, ` +
       `${materialCounts.speaking} speaking packs, ${materialCounts.script} teacher scripts; ` +
       `${documentedMaterials} documented exceptions`,
   );

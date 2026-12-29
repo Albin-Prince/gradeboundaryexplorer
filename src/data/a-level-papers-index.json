@@ -102,7 +102,7 @@
         {
           "name": "English Language",
           "slug": "english-language",
-          "count": 36,
+          "count": 34,
           "series": 6,
           "papers": 16,
           "specs": 1
@@ -110,17 +110,17 @@
         {
           "name": "English Language and Literature",
           "slug": "english-language-and-literature",
-          "count": 52,
+          "count": 36,
           "series": 6,
-          "papers": 22,
+          "papers": 16,
           "specs": 1
         },
         {
           "name": "English Literature A",
           "slug": "english-literature-a",
-          "count": 34,
+          "count": 52,
           "series": 6,
-          "papers": 16,
+          "papers": 22,
           "specs": 1
         },
         {

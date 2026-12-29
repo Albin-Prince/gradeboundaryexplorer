@@ -45,7 +45,7 @@ for (let c = 0; c < courses.length; c++) {
       clean(topic.specCode, 24),
       clean(topic.chapterTitle, 80),
       clean(topic.topicTitle, 80),
-      clean(topic.description, 180),
+      clean(topic.description, 120),
     ]);
   }
 }

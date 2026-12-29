@@ -3,6 +3,7 @@ export type PaperDocKey = "qp" | "ms" | "er";
 /** Extra official language materials published beside a paper row. */
 export const PAPER_MATERIAL_DOCS = [
   { key: "audio", label: "Listening audio (MP3)", short: "Audio" },
+  { key: "audioExtra", label: "Extra-time listening audio (MP3)", short: "Extra audio" },
   { key: "transcript", label: "Transcript", short: "Transcript" },
   { key: "speaking", label: "Speaking materials (ZIP)", short: "Speaking ZIP" },
   { key: "script", label: "Teacher script", short: "Script" },
@@ -173,6 +174,11 @@ export function materialLinkKind(url: string): "zip" | "audio" | "direct" {
 export function materialLabel(key: MaterialDocKey, url: string): string {
   if (key === "audio") {
     return isZipDocument(url) ? "Listening audio (ZIP)" : "Listening audio (MP3)";
+  }
+  if (key === "audioExtra") {
+    return isZipDocument(url)
+      ? "Extra-time listening audio (ZIP)"
+      : "Extra-time listening audio (MP3)";
   }
   if (key === "transcript") return "Transcript";
   if (key === "speaking") {
