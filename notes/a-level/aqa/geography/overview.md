@@ -20,7 +20,7 @@ The overall assessment objectives are **AO1 30–40%** (knowledge and understand
 
 ## 3. Options covered in these notes
 
-These notes cover the compulsory Paper 1 topic **Water and carbon cycles**, the Paper 1 options **Coastal systems and landscapes** and **Hazards**, the compulsory Paper 2 topics **Global systems and global governance** and **Changing places**, the Paper 2 option **Contemporary urban environments**, and the NEA and geographical skills requirements. Hot desert, glacial, ecosystems, population and resource-security options are not covered here; use the option taught at your school for Sections B and C.
+These notes cover the compulsory Paper 1 topic **Water and carbon cycles**; all Paper 1 Section B landscape options (**Hot desert systems and landscapes**, **Coastal systems and landscapes** and **Glacial systems and landscapes**); both Paper 1 Section C options (**Hazards** and **Ecosystems under stress**); the compulsory Paper 2 topics **Global systems and global governance** and **Changing places**; all Paper 2 Section C options (**Contemporary urban environments**, **Population and the environment** and **Resource security**); and the NEA and geographical skills requirements. Use the option taught at your school for Sections B and C.
 
 ## 4. June 2027 dates
 

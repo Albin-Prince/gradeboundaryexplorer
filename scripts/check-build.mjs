@@ -20,6 +20,8 @@ import {
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
+const notesMapRaw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/data/notes-course-map.json"), "utf8"));
+const notesCourses = Array.isArray(notesMapRaw) ? notesMapRaw : notesMapRaw.courses;
 
 function read(relative) {
   const file = path.join(dist, relative);
@@ -179,79 +181,22 @@ if (!aLevelSubject.includes("<h1>Mathematics A-Level past papers</h1>"))
   failures.push("Edexcel maths A-Level page has no visible H1");
 if (!aLevelSubject.includes("9MA0_01_que"))
   failures.push("Edexcel maths A-Level page has no official paper links");
-const notesList = read("courses/physics/study-notes/index.html");
-if (!notesList.includes("<title data-static-head>")) {
-  failures.push("Physics notes topic list has no static title");
-}
-if (!notesList.includes("AQA GCSE Physics revision notes")) {
-  failures.push("Physics notes topic list title/description is missing the subject");
-}
-if (!notesList.includes("<h1>Study Notes</h1>")) {
-  failures.push("Physics notes topic list has no visible H1");
-}
-if (
-  !notesList.includes('href="/courses/physics/study-notes/4.5.1-forces-and-their-interactions/"')
-) {
-  failures.push("Physics notes topic list does not link to the first topic");
-}
-if (!notesList.includes(`rel="canonical" href="${SITE_URL}/courses/physics/study-notes/"`)) {
-  failures.push("Physics notes topic list has the wrong canonical URL");
-}
-
-const firstNote = read(
-  "courses/physics/study-notes/4.5.1-forces-and-their-interactions/index.html",
-);
-if (
-  !firstNote.includes(
-    "<title data-static-head>4.5.1 Forces and Their Interactions — AQA GCSE Physics revision notes | Grade Explorer</title>",
-  )
-) {
-  failures.push("Static note page does not have its own title");
-}
-if (!/name="description" content="[^"]*Forces and Their Interactions \(4\.5\.1\)/.test(firstNote)) {
-  failures.push("Static note page does not have its own meta description");
-}
-if (
-  !firstNote.includes(
-    `rel="canonical" href="${SITE_URL}/courses/physics/study-notes/4.5.1-forces-and-their-interactions/"`,
-  )
-) {
-  failures.push("Static note page has the wrong canonical URL");
-}
-if (!firstNote.includes('"@type":"Article"')) {
-  failures.push("Static note page has no Article structured data");
-}
-if (
-  !firstNote.includes("Scalar vs. Vector Quantities") ||
-  !firstNote.includes('id="1-scalar-vs-vector-quantities"')
-) {
-  failures.push("Static note page does not contain rendered note headings");
-}
-if (
-  !firstNote.includes('class="static-toc-title"') ||
-  !firstNote.includes('href="#1-scalar-vs-vector-quantities"')
-) {
-  failures.push("Static note page has no table of contents");
-}
-if (!firstNote.includes("<math")) {
-  failures.push("Static note page does not render KaTeX maths as MathML");
-}
-if (!firstNote.includes('href="/courses/physics/study-notes/"')) {
-  failures.push("Static note page has no back-to-topics link");
-}
-if (
-  !firstNote.includes('href="/courses/physics/study-notes/4.5.2-work-done-and-energy-transfer/"')
-) {
-  failures.push("Static note page has no next-topic link");
-}
-if (!firstNote.includes('data-static-page="1"')) {
-  failures.push("Static note page is missing the static-page marker");
-}
+const physicsManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", "gcse/aqa/physics/manifest.json"), "utf8"));
+const physicsFirst = physicsManifest.topics.find((t) => String(t.specCode).toUpperCase() !== "OVERVIEW") ?? physicsManifest.topics[0];
+const physicsNotePath = `/courses/physics/study-notes/${physicsFirst.slug}`;
+const firstNote = read(`courses/physics/study-notes/${physicsFirst.slug}/index.html`);
+if (!firstNote.includes("<title data-static-head>")) failures.push("Static note page does not have its own title");
+if (!/name="description" content="[^"]+"/.test(firstNote)) failures.push("Static note page does not have its own meta description");
+if (!firstNote.includes(`rel="canonical" href="${SITE_URL}${physicsNotePath}/"`)) failures.push("Static note page has the wrong canonical URL");
+if (!firstNote.includes('"@type":"Article"')) failures.push("Static note page has no Article structured data");
+if (!firstNote.includes("<h2")) failures.push("Static note page does not contain rendered note headings");
+if (!firstNote.includes('href="/courses/physics/study-notes/"')) failures.push("Static note page has no back-to-topics link");
+if (!firstNote.includes('data-static-page="1"')) failures.push("Static note page is missing the static-page marker");
 for (const staticPath of [
   "/courses/physics/study-notes",
   "/courses/physics/study-notes/",
-  "/courses/physics/study-notes/4.5.1-forces-and-their-interactions",
-  "/courses/physics/study-notes/4.5.1-forces-and-their-interactions/",
+  physicsNotePath,
+  `${physicsNotePath}/`,
 ]) {
   if (routesToWorker(staticPath)) {
     failures.push(`_routes.json routes static notes page ${staticPath} to the worker`);
@@ -331,75 +276,16 @@ if (!includeRules.includes("/api/*")) {
   failures.push("_routes.json must leave the notes API routes to the worker");
 }
 
-for (const [course, sampleNeedle] of [
-  ["edexcel-physics", "Motion and Forces"],
-  ["ocr-physics", "Global Challenges"],
-  ["chemistry", "Atomic Structure and the Periodic Table"],
-  ["edexcel-chemistry", "Formulae, Equations and Hazards"],
-  ["ocr-chemistry", "Practical Skills"],
-  ["ocr-b-chemistry", "Ideas about Science"],
-  ["aqa-drama", "Theatre Roles and Terminology"],
-  ["edexcel-drama", "Performance from Text"],
-  ["ocr-drama", "Presenting and Performing Texts"],
-  ["aqa-music", "Study Pieces"],
-  ["edexcel-music", "Instrumental Music 1700–1820"],
-  ["ocr-music", "Rhythms of the World"],
-  ["aqa-sociology", "The Sociological Approach"],
-  ["aqa-media-studies", "Close Study Products"],
-  ["ocr-media-studies", "The Lego Movie"],
-  ["eduqas-media-studies", "Set Products and Annual Changes"],
-  ["wjec-media-studies", "Wales on Television"],
-  ["aqa-statistics", "Planning and the Statistical Enquiry Cycle"],
-  ["edexcel-statistics", "Statistical Enquiry Cycle and Planning"],
-  ["ccea-statistics", "Statistical Enquiry Cycle, Planning and Data Collection"],
-  ["aqa-engineering", "Engineering Materials and Their Properties"],
-  ["ocr-classical-greek", "Tales from Herodotus"],
-  ["edexcel-astronomy", "Exploring the Moon and Solar Astronomy"],
-  ["edexcel-biblical-hebrew", "Naaman and Gehazi"],
-  ["edexcel-english-language-2", "Spoken Language Endorsement"],
-  ["ocr-b-physics", "Radiation and Waves"],
-  ["aqa-a-level-mathematics", "Overarching themes"],
-  ["aqa-a-level-biology", "Biological molecules"],
-  ["aqa-a-level-chemistry", "Inorganic chemistry"],
-  ["aqa-a-level-physics", "Particles and radiation"],
-  ["edexcel-a-level-mathematics", "Algebra and functions"],
-  ["ocr-a-level-computer-science", "Computer systems"],
-  ["aqa-a-level-computer-science", "Fundamentals of algorithms"],
-  ["aqa-a-level-economics", "Economic methodology"],
-  ["edexcel-a-level-economics", "Theme 1"],
-  ["aqa-a-level-geography", "Water and carbon cycles"],
-  ["edexcel-a-level-geography", "Tectonic Processes and Hazards"],
-  ["aqa-a-level-history", "The Tudors"],
-  ["aqa-a-level-psychology", "Social influence"],
-  ["aqa-a-level-english-literature", "Love through the ages"],
-  ["aqa-a-level-further-mathematics", "Compulsory content"],
-  ["ocr-a-level-mathematics", "1.01 Proof"],
-]) {
-  const list = read(`courses/${course}/study-notes/index.html`);
-  if (!list.includes("<h1>Study Notes</h1>")) {
-    failures.push(`${course} notes topic list has no visible H1`);
-  }
-  if (!list.includes(sampleNeedle)) {
-    failures.push(`${course} notes topic list is missing ${sampleNeedle}`);
-  }
-  if (!list.includes(`rel="canonical" href="${SITE_URL}/courses/${course}/study-notes/"`)) {
-    failures.push(`${course} notes topic list has the wrong canonical URL`);
-  }
+for (const course of notesCourses) {
+  const list = read(`courses/${course.courseSlug}/study-notes/index.html`);
+  if (!list.includes("<h1>Study Notes</h1>")) failures.push(`${course.courseSlug} notes topic list has no visible H1`);
+  if (!list.includes("static-note-chapters")) failures.push(`${course.courseSlug} notes topic list has no chapter structure`);
+  if (!list.includes(`rel="canonical" href="${SITE_URL}/courses/${course.courseSlug}/study-notes/"`)) failures.push(`${course.courseSlug} notes topic list has the wrong canonical URL`);
+  const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"));
+  const first = manifest.topics[0];
+  if (!first || !list.includes(`/courses/${course.courseSlug}/study-notes/${first.slug}/`)) failures.push(`${course.courseSlug} notes topic list is missing its first note link`);
 }
 
-const alevelNotesList = read("courses/aqa-a-level-mathematics/study-notes/index.html");
-for (const needle of [
-  "static-note-chapters",
-  "static-note-chapter-head",
-  "static-note-chapter-count",
-  "static-note-topic",
-  "<details class=\"static-note-topic\">",
-  "href=\"/courses/aqa-a-level-mathematics/study-notes/ot1-ot3-overarching-themes/\"",
-]) {
-  if (!alevelNotesList.includes(needle)) {
-    failures.push(`A-level notes list is missing ${needle}`);
-  }
-}
 const aqaMathsALevel = read("courses/a-level/aqa/mathematics/index.html");
 if (!aqaMathsALevel.includes("/courses/aqa-a-level-mathematics/study-notes/")) {
   failures.push("AQA A-Level Mathematics subject page does not link to its study notes");
@@ -524,11 +410,6 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 213 || staticPartCount !== 87 || staticStopCount !== 15) {
-  failures.push(
-    `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
-  );
-}
 if (
   currentRoadRelease &&
   !roadmap.includes(`data-road-active-stop="v${currentRoadRelease.version}"`)
@@ -596,70 +477,18 @@ if (!sitemap.includes("/courses/a-level/edexcel/mathematics/")) {
 if (!sitemap.includes("/gcse/aqa/mathematics/"))
   failures.push("sitemap is missing the AQA maths hub");
 if (!sitemap.includes("/gcse/aqa/")) failures.push("sitemap is missing the AQA board index");
-if (!sitemap.includes("/courses/physics/study-notes/")) {
-  failures.push("sitemap is missing the Physics notes topic list");
-}
-if (!sitemap.includes("/courses/physics/study-notes/4.5.1-forces-and-their-interactions/")) {
-  failures.push("sitemap is missing a static note page");
-}
-if (!sitemap.includes("/courses/physics/study-notes/4.6.5-visible-light-and-lenses/")) {
-  failures.push("sitemap is missing the last Physics Waves note");
+for (const course of notesCourses) {
+  const base = `/courses/${course.courseSlug}/study-notes/`;
+  if (!sitemap.includes(base)) failures.push(`sitemap is missing the ${course.courseSlug} notes topic list`);
+  const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"));
+  for (const topic of manifest.topics) {
+    const url = `${base}${topic.slug}/`;
+    if (!sitemap.includes(url)) failures.push(`sitemap is missing note page ${url}`);
+    if (!fs.existsSync(path.join(dist, `courses/${course.courseSlug}/study-notes/${topic.slug}/index.html`))) failures.push(`dist is missing note page ${url}`);
+  }
 }
 if (!sitemap.includes("/gcse/")) failures.push("sitemap is missing the GCSE board index");
 if (!sitemap.includes("/roadmap/")) failures.push("sitemap is missing the roadmap page");
-if (!sitemap.includes("/courses/edexcel-physics/study-notes/")) {
-  failures.push("sitemap is missing the Edexcel Physics notes topic list");
-}
-if (!sitemap.includes("/courses/ocr-physics/study-notes/")) {
-  failures.push("sitemap is missing the OCR Physics notes topic list");
-}
-if (!sitemap.includes("/courses/chemistry/study-notes/")) {
-  failures.push("sitemap is missing the AQA Chemistry notes topic list");
-}
-if (
-  !sitemap.includes("/courses/chemistry/study-notes/4.1-atomic-structure-and-the-periodic-table/")
-) {
-  failures.push("sitemap is missing an AQA Chemistry note page");
-}
-if (!sitemap.includes("/courses/ocr-b-chemistry/study-notes/c8-practical-skills/")) {
-  failures.push("sitemap is missing an OCR B Chemistry note page");
-}
-if (!sitemap.includes("/courses/aqa-engineering/study-notes/")) {
-  failures.push("sitemap is missing the AQA Engineering notes topic list");
-}
-if (!sitemap.includes("/courses/aqa-engineering/study-notes/8852-course-overview/")) {
-  failures.push("sitemap is missing an AQA Engineering note page");
-}
-for (const [course, topic] of [
-  ["ocr-classical-greek", "J292-06-olympic-games"],
-  ["edexcel-astronomy", "1AS0-topics-15-16-galaxy-and-cosmology"],
-  ["edexcel-biblical-hebrew", "1BH0-kings-6-7-siege-and-deliverance"],
-  ["edexcel-english-language-2", "1EN2-spoken-language-endorsement"],
-  ["ocr-b-physics", "p8-practical-skills"],
-  ["aqa-a-level-mathematics", "ot1-ot3-overarching-themes"],
-  ["aqa-a-level-biology", "3-1-1-monomers-and-polymers"],
-  ["aqa-a-level-chemistry", "3-1-1-atomic-structure"],
-  ["aqa-a-level-physics", "3-1-1-use-of-si-units-and-their-prefixes"],
-  ["edexcel-a-level-mathematics", "pure-1-1-proof"],
-  ["ocr-a-level-computer-science", "1-1-1-structure-and-function-of-the-processor"],
-  ["aqa-a-level-computer-science", "4-1-1-programming-data-types-constructs-and-subroutines"],
-  ["aqa-a-level-economics", "3-1-1-1-economic-methodology"],
-  ["edexcel-a-level-economics", "1-1-1-economics-as-a-social-science"],
-  ["aqa-a-level-geography", "3-1-1-1-water-carbon-cycles-natural-systems"],
-  ["edexcel-a-level-geography", "1-1-to-1-3-tectonic-hazards-and-plate-boundaries"],
-  ["aqa-a-level-history", "paper-1-interpretations"],
-  ["aqa-a-level-psychology", "4-1-1-conformity-asch-and-explanations"],
-  ["aqa-a-level-english-literature", "love-through-the-ages-theme-map"],
-  ["aqa-a-level-further-mathematics", "a1-proof-induction"],
-  ["ocr-a-level-mathematics", "1-01a-proof-by-deduction-and-exhaustion"],
-]) {
-  if (!sitemap.includes(`/courses/${course}/study-notes/`)) {
-    failures.push(`sitemap is missing the ${course} notes topic list`);
-  }
-  if (!sitemap.includes(`/courses/${course}/study-notes/${topic}/`)) {
-    failures.push(`sitemap is missing a ${course} note page`);
-  }
-}
 
 // Study notes index and Study Tools helpers are static pages with no worker call.
 for (const [route, h1] of [

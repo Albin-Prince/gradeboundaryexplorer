@@ -26,7 +26,7 @@ The overall weighting is **AO1 60%, AO2 20%, AO3 20%**. AO1 is knowledge, unders
 
 ## 5. Scope of these notes
 
-These notes cover the exam skills and NEA for 7042 plus **four current options**: **1C The Tudors: England, 1485–1603**, **1H Tsarist and Communist Russia, 1855–1964**, **2N Revolution and dictatorship: Russia, 1917–1953**, and **2S The Making of Modern Britain, 1951–2007**. They form two valid breadth-and-depth pairings: 1C with 2N (Tudors plus Russian depth) and 1H with 2S (Russian breadth plus modern British depth). Other AQA options are not covered here; confirm your centre's options and combination rules with your teacher.
+These notes cover the exam skills and NEA for 7042 plus **all 30 current options** — all 11 Paper 1 breadth options (1A–1L) and all 19 Paper 2 depth options (2A–2T) — each with two revision notes covering its key content and interpretations. Every option is a chapter with a named topic group. Confirm your centre's chosen options and combination rules with your teacher.
 
 ## 6. Using these notes
 

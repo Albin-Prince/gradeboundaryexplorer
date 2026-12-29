@@ -140,30 +140,9 @@ const ALEVEL_SOURCES = {
   Edexcel: "https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html",
   OCR: "https://www.ocr.org.uk/qualifications/past-paper-finder/",
 };
-const ALEVEL_STUDY_NOTES = {
-  AQA: {
-    mathematics: "aqa-a-level-mathematics",
-    biology: "aqa-a-level-biology",
-    chemistry: "aqa-a-level-chemistry",
-    physics: "aqa-a-level-physics",
-    "computer-science": "aqa-a-level-computer-science",
-    economics: "aqa-a-level-economics",
-    geography: "aqa-a-level-geography",
-    history: "aqa-a-level-history",
-    psychology: "aqa-a-level-psychology",
-    "english-literature-a": "aqa-a-level-english-literature",
-    "further-mathematics": "aqa-a-level-further-mathematics",
-  },
-  Edexcel: {
-    mathematics: "edexcel-a-level-mathematics",
-    economics: "edexcel-a-level-economics",
-    geography: "edexcel-a-level-geography",
-  },
-  OCR: {
-    "computer-science": "ocr-a-level-computer-science",
-    "mathematics-a": "ocr-a-level-mathematics",
-  },
-};
+const ALEVEL_STUDY_NOTES = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src/data/a-level-study-notes.json"), "utf8"),
+);
 const GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 
 function slugify(value) {

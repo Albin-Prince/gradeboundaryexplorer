@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Computer Science",
   "spec": "H446",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -326,7 +326,7 @@
       "chapterCode": "2",
       "chapterTitle": "Algorithms and programming (Component 02)",
       "topicCode": "2.2",
-      "topicTitle": "Problem solving and programming"
+      "topicTitle": "Problem solving, programming and algorithms"
     },
     {
       "specCode": "2.2.2",
@@ -340,7 +340,7 @@
       "chapterCode": "2",
       "chapterTitle": "Algorithms and programming (Component 02)",
       "topicCode": "2.2",
-      "topicTitle": "Problem solving and programming"
+      "topicTitle": "Problem solving, programming and algorithms"
     },
     {
       "specCode": "2.3.1",
@@ -353,8 +353,8 @@
       "description": "Algorithm design and analysis, Big O complexity, data structure algorithms, DFS and BFS, standard sorts, searches, Dijkstra and A*.",
       "chapterCode": "2",
       "chapterTitle": "Algorithms and programming (Component 02)",
-      "topicCode": "2.3",
-      "topicTitle": "Algorithms"
+      "topicCode": "2.2",
+      "topicTitle": "Problem solving, programming and algorithms"
     },
     {
       "specCode": "3.1.1",

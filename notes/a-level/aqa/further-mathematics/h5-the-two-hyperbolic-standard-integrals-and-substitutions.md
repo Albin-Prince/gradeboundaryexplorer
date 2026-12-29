@@ -1,0 +1,31 @@
+**Specification:** AQA A-Level Further Mathematics 7367 — Compulsory content, H5.
+
+## Specification point
+
+Specification content: The two hyperbolic standard integrals and substitutions. The specification links this point to: Calculus with hyperbolic functions.
+
+## Key facts and method
+
+Derive and use
+$$\operatorname{arsinh}x=\ln\left(x+\sqrt{x^2+1}\right),\qquad \operatorname{arcosh}x=\ln\left(x+\sqrt{x^2-1}\right)\ (x\ge1),$$
+$$\operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x}\quad(|x|<1).$$
+For example, solving $y=\sinh x$ gives $e^x=y+\sqrt{y^2+1}$, hence the $\operatorname{arsinh}$ form. These forms are useful for evaluating integrals and solving equations.
+
+Know the standard results
+$$\int\frac{dx}{\sqrt{x^2+a^2}}=\operatorname{arsinh}\frac xa+C,\qquad \int\frac{dx}{\sqrt{x^2-a^2}}=\operatorname{arcosh}\frac xa+C\ (x>a),$$
+$$\int\frac{dx}{a^2-x^2}=\frac1a\operatorname{artanh}\frac xa+C\ (|x|<a),$$
+with corresponding derivative formulae. Choose a hyperbolic substitution such as $x=a\sinh u$ or $x=a\cosh u$ when a quadratic surd appears; remember to transform $dx$ and the limits.
+
+## Worked example
+
+Evaluate $\int_0^1\frac{dx}{\sqrt{x^2+1}}$. This is $[\operatorname{arsinh}x]_0^1=\ln(1+\sqrt2)$. For $\int\frac{dx}{\sqrt{x^2-4}}$ with $x>2$, the result is $\operatorname{arcosh}(x/2)+C=\ln(x+\sqrt{x^2-4})+C'$.
+
+## Exam tip and common mistake
+
+**Exam tip:** Check whether a substitution or logarithmic form is simpler.
+
+**Common mistake:** State domains: $\operatorname{arcosh}$ needs $x\ge1$ and $\operatorname{artanh}$ needs $|x|<1$.
+
+## Specification link
+
+[Official AQA 7367 specification](https://www.aqa.org.uk/subjects/mathematics/a-level/mathematics-7367/specification/subject-content) — confirm the current version and your exam series.

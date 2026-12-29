@@ -1,31 +1,21 @@
-**Specification:** OCR A Level Mathematics A H240 — 1.02c Simultaneous equations in two variables.
+**Specification:** OCR A Level Mathematics A H240 — 1.02c Simultaneous equations (Algebra and functions).
 
-## 1. Key facts
+## Key facts
 
-Two linear equations can be solved by elimination or substitution. For one linear and one quadratic equation, rearrange the linear equation to make one variable the subject and substitute it into the quadratic. This gives a quadratic equation with zero, one or two solutions.
+Solve two equations by elimination or substitution, including one linear and one quadratic equation. Substitute the linear equation into the quadratic and solve the resulting equation.
 
-## 2. Worked example
+## Worked example
 
-Solve $y=4-3x$ and $y=x^2+2x-2$.
+Solve $y=4-3x$ and $y=x^2+2x-2$: $x^2+5x-6=0$, so $x=1$ or $-6$, giving $(1,1)$ and $(-6,22)$.
 
-Substitute: $4-3x=x^2+2x-2$, so $x^2+5x-6=0$. Factorising, $(x+6)(x-1)=0$, so $x=-6$ or $x=1$. Then $y=4-3(-6)=22$ or $y=4-3(1)=1$. The solutions are $(-6,22)$ and $(1,1)$.
+## Exam tip
 
-**Elimination example.** For $2x+3y=9$ and $2xy+y^2=4$, make $x=\frac{9-3y}{2}$ from the linear equation and substitute into the second.
+Check domains and restrictions before cancelling. Show the algebraic method clearly and verify answers by substituting back where possible.
 
-## 3. Exam tips
+## Common mistake
 
-- Give answers as coordinate pairs when the variables are called $x$ and $y$.
-- Substitute back to find the other variable.
-- Handle brackets and fractions carefully before substituting.
-- Check both solutions in the original equations.
+Do not cancel terms across a sum, and remember that squaring an equation can introduce extra roots that must be checked.
 
-## 4. Common mistakes
+## Specification link
 
-- Losing one of the two intersection points.
-- Forgetting to find the second variable.
-- Substituting into the same rearranged equation.
-- Sign errors when expanding $(a-b)^2$.
-
-## 5. Specification link
-
-OCR H240, 1.02c; algebra and functions.
+OCR H240, 1.02c (Algebra and functions). Check the official specification for the full wording.

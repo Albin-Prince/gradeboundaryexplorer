@@ -1,4 +1,5 @@
 import A_LEVEL_INDEX from "@/data/a-level-papers-index.json";
+import ALEVEL_STUDY_NOTES_COURSES from "@/data/a-level-study-notes.json";
 import { DATA_CHECKED } from "@/lib/site";
 
 export type ALevelDocumentKind = "qp" | "ms" | "er";
@@ -185,31 +186,6 @@ export function aLevelSubjectPath(board: string, subject: string): string {
   return `/courses/a-level/${board.toLowerCase()}/${subject}/`;
 }
 
-const ALEVEL_STUDY_NOTES_COURSES: Record<string, Record<string, string>> = {
-  AQA: {
-    mathematics: "aqa-a-level-mathematics",
-    biology: "aqa-a-level-biology",
-    chemistry: "aqa-a-level-chemistry",
-    physics: "aqa-a-level-physics",
-    "computer-science": "aqa-a-level-computer-science",
-    economics: "aqa-a-level-economics",
-    geography: "aqa-a-level-geography",
-    history: "aqa-a-level-history",
-    psychology: "aqa-a-level-psychology",
-    "english-literature-a": "aqa-a-level-english-literature",
-    "further-mathematics": "aqa-a-level-further-mathematics",
-  },
-  Edexcel: {
-    mathematics: "edexcel-a-level-mathematics",
-    economics: "edexcel-a-level-economics",
-    geography: "edexcel-a-level-geography",
-  },
-  OCR: {
-    "computer-science": "ocr-a-level-computer-science",
-    "mathematics-a": "ocr-a-level-mathematics",
-  },
-};
-
 /** Course slug for a published A-level study-notes set, when one exists. */
 export function aLevelStudyNotesCourse(
   boardName: string,
@@ -217,7 +193,7 @@ export function aLevelStudyNotesCourse(
 ): string | undefined {
   const board = aLevelBoard(boardName);
   if (!board) return undefined;
-  return ALEVEL_STUDY_NOTES_COURSES[board.name]?.[subjectSlug];
+  return (ALEVEL_STUDY_NOTES_COURSES as Record<string, Record<string, string>>)[board.name]?.[subjectSlug];
 }
 
 export async function loadALevelSubject(

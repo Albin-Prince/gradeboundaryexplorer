@@ -31,8 +31,8 @@
       "description": "Global distribution of earthquakes, volcanoes and tsunamis; plate boundaries, plate tectonic theory and secondary tectonic hazards.",
       "chapterCode": "1",
       "chapterTitle": "1. Tectonic Processes and Hazards",
-      "topicCode": "1.1–1.3",
-      "topicTitle": "Why are some locations more at risk from tectonic hazards?"
+      "topicCode": "1.4–1.6",
+      "topicTitle": "Why do some tectonic hazards develop into disasters?"
     },
     {
       "specCode": "1.4–1.6",
@@ -59,8 +59,8 @@
       "description": "Tectonic disaster trends, Hazard Management Cycle, Park model, prediction, protection, planning and evaluation of management success.",
       "chapterCode": "1",
       "chapterTitle": "1. Tectonic Processes and Hazards",
-      "topicCode": "1.7–1.9",
-      "topicTitle": "How successful is the management of tectonic hazards and disasters?"
+      "topicCode": "1.4–1.6",
+      "topicTitle": "Why do some tectonic hazards develop into disasters?"
     },
     {
       "specCode": "2A.1–2A.3",
@@ -73,8 +73,8 @@
       "description": "Pleistocene glacial cycles, present ice sheets and glaciers, periglacial processes and landforms, and climate change impacts.",
       "chapterCode": "2A",
       "chapterTitle": "2A. Glaciated Landscapes and Change",
-      "topicCode": "2A.1–2A.3",
-      "topicTitle": "How has climate change influenced the formation of glaciated landscapes over time?"
+      "topicCode": "2A.4–2A.6",
+      "topicTitle": "What processes operate within glacier systems?"
     },
     {
       "specCode": "2A.4–2A.6",
@@ -101,8 +101,8 @@
       "description": "Glacial erosion, transport and deposition; erosional landforms, moraines, drumlins and meltwater features.",
       "chapterCode": "2A",
       "chapterTitle": "2A. Glaciated Landscapes and Change",
-      "topicCode": "2A.7–2A.9",
-      "topicTitle": "How do glacial processes contribute to the formation of glacial landforms and landscapes?"
+      "topicCode": "2A.4–2A.6",
+      "topicTitle": "What processes operate within glacier systems?"
     },
     {
       "specCode": "2A.10–2A.12",
@@ -115,8 +115,8 @@
       "description": "Opportunities and threats in glaciated landscapes, economic activities, hazards, sustainable management and climate-change challenges.",
       "chapterCode": "2A",
       "chapterTitle": "2A. Glaciated Landscapes and Change",
-      "topicCode": "2A.10–2A.12",
-      "topicTitle": "How are glaciated landscapes used and managed today?"
+      "topicCode": "2A.4–2A.6",
+      "topicTitle": "What processes operate within glacier systems?"
     },
     {
       "specCode": "2B.1–2B.3",
@@ -129,8 +129,8 @@
       "description": "Littoral zone, sediment cells, geological structure and lithology, weathering, mass movement, wave energy and rates of coastal recession.",
       "chapterCode": "2B",
       "chapterTitle": "2B. Coastal Landscapes and Change",
-      "topicCode": "2B.1–2B.3",
-      "topicTitle": "Why are coastal landscapes different and what processes cause these differences?"
+      "topicCode": "2B.4–2B.6",
+      "topicTitle": "How do characteristic coastal landforms contribute to coastal landscapes?"
     },
     {
       "specCode": "2B.4–2B.6",
@@ -157,8 +157,8 @@
       "description": "Eustatic and isostatic sea-level change, emergent and submergent coasts, rapid coastal recession and flood risk on low-lying coasts.",
       "chapterCode": "2B",
       "chapterTitle": "2B. Coastal Landscapes and Change",
-      "topicCode": "2B.7–2B.9",
-      "topicTitle": "How do coastal erosion and sea level change alter the physical characteristics of coastlines and increase risks?"
+      "topicCode": "2B.4–2B.6",
+      "topicTitle": "How do characteristic coastal landforms contribute to coastal landscapes?"
     },
     {
       "specCode": "2B.10–2B.12",
@@ -171,8 +171,8 @@
       "description": "Coastal flood and erosion losses, hard and soft engineering, managed realignment, ICZM and evaluating coastal management for different players.",
       "chapterCode": "2B",
       "chapterTitle": "2B. Coastal Landscapes and Change",
-      "topicCode": "2B.10–2B.12",
-      "topicTitle": "How can coastlines be managed to meet the needs of all players?"
+      "topicCode": "2B.4–2B.6",
+      "topicTitle": "How do characteristic coastal landforms contribute to coastal landscapes?"
     },
     {
       "specCode": "3.1–3.3",
@@ -185,8 +185,8 @@
       "description": "Dimensions of globalisation, political and economic organisations, enabling factors, TNCs, transport, ICT, trade and how globalisation varies by country.",
       "chapterCode": "3",
       "chapterTitle": "3. Globalisation",
-      "topicCode": "3.1–3.3",
-      "topicTitle": "What are the causes of globalisation and why has it accelerated in recent decades?"
+      "topicCode": "3.4–3.6",
+      "topicTitle": "What are the impacts of globalisation for countries, different groups of people and cultures and the physical environment?"
     },
     {
       "specCode": "3.4–3.6",
@@ -213,8 +213,8 @@
       "description": "Economic and composite development indices, contrasting development trends, environmental and social challenges, ethical consumption and local resistance.",
       "chapterCode": "3",
       "chapterTitle": "3. Globalisation",
-      "topicCode": "3.7–3.9",
-      "topicTitle": "What are the consequences of globalisation for global development and the physical environment and how should different players respond?"
+      "topicCode": "3.4–3.6",
+      "topicTitle": "What are the impacts of globalisation for countries, different groups of people and cultures and the physical environment?"
     },
     {
       "specCode": "4A.1–4A.3",
@@ -227,8 +227,8 @@
       "description": "Economic sectors, changing functions of places, global and national influences on local places, inequality and measuring variation.",
       "chapterCode": "4A",
       "chapterTitle": "4A. Regenerating Places",
-      "topicCode": "4A.1–4A.3",
-      "topicTitle": "How and why do places vary? An in-depth study of the local place in which you live or study and one contrasting place"
+      "topicCode": "4A.4–4A.6",
+      "topicTitle": "Why might regeneration be needed?"
     },
     {
       "specCode": "4A.4–4A.6",
@@ -255,8 +255,8 @@
       "description": "Infrastructure investment, enterprise zones, grant schemes, urban development corporations, local enterprise partnerships, tourism and rebranding.",
       "chapterCode": "4A",
       "chapterTitle": "4A. Regenerating Places",
-      "topicCode": "4A.7–4A.9",
-      "topicTitle": "How is regeneration managed?"
+      "topicCode": "4A.4–4A.6",
+      "topicTitle": "Why might regeneration be needed?"
     },
     {
       "specCode": "4A.10–4A.12",
@@ -269,8 +269,8 @@
       "description": "Measuring regeneration success, urban and rural regeneration consequences, gentrification, displacement and evaluating change for different groups.",
       "chapterCode": "4A",
       "chapterTitle": "4A. Regenerating Places",
-      "topicCode": "4A.10–4A.12",
-      "topicTitle": "How successful is regeneration?"
+      "topicCode": "4A.4–4A.6",
+      "topicTitle": "Why might regeneration be needed?"
     },
     {
       "specCode": "4B.1–4B.3",
@@ -283,8 +283,8 @@
       "description": "UK population growth and structure, ageing, migration, population pyramids, and past and present influences on local places.",
       "chapterCode": "4B",
       "chapterTitle": "4B. Diverse Places",
-      "topicCode": "4B.1–4B.3",
-      "topicTitle": "How do population structures vary? An in-depth study of the local place in which you live or study and one contrasting place"
+      "topicCode": "4B.4–4B.6",
+      "topicTitle": "How do different people view diverse living spaces?"
     },
     {
       "specCode": "4B.4–4B.6",
@@ -311,8 +311,8 @@
       "description": "Internal and international migration, culturally diverse communities, rural in-migration, demographic change, segregation and community tensions.",
       "chapterCode": "4B",
       "chapterTitle": "4B. Diverse Places",
-      "topicCode": "4B.7–4B.9",
-      "topicTitle": "Why are there demographic and cultural tensions in diverse places?"
+      "topicCode": "4B.4–4B.6",
+      "topicTitle": "How do different people view diverse living spaces?"
     },
     {
       "specCode": "4B.10–4B.12",
@@ -325,8 +325,8 @@
       "description": "Managing demographic and cultural change, assessing income and wellbeing, national and local strategies, and consequences for urban and rural places.",
       "chapterCode": "4B",
       "chapterTitle": "4B. Diverse Places",
-      "topicCode": "4B.10–4B.12",
-      "topicTitle": "How successfully are cultural and demographic issues managed?"
+      "topicCode": "4B.4–4B.6",
+      "topicTitle": "How do different people view diverse living spaces?"
     },
     {
       "specCode": "5.1–5.3",
@@ -339,8 +339,8 @@
       "description": "Global hydrological cycle as a closed system, stores and fluxes, drainage basin open systems, water budgets and hydrographs.",
       "chapterCode": "5",
       "chapterTitle": "5. The Water Cycle and Water Insecurity",
-      "topicCode": "5.1–5.3",
-      "topicTitle": "What are the processes operating within the hydrological cycle from global to local scale?"
+      "topicCode": "5.4–5.6",
+      "topicTitle": "What factors influence the hydrological system over short- and long-term timescales?"
     },
     {
       "specCode": "5.4–5.6",
@@ -367,8 +367,8 @@
       "description": "Supply-demand mismatch, physical and economic water scarcity, hard and soft engineering, dam and transfer schemes, desalination and sustainable management.",
       "chapterCode": "5",
       "chapterTitle": "5. The Water Cycle and Water Insecurity",
-      "topicCode": "5.7–5.9",
-      "topicTitle": "How does water insecurity occur and why is it becoming such a global issue for the 21st century?"
+      "topicCode": "5.4–5.6",
+      "topicTitle": "What factors influence the hydrological system over short- and long-term timescales?"
     },
     {
       "specCode": "6.1–6.3",
@@ -381,8 +381,8 @@
       "description": "Carbon stores and fluxes, photosynthesis, respiration, decomposition, combustion, carbon pumps, thermohaline circulation and the greenhouse effect.",
       "chapterCode": "6",
       "chapterTitle": "6. The Carbon Cycle and Energy Security",
-      "topicCode": "6.1–6.3",
-      "topicTitle": "How does the carbon cycle operate to maintain planetary health?"
+      "topicCode": "6.4–6.6",
+      "topicTitle": "What are the consequences for people and the environment of our increasing demand for energy?"
     },
     {
       "specCode": "6.4–6.6",
@@ -409,8 +409,8 @@
       "description": "Biological carbon cycle under pressure, energy demand, permafrost and methane feedbacks, ocean acidification, climate projections and uncertainty, mitigation and adaptation.",
       "chapterCode": "6",
       "chapterTitle": "6. The Carbon Cycle and Energy Security",
-      "topicCode": "6.7–6.9",
-      "topicTitle": "How are the carbon and water cycles linked to the global climate system?"
+      "topicCode": "6.4–6.6",
+      "topicTitle": "What are the consequences for people and the environment of our increasing demand for energy?"
     },
     {
       "specCode": "7.1–7.3",
@@ -423,8 +423,8 @@
       "description": "Definitions of superpowers, emerging and regional powers, geopolitical power, historical patterns of power and the rise of emerging economies.",
       "chapterCode": "7",
       "chapterTitle": "7. Superpowers",
-      "topicCode": "7.1–7.3",
-      "topicTitle": "What are superpowers and how have changed over time?"
+      "topicCode": "7.4–7.6",
+      "topicTitle": "What are the impacts of superpowers on the global economy, political systems and the physical environment?"
     },
     {
       "specCode": "7.4–7.6",
@@ -451,8 +451,8 @@
       "description": "Resource frontiers, geopolitical tensions, military costs, impacts on developing countries and the future balance between existing and emerging powers.",
       "chapterCode": "7",
       "chapterTitle": "7. Superpowers",
-      "topicCode": "7.7–7.9",
-      "topicTitle": "What spheres of influence are contested by superpowers and what are the implications of this?"
+      "topicCode": "7.4–7.6",
+      "topicTitle": "What are the impacts of superpowers on the global economy, political systems and the physical environment?"
     },
     {
       "specCode": "8A.1–8A.3",
@@ -465,8 +465,8 @@
       "description": "Concepts of human development, GDP, GNI, HDI, variations in health and life expectancy, government roles and economic versus social development.",
       "chapterCode": "8A",
       "chapterTitle": "8A. Health, Human Rights and Intervention",
-      "topicCode": "8A.1–8A.3",
-      "topicTitle": "What is human development and why do levels vary from place to place?"
+      "topicCode": "8A.4–8A.6",
+      "topicTitle": "Why do human rights vary from place to place?"
     },
     {
       "specCode": "8A.4–8A.6",
@@ -493,8 +493,8 @@
       "description": "Geopolitical interventions, humanitarian intervention, military action, aid, arms sales, justifications and criticisms.",
       "chapterCode": "8A",
       "chapterTitle": "8A. Health, Human Rights and Intervention",
-      "topicCode": "8A.7–8A.9",
-      "topicTitle": "How are human rights used as arguments for political and military intervention?"
+      "topicCode": "8A.4–8A.6",
+      "topicTitle": "Why do human rights vary from place to place?"
     },
     {
       "specCode": "8A.10–8A.12",
@@ -507,8 +507,8 @@
       "description": "Measuring success of interventions, economic and human development outcomes, democracy and institutions, consequences of military intervention.",
       "chapterCode": "8A",
       "chapterTitle": "8A. Health, Human Rights and Intervention",
-      "topicCode": "8A.10–8A.12",
-      "topicTitle": "What are the outcomes of geopolitical interventions in terms of human development and human rights?"
+      "topicCode": "8A.4–8A.6",
+      "topicTitle": "Why do human rights vary from place to place?"
     },
     {
       "specCode": "8B.1–8B.3",
@@ -521,8 +521,8 @@
       "description": "Global migration trends, causes of migration, economic and social impacts, migration corridors and variations in migration policies.",
       "chapterCode": "8B",
       "chapterTitle": "8B. Migration, Identity and Sovereignty",
-      "topicCode": "8B.1–8B.3",
-      "topicTitle": "What are the impacts of globalisation on international migration?"
+      "topicCode": "8B.4–8B.6",
+      "topicTitle": "How are nation states defined and how have they evolved in a globalising world?"
     },
     {
       "specCode": "8B.4–8B.6",
@@ -549,8 +549,8 @@
       "description": "United Nations, IGOs, EU, NATO, WTO, peacekeeping, humanitarian agencies and the effects of global governance on sovereignty.",
       "chapterCode": "8B",
       "chapterTitle": "8B. Migration, Identity and Sovereignty",
-      "topicCode": "8B.7–8B.9",
-      "topicTitle": "What are the impacts of global organisations on managing global issues and conflicts?"
+      "topicCode": "8B.4–8B.6",
+      "topicTitle": "How are nation states defined and how have they evolved in a globalising world?"
     },
     {
       "specCode": "8B.10–8B.12",
@@ -563,8 +563,8 @@
       "description": "Globalisation, TNCs, supranational organisations, migration, nationalism, border controls and responses to threats to sovereignty.",
       "chapterCode": "8B",
       "chapterTitle": "8B. Migration, Identity and Sovereignty",
-      "topicCode": "8B.10–8B.12",
-      "topicTitle": "What are the threats to national sovereignty in a more globalised world?"
+      "topicCode": "8B.4–8B.6",
+      "topicTitle": "How are nation states defined and how have they evolved in a globalising world?"
     },
     {
       "specCode": "9GE0/03",
@@ -577,8 +577,8 @@
       "description": "Paper 3 structure, synoptic themes, compulsory content links, resource booklet and 8-, 18- and 24-mark extended writing.",
       "chapterCode": "EXAM",
       "chapterTitle": "Examination and fieldwork skills",
-      "topicCode": "9GE0/03",
-      "topicTitle": "Paper 3: synoptic investigation"
+      "topicCode": "9GE0/04",
+      "topicTitle": "Non-examination assessment: Independent Investigation"
     },
     {
       "specCode": "9GE0/04",
@@ -605,8 +605,8 @@
       "description": "Quantitative and qualitative geographical skills, sampling, data presentation, statistical tests, GIS, fieldwork safety and synoptic use.",
       "chapterCode": "EXAM",
       "chapterTitle": "Examination and fieldwork skills",
-      "topicCode": "SKILLS",
-      "topicTitle": "Geographical skills, fieldwork and statistical methods"
+      "topicCode": "9GE0/04",
+      "topicTitle": "Non-examination assessment: Independent Investigation"
     }
   ]
 }

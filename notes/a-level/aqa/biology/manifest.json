@@ -31,8 +31,8 @@
       "description": "Monomers, polymers, condensation and hydrolysis reactions, and the bonds that join biological molecules.",
       "chapterCode": "3.1",
       "chapterTitle": "Biological molecules",
-      "topicCode": "3.1.1",
-      "topicTitle": "Monomers and polymers"
+      "topicCode": "3.1.2",
+      "topicTitle": "Carbohydrates"
     },
     {
       "specCode": "3.1.2",
@@ -59,8 +59,8 @@
       "description": "Triglycerides, saturated and unsaturated fatty acids, phospholipids, the emulsion test and lipid functions.",
       "chapterCode": "3.1",
       "chapterTitle": "Biological molecules",
-      "topicCode": "3.1.3",
-      "topicTitle": "Lipids"
+      "topicCode": "3.1.2",
+      "topicTitle": "Carbohydrates"
     },
     {
       "specCode": "3.1.4.1",
@@ -129,8 +129,8 @@
       "description": "Structure of ATP, hydrolysis to ADP and phosphate, coupled reactions, phosphorylation and ATP synthesis by ATP synthase.",
       "chapterCode": "3.1",
       "chapterTitle": "Biological molecules",
-      "topicCode": "3.1.6",
-      "topicTitle": "ATP"
+      "topicCode": "3.1.5",
+      "topicTitle": "Nucleic acids are important information-carrying molecules"
     },
     {
       "specCode": "3.1.7",
@@ -143,8 +143,8 @@
       "description": "The biological properties of water: metabolite, solvent, heat capacity, latent heat of vaporisation, cohesion and surface tension.",
       "chapterCode": "3.1",
       "chapterTitle": "Biological molecules",
-      "topicCode": "3.1.7",
-      "topicTitle": "Water"
+      "topicCode": "3.1.5",
+      "topicTitle": "Nucleic acids are important information-carrying molecules"
     },
     {
       "specCode": "3.1.8",
@@ -157,8 +157,8 @@
       "description": "Roles of hydrogen, iron, sodium and phosphate ions in cells and organisms.",
       "chapterCode": "3.1",
       "chapterTitle": "Biological molecules",
-      "topicCode": "3.1.8",
-      "topicTitle": "Inorganic ions"
+      "topicCode": "3.1.5",
+      "topicTitle": "Nucleic acids are important information-carrying molecules"
     },
     {
       "specCode": "3.2.1.1",
@@ -213,8 +213,8 @@
       "description": "Binary fission, the cell cycle, mitosis and cytokinesis, cancer, and the root tip squash and mitotic index required practical.",
       "chapterCode": "3.2",
       "chapterTitle": "Cells",
-      "topicCode": "3.2.2",
-      "topicTitle": "All cells arise from other cells"
+      "topicCode": "3.2.1",
+      "topicTitle": "Cell structure"
     },
     {
       "specCode": "3.2.3",
@@ -227,8 +227,8 @@
       "description": "Diffusion, facilitated diffusion, osmosis, active transport, co-transport, and practical investigations of osmosis and membrane permeability.",
       "chapterCode": "3.2",
       "chapterTitle": "Cells",
-      "topicCode": "3.2.3",
-      "topicTitle": "Transport across cell membranes"
+      "topicCode": "3.2.1",
+      "topicTitle": "Cell structure"
     },
     {
       "specCode": "3.2.4",
@@ -241,8 +241,8 @@
       "description": "Antigens, phagocytosis, T and B lymphocytes, the primary and secondary immune responses, antibodies, HIV and monoclonal antibodies.",
       "chapterCode": "3.2",
       "chapterTitle": "Cells",
-      "topicCode": "3.2.4",
-      "topicTitle": "Cell recognition and the immune system"
+      "topicCode": "3.2.1",
+      "topicTitle": "Cell structure"
     },
     {
       "specCode": "3.3.1",
@@ -255,8 +255,8 @@
       "description": "How surface area to volume ratio limits diffusion, and the features of specialised exchange surfaces and mass transport systems.",
       "chapterCode": "3.3",
       "chapterTitle": "Organisms exchange substances with their environment",
-      "topicCode": "3.3.1",
-      "topicTitle": "Surface area to volume ratio"
+      "topicCode": "3.3.2",
+      "topicTitle": "Gas exchange"
     },
     {
       "specCode": "3.3.2",
@@ -283,8 +283,8 @@
       "description": "Enzymatic digestion of carbohydrates, lipids and proteins, bile salts, micelles and absorption in the ileum.",
       "chapterCode": "3.3",
       "chapterTitle": "Organisms exchange substances with their environment",
-      "topicCode": "3.3.3",
-      "topicTitle": "Digestion and absorption"
+      "topicCode": "3.3.2",
+      "topicTitle": "Gas exchange"
     },
     {
       "specCode": "3.3.4.1",
@@ -325,8 +325,8 @@
       "description": "Genes, alleles, homologous chromosomes, introns and exons, and the structure of eukaryotic and prokaryotic DNA.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.1",
-      "topicTitle": "DNA, genes and chromosomes"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.4.2",
@@ -353,8 +353,8 @@
       "description": "Gene and chromosome mutations, meiosis, crossing over, independent segregation and random fertilisation.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.3",
-      "topicTitle": "Genetic diversity can arise as a result of mutation or during meiosis"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.4.4",
@@ -367,8 +367,8 @@
       "description": "Natural selection, directional and stabilising selection, adaptations, antibiotic resistance and the aseptic techniques required practical.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.4",
-      "topicTitle": "Genetic diversity and adaptation"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.4.5",
@@ -381,8 +381,8 @@
       "description": "The biological species concept, courtship behaviour, taxonomy, binomial nomenclature and advances that clarify evolutionary relationships.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.5",
-      "topicTitle": "Species and taxonomy"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.4.6",
@@ -395,8 +395,8 @@
       "description": "Species richness, index of diversity, farming practices and the balance between conservation and food production.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.6",
-      "topicTitle": "Biodiversity within a community"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.4.7",
@@ -409,8 +409,8 @@
       "description": "Comparing DNA base sequences, mRNA and amino acid sequences, random sampling, mean values and standard deviation.",
       "chapterCode": "3.4",
       "chapterTitle": "Genetic information, variation and relationships between organisms",
-      "topicCode": "3.4.7",
-      "topicTitle": "Investigating diversity"
+      "topicCode": "3.4.2",
+      "topicTitle": "DNA and protein synthesis"
     },
     {
       "specCode": "3.5.1",
@@ -423,8 +423,8 @@
       "description": "The light-dependent and light-independent reactions of photosynthesis, limiting factors, chromatography and dehydrogenase practicals.",
       "chapterCode": "3.5",
       "chapterTitle": "Energy transfers in and between organisms",
-      "topicCode": "3.5.1",
-      "topicTitle": "Photosynthesis (A-level only)"
+      "topicCode": "3.5.2",
+      "topicTitle": "Respiration (A-level only)"
     },
     {
       "specCode": "3.5.2",
@@ -451,8 +451,8 @@
       "description": "Gross and net primary production, energy transfer between trophic levels, productivity calculations and farming practices.",
       "chapterCode": "3.5",
       "chapterTitle": "Energy transfers in and between organisms",
-      "topicCode": "3.5.3",
-      "topicTitle": "Energy and ecosystems (A-level only)"
+      "topicCode": "3.5.2",
+      "topicTitle": "Respiration (A-level only)"
     },
     {
       "specCode": "3.5.4",
@@ -465,8 +465,8 @@
       "description": "The nitrogen cycle, the phosphorus cycle, saprobionts, mycorrhizae, leaching, eutrophication and fertilisers.",
       "chapterCode": "3.5",
       "chapterTitle": "Energy transfers in and between organisms",
-      "topicCode": "3.5.4",
-      "topicTitle": "Nutrient cycles (A-level only)"
+      "topicCode": "3.5.2",
+      "topicTitle": "Respiration (A-level only)"
     },
     {
       "specCode": "3.6.1.1",
@@ -549,8 +549,8 @@
       "description": "Antagonistic muscle pairs, sarcomere structure, the sliding filament theory, neuromuscular junctions and energy sources for contraction.",
       "chapterCode": "3.6",
       "chapterTitle": "Organisms respond to changes in their internal and external environments",
-      "topicCode": "3.6.3",
-      "topicTitle": "Skeletal muscles are stimulated to contract by nerves and act as effectors (A-level only)"
+      "topicCode": "3.6.2",
+      "topicTitle": "Nervous coordination"
     },
     {
       "specCode": "3.6.4.1",
@@ -605,8 +605,8 @@
       "description": "Genetic crosses, dominant and recessive alleles, codominance, multiple alleles, sex linkage, epistasis and the chi-squared test.",
       "chapterCode": "3.7",
       "chapterTitle": "Genetics, populations, evolution and ecosystems",
-      "topicCode": "3.7.1",
-      "topicTitle": "Inheritance (A-level only)"
+      "topicCode": "3.7.2",
+      "topicTitle": "Populations (A-level only)"
     },
     {
       "specCode": "3.7.2",
@@ -633,8 +633,8 @@
       "description": "Natural selection, genetic drift, allopatric and sympatric speciation, isolating mechanisms, adaptive radiation and extinction.",
       "chapterCode": "3.7",
       "chapterTitle": "Genetics, populations, evolution and ecosystems",
-      "topicCode": "3.7.3",
-      "topicTitle": "Evolution may lead to speciation (A-level only)"
+      "topicCode": "3.7.2",
+      "topicTitle": "Populations (A-level only)"
     },
     {
       "specCode": "3.7.4",
@@ -647,8 +647,8 @@
       "description": "Ecosystems, niches, carrying capacity, competition, predation, succession and required practical 12 sampling.",
       "chapterCode": "3.7",
       "chapterTitle": "Genetics, populations, evolution and ecosystems",
-      "topicCode": "3.7.4",
-      "topicTitle": "Populations in ecosystems (A-level only)"
+      "topicCode": "3.7.2",
+      "topicTitle": "Populations (A-level only)"
     },
     {
       "specCode": "3.8.1",
@@ -661,8 +661,8 @@
       "description": "How substitutions, insertions and deletions affect codons, amino acid sequences, protein structure and phenotype.",
       "chapterCode": "3.8",
       "chapterTitle": "The control of gene expression",
-      "topicCode": "3.8.1",
-      "topicTitle": "Alteration of the sequence of bases in DNA can alter the structure of proteins (A-level only)"
+      "topicCode": "3.8.2",
+      "topicTitle": "Gene expression is controlled by a number of features"
     },
     {
       "specCode": "3.8.2.1",
@@ -717,8 +717,8 @@
       "description": "Genome sequencing projects, proteomes of simple and complex organisms, vaccine production and automated sequencing.",
       "chapterCode": "3.8",
       "chapterTitle": "The control of gene expression",
-      "topicCode": "3.8.3",
-      "topicTitle": "Using genome projects (A-level only)"
+      "topicCode": "3.8.2",
+      "topicTitle": "Gene expression is controlled by a number of features"
     },
     {
       "specCode": "3.8.4.1",

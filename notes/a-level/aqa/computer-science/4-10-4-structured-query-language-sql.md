@@ -1,55 +1,18 @@
 **Specification:** AQA A-Level Computer Science 7517 — 4.10.4 Structured Query Language (SQL).
 
-## 1. Retrieving data
+## 1. Specification content
 
-The basic query structure is:
+Be able to use SQL to retrieve, update, insert and delete data from multiple tables of a relational database. Be able to use SQL to define a database table.
 
-    SELECT columns
-    FROM table
-    WHERE condition
-    GROUP BY columns
-    HAVING condition
-    ORDER BY columns [ASC|DESC];
+## 2. Detail and application
 
-Use **SELECT * FROM Student** to return all columns. The **WHERE** clause filters rows with comparisons (=, <>, <, >, <=, >=), AND/OR/NOT, BETWEEN, IN, IS NULL and LIKE wildcards (% for any sequence, _ for one character). **ORDER BY** sorts results. Aggregate functions include COUNT, SUM, AVG, MIN and MAX; **GROUP BY** groups rows and **HAVING** filters groups after aggregation.
+- **How to apply it:** In a 4.10.4 question, link structured query language (sql) to the scenario and use the exact specification term in your answer.
 
-**Joins** combine related rows. An inner join returns rows where the join condition matches:
+## 3. Exam tip and common mistake
 
-    SELECT Student.FirstName, Course.Title
-    FROM Student
-    JOIN Enrolment ON Student.StudentID = Enrolment.StudentID
-    JOIN Course ON Enrolment.CourseID = Course.CourseID
-    WHERE Course.Credits >= 20;
+- **Exam tip:** In a 4.10.4 answer, write the SQL or normalisation step exactly, then explain what the query or key constraint achieves.
+- **Common mistake:** Do not confuse entities, attributes and relationships, or forget data types and primary/foreign keys.
 
-## 2. Changing data
+## 4. Specification link
 
-- **INSERT INTO** table (columns) VALUES (values); adds a row.
-- **UPDATE** table SET column = value WHERE condition; changes existing rows. Omitting WHERE updates every row.
-- **DELETE FROM** table WHERE condition; removes rows. Omitting WHERE deletes all rows.
-
-## 3. Defining tables
-
-**CREATE TABLE** defines columns with data types and constraints:
-
-    CREATE TABLE Enrolment (
-        StudentID INTEGER NOT NULL,
-        CourseID INTEGER NOT NULL,
-        EnrolDate DATE,
-        Grade CHAR(1),
-        PRIMARY KEY (StudentID, CourseID),
-        FOREIGN KEY (StudentID) REFERENCES Student(StudentID),
-        FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
-    );
-
-Common data types include INTEGER, REAL/DECIMAL, CHAR/VARCHAR, DATE and BOOLEAN. Constraints include PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE and CHECK. Primary keys guarantee entity integrity; foreign keys enforce referential integrity.
-
-## 4. Exam tips
-
-- Write keywords consistently and end statements with a semicolon.
-- Qualify ambiguous column names with table names in joins.
-- Use WHERE before GROUP BY; HAVING filters groups, not individual rows.
-- Always include WHERE in UPDATE/DELETE unless every row should change.
-
-## 5. Specification link
-
-AQA 7517, 4.10.4 Structured Query Language (SQL): retrieving, updating, inserting and deleting data across multiple tables, and defining database tables.
+AQA A-Level Computer Science 7517, 4.10.4 Structured Query Language (SQL).

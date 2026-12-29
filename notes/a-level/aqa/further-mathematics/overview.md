@@ -24,7 +24,7 @@ June 2027 exams are **Paper 1 (7367/1) on Thursday 20 May, afternoon**, **Paper 
 
 ## 4. How to use these notes
 
-Every note starts with its AQA content code and covers a cluster of related spec points: key definitions and formulae, methods, worked examples, exam tips and common mistakes. Revise a section, then attempt past-paper questions on mixed topics because Papers 1 and 2 are synoptic across A–J. Use Appendix B of the specification to check which formulae and identities you must know and how they are used. A calculator is permitted; check that your model meets AQA's calculator rules.
+There are 189 leaf notes: one for each numbered AQA spec sub-point across OT1–OT3, the compulsory core A–J and all three optional applications. Every leaf starts with its AQA content code and gives the key definitions and formulae, method, a worked example, exam tips and common mistakes. Revise a section, then attempt past-paper questions on mixed topics because Papers 1 and 2 are synoptic across A–J. Use Appendix B of the specification to check which formulae and identities you must know and how they are used. A calculator is permitted; check that your model meets AQA's calculator rules.
 
 ## 5. Common mistakes
 

@@ -633,8 +633,8 @@
       "description": "A force field is a region where an object experiences a non-contact force.",
       "chapterCode": "3.7",
       "chapterTitle": "Fields and their consequences",
-      "topicCode": "3.7.1",
-      "topicTitle": "Fields"
+      "topicCode": "3.7.2",
+      "topicTitle": "Gravitational fields"
     },
     {
       "specCode": "3.7.2.1",
@@ -1263,8 +1263,8 @@
       "description": "The heart produces electrical signals as its muscle depolarises and repolarises; these potentials spread through body tissue to the skin and are detected by electrodes.",
       "chapterCode": "3.10",
       "chapterTitle": "Medical physics",
-      "topicCode": "3.10.3",
-      "topicTitle": "Biological measurement"
+      "topicCode": "3.10.2",
+      "topicTitle": "Physics of the ear"
     },
     {
       "specCode": "3.10.4.1",
@@ -1893,8 +1893,8 @@
       "description": "An analogue signal varies continuously and can take any value within a range, for example the voltage from a microphone.",
       "chapterCode": "3.13",
       "chapterTitle": "Electronics",
-      "topicCode": "3.13.2",
-      "topicTitle": "Analogue and digital signals"
+      "topicCode": "3.13.1",
+      "topicTitle": "Discrete semiconductor devices"
     },
     {
       "specCode": "3.13.3.1",

@@ -29,10 +29,10 @@
       "path": "a-level/edexcel/mathematics/pure-1-1-proof.md",
       "tier": "A-Level",
       "description": "A proof starts from stated assumptions and moves by logical steps to a conclusion. Know proof by deduction, proof by exhaustion, dispro.",
-      "chapterCode": "PURE-1",
-      "chapterTitle": "Proof",
-      "topicCode": "P1.1",
-      "topicTitle": "Structure of mathematical proof"
+      "chapterCode": "PURE-2",
+      "chapterTitle": "Algebra and functions",
+      "topicCode": "P2.1–2.2",
+      "topicTitle": "Indices and surds"
     },
     {
       "specCode": "2.1",
@@ -325,8 +325,8 @@
       "description": "Choose an arithmetic model for constant absolute change and a geometric model for constant percentage change.",
       "chapterCode": "PURE-4",
       "chapterTitle": "Sequences and series",
-      "topicCode": "P4.6",
-      "topicTitle": "Modelling with sequences and series"
+      "topicCode": "P4.4–4.5",
+      "topicTitle": "Arithmetic and geometric sequences and series"
     },
     {
       "specCode": "5.1",
@@ -897,10 +897,10 @@
       "path": "a-level/edexcel/mathematics/stats-1-1-sampling.md",
       "tier": "A-Level",
       "description": "A population is the whole set of items under consideration; a sample is a subset used to make inferences. A census measures every membe.",
-      "chapterCode": "STATS-1",
-      "chapterTitle": "Statistical sampling",
-      "topicCode": "S1.1",
-      "topicTitle": "Statistical sampling"
+      "chapterCode": "PURE-10",
+      "chapterTitle": "Vectors",
+      "topicCode": "P10.4–10.5",
+      "topicTitle": "Position vectors, distance and vector contexts"
     },
     {
       "specCode": "2.1",
@@ -966,10 +966,10 @@
       "path": "a-level/edexcel/mathematics/stats-large-data-set.md",
       "tier": "A-Level",
       "description": "Edexcel A-Level Mathematics 9MA0 large data set: weather variables, units, missing values, data interpretation and exam questions.",
-      "chapterCode": "STATS-LDS",
-      "chapterTitle": "Large data set",
-      "topicCode": "LDS",
-      "topicTitle": "Large data set: weather data",
+      "chapterCode": "STATS-2",
+      "chapterTitle": "Data presentation and interpretation",
+      "topicCode": "S2.3–2.4",
+      "topicTitle": "Measures of central tendency, variation, standard deviation and outliers",
       "order": 69
     },
     {
@@ -1053,8 +1053,8 @@
       "description": "Choose between binomial, Normal, Poisson or another model using the nature of the variable: discrete counts with fixed independent tria.",
       "chapterCode": "STATS-4",
       "chapterTitle": "Statistical distributions",
-      "topicCode": "S4.3",
-      "topicTitle": "Choosing a probability distribution"
+      "topicCode": "S4.1–4.2",
+      "topicTitle": "Binomial and Normal distributions"
     },
     {
       "specCode": "5.1",
@@ -1095,8 +1095,8 @@
       "description": "When X\\sim N(\\mu,\\sigma^2) with known \\sigma, test H_0:\\mu=\\mu_0 by standardising Z=\\frac{\\bar X-\\mu_0}{\\sigma/\\sqrt n}\\sim N(0,1) unde.",
       "chapterCode": "STATS-5",
       "chapterTitle": "Statistical hypothesis testing",
-      "topicCode": "S5.3",
-      "topicTitle": "Hypothesis test for a Normal mean"
+      "topicCode": "S5.1–5.2",
+      "topicTitle": "Hypothesis testing language, correlation and the binomial test"
     },
     {
       "specCode": "6.1",
@@ -1107,10 +1107,10 @@
       "path": "a-level/edexcel/mathematics/mech-6-1-quantities-units.md",
       "tier": "A-Level",
       "description": "Mechanics uses base SI units: metre (m), kilogram (kg) and second (s). Derived units include newton (N = kg m s^{-2}), joule (J = N m).",
-      "chapterCode": "MECH-6",
-      "chapterTitle": "Quantities and units in mechanics",
-      "topicCode": "M6.1",
-      "topicTitle": "Quantities and units in mechanics"
+      "chapterCode": "STATS-5",
+      "chapterTitle": "Statistical hypothesis testing",
+      "topicCode": "S5.1–5.2",
+      "topicTitle": "Hypothesis testing language, correlation and the binomial test"
     },
     {
       "specCode": "7.1",
@@ -1165,8 +1165,8 @@
       "description": "For displacement s(t): velocity v=\\frac{ds}{dt} and acceleration a=\\frac{dv}{dt}=\\frac{d^2s}{dt^2}. Conversely, integrate to go from ac.",
       "chapterCode": "MECH-7",
       "chapterTitle": "Kinematics",
-      "topicCode": "M7.4",
-      "topicTitle": "Calculus in kinematics"
+      "topicCode": "M7.1–7.3",
+      "topicTitle": "Kinematics: motion graphs and constant acceleration"
     },
     {
       "specCode": "7.5",
@@ -1179,8 +1179,8 @@
       "description": "Treat projectile motion as independent horizontal and vertical components, with negligible air resistance unless stated. Horizontal acc.",
       "chapterCode": "MECH-7",
       "chapterTitle": "Kinematics",
-      "topicCode": "M7.5",
-      "topicTitle": "Projectiles and motion under gravity"
+      "topicCode": "M7.1–7.3",
+      "topicTitle": "Kinematics: motion graphs and constant acceleration"
     },
     {
       "specCode": "8.1",
@@ -1263,8 +1263,8 @@
       "description": "Friction acts parallel to a surface and opposes relative motion or tendency to move. The limiting friction model is F_f\\le\\mu R; when t.",
       "chapterCode": "MECH-8",
       "chapterTitle": "Forces and Newton's laws",
-      "topicCode": "M8.6",
-      "topicTitle": "Friction"
+      "topicCode": "M8.4–8.5",
+      "topicTitle": "Newton's third law, connected particles and resolving forces"
     },
     {
       "specCode": "9.1",
@@ -1275,10 +1275,10 @@
       "path": "a-level/edexcel/mathematics/mech-9-1-moments.md",
       "tier": "A-Level",
       "description": "The moment of a force about a point is F\\times d, where d is the perpendicular distance from the point to the line of action of the for.",
-      "chapterCode": "MECH-9",
-      "chapterTitle": "Moments",
-      "topicCode": "M9.1",
-      "topicTitle": "Moments and equilibrium of rigid bodies"
+      "chapterCode": "MECH-8",
+      "chapterTitle": "Forces and Newton's laws",
+      "topicCode": "M8.4–8.5",
+      "topicTitle": "Newton's third law, connected particles and resolving forces"
     }
   ]
 }
