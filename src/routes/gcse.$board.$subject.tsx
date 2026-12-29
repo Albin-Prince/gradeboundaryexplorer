@@ -1,7 +1,15 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
 import { BoundariesTable } from "@/components/hub/BoundariesTable";
-import { BoundariesTrendChart } from "@/components/hub/BoundariesTrendChart";
+
+// Recharts is heavy and only needed for this chart. Load it after the page
+// shell paints so the table and calculator are not blocked by the chart bundle.
+const BoundariesTrendChart = lazy(() =>
+  import("@/components/hub/BoundariesTrendChart").then((module) => ({
+    default: module.BoundariesTrendChart,
+  })),
+);
 import { GradeCalculator } from "@/components/hub/GradeCalculator";
 import { PaperOnlyHub } from "@/components/hub/PaperOnlyHub";
 import { PapersSection } from "@/components/hub/PapersSection";
@@ -475,7 +483,17 @@ function BoundaryHubPage({
               </div>
             ) : (
               <>
-                <BoundariesTrendChart qual="GCSE" data={view} tier={tier} option={selectedOption} />
+                <Suspense
+                  fallback={
+                    <div
+                      className="card-panel min-h-[320px] animate-pulse p-6"
+                      aria-label="Loading grade boundary trend chart"
+                      role="status"
+                    />
+                  }
+                >
+                  <BoundariesTrendChart qual="GCSE" data={view} tier={tier} option={selectedOption} />
+                </Suspense>
                 <div id="calculator" className="scroll-mt-24">
                   <GradeCalculator qual="GCSE" data={view} tier={tier} option={selectedOption} />
                 </div>

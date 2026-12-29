@@ -475,7 +475,7 @@ export function MobileNav({
               className="pressable mb-3 flex w-full items-center gap-2 rounded-lg border border-violet-200 bg-violet-50/60 px-3 py-2.5 text-left text-[13.5px] font-medium text-violet-900 transition-colors hover:bg-violet-50"
             >
               <Search className="h-4 w-4 shrink-0 text-violet-700" aria-hidden="true" />
-              Search subjects, boards or codes…
+              Search notes, courses or subjects…
             </button>
 
             <nav aria-label="Mobile" className="min-w-0">

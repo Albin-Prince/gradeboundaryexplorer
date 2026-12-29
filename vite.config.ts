@@ -140,6 +140,15 @@ export default defineConfig(() => {
     ],
     build: {
       rollupOptions: {
+        output: {
+          // KaTeX is large and is only needed by pages that render notes math.
+          // Keep it out of the shared entry chunk so other pages do not load it.
+          manualChunks(id) {
+            if (id.includes("node_modules/katex")) return "katex";
+            if (id.includes("node_modules/marked")) return "marked";
+            return undefined;
+          },
+        },
         treeshake: {
           // Data JSON has no side effects. Without this, the eager JSON.parse
           // in every route module keeps the whole boundary dataset in the

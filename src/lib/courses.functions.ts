@@ -2,7 +2,6 @@ import { createServerFn } from "@tanstack/react-start";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { supabase } from "@/integrations/supabase/client";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { Database } from "@/integrations/supabase/types";
 import { assertAdmin } from "./is-admin.functions";
@@ -43,7 +42,12 @@ function slugify(s: string) {
 // Public pages must not perform one Storage signing request per paper button.
 // Stored files are signed lazily only when a visitor opens one.
 
+async function readSupabase() {
+  return (await import("@/integrations/supabase/client")).supabase;
+}
+
 export const listCoursesPublic = createServerFn({ method: "GET" }).handler(async () => {
+  const supabase = await readSupabase();
   const { data, error } = await supabase
     .from("courses")
     .select("id, slug, title, exam_board, qualification, sort_order, notes_repo_path")
@@ -64,6 +68,7 @@ export const getCoursePublic = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
+    const supabase = await readSupabase();
     const { data: c, error } = await supabase
       .from("courses")
       .select(
@@ -97,6 +102,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data }) => {
+    const supabase = await readSupabase();
     const { data: course, error: ec } = await supabase
       .from("courses")
       .select("id, slug, title, exam_board, notes_repo_path")
@@ -155,6 +161,7 @@ export const getSectionPublic = createServerFn({ method: "POST" })
 export const signPaperButton = createServerFn({ method: "POST" })
   .validator(z.object({ id: z.string().uuid() }))
   .handler(async ({ data }) => {
+    const supabase = await readSupabase();
     const { data: button, error } = await supabase
       .from("paper_buttons")
       .select("id, url, storage_path")

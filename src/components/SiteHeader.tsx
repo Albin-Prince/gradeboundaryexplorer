@@ -373,8 +373,8 @@ export function SiteHeader() {
                 setSearchOpen(true);
               }}
               className="pressable grid h-10 w-10 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:h-9 xl:w-9"
-              aria-label="Search subjects and qualifications"
-              title="Search"
+              aria-label="Search notes, courses and subjects"
+              title="Search notes, courses and subjects"
             >
               <Search className="h-[17px] w-[17px]" aria-hidden="true" />
             </button>

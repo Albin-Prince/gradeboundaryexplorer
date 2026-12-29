@@ -3,12 +3,29 @@ import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 
 import { boardTheme } from "@/lib/board-theme";
+import {
+  isGlobalSearchReady,
+  prefetchGlobalSearch,
+  searchGlobal,
+  type GlobalSearchHit,
+} from "@/lib/global-search";
 import { searchSubjects, type SubjectHit as Hit } from "@/lib/subject-search";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
+type DisplayHit = {
+  key: string;
+  kind: "subject" | "note" | "course";
+  title: string;
+  subtitle: string;
+  badge: string;
+  board: string;
+  subjectHit?: Hit;
+  url?: string;
+};
+
 export function SearchField({
   onNavigate,
-  placeholder = "Search subject or code…",
+  placeholder = "Search notes, courses or subjects…",
   variant = "compact",
 }: {
   onNavigate?: () => void;
@@ -20,8 +37,15 @@ export function SearchField({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [globalHits, setGlobalHits] = useState<GlobalSearchHit[]>([]);
+  const [globalLoading, setGlobalLoading] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // The notes and course index is fetched only when someone opens search.
+  useEffect(() => {
+    if (variant === "prominent") void prefetchGlobalSearch();
+  }, [variant]);
 
   // Close on any outside click, including the desktop field that has no
   // onNavigate callback.
@@ -33,7 +57,7 @@ export function SearchField({
     return () => document.removeEventListener("mousedown", onDown);
   }, []);
 
-  // Support `/` shortcut on prominent search bars or desktop header field
+  // Support Cmd/Ctrl+K on prominent search bars or the desktop header field.
   useEffect(() => {
     if (variant !== "compact") return;
     const onKey = (event: KeyboardEvent) => {
@@ -42,6 +66,7 @@ export function SearchField({
           event.preventDefault();
           inputRef.current.focus();
           setOpen(true);
+          void prefetchGlobalSearch();
         }
       }
     };
@@ -49,28 +74,90 @@ export function SearchField({
     return () => document.removeEventListener("keydown", onKey);
   }, [variant]);
 
-  const hits = useMemo(() => searchSubjects(query), [query]);
-  const activeIndex = hits.length > 0 ? Math.min(active, hits.length - 1) : -1;
-  const showList = open && query.trim().length >= 2;
+  const needle = query.trim();
+  const subjectHits = useMemo(() => searchSubjects(query), [query]);
+
+  useEffect(() => {
+    if (needle.length < 2) {
+      setGlobalHits([]);
+      setGlobalLoading(false);
+      return;
+    }
+    let cancelled = false;
+    const apply = () => {
+      if (cancelled) return;
+      setGlobalHits(searchGlobal(needle, 10));
+      setGlobalLoading(false);
+    };
+    if (isGlobalSearchReady()) {
+      apply();
+      return;
+    }
+    setGlobalLoading(true);
+    void prefetchGlobalSearch().then(apply);
+    return () => {
+      cancelled = true;
+    };
+  }, [needle]);
+
+  const results = useMemo<DisplayHit[]>(() => {
+    const lower = needle.toLowerCase();
+    const subjects: DisplayHit[] = subjectHits.map((hit) => ({
+      key: `subject:${hit.qual}:${hit.board}:${hit.subject}`,
+      kind: "subject",
+      title: hit.label,
+      subtitle: `${hit.qual} · past papers, boundaries and notes`,
+      badge: hit.board,
+      board: hit.board,
+      subjectHit: hit,
+    }));
+    const globals: DisplayHit[] = globalHits.map((hit) => ({
+      key: `${hit.kind}:${hit.url}`,
+      kind: hit.kind,
+      title: hit.title,
+      subtitle: hit.subtitle,
+      badge: hit.code,
+      board: hit.board,
+      url: hit.url,
+    }));
+    const subjectFirst =
+      subjects.length > 0 &&
+      subjects.some((item) => {
+        const label = item.title.toLowerCase();
+        return label === lower || label.startsWith(lower);
+      });
+    const merged = subjectFirst
+      ? [...subjects.slice(0, 3), ...globals, ...subjects.slice(3)]
+      : [...globals, ...subjects];
+    return merged.slice(0, 14);
+  }, [globalHits, needle, subjectHits]);
+
+  const activeIndex = results.length > 0 ? Math.min(active, results.length - 1) : -1;
+  const showList = open && needle.length >= 2;
   const optionId = (index: number) => `${listboxId}-option-${index}`;
   const activeOptionId = activeIndex >= 0 ? optionId(activeIndex) : undefined;
 
-  const go = (hit: Hit) => {
+  const go = (hit: DisplayHit) => {
     setOpen(false);
     setQuery("");
     onNavigate?.();
-    if (hit.qual === "A-Level") {
+    if (hit.kind === "subject" && hit.subjectHit) {
+      const subject = hit.subjectHit;
+      if (subject.qual === "A-Level") {
+        navigate({
+          to: "/courses/a-level/$board/$subject/",
+          params: { board: subject.board.toLowerCase(), subject: subject.subjectPath },
+        });
+        return;
+      }
       navigate({
-        to: "/courses/a-level/$board/$subject/",
-        params: { board: hit.board.toLowerCase(), subject: hit.subjectPath },
+        to: "/gcse/$board/$subject/",
+        params: { board: boardSlug(subject.board), subject: subjectSlug(subject.subject) },
+        search: { tier: undefined, option: undefined },
       });
       return;
     }
-    navigate({
-      to: "/gcse/$board/$subject/",
-      params: { board: boardSlug(hit.board), subject: subjectSlug(hit.subject) },
-      search: { tier: undefined, option: undefined },
-    });
+    if (hit.url) window.location.assign(hit.url);
   };
 
   return (
@@ -89,31 +176,36 @@ export function SearchField({
         aria-controls={listboxId}
         aria-autocomplete="list"
         aria-activedescendant={showList ? activeOptionId : undefined}
-        aria-label="Search GCSE or A-Level subjects"
+        aria-label="Search notes, courses and subjects"
         autoComplete="off"
         value={query}
         onChange={(event) => {
           setQuery(event.target.value);
           setActive(0);
           setOpen(true);
+          void prefetchGlobalSearch();
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          setOpen(true);
+          void prefetchGlobalSearch();
+        }}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             setOpen(false);
             return;
           }
-          if (!hits.length) return;
+          if (!results.length) return;
           if (event.key === "ArrowDown") {
             event.preventDefault();
             setOpen(true);
-            setActive((current) => (Math.min(current, hits.length - 1) + 1) % hits.length);
+            setActive((current) => (Math.min(current, results.length - 1) + 1) % results.length);
           }
           if (event.key === "ArrowUp") {
             event.preventDefault();
             setOpen(true);
             setActive(
-              (current) => (Math.min(current, hits.length - 1) - 1 + hits.length) % hits.length,
+              (current) =>
+                (Math.min(current, results.length - 1) - 1 + results.length) % results.length,
             );
           }
           if (event.key === "Home" && open) {
@@ -122,11 +214,11 @@ export function SearchField({
           }
           if (event.key === "End" && open) {
             event.preventDefault();
-            setActive(hits.length - 1);
+            setActive(results.length - 1);
           }
           if (event.key === "Enter" && showList) {
             event.preventDefault();
-            if (hits[activeIndex]) go(hits[activeIndex]);
+            if (results[activeIndex]) go(results[activeIndex]);
           }
         }}
         placeholder={placeholder}
@@ -147,22 +239,24 @@ export function SearchField({
 
       {showList ? (
         <div className="absolute left-0 right-0 top-full z-50 mt-1.5 overflow-hidden rounded-lg border border-[#e2e8f0] bg-white shadow-lg">
-          {hits.length === 0 ? (
+          {results.length === 0 ? (
             <p className="px-4 py-4 text-sm text-[#475569]" role="status">
-              No subject matches &ldquo;{query}&rdquo;.
+              {globalLoading
+                ? "Loading notes and courses…"
+                : `No notes, courses or subjects match “${query}”.`}
             </p>
           ) : (
             <>
               <ul
                 id={listboxId}
                 role="listbox"
-                aria-label="Subject results"
+                aria-label="Search results"
                 className="max-h-[min(60vh,420px)] overflow-y-auto p-1.5"
               >
-                {hits.map((hit, index) => {
+                {results.map((hit, index) => {
                   const theme = boardTheme(hit.board);
                   return (
-                    <li key={hit.qual + hit.board + hit.subject} role="presentation">
+                    <li key={hit.key} role="presentation">
                       <button
                         id={optionId(index)}
                         type="button"
@@ -172,20 +266,22 @@ export function SearchField({
                         onMouseEnter={() => setActive(index)}
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => go(hit)}
-                        className={`flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 text-left transition-colors ${
+                        className={`flex w-full items-center justify-between gap-2.5 rounded-md px-2.5 py-2 text-left transition-colors ${
                           index === activeIndex ? "bg-[#eff6ff]" : "hover:bg-[#f8fafc]"
                         }`}
                       >
-                        <span className="min-w-0">
+                        <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold text-[#0f172a]">
-                            {hit.label}
+                            {hit.title}
                           </span>
-                          <span className="text-xs text-[#475569]">{hit.qual}</span>
+                          <span className="block truncate text-xs text-[#475569]">
+                            {hit.subtitle}
+                          </span>
                         </span>
                         <span
-                          className={`shrink-0 rounded border px-1.5 py-0.5 text-[11px] font-semibold ${theme.badge}`}
+                          className={`max-w-[34%] shrink-0 truncate rounded border px-1.5 py-0.5 text-[11px] font-semibold ${theme.badge}`}
                         >
-                          {hit.board}
+                          {hit.badge}
                         </span>
                       </button>
                     </li>
@@ -193,7 +289,9 @@ export function SearchField({
                 })}
               </ul>
               <p className="border-t border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-[11px] text-[#475569]">
-                {hits.length} {hits.length === 1 ? "result" : "results"} · use arrow keys and Enter
+                {globalLoading
+                  ? "Loading more notes and courses…"
+                  : `${results.length} ${results.length === 1 ? "result" : "results"} · use arrow keys and Enter`}
               </p>
             </>
           )}
@@ -295,10 +393,10 @@ export function SubjectSearchPanel({
         onClick={onClose}
         className="absolute inset-0 bg-[#0f172a]/50 backdrop-blur-[2px]"
       />
-      <div className="relative mx-auto mt-20 w-[min(92vw,560px)] rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-xl">
+      <div className="relative mx-auto mt-16 w-[min(94vw,560px)] rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-xl sm:mt-20">
         <div className="mb-3 flex items-center justify-between gap-3">
           <p id="subject-search-title" className="text-sm font-semibold text-[#0f172a]">
-            Find subject or qualification
+            Search notes, courses and subjects
           </p>
           <button
             type="button"
@@ -311,8 +409,8 @@ export function SubjectSearchPanel({
         </div>
         <SearchField onNavigate={onClose} variant="prominent" />
         <p className="mt-3 text-xs text-[#475569]">
-          Type at least two letters, then press Enter or select a result. Search by subject, board,
-          or qualification.
+          Type at least two letters to search every note, course page, subject and board. Use the
+          arrow keys and Enter to open a result.
         </p>
       </div>
     </div>
