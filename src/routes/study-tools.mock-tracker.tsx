@@ -1,8 +1,14 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-import { MockTrackerPage } from "@/components/mocks/MockTrackerPage";
 import { InfoNote, ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+
+const MockTrackerPage = lazy(() =>
+  import("@/components/mocks/MockTrackerPage").then((module) => ({
+    default: module.MockTrackerPage,
+  })),
+);
 
 export const Route = createFileRoute("/study-tools/mock-tracker")({
   head: () =>
@@ -41,7 +47,17 @@ function StudyMockTrackerPage() {
           </InfoNote>
         </div>
         <div className="mt-6">
-          <MockTrackerPage signInHref="/study-tools/mock-tracker/" showHero={false} />
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                aria-label="Loading mock tracker"
+                className="card-panel min-h-[60vh] animate-pulse p-6"
+              />
+            }
+          >
+            <MockTrackerPage signInHref="/study-tools/mock-tracker/" showHero={false} />
+          </Suspense>
         </div>
       </div>
     </div>

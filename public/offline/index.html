@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="robots" content="noindex" />
+    <title>You are offline — Grade Explorer</title>
+    <meta
+      name="description"
+      content="You are offline. Pages you opened earlier, such as revision notes, are still available."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { --ink: #0f172a; --muted: #475569; --blue: #1e40af; --line: #e2e8f0; --soft: #f8fafc; }
+      * { box-sizing: border-box; }
+      html { scrollbar-gutter: stable; }
+      body { margin: 0; min-height: 100vh; background: var(--soft); color: var(--ink); font: 15px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+      header { border-bottom: 1px solid var(--line); background: #fff; }
+      .bar { max-width: 960px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 10px; font-weight: 700; }
+      .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--blue); color: #fff; font-size: 14px; }
+      main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 64px 20px 48px; }
+      .eyebrow { margin: 0; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+      h1 { margin: 10px 0 0; font-family: Newsreader, Georgia, "Times New Roman", serif; font-size: clamp(32px, 5vw, 44px); line-height: 1.1; letter-spacing: -.02em; }
+      p.lede { margin: 16px 0 0; max-width: 56ch; color: var(--muted); font-size: 16px; line-height: 1.7; }
+      .hint { margin: 20px 0 0; padding: 14px 16px; border: 1px solid #bfdbfe; border-radius: 8px; background: #eff6ff; color: #1e3a8a; font-size: 14px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+      a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+      a.btn.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+      a.btn:hover { text-decoration: underline; }
+      a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+      a.btn.primary:focus-visible { outline-color: var(--ink); }
+      footer { max-width: 960px; width: 100%; margin: 0 auto; padding: 18px 20px 28px; color: var(--muted); font-size: 12.5px; }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar"><span class="mark" aria-hidden="true">G</span>Grade Explorer</div>
+    </header>
+    <main id="main-content">
+      <p class="eyebrow">Offline</p>
+      <h1>You are offline</h1>
+      <p class="lede">
+        This page needs an internet connection. Grade Explorer cannot load a new page right now.
+      </p>
+      <p class="hint">
+        Pages you opened before going offline, such as your last revision notes, are still saved on
+        this device. Past-paper PDFs always need a connection and are never saved for offline use.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="">Try again</a>
+        <a class="btn" href="/">Home</a>
+        <a class="btn" href="/courses/">Courses</a>
+        <a class="btn" href="/study-tools/">Study tools</a>
+      </div>
+    </main>
+    <footer>Free GCSE and A-Level grade boundaries, past papers, revision notes and study tools.</footer>
+  </body>
+</html>

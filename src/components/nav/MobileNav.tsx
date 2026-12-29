@@ -389,8 +389,7 @@ function MobileTools({ onNavigate }: { onNavigate: () => void }) {
         </a>
       ))}
       <p className="px-1 pt-1 text-[11.5px] leading-relaxed text-slate-600">
-        An exam timetable view needs an official exam-date dataset the site does not hold yet. Add
-        your own dates in the study planner.
+        Official exam dates are in the exam timetable. Add your own dates in the study planner.
       </p>
     </div>
   );

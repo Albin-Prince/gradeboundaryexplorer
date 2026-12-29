@@ -17,6 +17,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useSession } from "@/hooks/useSession";
+import { refreshSession } from "@/lib/session-store";
 import { listPagesPublic, isAdmin } from "@/lib/pages.functions";
 import { isOwner } from "@/lib/admin-users.functions";
 
@@ -199,6 +200,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
               onClick={async () => {
                 const { supabase } = await import("@/integrations/supabase/client");
                 await supabase.auth.signOut();
+                refreshSession();
               }}
               className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-700 hover:bg-[var(--sidebar-hover)] ${
                 collapsed ? "justify-center" : ""

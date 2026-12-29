@@ -3,13 +3,26 @@ import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 
 import { boardTheme } from "@/lib/board-theme";
-import {
-  isGlobalSearchReady,
-  prefetchGlobalSearch,
-  searchGlobal,
-  type GlobalSearchHit,
-} from "@/lib/global-search";
+import type { GlobalSearchHit } from "@/lib/global-search";
 import { searchSubjects, type SubjectHit as Hit } from "@/lib/subject-search";
+
+// Loading the note/course index helper is deferred until someone focuses or
+// types in search, keeping it out of the initial bundle.
+type GlobalSearchModule = typeof import("@/lib/global-search");
+let globalSearchModule: GlobalSearchModule | null = null;
+let globalSearchPromise: Promise<GlobalSearchModule> | null = null;
+function loadGlobalSearch(): Promise<GlobalSearchModule> {
+  if (!globalSearchPromise) {
+    globalSearchPromise = import("@/lib/global-search").then((module) => {
+      globalSearchModule = module;
+      return module;
+    });
+  }
+  return globalSearchPromise;
+}
+function prefetchGlobalSearch(): Promise<void> {
+  return loadGlobalSearch().then((module) => module.prefetchGlobalSearch());
+}
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 type DisplayHit = {
@@ -42,10 +55,8 @@ export function SearchField({
   const box = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // The notes and course index is fetched only when someone opens search.
-  useEffect(() => {
-    if (variant === "prominent") void prefetchGlobalSearch();
-  }, [variant]);
+  // The notes and course index (~2.3 MB JSON) is fetched only when someone
+  // focuses or types in search. It must never compete with the first paint.
 
   // Close on any outside click, including the desktop field that has no
   // onNavigate callback.
@@ -84,17 +95,24 @@ export function SearchField({
       return;
     }
     let cancelled = false;
-    const apply = () => {
-      if (cancelled) return;
-      setGlobalHits(searchGlobal(needle, 10));
+    if (globalSearchModule?.isGlobalSearchReady()) {
+      setGlobalHits(globalSearchModule.searchGlobal(needle, 10));
       setGlobalLoading(false);
-    };
-    if (isGlobalSearchReady()) {
-      apply();
       return;
     }
     setGlobalLoading(true);
-    void prefetchGlobalSearch().then(apply);
+    void loadGlobalSearch()
+      .then(async (module) => {
+        if (!module.isGlobalSearchReady()) await module.prefetchGlobalSearch();
+        if (cancelled) return;
+        setGlobalHits(module.searchGlobal(needle, 10));
+      })
+      .catch(() => {
+        if (!cancelled) setGlobalHits([]);
+      })
+      .finally(() => {
+        if (!cancelled) setGlobalLoading(false);
+      });
     return () => {
       cancelled = true;
     };

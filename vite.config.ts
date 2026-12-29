@@ -91,6 +91,8 @@ export default defineConfig(() => {
     { path: pagePath("/study-tools/grade-converter") },
     { path: pagePath("/study-tools/grade-converter-old-new") },
     { path: pagePath("/study-tools/exam-timetable") },
+    { path: pagePath("/study-tools/exam-timetable/calendar") },
+    { path: pagePath("/study-tools/exam-timetable/list") },
     { path: pagePath("/study-tools/mock-tracker") },
     { path: pagePath("/study-tools/revision-planner") },
     { path: pagePath("/courses/gcse") },

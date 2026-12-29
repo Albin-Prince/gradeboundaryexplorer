@@ -9,6 +9,20 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE_URL, DATA_CHECKED } from "../site.config.js";
+import { FONT_FACE_CSS } from "./lib/fonts.mjs";
+import {
+  ALL_BOARDS,
+  ALL_BOARDS_TEXT,
+  ALEVEL_BOUNDARY_SUBJECT_COUNT,
+  ALEVEL_YEARS_LABEL,
+  BOUNDARY_BOARDS,
+  BOUNDARY_BOARDS_TEXT,
+  COURSE_COUNT,
+  EXTRA_COURSE_BOARDS_TEXT,
+  GCSE_BOUNDARY_SUBJECT_COUNT,
+  TIMETABLE_BOARDS_TEXT,
+  TIMETABLE_SERIES,
+} from "./lib/site-stats.mjs";
 import {
   HOME_TITLE,
   HOME_DESCRIPTION,
@@ -480,7 +494,13 @@ function footer() {
   return (
     '<footer class="static-footer"><div class="static-wrap"><div class="static-footer-grid">' +
     '<div class="static-footer-brand"><a class="static-brand" href="/"><span class="static-mark" aria-hidden="true">G</span>Grade Explorer</a>' +
-    '<p class="static-muted">GCSE and A-Level grade boundaries from AQA, Edexcel and OCR, past papers, a mark-to-grade calculator and mock tracking. Built for students, free to use.</p>' +
+    '<p class="static-muted">GCSE and A-Level grade boundaries from ' +
+    BOUNDARY_BOARDS_TEXT +
+    ", past papers and revision notes for all " +
+    ALL_BOARDS.length +
+    " exam boards (" +
+    ALL_BOARDS_TEXT +
+    "), a mark-to-grade calculator and mock tracking. Built for students, free to use.</p>" +
     '<p class="static-muted">Independent study tool. Not endorsed by any exam board.</p></div>' +
     '<nav class="static-footer-col" aria-label="Study tools"><h2>Study tools</h2><ul>' +
     '<li><a href="/gcse/">GCSE grade boundaries</a></li>' +
@@ -593,10 +613,6 @@ function subjectCard(board, subject, latest) {
 }
 
 function homePage() {
-  const subjectCount = BOARDS.reduce(
-    (total, board) => total + Object.keys(GCSE[board] ?? {}).length,
-    0,
-  );
   const latest = latestSeries("AQA", "Mathematics");
   return {
     title: HOME_TITLE,
@@ -608,13 +624,20 @@ function homePage() {
       breadcrumbJsonLd([{ name: "Home", path: "/" }]),
     ],
     body: pageHtml({
-      eyebrow: "Official board data · GCSE " + GCSE_RANGE + " · A-Level 2019–2026",
+      eyebrow: "Official board data · GCSE " + GCSE_RANGE + " · A-Level " + ALEVEL_YEARS_LABEL,
       h1: "Know the mark. Know the grade.",
-      lede: "Real grade boundaries from AQA, Edexcel and OCR for GCSE and A-Level published series, the grade a mock mark would have earned, and a straight answer on what to aim for next.",
+      lede:
+        "Real grade boundaries from " +
+        BOUNDARY_BOARDS_TEXT +
+        " for GCSE and A-Level published series, plus official past papers and revision notes for all " +
+        ALL_BOARDS.length +
+        " exam boards (" +
+        ALL_BOARDS_TEXT +
+        "). Find the grade a mock mark would have earned, and what to aim for next.",
       badges: [
-        BOARDS.length + " exam boards",
-        subjectCount + " GCSE subject entries",
-        "GCSE + A-Level",
+        ALL_BOARDS.length + " exam boards",
+        GCSE_BOUNDARY_SUBJECT_COUNT + " GCSE boundary entries",
+        ALEVEL_BOUNDARY_SUBJECT_COUNT + " A-Level boundary entries",
       ],
       main:
         '<div class="static-grid"><section class="static-card"><p class="static-eyebrow">Popular subjects</p>' +
@@ -635,10 +658,18 @@ function homePage() {
         '<li><a href="/courses/a-level/">A-Level past papers</a></li></ul>' +
         '<p class="static-muted">Change subject, tier or series and the app updates the table in place.</p></aside>' +
         "</div>" +
-        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">AQA, Edexcel and OCR GCSE subject entries in our dataset, with the published series we hold. Combined Science pages show paired 9-9 to 1-1 boundary tables alongside past papers.</p>' +
+        '<section class="static-section"><h2>Choose your board</h2><p class="static-muted">' +
+        esc(BOUNDARY_BOARDS_TEXT) +
+        " GCSE subject entries in our dataset, with the published series we hold. Combined Science pages show paired 9-9 to 1-1 boundary tables alongside past papers. Past papers and revision notes also cover " +
+        esc(EXTRA_COURSE_BOARDS_TEXT) +
+        ".</p>" +
         boardCards() +
         "</section>" +
-        '<section class="static-section"><h2>A-Level grade boundaries</h2><p class="static-muted">Compare AQA, Edexcel and OCR A-Level boundaries for June 2019 and 2022–2026, including published options and routes.</p>' +
+        '<section class="static-section"><h2>A-Level grade boundaries</h2><p class="static-muted">Compare ' +
+        esc(BOUNDARY_BOARDS_TEXT) +
+        " A-Level boundaries for June " +
+        esc(ALEVEL_YEARS_LABEL) +
+        ", including published options and routes.</p>" +
         '<div class="static-actions"><a class="static-btn static-primary" href="/explorer/?qual=A-Level">Compare A-Level boundaries</a><a class="static-btn" href="/courses/a-level/">A-Level past papers</a></div></section>' +
         '<section class="static-section"><h2>Popular subjects</h2><ul class="static-links">' +
         '<li><a href="/gcse/aqa/mathematics/">AQA GCSE Mathematics</a></li>' +
@@ -655,7 +686,9 @@ function gcsePage() {
   return {
     title: "GCSE grade boundaries by board and subject",
     description: clipDescription(
-      "Browse AQA, Edexcel and OCR GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.",
+      "Browse " +
+        BOUNDARY_BOARDS_TEXT +
+        " GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/gcse"),
@@ -674,7 +707,7 @@ function gcsePage() {
         GCSE_LATEST_YEAR +
         ", taken from the boards’ own grade-boundary documents. Pick a board to see its subjects. Combined Science pages show paired 9-9 to 1-1 boundary tables and past papers.",
       badges: [
-        BOARDS.length + " exam boards",
+        BOUNDARY_BOARDS.length + " boundary boards",
         totalSubjects + " subject entries",
         GCSE_RANGE + " series",
       ],
@@ -1097,7 +1130,9 @@ function explorerPage() {
   return {
     title: "Compare GCSE and A-Level grade boundaries",
     description: clipDescription(
-      "Compare verified AQA, Edexcel and OCR GCSE and A-Level grade boundaries side by side for the subjects, tiers, routes and published series in our dataset.",
+      "Compare verified " +
+        BOUNDARY_BOARDS_TEXT +
+        " GCSE and A-Level grade boundaries side by side for the subjects, tiers, routes and published series in our dataset.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/explorer"),
@@ -1109,8 +1144,10 @@ function explorerPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Compare boundaries" }],
       eyebrow: "Compare",
       h1: "Compare grade boundaries",
-      lede: "AQA, Edexcel and OCR — subjects, tiers, published routes and published June series in our dataset, side by side.",
-      badges: ["3 exam boards", "GCSE + A-Level"],
+      lede:
+        BOUNDARY_BOARDS_TEXT +
+        " — subjects, tiers, published routes and published June series in our dataset, side by side.",
+      badges: [BOUNDARY_BOARDS.length + " boundary boards", "GCSE + A-Level"],
       main:
         '<div class="static-grid"><section class="static-card"><h2>Example: GCSE Mathematics</h2><p class="static-muted">The same qualification can need a different mark from one board to the next. Pick any subject in the interactive explorer for the full table.</p>' +
         '<div class="static-scroll" tabindex="0" role="region" aria-label="Data table"><table class="static-table"><thead><tr><th scope=\"col\">Board</th><th scope=\"col\">Series</th>' +
@@ -1154,7 +1191,9 @@ function predictorPage() {
   return {
     title: "GCSE & A-Level grade calculator: mark to grade",
     description: clipDescription(
-      "Enter your raw mock mark and see what grade it would have achieved in published AQA, Edexcel and OCR GCSE and A-Level series, plus a " +
+      "Enter your raw mock mark and see what grade it would have achieved in published " +
+        BOUNDARY_BOARDS_TEXT +
+        " GCSE and A-Level series, plus a " +
         PREDICTION_YEAR +
         " projection.",
       DESCRIPTION_MAX,
@@ -1213,7 +1252,11 @@ function coursesPage() {
   return {
     title: "Past papers and revision notes: GCSE & A-Level",
     description: clipDescription(
-      "Official GCSE and A-Level past papers, mark schemes and examiner reports across AQA, Edexcel and OCR, plus grade boundaries, mark converters and revision notes.",
+      "Official GCSE and A-Level past papers, mark schemes and examiner reports, plus grade boundaries, mark converters and " +
+        COURSE_COUNT +
+        " free revision courses across " +
+        ALL_BOARDS_TEXT +
+        ".",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/courses"),
@@ -1225,15 +1268,25 @@ function coursesPage() {
       breadcrumbs: [{ label: "Home", href: "/" }, { label: "Past papers" }],
       eyebrow: "Revision library",
       h1: "Past papers and revision notes",
-      lede: "GCSE and A-Level subjects across AQA, Edexcel and OCR, with official past papers, mark schemes and grade boundaries.",
+      lede:
+        "GCSE and A-Level subjects across " +
+        ALL_BOARDS_TEXT +
+        ", with official past papers, mark schemes, grade boundaries and free revision courses.",
       badges: ["GCSE", "A-Level", "Official paper links"],
       main:
-        '<div class="static-cards"><a class="static-card static-board" href="/courses/gcse/"><span class="static-board-mark">G</span><strong>GCSE</strong><span class="static-muted">AQA, Edexcel and OCR · boundaries, papers and the mark converter</span><span class="static-link">Browse GCSE subjects →</span></a>' +
+        '<div class="static-cards"><a class="static-card static-board" href="/courses/gcse/"><span class="static-board-mark">G</span><strong>GCSE</strong><span class="static-muted">' +
+        esc(BOUNDARY_BOARDS_TEXT) +
+        ' · boundaries, papers and the mark converter</span><span class="static-link">Browse GCSE subjects →</span></a>' +
         '<a class="static-card static-board" href="/courses/a-level/"><span class="static-board-mark">A</span><strong>A-Level</strong><span class="static-muted">' +
         subjects +
         " subjects · " +
         documents.toLocaleString("en-GB") +
-        ' official PDFs</span><span class="static-link">Browse A-Level subjects →</span></a></div>',
+        ' official PDFs</span><span class="static-link">Browse A-Level subjects →</span></a></div>' +
+        '<p class="static-note">Revision notes and courses cover all ' +
+        ALL_BOARDS.length +
+        " exam boards (" +
+        esc(ALL_BOARDS_TEXT) +
+        '). <a href="/study-notes/">Browse courses</a>.</p>',
     }),
   };
 }
@@ -1242,7 +1295,9 @@ function coursesGcsePage() {
   return {
     title: "GCSE past papers and revision notes",
     description: clipDescription(
-      "GCSE subjects across AQA, Edexcel and OCR: grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.",
+      "GCSE subjects across " +
+        BOUNDARY_BOARDS_TEXT +
+        ": grade boundaries, a mark-to-grade converter and official past papers, mark schemes and examiner reports.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/courses/gcse"),
@@ -1260,7 +1315,7 @@ function coursesGcsePage() {
       eyebrow: "Past papers",
       h1: "GCSE past papers",
       lede: "Pick a board, then your subject. Most subjects list boundaries and a mark converter; official papers and mark schemes are linked where we hold them. Combined Science pages show paired 9-9 to 1-1 boundaries alongside past papers.",
-      badges: ["3 exam boards", "Official papers where published"],
+      badges: [BOUNDARY_BOARDS.length + " boundary boards", "Official papers where published"],
       main: boardCards("/courses/gcse"),
     }),
   };
@@ -1421,7 +1476,9 @@ function aLevelPage() {
   return {
     title: "A-Level past papers and revision notes",
     description: clipDescription(
-      "Official A-Level past papers for AQA, Edexcel and OCR: question papers, mark schemes and examiner reports grouped by subject and exam series.",
+      "Official A-Level past papers for " +
+        BOUNDARY_BOARDS_TEXT +
+        ": question papers, mark schemes and examiner reports grouped by subject and exam series.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/courses/a-level"),
@@ -1446,7 +1503,9 @@ function aLevelPage() {
         "Checked " + REVIEWED,
       ],
       main:
-        '<section><h2 class="static-section">Choose your exam board</h2><p class="static-muted">AQA, Edexcel and OCR each publish their own papers. Links open the board’s PDF in a new tab; we do not host or copy the files.</p>' +
+        '<section><h2 class="static-section">Choose your exam board</h2><p class="static-muted">' +
+        esc(BOUNDARY_BOARDS_TEXT) +
+        " each publish their own papers. Links open the board’s PDF in a new tab; we do not host or copy the files.</p>" +
         '<div class="static-cards">' +
         cards +
         "</div></section>" +
@@ -1989,7 +2048,7 @@ function studyToolsHubBody() {
       "Compare old A*–G GCSE grades with new 9–1 grades using Ofqual's official mapping.",
     ],
     [
-      "Summer 2026 exam timetable",
+      TIMETABLE_SERIES + " exam timetable",
       "/study-tools/exam-timetable/",
       "Filter official GCSE and A-Level exam dates by board, subject, tier and date.",
     ],
@@ -2019,7 +2078,13 @@ function studyToolsHubBody() {
       )
       .join("") +
     "</div>" +
-    '<section class="static-card static-section"><h2>New: Summer 2026 exam timetable</h2><p class="static-muted">Official dates from AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown as not published because Pearson no longer has a live Summer 2026 timetable. <a href="/study-tools/exam-timetable/">Open the exam timetable</a>.</p></section>'
+    '<section class="static-card static-section"><h2>' +
+    esc(TIMETABLE_SERIES) +
+    ' exam timetable</h2><p class="static-muted">Official exam timetables from ' +
+    esc(TIMETABLE_BOARDS_TEXT) +
+    ": " +
+    formatCount(TIMETABLE_EXAM_COUNT) +
+    ' GCSE and A-Level exam rows stored from each board&rsquo;s own timetable. <a href="/study-tools/exam-timetable/">Open the exam timetable</a>.</p></section>'
   );
 }
 
@@ -2027,7 +2092,9 @@ function studyToolsPage() {
   return {
     title: "Free GCSE & A-Level study tools",
     description: clipDescription(
-      "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2026 exam timetable, revision planner and private mock tracker.",
+      "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, " +
+        TIMETABLE_SERIES +
+        " exam timetable, revision planner and private mock tracker.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/study-tools"),
@@ -2067,7 +2134,7 @@ function boundaryLookupPage() {
       eyebrow: "Boundary lookup",
       h1: "Grade boundary lookup",
       lede: "Choose a board, subject and series to see the minimum mark for every grade, exactly as the official boundary table records it.",
-      main: '<div class="static-card"><h2>What you can look up</h2><p class="static-muted">Every GCSE and A-Level subject in the archive, across AQA, Edexcel and OCR, with separate tier and route rows where boards publish them. Pick a series to see each grade, the minimum raw mark and the percentage of the total.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/boundary-lookup/">Open the boundary lookup</a><a class="static-btn" href="/study-tools/mark-needed/">What mark do I need?</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>What you can look up</h2><p class="static-muted">Every GCSE and A-Level subject in the archive, across " + BOUNDARY_BOARDS_TEXT + ", with separate tier and route rows where boards publish them. Pick a series to see each grade, the minimum raw mark and the percentage of the total.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/boundary-lookup/">Open the boundary lookup</a><a class="static-btn" href="/study-tools/mark-needed/">What mark do I need?</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2240,9 +2307,13 @@ function studyNotesPage() {
 
 function examTimetablePage() {
   return {
-    title: "Summer 2026 exam timetable: GCSE & A-Level",
+    title: TIMETABLE_SERIES + " exam timetable: GCSE & A-Level",
     description: clipDescription(
-      "Search official Summer 2026 GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
+      "Search official " +
+        TIMETABLE_SERIES +
+        " GCSE and A-Level exam dates for " +
+        TIMETABLE_BOARDS_TEXT +
+        ". Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/study-tools/exam-timetable"),
@@ -2258,12 +2329,19 @@ function examTimetablePage() {
         { label: "Exam timetable" },
       ],
       eyebrow: "Exam timetable",
-      h1: "Summer 2026 exam timetable",
-      lede: "Find official GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable.",
+      h1: TIMETABLE_SERIES + " exam timetable",
+      lede:
+        "Find official GCSE and A-Level exam dates for " +
+        TIMETABLE_BOARDS_TEXT +
+        ". Filter by board, subject, tier and date. Every date comes from the board's own timetable.",
       main:
         '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">' +
         formatCount(TIMETABLE_EXAM_COUNT) +
-        ' GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates. AQA and OCR rows cover GCSE and A-Level papers only (AS-only rows excluded); WJEC, Eduqas and CCEA include AS units inside the A-Level rows.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+        " GCSE and A-Level exam rows are stored from the official " +
+        esc(TIMETABLE_SERIES) +
+        " timetables of " +
+        esc(TIMETABLE_BOARDS_TEXT) +
+        '. Boards publish at different times: a board with no rows yet is shown plainly as not published, and we do not invent dates. AQA and OCR rows cover GCSE and A-Level papers only (AS-only rows excluded); WJEC, Eduqas and CCEA include AS units inside the A-Level rows.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2473,8 +2551,10 @@ function pageFor(pathname) {
 }
 
 export const STATIC_CSS = [
+  FONT_FACE_CSS,
   ":root{--navy:#0f172a;--blue:#1e40af;--sky:#7dd3fc;--ink:#0f172a;--muted:#475569;--line:#e2e8f0;--soft:#f8fafc}",
-  "*{box-sizing:border-box}html{scroll-behavior:smooth}",
+  "*{box-sizing:border-box}html{scroll-behavior:smooth;scrollbar-gutter:stable}",
+  "@media(scripting:enabled){.static-fallback{display:none}}",
   "body{margin:0;background:#f8fafc;color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}",
   ".static-skip{position:absolute;left:-9999px;top:0;z-index:100;background:#0f172a;color:#fff;padding:10px 14px;border-radius:0 0 6px 0;font-weight:600;text-decoration:none}.static-skip:focus,.static-skip:focus-visible{left:0;outline:3px solid #93c5fd;outline-offset:2px}",
   "a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #1e40af;outline-offset:2px}.static-strip a:focus-visible{outline-color:#93c5fd}#main-content:focus{outline:none}",
@@ -2678,7 +2758,8 @@ export function notFoundPageHtml() {
     '<div class="static-actions"><a class="static-btn static-primary" href="/">Go home</a>' +
     '<a class="static-btn" href="/gcse/">GCSE boundaries</a>' +
     '<a class="static-btn" href="/explorer/?qual=A-Level">A-Level boundaries</a>' +
-    '<a class="static-btn" href="/courses/">Past papers</a></div>' +
+    '<a class="static-btn" href="/courses/">Courses</a>' +
+    '<a class="static-btn" href="/study-tools/">Study tools</a></div>' +
     "</main>" +
     footer();
   return normaliseInternalLinks(
@@ -2733,7 +2814,10 @@ export function buildStaticHtml(shell, pathname) {
   if (!html.includes('<div id="root"></div>')) {
     throw new Error("could not find #root in the shell for " + pathname);
   }
-  html = html.replace('<div id="root"></div>', () => '<div id="root">' + page.body + "</div>");
+  html = html.replace(
+    '<div id="root"></div>',
+    () => '<div id="root"><div class="static-fallback">' + page.body + "</div></div>",
+  );
   // Mark the document so the client shell knows it is already static and does
   // not call worker functions for the footer page list or visit tracking.
   html = html.replace(/<html\b([^>]*)>/, '<html$1 data-static-page="1">');

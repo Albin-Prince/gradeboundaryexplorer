@@ -1,3 +1,4 @@
+import { ORGANIZATION_DESCRIPTION } from "./site-stats";
 import { canonicalUrl, DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "./site";
 
 export const TITLE_MAX = 60;
@@ -97,8 +98,7 @@ export function organizationJsonLd(): JsonLd {
     name: SITE_NAME,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/favicon.svg`,
-    description:
-      "Free GCSE and A-Level grade boundaries, past papers, mark converters and revision notes for AQA, Edexcel and OCR students.",
+    description: ORGANIZATION_DESCRIPTION,
   };
 }
 
@@ -108,8 +108,7 @@ export function websiteJsonLd(): JsonLd {
     "@type": "WebSite",
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    description:
-      "Free GCSE and A-Level grade boundaries, past papers, mark converters and revision notes for AQA, Edexcel and OCR students.",
+    description: ORGANIZATION_DESCRIPTION,
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/?q={search_term_string}`,

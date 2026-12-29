@@ -63,6 +63,8 @@ const ROOT_FILES = new Set([
   "/sitemap.xml",
   "/404.html",
   "/pages.json",
+  "/sw.js",
+  "/manifest.webmanifest",
 ]);
 
 function bypassesSpaFallback(pathname: string): boolean {

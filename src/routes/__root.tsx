@@ -1,80 +1,151 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
-  useRouter,
   useRouterState,
   HeadContent,
 } from "@tanstack/react-router";
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Toaster } from "sonner";
 
-import appCss from "../styles.css?url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VisitTracker } from "@/components/VisitTracker";
-import { OnboardingDialog } from "@/components/OnboardingDialog";
+import { OfflineBanner } from "@/components/OfflineBanner";
+import { PwaCacheReporter } from "@/components/PwaCacheReporter";
+import { useRemoveBootSplash } from "@/lib/boot";
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
-function NotFoundComponent() {
+// The onboarding dialog brings in Radix Dialog and the full form. It is only
+// shown after the first visit, so load it as a separate chunk after the shell.
+const OnboardingDialog = lazy(() =>
+  import("@/components/OnboardingDialog").then((module) => ({
+    default: module.OnboardingDialog,
+  })),
+);
+
+// Sonner is only used by the admin screens; public pages do not need it.
+const Toaster = lazy(() => import("@/components/LazyToaster"));
+
+// Keep the onboarding chunk off the first-paint critical path. It loads on the
+// first tap/key press, or after 3.5 seconds, whichever comes first.
+function DeferredOnboarding() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (ready) return;
+    let cancelled = false;
+    const enable = () => {
+      if (!cancelled) setReady(true);
+    };
+    const timer = window.setTimeout(enable, 3500);
+    window.addEventListener("pointerdown", enable);
+    window.addEventListener("keydown", enable);
+    window.addEventListener("touchstart", enable);
+    window.addEventListener("wheel", enable, { passive: true });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("pointerdown", enable);
+      window.removeEventListener("keydown", enable);
+      window.removeEventListener("touchstart", enable);
+      window.removeEventListener("wheel", enable);
+    };
+  }, [ready]);
+
+  if (!ready) return null;
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <p className="text-7xl font-bold text-foreground" aria-hidden="true">
-          404
-        </p>
-        <h1 className="mt-4 text-xl font-semibold text-foreground">Page not found</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="pressable inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <Suspense fallback={null}>
+      <OnboardingDialog />
+    </Suspense>
   );
 }
 
-function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
-  const router = useRouter();
+function NotFoundComponent() {
+  useRemoveBootSplash();
+  return (
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12 text-foreground outline-none"
+    >
+      <div className="w-full max-w-lg rounded-xl border border-border bg-card p-8 text-center shadow-sm">
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#1e3a8a]">404</p>
+        <h1 className="mt-3 font-serif-display text-3xl font-semibold tracking-tight text-foreground">
+          Page not found
+        </h1>
+        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          The page you are looking for does not exist or has been moved. Try one of these links
+          instead.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <a
+            href="/"
+            className="pressable inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Go home
+          </a>
+          <a
+            href="/courses/"
+            className="pressable inline-flex min-h-11 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+          >
+            Courses
+          </a>
+          <a
+            href="/study-tools/"
+            className="pressable inline-flex min-h-11 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+          >
+            Study tools
+          </a>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function ErrorComponent({ error }: ErrorComponentProps) {
+  useRemoveBootSplash();
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12 text-foreground outline-none"
+    >
+      <div
+        role="alert"
+        className="w-full max-w-lg rounded-xl border border-border bg-card p-8 text-center shadow-sm"
+      >
+        <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#b91c1c]">Error</p>
+        <h1 className="mt-3 font-serif-display text-3xl font-semibold tracking-tight text-foreground">
+          Something broke
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted-foreground">
+          Something broke on this page. Reload to try again. Your saved data on this device is not
+          affected.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            type="button"
+            autoFocus
+            onClick={() => window.location.reload()}
+            className="pressable inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Reload
           </button>
           <a
             href="/"
-            className="pressable inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="pressable inline-flex min-h-11 items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
           >
             Go home
           </a>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -103,10 +174,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      {
         rel: "icon",
         type: "image/svg+xml",
         href: "/favicon.svg",
@@ -126,6 +193,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 // the real <head> and leaves the document alone.
 function RootShell({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
+  useRemoveBootSplash();
   useEffect(() => setMounted(true), []);
 
   // Static pages carry pre-rendered meta, canonical and JSON-LD tags. Once
@@ -164,10 +232,17 @@ function RootComponent() {
     pathname === "/viewer" ||
     pathname === "/viewer/";
 
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+
   return (
     <QueryClientProvider client={queryClient}>
-      <Toaster richColors position="top-right" />
+      {isAdmin ? (
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
+      ) : null}
       <VisitTracker />
+      <PwaCacheReporter />
       {chromeless ? (
         <Outlet />
       ) : (
@@ -178,12 +253,13 @@ function RootComponent() {
           >
             Skip to main content
           </a>
+          <OfflineBanner />
           <SiteHeader />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             <Outlet />
           </main>
           <SiteFooter />
-          <OnboardingDialog />
+          <DeferredOnboarding />
         </div>
       )}
     </QueryClientProvider>

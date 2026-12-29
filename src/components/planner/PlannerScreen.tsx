@@ -26,19 +26,21 @@ import { downloadTextFile } from "@/lib/mocks-utils";
 import {
   MAX_HOURS_PER_WEEK,
   MIN_HOURS_PER_WEEK,
-  buildStudyPlan,
   daysUntil,
   formatDateKey,
   formatDaysFromToday,
   makeSubjectId,
-  notesLinkForSubject,
-  notesTierOptionsForSubject,
-  planToCsv,
   plannerSubjectLabel,
   readGuestMocks,
   type PlannerMockInput,
   type PlannerWeakTopic,
 } from "@/lib/planner";
+import {
+  buildStudyPlan,
+  notesLinkForSubject,
+  notesTierOptionsForSubject,
+  planToCsv,
+} from "@/lib/planner-plan";
 import { computeWeakTopics } from "@/lib/topics";
 import { usePlanner } from "@/components/planner/usePlanner";
 import { PlanWeekCard } from "@/components/planner/PlanWeekCard";
@@ -154,7 +156,7 @@ function toMockInputs(rows: unknown): PlannerMockInput[] {
   return out;
 }
 
-export function PlannerScreen() {
+export function PlannerScreen({ embedded = false }: { embedded?: boolean } = {}) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const session = useSession();
   const { data, ready, signedIn, syncState, syncMessage, save } = usePlanner();
@@ -400,19 +402,25 @@ export function PlannerScreen() {
           @page { margin: 14mm; }
         }
       `}</style>
-      <div className="print:hidden">
-        <ToolHero
-          eyebrow="Study tools"
-          title="Revision planner"
-          current="Revision planner"
-          lede="Set your exam dates and weekly study hours to get a week-by-week revision plan. Each study block links to a matching revision topic note, or to subject notes when only the course index is known — free, and it works without an account."
-        />
-      </div>
-
-      <div className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+      {embedded ? null : (
         <div className="print:hidden">
-          <ToolSubnav current="revision-planner" />
+          <ToolHero
+            eyebrow="Study tools"
+            title="Revision planner"
+            current="Revision planner"
+            lede="Set your exam dates and weekly study hours to get a week-by-week revision plan. Each study block links to a matching revision topic note, or to subject notes when only the course index is known — free, and it works without an account."
+          />
         </div>
+      )}
+
+      <div
+        className={embedded ? "space-y-6" : "mx-auto w-full max-w-7xl space-y-6 px-4 py-8 sm:px-6"}
+      >
+        {embedded ? null : (
+          <div className="print:hidden">
+            <ToolSubnav current="revision-planner" />
+          </div>
+        )}
         {!ready ? (
           <div className="card-panel space-y-3 p-5" aria-busy="true" aria-label="Loading planner">
             <div className="h-5 w-48 animate-pulse rounded bg-muted" />

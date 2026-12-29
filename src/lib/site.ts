@@ -1,4 +1,5 @@
 import { SITE_URL, DATA_CHECKED } from "../../site.config.js";
+import { ORGANIZATION_DESCRIPTION } from "./site-stats";
 
 export { SITE_URL, SITE_HOST, DATA_CHECKED } from "../../site.config.js";
 
@@ -13,5 +14,4 @@ export function canonicalUrl(path: string): string {
 
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
 export const SITE_NAME = "Grade Explorer";
-export const SITE_DESCRIPTION =
-  "Check AQA, Edexcel and OCR GCSE and A-Level grade boundaries, compare boards, turn mock marks into grades, and find official past papers.";
+export const SITE_DESCRIPTION = ORGANIZATION_DESCRIPTION;

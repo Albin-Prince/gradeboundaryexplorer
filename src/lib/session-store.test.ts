@@ -44,10 +44,77 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 describe("session store", () => {
   beforeEach(() => {
     vi.resetModules();
+    vi.unstubAllGlobals();
     auth.callbacks.length = 0;
     auth.getSession.mockReset();
     auth.unsubscribe.mockReset();
     auth.onSubscribe = undefined;
+  });
+
+  function fakeStorage(keys: string[]) {
+    const values = new Map(keys.map((key) => [key, "{}"]));
+    return {
+      get length() {
+        return values.size;
+      },
+      key: (index: number) => [...values.keys()][index] ?? null,
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => void values.set(key, value),
+      removeItem: (key: string) => void values.delete(key),
+    };
+  }
+
+  it("skips the Supabase client when no stored auth token exists", async () => {
+    vi.stubGlobal("window", { localStorage: fakeStorage([]) });
+    const store = await import("./session-store");
+    const seen: SessionState[] = [];
+    const stop = store.subscribeSession((session) => seen.push(session));
+    expect(seen).toEqual([null]);
+    expect(store.getSessionSnapshot()).toBeNull();
+    await flush();
+    expect(auth.callbacks).toHaveLength(0);
+    expect(auth.getSession).not.toHaveBeenCalled();
+    stop();
+    expect(auth.unsubscribe).not.toHaveBeenCalled();
+  });
+
+  it("loads Supabase when a stored auth token exists", async () => {
+    vi.stubGlobal("window", {
+      localStorage: fakeStorage(["sb-qvaeuzcnhlxelyfqxmqf-auth-token"]),
+    });
+    const lookup = deferred<{ data: { session: Session | null } }>();
+    auth.getSession.mockReturnValue(lookup.promise);
+    const store = await import("./session-store");
+    const seen: SessionState[] = [];
+    const stop = store.subscribeSession((session) => seen.push(session));
+    await vi.waitFor(() => expect(auth.callbacks).toHaveLength(1));
+    const session = fakeSession("stored");
+    lookup.resolve({ data: { session } });
+    await vi.waitFor(() => expect(seen).toEqual([session]));
+    stop();
+    expect(auth.unsubscribe).toHaveBeenCalledTimes(1);
+  });
+
+  it("refreshSession picks up a sign-in after starting signed out", async () => {
+    vi.stubGlobal("window", { localStorage: fakeStorage([]) });
+    const store = await import("./session-store");
+    const seen: SessionState[] = [];
+    const stop = store.subscribeSession((session) => seen.push(session));
+    expect(seen).toEqual([null]);
+    expect(auth.callbacks).toHaveLength(0);
+
+    (window.localStorage as unknown as { setItem: (key: string, value: string) => void }).setItem(
+      "sb-qvaeuzcnhlxelyfqxmqf-auth-token",
+      "{}",
+    );
+    const lookup = deferred<{ data: { session: Session | null } }>();
+    auth.getSession.mockReturnValue(lookup.promise);
+    store.refreshSession();
+    await vi.waitFor(() => expect(auth.callbacks).toHaveLength(1));
+    const session = fakeSession("after-sign-in");
+    lookup.resolve({ data: { session } });
+    await vi.waitFor(() => expect(seen).toEqual([null, session]));
+    stop();
   });
 
   it("shares one subscription and fans updates out to every subscriber", async () => {

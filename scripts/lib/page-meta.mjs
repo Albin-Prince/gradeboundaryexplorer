@@ -3,6 +3,10 @@
  * the small clip helpers in src/lib/seo.ts and use the same wording.
  */
 import { SITE_URL } from "../../site.config.js";
+import {
+  HOME_DESCRIPTION as GENERATED_HOME_DESCRIPTION,
+  ORGANIZATION_DESCRIPTION,
+} from "./site-stats.mjs";
 
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 155;
@@ -126,8 +130,7 @@ export function organizationJsonLd() {
     name: "Grade Explorer",
     url: pageUrl("/"),
     logo: `${PAGE_URL_BASE}/favicon.svg`,
-    description:
-      "Free GCSE and A-Level grade boundaries, past papers, mark converters and revision notes for AQA, Edexcel and OCR students.",
+    description: ORGANIZATION_DESCRIPTION,
   };
 }
 
@@ -137,8 +140,7 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: "Grade Explorer",
     url: pageUrl("/"),
-    description:
-      "Free GCSE and A-Level grade boundaries, past papers, mark converters and revision notes for AQA, Edexcel and OCR students.",
+    description: ORGANIZATION_DESCRIPTION,
     potentialAction: {
       "@type": "SearchAction",
       target: `${PAGE_URL_BASE}/?q={search_term_string}`,
@@ -211,8 +213,7 @@ export function articleJsonLd({ headline, description, url, dateModified }) {
 /* ------------------------------------------------------------------ */
 
 export const HOME_TITLE = "Grade Explorer: GCSE & A-Level grade boundaries";
-export const HOME_DESCRIPTION =
-  "Check AQA, Edexcel and OCR GCSE and A-Level grade boundaries, official past papers and revision notes, and turn mock marks into grades.";
+export { GENERATED_HOME_DESCRIPTION as HOME_DESCRIPTION };
 
 /** First candidate that fits whole, otherwise a clean word-boundary trim. */
 function pickTitle(candidates) {

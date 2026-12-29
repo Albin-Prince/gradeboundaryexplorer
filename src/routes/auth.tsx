@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { GraduationCap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { safeNext } from "@/lib/auth-next";
+import { refreshSession } from "@/lib/session-store";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 function failureMessage(error: unknown): string {
@@ -117,6 +118,7 @@ function AuthPage() {
         });
         if (error) throw error;
         if (data.session) {
+          refreshSession();
           navigate({ href: destination });
         } else {
           setNotice(
@@ -152,6 +154,7 @@ function AuthPage() {
         setConfirmPassword("");
         const { data } = await supabase.auth.getSession();
         if (data.session) {
+          refreshSession();
           navigate({ href: destination });
         } else {
           setNotice("Password updated. Sign in with your new password.");
@@ -165,6 +168,7 @@ function AuthPage() {
         if (error) throw error;
         // Admin role is granted via the database (supabase/schema.sql seeds
         // app_owners), not from client-side code.
+        refreshSession();
         navigate({ href: destination });
       }
     } catch (e) {
@@ -192,6 +196,7 @@ function AuthPage() {
 
   async function signOutSuspended() {
     await supabase.auth.signOut().catch(() => undefined);
+    refreshSession();
     setNotice("Signed out. You can sign in with a different account.");
   }
 

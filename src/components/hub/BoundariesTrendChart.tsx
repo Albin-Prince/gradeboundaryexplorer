@@ -70,11 +70,7 @@ export function BoundariesTrendChart({ qual, data, tier, option }: Props) {
   if (years.length < 2 || grades.length === 0) return null;
 
   return (
-    <section
-      id="trend"
-      aria-labelledby="trend-heading"
-      className="card-panel scroll-mt-24 p-5 sm:p-6"
-    >
+    <section aria-labelledby="trend-heading" className="card-panel scroll-mt-24 p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="trend-heading" className="font-serif-display text-xl font-semibold">

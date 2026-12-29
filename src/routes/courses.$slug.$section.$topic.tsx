@@ -1,9 +1,10 @@
+import { lazy, Suspense, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { getSectionPublic } from "@/lib/courses.functions";
-import { NoteReader } from "@/components/courses/NoteReader";
-import { extractNoteDescription, findTopicBySlug } from "@/lib/notes";
+import { NoteReadingFrame } from "@/components/courses/NoteReadingFrame";
+import { extractNoteDescription, findTopicBySlug } from "@/lib/notes-meta";
 import {
   DESCRIPTION_MAX,
   TITLE_MAX,
@@ -14,6 +15,12 @@ import {
   pageHead,
 } from "@/lib/seo";
 import { readStaticNoteHydration } from "@/lib/static-page";
+
+const NoteReader = lazy(() =>
+  import("@/components/courses/NoteReader").then((module) => ({
+    default: module.NoteReader,
+  })),
+);
 
 type SectionData = {
   course: { slug: string; title: string };
@@ -110,6 +117,8 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
 
 function TopicPage() {
   const { slug, section, topic } = Route.useParams();
+  const [readerReady, setReaderReady] = useState(false);
+  useEffect(() => setReaderReady(true), []);
   const fn = useServerFn(getSectionPublic);
   const hydration = readStaticNoteHydration();
   const staticData: SectionData | null =
@@ -191,7 +200,13 @@ function TopicPage() {
     );
   }
 
-  return (
+  const staticTopicMatch =
+    hydration && hydration.kind === "note" && staticData
+      ? findTopicBySlug(hydration.manifest, topic)
+      : undefined;
+  const heroTopic = staticTopicMatch?.topic;
+
+  const reader = (
     <NoteReader
       courseSlug={data.course.slug}
       sectionSlug={section}
@@ -199,6 +214,50 @@ function TopicPage() {
       sectionTitle={data.section.title}
       repoPath={data.notesRepoPath ?? ""}
       topicSlug={topic}
+      embedded={Boolean(heroTopic)}
     />
+  );
+
+  if (heroTopic && staticData) {
+    return (
+      <NoteReadingFrame
+        courseSlug={data.course.slug}
+        sectionSlug={section}
+        courseTitle={data.course.title}
+        sectionTitle={data.section.title}
+        topic={heroTopic}
+      >
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-label="Loading revision note"
+              className="grid items-start gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-8"
+            >
+              <div className="card-panel hidden min-h-[220px] animate-pulse p-4 lg:block" />
+              <div className="card-panel min-h-[60vh] animate-pulse p-4 sm:p-6 md:p-8" />
+            </div>
+          }
+        >
+          {readerReady ? reader : null}
+        </Suspense>
+      </NoteReadingFrame>
+    );
+  }
+
+  return (
+    <Suspense
+      fallback={
+        <div
+          role="status"
+          aria-label="Loading revision note"
+          className="mx-auto min-h-[60vh] w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8"
+        >
+          <div className="card-panel min-h-[60vh] animate-pulse p-4 sm:p-6 md:p-8" />
+        </div>
+      }
+    >
+      {readerReady ? reader : null}
+    </Suspense>
   );
 }

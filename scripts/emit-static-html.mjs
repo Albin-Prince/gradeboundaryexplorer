@@ -74,10 +74,95 @@ if (routes.length === 0) {
 const { default: worker } = await import(pathToFileURL(workerPath).href);
 const ctx = { waitUntil() {}, context: { waitUntil() {} } };
 const shell = await worker.fetch(new Request("http://localhost/"), {}, ctx);
-const shellHtml = await shell.text();
-if (!shellHtml.includes('<div id="root">')) {
+const rawShellHtml = await shell.text();
+if (!rawShellHtml.includes('<div id="root">')) {
   console.warn("[static] captured document does not look like the app shell; skipping");
   process.exit(0);
+}
+
+// Inline the single app stylesheet into the HTML. This removes a
+// render-blocking request (the largest Lighthouse saving on mobile) while
+// keeping the build output small: long-form study-note detail pages keep the
+// external stylesheet and are served from the CDN with immutable caching.
+const APP_CSS_LINK = /<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/;
+function inlineAppCss(html) {
+  const match = html.match(APP_CSS_LINK);
+  if (!match) return html;
+  const cssPath = path.join(dist, match[1].replace(/^\//, ""));
+  if (!fs.existsSync(cssPath)) return html;
+  const css = fs.readFileSync(cssPath, "utf8").replace(/<\/style/gi, "<\\/style");
+  return html.replace(APP_CSS_LINK, `<style data-app-css data-href="${match[1]}">${css}</style>`);
+}
+function externaliseAppCss(html) {
+  return html.replace(
+    /<style data-app-css data-href="([^"]+)">[\s\S]*?<\/style>/,
+    '<link rel="preload" as="style" crossorigin href="$1" data-app-css-async><noscript><link rel="stylesheet" crossorigin href="$1"></noscript><script src="/css-async.js" defer></script>',
+  );
+}
+const shellHtml = inlineAppCss(rawShellHtml);
+const NOTE_TOPIC_PAGE = /^\/courses\/[^/]+\/study-notes\/[^/]+$/;
+
+// TanStack's generated manifest lists the client chunks each route imports.
+// Turn those into <link rel="modulepreload"> hints so the browser fetches the
+// route chunks in parallel with the entry instead of waiting for the router to
+// run first. Without this, every route chunk costs an extra round trip on 4G.
+let manifestRoutes = {};
+try {
+  const workerDir = path.join(dist, "_worker.js");
+  const manifestName = fs
+    .readdirSync(workerDir)
+    .find((name) => name.startsWith("_tanstack-start-manifest") && name.endsWith(".mjs"));
+  if (manifestName) {
+    const manifestModule = await import(pathToFileURL(path.join(workerDir, manifestName)).href);
+    manifestRoutes = manifestModule.tsrStartManifest?.()?.routes ?? {};
+  }
+} catch (error) {
+  console.warn("[static] could not read TanStack manifest for preload hints: " + error.message);
+}
+const entryPreloads = manifestRoutes.__root__?.preloads ?? [];
+const manifestEntries = Object.entries(manifestRoutes)
+  .filter(([key]) => key !== "__root__")
+  .map(([key, value]) => ({
+    segments: key.split("/").filter(Boolean),
+    preloads: Array.isArray(value?.preloads) ? value.preloads : [],
+  }));
+function preloadsForRoute(clean) {
+  const segments = clean.split("/").filter(Boolean);
+  let best = null;
+  let bestScore = -1;
+  for (const entry of manifestEntries) {
+    if (entry.segments.length !== segments.length) continue;
+    let literals = 0;
+    let matched = true;
+    for (let index = 0; index < segments.length; index += 1) {
+      const pattern = entry.segments[index];
+      if (pattern.startsWith("$")) continue;
+      if (pattern !== segments[index]) {
+        matched = false;
+        break;
+      }
+      literals += 1;
+    }
+    if (matched && literals > bestScore) {
+      best = entry;
+      bestScore = literals;
+    }
+  }
+  const hrefs = [...entryPreloads, ...(best?.preloads ?? [])];
+  return [...new Set(hrefs)].filter((href) => typeof href === "string" && href.endsWith(".js"));
+}
+const preloadCache = new Map();
+function withPreloadHints(html, clean) {
+  let hrefs = preloadCache.get(clean);
+  if (!hrefs) {
+    hrefs = preloadsForRoute(clean);
+    preloadCache.set(clean, hrefs);
+  }
+  if (hrefs.length === 0) return html;
+  const hints = hrefs
+    .map((href) => `<link rel="modulepreload" crossorigin href="${href}">`)
+    .join("");
+  return html.replace("<head>", `<head>${hints}`);
 }
 
 const skip = new Set(["/auth", "/viewer", "/profile", "/admin"]);
@@ -91,7 +176,9 @@ for (const route of new Set(routes)) {
   if (built) enriched += 1;
   const target = path.join(dist, clean, "index.html");
   fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, html);
+  let pageHtml = NOTE_TOPIC_PAGE.test(clean) ? externaliseAppCss(html) : html;
+  pageHtml = withPreloadHints(pageHtml, clean);
+  fs.writeFileSync(target, pageHtml);
   written += 1;
 }
 

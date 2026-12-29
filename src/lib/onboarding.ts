@@ -385,11 +385,20 @@ export const orderedSubjects = prioritizeSubjects;
 
 const profileListeners = new Set<(profile: OnboardingProfile) => void>();
 const openRequestListeners = new Set<() => void>();
+let pendingOpenRequest = false;
 const pushedSignatures = new Map<string, string>();
 
 /** Ask the root onboarding dialog to reopen so the visitor can edit their choices. */
 export function openOnboardingDialog() {
+  pendingOpenRequest = true;
   for (const listener of openRequestListeners) listener();
+}
+
+/** True once if the dialog was asked to open before its lazy chunk mounted. */
+export function consumePendingOpenRequest(): boolean {
+  const pending = pendingOpenRequest;
+  pendingOpenRequest = false;
+  return pending;
 }
 
 function publishProfile(profile: OnboardingProfile) {

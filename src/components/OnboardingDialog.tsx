@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BOUNDARY_BOARDS_TEXT } from "@/lib/site-stats";
 import { ArrowLeft, ArrowRight, Check, GraduationCap, X } from "lucide-react";
 
 import {
@@ -6,6 +7,7 @@ import {
   MAX_ONBOARDING_SUBJECTS,
   QUALIFICATION_OPTIONS,
   YEAR_GROUP_OPTIONS,
+  consumePendingOpenRequest,
   optionToOnboardingSubject,
   profileSubjectKey,
   qualificationForYearGroup,
@@ -50,7 +52,7 @@ export function OnboardingDialog({
   onClose,
   onDone,
 }: OnboardingDialogProps = {}) {
-  const { profile, showDialog, dismiss, saveProfile } = useOnboardingProfile();
+  const { profile, showDialog, open, dismiss, saveProfile } = useOnboardingProfile();
   const isOpen = controlledOpen ?? showDialog;
 
   const [step, setStep] = useState<1 | 2>(1);
@@ -65,6 +67,16 @@ export function OnboardingDialog({
   const searchRef = useRef<HTMLInputElement>(null);
   const initialisedRef = useRef(false);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  // A request made before this lazy chunk mounted (for example a fast tap on
+  // "Pick subjects") must still open the dialog.
+  useEffect(() => {
+    if (consumePendingOpenRequest()) open();
+  }, [open]);
+
+  useEffect(() => {
+    if (isOpen) consumePendingOpenRequest();
+  }, [isOpen]);
 
   // Copy the saved profile into the form each time the dialog opens.
   useEffect(() => {
@@ -299,7 +311,7 @@ export function OnboardingDialog({
               >
                 {step === 1
                   ? "Step 1 of 2 · Takes about 20 seconds."
-                  : "Step 2 of 2 · Pick up to 6 subjects to show first."}
+                  : `Step 2 of 2 · Pick up to ${MAX_ONBOARDING_SUBJECTS} subjects to show first.`}
               </p>
             </div>
           </div>
@@ -377,7 +389,7 @@ export function OnboardingDialog({
                 </div>
                 {board === "Not sure" ? (
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    No problem. We&rsquo;ll show subjects from AQA, Edexcel and OCR.
+                    No problem. We&rsquo;ll show subjects from {BOUNDARY_BOARDS_TEXT}.
                   </p>
                 ) : null}
               </fieldset>

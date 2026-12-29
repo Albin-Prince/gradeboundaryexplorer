@@ -5,6 +5,7 @@ import { ArrowRight, Search, X } from "lucide-react";
 import CARDS_RAW from "@/data/course-cards.json";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { COURSE_BOARDS } from "@/lib/site-stats";
 import { subjectGroup, type SubjectGroupId } from "@/lib/nav-data";
 import { slugify } from "@/lib/subject-urls";
 
@@ -27,8 +28,7 @@ const CARDS = ((CARDS_RAW as { courses?: CourseCard[] }).courses ?? []).filter(
   (card) => card && card.href && card.title,
 );
 
-const BOARD_ORDER = ["AQA", "Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
-const BOARD_RANK = new Map(BOARD_ORDER.map((name, index) => [name, index]));
+const BOARD_RANK = new Map(COURSE_BOARDS.map((name, index) => [name, index]));
 const TIER_RANK = new Map([
   ["Foundation", 0],
   ["Higher", 1],
@@ -255,7 +255,7 @@ function CoursesPage() {
             <span className="chip font-mono-num">{TOTAL_SUBJECTS} subject entries</span>
             <span className="chip font-mono-num">{GCSE_COUNT} GCSE</span>
             <span className="chip font-mono-num">{ALEVEL_COUNT} A-Level</span>
-            <span className="chip">AQA, Edexcel, OCR and more</span>
+            <span className="chip font-mono-num">{BOARDS.length} exam boards</span>
           </div>
         </div>
       </section>

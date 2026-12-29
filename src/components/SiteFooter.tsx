@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { GraduationCap } from "lucide-react";
 import { usePagesNav } from "@/lib/pages-nav";
 import { DATA_CHECKED } from "@/lib/site";
+import { ALL_BOARDS, ALL_BOARDS_TEXT, BOUNDARY_BOARDS_TEXT } from "@/lib/site-stats";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COLUMNS = ["Subjects", "Resources", "Dashboard", "Company"] as const;
@@ -68,8 +69,9 @@ export function SiteFooter() {
             </span>
           </Link>
           <p className="mt-3.5 max-w-xs text-sm leading-relaxed text-[#475569]">
-            Academic reference for GCSE and A-Level grade boundaries, official past papers, mark
-            conversion, and personal mock tracking across AQA, Edexcel, and OCR.
+            Academic reference for GCSE and A-Level grade boundaries from {BOUNDARY_BOARDS_TEXT},
+            official past papers and revision notes across {ALL_BOARDS.length} exam boards (
+            {ALL_BOARDS_TEXT}), mark conversion, and personal mock tracking.
           </p>
           <div className="mt-4 rounded-md border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs leading-relaxed text-[#475569]">
             <p className="font-semibold text-[#0f172a]">Data provenance &amp; methodology</p>
@@ -156,8 +158,8 @@ export function SiteFooter() {
       <div className="border-t border-[#e2e8f0] bg-[#f8fafc]">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-[#475569] sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
-            © {new Date().getFullYear()} Grade Explorer · Published boundaries sourced from AQA,
-            Pearson Edexcel, and OCR.
+            © {new Date().getFullYear()} Grade Explorer · Published boundaries sourced from{" "}
+            {BOUNDARY_BOARDS_TEXT}.
           </p>
           <p>For academic reference only — always verify against the official board document.</p>
         </div>

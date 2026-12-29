@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import { ArrowRight } from "lucide-react";
 
 import {
@@ -40,14 +39,12 @@ type PanelLinkProps = {
   "aria-label"?: string;
 };
 
-/** Anchor that joins Radix's focus group so arrow keys move through panel links. */
+/** Anchor in a mega-menu panel. The header handles arrow-key movement. */
 export function PanelLink({ href, className, children, onNavigate, ...rest }: PanelLinkProps) {
   return (
-    <NavigationMenuPrimitive.Link asChild>
-      <a href={href} className={className} onClick={onNavigate} {...rest}>
-        {children}
-      </a>
-    </NavigationMenuPrimitive.Link>
+    <a href={href} className={className} onClick={onNavigate} {...rest}>
+      {children}
+    </a>
   );
 }
 

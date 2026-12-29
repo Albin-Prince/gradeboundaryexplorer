@@ -30,6 +30,30 @@ for (const node of document.querySelectorAll("[data-static-head], [data-static-c
   node.remove();
 }
 
+// Register the service worker after the page has loaded and the main thread is
+// idle, so install/asset caching never competes with the first paint.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const register = () => {
+    navigator.serviceWorker.register("/sw.js").catch((error) => {
+      console.warn("[pwa] service worker registration failed", error);
+    });
+  };
+  const schedule = () => {
+    if (document.readyState !== "complete") {
+      window.addEventListener("load", () => schedule(), { once: true });
+      return;
+    }
+    const idle = (
+      window as Window & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      }
+    ).requestIdleCallback;
+    if (typeof idle === "function") idle(register, { timeout: 3000 });
+    else window.setTimeout(register, 1200);
+  };
+  schedule();
+}
+
 if (container) {
   const render = () => createRoot(container).render(<RouterProvider router={getRouter()} />);
 

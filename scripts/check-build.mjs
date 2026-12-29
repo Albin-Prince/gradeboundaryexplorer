@@ -8,6 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { SITE_URL, DATA_CHECKED } from "../site.config.js";
 import { createSitemapLastmodMap, sitemapLastmodFor } from "./sitemap-lastmod.mjs";
 import {
@@ -18,6 +19,19 @@ import {
   NOTE_WILDCARD,
   createRouteMatcher,
 } from "./route-rules.mjs";
+import {
+  ALL_BOARDS,
+  ALEVEL_BOUNDARY_SUBJECT_COUNT,
+  BOUNDARY_BOARDS,
+  COURSE_BOARDS,
+  COURSE_COUNT,
+  GCSE_BOUNDARY_SUBJECT_COUNT,
+  GCSE_SUBJECT_COUNT,
+  SITE_STATS,
+  TIMETABLE_BOARDS_TEXT,
+  TIMETABLE_EXAM_COUNT,
+  TIMETABLE_SERIES,
+} from "./lib/site-stats.mjs";
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
@@ -48,6 +62,30 @@ const bundles = assets
 const bundle = bundles[0];
 if (!bundle) failures.push("missing client bundle in dist/assets");
 else if (bundle.size < 100000) failures.push(`client bundle ${bundle.file} looks truncated`);
+
+// Phase 13 speed budget: the main JS entry (home and explorer use it) must
+// stay under 200 kB gzip. Hashed route chunks are split out separately.
+const MAIN_JS_BUDGET_BYTES = 200 * 1024;
+let entryGzipBytes = 0;
+if (bundle) {
+  entryGzipBytes = zlib.gzipSync(fs.readFileSync(path.join(dist, "assets", bundle.file))).length;
+  if (entryGzipBytes > MAIN_JS_BUDGET_BYTES) {
+    failures.push(
+      `main JS ${bundle.file} is ${(entryGzipBytes / 1024).toFixed(1)} kB gzip; budget is 200 kB`,
+    );
+  }
+}
+
+// Heavy features must be split into their own chunks, not bundled into the entry.
+for (const [label, pattern] of [
+  ["pdf.js", /^pdf-[A-Za-z0-9_-]+\.js$/],
+  ["recharts", /^LineChart-[A-Za-z0-9_-]+\.js$/],
+  ["revision planner", /^study-tools\.revision-planner-[A-Za-z0-9_-]+\.js$/],
+  ["mock tracker", /^study-tools\.mock-tracker-[A-Za-z0-9_-]+\.js$/],
+]) {
+  const chunk = assets.find((file) => pattern.test(file));
+  if (!chunk) failures.push(`${label} is not split into its own route chunk`);
+}
 
 const routes = read("_routes.json");
 const routeConfig = JSON.parse(routes);
@@ -133,6 +171,12 @@ if (notFound.length < 300 || !notFound.includes("<h1>Page not found</h1>")) {
 if (!notFound.includes('name="robots" content="noindex"')) {
   failures.push("dist/404.html is not marked noindex");
 }
+if (!notFound.includes('href="/courses/"') || !notFound.includes('href="/study-tools/"')) {
+  failures.push("dist/404.html must link to Courses and Study tools");
+}
+if (!notFound.includes("focus-visible")) {
+  failures.push("dist/404.html must keep visible focus styles");
+}
 if (routesToWorker("/404.html")) {
   failures.push("_routes.json must not route /404.html to the worker");
 }
@@ -140,6 +184,170 @@ if (routesToWorker("/404.html")) {
 const shell = read("index.html");
 if (shell.length < 300) failures.push("static shell dist/index.html is missing or truncated");
 if (!shell.includes('<div id="root">')) failures.push("static shell does not mount the app");
+
+// Phase 13 PWA, reliability and copy checks.
+const manifestText = read("manifest.webmanifest");
+let manifest = null;
+try {
+  manifest = JSON.parse(manifestText);
+} catch {
+  failures.push("manifest.webmanifest is not valid JSON");
+}
+if (manifest) {
+  if (!manifest.name || !manifest.short_name || !manifest.start_url) {
+    failures.push("manifest.webmanifest is missing name, short_name or start_url");
+  }
+  const iconSizes = new Set((manifest.icons ?? []).map((icon) => icon.sizes));
+  if (!iconSizes.has("192x192") || !iconSizes.has("512x512")) {
+    failures.push("manifest.webmanifest must include 192x192 and 512x512 icons");
+  }
+  if (!(manifest.icons ?? []).some((icon) => String(icon.purpose ?? "").includes("maskable"))) {
+    failures.push("manifest.webmanifest must include a maskable icon");
+  }
+  for (const icon of manifest.icons ?? []) {
+    const iconPath = String(icon.src ?? "").replace(/^\//, "");
+    if (!iconPath || !fs.existsSync(path.join(dist, iconPath))) {
+      failures.push(`manifest icon ${icon.src} is missing from dist`);
+    }
+  }
+}
+for (const font of [
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/icon-maskable-512.png",
+  "icons/apple-touch-icon.png",
+  "sw.js",
+  "offline/index.html",
+]) {
+  if (!fs.existsSync(path.join(dist, font))) failures.push(`missing PWA asset dist/${font}`);
+}
+if (!shell.includes('rel="manifest" href="/manifest.webmanifest"')) {
+  failures.push("home page is missing the web app manifest link");
+}
+if (!shell.includes('id="boot"')) failures.push("home page is missing the boot splash");
+if (!shell.includes("scrollbar-gutter:stable")) {
+  failures.push("home page is missing the scrollbar-gutter CLS fix");
+}
+if (!shell.includes(".static-fallback{display:none}")) {
+  failures.push("static fallback must be hidden from JS-enabled browsers before first paint");
+}
+if (
+  !shell.includes("<style data-app-css") ||
+  /<link rel="stylesheet" crossorigin href="\/assets\//.test(shell)
+) {
+  failures.push("home page must inline the app stylesheet instead of a render-blocking link");
+}
+if (/@font-face|fonts\.(woff2|googleapis|gstatic)/.test(shell)) {
+  failures.push("home page must not load web fonts on first paint");
+}
+
+const ctHeaders = read("_headers");
+if (/fonts\.googleapis|fonts\.gstatic/.test(ctHeaders)) {
+  failures.push("_headers still allows Google Fonts");
+}
+if (!/\/sw\.js[\s\S]*?Cache-Control: public, max-age=0, must-revalidate/.test(ctHeaders)) {
+  failures.push("_headers must revalidate /sw.js");
+}
+
+const swText = read("sw.js");
+for (const marker of ["MAX_NOTE_PAGES = 20", "CACHE_PAGE", "/offline/", "/api/paper", "\\.pdf"]) {
+  if (!swText.includes(marker)) failures.push(`sw.js is missing ${marker}`);
+}
+if (!swText.includes("neverCache") || !swText.includes("NOTE_PAGE_PATTERN")) {
+  failures.push("sw.js must define the note-page cache and never-cache rules");
+}
+if (/fonts\.googleapis|fonts\.gstatic/.test(swText)) {
+  failures.push("sw.js still references Google Fonts");
+}
+
+const offlineHtml = read("offline/index.html");
+if (!offlineHtml.includes("<h1>You are offline</h1>")) {
+  failures.push("offline/index.html has no clear offline heading");
+}
+for (const href of ['href="/"', 'href="/courses/"', 'href="/study-tools/"']) {
+  if (!offlineHtml.includes(href)) failures.push(`offline/index.html is missing a link to ${href}`);
+}
+if (!offlineHtml.includes('name="robots" content="noindex"')) {
+  failures.push("offline/index.html must be noindex");
+}
+if (!offlineHtml.includes("focus-visible")) {
+  failures.push("offline/index.html must keep visible focus styles");
+}
+
+// Copy consistency: every count and year shown on key pages must come from data.
+for (const staticAsset of ["/sw.js", "/manifest.webmanifest", "/offline/", "/icons/icon-192.png"]) {
+  if (routesToWorker(staticAsset)) {
+    failures.push(`_routes.json must not route static asset ${staticAsset} to the worker`);
+  }
+}
+if (shell.includes("3 exam boards")) {
+  failures.push('home page still says "3 exam boards" instead of the data-derived board count');
+}
+if (!shell.includes(`${ALL_BOARDS.length} exam boards`)) {
+  failures.push(`home page is missing the data-derived "${ALL_BOARDS.length} exam boards" count`);
+}
+if (!shell.includes(`${GCSE_BOUNDARY_SUBJECT_COUNT} GCSE boundary entries`)) {
+  failures.push("home page is missing the data-derived GCSE boundary entry count");
+}
+if (!shell.includes(`${ALEVEL_BOUNDARY_SUBJECT_COUNT} A-Level boundary entries`)) {
+  failures.push("home page is missing the data-derived A-Level boundary entry count");
+}
+
+const sourceGcse = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src/data/gcse.json"), "utf8"),
+).GCSE;
+const sourceCatalog = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src/data/gcse-catalog.json"), "utf8"),
+);
+const sourceCourses = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src/data/course-cards.json"), "utf8"),
+).courses;
+const timetableDir = path.join(process.cwd(), "src/data/timetables");
+const sourceTimetables = fs
+  .readdirSync(timetableDir)
+  .filter((file) => file.endsWith(".json"))
+  .map((file) => JSON.parse(fs.readFileSync(path.join(timetableDir, file), "utf8")));
+const sourceTimetableExams = sourceTimetables.reduce(
+  (total, board) => total + (Array.isArray(board.exams) ? board.exams.length : 0),
+  0,
+);
+const sourceBoundaryBoards = Object.keys(sourceGcse).sort();
+const sourceCourseBoards = [...new Set(sourceCourses.map((course) => course.board))].sort();
+const sourceTimetableSeries = [...new Set(sourceTimetables.map((board) => board.series))];
+if (JSON.stringify([...BOUNDARY_BOARDS].sort()) !== JSON.stringify(sourceBoundaryBoards)) {
+  failures.push(
+    "site-stats boundaryBoards disagree with src/data/gcse.json; run node scripts/build-catalog.mjs",
+  );
+}
+if (JSON.stringify([...COURSE_BOARDS].sort()) !== JSON.stringify(sourceCourseBoards)) {
+  failures.push(
+    "site-stats courseBoards disagree with course-cards.json; run node scripts/build-catalog.mjs",
+  );
+}
+if (
+  GCSE_SUBJECT_COUNT !==
+  sourceCatalog.boards.reduce((total, board) => total + board.subjects.length, 0)
+) {
+  failures.push(
+    "site-stats gcseSubjects disagrees with gcse-catalog.json; run node scripts/build-catalog.mjs",
+  );
+}
+if (COURSE_COUNT !== sourceCourses.length) {
+  failures.push(
+    "site-stats courses disagrees with course-cards.json; run node scripts/build-catalog.mjs",
+  );
+}
+if (TIMETABLE_EXAM_COUNT !== sourceTimetableExams) {
+  failures.push(
+    "site-stats timetable exams disagree with src/data/timetables; run node scripts/build-catalog.mjs",
+  );
+}
+if (sourceTimetableSeries.length !== 1 || sourceTimetableSeries[0] !== TIMETABLE_SERIES) {
+  failures.push(
+    "site-stats timetable series disagrees with src/data/timetables; run node scripts/build-catalog.mjs",
+  );
+}
+if (JSON.stringify(SITE_STATS) === "{}") failures.push("site-stats.json is empty");
 if (!shell.includes("<title data-static-head>")) failures.push("home page has no static title");
 if (!shell.includes('name="description"')) failures.push("home page has no meta description");
 if (!shell.includes(`rel="canonical" href="${SITE_URL}/"`)) {
@@ -511,7 +719,9 @@ const distFiles = fs
     }
   });
 const distFileCount = distFiles.length;
-const staticPages = distFiles.filter((entry) => entry.endsWith("index.html")).length;
+const staticPages = distFiles.filter(
+  (entry) => entry.endsWith("index.html") && path.normalize(entry).split(path.sep)[0] !== "offline",
+).length;
 if (staticPages < 400) failures.push(`only ${staticPages} static pages were emitted`);
 if (distFileCount > 20000) {
   failures.push(`dist has ${distFileCount} files; Cloudflare Pages allows 20,000`);
@@ -645,7 +855,7 @@ for (const [route, h1] of [
   ["study-tools/mark-needed", "What mark do I need for grade X?"],
   ["study-tools/grade-converter", "Old ↔ new grade converter"],
   ["study-tools/grade-converter-old-new", "Old to new GCSE grade converter"],
-  ["study-tools/exam-timetable", "Summer 2026 exam timetable"],
+  ["study-tools/exam-timetable", `${TIMETABLE_SERIES} exam timetable`],
   ["study-tools/mock-tracker", "Mock exam tracker"],
   ["study-tools/revision-planner", "Revision planner"],
 ]) {
@@ -665,6 +875,21 @@ for (const [route, h1] of [
   if (!sitemap.includes(`${SITE_URL}/${route}/`)) {
     failures.push(`sitemap is missing /${route}/`);
   }
+}
+
+const timetableHtml = read("study-tools/exam-timetable/index.html");
+if (/Summer 2026/.test(timetableHtml)) {
+  failures.push("static exam timetable page still has stale Summer 2026 wording");
+}
+if (!timetableHtml.includes(TIMETABLE_BOARDS_TEXT)) {
+  failures.push("static exam timetable page is missing its data-derived board list");
+}
+if (
+  !timetableHtml.includes(
+    `${TIMETABLE_EXAM_COUNT.toLocaleString("en-GB")} GCSE and A-Level exam rows`,
+  )
+) {
+  failures.push("static exam timetable page is missing its data-derived exam row count");
 }
 
 if (failures.length > 0) {

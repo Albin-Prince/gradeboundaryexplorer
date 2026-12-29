@@ -8,6 +8,7 @@ import {
   ALEVEL_REPORT_EMAIL,
 } from "@/lib/a-level-papers";
 import { boardTheme } from "@/lib/board-theme";
+import { ALEVEL_LATEST_YEAR, ALEVEL_YEARS_LABEL, BOUNDARY_BOARDS_TEXT } from "@/lib/site-stats";
 
 const totalSubjects = ALEVEL_BOARDS.reduce((total, board) => total + board.subjects.length, 0);
 const totalDocuments = ALEVEL_BOARDS.reduce(
@@ -50,16 +51,17 @@ export function ALevelHub() {
               Open A-Level grade boundaries
             </Link>
             <span className="text-xs text-muted-foreground">
-              AQA, Edexcel and OCR · June 2019 and 2022–2026
+              {BOUNDARY_BOARDS_TEXT} · June {ALEVEL_YEARS_LABEL}
             </span>
           </div>
           <div className="mt-5 flex max-w-3xl items-start gap-3 rounded-md border border-border bg-card px-4 py-3 text-sm leading-6 text-foreground">
             <Info className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <div>
-              <strong>A-Level grade boundaries are rebuilt from official board PDFs.</strong> AQA,
-              Edexcel, and OCR cover June 2019 and 2022–2026, including option and route boundaries.
-              OCR Art and Design has no published 2022 overall boundary, and OCR Law 2019 (H415) is
-              stored separately from H418 (2022–2026). Compare them in the{" "}
+              <strong>A-Level grade boundaries are rebuilt from official board PDFs.</strong>{" "}
+              {BOUNDARY_BOARDS_TEXT} cover June {ALEVEL_YEARS_LABEL}, including option and route
+              boundaries. OCR Art and Design has no published 2022 overall boundary, and OCR Law
+              2019 (H415) is stored separately from H418 (2022–{ALEVEL_LATEST_YEAR}). Compare them
+              in the{" "}
               <Link
                 to="/explorer/"
                 search={{ qual: "A-Level" }}
@@ -187,7 +189,7 @@ export function ALevelHub() {
         <section>
           <h2 className="section-title">Jump to a subject</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Core A-Level specifications across AQA, Edexcel, and OCR.
+            Core A-Level specifications across {BOUNDARY_BOARDS_TEXT}.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {[

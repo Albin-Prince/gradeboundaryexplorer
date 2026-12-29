@@ -175,6 +175,20 @@ export function createSitemapLastmodMap() {
   );
   add(
     map,
+    "/study-tools/exam-timetable/calendar",
+    latestMtime(
+      "src/routes/study-tools.exam-timetable.calendar.tsx",
+      "src/lib/ics-timetable.ts",
+      "src/lib/exam-timetable.ts",
+    ),
+  );
+  add(
+    map,
+    "/study-tools/exam-timetable/list",
+    latestMtime("src/routes/study-tools.exam-timetable.list.tsx", "src/lib/exam-timetable.ts"),
+  );
+  add(
+    map,
     "/study-tools/mock-tracker",
     latestMtime(
       "src/routes/study-tools.mock-tracker.tsx",

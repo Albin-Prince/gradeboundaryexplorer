@@ -1,0 +1,65 @@
+{
+  "boundaryBoards": [
+    "AQA",
+    "Edexcel",
+    "OCR"
+  ],
+  "courseBoards": [
+    "AQA",
+    "Edexcel",
+    "OCR",
+    "WJEC",
+    "Eduqas",
+    "CCEA"
+  ],
+  "allBoards": [
+    "AQA",
+    "Edexcel",
+    "OCR",
+    "WJEC",
+    "Eduqas",
+    "CCEA"
+  ],
+  "gcseSubjects": 146,
+  "gcseBoundarySubjects": 141,
+  "aLevelBoundarySubjects": 117,
+  "aLevelPaperSubjects": 109,
+  "courses": 153,
+  "gcseCourses": 137,
+  "aLevelCourses": 16,
+  "courseSubjectLabels": 67,
+  "courseSubjectEntries": 77,
+  "gcseYears": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "aLevelYears": [
+    2019,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "predictionYear": 2027,
+  "timetable": {
+    "series": "Summer 2027",
+    "boards": 6,
+    "publishedBoards": 6,
+    "exams": 589,
+    "boardNames": [
+      "AQA",
+      "Edexcel",
+      "OCR",
+      "WJEC",
+      "Eduqas",
+      "CCEA"
+    ]
+  }
+}

@@ -1,14 +1,30 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
 import { BookOpenCheck, ChevronDown, GraduationCap, Menu, Search } from "lucide-react";
 
 import { GCSE_LATEST_YEAR } from "@/lib/gcse-years";
 import { DATA_CHECKED } from "@/lib/site";
-import { SubjectSearchPanel } from "./SubjectSearch";
 import { UserMenu } from "./UserMenu";
-import { MobileNav } from "./nav/MobileNav";
-import { MenuPanelContent, type PanelId } from "./nav/MenuPanels";
+import type { PanelId } from "./nav/MenuPanels";
+
+// Desktop mega-menu panels only render when a menu opens; keep their content
+// (and nav data) out of the initial bundle.
+const loadMenuPanels = () => import("./nav/MenuPanels");
+const MenuPanelContent = lazy(() =>
+  loadMenuPanels().then((module) => ({ default: module.MenuPanelContent })),
+);
+
+// The search modal opens from the header button or Cmd/Ctrl+K; only load it
+// (and the search index helper) when someone opens it.
+const loadSubjectSearchPanel = () => import("./SubjectSearch");
+const SubjectSearchPanel = lazy(() =>
+  loadSubjectSearchPanel().then((module) => ({ default: module.SubjectSearchPanel })),
+);
+
+// The mobile drawer brings in Radix Dialog and all mobile menu content. Load it
+// only when the visitor opens the menu (or hovers/focuses the trigger).
+const loadMobileNav = () => import("./nav/MobileNav");
+const MobileNav = lazy(() => loadMobileNav().then((module) => ({ default: module.MobileNav })));
 
 type NavItem = {
   id: string;
@@ -72,6 +88,8 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const path = cleanPath(pathname);
+  const activeItem = NAV_ITEMS.find((item) => item.id === menuValue);
+  const activePanel = activeItem?.panel ?? null;
 
   const clearOpenTimer = useCallback(() => {
     if (openTimerRef.current !== null) {
@@ -97,17 +115,6 @@ export function SiteHeader() {
     pendingFocusRef.current = null;
     setMenuValue("");
   }, [cancelTimers]);
-
-  const handleValueChange = useCallback(
-    (next: string) => {
-      if (next === "") {
-        clearOpenTimer();
-        pendingFocusRef.current = null;
-      }
-      setMenuValue(next);
-    },
-    [clearOpenTimer],
-  );
 
   const openNow = useCallback(
     (value: string, focus: "first" | "last" | null = null) => {
@@ -181,7 +188,9 @@ export function SiteHeader() {
     if (!menuValue || !pendingFocusRef.current) return;
     const direction = pendingFocusRef.current;
     pendingFocusRef.current = null;
-    const frame = window.requestAnimationFrame(() => {
+    let frame = 0;
+    let attempts = 0;
+    const moveFocus = () => {
       const panel = panelRef.current;
       if (!panel) return;
       const items = Array.from(
@@ -189,9 +198,15 @@ export function SiteHeader() {
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
         ),
       ).filter((element) => element.tabIndex >= 0 && element.offsetParent !== null);
+      if (items.length === 0 && attempts < 12) {
+        attempts += 1;
+        frame = window.requestAnimationFrame(moveFocus);
+        return;
+      }
       const target = direction === "last" ? items[items.length - 1] : items[0];
       target?.focus();
-    });
+    };
+    frame = window.requestAnimationFrame(moveFocus);
     return () => window.cancelAnimationFrame(frame);
   }, [menuValue]);
 
@@ -251,16 +266,24 @@ export function SiteHeader() {
           </Link>
 
           <div className="hidden min-w-0 xl:flex xl:items-center">
-            <NavigationMenuPrimitive.Root
+            <nav
               aria-label="Main"
-              value={menuValue}
-              onValueChange={handleValueChange}
-              activationMode="manual"
-              delayDuration={120}
-              skipDelayDuration={200}
               className="static"
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  closeMenu();
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && menuValueRef.current) {
+                  event.preventDefault();
+                  const trigger = triggerRefs.current[menuValueRef.current];
+                  closeMenu();
+                  trigger?.focus();
+                }
+              }}
             >
-              <NavigationMenuPrimitive.List className="flex items-center gap-0.5">
+              <ul className="flex items-center gap-0.5">
                 {NAV_ITEMS.map((item) => {
                   const active = isNavActive(item.id, path);
                   if (!item.panel) {
@@ -285,14 +308,15 @@ export function SiteHeader() {
                     );
                   }
                   const open = menuValue === item.id;
-                  const panelId = item.panel;
                   return (
-                    <NavigationMenuPrimitive.Item
+                    <li
                       key={item.id}
-                      value={item.id}
                       className="static"
                       onPointerEnter={(event) => {
-                        if (event.pointerType === "mouse") queueOpen(item.id);
+                        if (event.pointerType === "mouse") {
+                          void loadMenuPanels();
+                          queueOpen(item.id);
+                        }
                       }}
                       onPointerLeave={(event) => {
                         if (event.pointerType === "mouse") queueClose();
@@ -315,24 +339,55 @@ export function SiteHeader() {
                         >
                           {item.label}
                         </Link>
-                        <NavigationMenuPrimitive.Trigger
+                        <button
                           ref={(element) => {
                             triggerRefs.current[item.id] = element;
                           }}
+                          type="button"
                           aria-label={`${item.label} menu`}
-                          onClick={cancelTimers}
-                          onFocus={() => {
-                            if (menuValueRef.current && menuValueRef.current !== item.id)
+                          aria-expanded={open}
+                          aria-haspopup="true"
+                          aria-controls={`site-nav-panel-${item.id}`}
+                          data-state={open ? "open" : "closed"}
+                          onClick={() => {
+                            cancelTimers();
+                            void loadMenuPanels();
+                            if (menuValueRef.current === item.id) {
                               closeMenu();
+                            } else {
+                              pendingFocusRef.current = null;
+                              setMenuValue(item.id);
+                            }
+                          }}
+                          onPointerEnter={() => void loadMenuPanels()}
+                          onFocus={() => {
+                            void loadMenuPanels();
+                            if (menuValueRef.current && menuValueRef.current !== item.id) {
+                              closeMenu();
+                            }
                           }}
                           onKeyDown={(event) => {
-                            if (
-                              (event.key === "ArrowDown" || event.key === "ArrowUp") &&
-                              menuValueRef.current !== item.id
-                            ) {
-                              event.preventDefault();
-                              openNow(item.id, event.key === "ArrowDown" ? "first" : "last");
+                            if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                            event.preventDefault();
+                            const direction = event.key === "ArrowDown" ? "first" : "last";
+                            if (menuValueRef.current === item.id) {
+                              const panel = panelRef.current;
+                              if (!panel) return;
+                              const focusables = Array.from(
+                                panel.querySelectorAll<HTMLElement>(
+                                  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+                                ),
+                              ).filter(
+                                (element) => element.tabIndex >= 0 && element.offsetParent !== null,
+                              );
+                              const target =
+                                direction === "last"
+                                  ? focusables[focusables.length - 1]
+                                  : focusables[0];
+                              target?.focus();
+                              return;
                             }
+                            void loadMenuPanels().then(() => openNow(item.id, direction));
                           }}
                           className={`pressable inline-flex h-10 w-8 items-center justify-center rounded-r-lg transition-colors data-[state=open]:bg-violet-100 data-[state=open]:text-violet-900 ${
                             active || open
@@ -344,18 +399,12 @@ export function SiteHeader() {
                             className="h-3.5 w-3.5 transition-transform duration-150 data-[state=open]:rotate-180"
                             aria-hidden="true"
                           />
-                        </NavigationMenuPrimitive.Trigger>
+                        </button>
                       </div>
-                      <NavigationMenuPrimitive.Content
-                        data-menu-panel={panelId}
-                        className="w-full bg-white focus:outline-none"
-                      >
-                        <MenuPanelContent panel={panelId} onNavigate={closeMenu} />
-                      </NavigationMenuPrimitive.Content>
-                    </NavigationMenuPrimitive.Item>
+                    </li>
                   );
                 })}
-              </NavigationMenuPrimitive.List>
+              </ul>
 
               <div
                 className={`absolute inset-x-0 top-full z-50 px-3 pt-1.5 sm:px-6 ${
@@ -368,13 +417,40 @@ export function SiteHeader() {
                   if (event.pointerType === "mouse") queueClose();
                 }}
               >
-                <NavigationMenuPrimitive.Viewport
-                  ref={panelRef}
-                  className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-[0_24px_60px_-20px_rgba(76,29,149,0.5)] transition-[height] duration-150 ease-out"
-                  style={{ height: "var(--radix-navigation-menu-viewport-height)" }}
-                />
+                {activeItem && activePanel ? (
+                  <div
+                    ref={panelRef}
+                    id={`site-nav-panel-${activeItem.id}`}
+                    data-menu-panel={activePanel}
+                    className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-[0_24px_60px_-20px_rgba(76,29,149,0.5)]"
+                    onKeyDown={(event) => {
+                      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+                      const panel = panelRef.current;
+                      if (!panel) return;
+                      const focusables = Array.from(
+                        panel.querySelectorAll<HTMLElement>(
+                          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+                        ),
+                      ).filter((element) => element.tabIndex >= 0 && element.offsetParent !== null);
+                      if (focusables.length === 0) return;
+                      const current = focusables.indexOf(document.activeElement as HTMLElement);
+                      let next = 0;
+                      if (event.key === "End") next = focusables.length - 1;
+                      else if (event.key === "ArrowDown")
+                        next = (current + 1 + focusables.length) % focusables.length;
+                      else if (event.key === "ArrowUp")
+                        next = (current - 1 + focusables.length) % focusables.length;
+                      event.preventDefault();
+                      focusables[next]?.focus();
+                    }}
+                  >
+                    <Suspense fallback={null}>
+                      <MenuPanelContent panel={activePanel} onNavigate={closeMenu} />
+                    </Suspense>
+                  </div>
+                ) : null}
               </div>
-            </NavigationMenuPrimitive.Root>
+            </nav>
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2">
@@ -386,6 +462,8 @@ export function SiteHeader() {
                 closeMenu();
                 setSearchOpen(true);
               }}
+              onPointerEnter={() => void loadSubjectSearchPanel()}
+              onFocus={() => void loadSubjectSearchPanel()}
               className="pressable grid h-11 w-11 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:h-10 xl:w-10"
               aria-label="Search notes, courses and subjects"
               title="Search notes, courses and subjects"
@@ -401,6 +479,8 @@ export function SiteHeader() {
                 closeMenu();
                 setMobileOpen(true);
               }}
+              onPointerEnter={() => void loadMobileNav()}
+              onFocus={() => void loadMobileNav()}
               className="pressable grid h-11 w-11 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:hidden"
               aria-expanded={mobileOpen}
               aria-haspopup="dialog"
@@ -412,17 +492,31 @@ export function SiteHeader() {
         </div>
       </header>
 
-      <MobileNav
-        open={mobileOpen}
-        onOpenChange={setMobileOpen}
-        onSearch={() => setSearchOpen(true)}
-        returnFocusRef={menuButtonRef}
-      />
-      <SubjectSearchPanel
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        returnFocusRef={searchButtonRef}
-      />
+      {mobileOpen ? (
+        <Suspense
+          fallback={
+            <div role="status" className="sr-only">
+              Opening menu…
+            </div>
+          }
+        >
+          <MobileNav
+            open={mobileOpen}
+            onOpenChange={setMobileOpen}
+            onSearch={() => setSearchOpen(true)}
+            returnFocusRef={menuButtonRef}
+          />
+        </Suspense>
+      ) : null}
+      {searchOpen ? (
+        <Suspense fallback={null}>
+          <SubjectSearchPanel
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            returnFocusRef={searchButtonRef}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 }
