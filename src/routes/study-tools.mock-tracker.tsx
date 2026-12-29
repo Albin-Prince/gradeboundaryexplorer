@@ -1,0 +1,45 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { MockTrackerPage } from "@/components/mocks/MockTrackerPage";
+import { InfoNote, ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
+import { pageHead } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
+
+export const Route = createFileRoute("/study-tools/mock-tracker")({
+  head: () =>
+    pageHead({
+      title: `Mock exam tracker — private mock results and grade boundaries | ${SITE_NAME}`,
+      description:
+        "Record mock exam results per subject and see them against current grade boundaries. Sign in to keep results private in your account with Supabase row-level security.",
+      path: "/study-tools/mock-tracker",
+    }),
+  component: StudyMockTrackerPage,
+});
+
+function StudyMockTrackerPage() {
+  return (
+    <div>
+      <ToolHero
+        eyebrow="Study tools"
+        title="Mock exam tracker"
+        lede="Record mock results by subject, compare each paper with the current grade boundaries, and see the grade your latest mock would earn. Free, with no ads."
+        current="Mock exam tracker"
+      />
+      <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+        <ToolSubnav current="mock-tracker" />
+        <div className="mt-6">
+          <InfoNote>
+            <strong>Your results are private.</strong> When you are signed in, mock results and
+            subjects are saved to your own account and protected by Supabase row-level security:
+            only you can read, add, edit or delete your rows. Signed-out visitors can still try the
+            tracker, but those results stay only in this browser on this device. Sign in to keep
+            them safe across devices.
+          </InfoNote>
+        </div>
+        <div className="mt-6">
+          <MockTrackerPage />
+        </div>
+      </div>
+    </div>
+  );
+}

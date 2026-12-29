@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import NOTES_MAP from "@/data/notes-course-map.json";
+
 import {
   GUEST_MOCK_STORAGE_KEY,
   PLANNER_STORAGE_KEY,
@@ -7,11 +9,14 @@ import {
   buildStudyPlan,
   daysUntil,
   formatDaysFromToday,
+  isNotesHref,
   loadPlanner,
   makeSubjectId,
   mergePlanner,
   normalizePlanner,
   normalizeQual,
+  notesHrefForSubject,
+  notesLinkForSubject,
   parsePlanner,
   plannerForMetadata,
   plannerSubjectLabel,
@@ -288,6 +293,7 @@ describe("buildStudyPlan", () => {
     expect(plan.weeks[0].blocks[0].topic).toBe("Diagnostic: past paper + mark it");
     expect(plan.weeks[1].blocks[0].topic).toBe("Topic review and flashcards");
     expect(plan.weeks[0].blocks[0].topicHref).toBe("/gcse/aqa/mathematics/");
+    expect(plan.weeks[0].blocks[0].notesHref).toBe("/courses/aqa-maths-foundation/study-notes/");
   });
 
   it("handles an exam today without dropping it", () => {
@@ -350,6 +356,8 @@ describe("buildStudyPlan", () => {
     );
     expect(plan.weeks[0].blocks[0].label).toBe("Edexcel A-Level French");
     expect(plan.weeks[0].blocks[0].topicHref).toBe("/courses/a-level/edexcel/french/");
+    // No Edexcel A-Level French notes exist in the notes map yet.
+    expect(plan.weeks[0].blocks[0].notesHref).toBeNull();
   });
 
   it("caps far-off exams at sixteen weeks and says so", () => {
@@ -433,6 +441,8 @@ describe("buildStudyPlan", () => {
     expect(blocks.every((block) => block.weak)).toBe(true);
     expect(blocks[0].percent).toBe(25);
     expect(blocks[0].topicHref).toBe("/papers/number");
+    // A paper link is not a note link, so the block falls back to the notes index.
+    expect(blocks[0].notesHref).toBe("/courses/aqa-maths-foundation/study-notes/");
     expect(blocks[0].hours).toBeGreaterThan(blocks[2].hours);
     expect(blocks.reduce((total, block) => total + block.hours, 0)).toBe(8);
     // The weakest topic stays first in later weeks too.
@@ -444,6 +454,18 @@ describe("buildStudyPlan", () => {
     const plan = buildStudyPlan(planner([subject("Mathematics", "2027-01-05")], 6), weak, NOW);
     expect(plan.weeks[0].blocks[0].topic).toBe("Ratio");
     expect(plan.weeks[0].blocks[0].weak).toBe(true);
+  });
+
+  it("keeps a direct note href on a weak topic block", () => {
+    const direct = "/courses/aqa-maths-higher/study-notes/algebra-notation/";
+    const weak = [weakTopic({ topic: "Algebra", href: direct, percent: 35 })];
+    const plan = buildStudyPlan(
+      planner([subject("Mathematics", "2027-01-05", { subject: "Mathematics" })], 6),
+      weak,
+      NOW,
+    );
+    expect(plan.weeks[0].blocks[0].notesHref).toBe(direct);
+    expect(plan.weeks[0].blocks[0].topicHref).toBe(direct);
   });
 
   it("gives a weak subject more hours than a stronger subject with the same exam date", () => {
@@ -520,5 +542,92 @@ describe("labels and links", () => {
     expect(subjectHref(subject("French", "", { qual: "A-Level", board: "Edexcel" }))).toBe(
       "/courses/a-level/edexcel/french/",
     );
+  });
+});
+
+describe("revision notes links", () => {
+  it("resolves AQA, Edexcel and OCR subjects to their matching notes course", () => {
+    expect(notesHrefForSubject(subject("Biology", ""))).toBe("/courses/biology/study-notes/");
+    expect(notesHrefForSubject(subject("Mathematics", ""))).toBe(
+      "/courses/aqa-maths-foundation/study-notes/",
+    );
+    expect(
+      notesHrefForSubject(subject("English Literature A", "", { qual: "A-Level", board: "AQA" })),
+    ).toBe("/courses/aqa-a-level-english-literature/study-notes/");
+    expect(
+      notesHrefForSubject(subject("French (Foundation) (1F 2F)", "", { board: "Edexcel" })),
+    ).toBe("/courses/edexcel-french-foundation/study-notes/");
+    expect(notesHrefForSubject(subject("French (Higher) (1F 2F)", "", { board: "Edexcel" }))).toBe(
+      "/courses/edexcel-french-higher/study-notes/",
+    );
+    expect(
+      notesHrefForSubject(subject("English Language 2.0 (01 02)", "", { board: "Edexcel" })),
+    ).toBe("/courses/edexcel-english-language-2/study-notes/");
+    expect(notesHrefForSubject(subject("English Language (01 02)", "", { board: "Edexcel" }))).toBe(
+      "/courses/edexcel-english-language/study-notes/",
+    );
+  });
+
+  it("keeps OCR A/B routes separate and ignores level codes when matching", () => {
+    expect(
+      notesHrefForSubject(subject("Biology A (Gateway Science) (J247H)", "", { board: "OCR" })),
+    ).toBe("/courses/ocr-biology/study-notes/");
+    expect(
+      notesHrefForSubject(
+        subject("Biology B (Twenty First Century Science) (J257F)", "", { board: "OCR" }),
+      ),
+    ).toBe("/courses/ocr-b-biology/study-notes/");
+    expect(notesHrefForSubject(subject("History A", "", { board: "OCR" }))).toBe(
+      "/courses/ocr-history-a/study-notes/",
+    );
+    expect(notesHrefForSubject(subject("History B", "", { board: "OCR" }))).toBe(
+      "/courses/ocr-history-b/study-notes/",
+    );
+    expect(notesHrefForSubject(subject("Mathematics (J560H)", "", { board: "OCR" }))).toBe(
+      "/courses/ocr-maths-higher/study-notes/",
+    );
+    expect(notesHrefForSubject(subject("Mathematics (J560F)", "", { board: "OCR" }))).toBe(
+      "/courses/ocr-maths-foundation/study-notes/",
+    );
+  });
+
+  it("returns null when a subject has no matching notes yet", () => {
+    expect(
+      notesLinkForSubject(subject("French", "", { qual: "A-Level", board: "Edexcel" })),
+    ).toBeNull();
+    expect(
+      notesHrefForSubject(subject("Accounting", "", { qual: "A-Level", board: "AQA" })),
+    ).toBeNull();
+  });
+
+  it("resolves every notes course in the notes map back to itself", () => {
+    const courses =
+      (
+        NOTES_MAP as {
+          courses?: { courseSlug: string; sectionSlug: string; courseTitle: string }[];
+        }
+      ).courses ?? [];
+    expect(courses.length).toBeGreaterThan(100);
+    for (const course of courses) {
+      const match = /^(AQA|Edexcel|OCR|WJEC|Eduqas|CCEA)\s+(GCSE|A-Level)\s+(.+)$/i.exec(
+        course.courseTitle,
+      );
+      expect(match, course.courseTitle).not.toBeNull();
+      const href = notesHrefForSubject({
+        qual: match![2],
+        board: match![1],
+        subject: match![3],
+      });
+      expect(href, course.courseTitle).toBe(`/courses/${course.courseSlug}/${course.sectionSlug}/`);
+    }
+  });
+
+  it("recognises note hrefs and keeps other links separate", () => {
+    expect(isNotesHref("/courses/biology/study-notes/")).toBe(true);
+    expect(isNotesHref("/courses/biology/study-notes/4-1-cell-biology/")).toBe(true);
+    expect(isNotesHref("/gcse/aqa/biology/")).toBe(false);
+    expect(isNotesHref("/papers/number")).toBe(false);
+    expect(isNotesHref("")).toBe(false);
+    expect(isNotesHref(null)).toBe(false);
   });
 });

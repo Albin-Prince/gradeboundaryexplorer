@@ -499,6 +499,10 @@ for (const [route, h1] of [
   ["study-tools/boundary-lookup", "Grade boundary lookup"],
   ["study-tools/mark-needed", "What mark do I need for grade X?"],
   ["study-tools/grade-converter", "Old ↔ new grade converter"],
+  ["study-tools/grade-converter-old-new", "Old to new GCSE grade converter"],
+  ["study-tools/exam-timetable", "Summer 2026 exam timetable"],
+  ["study-tools/mock-tracker", "Mock exam tracker"],
+  ["study-tools/revision-planner", "Revision planner"],
 ]) {
   const html = read(`${route}/index.html`);
   if (!html.includes("<title data-static-head>")) {

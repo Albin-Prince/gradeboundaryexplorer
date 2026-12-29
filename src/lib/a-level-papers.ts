@@ -12,6 +12,8 @@ export type ALevelPaper = {
   ms: string | null;
   er: string | null;
   audio?: string | null;
+  audioExtra?: string | null;
+  audioExtraAlt?: string | null;
   transcript?: string | null;
   speaking?: string | null;
   script?: string | null;
@@ -25,6 +27,7 @@ export type ALevelSeries = {
   year: number;
   month: string;
   papers: ALevelPaper[];
+  seriesMaterials?: { label: string; url: string }[];
 };
 
 export type ALevelSubjectData = {

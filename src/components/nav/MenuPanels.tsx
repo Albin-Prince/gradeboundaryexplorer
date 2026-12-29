@@ -503,9 +503,9 @@ export function StudyToolsPanel({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </div>
       <p className="mt-3 text-[11.5px] leading-relaxed text-slate-500">
-        Everything is free and needs no account. An exam timetable view needs an official
-        exam-date dataset that the site does not hold yet — add your own dates in the study
-        planner for now.
+        Everything is free. No account is needed for the timetables, converters and planner;
+        the mock tracker works without an account on this device and syncs privately when you
+        sign in.
       </p>
     </PanelFrame>
   );

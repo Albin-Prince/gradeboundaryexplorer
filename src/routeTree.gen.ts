@@ -34,8 +34,12 @@ import { Route as PSlugRouteImport } from './routes/p.$slug'
 import { Route as StudyNotesIndexRouteImport } from './routes/study-notes.index'
 import { Route as StudyToolsIndexRouteImport } from './routes/study-tools.index'
 import { Route as StudyToolsBoundaryLookupRouteImport } from './routes/study-tools.boundary-lookup'
+import { Route as StudyToolsExamTimetableRouteImport } from './routes/study-tools.exam-timetable'
 import { Route as StudyToolsGradeConverterRouteImport } from './routes/study-tools.grade-converter'
+import { Route as StudyToolsGradeConverterOldNewRouteImport } from './routes/study-tools.grade-converter-old-new'
 import { Route as StudyToolsMarkNeededRouteImport } from './routes/study-tools.mark-needed'
+import { Route as StudyToolsMockTrackerRouteImport } from './routes/study-tools.mock-tracker'
+import { Route as StudyToolsRevisionPlannerRouteImport } from './routes/study-tools.revision-planner'
 import { Route as CoursesSlugIndexRouteImport } from './routes/courses.$slug.index'
 import { Route as CoursesSlugSectionRouteImport } from './routes/courses.$slug.$section'
 import { Route as CoursesALevelIndexRouteImport } from './routes/courses.a-level.index'
@@ -175,10 +179,21 @@ const StudyToolsBoundaryLookupRoute =
     path: '/study-tools/boundary-lookup',
     getParentRoute: () => rootRouteImport,
   } as any)
+const StudyToolsExamTimetableRoute = StudyToolsExamTimetableRouteImport.update({
+  id: '/study-tools/exam-timetable',
+  path: '/study-tools/exam-timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StudyToolsGradeConverterRoute =
   StudyToolsGradeConverterRouteImport.update({
     id: '/study-tools/grade-converter',
     path: '/study-tools/grade-converter',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const StudyToolsGradeConverterOldNewRoute =
+  StudyToolsGradeConverterOldNewRouteImport.update({
+    id: '/study-tools/grade-converter-old-new',
+    path: '/study-tools/grade-converter-old-new',
     getParentRoute: () => rootRouteImport,
   } as any)
 const StudyToolsMarkNeededRoute = StudyToolsMarkNeededRouteImport.update({
@@ -186,6 +201,17 @@ const StudyToolsMarkNeededRoute = StudyToolsMarkNeededRouteImport.update({
   path: '/study-tools/mark-needed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyToolsMockTrackerRoute = StudyToolsMockTrackerRouteImport.update({
+  id: '/study-tools/mock-tracker',
+  path: '/study-tools/mock-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudyToolsRevisionPlannerRoute =
+  StudyToolsRevisionPlannerRouteImport.update({
+    id: '/study-tools/revision-planner',
+    path: '/study-tools/revision-planner',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CoursesSlugIndexRoute = CoursesSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -274,8 +300,12 @@ export interface FileRoutesByFullPath {
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
+  '/study-tools/mock-tracker': typeof StudyToolsMockTrackerRoute
+  '/study-tools/revision-planner': typeof StudyToolsRevisionPlannerRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
@@ -311,8 +341,12 @@ export interface FileRoutesByTo {
   '/admin/topics': typeof AdminTopicsRoute
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
+  '/study-tools/mock-tracker': typeof StudyToolsMockTrackerRoute
+  '/study-tools/revision-planner': typeof StudyToolsRevisionPlannerRoute
   '/admin': typeof AdminIndexRoute
   '/courses': typeof CoursesIndexRoute
   '/gcse': typeof GcseIndexRoute
@@ -352,8 +386,12 @@ export interface FileRoutesById {
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
+  '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
+  '/study-tools/mock-tracker': typeof StudyToolsMockTrackerRoute
+  '/study-tools/revision-planner': typeof StudyToolsRevisionPlannerRoute
   '/admin/': typeof AdminIndexRoute
   '/courses/': typeof CoursesIndexRoute
   '/gcse/': typeof GcseIndexRoute
@@ -395,8 +433,12 @@ export interface FileRouteTypes {
     | '/courses/gcse'
     | '/p/$slug'
     | '/study-tools/boundary-lookup'
+    | '/study-tools/exam-timetable'
     | '/study-tools/grade-converter'
+    | '/study-tools/grade-converter-old-new'
     | '/study-tools/mark-needed'
+    | '/study-tools/mock-tracker'
+    | '/study-tools/revision-planner'
     | '/admin/'
     | '/courses/'
     | '/gcse/'
@@ -432,8 +474,12 @@ export interface FileRouteTypes {
     | '/admin/topics'
     | '/p/$slug'
     | '/study-tools/boundary-lookup'
+    | '/study-tools/exam-timetable'
     | '/study-tools/grade-converter'
+    | '/study-tools/grade-converter-old-new'
     | '/study-tools/mark-needed'
+    | '/study-tools/mock-tracker'
+    | '/study-tools/revision-planner'
     | '/admin'
     | '/courses'
     | '/gcse'
@@ -472,8 +518,12 @@ export interface FileRouteTypes {
     | '/courses/gcse'
     | '/p/$slug'
     | '/study-tools/boundary-lookup'
+    | '/study-tools/exam-timetable'
     | '/study-tools/grade-converter'
+    | '/study-tools/grade-converter-old-new'
     | '/study-tools/mark-needed'
+    | '/study-tools/mock-tracker'
+    | '/study-tools/revision-planner'
     | '/admin/'
     | '/courses/'
     | '/gcse/'
@@ -511,8 +561,12 @@ export interface RootRouteChildren {
   AdminTopicsRoute: typeof AdminTopicsRoute
   PSlugRoute: typeof PSlugRoute
   StudyToolsBoundaryLookupRoute: typeof StudyToolsBoundaryLookupRoute
+  StudyToolsExamTimetableRoute: typeof StudyToolsExamTimetableRoute
   StudyToolsGradeConverterRoute: typeof StudyToolsGradeConverterRoute
+  StudyToolsGradeConverterOldNewRoute: typeof StudyToolsGradeConverterOldNewRoute
   StudyToolsMarkNeededRoute: typeof StudyToolsMarkNeededRoute
+  StudyToolsMockTrackerRoute: typeof StudyToolsMockTrackerRoute
+  StudyToolsRevisionPlannerRoute: typeof StudyToolsRevisionPlannerRoute
   AdminIndexRoute: typeof AdminIndexRoute
   GcseIndexRoute: typeof GcseIndexRoute
   StudyNotesIndexRoute: typeof StudyNotesIndexRoute
@@ -699,6 +753,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudyToolsBoundaryLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-tools/exam-timetable': {
+      id: '/study-tools/exam-timetable'
+      path: '/study-tools/exam-timetable'
+      fullPath: '/study-tools/exam-timetable'
+      preLoaderRoute: typeof StudyToolsExamTimetableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-tools/grade-converter': {
       id: '/study-tools/grade-converter'
       path: '/study-tools/grade-converter'
@@ -706,11 +767,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudyToolsGradeConverterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-tools/grade-converter-old-new': {
+      id: '/study-tools/grade-converter-old-new'
+      path: '/study-tools/grade-converter-old-new'
+      fullPath: '/study-tools/grade-converter-old-new'
+      preLoaderRoute: typeof StudyToolsGradeConverterOldNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/study-tools/mark-needed': {
       id: '/study-tools/mark-needed'
       path: '/study-tools/mark-needed'
       fullPath: '/study-tools/mark-needed'
       preLoaderRoute: typeof StudyToolsMarkNeededRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/mock-tracker': {
+      id: '/study-tools/mock-tracker'
+      path: '/study-tools/mock-tracker'
+      fullPath: '/study-tools/mock-tracker'
+      preLoaderRoute: typeof StudyToolsMockTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/study-tools/revision-planner': {
+      id: '/study-tools/revision-planner'
+      path: '/study-tools/revision-planner'
+      fullPath: '/study-tools/revision-planner'
+      preLoaderRoute: typeof StudyToolsRevisionPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/courses/$slug/': {
@@ -920,8 +1002,12 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTopicsRoute: AdminTopicsRoute,
   PSlugRoute: PSlugRoute,
   StudyToolsBoundaryLookupRoute: StudyToolsBoundaryLookupRoute,
+  StudyToolsExamTimetableRoute: StudyToolsExamTimetableRoute,
   StudyToolsGradeConverterRoute: StudyToolsGradeConverterRoute,
+  StudyToolsGradeConverterOldNewRoute: StudyToolsGradeConverterOldNewRoute,
   StudyToolsMarkNeededRoute: StudyToolsMarkNeededRoute,
+  StudyToolsMockTrackerRoute: StudyToolsMockTrackerRoute,
+  StudyToolsRevisionPlannerRoute: StudyToolsRevisionPlannerRoute,
   AdminIndexRoute: AdminIndexRoute,
   GcseIndexRoute: GcseIndexRoute,
   StudyNotesIndexRoute: StudyNotesIndexRoute,

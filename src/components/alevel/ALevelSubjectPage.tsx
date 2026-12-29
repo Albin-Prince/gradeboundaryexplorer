@@ -498,7 +498,7 @@ function MaterialDocLink({
       aria-label={`${link.label} — ${board} A-Level ${subject}, ${paperLabel}, ${series} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
       className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
     >
-      {link.key === "audio" || link.key === "audioExtra" ? (
+      {link.key === "audio" || link.key === "audioExtra" || link.key === "audioExtraAlt" ? (
         <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       ) : (
         <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

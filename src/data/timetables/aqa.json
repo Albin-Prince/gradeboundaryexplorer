@@ -1,0 +1,2375 @@
+{
+  "board": "AQA",
+  "series": "Summer 2026",
+  "status": "published",
+  "sourcePage": "https://www.aqa.org.uk/exams-administration/dates-and-timetables",
+  "sourcePdf": "https://www.aqa.org.uk/files/5b9d7155-3fe3-4e50-b5c4-adede4e6bf75/257b60f8ef35628cc00883e943924e44dbb88915.pdf",
+  "sourcePdfs": {
+    "gcse": "https://www.aqa.org.uk/files/be923e70-c72d-4c0d-a4e7-6ebef3a27d4d/c5e9f9bae7272b1b48a42130fc04d77f6dd0d5b5.pdf",
+    "aLevel": "https://www.aqa.org.uk/files/5b9d7155-3fe3-4e50-b5c4-adede4e6bf75/257b60f8ef35628cc00883e943924e44dbb88915.pdf"
+  },
+  "checkedAt": "2026-12-29",
+  "notes": "Extracted from AQA's official May/June 2026 GCSE and A-level exam timetable PDFs (A-level version 1.1; GCSE version 1.0 including version-control change 1.1 for 8652/WF, 8662/WF and 8692/WF: 1h to 1h 10m). Includes GCSE and A-level written exams only. Excludes AS-only rows, Applied General, AQA Certificates, ELC, FCSE, Projects, non-exam assessments and speaking-test submission windows. Alternative option rows for GCSE History, GCSE Religious Studies, A-level History and A-level Religious Studies are grouped as they appear in AQA's week view.",
+  "exams": [
+    {
+      "date": "2026-05-07",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Psychology",
+      "component": "Cognition and behaviour",
+      "code": "8182/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-07",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Citizenship Studies",
+      "component": "Paper 1",
+      "code": "8100/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-07",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Listening",
+      "code": "8662/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-07",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Listening",
+      "code": "8662/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-07",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Reading",
+      "code": "8662/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-07",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Reading",
+      "code": "8662/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Sociology",
+      "component": "The Sociology of Families and Education",
+      "code": "8192/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Drama",
+      "component": "Understanding drama",
+      "code": "8261/W",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Economics",
+      "component": "Paper 1 - How markets work",
+      "code": "8136/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "Markets and market failure",
+      "code": "7136/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Language",
+      "component": "Language, the individual and society",
+      "code": "7702/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Literature",
+      "component": "Shakespeare and the 19th century novel",
+      "code": "8702/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Business",
+      "component": "Paper 1: Influences of operations and HRM on business activity",
+      "code": "8132/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Listening",
+      "code": "8673/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Listening",
+      "code": "8673/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Reading",
+      "code": "8673/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Reading",
+      "code": "8673/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "Physical geography",
+      "code": "7037/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Philosophy",
+      "component": "Paper 1: Epistemology and moral philosophy",
+      "code": "7172/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies A",
+      "component": "Paper 1: The study of religions: beliefs, teachings and practices (options 1-7)",
+      "code": "8062/11 to 8062/17",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies B",
+      "component": "Paper 1: Catholic Christianity",
+      "code": "8063/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Paper 1",
+      "code": "8461/1F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Paper 1",
+      "code": "8461/1H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Life and environmental sciences",
+      "code": "8465/1F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Life and environmental sciences",
+      "code": "8465/1H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Biology",
+      "code": "8464/B/1F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Biology",
+      "code": "8464/B/1H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Language and Literature",
+      "component": "Telling Stories",
+      "code": "7707/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature A",
+      "component": "Love through the ages",
+      "code": "7712/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature B",
+      "component": "Literary genres: Aspects of tragedy",
+      "code": "7717/1A",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature B",
+      "component": "Literary genres: Aspects of comedy",
+      "code": "7717/1B",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Paper 1: Living with the physical environment",
+      "code": "8035/1",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Business",
+      "component": "Business 1",
+      "code": "7132/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Computer Science",
+      "component": "Computational thinking and programming skills (C#)",
+      "code": "8525/1A",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Computer Science",
+      "component": "Computational thinking and programming skills (Python)",
+      "code": "8525/1B",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Computer Science",
+      "component": "Computational thinking and programming skills (VB.Net)",
+      "code": "8525/1C",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (non-calculator)",
+      "code": "8300/1F",
+      "duration": "1h 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (non-calculator)",
+      "code": "8300/1H",
+      "duration": "1h 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Media Studies",
+      "component": "Paper 1",
+      "code": "7572/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Citizenship Studies",
+      "component": "Paper 2",
+      "code": "8100/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Writing",
+      "code": "8662/WF",
+      "duration": "1h 10m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Writing",
+      "code": "8662/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Psychology",
+      "component": "Social context and behaviour",
+      "code": "8182/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Psychology",
+      "component": "Introductory topics in Psychology",
+      "code": "7182/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "History",
+      "component": "Paper 1: Understanding the modern world",
+      "code": "8145/1A/A - 1B/E",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Sociology",
+      "component": "The Sociology of Crime and Deviance and Social Stratification",
+      "code": "8192/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Bengali",
+      "component": "Paper 1 Reading and writing",
+      "code": "7637/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Environmental Science",
+      "component": "Paper 1",
+      "code": "7447/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Sociology",
+      "component": "Education with theory and methods",
+      "code": "7192/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Paper 1",
+      "code": "8462/1F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Paper 1",
+      "code": "8462/1H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Chemistry",
+      "code": "8464/C/1F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Chemistry",
+      "code": "8464/C/1H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Biblical Hebrew",
+      "component": "Paper 1: Translation, comprehension and composition (language)",
+      "code": "7677/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "National and international economy",
+      "code": "7136/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Writing",
+      "code": "8673/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chinese (Mandarin)",
+      "component": "Writing",
+      "code": "8673/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Media Studies",
+      "component": "Written",
+      "code": "8572/1",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Listening",
+      "code": "8648/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Listening",
+      "code": "8648/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Reading",
+      "code": "8648/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Reading",
+      "code": "8648/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Business",
+      "component": "Business 2",
+      "code": "7132/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Dance",
+      "component": "Critical engagement",
+      "code": "7237/W",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "Listening, reading and writing",
+      "code": "7662/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Philosophy",
+      "component": "Paper 2: The metaphysics of God and the metaphysics of mind",
+      "code": "7172/2",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Literature",
+      "component": "Modern texts and poetry",
+      "code": "8702/2",
+      "duration": "2h 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "Paper 1 (options A to L)",
+      "code": "7042/1A to 1L",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Computer Science",
+      "component": "Computing concepts",
+      "code": "8525/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Modern Hebrew",
+      "component": "Paper 1: Reading and writing",
+      "code": "7672/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Panjabi",
+      "component": "Paper 1: Reading and writing",
+      "code": "7682/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Psychology",
+      "component": "Psychology in context",
+      "code": "7182/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Listening",
+      "code": "8652/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Listening",
+      "code": "8652/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Reading",
+      "code": "8652/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Reading",
+      "code": "8652/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "Paper 1",
+      "code": "7408/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies (Short course)",
+      "component": "The Study of religions: beliefs, teachings and ethical studies",
+      "code": "8061/1-5",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies A",
+      "component": "Paper 2: Thematic studies (options 2A or 2B)",
+      "code": "8062/2A or 8062/2B",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies B",
+      "component": "Paper 2: Chosen religion and perspectives of faith",
+      "code": "8063/2A, 2B, 2X or 2Y",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Drama and Theatre",
+      "component": "Drama and Theatre",
+      "code": "7262/W",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physical Education",
+      "component": "Factors affecting participation in physical activity and sport",
+      "code": "7582/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Polish",
+      "component": "Paper 1: Reading and writing",
+      "code": "7687/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Politics",
+      "component": "Paper 1 - The Government and Politics of the UK",
+      "code": "7152/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Language",
+      "component": "Explorations in creative reading and writing",
+      "code": "8700/1",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "Paper 1",
+      "code": "7367/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "Human geography",
+      "code": "7037/2",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Law",
+      "component": "Paper 1",
+      "code": "7162/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Business",
+      "component": "Paper 2: Influences of marketing and finance on business activity",
+      "code": "8132/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Accounting",
+      "component": "Paper 1 Financial Accounting",
+      "code": "7127/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Design and Technology: Fashion and Textiles",
+      "component": "Paper 1",
+      "code": "7562/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Design and Technology: Product Design",
+      "component": "Paper 1",
+      "code": "7552/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Language",
+      "component": "Language diversity and change",
+      "code": "7702/2",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Economics",
+      "component": "Paper 2 - How the economy works",
+      "code": "8136/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Listening",
+      "code": "8633/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Listening",
+      "code": "8633/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Reading",
+      "code": "8633/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Reading",
+      "code": "8633/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physical Education",
+      "component": "The human body and movement in physcial activity and sport",
+      "code": "8582/1",
+      "duration": "1h 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Accounting",
+      "component": "Paper 2 Accounting for analysis and decision-making",
+      "code": "7127/2",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Language and Literature",
+      "component": "Exploring conflict",
+      "code": "7707/2",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature A",
+      "component": "Texts in shared contexts: WW1 and its aftermath",
+      "code": "7712/2A",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature A",
+      "component": "Texts in shared contexts: Modern times: Literature from 1945 to the present day",
+      "code": "7712/2B",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature B",
+      "component": "Texts and genres: Elements of crime writing",
+      "code": "7717/2A",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature B",
+      "component": "Texts and genres: Elements of political and social protest writing",
+      "code": "7717/2B",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "Paper 2",
+      "code": "7408/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Engineering",
+      "component": "Written",
+      "code": "8852/W",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Writing",
+      "code": "8633/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Italian",
+      "component": "Writing",
+      "code": "8633/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physical Education",
+      "component": "Socio-cultural influences and well-being in physical activity and sport",
+      "code": "8582/2",
+      "duration": "1h 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Law",
+      "component": "Paper 2",
+      "code": "7162/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Panjabi",
+      "component": "Paper 2: Writing",
+      "code": "7682/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Physical Education",
+      "component": "Factors affecting optimal performance in physical activity and sport",
+      "code": "7582/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Polish",
+      "component": "Paper 2: Writing",
+      "code": "7687/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "Inorganic and Physical Chemistry",
+      "code": "7405/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "Writing",
+      "code": "7662/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Life and environmental sciences",
+      "code": "8465/2F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Life and environmental sciences",
+      "code": "8465/2H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Physics",
+      "code": "8464/P/1F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 1: Physics",
+      "code": "8464/P/1H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Paper 1",
+      "code": "8463/1F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Paper 1",
+      "code": "8463/1H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Bengali",
+      "component": "Paper 2 Writing",
+      "code": "7637/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "Paper 2 (options A to T)",
+      "code": "7042/2A to 2T",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Media Studies",
+      "component": "Written",
+      "code": "8572/2",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Listening",
+      "code": "8683/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Listening",
+      "code": "8683/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Reading",
+      "code": "8683/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Reading",
+      "code": "8683/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Listening",
+      "code": "8688/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Listening",
+      "code": "8688/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Reading",
+      "code": "8688/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Reading",
+      "code": "8688/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Written",
+      "code": "8382/1F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Written",
+      "code": "8382/1H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Writing",
+      "code": "8648/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Urdu",
+      "component": "Writing",
+      "code": "8648/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biblical Hebrew",
+      "component": "Paper 2: Prose literature",
+      "code": "7677/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Sociology",
+      "component": "Topics in Sociology",
+      "code": "7192/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (calculator)",
+      "code": "8300/2F",
+      "duration": "1h 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (calculator)",
+      "code": "8300/2H",
+      "duration": "1h 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "Paper 1",
+      "code": "7357/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Listening",
+      "code": "8638/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Listening",
+      "code": "8638/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Reading",
+      "code": "8638/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Reading",
+      "code": "8638/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Paper 2: Challenges in the human environment",
+      "code": "8035/2",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "Economic principles and issues",
+      "code": "7136/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Modern Hebrew",
+      "component": "Paper 2: Writing",
+      "code": "7672/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "Philosophy of religion and ethics",
+      "code": "7062/1",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "Listening, reading and writing",
+      "code": "7692/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "History",
+      "component": "Paper 2: Shaping the nation",
+      "code": "8145/2A/A - 2B/D",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "Paper 1",
+      "code": "7402/1",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Media Studies",
+      "component": "Paper 2",
+      "code": "7572/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Writing",
+      "code": "8652/WF",
+      "duration": "1h 10m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Writing",
+      "code": "8652/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Environmental Science",
+      "component": "Paper 2",
+      "code": "7447/2",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Psychology",
+      "component": "Issues and options in Psychology",
+      "code": "7182/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Language",
+      "component": "Writers' viewpoints and perspectives",
+      "code": "8700/2",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "Paper 2",
+      "code": "7367/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Music",
+      "component": "Understanding music",
+      "code": "8271/W",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Bengali",
+      "component": "Paper 3 Listening, reading and writing",
+      "code": "7637/3",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biblical Hebrew",
+      "component": "Paper 3: Poetry",
+      "code": "7677/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "Listening, reading and writing",
+      "code": "7652/1",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "Paper 3",
+      "code": "7408/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Politics",
+      "component": "Paper 2 - Comparative Politics: Government and Politics of the USA",
+      "code": "7152/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Paper 2",
+      "code": "8461/2F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Paper 2",
+      "code": "8461/2H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Physical sciences",
+      "code": "8465/3F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Physical sciences",
+      "code": "8465/3H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Biology",
+      "code": "8464/B/2F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Biology",
+      "code": "8464/B/2H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Music",
+      "component": "Appraising music",
+      "code": "7272/W",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "Organic and Physical Chemistry",
+      "code": "7405/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Law",
+      "component": "Paper 3A - Contract",
+      "code": "7162/3A",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Law",
+      "component": "Paper 3B - Human Rights",
+      "code": "7162/3B",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Polish",
+      "component": "Paper 3: Listening, reading and writing",
+      "code": "7687/3",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "Paper 2: Study of religion and dialogues (options A to E)",
+      "code": "7062/2A to 2E",
+      "duration": "3h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Listening",
+      "code": "8692/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Listening",
+      "code": "8692/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Reading",
+      "code": "8692/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Reading",
+      "code": "8692/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Business",
+      "component": "Business 3",
+      "code": "7132/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Design and Technology: Fashion and Textiles",
+      "component": "Paper 2",
+      "code": "7562/2",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Design and Technology: Product Design",
+      "component": "Paper 2",
+      "code": "7552/2",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (calculator)",
+      "code": "8300/3F",
+      "duration": "1h 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Written (calculator)",
+      "code": "8300/3H",
+      "duration": "1h 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Computer Science",
+      "component": "Paper 1 (Option A - C#) On screen",
+      "code": "7517/1A",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Computer Science",
+      "component": "Paper 1 (Option B - Java) On screen",
+      "code": "7517/1B",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Computer Science",
+      "component": "Paper 1 (Option D - Python) On screen",
+      "code": "7517/1D",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Computer Science",
+      "component": "Paper 1 (Option E - VB.Net) On screen",
+      "code": "7517/1E",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Design and Technology",
+      "component": "Written",
+      "code": "8552/W",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Listening",
+      "code": "8678/LF",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Listening",
+      "code": "8678/LH",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Reading",
+      "code": "8678/RF",
+      "duration": "45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Reading",
+      "code": "8678/RH",
+      "duration": "1h",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Writing",
+      "code": "8683/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Panjabi",
+      "component": "Writing",
+      "code": "8683/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Writing",
+      "code": "8638/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Bengali",
+      "component": "Writing",
+      "code": "8638/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Paper 3: Geographical applications",
+      "code": "8035/3",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "Paper 2",
+      "code": "7357/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Food preparation and nutrition",
+      "component": "Paper 1: Food preparation and nutrition",
+      "code": "8585/W",
+      "duration": "1h 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "Paper 2",
+      "code": "7402/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Panjabi",
+      "component": "Paper 3: Listening, reading and writing",
+      "code": "7682/3",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Paper 2",
+      "code": "8462/2F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Paper 2",
+      "code": "8462/2H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Physical sciences",
+      "code": "8465/4F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Synergy",
+      "component": "Physical sciences",
+      "code": "8465/4H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Chemistry",
+      "code": "8464/C/2F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Chemistry",
+      "code": "8464/C/2H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "Paper 3: Discrete",
+      "code": "7367/3D",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "Paper 3: Mechanics",
+      "code": "7367/3M",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "Paper 3: Statistics",
+      "code": "7367/3S",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Sociology",
+      "component": "Crime and deviance with theory and methods",
+      "code": "7192/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "Writing",
+      "code": "7692/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Dance",
+      "component": "Dance appreciation",
+      "code": "8236/W",
+      "duration": "1h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Writing",
+      "code": "8688/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Polish",
+      "component": "Writing",
+      "code": "8688/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Written",
+      "code": "8382/2F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Written",
+      "code": "8382/2H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "Paper 3",
+      "code": "7405/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Modern Hebrew",
+      "component": "Paper 3: Listening, reading and writing",
+      "code": "7672/3",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Physics",
+      "code": "8464/P/2F",
+      "duration": "1h 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Combined Science: Trilogy",
+      "component": "Paper 2: Physics",
+      "code": "8464/P/2H",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Paper 2",
+      "code": "8463/2F",
+      "duration": "1h 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Paper 2",
+      "code": "8463/2H",
+      "duration": "1h 45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-16",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "Paper 3",
+      "code": "7402/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-16",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Writing",
+      "code": "8692/WF",
+      "duration": "1h 10m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-16",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Writing",
+      "code": "8692/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-16",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Politics",
+      "component": "Paper 3 - Political Ideas",
+      "code": "7152/3",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Computer Science",
+      "component": "Paper 2",
+      "code": "7517/2",
+      "duration": "2h 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "Writing",
+      "code": "7652/2",
+      "duration": "2h",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Writing",
+      "code": "8678/WF",
+      "duration": "1h",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Modern Hebrew",
+      "component": "Writing",
+      "code": "8678/WH",
+      "duration": "1h 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "Paper 3",
+      "code": "7357/3",
+      "duration": "2h",
+      "tier": ""
+    }
+  ]
+}

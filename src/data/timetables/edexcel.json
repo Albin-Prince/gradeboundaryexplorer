@@ -1,0 +1,10 @@
+{
+  "board": "Edexcel",
+  "series": "Summer 2026",
+  "status": "not_published",
+  "sourcePage": "https://qualifications.pearson.com/en/support/support-topics/exams/exam-timetables.html",
+  "sourcePdf": "",
+  "checkedAt": "2026-12-29",
+  "notes": "Checked Pearson's live UK timetable page and the Pearson Support article 'Exam Timetables And Start Times' on 2026-12-29. The live timetable page now lists Summer 2027 and Autumn 2026 timetables; it no longer lists Summer 2026. The support article still links to the GCSE Summer 2026 file (https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables-for-UK-Edexcel-GCSE/gcse-summer-2026-final.pdf) and the GCE Summer 2026 file (https://qualifications.pearson.com/content/dam/pdf/Support/Examination-timetables/gce-summer-2026-final.pdf), but both official URLs redirect to Pearson's 'Page not found' page (HTTP 404) for both the HTML and XLSX versions. No official Pearson Summer 2026 GCSE or A-Level timetable rows are available on Pearson's own site at the time of checking, so no rows are included here. Do not use third-party mirrors.",
+  "exams": []
+}

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import PAPERS from "@/data/papers.json";
 import {
+  countDocuments,
   documentLinkKind,
   docViewerLinks,
   isAudioDocument,
@@ -10,6 +11,7 @@ import {
   materialLinkKind,
   materialLinks,
   seriesHeaderReport,
+  seriesMaterials,
   type PaperEntry,
   type PaperSeries,
 } from "./papers";
@@ -157,6 +159,92 @@ describe("document link policy", () => {
       label: "Listening audio (ZIP)",
       url: paper.audio,
     });
+  });
+
+  it("accepts official board WAV recordings and labels them WAV", () => {
+    const series = seriesOf("Edexcel", "Russian (Foundation) (1F 2F 3F 4F)", "2019-jun");
+    const paper = paperOf(series, "Paper 1H");
+    expect(paper.audio).toMatch(/\.wav$/i);
+    expect(paper.audio).toContain("Listening examination recording - Paper 1H - June 2019.wav");
+    expect(isAudioDocument(paper.audio!)).toBe(true);
+    expect(materialLinkKind(paper.audio!)).toBe("audio");
+    expect(materialLinks(paper)).toContainEqual({
+      key: "audio",
+      label: "Listening audio (WAV)",
+      url: paper.audio,
+    });
+    expect(isAudioDocument("https://example.test/file.wav")).toBe(false);
+    expect(isAudioDocument("http://qualifications.pearson.com/file.wav")).toBe(false);
+  });
+
+  it("stores both extra-time recordings for every Chinese dual-language row", () => {
+    const subject = DATA.Edexcel["Chinese (Foundation) (1F 2F 3F 4F)"];
+    const dual = [
+      ["2021-nov", "Paper 1H", "1CN0_1H_Cantonese_Extra.mp3", "1CN0_1H_Mandarin_Extra.mp3"],
+      ["2020-nov", "Paper 1F", "Extra_time_2011_1CN0_1F_Mandarin.mp3", "Extra_time_2011_1CN0_1F_Cantonese.mp3"],
+      ["2020-nov", "Paper 1H", "Extra_time_2011_1CN0_1H_Cantonese.mp3", "Extra_time_2011_1CN0_1H_Mandarin.mp3"],
+    ] as const;
+    for (const [seriesId, code, first, second] of dual) {
+      const paper = paperOf(subject.papers.find((row) => row.id === seriesId)!, code);
+      expect(paper.audioExtra).toMatch(new RegExp(first.replace(/\./g, "\\.") + "$"));
+      expect(paper.audioExtraAlt).toMatch(new RegExp(second.replace(/\./g, "\\.") + "$"));
+      const alt = materialLinks(paper).find((link) => link.key === "audioExtraAlt");
+      expect(alt?.label).toBe("Extra-time listening audio — alternate language (MP3)");
+      expect(isAudioDocument(paper.audioExtraAlt!)).toBe(true);
+    }
+    let altCount = 0;
+    for (const subject of Object.values(DATA.Edexcel)) {
+      for (const row of subject.papers) {
+        for (const paper of row.papers) if (paper.audioExtraAlt) altCount += 1;
+      }
+    }
+    expect(altCount).toBe(3);
+  });
+
+  it("imports all 39 Edexcel 1FR1, 1GN1 and 1SP1 sample files", () => {
+    const expected = ["French (1FR1)", "German (1GN1)", "Spanish (1SP1)"];
+    const urls = new Set<string>();
+    for (const subjectName of expected) {
+      const subject = DATA.Edexcel[subjectName];
+      expect(subject).toBeDefined();
+      const series = subject.papers[0];
+      expect(series.label).toBe("Sample set");
+      expect(series.papers).toHaveLength(8);
+      expect(seriesMaterials(series)).toHaveLength(1);
+      const total = countDocuments({ board: "Edexcel", subject: subjectName, page: "", papers: subject.papers });
+      expect(total).toBe(13);
+      for (const paper of series.papers) {
+        expect(paper.qp).toMatch(/\.pdf$/i);
+        expect(paper.ms).toBeNull();
+        if (paper.code.startsWith("Paper 2")) {
+          expect(paper.audio).toMatch(/\.zip$/i);
+          expect(paper.audioExtra).toMatch(/\.zip$/i);
+        }
+        for (const link of materialLinks(paper)) urls.add(link.url);
+        if (paper.qp) urls.add(paper.qp);
+      }
+      for (const item of seriesMaterials(series)) urls.add(item.url);
+    }
+    expect(urls.size).toBe(39);
+  });
+
+  it("keeps the 14 Edexcel whole-series ZIP bundles on the June 2018 headers", () => {
+    let bundles = 0;
+    const urls = new Set<string>();
+    for (const subject of Object.values(DATA.Edexcel)) {
+      for (const series of subject.papers) {
+        for (const item of seriesMaterials(series)) {
+          if (series.year === 2018) {
+            bundles += 1;
+            urls.add(item.url);
+            expect(item.url).toMatch(/\.zip$/i);
+            expect(item.label.length).toBeGreaterThan(3);
+          }
+        }
+      }
+    }
+    expect(bundles).toBe(14);
+    expect(urls.size).toBe(14);
   });
 
   it("keeps only https PDFs on board hosts in the viewer", () => {

@@ -14,6 +14,10 @@ const ICONS: Record<string, typeof Calculator> = {
   "boundary-lookup": Search,
   "mark-needed": Target,
   "grade-converter": ArrowLeftRight,
+  "grade-converter-old-new": ArrowLeftRight,
+  "exam-timetable": CalendarDays,
+  "revision-planner": CalendarDays,
+  "mock-tracker": ListChecks,
   planner: CalendarDays,
   mocks: ListChecks,
 };

@@ -21,26 +21,7 @@
       "note": "AQA removed the legacy 8698 pages and their past papers from its public website on 1 December 2026. Legacy papers and mark schemes remain available to teachers through AQA Centre Services (secure login). Use the AQA past-papers finder for current specifications."
     }
   },
-  "Edexcel": {
-    "French (1FR1)": {
-      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/French/2024/specification-and-sample-assessments/pearson-edexcel-l1-l2-gcse-in-french-sample-assessment-materials-issue-2.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.html",
-      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/french-2024.coursematerials.html",
-      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
-    },
-    "German (1GN1)": {
-      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/German/2024/specification-and-sample-assessments/gcse-9-1-german-sample-assessment-materials.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.html",
-      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/german-2024.coursematerials.html",
-      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
-    },
-    "Spanish (1SP1)": {
-      "sample": "https://qualifications.pearson.com/content/dam/pdf/GCSE/Spanish/2024/specification-and-sample-assessments/gcse-9-1-spanish-sample-assessment-materials.pdf",
-      "official": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.html",
-      "assessment": "https://qualifications.pearson.com/en/qualifications/edexcel-gcses/spanish-2024.coursematerials.html",
-      "note": "Pearson has not published public question papers, mark schemes or examiner reports for this specification yet. The first examined series is 2026, and Pearson currently keeps those materials behind its secure login."
-    }
-  },
+  "Edexcel": {},
   "OCR": {
     "Art & Design: 3D Design": {
       "official": "https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/",

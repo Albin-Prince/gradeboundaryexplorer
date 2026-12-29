@@ -49,6 +49,10 @@ export function ToolSubnav({ current }: { current: string }) {
     { id: "lookup", label: "Boundary lookup", href: "/study-tools/boundary-lookup/" },
     { id: "mark-needed", label: "What mark do I need?", href: "/study-tools/mark-needed/" },
     { id: "converter", label: "Old ↔ new grade converter", href: "/study-tools/grade-converter/" },
+    { id: "old-new", label: "Old to new GCSE grades", href: "/study-tools/grade-converter-old-new/" },
+    { id: "exam-timetable", label: "Exam timetable", href: "/study-tools/exam-timetable/" },
+    { id: "revision-planner", label: "Revision planner", href: "/study-tools/revision-planner/" },
+    { id: "mock-tracker", label: "Mock tracker", href: "/study-tools/mock-tracker/" },
   ];
   return (
     <nav aria-label="Study tools" className="flex flex-wrap gap-2">

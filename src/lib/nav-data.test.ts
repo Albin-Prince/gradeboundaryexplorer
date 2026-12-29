@@ -99,7 +99,7 @@ describe("top bar navigation data", () => {
     }
   });
 
-  it("lists the grade calculator, lookup, reverse calculator, converter, planner and tracker", () => {
+  it("lists the grade calculator, lookup, reverse calculator, converters, timetable, planner and tracker", () => {
     const ids = STUDY_TOOLS.map((tool) => tool.id);
     expect(ids).toEqual([
       "grade-calculator",
@@ -107,6 +107,10 @@ describe("top bar navigation data", () => {
       "boundary-lookup",
       "mark-needed",
       "grade-converter",
+      "exam-timetable",
+      "grade-converter-old-new",
+      "revision-planner",
+      "mock-tracker",
       "planner",
       "mocks",
     ]);

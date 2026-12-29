@@ -13,9 +13,11 @@ import {
   materialLinkKind,
   materialLinks,
   seriesHeaderReport,
+  seriesMaterials,
   type MaterialLink,
   type PaperDocKey,
   type PaperEntry,
+  type SeriesMaterial,
   type SubjectPapers,
 } from "@/lib/papers";
 import { getPaperTopic, splitTopics, topicOverridesFromRows } from "@/lib/topics";
@@ -265,6 +267,7 @@ export function PapersSection({
             (paper) => paper.qp || paper.ms || paper.er || materialLinks(paper).length > 0,
           );
           const report = seriesHeaderReport(row);
+          const bundleLinks = seriesMaterials(row);
           const tierGroups = science ? sciencePaperGroups(subject, rows, groupTiers) : null;
           const renderPaper = (paper: PaperEntry) => {
             const base = baseOf(displaySubject, row.label, paper.label);
@@ -380,6 +383,13 @@ export function PapersSection({
                     emphasis
                   />
                 )}
+                {bundleLinks.map((item, bundleIndex) => (
+                  <SeriesMaterialLink
+                    key={`${row.id}-bundle-${bundleIndex}`}
+                    item={item}
+                    base={`${displaySubject} · ${row.label}`}
+                  />
+                ))}
               </div>
 
               {expanded &&
@@ -509,6 +519,25 @@ function MissingPapersContent({
   );
 }
 
+/** Whole-series archives such as tier ZIP bundles and full sample documents. */
+function SeriesMaterialLink({ item, base }: { item: SeriesMaterial; base: string }) {
+  const kind = materialLinkKind(item.url);
+  const isZip = kind === "zip";
+  return (
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pressable inline-flex min-h-11 items-center gap-1.5 rounded-md border border-sky-200 bg-sky-50/70 px-2.5 py-1 text-xs font-semibold text-sky-900 transition-colors hover:border-sky-500 hover:bg-sky-50 sm:min-h-0"
+      title={`${item.label} — ${base}`}
+      aria-label={`${item.label} — ${base} (${isZip ? "ZIP download" : "opens directly"})`}
+    >
+      <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>{item.label}</span>
+    </a>
+  );
+}
+
 /** Language materials always open directly and never enter the PDF viewer. */
 function MaterialDocLink({ link, base }: { link: MaterialLink; base: string }) {
   const kind = materialLinkKind(link.url);
@@ -523,7 +552,7 @@ function MaterialDocLink({ link, base }: { link: MaterialLink; base: string }) {
       title={title}
       aria-label={`${link.label} — ${base} (${kind === "audio" ? "opens audio directly" : isZip ? "ZIP download" : "opens directly"})`}
     >
-      {link.key === "audio" || link.key === "audioExtra" ? (
+      {link.key === "audio" || link.key === "audioExtra" || link.key === "audioExtraAlt" ? (
         <Headphones className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       ) : (
         <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

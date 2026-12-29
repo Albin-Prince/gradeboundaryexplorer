@@ -1,0 +1,3132 @@
+{
+ "board": "OCR",
+ "series": "Summer 2026",
+ "status": "published",
+ "sourcePage": "https://www.ocr.org.uk/administration/key-dates-and-timetables/",
+ "sourcePdf": "https://ocr.org.uk/Images/735056-june-2026-final-exam-timetable-as-a-level-core-maths-and-fsmq.pdf | https://ocr.org.uk/Images/735057-june-2026-final-exam-timetable-gcse-and-cambridge-nationals.pdf",
+ "sourceSpreadsheet": "https://ocr.org.uk/Images/734399-june-2026-final-exam-timetable-as-a-level-core-maths-and-fsmq.xlsx | https://ocr.org.uk/Images/734400-june-2026-final-exam-timetable-gcse-and-cambridge-nationals.xlsx",
+ "checkedAt": "2026-12-29",
+ "notes": "OCR final June 2026 timetables (GCSE and GCE A-Level). 139 GCSE rows and 173 A-Level rows. AS-only rows (89) and Cambridge Nationals (10) are excluded because this dataset covers GCSE and A-Level. Dates, sessions and codes come from OCR's final timetable PDFs and their official OCR spreadsheets; History unit ranges printed in the PDF are expanded in OCR's spreadsheet.",
+ "exams": [
+  {
+   "date": "2026-05-07",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Psychology",
+   "component": "Studies and applications in psychology 1",
+   "code": "J203/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-07",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Citizenship Studies",
+   "component": "Citizenship in perspective",
+   "code": "J270/01",
+   "duration": "0h 50m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Language",
+   "code": "J282/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-08",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Economics",
+   "component": "Introduction to Economics",
+   "code": "J205/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-08",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Drama",
+   "component": "Drama: Performance and response",
+   "code": "J316/04",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Economics",
+   "component": "Microeconomics",
+   "code": "H460/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Language",
+   "component": "Exploring language",
+   "code": "H470/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Language and Literature (EMC)",
+   "component": "Exploring non-fiction and spoken texts",
+   "code": "H474/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "English Literature",
+   "component": "Exploring modern and literary heritage texts",
+   "code": "J352/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Business",
+   "component": "Business 1: business activity, marketing and people",
+   "code": "J204/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-11",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Language",
+   "code": "J292/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Geography",
+   "component": "Physical systems",
+   "code": "H481/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies (Short Course)",
+   "component": "Religion, philosophy and ethics in the modern world",
+   "code": "J125/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Christianity Beliefs and teaching & Practices",
+   "code": "J625/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Islam Beliefs and teaching & Practices",
+   "code": "J625/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Judaism Beliefs and teachings and Practices",
+   "code": "J625/03",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Buddhism Beliefs and teachings & Practices",
+   "code": "J625/04",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Hinduism Beliefs and teachings & Practices - Written Ppaer",
+   "code": "J625/05",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "The World of the Hero",
+   "code": "H408/11",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Biology A (Gateway Science)",
+   "component": "Paper 1",
+   "code": "J247/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Biology A (Gateway Science)",
+   "component": "Paper 3",
+   "code": "J247/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 1",
+   "code": "J250/01",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 7",
+   "code": "J250/07",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Biology B (Twenty First Century Science)",
+   "component": "Breadth in Biology",
+   "code": "J257/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Biology B (Twenty First Century Science)",
+   "component": "Breadth in Biology",
+   "code": "J257/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Biology",
+   "code": "J260/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-12",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Biology",
+   "code": "J260/05",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-13",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Literature",
+   "component": "Drama and poetry pre-1900",
+   "code": "H472/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-13",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Geography A (Geographical Themes)",
+   "component": "Living in the UK Today",
+   "code": "J383/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-13",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Geography B (Geography for Enquiring Minds)",
+   "component": "Our Natural World",
+   "code": "J384/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-13",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Business",
+   "component": "Operating in a local business environment",
+   "code": "H431/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-13",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Computer Science",
+   "component": "Computer Systems",
+   "code": "J277/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 1",
+   "code": "J560/01",
+   "duration": "1h 30m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-14",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 4",
+   "code": "J560/04",
+   "duration": "1h 30m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Media Studies",
+   "component": "Media messages",
+   "code": "H409/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Ancient History",
+   "component": "Greece and Persia",
+   "code": "J198/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Psychology",
+   "component": "Studies and applications in psychology 2",
+   "code": "J203/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Citizenship Studies",
+   "component": "Citizenship in action",
+   "code": "J270/02",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Core Pure",
+   "code": "Y420/01",
+   "duration": "2h 40m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-14",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Pure Core 1",
+   "code": "Y540/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Psychology",
+   "component": "Research methods",
+   "code": "H567/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Int Rltns:changing int order 1918-c.1975 with China 1950-1981: People & the State",
+   "code": "J410/01",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Int Rltns:chngng int order 1918-c.1975 with Germany 1925-1955:People & the State",
+   "code": "J410/02",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Int Rltns:chngng int order 1918-c.1975 South Africa 1960-1994:People & the State",
+   "code": "J410/05",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Int Rltns:chngng int order 1918-c.1975 The USA 1919-1948:People & the State",
+   "code": "J410/06",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Int Rltns:chnging int order 1918-c.1975 with The USA 1945-1974:People & the State",
+   "code": "J410/07",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "History Around Us",
+   "code": "J411/21",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Prose literature A",
+   "code": "J282/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-15",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Prose literature B",
+   "code": "J282/03",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Sociology",
+   "component": "Socialisation, culture and identity",
+   "code": "H580/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry A (Gateway Science)",
+   "component": "Paper 1",
+   "code": "J248/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry A (Gateway Science)",
+   "component": "Paper 3",
+   "code": "J248/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 3",
+   "code": "J250/03",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 9",
+   "code": "J250/09",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry B (Twenty First Century Science)",
+   "component": "Breadth in Chemistry",
+   "code": "J258/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry B (Twenty First Century Science)",
+   "component": "Breadth in Chemistry",
+   "code": "J258/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Chemistry",
+   "code": "J260/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Chemistry",
+   "code": "J260/06",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Greek Theatre",
+   "code": "H408/21",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Imperial Image",
+   "code": "H408/22",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Invention of the Barbarian",
+   "code": "H408/23",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Greek Art",
+   "code": "H408/24",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Economics",
+   "component": "Macroeconomics",
+   "code": "H460/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Media Studies",
+   "component": "Television and promoting media",
+   "code": "J200/01",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The French Revolution and the Rule of Napoleon 1774-1815",
+   "code": "Y243/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Russia 1894-1941",
+   "code": "Y249/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Democracy and Dictatorships in Germany 1919-1963",
+   "code": "Y251/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Cold War in Asia 1945-1993",
+   "code": "Y252/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Cold War in Europe 1941-1995",
+   "code": "Y253/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "Sparta and the Greek world",
+   "code": "H407/11",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "Athens and the Greek world",
+   "code": "H407/12",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "Macedon and the Greek world",
+   "code": "H407/13",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Business",
+   "component": "The UK business environment",
+   "code": "H431/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "English Literature",
+   "component": "Exploring poetry and Shakespeare",
+   "code": "J352/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Latin",
+   "component": "Unseen Translation",
+   "code": "H443/01",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Civilisation",
+   "component": "Myth and Religion",
+   "code": "J199/11",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Civilisation",
+   "component": "Women in the Ancient World",
+   "code": "J199/12",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Computer Science",
+   "component": "Computational thinking, algorithms and programming",
+   "code": "J277/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Early Anglo-Saxons c.400-800",
+   "code": "Y301/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Viking Age c.790-1066",
+   "code": "Y302/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "English Government and the Church 1066-1216",
+   "code": "Y303/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Church and Medieval Heresy c.1100-1437",
+   "code": "Y304/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Renaissance c.1400-c.1600",
+   "code": "Y305/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Rebellion and Disorder under the Tudors 1485-1603",
+   "code": "Y306/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Tudor Foreign Policy 1485-1603",
+   "code": "Y307/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Catholic Reformation 1492-1610",
+   "code": "Y308/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Ascendancy of the Ottoman Empire 1453-1606",
+   "code": "Y309/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Development of the Nation State: France 1498-1610",
+   "code": "Y310/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Origins and Growth of the British Empire 1558-1783",
+   "code": "Y311/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Popular Culture and the Witchcraze of the 16th and 17th Centuries",
+   "code": "Y312/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Ascendancy of France 1610-1715",
+   "code": "Y313/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Challenge of German Nationalism 1789-1919",
+   "code": "Y314/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Changing Nature of Warfare 1792-1945",
+   "code": "Y315/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Britain and Ireland 1791-1921",
+   "code": "Y316/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "China and its Rulers 1839-1989",
+   "code": "Y317/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Russia and its Rulers 1855-1964",
+   "code": "Y318/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Civil Rights in the USA 1865-1992",
+   "code": "Y319/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "From Colonialism to Independence: The British Empire 1857-1965",
+   "code": "Y320/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Middle East 1908-2011: Ottomans to Arab Spring",
+   "code": "Y321/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Further Pure with Technology",
+   "code": "Y436/01",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Psychology",
+   "component": "Psychological themes through core studies",
+   "code": "H567/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Greek",
+   "component": "Unseen Translation",
+   "code": "H444/01",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Physics A",
+   "component": "Modelling physics",
+   "code": "H556/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Physics B (Advancing Physics)",
+   "component": "Fundamentals of physics",
+   "code": "H557/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Religion, philosophy and ethics in the modern world from a Christian perspective",
+   "code": "J625/06",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Religion, philosophy and ethics in the modern world from a Muslim perspective",
+   "code": "J625/07",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Religion, philosophy and ethics in the modern world from a Jewish perspective",
+   "code": "J625/08",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Religion, philosophy and ethics in the modern world from a Buddhist perspective",
+   "code": "J625/09",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-20",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Religious Studies",
+   "component": "Religion, philosophy and ethics in the modern world from a Hindu perspective",
+   "code": "J625/10",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Analysing Performance",
+   "code": "H459/31",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physical Education",
+   "component": "Physiological factors affecting performance",
+   "code": "H555/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "English Language",
+   "component": "Communicating information and ideas",
+   "code": "J351/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Law",
+   "component": "The legal system and criminal law",
+   "code": "H418/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Geography",
+   "component": "Human interactions",
+   "code": "H481/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Business",
+   "component": "Business 2: operations, finance and influences on business",
+   "code": "J204/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Modelling with Algorithms",
+   "code": "Y433/01",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-21",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Pure Core 2",
+   "code": "Y541/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Design Engineering",
+   "component": "Principles of Design Engineering",
+   "code": "H404/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Fashion and Textiles",
+   "component": "Principles of Fashion and Textiles",
+   "code": "H405/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Product Design",
+   "component": "Principles of Product Design",
+   "code": "H406/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Film Studies",
+   "component": "Film History",
+   "code": "H410/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Language",
+   "component": "Dimensions of linguistic variation",
+   "code": "H470/02",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Language and Literature (EMC)",
+   "component": "The language of poetry and plays",
+   "code": "H474/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Ancient History",
+   "component": "Rome and its neighbours",
+   "code": "J198/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Economics",
+   "component": "National and International Economics",
+   "code": "J205/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physical Education",
+   "component": "Physical factors affecting performance",
+   "code": "J587/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Prose Literature A",
+   "code": "J292/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-05-22",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Prose Literature B",
+   "code": "J292/03",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Geology",
+   "component": "Fundamentals of geology",
+   "code": "H414/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "English Literature",
+   "component": "Comparative and contextual study",
+   "code": "H472/02",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physics A",
+   "component": "Exploring physics",
+   "code": "H556/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physics B (Advancing Physics)",
+   "component": "Scientific literacy in physics",
+   "code": "H557/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Classical Civilisation",
+   "component": "The Homeric World",
+   "code": "J199/21",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Classical Civilisation",
+   "component": "Roman City Life",
+   "code": "J199/22",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Classical Civilisation",
+   "component": "War and Warfare",
+   "code": "J199/23",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Citizenship Studies",
+   "component": "Our rights, our society, our world",
+   "code": "J270/03",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physical Education",
+   "component": "Socio-cultural issues and sports psychology",
+   "code": "J587/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Law",
+   "component": "Law making and the law of tort",
+   "code": "H418/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Latin",
+   "component": "Prose Composition or Comprehension",
+   "code": "H443/02",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Physical Education",
+   "component": "Psychological factors affecting performance",
+   "code": "H555/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Verse Literature A",
+   "code": "J292/04",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-01",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Verse Literature B",
+   "code": "J292/05",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Greek Religion",
+   "code": "H408/31",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Love and Relationships",
+   "code": "H408/32",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Politics of the Late Republic",
+   "code": "H408/33",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Civilisation",
+   "component": "Democracy and the Athenians",
+   "code": "H408/34",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Film Studies",
+   "component": "Critical Approaches to Film",
+   "code": "H410/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry A",
+   "component": "Periodic table, elements and physical chemistry",
+   "code": "H432/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry B (Salters)",
+   "component": "Fundamentals of chemistry",
+   "code": "H433/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics A (Gateway Science)",
+   "component": "Paper 1",
+   "code": "J249/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics A (Gateway Science)",
+   "component": "Paper 3",
+   "code": "J249/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 5",
+   "code": "J250/05",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 11",
+   "code": "J250/11",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics B (Twenty First Century Science)",
+   "component": "Breadth in Physics",
+   "code": "J259/01",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics B (Twenty First Century Science)",
+   "component": "Breadth in Physics",
+   "code": "J259/03",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Physics",
+   "code": "J260/03",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Physics",
+   "code": "J260/07",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-02",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Media Studies",
+   "component": "Music and news",
+   "code": "J200/02",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Verse literature A",
+   "code": "J282/04",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-02",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Verse literature B",
+   "code": "J282/05",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Greek",
+   "component": "Prose Composition or Comprehension",
+   "code": "H444/02",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Sociology",
+   "component": "Researching and understanding social inequalities",
+   "code": "H580/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 2",
+   "code": "J560/02",
+   "duration": "1h 30m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-03",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 5",
+   "code": "J560/05",
+   "duration": "1h 30m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics A",
+   "component": "Pure Mathematics",
+   "code": "H240/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "Republic and Empire",
+   "code": "H407/21",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "The Eleven Caesars",
+   "code": "H407/22",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Ancient History",
+   "component": "Emperors and Empire",
+   "code": "H407/23",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "English Language and Literature (EMC)",
+   "component": "Reading as a writer, writing as a reader",
+   "code": "H474/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics B (MEI)",
+   "component": "Pure Mathematics and Mechanics",
+   "code": "H640/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Geography A (Geographical Themes)",
+   "component": "The World Around Us",
+   "code": "J383/02",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-03",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Geography B (Geography for Enquiring Minds)",
+   "component": "People and Society",
+   "code": "J384/02",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Antigone",
+   "code": "H459/41",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Cloud Nine",
+   "code": "H459/42",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Earthquakes in London",
+   "code": "H459/43",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Stockholm",
+   "code": "H459/44",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Sweeney Todd: The Demon Barber of Fleet Street",
+   "code": "H459/45",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: The Crucible",
+   "code": "H459/46",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: The Visit",
+   "code": "H459/47",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Drama and Theatre",
+   "component": "Deconstructing texts for performance: Woza Albert!",
+   "code": "H459/48",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Economics",
+   "component": "Themes in economics",
+   "code": "H460/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Philosophy of religion",
+   "code": "H573/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Migration to Britain c.1000 to c.2010",
+   "code": "J410/08",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Power: Monarchy and Democracy in Britain c.1000 to 2014",
+   "code": "J410/09",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "War and British Society c.790 to c.2010",
+   "code": "J410/10",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The People's Health, c.1250 to present with The Norman Conquest, 1065- 1087",
+   "code": "J411/11",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The People's Health, c.1250 to present with The Elizabethans, 1580-1603",
+   "code": "J411/12",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The People's Health, c.1250 to present with Britain in Peace and War, 1900-1918",
+   "code": "J411/13",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Crime and Punishment, c.1250 to present with The Norman Conquest, 1065- 1087",
+   "code": "J411/14",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Crime and Punishment, c.1250 to present with The Elizabethans, 1580-1603- Wrtn",
+   "code": "J411/15",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Crime and Punishment, c.1250 to present with Britain in Peace and War, 1900-1918",
+   "code": "J411/16",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Migrants to Britain, c.1250 to present with The Norman Conquest, 1065- 1087",
+   "code": "J411/17",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Migrants to Britain, c.1250 to present with The Elizabethans, 1580-1603 - Wrtn",
+   "code": "J411/18",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Migrants to Britain, c.1250 to present with Britain in Peace and War, 1900-1918",
+   "code": "J411/19",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Media Studies",
+   "component": "Evolving media",
+   "code": "H409/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Biology A",
+   "component": "Biological processes",
+   "code": "H420/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-04",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Biology B (Advancing Biology)",
+   "component": "Fundamentals of biology",
+   "code": "H422/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Psychology",
+   "component": "Applied psychology",
+   "code": "H567/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "English Language",
+   "component": "Exploring effects and impact",
+   "code": "J351/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Music",
+   "component": "Listening and appraising",
+   "code": "J536/05",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Mechanics Major",
+   "code": "Y421/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Mechanics Minor",
+   "code": "Y431/01",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-05",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Statistics",
+   "code": "Y542/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physics A",
+   "component": "Unified physics",
+   "code": "H556/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physics B (Advancing Physics)",
+   "component": "Practical skills in physics",
+   "code": "H557/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Biology A (Gateway Science)",
+   "component": "Paper 2",
+   "code": "J247/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Biology A (Gateway Science)",
+   "component": "Paper 4",
+   "code": "J247/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 2",
+   "code": "J250/02",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 8",
+   "code": "J250/08",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Biology B (Twenty First Century Science)",
+   "component": "Depth in Biology",
+   "code": "J257/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Biology B (Twenty First Century Science)",
+   "component": "Depth in Biology",
+   "code": "J257/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Combined Science",
+   "code": "J260/04",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science B (Twenty First Century Science)",
+   "component": "Combined Science",
+   "code": "J260/08",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-08",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Latin",
+   "component": "Prose Literature",
+   "code": "H443/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Geography",
+   "component": "Geographical debates",
+   "code": "H481/03",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Music",
+   "component": "Listening and appraising",
+   "code": "H543/05",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-08",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Classical Greek",
+   "component": "Literature and Culture",
+   "code": "J292/06",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Law",
+   "component": "The nature of law and Human rights",
+   "code": "H418/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Law",
+   "component": "The nature of law and the law of contract",
+   "code": "H418/04",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry A",
+   "component": "Synthesis and analytical techniques",
+   "code": "H432/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry B (Salters)",
+   "component": "Scientific literacy in chemistry",
+   "code": "H433/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Religion and ethics",
+   "code": "H573/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Business",
+   "component": "The global business environment",
+   "code": "H431/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "The impact Empire on Britain 1688-c.1730 Urban Envrnmnts: Patterns of Migration",
+   "code": "J410/11",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "The English Reformation c.1520-c.1550 with Castles:Form & Function c.1000-1750",
+   "code": "J410/12",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History A (Explaining the Modern World)",
+   "component": "Personal Rule to Restoration 1629-1660 with Castles:Form & Function c.1000-1750",
+   "code": "J410/13",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Viking Expansion, c.750-c.1050 with The First Crusade, c.1070-1100 - Written",
+   "code": "J411/31",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Viking Expansion, c.750-c.1050 with Aztecs and the Spanish Conquest, 1519-1535",
+   "code": "J411/32",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "Viking Expansion, c.750-c.1050 with Living under Nazi Rule, 1933-1945 - Written",
+   "code": "J411/33",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Mughal Empire, 1526-1707 with The First Crusade, c.1070-1100 - Written",
+   "code": "J411/34",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Mughal Empire, 1526-1707 with Aztecs and the Spanish Conquest, 1519-1535",
+   "code": "J411/35",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Mughal Empire, 1526-1707 with Living under Nazi Rule, 1933-1945 - Written",
+   "code": "J411/36",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Making of America, 1789-1900 with The First Crusade, c.1070-1100 - Written",
+   "code": "J411/37",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Making of America, 1789-1900 with Aztecs and the Spanish Conquest, 1519-1535",
+   "code": "J411/38",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-09",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "History B (Schools History Project)",
+   "component": "The Making of America, 1789-1900 with Living under Nazi Rule, 1933-1945 - Wrtn",
+   "code": "J411/39",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Design Engineering",
+   "component": "Problem Solving in Design Engineering",
+   "code": "H404/02",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Fashion and Textiles",
+   "component": "Problem Solving in Fashion and Textiles",
+   "code": "H405/02",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Design and Technology: Product Design",
+   "component": "Problem Solving in Product Design",
+   "code": "H406/02",
+   "duration": "1h 45m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 3",
+   "code": "J560/03",
+   "duration": "1h 30m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-10",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Mathematics",
+   "component": "Paper 6",
+   "code": "J560/06",
+   "duration": "1h 30m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-10",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Geology",
+   "component": "Scientific literacy in geology",
+   "code": "H414/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Computer Science",
+   "component": "Computer systems",
+   "code": "H446/01",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-10",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Design and Technology",
+   "component": "Principles of Design and Technology",
+   "code": "J310/01",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Geography A (Geographical Themes)",
+   "component": "Geographical Skills",
+   "code": "J383/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Geography B (Geography for Enquiring Minds)",
+   "component": "Geographical Exploration",
+   "code": "J384/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Rise of Islam c.550-750",
+   "code": "Y201/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Charlemagne 768-814",
+   "code": "Y202/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Crusades and the Crusader States 1095-1192",
+   "code": "Y203/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Genghis Khan and the Explosion from the Steppes c.1167-1405",
+   "code": "Y204/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Exploration, Encounters and Empire 1445-1570",
+   "code": "Y205/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Spain 1469-1556",
+   "code": "Y206/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The German Reformation and the Rule of Charles V 1500-1559",
+   "code": "Y207/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Philip II 1556-1598",
+   "code": "Y208/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "African Kingdoms c.1400-c.1800: four case studies",
+   "code": "Y209/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Russia 1645-1741",
+   "code": "Y210/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Rise and Decline of the Mughal Empire in India 1526-1739",
+   "code": "Y211/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The American Revolution 1740-1796",
+   "code": "Y212/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The French Revolution and the Rule of Napoleon 1774-1815",
+   "code": "Y213/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "France 1814-1870",
+   "code": "Y214/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Italy and Unification 1789-1896",
+   "code": "Y215/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The USA in the 19th Century: Westward expansion and Civil War 1803-c.1890",
+   "code": "Y216/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Japan 1853-1937",
+   "code": "Y217/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "International Relations 1890-1941",
+   "code": "Y218/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Russia 1894-1941",
+   "code": "Y219/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Italy 1896-1943",
+   "code": "Y220/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Democracy and Dictatorships in Germany 1919-1963",
+   "code": "Y221/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Cold War in Asia 1945-1993",
+   "code": "Y222/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "The Cold War in Europe 1941-1995",
+   "code": "Y223/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "History A",
+   "component": "Apartheid and Reconciliation: South African Politics 1948-1999",
+   "code": "Y224/01",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics A",
+   "component": "Pure Mathematics and Statistics",
+   "code": "H240/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Classical Greek",
+   "component": "Prose Literature",
+   "code": "H444/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics B (MEI)",
+   "component": "Pure Mathematics and Statistics",
+   "code": "H640/02",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Latin",
+   "component": "Literature and culture",
+   "code": "J282/06",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-11",
+   "session": "PM",
+   "qualification": "GCSE",
+   "subject": "Food Preparation and Nutrition",
+   "component": "Food preparation and nutrition",
+   "code": "J309/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Biology A",
+   "component": "Biological diversity",
+   "code": "H420/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Biology B (Advancing Biology)",
+   "component": "Scientific literacy in biology",
+   "code": "H422/02",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry A (Gateway Science)",
+   "component": "Paper 2",
+   "code": "J248/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry A (Gateway Science)",
+   "component": "Paper 4",
+   "code": "J248/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 4",
+   "code": "J250/04",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 10",
+   "code": "J250/10",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry B (Twenty First Century Science)",
+   "component": "Depth in Chemistry",
+   "code": "J258/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Chemistry B (Twenty First Century Science)",
+   "component": "Depth in Chemistry",
+   "code": "J258/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-12",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Sociology",
+   "component": "Debates in contemporary society",
+   "code": "H580/03",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Statistics Major",
+   "code": "Y422/01",
+   "duration": "2h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Statistics Minor",
+   "code": "Y432/01",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-12",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Mechanics",
+   "code": "Y543/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry A",
+   "component": "Unified chemistry",
+   "code": "H432/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Chemistry B (Salters)",
+   "component": "Practical skills in chemistry",
+   "code": "H433/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics A (Gateway Science)",
+   "component": "Paper 2",
+   "code": "J249/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics A (Gateway Science)",
+   "component": "Paper 4",
+   "code": "J249/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 6",
+   "code": "J250/06",
+   "duration": "1h 10m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Combined Science A (Gateway Science)",
+   "component": "Paper 12",
+   "code": "J250/12",
+   "duration": "1h 10m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics B (Twenty First Century Science)",
+   "component": "Depth in Physics",
+   "code": "J259/02",
+   "duration": "1h 45m",
+   "tier": "Foundation"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "AM",
+   "qualification": "GCSE",
+   "subject": "Physics B (Twenty First Century Science)",
+   "component": "Depth in Physics",
+   "code": "J259/04",
+   "duration": "1h 45m",
+   "tier": "Higher"
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Latin",
+   "component": "Verse Literature",
+   "code": "H443/04",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Developments in Christian thought",
+   "code": "H573/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Developments in Islamic thought",
+   "code": "H573/04",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Developments in Jewish thought",
+   "code": "H573/05",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Developments in Buddhist thought",
+   "code": "H573/06",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-15",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Religious Studies",
+   "component": "Developments in Hindu thought",
+   "code": "H573/07",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-16",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Biology A",
+   "component": "Unified biology",
+   "code": "H420/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-16",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Biology B (Advancing Biology)",
+   "component": "Practical skills in biology",
+   "code": "H422/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-16",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Physical Education",
+   "component": "Socio-cultural issues in physical activity and sport",
+   "code": "H555/03",
+   "duration": "1h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-16",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Extra Pure",
+   "code": "Y435/01",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-16",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Discrete Mathematics",
+   "code": "Y544/01",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-17",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Geology",
+   "component": "Practical skills in geology",
+   "code": "H414/03",
+   "duration": "1h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-17",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Computer Science",
+   "component": "Algorithms and programming",
+   "code": "H446/02",
+   "duration": "2h 30m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-18",
+   "session": "AM",
+   "qualification": "A-Level",
+   "subject": "Classical Greek",
+   "component": "Verse Literature",
+   "code": "H444/04",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics A",
+   "component": "Pure Mathematics and Mechanics",
+   "code": "H240/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-18",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Mathematics B (MEI)",
+   "component": "Pure Mathematics and Comprehension",
+   "code": "H640/03",
+   "duration": "2h 00m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics B (MEI)",
+   "component": "Numerical Methods",
+   "code": "Y434/01",
+   "duration": "1h 15m",
+   "tier": ""
+  },
+  {
+   "date": "2026-06-19",
+   "session": "PM",
+   "qualification": "A-Level",
+   "subject": "Further Mathematics A",
+   "component": "Additional Pure Mathematics",
+   "code": "Y545/01",
+   "duration": "1h 30m",
+   "tier": ""
+  }
+ ]
+}

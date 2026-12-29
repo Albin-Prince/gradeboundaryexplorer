@@ -371,6 +371,30 @@ for (const spec of Object.values(ocr)) {
   }
 }
 
+// OCR publishes H446/03-04 Programming project (NEA) moderator reports as
+// report-only rows. The assessment feed only tags them by series, so attach
+// the four confirmed official PDFs explicitly. No QP or MS exists for the NEA.
+const OCR_CS_NEA_REPORTS = [
+  ["2025-june", "https://www.ocr.org.uk/Images/752068-moderators-report.pdf"],
+  ["2024-june", "https://www.ocr.org.uk/Images/726389-moderators-report.pdf"],
+  ["2023-june", "https://www.ocr.org.uk/Images/703603-moderators-report.pdf"],
+  ["2022-june", "https://www.ocr.org.uk/Images/688024-moderators-report.pdf"],
+];
+const ocrComputerScienceStore = subjects.get("OCR|Computer Science");
+if (ocrComputerScienceStore) {
+  for (const [seriesId, url] of OCR_CS_NEA_REPORTS) {
+    addPaper(ocrComputerScienceStore, {
+      spec: "h446",
+      specLabel: "Specification H446",
+      series: seriesFromId(seriesId),
+      paperCode: "03/04",
+      paperLabel: "Programming project (NEA) — Moderators report",
+      kind: "er",
+      url,
+    });
+  }
+}
+
 // OCR tags a few June 2024 question papers as January 2024 while listing their
 // mark schemes and examiner reports under June 2024 (for example H433/02 and
 // H408/23). Move the question paper onto the June row so each paper keeps its

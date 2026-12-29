@@ -1,0 +1,2811 @@
+{
+  "board": "CCEA",
+  "series": "Summer 2026",
+  "status": "published",
+  "sourcePage": "https://ccea.org.uk/key-stage-4/gcse/timetables | https://ccea.org.uk/post-16/gce/timetables",
+  "sourcePdf": "https://ccea.org.uk/downloads/docs/ccea-asset/Examinations/Final%20GCSE%20Timetable%2C%20Summer%202026.pdf | https://ccea.org.uk/downloads/docs/ccea-asset/Examinations/Final%20GCE%20Timetable%2C%20Summer%202026_1.pdf",
+  "checkedAt": "2026-12-29",
+  "notes": "Extracted from CCEA Final GCSE Timetable June 2026 (dated 06/05/2025, 9 pages) and Final GCE Timetable June 2026 (dated 02/12/2025, 10 pages). GCE AS and A2 unit rows are both recorded as A-Level; the component text keeps AS or A2. Practical/visiting moderation periods and the contingency day are not exam rows and are excluded.",
+  "exams": [
+    {
+      "date": "2026-05-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "AS Unit 3 Practical",
+      "code": "SCH31",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-05",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "AS Unit 3 Practical",
+      "code": "SPH31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-05",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Engineering & Manufacturing",
+      "component": "Unit 2",
+      "code": "GEM21",
+      "duration": "3hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-05",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "MV & RUS",
+      "component": "Unit 1",
+      "code": "GMR11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-05",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "LLW Local & Global Citizenship",
+      "component": "Unit 1",
+      "code": "GLF11",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-06",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Drama",
+      "component": "Component 3",
+      "code": "G9263",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-06",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Listening Unit 1",
+      "code": "GGR11",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-06",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Listening Unit 1",
+      "code": "GGR12",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-07",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "A2 Unit 3 Practical",
+      "code": "ACH31",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-07",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Language",
+      "component": "Unit 1",
+      "code": "GEN11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "A2 Unit 3 Practical",
+      "code": "APH31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "LLW Personal Development",
+      "component": "Unit 2",
+      "code": "GLF21",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "AS Unit 1",
+      "code": "SBY11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-08",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Economics",
+      "component": "Paper 1",
+      "code": "G9281",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "AS Unit 1",
+      "code": "SEC11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "AS 2 Section A",
+      "code": "SEP21",
+      "duration": "40m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "AS 2 Section B & C",
+      "code": "SEP22",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Literature",
+      "component": "Unit 1",
+      "code": "GEL11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "AS Unit 1",
+      "code": "SFM11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "T & D Systems & Control",
+      "component": "AS 1 Core",
+      "code": "STE11",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "T & D Systems & Control",
+      "component": "AS 1 Options",
+      "code": "STE12",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Business Studies",
+      "component": "Unit 1",
+      "code": "GBU11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "AS Unit 1",
+      "code": "SCH14",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Moving Image Arts",
+      "component": "AS Unit 2",
+      "code": "SMX21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 6",
+      "code": "GRE61",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "AS Unit 1",
+      "code": "SGG11",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "AS 2 Section A",
+      "code": "SGM21",
+      "duration": "40m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "AS 2 Section B & C",
+      "code": "SGM22",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 1",
+      "code": "GBL11",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 1",
+      "code": "GBL12",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Unit 1",
+      "code": "GDW11",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Unit 1",
+      "code": "GDW12",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "SAS: Biology",
+      "component": "Unit 1",
+      "code": "GSA11",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "SAS: Biology",
+      "component": "Unit 1",
+      "code": "GSA12",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Nutrition and Food Science",
+      "component": "AS Unit 1",
+      "code": "SNF11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "AS Unit 1",
+      "code": "SPH11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Unit 1",
+      "code": "GGY11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "AS Unit 1",
+      "code": "SHY11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Writing Unit 4",
+      "code": "GGR41",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Writing Unit 4",
+      "code": "GGR42",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-13",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Health & Social Care",
+      "component": "Unit 1",
+      "code": "GHL11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature",
+      "component": "AS Unit 1",
+      "code": "SEL12",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 1",
+      "code": "GMC11",
+      "duration": "1hr 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 2",
+      "code": "GMC21",
+      "duration": "1hr 45m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 3",
+      "code": "GMC31",
+      "duration": "2hrs",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 4",
+      "code": "GMC41",
+      "duration": "2hrs",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "AS Unit 1",
+      "code": "SMT11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Listening Unit 1",
+      "code": "GIH11",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Listening Unit 1",
+      "code": "GIH12",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-14",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Leisure, Travel & Tourism",
+      "component": "Unit 1",
+      "code": "GLE11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Business Studies",
+      "component": "AS Unit 1",
+      "code": "SBU11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "AS Section A",
+      "code": "SFR21",
+      "duration": "40m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "AS Sections B & C",
+      "code": "SFR22",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "History",
+      "component": "Unit 1",
+      "code": "GHR11",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Digital Technology",
+      "component": "AS Unit 1",
+      "code": "SDT11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Mathematics",
+      "component": "AS Unit 2",
+      "code": "SFM21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-15",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Further Maths",
+      "component": "Unit 1",
+      "code": "GFM11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "AS Unit 2",
+      "code": "SEC21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "A2 Unit 1",
+      "code": "APH11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "AS Unit 3",
+      "code": "SEP31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 1",
+      "code": "GCM11",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 1",
+      "code": "GCM12",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Unit 1",
+      "code": "GDW21",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Unit 1",
+      "code": "GDW22",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS: Chemistry",
+      "component": "Unit 2",
+      "code": "GSA21",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS: Chemistry",
+      "component": "Unit 2",
+      "code": "GSA22",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "A2 Unit 3",
+      "code": "AHC31",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "AS Unit 2",
+      "code": "SHY21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Digital Technology",
+      "component": "Unit 1",
+      "code": "GDG11",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "AS Unit 2",
+      "code": "SCH24",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "A2 Unit 2 Section A",
+      "code": "AGM21",
+      "duration": "45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "A2 Unit 2 Section B",
+      "code": "AGM22",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Sports Science",
+      "component": "AS Unit 2",
+      "code": "SAL21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Food & Nutrition",
+      "component": "Paper 1",
+      "code": "G9521",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Hospitality",
+      "component": "Unit 1",
+      "code": "GPT11",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "AS Unit 3",
+      "code": "SGM31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "A2 Unit 1",
+      "code": "AHY11",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 7",
+      "code": "SRE71",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-19",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "LLW Employability",
+      "component": "Unit 3",
+      "code": "GLF31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature",
+      "component": "A2 Unit 1",
+      "code": "AEL11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Further Maths",
+      "component": "A2 Unit 1",
+      "code": "AFM11",
+      "duration": "2hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "AS Unit 2",
+      "code": "SGG21",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 3",
+      "code": "GRE31",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 4",
+      "code": "GRE41",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 5",
+      "code": "GRE51",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "AS Unit 3",
+      "code": "SHC31",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "AS Unit 2",
+      "code": "SPH21",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Software Systems Development",
+      "component": "A2 Unit 1",
+      "code": "ADV11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Listening Unit 1",
+      "code": "GFC11",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-20",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Listening Unit 1",
+      "code": "GFC12",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "AS Unit 2",
+      "code": "SBY21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Government & Politics",
+      "component": "A2 Unit 1",
+      "code": "AGP11",
+      "duration": "2hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Sports Science",
+      "component": "A2 Unit 2",
+      "code": "AAL21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Language",
+      "component": "Unit 4",
+      "code": "GEN41",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Business Studies",
+      "component": "AS Unit 2",
+      "code": "SBU21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "A2 Unit 1",
+      "code": "AGG11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Prof Business Services",
+      "component": "AS Unit 1",
+      "code": "SPS11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-21",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Business Studies",
+      "component": "Unit 2",
+      "code": "GBU21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature",
+      "component": "AS Unit 2",
+      "code": "SEL21",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Environmental Technology",
+      "component": "AS Unit 1",
+      "code": "SET11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Technology & Design",
+      "component": "A2 Unit 1",
+      "code": "ATE11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Unit 1",
+      "code": "GDW31",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Unit 1",
+      "code": "GDW32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 1",
+      "code": "GPY11",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 1",
+      "code": "GPY12",
+      "duration": "1hr 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS: Physics",
+      "component": "Unit 3",
+      "code": "GSA31",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS: Physics",
+      "component": "Unit 3",
+      "code": "GSA32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "A2 Unit 1",
+      "code": "AEC11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "AS Unit 2",
+      "code": "SMT21",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-22",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Listening Unit 1",
+      "code": "GSH11",
+      "duration": "35m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-22",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Listening Unit 1",
+      "code": "GSH12",
+      "duration": "45m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-26",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "A2 Unit 1",
+      "code": "ACH14",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Digital Technology",
+      "component": "AS Unit 2",
+      "code": "SDT21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "AS Unit 3",
+      "code": "SFR31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Unit 2",
+      "code": "GGY21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "AS Unit 3",
+      "code": "SGG31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 7",
+      "code": "ARE71",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-26",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "P.E.",
+      "component": "Paper 1 (Health & Performance)",
+      "code": "G9771",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Business Studies",
+      "component": "A2 Unit 1",
+      "code": "ABU11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "AS 2 Section A",
+      "code": "SIR21",
+      "duration": "40m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "AS 2 Sections B & C",
+      "code": "SIR22",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Music",
+      "component": "AS Unit 3 Paper 1",
+      "code": "SMU31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Economics",
+      "component": "Paper 2",
+      "code": "G9282",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Moving Image Arts",
+      "component": "Comp 1",
+      "code": "G9531",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "AS Unit 3 Theory",
+      "code": "SBY31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Agriculture & Land Use",
+      "component": "Unit 1",
+      "code": "GAU11",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-27",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Writing Unit 4",
+      "code": "GIH41",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-27",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Writing Unit 4",
+      "code": "GIH42",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "A2 Unit 1",
+      "code": "AMT11",
+      "duration": "2hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 1",
+      "code": "SRE11",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 2",
+      "code": "SRE21",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 3",
+      "code": "SRE31",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Software Systems Development",
+      "component": "AS Unit 1",
+      "code": "SDV11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "English Literature",
+      "component": "Unit 2 (Drama/Poetry)",
+      "code": "GEL21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "AS Unit 3 Theory",
+      "code": "SCH32",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Economics",
+      "component": "A2 Unit 2",
+      "code": "AEC21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-28",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Technology & Design",
+      "component": "Unit 1",
+      "code": "GTY11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "A2 Unit 2 Section A",
+      "code": "AFR21",
+      "duration": "45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "A2 Unit 2 Section B",
+      "code": "AFR22",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Government & Politics",
+      "component": "AS Unit 1",
+      "code": "SGP11",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Nutrition and Food Science",
+      "component": "AS Unit 2",
+      "code": "SNF21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 1",
+      "code": "GRE11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 2 (Opt A)",
+      "code": "GRE21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 2 (Opt B)",
+      "code": "GRE22",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "A2 Unit 2",
+      "code": "AGG21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "AS Unit 2",
+      "code": "SZ021",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "AS Unit 3 Theory",
+      "code": "SPH32",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-05-29",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Writing Unit 4",
+      "code": "GSH41",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-05-29",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Writing Unit 4",
+      "code": "GSH42",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "English Literature",
+      "component": "A2 Unit 2",
+      "code": "AEL21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "AS Unit 3",
+      "code": "SIR31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 4",
+      "code": "SRE41",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 5",
+      "code": "SRE51",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 6",
+      "code": "SRE61",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Child Development",
+      "component": "Unit 1",
+      "code": "GCD11",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Engineering & Manufacturing",
+      "component": "Unit 3",
+      "code": "GEM31",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "A2 Unit 1",
+      "code": "ABY11",
+      "duration": "2hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "AS Unit 3",
+      "code": "SZ031",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-01",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Further Maths",
+      "component": "Unit 2",
+      "code": "GFM21",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "German",
+      "component": "A2 Unit 3",
+      "code": "AGM31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "AS Unit 5",
+      "code": "SHC51",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "AS Unit 7",
+      "code": "SHC71",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Nutrition & Food Science",
+      "component": "A2 Unit 1",
+      "code": "ANF11",
+      "duration": "2hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Digital Technology",
+      "component": "Unit 2",
+      "code": "GDG21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Digital Technology",
+      "component": "Unit 4",
+      "code": "GDG41",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Government & Politics",
+      "component": "AS Unit 2",
+      "code": "SGP21",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "History",
+      "component": "A2 Unit 2",
+      "code": "AHY21",
+      "duration": "2hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Reading Unit 3",
+      "code": "GGR31",
+      "duration": "50m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-02",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "German",
+      "component": "Reading Unit 3",
+      "code": "GGR32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "A2 2 Section A",
+      "code": "AIR21",
+      "duration": "45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "A2 2 Section B",
+      "code": "AIR22",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "AS Unit 5",
+      "code": "SZ051",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 5 Non-Calc",
+      "code": "GMC51",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 5 Calc",
+      "code": "GMC52",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 6 Non-Calc",
+      "code": "GMC61",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 6 Calc",
+      "code": "GMC62",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 7 Non-Calc",
+      "code": "GMC71",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 7 Calc",
+      "code": "GMC72",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 8 Non-Calc",
+      "code": "GMC81",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Mathematics",
+      "component": "Unit 8 Calc",
+      "code": "GMC82",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Mathematics",
+      "component": "A2 Unit 2",
+      "code": "AMT21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Music",
+      "component": "AS Unit 3 Paper 2",
+      "code": "SMU32",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Construction & BE",
+      "component": "Unit 1",
+      "code": "GCN11",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-03",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 7",
+      "code": "GRE71",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Environmental Technology",
+      "component": "A2 Unit 1",
+      "code": "AET11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Prof Business Services",
+      "component": "AS Unit 3",
+      "code": "SPS31",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "A2 Unit 2 Section A",
+      "code": "AEP21",
+      "duration": "45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "A2 Unit 2 Section B",
+      "code": "AEP22",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "History",
+      "component": "Unit 2",
+      "code": "GHR21",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Geography",
+      "component": "A2 Unit 3",
+      "code": "AGG31",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Writing Unit 4",
+      "code": "GFC41",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-04",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Writing Unit 4",
+      "code": "GFC42",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Digital Technology",
+      "component": "A2 Unit 1",
+      "code": "ADT11",
+      "duration": "2hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "AS Unit 8",
+      "code": "SRE81",
+      "duration": "1hr 20m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Government & Politics",
+      "component": "Unit 1",
+      "code": "GGP11",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "P.E.",
+      "component": "Paper 2 (Performance)",
+      "code": "G9772",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Further Maths",
+      "component": "A2 Unit 2",
+      "code": "AFM21",
+      "duration": "2hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "A2 Unit 2",
+      "code": "AZ021",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-05",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Geography",
+      "component": "Unit 3",
+      "code": "GGY31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Government & Politics",
+      "component": "A2 Unit 2",
+      "code": "AGP21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "A2 Unit 2",
+      "code": "APH21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 2",
+      "code": "GBL21",
+      "duration": "1hr 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 2",
+      "code": "GBL22",
+      "duration": "1hr 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Unit 2",
+      "code": "GDW41",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Unit 2",
+      "code": "GDW42",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Practical Theory",
+      "code": "GDW72",
+      "duration": "30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Biology",
+      "component": "Practical Theory",
+      "code": "GDW76",
+      "duration": "30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS",
+      "component": "Unit 4 Practical Theory",
+      "code": "GSA42",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "SAS",
+      "component": "Unit 4 Practical Theory",
+      "code": "GSA44",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-08",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "A2 Unit 3",
+      "code": "AZ031",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Music",
+      "component": "A2 Unit 3 Paper 1",
+      "code": "AMU31",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Gaeilge",
+      "component": "Reading",
+      "code": "G9574",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-08",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Hospitality",
+      "component": "Unit 2",
+      "code": "GPT21",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Moving Image Arts",
+      "component": "A2 Unit 2",
+      "code": "AMX21",
+      "duration": "2hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Reading Unit 3",
+      "code": "GSH31",
+      "duration": "50m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Spanish",
+      "component": "Reading Unit 3",
+      "code": "GSH32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-09",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Business Studies",
+      "component": "A2 Unit 2",
+      "code": "ABU21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-09",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Child Development",
+      "component": "Unit 2",
+      "code": "GCD21",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "A2 Unit 2",
+      "code": "ACH24",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Leisure, Travel & Tourism",
+      "component": "Unit 2",
+      "code": "GLE21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Music",
+      "component": "Component 3",
+      "code": "G9713",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 1",
+      "code": "ARE11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 2",
+      "code": "ARE21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 3",
+      "code": "ARE31",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 8",
+      "code": "GRE81",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Technology & Design",
+      "component": "Unit 2 Opt A",
+      "code": "GTY21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Technology & Design",
+      "component": "Unit 2 Opt B",
+      "code": "GTY22",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-10",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Technology & Design",
+      "component": "Unit 2 Opt C",
+      "code": "GTY23",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "A2 Unit 5",
+      "code": "AZ051",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Prof Business Services",
+      "component": "A2 Unit 1",
+      "code": "APS11",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Construction & BE",
+      "component": "Unit 2",
+      "code": "GCN21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Government & Politics",
+      "component": "Unit 2",
+      "code": "GGP21",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "A2 Unit 6",
+      "code": "AHC61",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Health & Social Care",
+      "component": "A2 Unit 7",
+      "code": "AHC71",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Reading Unit 3",
+      "code": "GFC31",
+      "duration": "50m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-11",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "French",
+      "component": "Reading Unit 3",
+      "code": "GFC32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "A2 Unit 2",
+      "code": "ABY21",
+      "duration": "2hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 2",
+      "code": "GCM21",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 2",
+      "code": "GCM22",
+      "duration": "1hr 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Unit 2",
+      "code": "GDW51",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Unit 2",
+      "code": "GDW52",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Practical Theory",
+      "code": "GDW73",
+      "duration": "30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Chemistry",
+      "component": "Practical Theory",
+      "code": "GDW77",
+      "duration": "30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Spanish",
+      "component": "A2 Unit 3",
+      "code": "AEP31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Unit 1",
+      "code": "GST11",
+      "duration": "1hr 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-12",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Unit 1",
+      "code": "GST12",
+      "duration": "2hrs",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Life & Health Sciences",
+      "component": "A2 Unit 4",
+      "code": "AZ041",
+      "duration": "1hr 45m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Physics",
+      "component": "A2 Unit 3 Theory",
+      "code": "APH32",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Unit 2",
+      "code": "GDW61",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Unit 2",
+      "code": "GDW62",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Practical Theory",
+      "code": "GDW74",
+      "duration": "30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "DAS: Physics",
+      "component": "Practical Theory",
+      "code": "GDW78",
+      "duration": "30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 2",
+      "code": "GPY21",
+      "duration": "1hr 15m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 2",
+      "code": "GPY22",
+      "duration": "1hr 30m",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-15",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 4",
+      "code": "ARE41",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 5",
+      "code": "ARE51",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-15",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 6",
+      "code": "ARE61",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-16",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "French",
+      "component": "A2 Unit 3",
+      "code": "AFR31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-16",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Further Maths",
+      "component": "Unit 3",
+      "code": "GFM31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-16",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Music",
+      "component": "A2 Unit 3 Paper 2",
+      "code": "AMU32",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-16",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Business & Communication Systems",
+      "component": "Unit 2",
+      "code": "GSY21",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Biology",
+      "component": "A2 Unit 3 Theory",
+      "code": "ABY31",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Agriculture & Land Use",
+      "component": "Unit 2",
+      "code": "GAU21",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Gaeilge",
+      "component": "Writing",
+      "code": "G9575",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Irish",
+      "component": "A2 Unit 3",
+      "code": "AIR31",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-17",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 3 Practical Theory",
+      "code": "GBL32",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-17",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Biology",
+      "component": "Unit 3 Practical Theory",
+      "code": "GBL34",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Religious Studies",
+      "component": "A2 Unit 8",
+      "code": "ARE81",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Unit 2",
+      "code": "GST21",
+      "duration": "1hr 30m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Statistics",
+      "component": "Unit 2",
+      "code": "GST22",
+      "duration": "2hrs",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "PM",
+      "qualification": "A-Level",
+      "subject": "Prof Business Services",
+      "component": "A2 Unit 2",
+      "code": "APS21",
+      "duration": "2hrs",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Reading Unit 3",
+      "code": "GIH31",
+      "duration": "50m",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Irish",
+      "component": "Reading Unit 3",
+      "code": "GIH32",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-18",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Religious Studies",
+      "component": "Unit 9",
+      "code": "GRE91",
+      "duration": "1hr 30m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-19",
+      "session": "AM",
+      "qualification": "A-Level",
+      "subject": "Chemistry",
+      "component": "A2 Unit 3 Theory",
+      "code": "ACH32",
+      "duration": "1hr 15m",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-19",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Further Maths",
+      "component": "Unit 4",
+      "code": "GFM41",
+      "duration": "1hr",
+      "tier": ""
+    },
+    {
+      "date": "2026-06-19",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 3 Practical Theory",
+      "code": "GCM32",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-19",
+      "session": "PM",
+      "qualification": "GCSE",
+      "subject": "Chemistry",
+      "component": "Unit 3 Practical Theory",
+      "code": "GCM34",
+      "duration": "1hr",
+      "tier": "Higher"
+    },
+    {
+      "date": "2026-06-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 3 Practical Theory",
+      "code": "GPY32",
+      "duration": "1hr",
+      "tier": "Foundation"
+    },
+    {
+      "date": "2026-06-22",
+      "session": "AM",
+      "qualification": "GCSE",
+      "subject": "Physics",
+      "component": "Unit 3 Practical Theory",
+      "code": "GPY34",
+      "duration": "1hr 15m",
+      "tier": "Higher"
+    }
+  ]
+}

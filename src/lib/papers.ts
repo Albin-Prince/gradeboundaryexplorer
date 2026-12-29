@@ -4,6 +4,11 @@ export type PaperDocKey = "qp" | "ms" | "er";
 export const PAPER_MATERIAL_DOCS = [
   { key: "audio", label: "Listening audio (MP3)", short: "Audio" },
   { key: "audioExtra", label: "Extra-time listening audio (MP3)", short: "Extra audio" },
+  {
+    key: "audioExtraAlt",
+    label: "Extra-time listening audio — alternate language (MP3)",
+    short: "Extra audio (alt)",
+  },
   { key: "transcript", label: "Transcript", short: "Transcript" },
   { key: "speaking", label: "Speaking materials (ZIP)", short: "Speaking ZIP" },
   { key: "script", label: "Teacher script", short: "Script" },
@@ -24,21 +29,35 @@ export type PaperEntry = PaperDocLinks & {
   /** Question-level topics when question data exists, keyed by question number. */
   questionTopics?: Record<string, string> | null;
 };
+/** Whole-series archives or full sample documents linked from a series header. */
+export type SeriesMaterial = { label: string; url: string };
+
 export type PaperSeries = {
   id: string;
   label: string;
   year: number;
   month: string;
   papers: PaperEntry[];
+  seriesMaterials?: SeriesMaterial[];
 };
 export type SubjectPapers = { board: string; subject: string; page: string; papers: PaperSeries[] };
 
 export function countDocuments(data: SubjectPapers | null): number {
   if (!data) return 0;
   return data.papers.reduce(
-    (total, series) => total + series.papers.reduce((n, paper) => n + documentCount(paper), 0),
+    (total, series) =>
+      total +
+      (series.seriesMaterials?.length ?? 0) +
+      series.papers.reduce((n, paper) => n + documentCount(paper), 0),
     0,
   );
+}
+
+/** Labelled official whole-series materials on a series header. */
+export function seriesMaterials(series: PaperSeries): SeriesMaterial[] {
+  return Array.isArray(series.seriesMaterials)
+    ? series.seriesMaterials.filter((item) => Boolean(item?.url && item?.label))
+    : [];
 }
 
 /** Number of present documents on one paper row, including language materials. */
@@ -143,11 +162,11 @@ export function isAudioDocument(url: string): boolean {
     if (parsed.username || parsed.password) return false;
     const host = parsed.hostname.toLowerCase();
     const boardAudio =
-      BOARD_HOSTS.some((pattern) => pattern.test(host)) && /\.(mp3|m4a)$/i.test(parsed.pathname);
+      BOARD_HOSTS.some((pattern) => pattern.test(host)) && /\.(mp3|m4a|wav)$/i.test(parsed.pathname);
     const sanityAudio =
       host === SANITY_HOST &&
       parsed.pathname.startsWith(SANITY_FILES_PREFIX) &&
-      /\.(mp3|m4a)$/i.test(parsed.pathname);
+      /\.(mp3|m4a|wav)$/i.test(parsed.pathname);
     return boardAudio || sanityAudio;
   } catch {
     return false;
@@ -171,14 +190,21 @@ export function materialLinkKind(url: string): "zip" | "audio" | "direct" {
   return "direct";
 }
 
+function audioFormat(url: string): "ZIP" | "WAV" | "MP3" {
+  if (isZipDocument(url)) return "ZIP";
+  if (/\.wav$/i.test(url.split(/[?#]/)[0] ?? url)) return "WAV";
+  return "MP3";
+}
+
 export function materialLabel(key: MaterialDocKey, url: string): string {
   if (key === "audio") {
-    return isZipDocument(url) ? "Listening audio (ZIP)" : "Listening audio (MP3)";
+    return `Listening audio (${audioFormat(url)})`;
   }
   if (key === "audioExtra") {
-    return isZipDocument(url)
-      ? "Extra-time listening audio (ZIP)"
-      : "Extra-time listening audio (MP3)";
+    return `Extra-time listening audio (${audioFormat(url)})`;
+  }
+  if (key === "audioExtraAlt") {
+    return `Extra-time listening audio — alternate language (${audioFormat(url)})`;
   }
   if (key === "transcript") return "Transcript";
   if (key === "speaking") {

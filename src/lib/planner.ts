@@ -1,3 +1,4 @@
+import NOTES_MAP from "@/data/notes-course-map.json";
 import { boardSlug, subjectSlug } from "./subject-urls";
 
 /* ------------------------------------------------------------------ */
@@ -52,6 +53,8 @@ export type PlanBlock = {
   topic: string;
   hours: number;
   topicHref: string;
+  /** Matching revision notes: a direct topic note when known, else the course index. */
+  notesHref: string | null;
   weak: boolean;
   percent?: number;
 };
@@ -385,6 +388,171 @@ export function subjectHref(subject: Pick<PlannerSubject, "qual" | "board" | "su
 }
 
 /* ------------------------------------------------------------------ */
+/* Matching revision notes                                            */
+/* ------------------------------------------------------------------ */
+
+type NotesMapCourse = {
+  courseSlug: string;
+  sectionSlug: string;
+  courseTitle: string;
+};
+
+export type PlannerNotesLink = {
+  courseSlug: string;
+  sectionSlug: string;
+  title: string;
+  href: string;
+};
+
+type ParsedNotesCourse = NotesMapCourse & {
+  board: string;
+  qual: string;
+  subjectLabel: string;
+  tier: string;
+};
+
+const NOTES_TITLE_PATTERN = /^(AQA|Edexcel|OCR|WJEC|Eduqas|CCEA)\s+(GCSE|A-Level)\s+(.+)$/i;
+
+function notesCourseHref(course: Pick<NotesMapCourse, "courseSlug" | "sectionSlug">): string {
+  return `/courses/${encodeURIComponent(course.courseSlug)}/${encodeURIComponent(course.sectionSlug)}/`;
+}
+
+function tierFromText(value: string): string {
+  const text = String(value ?? "");
+  if (/\bhigher\b/i.test(text)) return "Higher";
+  if (/\bfoundation\b/i.test(text)) return "Foundation";
+  // OCR and some other subjects use a trailing code whose last letter is F or H.
+  if (/\([^)]*[A-Z0-9]H\)\s*$/i.test(text)) return "Higher";
+  if (/\([^)]*[A-Z0-9]F\)\s*$/i.test(text)) return "Foundation";
+  return "";
+}
+
+function isCodeOrTierToken(token: string): boolean {
+  return (
+    /^(foundation|higher|intermediate|f|h)$/i.test(token) ||
+    (/^[a-z0-9]{1,8}$/i.test(token) && /\d/.test(token))
+  );
+}
+
+function subjectTokens(value: string): string[] {
+  return (
+    String(value ?? "")
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      // Parentheticals hold either a subject descriptor or a board code/tier.
+      // Keep the descriptor words, drop pure codes and tier labels.
+      .replace(/\(([^)]*)\)/g, (_match, inner: string) => {
+        const kept = inner
+          .split(/\s+/)
+          .map((token) => token.trim())
+          .filter(Boolean)
+          .filter((token) => !isCodeOrTierToken(token));
+        return kept.length > 0 ? ` ${kept.join(" ")} ` : " ";
+      })
+      .replace(/\b(?:gcse|gce|a[\s-]*level|alevel)\b/g, " ")
+      .replace(/\b(?:aqa|edexcel|ocr|wjec|eduqas|ccea)\b/g, " ")
+      .replace(/\b(?:foundation|higher|intermediate|tier)\b/g, " ")
+      .replace(/[^a-z0-9]+/g, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+  );
+}
+
+function variantTokens(tokens: string[]): string[] {
+  return tokens.filter((token) => token === "a" || token === "b");
+}
+
+const PARSED_NOTES_COURSES: ParsedNotesCourse[] = (
+  (NOTES_MAP as { courses?: NotesMapCourse[] }).courses ?? []
+).flatMap((course) => {
+  if (!course?.courseSlug || !course?.sectionSlug || !course?.courseTitle) return [];
+  const match = NOTES_TITLE_PATTERN.exec(course.courseTitle.trim());
+  if (!match) return [];
+  return [
+    {
+      ...course,
+      board: match[1],
+      qual: normalizeQual(match[2]),
+      subjectLabel: match[3],
+      tier: tierFromText(match[3]),
+    },
+  ];
+});
+
+function notesMatchScore(
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+  course: ParsedNotesCourse,
+): number {
+  if (course.board.toLowerCase() !== subject.board.trim().toLowerCase()) return -1;
+  if (course.qual !== normalizeQual(subject.qual)) return -1;
+
+  const wantedTier = tierFromText(subject.subject);
+  if (wantedTier && course.tier && wantedTier !== course.tier) return -1;
+
+  const wanted = subjectTokens(subject.subject);
+  const offered = subjectTokens(course.subjectLabel);
+  if (wanted.length === 0 || offered.length === 0) return -1;
+
+  const wantedSet = new Set(wanted);
+  const offeredSet = new Set(offered);
+  const wantedVariants = variantTokens(wanted);
+  const offeredVariants = variantTokens(offered);
+  // Keep A and B routes apart (Biology A/B, Geography A/B, History A/B).
+  if (
+    wantedVariants.length > 0 &&
+    offeredVariants.length > 0 &&
+    !wantedVariants.some((token) => offeredSet.has(token))
+  ) {
+    return -1;
+  }
+
+  const [shorter, longer] =
+    wantedSet.size <= offeredSet.size ? [wantedSet, offeredSet] : [offeredSet, wantedSet];
+  const subset = [...shorter].every((token) => longer.has(token));
+  if (!subset) return -1;
+
+  const identical = wantedSet.size === offeredSet.size;
+  let score = identical ? 100 : 75 + (shorter.size / longer.size) * 20;
+  if (wantedTier && course.tier && wantedTier === course.tier) score += 10;
+  if (!wantedTier && !course.tier) score += 2;
+  return score;
+}
+
+/** Matching revision notes course for a planner subject, or null when none exist yet. */
+export function notesLinkForSubject(
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+): PlannerNotesLink | null {
+  let best: { course: ParsedNotesCourse; score: number } | null = null;
+  for (const course of PARSED_NOTES_COURSES) {
+    const score = notesMatchScore(subject, course);
+    if (score < 0) continue;
+    if (!best || score > best.score) best = { course, score };
+  }
+  if (!best) return null;
+  return {
+    courseSlug: best.course.courseSlug,
+    sectionSlug: best.course.sectionSlug,
+    title: best.course.courseTitle,
+    href: notesCourseHref(best.course),
+  };
+}
+
+/** Notes course index URL for a planner subject, or null when no notes exist yet. */
+export function notesHrefForSubject(
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+): string | null {
+  return notesLinkForSubject(subject)?.href ?? null;
+}
+
+/** True when a weak-topic href already points at a revision note or notes index. */
+export function isNotesHref(href: string | null | undefined): boolean {
+  return (
+    typeof href === "string" &&
+    /^\/courses\/[^/?#]+\/study-notes(?:\/[^?#]+)?\/?(?:[?#].*)?$/.test(href)
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Weak-topic matching                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -510,6 +678,7 @@ function buildSubjectBlocks(
     subject: subject.subject,
     label: plannerSubjectLabel(subject),
   };
+  const subjectNotesHref = notesHrefForSubject(subject);
   if (weak.length > 0) {
     const topics = weak.slice(0, 4);
     const weights = topics.map((_, index) => (index === 0 ? 3 : index === 1 ? 2 : 1));
@@ -523,6 +692,7 @@ function buildSubjectBlocks(
         topic: topic.topic,
         hours: hoursOf(units),
         topicHref: topic.href || subjectHref(subject),
+        notesHref: isNotesHref(topic.href) ? topic.href : subjectNotesHref,
         weak: true,
         percent: topic.percent,
       });
@@ -536,6 +706,7 @@ function buildSubjectBlocks(
       topic: fallbackTopic(weekIndex),
       hours: hoursOf(subjectUnits),
       topicHref: subjectHref(subject),
+      notesHref: subjectNotesHref,
       weak: false,
     },
   ];

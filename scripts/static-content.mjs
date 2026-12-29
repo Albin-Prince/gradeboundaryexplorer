@@ -2039,6 +2039,10 @@ function studyToolsHubBody() {
     ["Grade boundary lookup", "/study-tools/boundary-lookup/", "Pick a board, subject and year to see every grade threshold."],
     ["What mark do I need?", "/study-tools/mark-needed/", "Reverse calculator: choose a grade and series to see the minimum mark."],
     ["Old to new grade converter", "/study-tools/grade-converter/", "Compare what a grade needed in an older series with the newest series."],
+    ["Old to new GCSE grade converter", "/study-tools/grade-converter-old-new/", "Compare old A*–G GCSE grades with new 9–1 grades using Ofqual's official mapping."],
+    ["Summer 2026 exam timetable", "/study-tools/exam-timetable/", "Filter official GCSE and A-Level exam dates by board, subject, tier and date."],
+    ["Revision planner", "/study-tools/revision-planner/", "Set exam dates and get a week-by-week plan linked to matching revision notes."],
+    ["Mock exam tracker", "/study-tools/mock-tracker/", "Log private mock results and see them against current grade boundaries."],
     ["Study planner and exam countdown", "/planner/", "Add exam dates and weekly hours for a week-by-week revision plan."],
     ["My progress tracker", "/mocks/", "Log mocks, papers and tests and watch your grades improve."],
   ];
@@ -2057,7 +2061,7 @@ function studyToolsHubBody() {
       )
       .join("") +
     "</div>" +
-    '<section class="static-card static-section"><h2>Not built yet: exam timetable view</h2><p class="static-muted">A timetable view needs an official dataset of exam dates by board, subject and paper. The site does not hold that data yet. Add your own exam dates in the <a href="/planner/">study planner</a> for a countdown and revision plan.</p></section>'
+    '<section class="static-card static-section"><h2>New: Summer 2026 exam timetable</h2><p class="static-muted">Official dates from AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown as not published because Pearson no longer has a live Summer 2026 timetable. <a href="/study-tools/exam-timetable/">Open the exam timetable</a>.</p></section>'
   );
 }
 
@@ -2065,7 +2069,7 @@ function studyToolsPage() {
   return {
     title: "Study tools — free GCSE and A-Level revision helpers | Grade Explorer",
     description:
-      "Free study tools: grade boundary lookup by board and year, a what-mark-do-I-need reverse calculator, an old-to-new grade converter, the grade calculator, study planner and progress tracker.",
+      "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2026 exam timetable, revision planner and private mock tracker.",
     canonical: pageUrl("/study-tools"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -2186,6 +2190,110 @@ function studyNotesPage() {
   };
 }
 
+function examTimetablePage() {
+  return {
+    title: "Summer 2026 exam timetable — GCSE and A-Level exam dates | Grade Explorer",
+    description:
+      "Search official Summer 2026 GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
+    canonical: pageUrl("/study-tools/exam-timetable"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Exam timetable", path: "/study-tools/exam-timetable" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Exam timetable" },
+      ],
+      eyebrow: "Exam timetable",
+      h1: "Summer 2026 exam timetable",
+      lede: "Find official GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable.",
+      main:
+        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">1,220 GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function oldNewGradeConverterPage() {
+  return {
+    title: "Old to new GCSE grade converter (A*–G to 9–1) | Grade Explorer",
+    description:
+      "Compare old GCSE A*–G grades with the new 9–1 grades using Ofqual's official comparable points and broad grade groups. Includes both directions and named official sources.",
+    canonical: pageUrl("/study-tools/grade-converter-old-new"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Old to new grade converter", path: "/study-tools/grade-converter-old-new" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Old to new grade converter" },
+      ],
+      eyebrow: "Old GCSE grades → 9–1",
+      h1: "Old to new GCSE grade converter",
+      lede: "Compare an old A*–G GCSE grade with the 9–1 grades used in England since 2017. The scales are not directly interchangeable, so this tool shows Ofqual's official comparable points separately from the broad grade groups.",
+      main:
+        '<div class="static-card"><h2>Official comparable points</h2><p class="static-muted">Ofqual sets three comparable points: the bottom of grade 7 is aligned with the bottom of grade A, the bottom of grade 4 is aligned with the bottom of grade C, and the bottom of grade 1 is aligned with the bottom of grade G. The other grades are described as broad groups. The page names and links the official Ofqual and board sources.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter-old-new/">Open the old to new converter</a><a class="static-btn" href="/study-tools/grade-converter/">Compare series boundaries</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function mockTrackerPage() {
+  return {
+    title: "Mock exam tracker — private mock results and grade boundaries | Grade Explorer",
+    description:
+      "Record mock exam results per subject and see them against current grade boundaries. Sign in to keep results private in your account with Supabase row-level security.",
+    canonical: pageUrl("/study-tools/mock-tracker"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Mock exam tracker", path: "/study-tools/mock-tracker" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Mock exam tracker" },
+      ],
+      eyebrow: "Study tools",
+      h1: "Mock exam tracker",
+      lede: "Record mock results by subject, compare each paper with the current grade boundaries, and see the grade your latest mock would earn. Free, with no ads.",
+      main:
+        '<div class="static-card"><h2>Private by default</h2><p class="static-muted">When you are signed in, mock results and subjects are saved to your own account and protected by Supabase row-level security: only you can read, add, edit or delete your rows. Signed-out visitors can try the tracker, but those results stay only in this browser on this device.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mock-tracker/">Open the mock tracker</a><a class="static-btn" href="/study-tools/revision-planner/">Revision planner</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
+function revisionPlannerPage() {
+  return {
+    title: "Revision planner — exam dates and weekly notes plan | Grade Explorer",
+    description:
+      "Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes. Free, and syncs when you sign in.",
+    canonical: pageUrl("/study-tools/revision-planner"),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Revision planner", path: "/study-tools/revision-planner" },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Revision planner" },
+      ],
+      eyebrow: "Study tools",
+      h1: "Revision planner",
+      lede: "Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes — free, and it works without an account.",
+      main:
+        '<div class="static-card"><h2>Exam dates to weekly plan</h2><p class="static-muted">Add each subject and its exam date. The planner counts down to the next exam and builds a week-by-week plan that links every study block to the matching revision notes or subject notes page. It works on this device without an account and syncs when you sign in.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/revision-planner/">Open the revision planner</a><a class="static-btn" href="/study-notes/">Browse study notes</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
 function pageFor(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return homePage();
@@ -2194,6 +2302,10 @@ function pageFor(pathname) {
   if (path === "/study-tools/boundary-lookup") return boundaryLookupPage();
   if (path === "/study-tools/mark-needed") return markNeededPage();
   if (path === "/study-tools/grade-converter") return gradeConverterPage();
+  if (path === "/study-tools/grade-converter-old-new") return oldNewGradeConverterPage();
+  if (path === "/study-tools/exam-timetable") return examTimetablePage();
+  if (path === "/study-tools/mock-tracker") return mockTrackerPage();
+  if (path === "/study-tools/revision-planner") return revisionPlannerPage();
   if (path === "/roadmap") return roadmapPage();
   if (path === "/gcse") return gcsePage();
   if (path === "/courses") return coursesPage();

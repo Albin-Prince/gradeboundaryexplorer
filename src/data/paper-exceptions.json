@@ -31,27 +31,6 @@
     },
     {
       "level": "GCSE",
-      "board": "Edexcel",
-      "subject": "French (1FR1)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
-    },
-    {
-      "level": "GCSE",
-      "board": "Edexcel",
-      "subject": "German (1GN1)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
-    },
-    {
-      "level": "GCSE",
-      "board": "Edexcel",
-      "subject": "Spanish (1SP1)",
-      "reason": "not published by the board",
-      "note": "First examined June 2026. Pearson lists 2026 papers and mark schemes only behind secure Edexcel Online login; sample assessment materials are public."
-    },
-    {
-      "level": "GCSE",
       "board": "OCR",
       "subject": "Art & Design: 3D Design",
       "reason": "not published by the board",
@@ -1443,6 +1422,45 @@
       ],
       "reason": "not published by the board",
       "note": "AQA publishes sample question papers and mark schemes for the Reading and Writing sample papers, but no examiner reports. The sample Speaking paper has teacher notes only, with no question paper, mark scheme or examiner report."
+    },
+    {
+      "id": "edexcel-gcse-new-mfl-sams",
+      "level": "GCSE",
+      "board": "Edexcel",
+      "subject": "^(French \\(1FR1\\)|German \\(1GN1\\)|Spanish \\(1SP1\\))$",
+      "code": "^Paper [1-4][FH]$",
+      "docs": [
+        "ms",
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "Sample-assessment rows. Pearson publishes the sample mark schemes inside the full Sample Assessment Materials document linked on the series header, not as separate per-paper files; sample sets have no examiner reports."
+    },
+    {
+      "id": "ocr-al-computer-science-nea",
+      "level": "AL",
+      "board": "OCR",
+      "subject": "^Computer Science$",
+      "code": "^03/04$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR H446/03-04 Programming project (NEA) is non-exam assessment: no question paper or mark scheme is published. Moderators reports are linked as examiner reports."
+    },
+    {
+      "id": "ocr-gcse-english-speaking-report",
+      "level": "GCSE",
+      "board": "OCR",
+      "subject": "^English Language$",
+      "code": "^03/04$",
+      "docs": [
+        "qp",
+        "ms"
+      ],
+      "reason": "not published by the board",
+      "note": "OCR J351/03-04 Spoken language endorsement is NEA: no question paper or mark scheme exists. Spoken-language moderators reports are linked as examiner reports."
     }
   ],
   "coverageRules": [

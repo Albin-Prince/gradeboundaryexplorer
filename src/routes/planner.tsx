@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -27,6 +27,7 @@ import {
   formatDateKey,
   formatDaysFromToday,
   makeSubjectId,
+  notesLinkForSubject,
   plannerSubjectLabel,
   readGuestMocks,
   type PlannerMockInput,
@@ -36,6 +37,7 @@ import { pageHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 import { computeWeakTopics } from "@/lib/topics";
 import { usePlanner } from "@/components/planner/usePlanner";
+import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 
 export const Route = createFileRoute("/planner")({
   head: () =>
@@ -45,8 +47,12 @@ export const Route = createFileRoute("/planner")({
         "Add your subjects, exam dates and weekly study hours to get a simple week-by-week revision plan built from your weak topics and days left. Works without an account and syncs when you sign in.",
       path: "/planner",
     }),
-  component: PlannerPage,
+  component: PlannerRoutePage,
 });
+
+function PlannerRoutePage() {
+  return <PlannerScreen />;
+}
 
 const QUAL_ORDER = ["GCSE", "A-Level"];
 const BOARD_ORDER = ["AQA", "Edexcel", "OCR"];
@@ -158,7 +164,9 @@ function toMockInputs(rows: unknown): PlannerMockInput[] {
   return out;
 }
 
-function PlannerPage() {
+export function PlannerScreen({ variant = "default" }: { variant?: "default" | "study-tool" }) {
+  const isStudyTool = variant === "study-tool";
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const session = useSession();
   const { data, ready, signedIn, syncState, syncMessage, save } = usePlanner();
   const listMocksFn = useServerFn(listMocks);
@@ -343,25 +351,38 @@ function PlannerPage() {
 
   return (
     <div className="min-w-0">
-      <section className="hero-surface">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-primary">
-              Home
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span className="font-medium text-foreground">Study planner</span>
-          </nav>
-          <p className="eyebrow mt-4">Revision planning</p>
-          <h1 className="mt-3">Study planner</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Add your subjects, exam dates and weekly study hours. We turn your weak topics and days
-            left into a simple week-by-week revision plan — free, and it works without an account.
-          </p>
-        </div>
-      </section>
+      {isStudyTool ? (
+        <ToolHero
+          eyebrow="Study tools"
+          title="Revision planner"
+          current="Revision planner"
+          lede="Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes — free, and it works without an account."
+        />
+      ) : (
+        <section className="hero-surface">
+          <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+            <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+              <Link to="/" className="hover:text-primary">
+                Home
+              </Link>
+              <span aria-hidden="true"> / </span>
+              <span className="font-medium text-foreground">Study planner</span>
+            </nav>
+            <p className="eyebrow mt-4">Revision planning</p>
+            <h1 className="mt-3">Study planner</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Add your subjects, exam dates and weekly study hours. We turn your weak topics and
+              days left into a simple week-by-week revision plan — free, and it works without an
+              account.
+            </p>
+          </div>
+        </section>
+      )}
 
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <div
+        className={`mx-auto w-full ${isStudyTool ? "max-w-7xl" : "max-w-6xl"} space-y-6 px-4 py-8 sm:px-6`}
+      >
+        {isStudyTool ? <ToolSubnav current="revision-planner" /> : null}
         {!ready ? (
           <div className="card-panel space-y-3 p-5" aria-busy="true" aria-label="Loading planner">
             <div className="h-5 w-48 animate-pulse rounded bg-muted" />
@@ -381,7 +402,7 @@ function PlannerPage() {
               {signedIn ? null : (
                 <Link
                   to="/auth/"
-                  search={{ mode: "signup", next: "/planner" }}
+                  search={{ mode: "signup", next: pathname }}
                   className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#1e40af] hover:underline"
                 >
                   Sign in to sync your plan
@@ -579,6 +600,7 @@ function PlannerPage() {
               ) : (
                 <ul className="mt-4 space-y-2.5">
                   {data.subjects.map((item) => {
+                    const notes = notesLinkForSubject(item);
                     const days = item.examDate ? daysUntil(item.examDate) : null;
                     const dateNote = !item.examDate
                       ? "No exam date set yet"
@@ -597,6 +619,21 @@ function PlannerPage() {
                             <p className="mt-0.5 text-xs text-muted-foreground">{dateNote}</p>
                           </div>
                           <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+                            {notes ? (
+                              <a
+                                href={notes.href}
+                                title={`Open notes: ${notes.title}`}
+                                aria-label={`Open notes for ${plannerSubjectLabel(item)}`}
+                                className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50/70 px-2.5 text-xs font-semibold text-violet-900 transition-colors hover:border-violet-400 hover:bg-violet-50 sm:min-h-9"
+                              >
+                                <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                                Open notes
+                              </a>
+                            ) : (
+                              <span className="inline-flex min-h-11 items-center px-1 text-xs text-muted-foreground sm:min-h-9">
+                                No notes yet
+                              </span>
+                            )}
                             <label className="min-w-0 flex-1 sm:flex-none">
                               <span className="sr-only">
                                 Exam date for {plannerSubjectLabel(item)}
@@ -635,7 +672,8 @@ function PlannerPage() {
                   <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {weakTopics.length > 0
                       ? "Weak topics from your mock results come first in each subject."
-                      : "Log mock results in My progress to focus the plan on your weakest topics."}
+                      : "Log mock results in My progress to focus the plan on your weakest topics."}{" "}
+                    Open notes on each block to revise the matching topic.
                   </p>
                 </div>
                 {plan.weeks.length > 0 ? (
@@ -755,10 +793,27 @@ function PlannerPage() {
                                     ) : null}
                                   </p>
                                 </div>
-                                <div className="flex shrink-0 items-center gap-3">
+                                <div className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2">
                                   <span className="font-mono-num rounded-md border border-border bg-muted/40 px-2 py-1 text-xs font-semibold text-foreground">
                                     {block.hours}h
                                   </span>
+                                  {block.notesHref ? (
+                                    <a
+                                      href={block.notesHref}
+                                      aria-label={`Open notes for ${block.label}: ${block.topic}`}
+                                      className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50/70 px-2.5 text-xs font-semibold text-violet-900 transition-colors hover:border-violet-400 hover:bg-violet-50 sm:min-h-9"
+                                    >
+                                      <BookOpen
+                                        className="h-3.5 w-3.5 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                      Open notes
+                                    </a>
+                                  ) : (
+                                    <span className="inline-flex min-h-11 items-center text-xs text-muted-foreground sm:min-h-9">
+                                      No notes yet
+                                    </span>
+                                  )}
                                   <a
                                     href={block.topicHref}
                                     className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[#1e40af] hover:underline"

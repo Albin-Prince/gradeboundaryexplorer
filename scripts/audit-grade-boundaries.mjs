@@ -1280,7 +1280,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   // Language materials (audio, transcript, speaking packs, teacher scripts) are
   // separate link fields on language paper rows. Validate every URL is official
   // board HTTPS and open directly, and require the material exception files.
-  const MATERIAL_FIELDS = ["audio", "audioExtra", "transcript", "speaking", "script"];
+  const MATERIAL_FIELDS = ["audio", "audioExtra", "audioExtraAlt", "transcript", "speaking", "script"];
   const MATERIAL_LEVEL_HOSTS = [
     /(^|\.)aqa\.org\.uk$/i,
     /(^|\.)ocr\.org\.uk$/i,
@@ -1292,7 +1292,7 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
       const parsed = new URL(url);
       if (parsed.protocol !== "https:" || parsed.username || parsed.password) return false;
       if (/\/secure\//i.test(parsed.pathname)) return false;
-      if (!/\.(mp3|m4a|pdf|zip)$/i.test(parsed.pathname)) return false;
+      if (!/\.(mp3|m4a|wav|pdf|zip)$/i.test(parsed.pathname)) return false;
       const host = parsed.hostname.toLowerCase();
       if (host === "cdn.sanity.io") return parsed.pathname.startsWith("/files/p28bar15/");
       return MATERIAL_LEVEL_HOSTS.some((pattern) => pattern.test(host));
@@ -1303,12 +1303,29 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   const materialCounts = {
     audio: 0,
     audioExtra: 0,
+    audioExtraAlt: 0,
     transcript: 0,
     speaking: 0,
     script: 0,
+    series: 0,
   };
   const checkMaterials = (level, board, subject, papers) => {
     for (const series of papers ?? []) {
+      for (const item of series.seriesMaterials ?? []) {
+        if (!item || typeof item.label !== "string" || !item.label.trim()) {
+          errors.push(
+            `materials: ${level} ${board} ${subject} ${series.label ?? ""} has a series material without a label`,
+          );
+          continue;
+        }
+        if (!officialMaterialUrl(item.url)) {
+          errors.push(
+            `materials: ${level} ${board} ${subject} ${series.label ?? ""} has an invalid series material link (${item.label})`,
+          );
+          continue;
+        }
+        materialCounts.series += 1;
+      }
       for (const row of series.papers ?? []) {
         for (const field of MATERIAL_FIELDS) {
           const value = row[field];
@@ -1368,8 +1385,8 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
     }
   }
   console.log(
-    `language materials: ${materialCounts.audio} audio, ${materialCounts.audioExtra} extra-time audio, ${materialCounts.transcript} transcripts, ` +
-      `${materialCounts.speaking} speaking packs, ${materialCounts.script} teacher scripts; ` +
+    `language materials: ${materialCounts.audio} audio, ${materialCounts.audioExtra} extra-time audio, ${materialCounts.audioExtraAlt} alternate extra-time audio, ${materialCounts.transcript} transcripts, ` +
+      `${materialCounts.speaking} speaking packs, ${materialCounts.script} teacher scripts, ${materialCounts.series} series bundles; ` +
       `${documentedMaterials} documented exceptions`,
   );
 
