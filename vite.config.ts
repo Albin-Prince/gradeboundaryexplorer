@@ -9,6 +9,7 @@ import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import { SITE_URL } from "./site.config.js";
 import { noteStaticPagePaths } from "./scripts/notes-snapshot.mjs";
+import { createSitemapLastmodMap, sitemapLastmodFor } from "./scripts/sitemap-lastmod.mjs";
 
 /** Canonical page paths use a trailing slash because Cloudflare Pages redirects to one. */
 function pagePath(value: string): string {
@@ -76,7 +77,7 @@ function hubPages(): { path: string }[] {
 }
 
 export default defineConfig(() => {
-  const pages = [
+  const rawPages = [
     { path: "/" },
     { path: pagePath("/gcse") },
     { path: pagePath("/explorer") },
@@ -103,6 +104,22 @@ export default defineConfig(() => {
     ...hubPages(),
     ...noteStaticPagePaths().map((notePath) => ({ path: pagePath(notePath) })),
   ];
+
+  // One sitemap entry per page, with lastmod taken from the source file that
+  // owns the page instead of the build clock.
+  const lastmod = createSitemapLastmodMap();
+  const seen = new Set<string>();
+  const pages = rawPages
+    .filter((page) => {
+      const key = page.path.replace(/\/+$/, "") || "/";
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .map((page) => ({
+      ...page,
+      sitemap: { lastmod: sitemapLastmodFor(page.path, lastmod) },
+    }));
 
   return {
     plugins: [

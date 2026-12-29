@@ -66,7 +66,7 @@ function BoardDetails({ board, qual, onNavigate }: { board: NavBoard; qual: "GCS
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-violet-950 marker:hidden [&::-webkit-details-marker]:hidden">
         <span>
           {board.name}{" "}
-          <span className="font-mono-num text-[11px] font-medium text-slate-500">
+          <span className="font-mono-num text-[11px] font-medium text-slate-600">
             {board.subjects.length} subjects
           </span>
         </span>
@@ -158,7 +158,7 @@ function MobileBoundaries({ onNavigate }: { onNavigate: () => void }) {
             <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2.5 text-[13.5px] font-semibold text-violet-950 [&::-webkit-details-marker]:hidden">
               <span>
                 {group.label}{" "}
-                <span className="font-mono-num text-[11px] font-medium text-slate-500">
+                <span className="font-mono-num text-[11px] font-medium text-slate-600">
                   {group.entries.length}
                 </span>
               </span>
@@ -238,7 +238,7 @@ function MobilePapers({ onNavigate }: { onNavigate: () => void }) {
             className="flex items-center justify-between rounded-lg border border-violet-100 bg-white px-3 py-2.5 text-[13.5px] font-semibold text-slate-800 hover:bg-violet-50"
           >
             {board.name} GCSE past papers
-            <span className="font-mono-num text-[11px] font-medium text-slate-500">
+            <span className="font-mono-num text-[11px] font-medium text-slate-600">
               {board.subjects.length} subjects
             </span>
           </a>
@@ -252,7 +252,7 @@ function MobilePapers({ onNavigate }: { onNavigate: () => void }) {
             className="flex items-center justify-between rounded-lg border border-violet-100 bg-white px-3 py-2.5 text-[13.5px] font-semibold text-slate-800 hover:bg-violet-50"
           >
             {board.name} A-Level past papers
-            <span className="font-mono-num text-[11px] font-medium text-slate-500">
+            <span className="font-mono-num text-[11px] font-medium text-slate-600">
               {board.subjects.length} subjects
             </span>
           </a>
@@ -386,7 +386,7 @@ function MobileTools({ onNavigate }: { onNavigate: () => void }) {
           </span>
         </a>
       ))}
-      <p className="px-1 pt-1 text-[11.5px] leading-relaxed text-slate-500">
+      <p className="px-1 pt-1 text-[11.5px] leading-relaxed text-slate-600">
         An exam timetable view needs an official exam-date dataset the site does not hold yet. Add
         your own dates in the study planner.
       </p>
@@ -459,7 +459,7 @@ export function MobileNav({
               type="button"
               onClick={close}
               aria-label="Close menu"
-              className="pressable grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-violet-200 text-violet-900 transition-colors hover:bg-violet-50"
+              className="pressable grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-violet-200 text-violet-900 transition-colors hover:bg-violet-50"
             >
               <X className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
@@ -531,21 +531,21 @@ export function MobileNav({
                   <a
                     href={signInHref}
                     onClick={close}
-                    className="whitespace-nowrap rounded-md px-2 py-1.5 text-sm font-semibold text-violet-800 hover:bg-violet-50"
+                    className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-2 text-sm font-semibold text-violet-800 hover:bg-violet-50"
                   >
                     Sign in
                   </a>
                   <a
                     href={registerHref}
                     onClick={close}
-                    className="pressable whitespace-nowrap rounded-md bg-violet-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-violet-900"
+                    className="pressable inline-flex min-h-11 items-center whitespace-nowrap rounded-md bg-violet-800 px-3 text-sm font-semibold text-white hover:bg-violet-900"
                   >
                     Register
                   </a>
                 </span>
               </div>
             ) : (
-              <p className="text-center text-[11.5px] text-slate-500">
+              <p className="text-center text-[11.5px] text-slate-600">
                 Free revision tools · no ads · no paywall
               </p>
             )}

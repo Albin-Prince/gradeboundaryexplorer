@@ -29,7 +29,7 @@ import {
   type RoadmapFilter,
   type RoadmapTag,
 } from "@/lib/roadmap";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
 
 const REPO_URL = "https://github.com/Albin-Prince/gradeboundaryexplorer";
@@ -51,10 +51,14 @@ const EMPTY_ROAD: RoadGeometry = { top: 0, length: 0, fill: 0 };
 export const Route = createFileRoute("/roadmap")({
   head: () =>
     pageHead({
-      title: `Roadmap — every change to Grade Explorer | ${SITE_NAME}`,
+      title: "Roadmap: every change to Grade Explorer",
       description:
-        "The public roadmap for Grade Explorer: a journey road of milestones with grouped GCSE and A-level notes stops, and earlier releases from the first commit to now.",
+        "The public roadmap for Grade Explorer: milestones with grouped GCSE and A-level notes stops, and earlier releases from the first commit to now.",
       path: "/roadmap",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Roadmap", path: "/roadmap" },
+      ]),
     }),
   component: RoadmapPage,
 });
@@ -384,7 +388,9 @@ function RoadmapPage() {
                   }`}
                 >
                   {filterLabel(item)}
-                  <span className={`ml-1.5 text-xs ${active ? "opacity-80" : "opacity-65"}`}>
+                  <span
+                    className={`ml-1.5 text-xs ${active ? "text-violet-100" : "text-muted-foreground"}`}
+                  >
                     {counts[item]}
                   </span>
                 </button>
@@ -438,15 +444,49 @@ function RoadmapPage() {
             </button>
           </div>
         ) : (
-          <div
-            ref={roadRef}
-            className="roadmap-road mt-6"
-            style={roadStyle}
-            data-roadmap-timeline
-            data-roadmap-road
-            data-road-active-stop={activeStop ?? undefined}
-            data-road-progress={roadProgress}
-          >
+          <>
+            <details className="card-panel mt-6 p-4 sm:p-5">
+              <summary className="cursor-pointer text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/50">
+                Road map as a text list
+              </summary>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                The visual road runs oldest first from the first build to the current point and
+                planned stops. The same stops and statuses are listed here.
+              </p>
+              <ol className="mt-3 space-y-2 text-sm leading-relaxed text-foreground">
+                {visibleReleases.map((release) => {
+                  const state = roadmapStopState(release.id, ROADMAP_RELEASES);
+                  const status =
+                    state === "current"
+                      ? "Current point"
+                      : state === "planned"
+                        ? "Planned, not started yet"
+                        : "Done";
+                  return (
+                    <li key={`text-${release.id}`}>
+                      <span className="font-semibold">
+                        {release.version} · {release.title}
+                      </span>{" "}
+                      <span className="text-muted-foreground">
+                        — {status}
+                        {state === "planned" ? "" : ` · ${formatRoadmapDate(release.date)}`} ·{" "}
+                        {release.partCount} {partNoun(release.subjectGroups, release.partCount)} ·{" "}
+                        {updateLabel(release.entryCount)}. {release.summary}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </details>
+            <div
+              ref={roadRef}
+              className="roadmap-road mt-6"
+              style={roadStyle}
+              data-roadmap-timeline
+              data-roadmap-road
+              data-road-active-stop={activeStop ?? undefined}
+              data-road-progress={roadProgress}
+            >
             <div className="roadmap-rail" aria-hidden="true">
               <div className="roadmap-rail-fill" />
             </div>
@@ -702,7 +742,8 @@ function RoadmapPage() {
                 );
               })}
             </ol>
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>

@@ -201,7 +201,7 @@ export function SiteHeader() {
           </div>
           <Link
             to="/gcse/"
-            className="shrink-0 rounded font-medium text-violet-200 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+            className="inline-flex min-h-8 shrink-0 items-center rounded px-1 font-medium text-violet-200 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 [--focus-ring:#bfdbfe]"
           >
             Browse GCSE →
           </Link>
@@ -220,7 +220,7 @@ export function SiteHeader() {
         >
           <Link
             to="/"
-            className="flex min-h-10 shrink-0 items-center gap-2 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 xl:gap-2.5"
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 xl:gap-2.5"
             aria-label="Grade Explorer home"
           >
             <span
@@ -261,7 +261,7 @@ export function SiteHeader() {
                             if (menuValueRef.current) closeMenu();
                           }}
                           aria-current={active ? "page" : undefined}
-                          className={`pressable inline-flex h-9 items-center rounded-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
+                          className={`pressable inline-flex h-10 items-center rounded-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
                             active
                               ? "bg-violet-100 text-violet-900"
                               : "text-slate-700 hover:bg-violet-50 hover:text-violet-900"
@@ -294,7 +294,7 @@ export function SiteHeader() {
                             if (menuValueRef.current && menuValueRef.current !== item.id) closeMenu();
                           }}
                           aria-current={active ? "page" : undefined}
-                          className={`pressable inline-flex h-9 items-center rounded-l-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
+                          className={`pressable inline-flex h-10 items-center rounded-l-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
                             active || open
                               ? "bg-violet-100 text-violet-900"
                               : "text-slate-700 hover:bg-violet-50 hover:text-violet-900"
@@ -320,7 +320,7 @@ export function SiteHeader() {
                               openNow(item.id, event.key === "ArrowDown" ? "first" : "last");
                             }
                           }}
-                          className={`pressable inline-flex h-9 w-6 items-center justify-center rounded-r-lg transition-colors data-[state=open]:bg-violet-100 data-[state=open]:text-violet-900 ${
+                          className={`pressable inline-flex h-10 w-8 items-center justify-center rounded-r-lg transition-colors data-[state=open]:bg-violet-100 data-[state=open]:text-violet-900 ${
                             active || open
                               ? "bg-violet-100 text-violet-900"
                               : "text-violet-500 hover:bg-violet-50 hover:text-violet-900"
@@ -372,7 +372,7 @@ export function SiteHeader() {
                 closeMenu();
                 setSearchOpen(true);
               }}
-              className="pressable grid h-10 w-10 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:h-9 xl:w-9"
+              className="pressable grid h-11 w-11 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:h-10 xl:w-10"
               aria-label="Search notes, courses and subjects"
               title="Search notes, courses and subjects"
             >
@@ -387,7 +387,7 @@ export function SiteHeader() {
                 closeMenu();
                 setMobileOpen(true);
               }}
-              className="pressable grid h-10 w-10 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:hidden"
+              className="pressable grid h-11 w-11 place-items-center rounded-lg border border-violet-200 bg-white text-violet-900 transition-colors hover:border-violet-300 hover:bg-violet-50 xl:hidden"
               aria-expanded={mobileOpen}
               aria-haspopup="dialog"
               aria-label="Open menu"

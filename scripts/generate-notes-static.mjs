@@ -9,6 +9,15 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import { loadNoteCourses } from "./notes-snapshot.mjs";
+import {
+  DESCRIPTION_MAX,
+  TITLE_MAX,
+  clip as clipMeta,
+  noteDescription,
+  noteDescriptionVariant,
+  noteTitleCandidates,
+  notesListMeta,
+} from "./lib/page-meta.mjs";
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, "scripts/.cache");
@@ -56,13 +65,38 @@ function qualificationLabel(manifest) {
   return [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ");
 }
 
+const usedTitles = new Set();
+const usedDescriptions = new Set();
+
+function pickUnique(candidates, used, max) {
+  for (const candidate of candidates) {
+    const value = clipMeta(candidate, max);
+    if (value && !used.has(value)) {
+      used.add(value);
+      return value;
+    }
+  }
+  const base = clipMeta(candidates.find(Boolean) || "Revision note", max - 5);
+  for (let n = 2; n < 1000; n += 1) {
+    const value = clipMeta(`${base} (${n})`, max);
+    if (!used.has(value)) {
+      used.add(value);
+      return value;
+    }
+  }
+  const value = clipMeta(base, max);
+  used.add(value);
+  return value;
+}
+
 function buildListPage(course, manifest) {
   const base = topicBase(course);
   const label = qualificationLabel(manifest) || course.courseTitle;
   const spec = manifest.spec ? ` (${manifest.spec})` : "";
   const count = course.topics.length;
-  const title = `${label} revision notes${spec} | Grade Explorer`;
-  const description = `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples. No paywall and no ads.`;
+  const listMeta = notesListMeta(manifest, course.courseTitle, count);
+  const title = pickUnique([listMeta.title], usedTitles, TITLE_MAX);
+  const description = pickUnique([listMeta.description], usedDescriptions, DESCRIPTION_MAX);
   const noteLink = (topic) =>
     `<li><a href="${base}/${esc(topic.slug)}/"><span class="static-note-code">${esc(topic.specCode || "Note")}</span><span class="static-note-title">${esc(topic.title)}${topic.tier ? `<span class="static-note-tier">${esc(topic.tier)}</span>` : ""}</span></a></li>`;
   const chapters = groupNoteTopics(course.topics);
@@ -111,7 +145,9 @@ function buildListPage(course, manifest) {
   return {
     kind: "list",
     title,
-    description: clipDescription(description),
+    description,
+    courseName: course.courseTitle,
+    board: manifest.board,
     eyebrow: "Revision notes",
     h1: course.sectionTitle,
     lede: `Free ${label} revision notes${spec}, written for students.`,
@@ -136,6 +172,7 @@ function buildListPage(course, manifest) {
       sectionTitle: course.sectionTitle,
       repoPath: course.repoPath,
       manifest,
+      seo: { title, description },
     },
     main,
   };
@@ -149,14 +186,21 @@ function buildTopicPage(course, topic, index, manifest) {
   const rendered = renderNoteMarkdown(raw, topic.file, {
     mathOutput: "mathml",
   });
-  const summary = topic.description || extractNoteDescription(raw, 120);
-  const codePrefix = topic.specCode ? `${topic.specCode} ` : "";
-  const title = `${codePrefix}${topic.title} — ${label} revision notes | Grade Explorer`;
-  const description = clipDescription(
-    summary
-      ? `${topic.title}${topic.specCode ? ` (${topic.specCode})` : ""}: ${summary}`
-      : `Free ${label} revision notes${spec} for ${topic.title}: clear explanations, key facts and exam tips.`,
+  const summary = topic.description || extractNoteDescription(raw, 150);
+  const title = pickUnique(
+    noteTitleCandidates(manifest, course.courseTitle, topic),
+    usedTitles,
+    TITLE_MAX,
   );
+  const description = pickUnique(
+    [
+      noteDescription(manifest, course.courseTitle, topic, summary, topic.slug),
+      noteDescriptionVariant(manifest, course.courseTitle, topic, summary),
+    ],
+    usedDescriptions,
+    DESCRIPTION_MAX,
+  );
+  const dateModified = fs.statSync(topic.markdownPath).mtime.toISOString().slice(0, 10);
 
   const tocItems = rendered.headings
     .map(
@@ -164,7 +208,7 @@ function buildTopicPage(course, topic, index, manifest) {
     )
     .join("");
   const toc = tocItems
-    ? `<aside class="static-card static-note-toc"><p class="static-toc-title">On this page</p><ul>${tocItems}</ul></aside>`
+    ? `<nav class="static-card static-note-toc" aria-label="On this page"><p class="static-toc-title">On this page</p><ul>${tocItems}</ul></nav>`
     : "";
 
   const prev = index > 0 ? course.topics[index - 1] : null;
@@ -191,6 +235,7 @@ function buildTopicPage(course, topic, index, manifest) {
     kind: "note",
     title,
     description,
+    dateModified,
     eyebrow: topic.specCode ? `Spec ${topic.specCode}` : "Revision note",
     h1: topic.title,
     lede: `Free ${label} revision notes${spec} — ${course.sectionTitle}.`,
@@ -219,6 +264,7 @@ function buildTopicPage(course, topic, index, manifest) {
       topicSlug: topic.slug,
       manifest,
       markdown: raw,
+      seo: { title, description, dateModified },
     },
     main,
   };

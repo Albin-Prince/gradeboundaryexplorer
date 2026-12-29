@@ -23,8 +23,10 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <p className="text-7xl font-bold text-foreground" aria-hidden="true">
+          404
+        </p>
+        <h1 className="mt-4 text-xl font-semibold text-foreground">Page not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
@@ -125,6 +127,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Static pages carry pre-rendered meta, canonical and JSON-LD tags. Once
+  // HeadContent has rendered the route-managed equivalents, remove the static
+  // copies so the hydrated document has one set of head tags.
+  useEffect(() => {
+    if (!mounted) return;
+    for (const node of Array.from(document.querySelectorAll("[data-static-head]"))) {
+      node.remove();
+    }
+  }, [mounted]);
 
   return (
     <>

@@ -14,7 +14,7 @@ import {
 } from "@/lib/science-tiers";
 import { commonOptionLabels, defaultTier, optionLabels, sortedYears } from "@/lib/subjects";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, gcseCalculatorMeta, pageHead } from "@/lib/seo";
 
 const COMMON_ROUTES = 10;
 
@@ -43,17 +43,31 @@ export const Route = createFileRoute("/gcse/$board/$subject_/calculator")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return pageHead({
-        title: "Grade calculator | Grade Explorer",
-        description: "Turn a GCSE mock mark into a grade using official grade boundaries.",
+        title: "GCSE grade boundaries by board and subject",
+        description:
+          "Browse AQA, Edexcel and OCR GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.",
         path: "/gcse",
+        jsonLd: breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "GCSE", path: "/gcse" },
+        ]),
       });
     }
     const { board, subject } = loaderData;
     const name = subjectLabel(board, subject);
+    const subjectPath = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+    const path = `${subjectPath}/calculator`;
+    const meta = gcseCalculatorMeta({ board, name });
     return pageHead({
-      title: `${board} GCSE ${name} grade calculator | Grade Explorer`,
-      description: `Enter your ${board} GCSE ${name} mock mark and see which grade it would have earned, plus the marks needed for the next grade.`,
-      path: `/gcse/${boardSlug(board)}/${subjectSlug(subject)}/calculator`,
+      ...meta,
+      path,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "GCSE", path: "/gcse" },
+        { name: board, path: `/gcse/${boardSlug(board)}` },
+        { name, path: subjectPath },
+        { name: "Grade calculator", path },
+      ]),
     });
   },
   component: CalculatorPage,

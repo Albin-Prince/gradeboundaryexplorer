@@ -1,11 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
 import { getSectionPublic } from "@/lib/courses.functions";
 import { NoteReader } from "@/components/courses/NoteReader";
 import { extractNoteDescription, findTopicBySlug } from "@/lib/notes";
-import { pageHead } from "@/lib/seo";
+import {
+  DESCRIPTION_MAX,
+  TITLE_MAX,
+  articleJsonLd,
+  breadcrumbJsonLd,
+  clipText,
+  noteDescription,
+  pageHead,
+} from "@/lib/seo";
 import { readStaticNoteHydration } from "@/lib/static-page";
 
 type SectionData = {
@@ -44,25 +51,57 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
       hydration.sectionSlug === params.section &&
       hydration.topicSlug === params.topic
     ) {
-      const found = findTopicBySlug(hydration.manifest, params.topic);
+    const found = findTopicBySlug(hydration.manifest, params.topic);
       if (found) {
         const manifest = hydration.manifest;
-        const label =
-          [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ") ||
-          hydration.courseTitle;
-        const specPrefix = found.topic.specCode ? `${found.topic.specCode} ` : "";
-        const title = `${specPrefix}${found.topic.title} — ${label} revision notes | Grade Explorer`;
+        const path = `/courses/${slug}/${section}/${topic}`;
+        const summary = found.topic.description ||
+          (hydration.markdown ? extractNoteDescription(hydration.markdown, 150) : "") ||
+          found.topic.title;
+        const title =
+          hydration.seo?.title ||
+          clipText(
+            `${found.topic.specCode ? `${found.topic.specCode} ` : ""}${found.topic.title}`,
+            TITLE_MAX,
+          );
         const description =
-          found.topic.description ||
-          (hydration.markdown ? extractNoteDescription(hydration.markdown, 155) : "") ||
-          `Revision notes for ${found.topic.title} (${hydration.courseTitle}) on Grade Explorer.`;
-        return pageHead({ title, description, path: `/courses/${slug}/${section}/${topic}` });
+          hydration.seo?.description ||
+          noteDescription(manifest, hydration.courseTitle, found.topic, summary);
+        return pageHead({
+          title,
+          description,
+          path,
+          ogType: "article",
+          jsonLd: [
+            breadcrumbJsonLd([
+              { name: "Home", path: "/" },
+              { name: "Past papers", path: "/courses" },
+              { name: hydration.courseTitle, path: `/courses/${slug}` },
+              { name: hydration.sectionTitle, path: `/courses/${slug}/${section}` },
+              { name: found.topic.title, path },
+            ]),
+            articleJsonLd({
+              headline: found.topic.title,
+              description,
+              url: path,
+              dateModified: hydration.seo?.dateModified,
+            }),
+          ],
+        });
       }
     }
     return pageHead({
-      title: "Revision note — Grade Explorer",
-      description: "Free GCSE and A-level revision notes on Grade Explorer.",
+      title: "Revision note",
+      description: clipText(
+        "Free GCSE and A-Level revision notes with clear explanations, key facts and exam tips.",
+        DESCRIPTION_MAX,
+      ),
       path: `/courses/${slug}/${section}/${topic}`,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past papers", path: "/courses" },
+        { name: "Revision note", path: `/courses/${slug}/${section}/${topic}` },
+      ]),
     });
   },
   component: TopicPage,
@@ -93,17 +132,6 @@ function TopicPage() {
 
   const data = staticData ?? (q.data as unknown as SectionData | undefined);
   const loadFailed = q.isError && !isNotFoundError(q.error) && !data;
-  const kindLabel = data?.section.kind === "papers" ? "Past papers" : "Revision notes";
-
-  useEffect(() => {
-    if (!data) return;
-    const previousTitle = document.title;
-    document.title = `${data.section.title} — ${data.course.title} · ${kindLabel} | Grade Explorer`;
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [data, kindLabel]);
-
   if (!data && q.isLoading) {
     return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
   }

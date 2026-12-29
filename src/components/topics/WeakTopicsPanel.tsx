@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { ArrowRight, TrendingDown } from "lucide-react";
 
 import { computeWeakTopics, type MockTopicInput, type WeakTopic } from "@/lib/topics";
@@ -20,12 +20,13 @@ export function WeakTopicsPanel({
   limit?: number;
   title?: string;
 }) {
+  const headingId = useId();
   const weak = useMemo(() => computeWeakTopics(mocks, extraTags), [mocks, extraTags]);
   const shown = weak.slice(0, Math.max(1, limit));
 
   return (
     <section
-      aria-labelledby="weak-topics-heading"
+      aria-labelledby={headingId}
       className="rounded-lg border border-[#e2e8f0] bg-white p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -35,12 +36,12 @@ export function WeakTopicsPanel({
           </span>
           <div>
             <h2
-              id="weak-topics-heading"
+              id={headingId}
               className="text-sm font-bold uppercase tracking-wider text-[#0f172a]"
             >
               {title}
             </h2>
-            <p className="mt-0.5 text-xs leading-relaxed text-[#64748b]">
+            <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
               Weakest topics first, from your mock results. Open a topic to revise the papers that
               cover it.
             </p>
@@ -66,7 +67,7 @@ export function WeakTopicsPanel({
                   <span className="block truncate text-sm font-semibold text-[#0f172a] group-hover:text-[#1e40af]">
                     {item.topic}
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-[#64748b]">
+                  <span className="mt-0.5 block text-[11px] text-[#475569]">
                     {item.subject} · {item.qual} · {item.board}
                     {item.tier ? ` · ${item.tier}` : ""} · {item.attempts} attempt
                     {item.attempts === 1 ? "" : "s"}
@@ -79,7 +80,7 @@ export function WeakTopicsPanel({
                     {item.percent}%
                   </span>
                   <ArrowRight
-                    className="h-4 w-4 text-[#94a3b8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1e40af]"
+                    className="h-4 w-4 text-[#475569] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1e40af]"
                     aria-hidden="true"
                   />
                 </span>

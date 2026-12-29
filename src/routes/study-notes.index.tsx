@@ -1,17 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
 import { notesIndexGroups, notesShortcuts } from "@/lib/nav-data";
 
 export const Route = createFileRoute("/study-notes/")({
   head: () =>
     pageHead({
-      title: `Study notes — free GCSE and A-level revision notes by subject | ${SITE_NAME}`,
+      title: "GCSE & A-Level revision notes by subject",
       description:
         "Free GCSE and A-level revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
       path: "/study-notes",
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Study notes", path: "/study-notes" },
+        ]),
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "GCSE and A-Level revision notes by subject",
+          description:
+            "Free GCSE and A-level revision notes for Maths, Sciences, English, Languages, Humanities and more.",
+          url: `${SITE_URL}/study-notes/`,
+        },
+      ],
     }),
   component: StudyNotesPage,
 });

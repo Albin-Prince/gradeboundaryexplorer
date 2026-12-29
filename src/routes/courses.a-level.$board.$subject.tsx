@@ -2,7 +2,12 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { ALevelSubjectPage } from "@/components/alevel/ALevelSubjectPage";
 import { aLevelBoard, aLevelSubject } from "@/lib/a-level-papers";
-import { pageHead } from "@/lib/seo";
+import {
+  aLevelSubjectMeta,
+  breadcrumbJsonLd,
+  courseJsonLd,
+  pageHead,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/courses/a-level/$board/$subject")({
   loader: ({ params }) => {
@@ -14,17 +19,33 @@ export const Route = createFileRoute("/courses/a-level/$board/$subject")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return pageHead({
-        title: "A-Level past papers | Grade Explorer",
+        title: "A-Level past papers by subject",
         description:
           "A-Level past papers, mark schemes and examiner reports for AQA, Edexcel and OCR.",
         path: "/courses/a-level",
       });
     }
     const { board, subject } = loaderData;
+    const path = `/courses/a-level/${board.name.toLowerCase()}/${subject.slug}`;
+    const meta = aLevelSubjectMeta({ board: board.name, name: subject.name, series: subject.series });
     return pageHead({
-      title: `${board.name} A-Level ${subject.name} past papers — QP, mark schemes and reports | Grade Explorer`,
-      description: `Official ${board.name} A-Level ${subject.name} past papers: question papers, mark schemes and examiner reports for ${subject.series} series, with direct PDF links.`,
-      path: `/courses/a-level/${board.name.toLowerCase()}/${subject.slug}`,
+      ...meta,
+      path,
+      jsonLd: [
+        breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Past papers", path: "/courses" },
+          { name: "A-Level", path: "/courses/a-level" },
+          { name: board.name, path: `/courses/a-level/${board.name.toLowerCase()}` },
+          { name: subject.name, path },
+        ]),
+        courseJsonLd({
+          name: `${board.name} A-Level ${subject.name}`,
+          description: meta.description,
+          url: path,
+          board: board.name,
+        }),
+      ],
     });
   },
   component: SubjectPage,

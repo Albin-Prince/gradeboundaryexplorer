@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () =>
@@ -10,6 +10,10 @@ export const Route = createFileRoute("/_authenticated/profile")({
       description: "Update your Grade Explorer display name, email address and password.",
       path: "/profile",
       noindex: true,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "My profile", path: "/profile" },
+      ]),
     }),
   component: ProfilePage,
 });

@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SITE_URL, DATA_CHECKED } from "../site.config.js";
+import { createSitemapLastmodMap, sitemapLastmodFor } from "./sitemap-lastmod.mjs";
 import {
   COURSE_INCLUDES,
   FLAT_EXCLUDE_RULES,
@@ -463,15 +464,93 @@ if (distFileCount > 20000) {
 }
 
 const robots = read("robots.txt");
-if (!robots.includes("Sitemap:")) failures.push("robots.txt does not point at the sitemap");
+const robotsSitemapLine = robots
+  .split(/\r?\n/)
+  .map((line) => line.trim())
+  .find((line) => /^Sitemap:/i.test(line));
+if (!robotsSitemapLine) {
+  failures.push("robots.txt does not point at the sitemap");
+} else if (robotsSitemapLine !== `Sitemap: ${SITE_URL}/sitemap.xml`) {
+  failures.push(`robots.txt points at ${robotsSitemapLine}, expected Sitemap: ${SITE_URL}/sitemap.xml`);
+}
+if (!/^Allow:\s*\/\r?$/m.test(robots)) failures.push("robots.txt does not allow public pages");
+
+const sitemapFiles = fs.readdirSync(dist).filter((entry) => /^sitemap.*\.xml$/i.test(entry));
+if (sitemapFiles.length !== 1 || sitemapFiles[0] !== "sitemap.xml") {
+  failures.push(`expected one sitemap.xml, found: ${sitemapFiles.join(", ") || "none"}`);
+}
 
 const sitemap = read("sitemap.xml");
-const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const urlBlocks = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+const locs = urlBlocks.map((block) => (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || "");
 const urls = locs.length;
 if (urls < 400) failures.push(`sitemap has only ${urls} URLs`);
+if (urls !== staticPages) {
+  failures.push(`sitemap has ${urls} URLs but ${staticPages} static pages were emitted`);
+}
+const duplicateLocs = [...new Set(locs.filter((loc, index) => locs.indexOf(loc) !== index))];
+if (duplicateLocs.length > 0) {
+  failures.push(`sitemap has ${duplicateLocs.length} duplicate URLs (e.g. ${duplicateLocs.slice(0, 3).join(", ")})`);
+}
 const withoutSlash = locs.filter((loc) => loc !== `${SITE_URL}/` && !loc.endsWith("/"));
 if (withoutSlash.length > 0) {
   failures.push(`sitemap has ${withoutSlash.length} non-root URLs without a trailing slash`);
+}
+
+const lastmodMap = createSitemapLastmodMap();
+let missingLastmod = 0;
+let invalidLastmod = 0;
+let wrongLastmod = 0;
+let wrongLastmodExample = "";
+const todayIso = new Date().toISOString().slice(0, 10);
+for (const block of urlBlocks) {
+  const loc = (block.match(/<loc>([^<]+)<\/loc>/) || [])[1] || "";
+  const lastmod = (block.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || "";
+  if (!lastmod) {
+    missingLastmod += 1;
+    continue;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lastmod) || Number.isNaN(Date.parse(`${lastmod}T00:00:00Z`))) {
+    invalidLastmod += 1;
+    continue;
+  }
+  let pathname = "/";
+  try {
+    pathname = new URL(loc).pathname;
+  } catch {
+    invalidLastmod += 1;
+    continue;
+  }
+  const expected = sitemapLastmodFor(pathname, lastmodMap);
+  if (expected > todayIso) {
+    failures.push(`sitemap lastmod ${expected} for ${pathname} is in the future`);
+  }
+  if (lastmod !== expected) {
+    wrongLastmod += 1;
+    if (!wrongLastmodExample) {
+      wrongLastmodExample = `${pathname} has ${lastmod}, source file date is ${expected}`;
+    }
+  }
+}
+if (missingLastmod > 0) failures.push(`sitemap has ${missingLastmod} URLs without lastmod`);
+if (invalidLastmod > 0) failures.push(`sitemap has ${invalidLastmod} invalid lastmod values`);
+if (wrongLastmod > 0) {
+  failures.push(
+    `sitemap has ${wrongLastmod} lastmod values that do not match source files (e.g. ${wrongLastmodExample})`,
+  );
+}
+const missingStaticPages = locs.filter((loc) => {
+  if (!loc.startsWith(`${SITE_URL}/`)) return true;
+  const relative = loc.slice(SITE_URL.length + 1).replace(/\/$/, "");
+  const target = relative
+    ? path.join(dist, ...relative.split("/"), "index.html")
+    : path.join(dist, "index.html");
+  return !fs.existsSync(target);
+});
+if (missingStaticPages.length > 0) {
+  failures.push(
+    `sitemap has ${missingStaticPages.length} URLs without a static HTML page (e.g. ${missingStaticPages.slice(0, 3).join(", ")})`,
+  );
 }
 if (!sitemap.includes("/courses/a-level/edexcel/mathematics/")) {
   failures.push("sitemap is missing an A-Level subject page");

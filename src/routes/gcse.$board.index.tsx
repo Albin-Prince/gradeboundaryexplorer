@@ -6,7 +6,7 @@ import PAPER_COUNTS from "@/data/paper-counts.json";
 import { boardTheme } from "@/lib/board-theme";
 import { DATA, type SubjectData } from "@/lib/grade-utils";
 import { isPaperOnly, listBoards, listSubjects, resolveBoard, subjectLabel } from "@/lib/catalog";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, gcseBoardMeta, pageHead } from "@/lib/seo";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
 
 const COUNTS = PAPER_COUNTS as Record<string, number>;
@@ -20,16 +20,26 @@ export const Route = createFileRoute("/gcse/$board/")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return pageHead({
-        title: "GCSE grade boundaries | Grade Explorer",
-        description: "Browse GCSE grade boundaries for AQA, Edexcel and OCR.",
+        title: "GCSE grade boundaries by board and subject",
+        description:
+          "Browse AQA, Edexcel and OCR GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.",
         path: "/gcse",
+        jsonLd: breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "GCSE", path: "/gcse" },
+        ]),
       });
     }
     const { board, subjects } = loaderData;
+    const meta = gcseBoardMeta(board, subjects.length);
     return pageHead({
-      title: `${board} GCSE grade boundaries — every subject | Grade Explorer`,
-      description: `${board} GCSE grade boundaries for ${subjects.length} subjects, with the published series we hold and a mark-to-grade calculator for each.`,
+      ...meta,
       path: `/gcse/${boardSlug(board)}`,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "GCSE", path: "/gcse" },
+        { name: board, path: `/gcse/${boardSlug(board)}` },
+      ]),
     });
   },
   component: BoardPage,

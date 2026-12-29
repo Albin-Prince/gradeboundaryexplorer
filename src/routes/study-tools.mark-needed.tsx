@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { gradesFor } from "@/lib/grade-utils";
 import { boundaryRowsForYear, markNeededForGrade } from "@/lib/study-tools";
 import {
@@ -17,10 +16,15 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/mark-needed")({
   head: () =>
     pageHead({
-      title: `What mark do I need for grade X? Reverse grade calculator | ${SITE_NAME}`,
+      title: "What mark do I need for grade X?",
       description:
         "Reverse grade calculator: choose your board, subject, tier, series and target grade to see the exact minimum mark you need, taken straight from the official grade boundaries.",
       path: "/study-tools/mark-needed",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "What mark do I need?", path: "/study-tools/mark-needed" },
+      ]),
     }),
   component: MarkNeededPage,
 });

@@ -72,6 +72,10 @@ function ReadingFrame({
             aria-label="Breadcrumb"
             className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground"
           >
+            <Link to="/" className="hover:text-primary">
+              Home
+            </Link>
+            <span aria-hidden="true"> / </span>
             <Link to="/courses/" className="hover:text-primary">
               Past papers
             </Link>

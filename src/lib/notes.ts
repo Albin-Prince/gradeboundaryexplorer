@@ -675,7 +675,13 @@ export function renderNoteMarkdown(
     },
   });
 
-  const html = marked.parse(prepared, { async: false }) as string;
+  const rawHtml = marked.parse(prepared, { async: false }) as string;
+  // Make wide note tables scrollable by keyboard and expose column headers to
+  // screen readers. The wrapper is focusable so arrow keys scroll it on phones.
+  const html = rawHtml
+    .replace(/<table>/g, '<div class="note-table-scroll" tabindex="0" role="region" aria-label="Data table"><table>')
+    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<th(?=[ >])/g, '<th scope="col"');
   return { html, headings, usedKatex };
 }
 

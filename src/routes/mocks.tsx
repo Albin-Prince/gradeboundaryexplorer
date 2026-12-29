@@ -1,15 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { MockTrackerPage } from "@/components/mocks/MockTrackerPage";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mocks")({
   head: () =>
     pageHead({
-      title: "My progress — mocks, papers and tests | Grade Explorer",
+      title: "My progress: mock exams, papers and tests",
       description:
-        "Track full mocks, individual papers and class tests by subject. See percentages, compare Paper 1 with Paper 2, and check the grade your latest mock would have earned against real boundaries.",
+        "See how progress tracking works before you sign in: log full mocks, individual papers and tests, then compare percentages and grades across the year.",
       path: "/mocks",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "My progress", path: "/mocks" },
+      ]),
     }),
   component: MockTrackerPage,
 });

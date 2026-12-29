@@ -4,15 +4,24 @@ import { ArrowRight } from "lucide-react";
 import { boardTheme } from "@/lib/board-theme";
 import { DATA } from "@/lib/grade-utils";
 import { boardSlug, listBoards, listSubjects } from "@/lib/subjects";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 
-const TITLE = "GCSE grade boundaries by board and subject | Grade Explorer";
+const TITLE = "GCSE grade boundaries by board and subject";
 const DESCRIPTION =
-  "Browse GCSE grade boundaries for AQA, Edexcel and OCR — every subject, every published June series, taken from the boards' official documents.";
+  "Browse AQA, Edexcel and OCR GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.";
 
 export const Route = createFileRoute("/gcse/")({
-  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/gcse" }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/gcse",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "GCSE", path: "/gcse" },
+      ]),
+    }),
   component: GcseBoardsPage,
 });
 

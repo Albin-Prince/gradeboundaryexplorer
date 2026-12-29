@@ -100,7 +100,7 @@ export function BoundariesTrendChart({ qual, data, tier, option }: Props) {
         </div>
       </div>
 
-      <div className="mt-5 h-60 w-full">
+      <div className="mt-5 h-60 w-full" aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 4 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -152,6 +152,57 @@ export function BoundariesTrendChart({ qual, data, tier, option }: Props) {
           not an official exam board figure.
         </p>
       ) : null}
+
+      <details className="mt-4 rounded-md border border-border bg-background/60 px-3 py-2.5">
+        <summary className="cursor-pointer text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+          View chart data as a table
+        </summary>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Key grade boundaries by published series for {tier}
+              {option ? ` route ${option}` : ""}
+              {maxMark ? `, normalised to ${maxMark} marks` : ""}
+            </caption>
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="px-2.5 py-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  Series
+                </th>
+                {grades.map((grade) => (
+                  <th
+                    key={grade}
+                    scope="col"
+                    className="px-2.5 py-2 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+                  >
+                    Grade {grade}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {chartData.map((row) => (
+                <tr key={String(row.series)}>
+                  <th scope="row" className="font-mono-num px-2.5 py-2 font-semibold text-foreground">
+                    {row.series}
+                  </th>
+                  {grades.map((grade) => {
+                    const value = row[grade];
+                    return (
+                      <td
+                        key={grade}
+                        className="font-mono-num px-2.5 py-2 text-right text-muted-foreground"
+                      >
+                        {typeof value === "number" ? Math.round(value * 10) / 10 : "—"}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
   );
 }

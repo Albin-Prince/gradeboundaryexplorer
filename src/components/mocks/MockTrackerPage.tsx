@@ -649,6 +649,7 @@ function MocksTracker({
                       · {p.board} · {displayTier(p.qual, p.subject, p.tier)}
                     </span>
                     <button
+                      type="button"
                       onClick={async () => {
                         setPinError("");
                         try {
@@ -662,17 +663,19 @@ function MocksTracker({
                         }
                       }}
                       aria-label={"Stop tracking " + subjectLabel(p.board, p.subject)}
-                      className="rounded-full p-0.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
                     >
-                      <X className="h-3 w-3" />
+                      <X className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </li>
                 ))}
                 {pinList.length > 3 ? (
                   <li>
                     <button
+                      type="button"
                       onClick={() => setShowAllPins((value) => !value)}
-                      className="rounded-full px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+                      aria-expanded={showAllPins}
+                      className="rounded-full px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]"
                     >
                       {showAllPins ? "Show less" : "+" + (pinList.length - 3) + " more"}
                     </button>
@@ -734,9 +737,10 @@ function MocksTracker({
               disabled={!subjData || tiers.length <= 1}
             />
             <button
+              type="button"
               onClick={pin}
               disabled={!subject || (!tier && tiers.length > 1)}
-              className="h-11 self-end rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
+              className="h-11 self-end rounded-lg bg-[var(--primary)] px-4 text-sm font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 disabled:opacity-50"
             >
               Add subject
             </button>
@@ -761,11 +765,17 @@ function MocksTracker({
                 Mocks and papers are graded against real boundaries. Tests are tracked separately.
               </p>
             </div>
-            <div className="inline-flex rounded-lg bg-[var(--table-head-bg)] p-1">
+            <div
+              className="inline-flex rounded-lg bg-[var(--table-head-bg)] p-1"
+              role="group"
+              aria-label="Result type"
+            >
               <button
+                type="button"
                 onClick={() => setLogTab("mock")}
+                aria-pressed={logTab === "mock"}
                 className={
-                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition sm:min-h-0 " +
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] sm:min-h-0 " +
                   (logTab === "mock"
                     ? "bg-[var(--card-bg)] text-[var(--text-main)] shadow-sm"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
@@ -774,9 +784,11 @@ function MocksTracker({
                 Mock / paper
               </button>
               <button
+                type="button"
                 onClick={() => setLogTab("test")}
+                aria-pressed={logTab === "test"}
                 className={
-                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition sm:min-h-0 " +
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] sm:min-h-0 " +
                   (logTab === "test"
                     ? "bg-[var(--card-bg)] text-[var(--text-main)] shadow-sm"
                     : "text-[var(--text-muted)] hover:text-[var(--text-main)]")
@@ -847,7 +859,7 @@ function MocksTracker({
               onClick={undoDelete}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-semibold text-[var(--primary-foreground)]"
             >
-              <Undo2 className="h-3.5 w-3.5" /> Undo delete
+              <Undo2 className="h-3.5 w-3.5" aria-hidden="true" /> Undo delete
             </button>
             <button
               type="button"
@@ -857,7 +869,7 @@ function MocksTracker({
               Dismiss
             </button>
             {undoError ? (
-              <p role="alert" className="w-full text-xs text-red-500">
+              <p role="alert" className="w-full text-xs text-red-600">
                 {undoError}
               </p>
             ) : null}
@@ -880,7 +892,7 @@ function MocksTracker({
                 value={yearFilter}
                 onChange={(event) => setYearFilter(event.target.value)}
                 aria-label="Filter by academic year"
-                className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
+                className="rounded-full border border-[var(--border)] bg-[var(--card-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text-main)] outline-none focus:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
               >
                 <option value="all">All years</option>
                 {yearOptions.map((year) => (
@@ -968,7 +980,7 @@ function Sel({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm text-[var(--text-main)] outline-none transition focus:border-[var(--primary)] disabled:opacity-50"
+        className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 text-sm text-[var(--text-main)] outline-none transition focus:border-[var(--primary)] focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 disabled:opacity-50"
       >
         <option value="">Select…</option>
         {options.map((o) => (

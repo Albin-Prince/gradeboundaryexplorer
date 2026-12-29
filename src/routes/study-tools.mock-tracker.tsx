@@ -2,16 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { MockTrackerPage } from "@/components/mocks/MockTrackerPage";
 import { InfoNote, ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/study-tools/mock-tracker")({
   head: () =>
     pageHead({
-      title: `Mock exam tracker — private mock results and grade boundaries | ${SITE_NAME}`,
+      title: "Mock exam tracker: private mock results",
       description:
         "Record mock exam results per subject and see them against current grade boundaries. Sign in to keep results private in your account with Supabase row-level security.",
       path: "/study-tools/mock-tracker",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "Mock exam tracker", path: "/study-tools/mock-tracker" },
+      ]),
     }),
   component: StudyMockTrackerPage,
 });

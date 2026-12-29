@@ -5,7 +5,15 @@ import { useEffect } from "react";
 import { FileText, NotebookPen } from "lucide-react";
 import { getCoursePublic } from "@/lib/courses.functions";
 import { isScienceCourse, scienceTiersFor, tierLabel } from "@/lib/science-tiers";
-import { pageHead } from "@/lib/seo";
+import {
+  DESCRIPTION_MAX,
+  TITLE_MAX,
+  breadcrumbJsonLd,
+  clipText,
+  courseJsonLd,
+  pageHead,
+} from "@/lib/seo";
+import { canonicalUrl } from "@/lib/site";
 
 type CourseSection = {
   id: string;
@@ -56,11 +64,19 @@ function setMetaContent(selector: string, content: string): () => void {
 export const Route = createFileRoute("/courses/$slug/")({
   head: ({ params }) => {
     const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "course";
+    const path = `/courses/${slug}`;
     return pageHead({
-      title: "Past papers and revision notes — Grade Explorer",
-      description:
+      title: "Course past papers and revision notes",
+      description: clipText(
         "Past papers, mark schemes and revision notes for this course in the Grade Explorer revision library.",
-      path: `/courses/${slug}`,
+        DESCRIPTION_MAX,
+      ),
+      path,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past papers", path: "/courses" },
+        { name: "Course", path },
+      ]),
     });
   },
   component: CoursePage,
@@ -83,19 +99,42 @@ function CoursePage() {
   useEffect(() => {
     if (!courseTitle) return;
     const previousTitle = document.title;
-    const title = `${courseTitle}${courseBoard ? ` (${courseBoard})` : ""} — past papers and revision notes | Grade Explorer`;
+    const label = `${courseTitle}${courseBoard ? ` (${courseBoard})` : ""}`;
+    const title = clipText(`${label}: past papers and revision notes`, TITLE_MAX);
     document.title = title;
-    const description = `${courseTitle}${courseBoard ? ` from ${courseBoard}` : ""}: past papers, mark schemes and revision notes on Grade Explorer.`;
-    const restoreDescription = setMetaContent('meta[name="description"]', description);
-    const restoreOgTitle = setMetaContent('meta[property="og:title"]', title);
-    const restoreOgDescription = setMetaContent('meta[property="og:description"]', description);
+    const description = clipText(
+      `Official past papers, mark schemes and revision notes for ${label}.`,
+      DESCRIPTION_MAX,
+    );
+    const restores = [
+      setMetaContent('meta[name="description"]', description),
+      setMetaContent('meta[property="og:title"]', title),
+      setMetaContent('meta[property="og:description"]', description),
+      setMetaContent('meta[name="twitter:title"]', title),
+      setMetaContent('meta[name="twitter:description"]', description),
+    ];
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.dataset.dynamicCourseLd = "1";
+    ld.textContent = JSON.stringify(
+      courseJsonLd({
+        name: courseTitle,
+        description,
+        url: `/courses/${slug}`,
+        board: courseBoard,
+      }),
+    );
+    document.head.appendChild(ld);
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const previousCanonical = canonical?.getAttribute("href") ?? null;
+    if (canonical) canonical.setAttribute("href", canonicalUrl(`/courses/${slug}`));
     return () => {
       document.title = previousTitle;
-      restoreDescription();
-      restoreOgTitle();
-      restoreOgDescription();
+      for (const restore of restores) restore();
+      ld.remove();
+      if (canonical && previousCanonical != null) canonical.setAttribute("href", previousCanonical);
     };
-  }, [courseTitle, courseBoard]);
+  }, [courseTitle, courseBoard, slug]);
 
   if (q.isLoading) return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;
   if (loadFailed) {

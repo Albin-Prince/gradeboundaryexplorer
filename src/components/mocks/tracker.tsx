@@ -234,6 +234,49 @@ type TooltipPayload<T> = {
 
 type ChartDotProps = { cx?: number; cy?: number; index?: number };
 
+function ChartDataTable({
+  caption,
+  columns,
+  rows,
+}: {
+  caption: string;
+  columns: string[];
+  rows: (string | number)[][];
+}) {
+  return (
+    <details className="mt-2 rounded-lg border border-[var(--border)] bg-[var(--card-bg)] px-3 py-2">
+      <summary className="cursor-pointer text-xs font-medium text-[var(--text-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]">
+        View chart data as a table
+      </summary>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full border-collapse text-left text-[11px]">
+          <caption className="pb-1 text-left text-[11px] text-[var(--text-muted)]">{caption}</caption>
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th key={column} scope="col" className="border-b border-[var(--border)] px-2 py-1 font-semibold">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => (
+              <tr key={index}>
+                {row.map((cell, cellIndex) => (
+                  <td key={cellIndex} className="border-b border-[var(--border)] px-2 py-1 tabular-nums">
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
 function errorMessage(error: unknown, fallback: string): string {
   if (error && typeof error === "object" && "message" in error) {
     const message = (error as { message?: unknown }).message;
@@ -723,7 +766,7 @@ export function AddMockForm({
             {busy ? "Saving…" : "Save mock"}
           </button>
           {err && (
-            <span role="alert" className="text-xs text-red-500">
+            <span role="alert" className="text-xs text-red-700 dark:text-red-300">
               {err}
             </span>
           )}
@@ -1036,7 +1079,7 @@ export function AddTestForm({
             {busy ? "Saving…" : "Save test"}
           </button>
           {err && (
-            <span role="alert" className="text-xs text-red-500">
+            <span role="alert" className="text-xs text-red-700 dark:text-red-300">
               {err}
             </span>
           )}
@@ -1365,7 +1408,7 @@ export function EditResultDialog({
 
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
             {err ? (
-              <span role="alert" className="text-xs text-red-500">
+              <span role="alert" className="text-xs text-red-700 dark:text-red-300">
                 {err}
               </span>
             ) : null}
@@ -1440,7 +1483,7 @@ export function ConfirmDeleteDialog({
           removed from your chart and history.
         </p>
         {err ? (
-          <p role="alert" className="mt-2 text-xs text-red-500">
+          <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-300">
             {err}
           </p>
         ) : null}
@@ -1860,7 +1903,7 @@ function MockSubjectSection({
             </div>
             <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
           </div>
-          <div className="mt-2" style={{ width: "100%", height: 240 }}>
+          <div className="mt-2" style={{ width: "100%", height: 240 }} aria-hidden="true">
             <ResponsiveContainer>
               <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -1926,6 +1969,17 @@ function MockSubjectSection({
               </LineChart>
             </ResponsiveContainer>
           </div>
+          <ChartDataTable
+            caption="Mock and paper results over time"
+            columns={["Date", "Result", "Type", "Mark", "Percent"]}
+            rows={chartData.map((point) => [
+              point.dateLabel,
+              point.label,
+              point.kind,
+              `${point.mark}/${point.maxMark}`,
+              `${point.percent}%`,
+            ])}
+          />
         </div>
       )}
 
@@ -2052,18 +2106,20 @@ function MockSubjectSection({
                     <span className="ml-1.5 text-[var(--text-muted)]">{total.percent}%</span>
                   </p>
                   <button
+                    type="button"
                     onClick={() => onEdit(m)}
                     aria-label={"Edit " + m.mock_label}
                     title="Edit result"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
+                    type="button"
                     onClick={() => onDelete(m)}
                     aria-label={"Delete " + m.mock_label}
                     title="Delete result"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -2354,7 +2410,7 @@ export function BulkImport({
         {message ? (
           <p
             role={isError ? "alert" : "status"}
-            className={`text-xs ${isError ? "text-red-500" : "text-[var(--text-muted)]"}`}
+            className={`text-xs ${isError ? "text-red-700" : "text-[var(--text-muted)]"}`}
           >
             {busy ? "Importing…" : message}
           </p>
@@ -2420,7 +2476,7 @@ function GradeChart({
     <div>
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full" style={{ background: gradeColor }} />
+          <span className="h-2 w-2 rounded-full" style={{ background: gradeColor }} aria-hidden="true" />
           <span className="text-xs font-semibold">Grade {grade}</span>
         </span>
         <span className="text-[11px] text-[var(--text-muted)]">
@@ -2430,7 +2486,7 @@ function GradeChart({
       <p className="mt-1 text-[11px] text-[var(--text-muted)]">
         {above} of {data.length} result{data.length === 1 ? "" : "s"} above this boundary
       </p>
-      <div style={{ width: "100%", height }}>
+      <div style={{ width: "100%", height }} aria-hidden="true">
         <ResponsiveContainer>
           <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -2495,6 +2551,11 @@ function GradeChart({
           </LineChart>
         </ResponsiveContainer>
       </div>
+      <ChartDataTable
+        caption={`Grade ${grade} boundary trend: ${boundaryMark}/${maxMark} (${Math.round(boundaryPercent)}%)`}
+        columns={["Date", "Result", "Mark", "Percent"]}
+        rows={data.map((point) => [point.dateLabel, point.label, `${point.mark}/${point.maxMark}`, `${point.percent}%`])}
+      />
     </div>
   );
 }
@@ -2533,7 +2594,7 @@ function GradeTooltip({
       </div>
       <div
         className={
-          diff >= 0 ? "mt-1 font-semibold text-emerald-600" : "mt-1 font-semibold text-red-500"
+          diff >= 0 ? "mt-1 font-semibold text-emerald-700" : "mt-1 font-semibold text-red-700"
         }
       >
         {diff >= 0 ? Math.round(diff) + "% above" : Math.round(Math.abs(diff)) + "% below"}
@@ -2577,16 +2638,16 @@ function PaperComparison({ entries }: { entries: MockEntry[] }) {
         </div>
         <div className="flex flex-wrap gap-3 text-[11px]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-blue-500" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-blue-500" aria-hidden="true" />
             Paper 1{average(p1Values) != null ? " · avg " + average(p1Values) + "%" : ""}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500" />
+            <span className="inline-block h-2.5 w-2.5 rounded-sm bg-amber-500" aria-hidden="true" />
             Paper 2{average(p2Values) != null ? " · avg " + average(p2Values) + "%" : ""}
           </span>
         </div>
       </div>
-      <div className="mt-3" style={{ width: "100%", height: 250 }}>
+      <div className="mt-3" style={{ width: "100%", height: 250 }} aria-hidden="true">
         <ResponsiveContainer>
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 38 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -2629,6 +2690,16 @@ function PaperComparison({ entries }: { entries: MockEntry[] }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
+      <ChartDataTable
+        caption="Paper 1 and Paper 2 percentages for each mock"
+        columns={["Mock", "Date", "Paper 1", "Paper 2"]}
+        rows={data.map((point) => [
+          point.label,
+          point.dateLabel,
+          point.p1Percent != null ? `${point.p1Percent}%` : "—",
+          point.p2Percent != null ? `${point.p2Percent}%` : "—",
+        ])}
+      />
     </div>
   );
 }
@@ -2819,7 +2890,7 @@ function TestSubjectSection({
             </div>
             <span className="text-[11px] text-[var(--text-muted)]">% of marks available</span>
           </div>
-          <div className="mt-2" style={{ width: "100%", height: 220 }}>
+          <div className="mt-2" style={{ width: "100%", height: 220 }} aria-hidden="true">
             <ResponsiveContainer>
               <LineChart data={chartData} margin={{ top: 8, right: 10, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
@@ -2868,6 +2939,17 @@ function TestSubjectSection({
               </LineChart>
             </ResponsiveContainer>
           </div>
+          <ChartDataTable
+            caption="Test results over time"
+            columns={["Date", "Test", "Topic", "Mark", "Percent"]}
+            rows={chartData.map((point) => [
+              point.dateLabel,
+              point.label,
+              point.topic || "—",
+              `${point.mark}/${point.maxMark}`,
+              `${point.percent}%`,
+            ])}
+          />
         </div>
       )}
 
@@ -2906,18 +2988,20 @@ function TestSubjectSection({
                     <span className="ml-1.5 text-[var(--text-muted)]">{total.percent}%</span>
                   </p>
                   <button
+                    type="button"
                     onClick={() => onEdit(test)}
                     aria-label={"Edit " + test.mock_label}
                     title="Edit test"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)] opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
+                    type="button"
                     onClick={() => onDelete(test)}
                     aria-label={"Delete " + test.mock_label}
                     title="Delete test"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-500 opacity-70 hover:opacity-100 focus-visible:opacity-100"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

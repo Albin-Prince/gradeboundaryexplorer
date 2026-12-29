@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, ChevronRight, GraduationCap } from "lucide-react"
 import { ALEVEL_BOARDS } from "@/lib/a-level-papers";
 import { boardTheme } from "@/lib/board-theme";
 import { listCoursesPublic } from "@/lib/courses.functions";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, clipText, DESCRIPTION_MAX, pageHead } from "@/lib/seo";
 
 const A_LEVEL_SUBJECTS = ALEVEL_BOARDS.reduce((total, board) => total + board.subjects.length, 0);
 const A_LEVEL_DOCUMENTS = ALEVEL_BOARDS.reduce(
@@ -17,10 +17,16 @@ const A_LEVEL_DOCUMENTS = ALEVEL_BOARDS.reduce(
 export const Route = createFileRoute("/courses/")({
   head: () =>
     pageHead({
-      title: "Past papers and revision notes — GCSE and A-Level | Grade Explorer",
-      description:
+      title: "Past papers and revision notes: GCSE & A-Level",
+      description: clipText(
         "Official GCSE and A-Level past papers, mark schemes and examiner reports across AQA, Edexcel and OCR, plus grade boundaries, mark converters and revision notes.",
+        DESCRIPTION_MAX,
+      ),
       path: "/courses",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past papers", path: "/courses" },
+      ]),
     }),
   component: CoursesIndex,
 });

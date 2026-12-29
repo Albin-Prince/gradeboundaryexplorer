@@ -24,7 +24,7 @@ import { GCSE_YEAR_RANGE } from "@/lib/gcse-years";
 import { listPinned } from "@/lib/mocks.functions";
 import { ViewerPdfLink } from "@/components/viewer/ViewerPdfLink";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, organizationJsonLd, pageHead, websiteJsonLd } from "@/lib/seo";
 import { DATA_CHECKED, SITE_NAME } from "@/lib/site";
 import { boardSlug, hubPath, subjectSlug } from "@/lib/subject-urls";
 import { SearchField } from "@/components/SubjectSearch";
@@ -35,10 +35,15 @@ import { prioritizeSubjects, useOnboardingProfile } from "@/lib/onboarding";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead({
-      title: `${SITE_NAME} — GCSE & A-Level grade boundaries and grade calculator`,
+      title: "Grade Explorer: GCSE & A-Level grade boundaries",
       description:
-        "Check AQA, Edexcel and OCR GCSE and A-Level grade boundaries, compare boards side by side, turn a mock mark into a grade and find official past papers.",
+        "Check AQA, Edexcel and OCR GCSE and A-Level grade boundaries, official past papers and revision notes, and turn mock marks into grades.",
       path: "/",
+      jsonLd: [
+        organizationJsonLd(),
+        websiteJsonLd(),
+        breadcrumbJsonLd([{ name: "Home", path: "/" }]),
+      ],
     }),
   component: HomePage,
 });

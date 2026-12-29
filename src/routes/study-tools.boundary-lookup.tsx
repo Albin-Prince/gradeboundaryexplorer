@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { gradesFor } from "@/lib/grade-utils";
 import { boundaryRowsForYear } from "@/lib/study-tools";
 import {
@@ -17,10 +16,15 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/boundary-lookup")({
   head: () =>
     pageHead({
-      title: `Grade boundary lookup by board and year | ${SITE_NAME}`,
+      title: "GCSE & A-Level grade boundary lookup",
       description:
         "Look up the minimum mark for every grade in any published GCSE or A-Level series. Choose qualification, board, subject, tier and year to see the official grade boundaries.",
       path: "/study-tools/boundary-lookup",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "Boundary lookup", path: "/study-tools/boundary-lookup" },
+      ]),
     }),
   component: BoundaryLookupPage,
 });

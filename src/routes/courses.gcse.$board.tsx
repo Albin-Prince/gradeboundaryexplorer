@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { BoardSubjects } from "@/components/courses/QualificationHub";
 import { listSubjects, resolveBoard } from "@/lib/catalog";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, courseBoardMeta, pageHead } from "@/lib/seo";
 import { boardSlug } from "@/lib/subject-urls";
 
 export const Route = createFileRoute("/courses/gcse/$board")({
@@ -14,16 +14,22 @@ export const Route = createFileRoute("/courses/gcse/$board")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return pageHead({
-        title: "GCSE past papers | Grade Explorer",
+        title: "GCSE past papers by exam board",
         description: "GCSE past papers, mark schemes and revision notes for AQA, Edexcel and OCR.",
         path: "/courses/gcse",
       });
     }
     const { board, subjects } = loaderData;
+    const path = `/courses/gcse/${boardSlug(board)}`;
     return pageHead({
-      title: `${board} GCSE past papers — boundaries, mark schemes and notes | Grade Explorer`,
-      description: `Grade boundaries, a mark-to-grade converter and public past papers for ${subjects.length} ${board} GCSE subjects where published publicly. Combined Science pages show official paired 9-9 to 1-1 boundaries and past papers.`,
-      path: `/courses/gcse/${boardSlug(board)}`,
+      ...courseBoardMeta(board, subjects.length),
+      path,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past papers", path: "/courses" },
+        { name: "GCSE", path: "/courses/gcse" },
+        { name: board, path },
+      ]),
     });
   },
   component: BoardPage,

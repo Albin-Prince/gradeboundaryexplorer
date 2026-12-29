@@ -15,8 +15,8 @@ import {
   rescaleYears,
 } from "@/lib/grade-utils";
 import { downloadTextFile } from "@/lib/mocks-utils";
-import { pageHead } from "@/lib/seo";
-import { DATA_CHECKED, SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { DATA_CHECKED } from "@/lib/site";
 import {
   isGcseScience,
   scienceDefaultTier,
@@ -52,10 +52,14 @@ const REPORT_EMAIL = "albinprinceashok@gmail.com";
 export const Route = createFileRoute("/explorer")({
   head: () =>
     pageHead({
-      title: `Compare grade boundaries — GCSE & A-Level | ${SITE_NAME}`,
+      title: "Compare GCSE and A-Level grade boundaries",
       description:
-        "Compare AQA, Edexcel and OCR GCSE and A-Level grade boundaries side by side. Pick a qualification, board and subject to see published series, routes and projections.",
+        "Compare verified AQA, Edexcel and OCR GCSE and A-Level grade boundaries side by side for the subjects, tiers, routes and published series in our dataset.",
       path: "/explorer",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Compare grade boundaries", path: "/explorer" },
+      ]),
     }),
   validateSearch: (search: Record<string, unknown>): ExplorerSearch => ({
     qual: searchText(search.qual),
@@ -626,14 +630,22 @@ function ExplorerPage() {
               </div>
               <div className="overflow-x-auto rounded-md border border-border">
                 <table className="w-full border-collapse text-sm">
+                  <caption className="sr-only">
+                    Historical grade boundaries for {board} {qual} {name}
+                    {selectedOption ? `, route ${selectedOption}` : ""}
+                  </caption>
                   <thead>
                     <tr className="border-b border-border bg-[#f1f5f9]">
-                      <th className="px-3.5 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                      <th
+                        scope="col"
+                        className="px-3.5 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+                      >
                         Series
                       </th>
                       {gradeOrder.map((grade) => (
                         <th
                           key={grade}
+                          scope="col"
                           className="font-mono-num px-3.5 py-2.5 text-right text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
                         >
                           {grade}
@@ -685,6 +697,8 @@ function ExplorerPage() {
                       return (
                         <div
                           key={grade}
+                          role="img"
+                          aria-label={`Projected grade ${grade}: ${fmt(value)} marks`}
                           className="flex flex-col items-center"
                           style={{ width: "56px" }}
                         >
@@ -746,7 +760,7 @@ function Select({
       value={value}
       onChange={(event) => onChange(event.target.value)}
       disabled={disabled}
-      className="w-full cursor-pointer rounded-md border border-input bg-background px-3 py-2 text-sm font-medium text-foreground outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-full cursor-pointer rounded-md border border-input bg-background px-3 py-2 text-sm font-medium text-foreground outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50"
     >
       <option value="">{placeholder ?? "Select..."}</option>
       {options.map((option) => (

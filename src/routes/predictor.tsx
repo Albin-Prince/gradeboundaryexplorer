@@ -22,17 +22,19 @@ import {
   scienceTiersWithData,
   tierBoundaryData,
 } from "@/lib/science-tiers";
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { boundarySource, defaultTier, optionLabels } from "@/lib/subjects";
 
 export const Route = createFileRoute("/predictor")({
   head: () =>
     pageHead({
-      title: `Grade calculator — mark to grade | ${SITE_NAME}`,
-      description:
-        "Enter your raw mock mark and see what grade it would have earned in each published series for your subject, plus a projection for the next series. Covers AQA, Edexcel and OCR GCSE and A-Level.",
+      title: "GCSE & A-Level grade calculator: mark to grade",
+      description: `Enter your raw mock mark and see what grade it would have achieved in published AQA, Edexcel and OCR GCSE and A-Level series, plus a ${PREDICTION_YEAR} projection.`,
       path: "/predictor",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Grade calculator", path: "/predictor" },
+      ]),
     }),
   component: Predictor,
 });
@@ -364,7 +366,7 @@ function Predictor() {
               </div>
             </div>
 
-            <div className="mt-8 flex gap-3">
+            <div className="mt-8 flex gap-3" aria-hidden="true">
               <div className="font-mono-num flex h-64 w-9 flex-col justify-between pb-0 text-right text-[10px] font-medium text-muted-foreground">
                 {[100, 75, 50, 25, 0].map((tick) => (
                   <span key={tick}>{tick}%</span>
@@ -443,7 +445,10 @@ function Predictor() {
               </div>
             </div>
 
-            <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            <ul
+              className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4"
+              aria-label="Grade achieved by published series"
+            >
               {rows.map((row) => (
                 <li
                   key={row.year}
@@ -549,7 +554,7 @@ function Sel({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled}
-        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-medium outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15 disabled:opacity-50"
+        className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-medium outline-none transition focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
       >
         <option value="">{placeholder ?? "Select..."}</option>
         {options.map((o) => (

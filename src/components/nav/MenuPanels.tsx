@@ -111,7 +111,7 @@ function BoardColumn({
         <div key={group.id} className="mt-3">
           <GroupTitle>
             {group.label}{" "}
-            <span className="font-sans text-[10.5px] font-semibold normal-case tracking-normal text-slate-400">
+            <span className="font-sans text-[10.5px] font-semibold normal-case tracking-normal text-slate-600">
               {group.subjects.length}
             </span>
           </GroupTitle>
@@ -297,7 +297,7 @@ export function PastPapersPanel({ onNavigate }: { onNavigate?: () => void }) {
           <GroupTitle>By board</GroupTitle>
           <div className="mt-2 grid gap-4 sm:grid-cols-2">
             <div>
-              <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
                 GCSE
               </p>
               <ul className="mt-1">
@@ -309,7 +309,7 @@ export function PastPapersPanel({ onNavigate }: { onNavigate?: () => void }) {
                       onNavigate={onNavigate}
                     >
                       <span>{board.name}</span>
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-[11px] font-medium text-slate-600">
                         {board.subjects.length} subjects
                       </span>
                     </PanelLink>
@@ -318,7 +318,7 @@ export function PastPapersPanel({ onNavigate }: { onNavigate?: () => void }) {
               </ul>
             </div>
             <div>
-              <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+              <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
                 A Level
               </p>
               <ul className="mt-1">
@@ -330,7 +330,7 @@ export function PastPapersPanel({ onNavigate }: { onNavigate?: () => void }) {
                       onNavigate={onNavigate}
                     >
                       <span>{board.name}</span>
-                      <span className="text-[11px] font-medium text-slate-400">
+                      <span className="text-[11px] font-medium text-slate-600">
                         {board.subjects.length} subjects
                       </span>
                     </PanelLink>
@@ -502,7 +502,7 @@ export function StudyToolsPanel({ onNavigate }: { onNavigate?: () => void }) {
           </PanelLink>
         ))}
       </div>
-      <p className="mt-3 text-[11.5px] leading-relaxed text-slate-500">
+      <p className="mt-3 text-[11.5px] leading-relaxed text-slate-600">
         Everything is free. No account is needed for the timetables, converters and planner;
         the mock tracker works without an account on this device and syncs privately when you
         sign in.

@@ -27,6 +27,7 @@ export type StaticNoteHydration = {
   manifest: NotesManifest;
   topicSlug?: string;
   markdown?: string;
+  seo?: { title: string; description: string; dateModified?: string };
 };
 
 let hydrationCache: StaticNoteHydration | null | undefined;

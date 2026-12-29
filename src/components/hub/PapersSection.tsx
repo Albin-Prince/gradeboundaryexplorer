@@ -269,6 +269,7 @@ export function PapersSection({
           const report = seriesHeaderReport(row);
           const bundleLinks = seriesMaterials(row);
           const tierGroups = science ? sciencePaperGroups(subject, rows, groupTiers) : null;
+          const panelId = `series-panel-${row.id}`;
           const renderPaper = (paper: PaperEntry) => {
             const base = baseOf(displaySubject, row.label, paper.label);
             const isLast = base === lastBase;
@@ -348,6 +349,7 @@ export function PapersSection({
                   type="button"
                   onClick={() => toggle(row.id)}
                   aria-expanded={expanded}
+                  aria-controls={expanded ? panelId : undefined}
                   className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 py-1 text-left transition-colors hover:text-primary sm:min-h-0"
                 >
                   <ChevronDown
@@ -392,15 +394,16 @@ export function PapersSection({
                 ))}
               </div>
 
-              {expanded &&
-                (tierGroups && rows.length > 0 ? (
+              {expanded && (
+                <div id={panelId}>
+                  {tierGroups && rows.length > 0 ? (
                   <div className="border-t border-border">
                     {tierGroups.map((group) => (
                       <div key={group.tier} className="border-b border-border last:border-b-0">
                         <div className="flex items-center justify-between gap-2 bg-[#f8fafc]/70 px-4 py-1.5">
-                          <h4 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                          <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                             {group.tier}
-                          </h4>
+                          </h3>
                           <span className="font-mono-num text-[11px] text-muted-foreground">
                             {group.papers.length === 0
                               ? "No data yet"
@@ -428,7 +431,9 @@ export function PapersSection({
                     )}
                     {rows.map(renderPaper)}
                   </ul>
-                ))}
+                )}
+                </div>
+              )}
             </div>
           );
         })}
@@ -588,7 +593,8 @@ function DocLink({
         className="inline-flex items-center rounded-md border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
         title={`${board} has not published an ${label.toLowerCase()} for this paper`}
       >
-        {short} n/a
+        <span aria-hidden="true">{short} n/a</span>
+        <span className="sr-only">{label} not published for this paper</span>
       </span>
     );
   }
@@ -614,6 +620,12 @@ function DocLink({
         {short}
         {zip ? " ZIP" : ""}
       </span>
+      <span className="sr-only">
+        {" "}
+        — {base}
+        {zip ? " (ZIP download)" : ""}
+      </span>
+      <span className="sr-only sm:hidden"> · {label}</span>
     </>
   );
   if (kind !== "viewer") {
@@ -624,7 +636,6 @@ function DocLink({
         rel="noopener noreferrer"
         className={className}
         title={title}
-        aria-label={zip ? `${label} (ZIP download) — ${base}` : undefined}
       >
         {body}
       </a>

@@ -83,16 +83,22 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
 
   return (
     <aside
+      aria-label="Admin sidebar"
       className={`relative flex flex-col border-r border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-fg)] transition-all duration-200 ${
         collapsed ? "w-16" : "w-60"
       }`}
     >
       <button
+        type="button"
         onClick={onToggle}
         aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className="absolute -right-3 top-4 z-10 grid h-6 w-6 place-items-center rounded-full border border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-fg)] shadow hover:opacity-80"
+        className="absolute -right-5 top-3 z-10 grid h-11 w-11 place-items-center rounded-full border border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] text-[var(--sidebar-fg)] shadow hover:opacity-80"
       >
-        {collapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronLeft className="h-3 w-3" />}
+        {collapsed ? (
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        ) : (
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+        )}
       </button>
 
       <div
@@ -104,7 +110,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
         {!collapsed && <span className="text-sm font-semibold">Grade Explorer</span>}
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-2">
+      <nav aria-label="Admin" className="flex-1 overflow-y-auto px-2">
         <ul className="space-y-1">
           {NAV_PRIMARY.map((item) => {
             if (item.authOnly && !signedIn) return null;
@@ -121,7 +127,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
                   } ${collapsed ? "justify-center" : ""}`}
                   title={collapsed ? item.label : undefined}
                 >
-                  <Icon className="h-4 w-4 shrink-0" />
+                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {!collapsed && <span>{item.label}</span>}
                 </Link>
               </li>
@@ -137,7 +143,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
                 } ${collapsed ? "justify-center" : ""}`}
                 title={collapsed ? "Admin" : undefined}
               >
-                <ShieldCheck className="h-4 w-4 shrink-0" />
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                 {!collapsed && <span>Admin</span>}
               </Link>
             </li>
@@ -164,7 +170,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
                       } ${collapsed ? "justify-center" : ""}`}
                       title={collapsed ? p.title : undefined}
                     >
-                      <FileText className="h-4 w-4 shrink-0" />
+                      <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                       {!collapsed && <span className="truncate">{p.title}</span>}
                     </Link>
                   </li>
@@ -185,20 +191,21 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
               }`}
               title={collapsed ? "Profile" : undefined}
             >
-              <UserCircle className="h-4 w-4 shrink-0" />
+              <UserCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span>Profile</span>}
             </Link>
             <button
+              type="button"
               onClick={async () => {
                 const { supabase } = await import("@/integrations/supabase/client");
                 await supabase.auth.signOut();
               }}
-              className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-500 hover:bg-[var(--sidebar-hover)] ${
+              className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-700 hover:bg-[var(--sidebar-hover)] ${
                 collapsed ? "justify-center" : ""
               }`}
               title={collapsed ? "Sign out" : undefined}
             >
-              <LogOut className="h-4 w-4 shrink-0" />
+              <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
               {!collapsed && <span>Sign out</span>}
             </button>
           </>
@@ -210,7 +217,7 @@ export function AppSidebar({ collapsed, onToggle }: { collapsed: boolean; onTogg
             }`}
             title={collapsed ? "Sign in" : undefined}
           >
-            <LogIn className="h-4 w-4 shrink-0" />
+            <LogIn className="h-4 w-4 shrink-0" aria-hidden="true" />
             {!collapsed && <span>Sign in</span>}
           </Link>
         )}

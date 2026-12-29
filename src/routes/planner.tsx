@@ -34,8 +34,7 @@ import {
   type PlannerMockInput,
   type PlannerWeakTopic,
 } from "@/lib/planner";
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { computeWeakTopics } from "@/lib/topics";
 import { usePlanner } from "@/components/planner/usePlanner";
 import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
@@ -43,10 +42,14 @@ import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 export const Route = createFileRoute("/planner")({
   head: () =>
     pageHead({
-      title: `Study planner and exam countdown | ${SITE_NAME}`,
+      title: "Study planner and exam countdown",
       description:
-        "Add your subjects, exam dates and weekly study hours to get a simple week-by-week revision plan built from your weak topics and days left. Works without an account and syncs when you sign in.",
+        "Build a week-by-week study plan from your exam dates, subjects, weekly hours and weakest topics. Works without an account, then syncs when you sign in.",
       path: "/planner",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study planner", path: "/planner" },
+      ]),
     }),
   component: PlannerRoutePage,
 });

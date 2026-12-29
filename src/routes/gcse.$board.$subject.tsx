@@ -24,7 +24,7 @@ import {
   scienceQueryTier,
   scienceTierGapNote,
 } from "@/lib/science-tiers";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, clipText, gcseSubjectMeta, pageHead, type JsonLd } from "@/lib/seo";
 import { seriesSource, seriesSourceLabel } from "@/lib/series-sources";
 import { DATA_CHECKED } from "@/lib/site";
 import { boardSlug, subjectSlug } from "@/lib/subject-urls";
@@ -63,27 +63,75 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
     return resolved;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) {
-      return pageHead({
-        title: "GCSE grade boundaries | Grade Explorer",
-        description: "Browse GCSE grade boundaries for AQA, Edexcel and OCR.",
-        path: "/gcse",
-      });
-    }
+    const fallbackPath = "/gcse";
+    const fallback = pageHead({
+      title: "GCSE grade boundaries by board and subject",
+      description:
+        "Browse AQA, Edexcel and OCR GCSE grade boundaries by board and subject, with every published series and a free mark-to-grade calculator.",
+      path: fallbackPath,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "GCSE", path: fallbackPath },
+      ]),
+    });
+    if (!loaderData) return fallback;
     const { board, subject, data } = loaderData;
     const name = subjectLabel(board, subject);
+    const path = `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`;
+    const crumbs = breadcrumbJsonLd([
+      { name: "Home", path: "/" },
+      { name: "GCSE", path: "/gcse" },
+      { name: board, path: `/gcse/${boardSlug(board)}` },
+      { name, path },
+    ]);
     if (!data) {
-      return pageHead({
-        title: `${board} GCSE ${name} grade boundaries and past papers | Grade Explorer`,
-        description: `Official ${board} GCSE ${name} paired-grade boundaries (9-9 to 1-1) for Foundation and Higher, plus question papers, mark schemes and examiner reports by series. The single-grade calculator is not offered for paired grades.`,
-        path: `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`,
-      });
+      const meta = gcseSubjectMeta({ board, name, paperOnly: true });
+      return pageHead({ ...meta, path, jsonLd: crumbs });
     }
-    return pageHead({
-      title: `${board} GCSE ${name} grade boundaries | Grade Explorer`,
-      description: `${board} GCSE ${name} grade boundaries for every series, plus a free mark-to-grade calculator. Check what mark you need for each grade.`,
-      path: `/gcse/${boardSlug(board)}/${subjectSlug(subject)}`,
-    });
+    // Same latest-series choice as the static page: Higher (or first tier) first.
+    const tiers = Array.isArray(data.tiers) ? data.tiers : [];
+    const dataTier = tiers.includes("Higher") ? "Higher" : tiers[0];
+    const years = Object.keys(data.years?.[dataTier] ?? {})
+      .map(Number)
+      .filter(Number.isFinite)
+      .sort((a, b) => b - a);
+    const latestYear = years[0];
+    const meta = gcseSubjectMeta({ board, name, latestYear });
+    const latestBoundaries = (dataTier && latestYear != null ? data.years?.[dataTier]?.[String(latestYear)] : null) ?? {};
+    const maxMark =
+      (dataTier && latestYear != null
+        ? (data.year_max?.[dataTier]?.[String(latestYear)] ?? data.max_mark?.[dataTier])
+        : 0) ?? 0;
+    const tierLabel = dataTier === "Higher" ? "Higher" : dataTier || "Foundation";
+    const faq: JsonLd = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          q: `What is the grade 7 boundary for ${board} GCSE ${name} in ${latestYear}?`,
+          a:
+            latestBoundaries?.["7"] != null
+              ? `${latestBoundaries["7"]} out of ${maxMark} marks on the ${tierLabel} tier.`
+              : `This subject does not award grade 7 on the ${tierLabel} tier.`,
+        },
+        {
+          q: `What mark is a grade 4 in ${board} GCSE ${name}?`,
+          a:
+            latestBoundaries?.["4"] != null
+              ? `${latestBoundaries["4"]} out of ${maxMark} marks in ${latestYear}.`
+              : `Grade 4 is not awarded on the ${tierLabel} tier for this subject.`,
+        },
+        {
+          q: "Are these grade boundaries official?",
+          a: `Yes. They are taken from ${board}’s published grade-boundary documents and checked on ${DATA_CHECKED}. The official ${board} document remains the authority.`,
+        },
+      ].map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: clipText(item.a, 500) },
+      })),
+    };
+    return pageHead({ ...meta, path, jsonLd: [crumbs, faq] });
   },
   component: SubjectHubPage,
 });

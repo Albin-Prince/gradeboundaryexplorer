@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { gradesFor } from "@/lib/grade-utils";
 import {
   convertGradeBetweenSeries,
@@ -19,10 +18,15 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/grade-converter")({
   head: () =>
     pageHead({
-      title: `Old ↔ new grade converter — compare grade boundaries by year | ${SITE_NAME}`,
+      title: "Old and new grade boundary converter",
       description:
-        "Convert a GCSE 9–1 or A-Level grade between an older series and the newest series. See the minimum mark each grade needed in both years and what an old mark would earn today.",
+        "Convert a GCSE 9-1 or A-Level grade between an older series and the newest series. See the minimum mark each grade needed in both years and what an old mark would earn today.",
       path: "/study-tools/grade-converter",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "Old and new grade converter", path: "/study-tools/grade-converter" },
+      ]),
     }),
   component: GradeConverterPage,
 });

@@ -67,9 +67,10 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
         </div>
         <div className="flex flex-col items-center">
           <div
+            role="img"
             className="font-mono-num flex h-16 w-16 items-center justify-center rounded-md text-3xl font-semibold text-white shadow-xs"
             style={{ backgroundColor: GRADE_COLORS[grade] ?? "#475569" }}
-            aria-label={`Grade ${grade}`}
+            aria-label={`Estimated grade ${grade}, ${pct} percent`}
           >
             {grade}
           </div>
@@ -97,12 +98,13 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
             setMark(value);
             onMarkChange?.(value);
           }}
-          className="h-2 flex-1 cursor-pointer appearance-none rounded-md bg-muted accent-primary"
+          className="h-2 flex-1 cursor-pointer appearance-none rounded-md bg-muted accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           aria-valuetext={`${safeMark} out of ${maxMark}`}
         />
         <div className="flex items-center gap-1.5">
           <input
             type="number"
+            inputMode="numeric"
             min={0}
             max={maxMark}
             value={safeMark}
@@ -113,7 +115,7 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
               setMark(clamped);
               onMarkChange?.(clamped);
             }}
-            className="font-mono-num w-20 rounded-md border border-input bg-background px-2.5 py-1.5 text-right text-sm font-semibold outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="font-mono-num w-20 rounded-md border border-input bg-background px-2.5 py-1.5 text-right text-sm font-semibold outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
             aria-label="Mark out of total"
           />
           <span className="font-mono-num text-xs text-muted-foreground">/ {maxMark}</span>
@@ -127,20 +129,20 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
         {grades.length === 0
           ? "No grade boundaries are available for this selection."
           : isTopGrade
-            ? "Meets or exceeds the highest awarded grade boundary."
+            ? `Grade ${grade} (${pct}%): meets or exceeds the highest awarded grade boundary.`
             : nextGrade
               ? nextGrade.marksAway <= 0
-                ? `At the Grade ${nextGrade.grade} threshold.`
-                : `${nextGrade.marksAway} mark${nextGrade.marksAway === 1 ? "" : "s"} below Grade ${nextGrade.grade} (threshold ${nextGrade.threshold}).`
-              : "No higher grade is available for this selection."}
+                ? `Grade ${grade} (${pct}%): at the Grade ${nextGrade.grade} threshold.`
+                : `Grade ${grade} (${pct}%): ${nextGrade.marksAway} mark${nextGrade.marksAway === 1 ? "" : "s"} below Grade ${nextGrade.grade} (threshold ${nextGrade.threshold}).`
+              : `Grade ${grade} (${pct}%): no higher grade is available for this selection.`}
       </p>
 
-      <dl className="mt-4 grid grid-cols-3 gap-1.5">
+      <ul className="mt-4 grid grid-cols-3 gap-1.5" aria-label="Grade thresholds">
         {grades.map((item) => {
           const value = boundaries[item];
           const reached = value != null && safeMark >= value;
           return (
-            <div
+            <li
               key={item}
               className={`flex items-center justify-between rounded-md border px-2.5 py-1.5 text-xs ${
                 reached
@@ -148,12 +150,18 @@ export function GradeCalculator({ qual, data, tier, option, initialMark, onMarkC
                   : "border-border bg-background text-muted-foreground"
               }`}
             >
-              <span className="font-mono-num font-semibold">{item}</span>
-              <span className="font-mono-num">{value == null ? "—" : value}</span>
-            </div>
+              <span className="font-mono-num font-semibold">
+                <span className="sr-only">Grade </span>
+                {item}
+              </span>
+              <span className="font-mono-num">
+                <span className="sr-only">minimum mark </span>
+                {value == null ? "—" : value}
+              </span>
+            </li>
           );
         })}
-      </dl>
+      </ul>
     </section>
   );
 }

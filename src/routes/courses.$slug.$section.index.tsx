@@ -6,7 +6,15 @@ import { getSectionPublic } from "@/lib/courses.functions";
 import { PapersView } from "@/components/courses/PapersView";
 import { NotesTopics } from "@/components/courses/NotesTopics";
 import { isScienceCourse, sciencePaperSubgroups } from "@/lib/science-tiers";
-import { pageHead } from "@/lib/seo";
+import {
+  DESCRIPTION_MAX,
+  TITLE_MAX,
+  breadcrumbJsonLd,
+  clipText,
+  courseJsonLd,
+  pageHead,
+} from "@/lib/seo";
+import { canonicalUrl } from "@/lib/site";
 import { readStaticNoteHydration } from "@/lib/static-page";
 
 type PaperButton = {
@@ -65,22 +73,54 @@ export const Route = createFileRoute("/courses/$slug/$section/")({
       hydration.sectionSlug === params.section
     ) {
       const manifest = hydration.manifest;
-      const label =
-        [manifest.board, manifest.qualification, manifest.subject].filter(Boolean).join(" ") ||
-        hydration.courseTitle;
-      const spec = manifest.spec ? ` (${manifest.spec})` : "";
       const count = manifest.topics.length;
+      const path = `/courses/${slug}/${section}`;
+      const title =
+        hydration.seo?.title ||
+        clipText(`${hydration.courseTitle} revision notes`, TITLE_MAX);
+      const description =
+        hydration.seo?.description ||
+        clipText(
+          `Free ${hydration.courseTitle} revision notes: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples.`,
+          DESCRIPTION_MAX,
+        );
       return pageHead({
-        title: `${label} revision notes${spec} | Grade Explorer`,
-        description: `Free ${label} revision notes${spec}: ${count} ${count === 1 ? "topic" : "topics"} with clear explanations, tables and worked examples.`,
-        path: `/courses/${slug}/${section}`,
+        title,
+        description,
+        path,
+        jsonLd: [
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Past papers", path: "/courses" },
+            { name: hydration.courseTitle, path: `/courses/${slug}` },
+            { name: hydration.sectionTitle, path },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: hydration.sectionTitle,
+            description,
+            url: canonicalUrl(path),
+          },
+          courseJsonLd({
+            name: hydration.courseTitle,
+            description,
+            url: path,
+            board: manifest.board,
+          }),
+        ],
       });
     }
     return pageHead({
-      title: "Past papers and revision notes — Grade Explorer",
+      title: "Revision notes and past papers section",
       description:
         "Past papers, mark schemes and revision notes for this course section on Grade Explorer.",
       path: `/courses/${slug}/${section}`,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past papers", path: "/courses" },
+        { name: "Section", path: `/courses/${slug}/${section}` },
+      ]),
     });
   },
   component: SectionPage,
@@ -115,14 +155,16 @@ function SectionPage() {
   const loadFailed = q.isError && !isNotFoundError(q.error) && !data;
 
   useEffect(() => {
-    if (!sectionTitle || !courseTitle) return;
+    if (staticData || !sectionTitle || !courseTitle) return;
     const previousTitle = document.title;
-    const title = `${sectionTitle} — ${courseTitle} · ${kindLabel} | Grade Explorer`;
+    const title = clipText(`${courseTitle}: ${sectionTitle}, ${kindLabel}`, TITLE_MAX);
     document.title = title;
-    const description =
+    const description = clipText(
       kindLabel === "Past papers"
         ? `Past papers and mark schemes for ${sectionTitle} (${courseTitle}) on Grade Explorer.`
-        : `Revision notes for ${sectionTitle} (${courseTitle}) on Grade Explorer.`;
+        : `Revision notes for ${sectionTitle} (${courseTitle}) on Grade Explorer.`,
+      DESCRIPTION_MAX,
+    );
     const restoreDescription = setMetaContent('meta[name="description"]', description);
     const restoreOgTitle = setMetaContent('meta[property="og:title"]', title);
     const restoreOgDescription = setMetaContent('meta[property="og:description"]', description);
@@ -132,7 +174,7 @@ function SectionPage() {
       restoreOgTitle();
       restoreOgDescription();
     };
-  }, [sectionTitle, courseTitle, kindLabel]);
+  }, [sectionTitle, courseTitle, kindLabel, staticData]);
 
   if (!data && q.isLoading) {
     return <div className="p-6 text-sm text-[var(--text-muted)]">Loading…</div>;

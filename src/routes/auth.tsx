@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { GraduationCap } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { safeNext } from "@/lib/auth-next";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 function failureMessage(error: unknown): string {
   if (
@@ -27,6 +27,10 @@ export const Route = createFileRoute("/auth")({
         "Sign in or create a free Grade Explorer account to save mock scores, papers and test results.",
       path: "/auth",
       noindex: true,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Sign in", path: "/auth" },
+      ]),
     }),
   validateSearch: (
     search: Record<string, unknown>,

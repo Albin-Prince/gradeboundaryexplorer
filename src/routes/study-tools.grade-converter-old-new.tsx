@@ -2,8 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeftRight, ArrowRight, ExternalLink, Info } from "lucide-react";
 
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import {
   ANCHOR_POINTS,
   COMPARISON_TABLE,
@@ -18,10 +17,15 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/grade-converter-old-new")({
   head: () =>
     pageHead({
-      title: `Old to new GCSE grade converter (A*–G to 9–1) | ${SITE_NAME}`,
+      title: "Old to new GCSE grade converter: A*–G to 9–1",
       description:
         "Compare old GCSE A*–G grades with the new 9–1 grades using Ofqual's official comparable points and broad grade groups. Includes both directions and named official sources.",
       path: "/study-tools/grade-converter-old-new",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "Old to new grade converter", path: "/study-tools/grade-converter-old-new" },
+      ]),
     }),
   component: OldNewGradeConverterPage,
 });

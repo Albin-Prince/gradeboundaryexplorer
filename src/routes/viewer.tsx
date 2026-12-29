@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { isViewablePdf, safeBackPath } from "@/lib/papers";
 import { PdfPane } from "@/components/viewer/PdfPane";
 import { recallView, rememberView } from "@/lib/viewer-memory";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 
 const DOCS = [
   { key: "qp", label: "Question paper", short: "Paper" },
@@ -49,6 +49,10 @@ export const Route = createFileRoute("/viewer")({
         "View a past paper, mark scheme or examiner report in the browser, and download the PDF if you need it.",
       path: "/viewer",
       noindex: true,
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Past paper viewer", path: "/viewer" },
+      ]),
     }),
   component: ViewerPage,
 });
@@ -163,7 +167,11 @@ function ViewerPage() {
 
   if (!src || !allowed) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background px-4">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-dvh items-center justify-center bg-background px-4 outline-none"
+      >
         <div className="card-panel max-w-md p-7 text-center">
           <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-muted text-muted-foreground">
             <FileWarning className="h-6 w-6" aria-hidden="true" />
@@ -187,7 +195,7 @@ function ViewerPage() {
             )}
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -253,9 +261,18 @@ function ViewerPage() {
         </a>
       </header>
 
-      {docs.length > 1 && (
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex min-h-0 min-w-0 flex-1 flex-col outline-none"
+      >
+        <h1 className="sr-only">Past paper viewer: {heading}</h1>
+        {docs.length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-[#f8fafc] px-2 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
-          <div className="flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-border bg-muted p-0.5">
+          <nav
+            aria-label="Documents"
+            className="flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-border bg-muted p-0.5"
+          >
             {docs.map((doc) => {
               const isActive = doc.key === active?.key;
               // Keep the split open, but never show the same document twice.
@@ -282,7 +299,7 @@ function ViewerPage() {
                 </Link>
               );
             })}
-          </div>
+          </nav>
 
           {docs.length > 1 && (
             <button
@@ -317,7 +334,7 @@ function ViewerPage() {
                     replace: true,
                   })
                 }
-                className="h-11 min-w-0 max-w-full rounded-md border border-border bg-card px-2.5 text-xs font-semibold text-foreground outline-none focus:border-primary sm:h-auto sm:py-1"
+                className="h-11 min-w-0 max-w-full rounded-md border border-border bg-card px-2.5 text-xs font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 sm:h-auto sm:py-1"
               >
                 {docs
                   .filter((doc) => doc.key !== active?.key)
@@ -342,6 +359,7 @@ function ViewerPage() {
           <Pane label={active?.label ?? "Document"} url={src} />
         )}
       </div>
+      </main>
     </div>
   );
 }

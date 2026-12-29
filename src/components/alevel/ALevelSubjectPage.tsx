@@ -176,7 +176,10 @@ export function ALevelSubjectPage({
                         className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-primary"
                       >
                         <span className="truncate">{s.label}</span>
-                        <span className="font-mono-num text-[11px]">{s.papers.length}</span>
+                        <span className="font-mono-num text-[11px]">
+                          {s.papers.length}
+                          <span className="sr-only"> papers</span>
+                        </span>
                       </a>
                     </li>
                   ))}
@@ -234,7 +237,8 @@ export function ALevelSubjectPage({
             ) : null}
 
             {query.isLoading ? (
-              <div className="space-y-3" aria-busy="true" aria-label="Loading papers">
+              <div className="space-y-3" aria-busy="true" role="status">
+                <span className="sr-only">Loading papers…</span>
                 {[0, 1, 2].map((item) => (
                   <div
                     key={item}
@@ -351,8 +355,16 @@ function SeriesCard({
         ) : null}
       </summary>
       <div className="border-t border-border">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-left text-sm">
+        <div
+          className="overflow-x-auto"
+          role="region"
+          aria-label={`${board} A-Level ${subject} past papers for ${series.label}`}
+          tabIndex={0}
+        >
+          <table className="w-full text-left text-sm sm:min-w-[620px]">
+            <caption className="sr-only">
+              {board} A-Level {subject} past papers, mark schemes and examiner reports for {series.label}
+            </caption>
             <thead className="bg-[#f1f5f9] text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th scope="col" className="px-4 py-2 font-bold">
@@ -361,7 +373,7 @@ function SeriesCard({
                 {DOCS.map((doc) => (
                   <th key={doc.key} scope="col" className="px-3 py-2 font-bold">
                     <span className="font-mono">{doc.short}</span>
-                    <span className="ml-1.5 font-normal normal-case tracking-normal text-muted-foreground">
+                    <span className="sr-only sm:not-sr-only sm:ml-1.5 font-normal normal-case tracking-normal text-muted-foreground">
                       {doc.label}
                     </span>
                   </th>
@@ -534,7 +546,10 @@ function DocLink({
         className="inline-flex rounded-md border border-dashed border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground/70"
         title={`${board} has not published ${label.toLowerCase()} for ${subject} ${paper.label}, ${series}`}
       >
-        —
+        <span aria-hidden="true">—</span>
+        <span className="sr-only">
+          {label} not published for {paper.label}, {series}
+        </span>
       </span>
     );
   }
@@ -558,6 +573,12 @@ function DocLink({
         {short}
         {zip ? " ZIP" : ""}
       </span>
+      <span className="sr-only">
+        {" "}
+        — {base}
+        {zip ? " (ZIP download)" : ""}
+      </span>
+      <span className="sr-only sm:hidden"> · {label}</span>
     </>
   );
   if (kind !== "viewer") {
@@ -567,7 +588,6 @@ function DocLink({
         target="_blank"
         rel="noopener noreferrer"
         title={title}
-        aria-label={`${label} — ${board} A-Level ${subject}, ${paper.label}, ${series} (${zip ? "ZIP download" : "opens PDF"})`}
         className={className}
       >
         {body}

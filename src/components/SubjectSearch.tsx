@@ -172,6 +172,7 @@ export function SearchField({
         ref={inputRef}
         type="text"
         role="combobox"
+        aria-haspopup="listbox"
         aria-expanded={showList}
         aria-controls={listboxId}
         aria-autocomplete="list"
@@ -222,7 +223,7 @@ export function SearchField({
           }
         }}
         placeholder={placeholder}
-        className={`w-full rounded-md border border-[#cbd5e1] text-sm text-[#0f172a] outline-none transition-[border-color,box-shadow,background-color] placeholder:text-[#64748b] focus:border-[#1e40af] focus:bg-white focus:ring-2 focus:ring-[#1e40af]/15 ${
+        className={`w-full rounded-md border border-[#64748b] text-sm text-[#0f172a] outline-none transition-[border-color,box-shadow,background-color] placeholder:text-[#475569] focus:border-[#1e40af] focus:bg-white focus:ring-2 focus:ring-[#1e40af]/15 ${
           variant === "prominent"
             ? "h-11 bg-white pl-10 pr-4 shadow-xs"
             : "h-9 bg-[#f8fafc] pl-9 pr-12"
@@ -321,6 +322,28 @@ export function SubjectSearchPanel({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Lock background scrolling and make the page behind the modal inert.
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = dialogRef.current;
+    const host = dialog?.parentElement;
+    const siblings = host
+      ? Array.from(host.children).filter(
+          (element): element is HTMLElement =>
+            element instanceof HTMLElement && element !== dialog,
+        )
+      : [];
+    for (const sibling of siblings) sibling.setAttribute("inert", "");
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      for (const sibling of siblings) sibling.removeAttribute("inert");
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -341,7 +364,7 @@ export function SubjectSearchPanel({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== "Tab") return;
@@ -377,7 +400,7 @@ export function SubjectSearchPanel({
           : fallbackFocus;
       target?.focus();
     };
-  }, [open, onClose, returnFocusRef]);
+  }, [open, returnFocusRef]);
 
   if (!open) return null;
   return (
@@ -387,28 +410,34 @@ export function SubjectSearchPanel({
       role="dialog"
       aria-modal="true"
       aria-labelledby="subject-search-title"
+      aria-describedby="subject-search-help"
     >
-      <div
+      <button
+        type="button"
+        tabIndex={-1}
         aria-hidden="true"
-        onClick={onClose}
-        className="absolute inset-0 bg-[#0f172a]/50 backdrop-blur-[2px]"
+        onClick={() => onCloseRef.current()}
+        className="absolute inset-0 h-full w-full cursor-default bg-[#0f172a]/50 backdrop-blur-[2px]"
       />
-      <div className="relative mx-auto mt-16 w-[min(94vw,560px)] rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-xl sm:mt-20">
+      <div
+        role="document"
+        className="relative mx-auto mt-16 w-[min(94vw,560px)] rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-xl sm:mt-20"
+      >
         <div className="mb-3 flex items-center justify-between gap-3">
-          <p id="subject-search-title" className="text-sm font-semibold text-[#0f172a]">
+          <h2 id="subject-search-title" className="text-sm font-semibold text-[#0f172a]">
             Search notes, courses and subjects
-          </p>
+          </h2>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onCloseRef.current()}
             aria-label="Close search"
-            className="grid h-8 w-8 place-items-center rounded-md text-[#334155] hover:bg-[#f1f5f9]"
+            className="grid h-11 w-11 place-items-center rounded-md text-[#334155] hover:bg-[#f1f5f9]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-        <SearchField onNavigate={onClose} variant="prominent" />
-        <p className="mt-3 text-xs text-[#475569]">
+        <SearchField onNavigate={() => onCloseRef.current()} variant="prominent" />
+        <p id="subject-search-help" className="mt-3 text-xs text-[#475569]">
           Type at least two letters to search every note, course page, subject and board. Use the
           arrow keys and Enter to open a result.
         </p>

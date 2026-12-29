@@ -81,11 +81,14 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+        <nav
+          aria-label="Footer"
+          className="grid flex-1 grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5"
+        >
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">
               Study tools
-            </h4>
+            </h2>
             <ul className="mt-3.5 space-y-2.5">
               {TOOLS.map((tool) => (
                 <li key={tool.to}>
@@ -101,7 +104,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">Subjects</h4>
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">Subjects</h2>
             <ul className="mt-3.5 space-y-2.5">
               {SUBJECT_LINKS.map((item) => (
                 <li key={item.board + item.subject}>
@@ -131,7 +134,7 @@ export function SiteFooter() {
 
           {visibleColumns.map((col) => (
             <div key={col}>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">{col}</h4>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#0f172a]">{col}</h2>
               <ul className="mt-3.5 space-y-2.5">
                 {grouped.get(col)!.map((p) => (
                   <li key={p.slug}>
@@ -147,7 +150,7 @@ export function SiteFooter() {
               </ul>
             </div>
           ))}
-        </div>
+        </nav>
       </div>
 
       <div className="border-t border-[#e2e8f0] bg-[#f8fafc]">

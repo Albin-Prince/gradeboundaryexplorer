@@ -5,7 +5,7 @@ import { getPagePublic } from "@/lib/pages.functions";
 import { useSession } from "@/hooks/useSession";
 import { acceptTerms, getTermsStatus } from "@/lib/terms.functions";
 import { hasLocalTermsAcceptance, takeTermsNext, TERMS_KEY, TERMS_VERSION } from "@/lib/terms";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, clipText, pageHead } from "@/lib/seo";
 import { useState, useRef, useEffect, type ReactNode } from "react";
 
 type PageFile = {
@@ -25,14 +25,32 @@ type PageData = {
   files?: PageFile[];
 };
 
+const KNOWN_PAGE_META: Record<string, { title: string; description: string }> = {
+  "terms-and-privacy": {
+    title: "Terms and privacy",
+    description: "Read the Grade Explorer terms of use and privacy policy.",
+  },
+  "report-a-bug-feedback": {
+    title: "Report a bug or send feedback",
+    description: "Report a bug, suggest a correction or send feedback about Grade Explorer.",
+  },
+};
+
 export const Route = createFileRoute("/p/$slug")({
   head: ({ params }) => {
     const slug = /^[a-z0-9-]+$/.test(params.slug) ? params.slug : "page";
-    return pageHead({
-      title: "Page — Grade Explorer",
+    const meta = KNOWN_PAGE_META[slug] ?? {
+      title: "Information and policies",
       description: "Read information, guidance and policies from Grade Explorer.",
+    };
+    return pageHead({
+      ...meta,
       path: `/p/${slug}`,
       ogType: "article",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: meta.title, path: `/p/${slug}` },
+      ]),
     });
   },
   component: PageView,
@@ -103,6 +121,7 @@ function LinkedText({ text }: { text: string }) {
           className="break-words font-medium text-primary underline underline-offset-2"
         >
           {url}
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>,
       );
       if (trailing) nodes.push(trailing);
@@ -171,21 +190,19 @@ function PageView() {
   const isTermsPage = slug === "terms-and-privacy";
   const loadedPage = page.data as unknown as PageData | null | undefined;
   const pageTitle = loadedPage?.title;
-  const pageDescription = loadedPage?.text?.replace(/\s+/g, " ").trim().slice(0, 155);
+  const pageDescription = clipText(loadedPage?.text, 155);
   const pageLoadFailed = page.isError && !isNotFoundError(page.error) && !isTermsPage;
   const pageMissing = !page.isLoading && !loadedPage && !isTermsPage && !pageLoadFailed;
 
   useEffect(() => {
     if (!pageTitle) return;
     const previousTitle = document.title;
-    document.title = pageTitle + " — Grade Explorer";
+    const finalTitle = clipText(`${pageTitle} — Grade Explorer`, 60);
+    document.title = finalTitle;
     const restoreDescription = pageDescription
       ? setMetaContent('meta[name="description"]', pageDescription)
       : () => undefined;
-    const restoreOgTitle = setMetaContent(
-      'meta[property="og:title"]',
-      pageTitle + " — Grade Explorer",
-    );
+    const restoreOgTitle = setMetaContent('meta[property="og:title"]', finalTitle);
     const restoreOgDescription = pageDescription
       ? setMetaContent('meta[property="og:description"]', pageDescription)
       : () => undefined;
@@ -361,13 +378,16 @@ function PageView() {
           <div
             ref={contentRef}
             onScroll={handleScroll}
-            className="card-panel max-h-[55vh] overflow-y-auto whitespace-pre-wrap p-6 text-[14.5px] leading-7 text-foreground/90"
+            tabIndex={0}
+            role="region"
+            aria-label={`${p.title} text`}
+            className="card-panel max-h-[55vh] overflow-y-auto whitespace-pre-wrap p-6 text-[14.5px] leading-7 text-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           >
             {pageText}
           </div>
           <div className="card-panel p-5">
             {!scrolledToBottom ? (
-              <p className="mb-3 text-sm font-medium text-amber-600 dark:text-amber-400">
+              <p role="status" className="mb-3 text-sm font-medium text-amber-700 dark:text-amber-300">
                 Scroll to the bottom of the terms to continue.
               </p>
             ) : (
@@ -412,12 +432,12 @@ function PageView() {
       )}
 
       {imageFiles.length > 0 ? (
-        <section className="mt-10 grid gap-4 md:grid-cols-2">
+        <section aria-label="Page images" className="mt-10 grid gap-4 md:grid-cols-2">
           {imageFiles.map((f) => (
             <img
               key={f.id}
               src={f.url}
-              alt={f.name}
+              alt={f.name?.trim() ? `${p.title}: ${f.name}` : p.title}
               className="w-full rounded-xl border border-border bg-card"
             />
           ))}

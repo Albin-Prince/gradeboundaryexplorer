@@ -9,8 +9,7 @@ import {
   Search,
 } from "lucide-react";
 
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import {
   ALL_VALUE,
   TIMETABLES,
@@ -35,10 +34,15 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/exam-timetable")({
   head: () =>
     pageHead({
-      title: `Summer 2026 exam timetable — GCSE and A-Level exam dates | ${SITE_NAME}`,
+      title: "Summer 2026 exam timetable: GCSE & A-Level",
       description:
         "Search official Summer 2026 GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
       path: "/study-tools/exam-timetable",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+        { name: "Exam timetable", path: "/study-tools/exam-timetable" },
+      ]),
     }),
   component: ExamTimetablePage,
 });

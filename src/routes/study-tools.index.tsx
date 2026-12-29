@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, Info } from "lucide-react";
 
-import { pageHead } from "@/lib/seo";
-import { SITE_NAME } from "@/lib/site";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { STUDY_TOOLS } from "@/lib/nav-data";
 import { StudyToolIcon } from "@/components/study-tools/StudyToolIcon";
 import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
@@ -10,10 +9,14 @@ import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 export const Route = createFileRoute("/study-tools/")({
   head: () =>
     pageHead({
-      title: `Study tools — free GCSE and A-Level revision helpers | ${SITE_NAME}`,
+      title: "Free GCSE & A-Level study tools",
       description:
-        "Free study tools for GCSE and A-Level: grade boundary lookup by board and year, a what-mark-do-I-need reverse calculator, an old-to-new grade converter, the grade calculator, study planner and progress tracker.",
+        "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2026 exam timetable, revision planner and private mock tracker.",
       path: "/study-tools",
+      jsonLd: breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Study tools", path: "/study-tools" },
+      ]),
     }),
   component: StudyToolsPage,
 });

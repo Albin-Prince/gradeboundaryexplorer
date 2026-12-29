@@ -64,6 +64,7 @@ export function OnboardingDialog({
   const yearRef = useRef<HTMLSelectElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const initialisedRef = useRef(false);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // Copy the saved profile into the form each time the dialog opens.
   useEffect(() => {
@@ -73,6 +74,8 @@ export function OnboardingDialog({
     }
     if (initialisedRef.current) return;
     initialisedRef.current = true;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setStep(1);
     setYearGroup(profile.yearGroup);
     setBoard(profile.board);
@@ -93,18 +96,65 @@ export function OnboardingDialog({
     onClose?.();
   }, [dismiss, onClose]);
 
-  // Escape closes; Tab stays inside the dialog while it is open.
+  // Escape closes; Tab stays inside the dialog while it is open. The Tab
+  // handler is on the window so focus can never walk out to the page behind.
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         closeDialog();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusable = Array.from(
+        panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !panel.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, closeDialog]);
+
+  // Make the rest of the page inert while the dialog is open, so keyboard
+  // and screen-reader users cannot wander behind the modal.
+  useEffect(() => {
+    if (!isOpen) return;
+    const overlay = panelRef.current?.parentElement;
+    const host = overlay?.parentElement;
+    if (!overlay || !host) return;
+    const siblings = Array.from(host.children).filter(
+      (element): element is HTMLElement => element instanceof HTMLElement && element !== overlay,
+    );
+    for (const sibling of siblings) sibling.setAttribute("inert", "");
+    return () => {
+      for (const sibling of siblings) sibling.removeAttribute("inert");
+    };
+  }, [isOpen]);
+
+  // Return keyboard focus to the control that opened the dialog.
+  useEffect(() => {
+    if (!isOpen) return;
+    return () => {
+      const previous = previousFocusRef.current;
+      if (previous && previous.isConnected && previous !== document.body) previous.focus();
+    };
+  }, [isOpen]);
 
   // Stop the page behind the dialog from scrolling on phones.
   useEffect(() => {
@@ -216,44 +266,22 @@ export function OnboardingDialog({
     onClose?.();
   }
 
-  function onPanelKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== "Tab") return;
-    const panel = panelRef.current;
-    if (!panel) return;
-    const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-      (element) => element.offsetParent !== null || element === document.activeElement,
-    );
-    if (focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    const active = document.activeElement;
-    if (event.shiftKey && (active === first || !panel.contains(active))) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && active === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
   const atLimit = selected.length >= MAX_ONBOARDING_SUBJECTS;
 
   return (
-    <div
-      className="fixed inset-0 z-[120] flex items-end justify-center bg-slate-950/55 sm:items-center sm:p-4"
-      role="presentation"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) closeDialog();
-      }}
-    >
+    <div className="fixed inset-0 z-[120] flex items-end justify-center sm:items-center sm:p-4">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-slate-950/55"
+        onMouseDown={closeDialog}
+      />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="onboarding-title"
         aria-describedby="onboarding-description"
-        onKeyDown={onPanelKeyDown}
-        className="relative flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-left shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl"
+        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-left shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl"
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-start gap-2.5">
@@ -266,7 +294,8 @@ export function OnboardingDialog({
               </h2>
               <p
                 id="onboarding-description"
-                className="mt-0.5 text-xs leading-relaxed text-slate-500"
+                aria-live="polite"
+                className="mt-0.5 text-xs leading-relaxed text-slate-600"
               >
                 {step === 1
                   ? "Step 1 of 2 · Takes about 20 seconds."
@@ -278,7 +307,7 @@ export function OnboardingDialog({
             type="button"
             onClick={closeDialog}
             aria-label="Close onboarding"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -306,7 +335,7 @@ export function OnboardingDialog({
                   onChange={(event) => {
                     if (event.target.value) chooseYearGroup(event.target.value as YearGroup);
                   }}
-                  className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-[#0f172a] outline-none focus:border-[#1e40af] focus:ring-2 focus:ring-[#1e40af]/15"
+                  className="mt-1.5 h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm font-medium text-[#0f172a] outline-none focus:border-[#1e40af] focus:ring-2 focus:ring-[#1e40af]/15"
                 >
                   <option value="">Choose your year group</option>
                   {YEAR_GROUP_OPTIONS.map((year) => (
@@ -347,7 +376,7 @@ export function OnboardingDialog({
                   })}
                 </div>
                 {board === "Not sure" ? (
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     No problem. We&rsquo;ll show subjects from AQA, Edexcel and OCR.
                   </p>
                 ) : null}
@@ -409,16 +438,16 @@ export function OnboardingDialog({
                       <button
                         type="button"
                         onClick={() => removeSubject(subject)}
+                        aria-label={`Remove ${subjectDisplayName(subject)} (${subject.board})`}
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-blue-200 bg-[#eff6ff] px-3 text-xs font-semibold text-[#1e3a8a] transition-colors hover:border-blue-400"
                       >
-                        <span className="max-w-[11rem] truncate">
+                        <span className="max-w-[11rem] truncate" aria-hidden="true">
                           {subjectDisplayName(subject)}
                         </span>
-                        <span className="text-[10px] font-medium text-slate-500">
+                        <span className="text-[10px] font-medium text-slate-600" aria-hidden="true">
                           {subject.board}
                         </span>
                         <X className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span className="sr-only">Remove {subjectDisplayName(subject)}</span>
                       </button>
                     </li>
                   ))}
@@ -435,7 +464,7 @@ export function OnboardingDialog({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search subjects (for example Maths or Biology)"
-                className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0f172a] outline-none placeholder:text-slate-400 focus:border-[#1e40af] focus:ring-2 focus:ring-[#1e40af]/15"
+                className="h-11 w-full rounded-lg border border-slate-500 bg-white px-3 text-sm text-[#0f172a] outline-none placeholder:text-slate-600 focus:border-[#1e40af] focus:ring-2 focus:ring-[#1e40af]/15"
               />
 
               <ul
@@ -443,7 +472,7 @@ export function OnboardingDialog({
                 className="max-h-60 space-y-0.5 overflow-y-auto rounded-lg border border-slate-200 p-1.5 sm:max-h-72"
               >
                 {options.length === 0 ? (
-                  <li className="px-2.5 py-3 text-sm text-slate-500">
+                  <li className="px-2.5 py-3 text-sm text-slate-600">
                     No subjects match &ldquo;{query.trim()}&rdquo;.
                   </li>
                 ) : (
@@ -469,7 +498,7 @@ export function OnboardingDialog({
                           <span className="min-w-0 flex-1 truncate font-medium">
                             {option.label}
                           </span>
-                          <span className="shrink-0 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">
+                          <span className="shrink-0 rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
                             {option.board}
                           </span>
                         </label>
@@ -479,7 +508,7 @@ export function OnboardingDialog({
                 )}
               </ul>
 
-              <p className="text-[11px] leading-relaxed text-slate-500">
+              <p className="text-[11px] leading-relaxed text-slate-600">
                 Saved on this device first. Sign in to sync your subjects to your account.
               </p>
             </div>
@@ -490,7 +519,7 @@ export function OnboardingDialog({
           <button
             type="button"
             onClick={handleSkip}
-            className="min-h-11 rounded-lg px-2 text-xs font-semibold text-slate-500 underline-offset-2 transition-colors hover:text-slate-800 hover:underline"
+            className="min-h-11 rounded-lg px-2 text-xs font-semibold text-slate-600 underline-offset-2 transition-colors hover:text-slate-900 hover:underline"
           >
             Skip for now
           </button>
