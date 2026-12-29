@@ -119,9 +119,17 @@ export function createSitemapLastmodMap() {
       "src/data/gcse-catalog.json",
     ),
   );
-  add(map, "/courses/a-level", latestMtime("src/data/a-level-papers-index.json", "src/data/a-level.json"));
+  add(
+    map,
+    "/courses/a-level",
+    latestMtime("src/data/a-level-papers-index.json", "src/data/a-level.json"),
+  );
   add(map, "/roadmap", latestMtime("src/routes/roadmap.tsx", "src/lib/roadmap.ts"));
-  add(map, "/study-notes", latestMtime("src/routes/study-notes.index.tsx", "src/data/notes-course-map.json"));
+  add(
+    map,
+    "/study-notes",
+    latestMtime("src/routes/study-notes.index.tsx", "src/data/notes-course-map.json"),
+  );
   add(
     map,
     "/study-tools",
@@ -178,7 +186,11 @@ export function createSitemapLastmodMap() {
     "/study-tools/revision-planner",
     latestMtime("src/routes/study-tools.revision-planner.tsx", "src/routes/planner.tsx"),
   );
-  add(map, "/mocks", latestMtime("src/routes/mocks.tsx", "src/components/mocks/MockTrackerPage.tsx"));
+  add(
+    map,
+    "/mocks",
+    latestMtime("src/routes/mocks.tsx", "src/components/mocks/MockTrackerPage.tsx"),
+  );
   add(map, "/planner", latestMtime("src/routes/planner.tsx", "src/lib/planner.ts"));
 
   for (const board of ["AQA", "Edexcel", "OCR"]) {
@@ -186,11 +198,7 @@ export function createSitemapLastmodMap() {
     add(
       map,
       `/courses/gcse/${boardSlug}`,
-      latestMtime(
-        "src/data/papers.json",
-        "src/data/gcse-catalog.json",
-        "src/data/gcse-meta.json",
-      ),
+      latestMtime("src/data/papers.json", "src/data/gcse-catalog.json", "src/data/gcse-meta.json"),
     );
     add(
       map,

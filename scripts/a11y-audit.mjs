@@ -38,7 +38,8 @@ const PAGES = [
   { name: "roadmap", path: "/roadmap/" },
 ];
 
-const NOTE_PAGE = "/courses/aqa-maths-higher/study-notes/8300-h-n1-order-positive-and-negative-integers-decimal/";
+const NOTE_PAGE =
+  "/courses/aqa-maths-higher/study-notes/8300-h-n1-order-positive-and-negative-integers-decimal/";
 const VIEWPORTS = [
   { name: "mobile-390", width: 390, height: 844 },
   { name: "desktop-1280", width: 1280, height: 900 },
@@ -144,7 +145,8 @@ async function focusPass(page, label, meta) {
     await page.waitForTimeout(40);
     const state = await page.evaluate(() => {
       const active = document.activeElement;
-      if (!active || active === document.body) return { tag: "BODY", text: "", visible: false, focusable: false };
+      if (!active || active === document.body)
+        return { tag: "BODY", text: "", visible: false, focusable: false };
       const style = window.getComputedStyle(active);
       const outlineWidth = parseFloat(style.outlineWidth || "0");
       const hasOutline = style.outlineStyle !== "none" && outlineWidth >= 1;
@@ -152,9 +154,21 @@ async function focusPass(page, label, meta) {
       const rect = active.getBoundingClientRect();
       return {
         tag: active.tagName,
-        text: (active.innerText || active.getAttribute("aria-label") || active.getAttribute("href") || "").replace(/\s+/g, " ").trim().slice(0, 60),
+        text: (
+          active.innerText ||
+          active.getAttribute("aria-label") ||
+          active.getAttribute("href") ||
+          ""
+        )
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 60),
         visible: Boolean(hasOutline || hasShadow),
-        focusable: style.visibility !== "hidden" && style.display !== "none" && rect.width > 0 && rect.height > 0,
+        focusable:
+          style.visibility !== "hidden" &&
+          style.display !== "none" &&
+          rect.width > 0 &&
+          rect.height > 0,
       };
     });
     seen.push(state);
@@ -197,7 +211,11 @@ try {
           viewport: viewport.name,
           scheme,
           serious,
-          allViolations: audit.violations.map((v) => ({ id: v.id, impact: v.impact, count: v.nodes.length })),
+          allViolations: audit.violations.map((v) => ({
+            id: v.id,
+            impact: v.impact,
+            count: v.nodes.length,
+          })),
         });
         await dismissOnboarding(page);
       }

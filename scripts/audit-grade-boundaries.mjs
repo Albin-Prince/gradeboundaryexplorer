@@ -1280,7 +1280,14 @@ if (!fs.existsSync(EXCEPTIONS_PATH)) {
   // Language materials (audio, transcript, speaking packs, teacher scripts) are
   // separate link fields on language paper rows. Validate every URL is official
   // board HTTPS and open directly, and require the material exception files.
-  const MATERIAL_FIELDS = ["audio", "audioExtra", "audioExtraAlt", "transcript", "speaking", "script"];
+  const MATERIAL_FIELDS = [
+    "audio",
+    "audioExtra",
+    "audioExtraAlt",
+    "transcript",
+    "speaking",
+    "script",
+  ];
   const MATERIAL_LEVEL_HOSTS = [
     /(^|\.)aqa\.org\.uk$/i,
     /(^|\.)ocr\.org\.uk$/i,

@@ -480,9 +480,7 @@ describe("GCSE notes grouping", () => {
     }
     const community = languages?.parts[3];
     expect(community?.entries).toHaveLength(3);
-    const edexcelCommunity = community?.entries.filter((entry) =>
-      entry.title.includes("Edexcel"),
-    );
+    const edexcelCommunity = community?.entries.filter((entry) => entry.title.includes("Edexcel"));
     expect(edexcelCommunity).toHaveLength(2);
     const edexcelFirstSix = edexcelCommunity?.find((entry) => entry.description.includes("132"));
     const edexcelFinalFive = edexcelCommunity?.find((entry) => entry.description.includes("110"));
@@ -705,7 +703,11 @@ describe("roadmap filtering and search inside sub-items", () => {
     expect(core[0].parts).toHaveLength(7);
     expect(core[0].entryCount).toBe(39);
 
-    const languages = filterRoadmapReleases(ROADMAP_RELEASES, "all", "French, Spanish and German notes");
+    const languages = filterRoadmapReleases(
+      ROADMAP_RELEASES,
+      "all",
+      "French, Spanish and German notes",
+    );
     expect(languages.map((release) => release.id)).toEqual(["v0.12"]);
     expect(languages[0].parts).toHaveLength(4);
     expect(languages[0].entryCount).toBe(15);

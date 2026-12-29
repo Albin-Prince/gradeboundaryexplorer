@@ -334,8 +334,7 @@ export function SubjectSearchPanel({
     const host = dialog?.parentElement;
     const siblings = host
       ? Array.from(host.children).filter(
-          (element): element is HTMLElement =>
-            element instanceof HTMLElement && element !== dialog,
+          (element): element is HTMLElement => element instanceof HTMLElement && element !== dialog,
         )
       : [];
     for (const sibling of siblings) sibling.setAttribute("inert", "");

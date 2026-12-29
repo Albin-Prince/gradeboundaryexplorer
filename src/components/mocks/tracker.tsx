@@ -250,11 +250,17 @@ function ChartDataTable({
       </summary>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full border-collapse text-left text-[11px]">
-          <caption className="pb-1 text-left text-[11px] text-[var(--text-muted)]">{caption}</caption>
+          <caption className="pb-1 text-left text-[11px] text-[var(--text-muted)]">
+            {caption}
+          </caption>
           <thead>
             <tr>
               {columns.map((column) => (
-                <th key={column} scope="col" className="border-b border-[var(--border)] px-2 py-1 font-semibold">
+                <th
+                  key={column}
+                  scope="col"
+                  className="border-b border-[var(--border)] px-2 py-1 font-semibold"
+                >
                   {column}
                 </th>
               ))}
@@ -264,7 +270,10 @@ function ChartDataTable({
             {rows.map((row, index) => (
               <tr key={index}>
                 {row.map((cell, cellIndex) => (
-                  <td key={cellIndex} className="border-b border-[var(--border)] px-2 py-1 tabular-nums">
+                  <td
+                    key={cellIndex}
+                    className="border-b border-[var(--border)] px-2 py-1 tabular-nums"
+                  >
                     {cell}
                   </td>
                 ))}
@@ -2476,7 +2485,11 @@ function GradeChart({
     <div>
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full" style={{ background: gradeColor }} aria-hidden="true" />
+          <span
+            className="h-2 w-2 rounded-full"
+            style={{ background: gradeColor }}
+            aria-hidden="true"
+          />
           <span className="text-xs font-semibold">Grade {grade}</span>
         </span>
         <span className="text-[11px] text-[var(--text-muted)]">
@@ -2554,7 +2567,12 @@ function GradeChart({
       <ChartDataTable
         caption={`Grade ${grade} boundary trend: ${boundaryMark}/${maxMark} (${Math.round(boundaryPercent)}%)`}
         columns={["Date", "Result", "Mark", "Percent"]}
-        rows={data.map((point) => [point.dateLabel, point.label, `${point.mark}/${point.maxMark}`, `${point.percent}%`])}
+        rows={data.map((point) => [
+          point.dateLabel,
+          point.label,
+          `${point.mark}/${point.maxMark}`,
+          `${point.percent}%`,
+        ])}
       />
     </div>
   );

@@ -1,10 +1,6 @@
 import { DATA, gradeForMark, type Boundaries, type SubjectData } from "@/lib/grade-utils";
 import { boundarySource, defaultTier, optionLabels } from "@/lib/subjects";
-import {
-  isGcseScience,
-  scienceDefaultTier,
-  tierBoundaryData,
-} from "@/lib/science-tiers";
+import { isGcseScience, scienceDefaultTier, tierBoundaryData } from "@/lib/science-tiers";
 
 export type SeriesBoundarySource = {
   years: { [year: string]: Boundaries };
@@ -22,7 +18,10 @@ export type BoundaryRow = {
 };
 
 /** The total a series was marked out of (some years use their own total). */
-export function seriesMax(source: { maxMark?: number; yearMax?: { [year: string]: number } }, year: string | number): number {
+export function seriesMax(
+  source: { maxMark?: number; yearMax?: { [year: string]: number } },
+  year: string | number,
+): number {
   return Number(source.yearMax?.[String(year)] ?? source.maxMark ?? 0);
 }
 
@@ -71,11 +70,7 @@ export function markNeededForGrade(
  * the same total: when a series used a different total, the mark is converted
  * proportionally first, matching the grade calculator.
  */
-export function comparableMark(
-  mark: number,
-  fromMax: number,
-  toMax: number,
-): number {
+export function comparableMark(mark: number, fromMax: number, toMax: number): number {
   if (fromMax > 0 && toMax > 0 && fromMax !== toMax) {
     return Math.round((mark / fromMax) * toMax);
   }
@@ -172,11 +167,7 @@ export type ResolvedSelection = {
   years: number[];
 };
 
-export function defaultTierFor(
-  qual: string,
-  subject: string,
-  data: SubjectData | null,
-): string {
+export function defaultTierFor(qual: string, subject: string, data: SubjectData | null): string {
   if (!data) return "";
   const raw = defaultTier(data);
   return isGcseScience(qual, subject) ? scienceDefaultTier(raw, subject) : raw;
@@ -188,7 +179,7 @@ export function defaultTierFor(
  */
 export function resolveSelection(state: DataSelection): ResolvedSelection {
   const { qual, board, subject, tier, option } = state;
-  const rawData = qual && board && subject ? DATA?.[qual]?.[board]?.[subject] ?? null : null;
+  const rawData = qual && board && subject ? (DATA?.[qual]?.[board]?.[subject] ?? null) : null;
   const view = tierBoundaryData(qual, subject, rawData);
   const tiers = view?.tiers ?? [];
   const routes = rawData ? optionLabels(rawData) : [];
@@ -200,9 +191,7 @@ export function resolveSelection(state: DataSelection): ResolvedSelection {
     (tiers.length === 1 ? tiers[0] : "") ||
     defaultTierFor(qual, subject, rawData);
   const source =
-    view && effectiveTier
-      ? boundarySource(view, effectiveTier, selectedOption || undefined)
-      : null;
+    view && effectiveTier ? boundarySource(view, effectiveTier, selectedOption || undefined) : null;
   const years = source
     ? Object.keys(source.years ?? {})
         .map(Number)

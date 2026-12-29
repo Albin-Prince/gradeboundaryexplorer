@@ -7,27 +7,27 @@ Short record of what actually shipped, what is deliberately deferred and why. St
 
 **Shipped**
 
-  - The header now reads `Grade boundaries`, `Grade calculator`, `Past papers`, `My mocks`.
-    `Grade boundaries` is the main destination and is finally in the nav; the old `Explorer` label
-    described a screen rather than a task and read like the site name.
-  - `Predictor` is now `Grade calculator`: the tool converts a real mark using published boundaries,
-    with the 2027 trend kept as a clearly labelled projection inside the page.
-  - `Courses` is now `Past papers`. The library is overwhelmingly official papers and mark schemes,
-    not taught courses; revision notes are still called notes.
-  - The comparison tool is now `Compare boundaries`. It moved out of the four-item nav (the longer
-    labels need the room) and is surfaced in the home action cards, the GCSE hub, the subject pages
-    and the footer instead.
-  - Page headings, breadcrumbs and metadata follow the same names: `Compare grade boundaries`,
-    `Grade calculator`, `Past papers and notes`, `GCSE past papers`, `AQA GCSE past papers`.
-  - Board pages no longer put a second `A` tile beside `AQA GCSE grade boundaries`, and the
-    revision-library/course-note wording no longer promises courses.
+- The header now reads `Grade boundaries`, `Grade calculator`, `Past papers`, `My mocks`.
+  `Grade boundaries` is the main destination and is finally in the nav; the old `Explorer` label
+  described a screen rather than a task and read like the site name.
+- `Predictor` is now `Grade calculator`: the tool converts a real mark using published boundaries,
+  with the 2027 trend kept as a clearly labelled projection inside the page.
+- `Courses` is now `Past papers`. The library is overwhelmingly official papers and mark schemes,
+  not taught courses; revision notes are still called notes.
+- The comparison tool is now `Compare boundaries`. It moved out of the four-item nav (the longer
+  labels need the room) and is surfaced in the home action cards, the GCSE hub, the subject pages
+  and the footer instead.
+- Page headings, breadcrumbs and metadata follow the same names: `Compare grade boundaries`,
+  `Grade calculator`, `Past papers and notes`, `GCSE past papers`, `AQA GCSE past papers`.
+- Board pages no longer put a second `A` tile beside `AQA GCSE grade boundaries`, and the
+  revision-library/course-note wording no longer promises courses.
 
 **Note**
 
-  - URLs are unchanged (`/explorer`, `/predictor`, `/courses`), so every existing link and search
-    result still lands on the same page. Only labels and headings moved.
-  - The Edexcel board has no indexed paper sets yet; its past-paper card now says `boundaries and
-    mark converter` instead of showing a blank paper count.
+- URLs are unchanged (`/explorer`, `/predictor`, `/courses`), so every existing link and search
+  result still lands on the same page. Only labels and headings moved.
+- The Edexcel board has no indexed paper sets yet; its past-paper card now says `boundaries and
+mark converter` instead of showing a blank paper count.
 
 ## 2026-11-26 — One light theme, modelled on the study sites students already use
 
@@ -909,6 +909,7 @@ or mark scheme" note; and the AQA GCSE History page lists the June 2023 Paper
 1A, 1B, 2A and 2B reports as clickable rows and shows report buttons on the
 June 2025 paper rows that have them. The rendered layout was not reviewed at
 desktop width; console logs showed no errors or warnings.
+
 ## 2026-12-23 - Series-header reports open with their own paper; Combined Science papers
 
 **What changed.** On the GCSE paper pages (`src/components/hub/PapersSection.tsx`),
@@ -930,8 +931,7 @@ subjects.
 
 Combined Science is now in the GCSE paper library on every board that
 publishes it: AQA Combined Science: Trilogy (8464, 8 series, 216 documents)
-and Synergy (8465, 8 series, 126), Edexcel Combined Science (1SC0, 6 series,
-216) and OCR Combined Science A (Gateway Science) (J250, 8 series, 273) and
+and Synergy (8465, 8 series, 126), Edexcel Combined Science (1SC0, 6 series, 216) and OCR Combined Science A (Gateway Science) (J250, 8 series, 273) and
 Combined Science B (Twenty First Century Science) (J260, 8 series, 177). The
 importers add the missing specifications (`scripts/import-aqa-papers.mjs`,
 `scripts/import-edexcel-papers.mjs` where 1SC0 shares `gcse16-science` with the
@@ -1024,11 +1024,11 @@ the old `Higher` rows to `Triple`, Combined Science (the double award) maps
 `Higher` rows to `Double Higher`, and `Foundation` stays `Foundation`. Old
 `?tier=Higher` links still work and open the matching new tier. On a science
 hub the tier buttons are Foundation, Double Higher and Triple. A tier with no
-  rows shows "No {tier} grade boundaries yet", one line that says why (for
-  example, Double Higher is the Combined Science higher tier, or a Higher-only
-  OCR page that holds the Triple entry only), and which tiers do have data; the
-  mark-to-grade calculator and calculator links are replaced by an empty
-  calculator note. Paper series on science pages are grouped
+rows shows "No {tier} grade boundaries yet", one line that says why (for
+example, Double Higher is the Combined Science higher tier, or a Higher-only
+OCR page that holds the Triple entry only), and which tiers do have data; the
+mark-to-grade calculator and calculator links are replaced by an empty
+calculator note. Paper series on science pages are grouped
 under Foundation, Double Higher and Triple, and a tier with no papers says "No
 {tier} papers for this series yet." The Combined Science pages show three tier
 cards (Foundation and Double Higher: paired grades are not in the dataset yet;

@@ -240,8 +240,7 @@ export function gcseSubjectIndex(): SubjectIndexEntry[] {
   const rank = new Map(SUBJECT_GROUPS.map((group, index) => [group.id, index]));
   return entries.sort(
     (a, b) =>
-      (rank.get(a.group) ?? 99) - (rank.get(b.group) ?? 99) ||
-      a.label.localeCompare(b.label, "en"),
+      (rank.get(a.group) ?? 99) - (rank.get(b.group) ?? 99) || a.label.localeCompare(b.label, "en"),
   );
 }
 

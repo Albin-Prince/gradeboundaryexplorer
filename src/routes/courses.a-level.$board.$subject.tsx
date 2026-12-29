@@ -2,12 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { ALevelSubjectPage } from "@/components/alevel/ALevelSubjectPage";
 import { aLevelBoard, aLevelSubject } from "@/lib/a-level-papers";
-import {
-  aLevelSubjectMeta,
-  breadcrumbJsonLd,
-  courseJsonLd,
-  pageHead,
-} from "@/lib/seo";
+import { aLevelSubjectMeta, breadcrumbJsonLd, courseJsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/courses/a-level/$board/$subject")({
   loader: ({ params }) => {
@@ -27,7 +22,11 @@ export const Route = createFileRoute("/courses/a-level/$board/$subject")({
     }
     const { board, subject } = loaderData;
     const path = `/courses/a-level/${board.name.toLowerCase()}/${subject.slug}`;
-    const meta = aLevelSubjectMeta({ board: board.name, name: subject.name, series: subject.series });
+    const meta = aLevelSubjectMeta({
+      board: board.name,
+      name: subject.name,
+      series: subject.series,
+    });
     return pageHead({
       ...meta,
       path,

@@ -187,9 +187,7 @@ describe("/api/paper", () => {
     expect(multi.headers.get("x-paper-cache")).toBe("MISS");
     expect(new Uint8Array(await multi.arrayBuffer())).toEqual(PDF_BYTES);
 
-    const backwards = await paperProxy(
-      event(urlFor(), { headers: { Range: "bytes=5-2" } }),
-    );
+    const backwards = await paperProxy(event(urlFor(), { headers: { Range: "bytes=5-2" } }));
     expect(backwards.status).toBe(200);
 
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
@@ -217,7 +215,13 @@ describe("/api/paper", () => {
 
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => new Response("<html>login</html>", { status: 200, headers: { "content-type": "text/html" } })),
+      vi.fn(
+        async () =>
+          new Response("<html>login</html>", {
+            status: 200,
+            headers: { "content-type": "text/html" },
+          }),
+      ),
     );
     const html = await paperProxy(event(urlFor("&v=2")));
     expect(html.status).toBe(415);

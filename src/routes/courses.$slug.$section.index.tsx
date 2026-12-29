@@ -76,8 +76,7 @@ export const Route = createFileRoute("/courses/$slug/$section/")({
       const count = manifest.topics.length;
       const path = `/courses/${slug}/${section}`;
       const title =
-        hydration.seo?.title ||
-        clipText(`${hydration.courseTitle} revision notes`, TITLE_MAX);
+        hydration.seo?.title || clipText(`${hydration.courseTitle} revision notes`, TITLE_MAX);
       const description =
         hydration.seo?.description ||
         clipText(

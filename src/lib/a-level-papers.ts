@@ -190,13 +190,12 @@ export function aLevelSubjectPath(board: string, subject: string): string {
 }
 
 /** Course slug for a published A-level study-notes set, when one exists. */
-export function aLevelStudyNotesCourse(
-  boardName: string,
-  subjectSlug: string,
-): string | undefined {
+export function aLevelStudyNotesCourse(boardName: string, subjectSlug: string): string | undefined {
   const board = aLevelBoard(boardName);
   if (!board) return undefined;
-  return (ALEVEL_STUDY_NOTES_COURSES as Record<string, Record<string, string>>)[board.name]?.[subjectSlug];
+  return (ALEVEL_STUDY_NOTES_COURSES as Record<string, Record<string, string>>)[board.name]?.[
+    subjectSlug
+  ];
 }
 
 export async function loadALevelSubject(

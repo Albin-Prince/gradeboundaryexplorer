@@ -36,12 +36,10 @@ function BoundaryLookupPage() {
   const year =
     yearState != null && resolved.years.includes(yearState)
       ? yearState
-      : resolved.years[0] ?? null;
+      : (resolved.years[0] ?? null);
   const grades = gradesFor(state.qual);
   const rows =
-    resolved.source && year != null
-      ? boundaryRowsForYear(resolved.source, year, grades)
-      : [];
+    resolved.source && year != null ? boundaryRowsForYear(resolved.source, year, grades) : [];
   const subjectPath =
     state.qual === "GCSE"
       ? `/gcse/${boardSlug(state.board)}/${subjectSlug(state.subject)}/`

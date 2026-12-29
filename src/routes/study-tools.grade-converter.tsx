@@ -3,10 +3,7 @@ import { useState } from "react";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { gradesFor } from "@/lib/grade-utils";
-import {
-  convertGradeBetweenSeries,
-  gradeComparisonTable,
-} from "@/lib/study-tools";
+import { convertGradeBetweenSeries, gradeComparisonTable } from "@/lib/study-tools";
 import {
   SelectField,
   SubjectControls,
@@ -44,16 +41,16 @@ function GradeConverterPage() {
       : years.length > 0
         ? years[years.length - 1]
         : null;
-  const toYear = toState != null && years.includes(toState) ? toState : years[0] ?? null;
+  const toYear = toState != null && years.includes(toState) ? toState : (years[0] ?? null);
   const fromBoundaries =
-    fromYear != null && resolved.source ? resolved.source.years?.[String(fromYear)] ?? {} : {};
+    fromYear != null && resolved.source ? (resolved.source.years?.[String(fromYear)] ?? {}) : {};
   const fromGrades = gradesFor(state.qual).filter((grade) => fromBoundaries[grade] != null);
   const preferredGrade = state.qual === "GCSE" ? "7" : "A";
   const grade = fromGrades.includes(gradeState)
     ? gradeState
     : fromGrades.includes(preferredGrade)
       ? preferredGrade
-      : fromGrades[0] ?? "";
+      : (fromGrades[0] ?? "");
 
   const conversion =
     resolved.source && fromYear != null && toYear != null && grade
@@ -274,7 +271,9 @@ function GradeConverterPage() {
                           ) : (
                             <>
                               {row.fromMark}{" "}
-                              <span className="text-xs text-slate-500">({pctLabel(row.fromPct)})</span>
+                              <span className="text-xs text-slate-500">
+                                ({pctLabel(row.fromPct)})
+                              </span>
                             </>
                           )}
                         </td>
@@ -284,12 +283,18 @@ function GradeConverterPage() {
                           ) : (
                             <>
                               {row.toMark}{" "}
-                              <span className="text-xs text-slate-500">({pctLabel(row.toPct)})</span>
+                              <span className="text-xs text-slate-500">
+                                ({pctLabel(row.toPct)})
+                              </span>
                             </>
                           )}
                         </td>
                         <td className="font-mono-num py-2 text-slate-700">
-                          {row.delta == null ? "—" : row.delta > 0 ? `+${row.delta}` : String(row.delta)}
+                          {row.delta == null
+                            ? "—"
+                            : row.delta > 0
+                              ? `+${row.delta}`
+                              : String(row.delta)}
                         </td>
                       </tr>
                     ))}

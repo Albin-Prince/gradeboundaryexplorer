@@ -35,7 +35,7 @@ export function initialSelection(wanted?: Partial<DataSelection>): DataSelection
       ? wanted.board
       : boards.includes("AQA")
         ? "AQA"
-        : boards[0] ?? "";
+        : (boards[0] ?? "");
   const subject = pickSubject(qual, board, wanted?.subject);
   const raw = DATA[qual]?.[board]?.[subject] ?? null;
   return {
@@ -53,9 +53,7 @@ export function useSubjectSelection(wanted?: Partial<DataSelection>) {
   const boards = useMemo(() => sortBoards(Object.keys(DATA[state.qual] ?? {})), [state.qual]);
   const subjects = useMemo(
     () =>
-      [...Object.keys(DATA[state.qual]?.[state.board] ?? {})].sort((a, b) =>
-        a.localeCompare(b),
-      ),
+      [...Object.keys(DATA[state.qual]?.[state.board] ?? {})].sort((a, b) => a.localeCompare(b)),
     [state.qual, state.board],
   );
   const name = state.qual === "GCSE" ? subjectLabel(state.board, state.subject) : state.subject;
@@ -64,12 +62,11 @@ export function useSubjectSelection(wanted?: Partial<DataSelection>) {
   const setQual = (qual: string) => {
     setState((previous) => {
       const nextBoards = sortBoards(Object.keys(DATA[qual] ?? {}));
-      const board =
-        nextBoards.includes(previous.board)
-          ? previous.board
-          : nextBoards.includes("AQA")
-            ? "AQA"
-            : nextBoards[0] ?? "";
+      const board = nextBoards.includes(previous.board)
+        ? previous.board
+        : nextBoards.includes("AQA")
+          ? "AQA"
+          : (nextBoards[0] ?? "");
       const subject = pickSubject(qual, board, previous.subject);
       const raw = DATA[qual]?.[board]?.[subject] ?? null;
       return { qual, board, subject, tier: defaultTierFor(qual, subject, raw), option: "" };
@@ -177,11 +174,7 @@ export function SelectField({
   );
 }
 
-export function SubjectControls({
-  selection,
-}: {
-  selection: SubjectSelectionController;
-}) {
+export function SubjectControls({ selection }: { selection: SubjectSelectionController }) {
   const {
     state,
     resolved,

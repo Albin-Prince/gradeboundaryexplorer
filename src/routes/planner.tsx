@@ -724,8 +724,9 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                     {weakTopics.length > 0
                       ? "Weak topics from your mock results come first in each subject."
                       : `Log mock results in ${isStudyTool ? "the mock tracker" : "My progress"} to focus the plan on your weakest topics.`}{" "}
-                    Use the notes link on each block to open the matching topic note, or subject notes
-                    when only the course index is known (for example on a weak-topic paper link).
+                    Use the notes link on each block to open the matching topic note, or subject
+                    notes when only the course index is known (for example on a weak-topic paper
+                    link).
                   </p>
                 </div>
                 {plan.weeks.length > 0 ? (
@@ -866,7 +867,9 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                                         className="h-3.5 w-3.5 shrink-0"
                                         aria-hidden="true"
                                       />
-                                      {block.notesKind === "topic" ? "Topic notes" : "Subject notes"}
+                                      {block.notesKind === "topic"
+                                        ? "Topic notes"
+                                        : "Subject notes"}
                                     </a>
                                   ) : (
                                     <span className="inline-flex min-h-11 items-center text-xs text-muted-foreground sm:min-h-9">

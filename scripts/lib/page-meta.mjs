@@ -335,9 +335,7 @@ export function courseBoardMeta(board, count) {
 export function notesCourseLabel(manifest, courseTitle) {
   let label = cleanText(courseTitle);
   if (!label) {
-    label = [manifest?.board, manifest?.qualification, manifest?.subject]
-      .filter(Boolean)
-      .join(" ");
+    label = [manifest?.board, manifest?.qualification, manifest?.subject].filter(Boolean).join(" ");
   }
   if (label.length > 34) {
     const board = cleanText(manifest?.board);
@@ -351,9 +349,7 @@ export function notesCourseLabel(manifest, courseTitle) {
 export function notesTitleContext(manifest, courseTitle) {
   let label = cleanText(courseTitle);
   if (!label) {
-    label = [manifest?.board, manifest?.qualification, manifest?.subject]
-      .filter(Boolean)
-      .join(" ");
+    label = [manifest?.board, manifest?.qualification, manifest?.subject].filter(Boolean).join(" ");
   }
   label = label.replace(/\s*\(Foundation\)$/i, " F").replace(/\s*\(Higher\)$/i, " H");
   label = label.replace(/\s*\(Short Course\)$/i, " SC");
@@ -414,7 +410,10 @@ const SLUG_ACRONYMS = new Set([
 function trimWords(value, max) {
   const text = cleanText(value);
   if (text.length <= max) return text;
-  let out = text.slice(0, max).replace(/\s+\S*$/, "").trim();
+  let out = text
+    .slice(0, max)
+    .replace(/\s+\S*$/, "")
+    .trim();
   for (let i = 0; i < 3; i += 1) {
     const match = out.match(
       /[\s,;:—–-]+(and|or|but|with|without|for|from|to|of|in|on|at|by|as|including|plus|where|when|that|which|who|than|into|the|a|an|you|it|is|are|was|were|be|been|can|could|will|would|should|may|might|must|do|does|did|have|has|had|not|they|we|he|she|its|this|these|those|how|why|what)$/i,
@@ -587,7 +586,10 @@ export function noteDescription(manifest, courseTitle, topic, summary, slug) {
   } else {
     for (const prefix of [rawTitle, title]) {
       if (prefix && text.toLowerCase().startsWith(prefix.toLowerCase())) {
-        text = text.slice(prefix.length).replace(/^[\s:–—-]+/, "").trim();
+        text = text
+          .slice(prefix.length)
+          .replace(/^[\s:–—-]+/, "")
+          .trim();
       }
     }
   }
@@ -611,7 +613,10 @@ export function noteDescriptionVariant(manifest, courseTitle, topic, summary) {
   const slugWords = cleanText(String(topic.slug || "").replace(/[-_]+/g, " "));
   const prefix = `Free ${context} notes${code ? ` (${code})` : ""}: `;
   const body = cleanText(summary) || title;
-  return clipSentence(`${prefix}${title ? `${title}. ` : ""}${body} (${slugWords})`, DESCRIPTION_MAX);
+  return clipSentence(
+    `${prefix}${title ? `${title}. ` : ""}${body} (${slugWords})`,
+    DESCRIPTION_MAX,
+  );
 }
 
 export function notesListMeta(manifest, courseTitle, count) {

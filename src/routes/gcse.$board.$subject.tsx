@@ -97,7 +97,8 @@ export const Route = createFileRoute("/gcse/$board/$subject")({
       .sort((a, b) => b - a);
     const latestYear = years[0];
     const meta = gcseSubjectMeta({ board, name, latestYear });
-    const latestBoundaries = (dataTier && latestYear != null ? data.years?.[dataTier]?.[String(latestYear)] : null) ?? {};
+    const latestBoundaries =
+      (dataTier && latestYear != null ? data.years?.[dataTier]?.[String(latestYear)] : null) ?? {};
     const maxMark =
       (dataTier && latestYear != null
         ? (data.year_max?.[dataTier]?.[String(latestYear)] ?? data.max_mark?.[dataTier])
@@ -540,7 +541,12 @@ function BoundaryHubPage({
                     />
                   }
                 >
-                  <BoundariesTrendChart qual="GCSE" data={view} tier={tier} option={selectedOption} />
+                  <BoundariesTrendChart
+                    qual="GCSE"
+                    data={view}
+                    tier={tier}
+                    option={selectedOption}
+                  />
                 </Suspense>
                 <div id="calculator" className="scroll-mt-24">
                   <GradeCalculator qual="GCSE" data={view} tier={tier} option={selectedOption} />

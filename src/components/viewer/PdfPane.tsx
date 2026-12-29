@@ -317,10 +317,7 @@ export function PdfPane({ src }: { src: string }) {
 
         {error && (
           <div className="absolute inset-0 grid place-items-center p-6">
-            <div
-              role="alert"
-              className="max-w-sm rounded-xl bg-card p-5 text-center shadow-lg"
-            >
+            <div role="alert" className="max-w-sm rounded-xl bg-card p-5 text-center shadow-lg">
               <p className="text-sm font-semibold">{error}</p>
               <p className="mt-1 text-xs text-muted-foreground">
                 {error === OFFLINE_ERROR

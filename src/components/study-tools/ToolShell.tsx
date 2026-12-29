@@ -16,7 +16,10 @@ export function ToolHero({
   return (
     <section className="hero-surface border-b border-violet-100">
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground"
+        >
           <Link to="/" className="hover:text-primary">
             Home
           </Link>
@@ -48,8 +51,16 @@ export function ToolSubnav({ current }: { current: string }) {
     { id: "hub", label: "All tools", href: "/study-tools/" },
     { id: "lookup", label: "Boundary lookup", href: "/study-tools/boundary-lookup/" },
     { id: "mark-needed", label: "What mark do I need?", href: "/study-tools/mark-needed/" },
-    { id: "converter", label: "Old ↔ new boundary converter", href: "/study-tools/grade-converter/" },
-    { id: "old-new", label: "Old to new GCSE grades", href: "/study-tools/grade-converter-old-new/" },
+    {
+      id: "converter",
+      label: "Old ↔ new boundary converter",
+      href: "/study-tools/grade-converter/",
+    },
+    {
+      id: "old-new",
+      label: "Old to new GCSE grades",
+      href: "/study-tools/grade-converter-old-new/",
+    },
     { id: "exam-timetable", label: "Exam timetable", href: "/study-tools/exam-timetable/" },
     { id: "revision-planner", label: "Revision planner", href: "/study-tools/revision-planner/" },
     { id: "mock-tracker", label: "Mock tracker", href: "/study-tools/mock-tracker/" },

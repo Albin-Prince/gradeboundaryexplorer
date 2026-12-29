@@ -397,41 +397,41 @@ export function PapersSection({
               {expanded && (
                 <div id={panelId}>
                   {tierGroups && rows.length > 0 ? (
-                  <div className="border-t border-border">
-                    {tierGroups.map((group) => (
-                      <div key={group.tier} className="border-b border-border last:border-b-0">
-                        <div className="flex items-center justify-between gap-2 bg-[#f8fafc]/70 px-4 py-1.5">
-                          <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
-                            {group.tier}
-                          </h3>
-                          <span className="font-mono-num text-[11px] text-muted-foreground">
-                            {group.papers.length === 0
-                              ? "No data yet"
-                              : `${group.papers.length} paper${group.papers.length === 1 ? "" : "s"}`}
-                          </span>
+                    <div className="border-t border-border">
+                      {tierGroups.map((group) => (
+                        <div key={group.tier} className="border-b border-border last:border-b-0">
+                          <div className="flex items-center justify-between gap-2 bg-[#f8fafc]/70 px-4 py-1.5">
+                            <h3 className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                              {group.tier}
+                            </h3>
+                            <span className="font-mono-num text-[11px] text-muted-foreground">
+                              {group.papers.length === 0
+                                ? "No data yet"
+                                : `${group.papers.length} paper${group.papers.length === 1 ? "" : "s"}`}
+                            </span>
+                          </div>
+                          {group.papers.length === 0 ? (
+                            <p className="px-4 py-3 text-sm text-muted-foreground">
+                              No {group.tier} papers for this series yet.
+                            </p>
+                          ) : (
+                            <ul className="divide-y divide-border border-t border-border">
+                              {group.papers.map(renderPaper)}
+                            </ul>
+                          )}
                         </div>
-                        {group.papers.length === 0 ? (
-                          <p className="px-4 py-3 text-sm text-muted-foreground">
-                            No {group.tier} papers for this series yet.
-                          </p>
-                        ) : (
-                          <ul className="divide-y divide-border border-t border-border">
-                            {group.papers.map(renderPaper)}
-                          </ul>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <ul className="divide-y divide-border border-t border-border">
-                    {paperRows.length === 0 && (
-                      <li className="px-4 py-3 text-sm text-muted-foreground">
-                        No question paper or mark scheme published for this series.
-                      </li>
-                    )}
-                    {rows.map(renderPaper)}
-                  </ul>
-                )}
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="divide-y divide-border border-t border-border">
+                      {paperRows.length === 0 && (
+                        <li className="px-4 py-3 text-sm text-muted-foreground">
+                          No question paper or mark scheme published for this series.
+                        </li>
+                      )}
+                      {rows.map(renderPaper)}
+                    </ul>
+                  )}
                 </div>
               )}
             </div>

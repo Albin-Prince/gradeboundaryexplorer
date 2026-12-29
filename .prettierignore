@@ -7,3 +7,10 @@ package-lock.json
 bun.lock
 routeTree.gen.ts
 .cache
+notes
+public/data
+src/data
+data/legacy
+scripts/aqa-archive.json
+scripts/aqa-archive-june.json
+scripts/ocr-archive.json

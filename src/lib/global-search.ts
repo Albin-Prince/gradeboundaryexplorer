@@ -21,7 +21,11 @@ function parseIndex(data: CompactIndex): GlobalSearchHit[] {
   const entries: GlobalSearchHit[] = [];
   const courses = Array.isArray(data?.courses) ? data.courses : [];
   for (const [title, slug, sectionSlug, board, qual, subject, spec] of courses) {
-    const subtitle = ["Course page", [board, qual, subject].filter(Boolean).join(" "), spec ? `(${spec})` : ""]
+    const subtitle = [
+      "Course page",
+      [board, qual, subject].filter(Boolean).join(" "),
+      spec ? `(${spec})` : "",
+    ]
       .filter(Boolean)
       .join(" · ");
     entries.push({
@@ -31,11 +35,20 @@ function parseIndex(data: CompactIndex): GlobalSearchHit[] {
       url: `/courses/${slug}/`,
       code: "Course",
       board,
-      searchText: `${title} ${board} ${qual} ${subject} ${spec} ${slug} ${sectionSlug}`.toLowerCase(),
+      searchText:
+        `${title} ${board} ${qual} ${subject} ${spec} ${slug} ${sectionSlug}`.toLowerCase(),
     });
   }
   const notes = Array.isArray(data?.notes) ? data.notes : [];
-  for (const [courseIndex, title, noteSlug, specCode, chapterTitle, topicTitle, description] of notes) {
+  for (const [
+    courseIndex,
+    title,
+    noteSlug,
+    specCode,
+    chapterTitle,
+    topicTitle,
+    description,
+  ] of notes) {
     const course = courses[courseIndex];
     if (!course) continue;
     const [courseTitle, slug, sectionSlug, board, qual, subject] = course;
@@ -47,7 +60,8 @@ function parseIndex(data: CompactIndex): GlobalSearchHit[] {
       url: `/courses/${slug}/${sectionSlug}/${noteSlug}/`,
       code: specCode || "Note",
       board,
-      searchText: `${title} ${courseTitle} ${board} ${qual} ${subject} ${specCode} ${chapterTitle} ${topicTitle} ${description}`.toLowerCase(),
+      searchText:
+        `${title} ${courseTitle} ${board} ${qual} ${subject} ${specCode} ${chapterTitle} ${topicTitle} ${description}`.toLowerCase(),
     });
   }
   return entries;

@@ -37,25 +37,23 @@ function MarkNeededPage() {
   const year =
     yearState != null && resolved.years.includes(yearState)
       ? yearState
-      : resolved.years[0] ?? null;
+      : (resolved.years[0] ?? null);
   const allGrades = gradesFor(state.qual);
   const boundaries =
-    year != null && resolved.source ? resolved.source.years?.[String(year)] ?? {} : {};
+    year != null && resolved.source ? (resolved.source.years?.[String(year)] ?? {}) : {};
   const availableGrades = allGrades.filter((grade) => boundaries[grade] != null);
   const preferredGrade = state.qual === "GCSE" ? "7" : "A";
   const grade = availableGrades.includes(gradeState)
     ? gradeState
     : availableGrades.includes(preferredGrade)
       ? preferredGrade
-      : availableGrades[0] ?? "";
+      : (availableGrades[0] ?? "");
   const needed =
     resolved.source && year != null && grade
       ? markNeededForGrade(resolved.source, year, grade)
       : null;
   const rows =
-    resolved.source && year != null
-      ? boundaryRowsForYear(resolved.source, year, allGrades)
-      : [];
+    resolved.source && year != null ? boundaryRowsForYear(resolved.source, year, allGrades) : [];
   const routeLabel = resolved.selectedOption
     ? `Route ${resolved.selectedOption}`
     : resolved.effectiveTier;
@@ -164,10 +162,7 @@ function MarkNeededPage() {
         </div>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a
-            href={calculatorPath}
-            className="btn btn-primary btn-sm"
-          >
+          <a href={calculatorPath} className="btn btn-primary btn-sm">
             {state.qual === "GCSE" ? "Turn a mark into a grade" : "Open the grade calculator"}
           </a>
           <a

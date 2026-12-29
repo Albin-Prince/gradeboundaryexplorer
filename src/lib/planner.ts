@@ -196,12 +196,7 @@ export function normalizeQual(value: string): string {
   return trimmed;
 }
 
-export function makeSubjectId(
-  qual: string,
-  board: string,
-  subject: string,
-  tier = "",
-): string {
+export function makeSubjectId(qual: string, board: string, subject: string, tier = ""): string {
   const base = `${normalizeQual(qual)}|${board.trim()}|${subject.trim()}`;
   return tier.trim() ? `${base}|${tier.trim()}` : base;
 }
@@ -233,7 +228,9 @@ function normalizeSubject(raw: unknown): PlannerSubject | null {
     : "";
   const tier = cleanText(item.tier, 20);
   const id = cleanText(item.id, 240) || makeSubjectId(qual, board, subject, tier);
-  return tier ? { id, qual, board, subject, tier, examDate } : { id, qual, board, subject, examDate };
+  return tier
+    ? { id, qual, board, subject, tier, examDate }
+    : { id, qual, board, subject, examDate };
 }
 
 /** Accepts unknown JSON and always returns a safe, usable planner object. */

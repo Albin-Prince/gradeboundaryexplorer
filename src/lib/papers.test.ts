@@ -181,11 +181,24 @@ describe("document link policy", () => {
     const subject = DATA.Edexcel["Chinese (Foundation) (1F 2F 3F 4F)"];
     const dual = [
       ["2021-nov", "Paper 1H", "1CN0_1H_Cantonese_Extra.mp3", "1CN0_1H_Mandarin_Extra.mp3"],
-      ["2020-nov", "Paper 1F", "Extra_time_2011_1CN0_1F_Mandarin.mp3", "Extra_time_2011_1CN0_1F_Cantonese.mp3"],
-      ["2020-nov", "Paper 1H", "Extra_time_2011_1CN0_1H_Cantonese.mp3", "Extra_time_2011_1CN0_1H_Mandarin.mp3"],
+      [
+        "2020-nov",
+        "Paper 1F",
+        "Extra_time_2011_1CN0_1F_Mandarin.mp3",
+        "Extra_time_2011_1CN0_1F_Cantonese.mp3",
+      ],
+      [
+        "2020-nov",
+        "Paper 1H",
+        "Extra_time_2011_1CN0_1H_Cantonese.mp3",
+        "Extra_time_2011_1CN0_1H_Mandarin.mp3",
+      ],
     ] as const;
     for (const [seriesId, code, first, second] of dual) {
-      const paper = paperOf(subject.papers.find((row) => row.id === seriesId)!, code);
+      const paper = paperOf(
+        subject.papers.find((row) => row.id === seriesId)!,
+        code,
+      );
       expect(paper.audioExtra).toMatch(new RegExp(first.replace(/\./g, "\\.") + "$"));
       expect(paper.audioExtraAlt).toMatch(new RegExp(second.replace(/\./g, "\\.") + "$"));
       const alt = materialLinks(paper).find((link) => link.key === "audioExtraAlt");
@@ -212,7 +225,12 @@ describe("document link policy", () => {
       expect(series.label).toBe("Sample set");
       expect(series.papers).toHaveLength(8);
       expect(seriesMaterials(series)).toHaveLength(1);
-      const total = countDocuments({ board: "Edexcel", subject: subjectName, page: "", papers: subject.papers });
+      const total = countDocuments({
+        board: "Edexcel",
+        subject: subjectName,
+        page: "",
+        papers: subject.papers,
+      });
       expect(total).toBe(13);
       for (const paper of series.papers) {
         expect(paper.qp).toMatch(/\.pdf$/i);

@@ -42,9 +42,7 @@ for (const file of files) {
     (html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || [])[1] || "",
   );
   const canonical = (html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]*)"/) || [])[1] || "";
-  const ogTitle = decode(
-    (html.match(/property="og:title" content="([^"]*)"/) || [])[1] || "",
-  );
+  const ogTitle = decode((html.match(/property="og:title" content="([^"]*)"/) || [])[1] || "");
   const ogDescription = decode(
     (html.match(/property="og:description" content="([^"]*)"/) || [])[1] || "",
   );
@@ -58,7 +56,9 @@ for (const file of files) {
     (html.match(/name="twitter:description" content="([^"]*)"/) || [])[1] || "",
   );
   const twitterImage = (html.match(/name="twitter:image" content="([^"]*)"/) || [])[1] || "";
-  const ld = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  const ld = [
+    ...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g),
+  ];
   const ldTypes = [];
   for (const match of ld) {
     try {
@@ -131,9 +131,7 @@ const invalidLd = rows.filter((r) => r.ldTypes.includes("INVALID"));
 const noLd = rows.filter((r) => r.ldTypes.length === 0);
 const missingBreadcrumb = rows.filter((r) => !r.ldTypes.includes("BreadcrumbList"));
 const missingHomeLd = rows.filter(
-  (r) =>
-    r.rel === "/" &&
-    (!r.ldTypes.includes("Organization") || !r.ldTypes.includes("WebSite")),
+  (r) => r.rel === "/" && (!r.ldTypes.includes("Organization") || !r.ldTypes.includes("WebSite")),
 );
 const notePagePattern = /^\/courses\/[^/]+\/study-notes\/[^/]+$/;
 const noteListPattern = /^\/courses\/[^/]+\/study-notes$/;
@@ -143,8 +141,7 @@ const missingArticle = rows.filter(
 );
 const missingCourse = rows.filter(
   (r) =>
-    (coursePagePattern.test(r.rel) || noteListPattern.test(r.rel)) &&
-    !r.ldTypes.includes("Course"),
+    (coursePagePattern.test(r.rel) || noteListPattern.test(r.rel)) && !r.ldTypes.includes("Course"),
 );
 const missingCollection = rows.filter(
   (r) => noteListPattern.test(r.rel) && !r.ldTypes.includes("CollectionPage"),
@@ -183,7 +180,10 @@ if (process.argv.includes("--json")) {
   }
   console.log("\nDUPLICATE TITLES");
   for (const [title, count] of [...titles.entries()].filter(([, n]) => n > 1).slice(0, 40)) {
-    const examples = rows.filter((r) => r.title === title).slice(0, 4).map((r) => r.rel);
+    const examples = rows
+      .filter((r) => r.title === title)
+      .slice(0, 4)
+      .map((r) => r.rel);
     console.log(`${count}\t${title.length}\t${title}\t${examples.join(", ")}`);
   }
   console.log("\nLONG DESCRIPTIONS (sample)");
@@ -194,20 +194,56 @@ if (process.argv.includes("--json")) {
   for (const [description, count] of [...descriptions.entries()]
     .filter(([, n]) => n > 1)
     .slice(0, 30)) {
-    const examples = rows.filter((r) => r.description === description).slice(0, 4).map((r) => r.rel);
+    const examples = rows
+      .filter((r) => r.description === description)
+      .slice(0, 4)
+      .map((r) => r.rel);
     console.log(`${count}\t${description.length}\t${description}\t${examples.join(", ")}`);
   }
-  console.log("\nMISSING CANONICAL", missingCanonical.slice(0, 10).map((r) => r.rel));
-  console.log("WRONG CANONICAL", wrongCanonical.slice(0, 10).map((r) => `${r.rel} -> ${r.canonical}`));
-  console.log("MISSING SOCIAL", missingSocial.slice(0, 10).map((r) => r.rel));
-  console.log("SOCIAL MISMATCH", socialMismatch.slice(0, 10).map((r) => r.rel));
-  console.log("INVALID LD", invalidLd.slice(0, 10).map((r) => r.rel));
-  console.log("NO LD", noLd.slice(0, 20).map((r) => r.rel));
-  console.log("MISSING BREADCRUMB", missingBreadcrumb.slice(0, 10).map((r) => r.rel));
-  console.log("MISSING HOME LD", missingHomeLd.slice(0, 10).map((r) => r.rel));
-  console.log("MISSING ARTICLE", missingArticle.slice(0, 10).map((r) => r.rel));
-  console.log("MISSING COURSE", missingCourse.slice(0, 10).map((r) => r.rel));
-  console.log("MISSING COLLECTION", missingCollection.slice(0, 10).map((r) => r.rel));
+  console.log(
+    "\nMISSING CANONICAL",
+    missingCanonical.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "WRONG CANONICAL",
+    wrongCanonical.slice(0, 10).map((r) => `${r.rel} -> ${r.canonical}`),
+  );
+  console.log(
+    "MISSING SOCIAL",
+    missingSocial.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "SOCIAL MISMATCH",
+    socialMismatch.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "INVALID LD",
+    invalidLd.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "NO LD",
+    noLd.slice(0, 20).map((r) => r.rel),
+  );
+  console.log(
+    "MISSING BREADCRUMB",
+    missingBreadcrumb.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "MISSING HOME LD",
+    missingHomeLd.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "MISSING ARTICLE",
+    missingArticle.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "MISSING COURSE",
+    missingCourse.slice(0, 10).map((r) => r.rel),
+  );
+  console.log(
+    "MISSING COLLECTION",
+    missingCollection.slice(0, 10).map((r) => r.rel),
+  );
   console.log("\nSAMPLE ROWS");
   const samples = [
     "/",
@@ -237,6 +273,8 @@ if (process.argv.includes("--json")) {
 
 const failureKeys = Object.keys(summary).filter((key) => key !== "pages" && summary[key] > 0);
 if (failureKeys.length > 0) {
-  console.error(`Metadata audit failed: ${failureKeys.map((key) => `${key}=${summary[key]}`).join(", ")}`);
+  console.error(
+    `Metadata audit failed: ${failureKeys.map((key) => `${key}=${summary[key]}`).join(", ")}`,
+  );
   process.exitCode = 1;
 }

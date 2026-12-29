@@ -387,7 +387,10 @@ function PageView() {
           </div>
           <div className="card-panel p-5">
             {!scrolledToBottom ? (
-              <p role="status" className="mb-3 text-sm font-medium text-amber-700 dark:text-amber-300">
+              <p
+                role="status"
+                className="mb-3 text-sm font-medium text-amber-700 dark:text-amber-300"
+              >
                 Scroll to the bottom of the terms to continue.
               </p>
             ) : (

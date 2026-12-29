@@ -268,97 +268,97 @@ function ViewerPage() {
       >
         <h1 className="sr-only">Past paper viewer: {heading}</h1>
         {docs.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-[#f8fafc] px-2 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
-          <nav
-            aria-label="Documents"
-            className="flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-border bg-muted p-0.5"
-          >
-            {docs.map((doc) => {
-              const isActive = doc.key === active?.key;
-              // Keep the split open, but never show the same document twice.
-              const nextSplit = companion
-                ? companion.key === doc.key
-                  ? docs.find((other) => other.key !== doc.key)?.key
-                  : companion.key
-                : undefined;
-              return (
-                <Link
-                  key={doc.key}
-                  to="/viewer/"
-                  search={withSearch({ src: doc.url, doc: doc.key, split: nextSplit })}
-                  replace
-                  className={`pressable inline-flex min-h-11 shrink-0 items-center rounded px-3 text-xs font-semibold transition-colors sm:min-h-0 sm:py-1 ${
-                    isActive
-                      ? "bg-card text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  <span className="hidden sm:inline">{doc.label}</span>
-                  <span className="sm:hidden">{doc.short}</span>
-                </Link>
-              );
-            })}
-          </nav>
-
-          {docs.length > 1 && (
-            <button
-              type="button"
-              onClick={toggleSplit}
-              aria-pressed={Boolean(companion)}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors sm:min-h-0 sm:px-3 sm:py-1.5 ${
-                companion
-                  ? "border-primary bg-accent text-primary"
-                  : "border-border bg-white text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-[#f8fafc] px-2 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+            <nav
+              aria-label="Documents"
+              className="flex min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-md border border-border bg-muted p-0.5"
             >
-              {companion ? (
-                <Square className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              {companion ? "Single view" : "Split view"}
-            </button>
-          )}
+              {docs.map((doc) => {
+                const isActive = doc.key === active?.key;
+                // Keep the split open, but never show the same document twice.
+                const nextSplit = companion
+                  ? companion.key === doc.key
+                    ? docs.find((other) => other.key !== doc.key)?.key
+                    : companion.key
+                  : undefined;
+                return (
+                  <Link
+                    key={doc.key}
+                    to="/viewer/"
+                    search={withSearch({ src: doc.url, doc: doc.key, split: nextSplit })}
+                    replace
+                    className={`pressable inline-flex min-h-11 shrink-0 items-center rounded px-3 text-xs font-semibold transition-colors sm:min-h-0 sm:py-1 ${
+                      isActive
+                        ? "bg-card text-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    <span className="hidden sm:inline">{doc.label}</span>
+                    <span className="sm:hidden">{doc.short}</span>
+                  </Link>
+                );
+              })}
+            </nav>
 
-          {companion && (
-            <label className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:ml-auto">
-              <span className="hidden sm:inline">Alongside:</span>
-              <select
-                value={companion.key}
-                aria-label="Second document alongside"
-                onChange={(event) =>
-                  navigate({
-                    to: "/viewer/",
-                    search: withSearch({ split: event.target.value }),
-                    replace: true,
-                  })
-                }
-                className="h-11 min-w-0 max-w-full rounded-md border border-border bg-card px-2.5 text-xs font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 sm:h-auto sm:py-1"
+            {docs.length > 1 && (
+              <button
+                type="button"
+                onClick={toggleSplit}
+                aria-pressed={Boolean(companion)}
+                className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold transition-colors sm:min-h-0 sm:px-3 sm:py-1.5 ${
+                  companion
+                    ? "border-primary bg-accent text-primary"
+                    : "border-border bg-white text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`}
               >
-                {docs
-                  .filter((doc) => doc.key !== active?.key)
-                  .map((doc) => (
-                    <option key={doc.key} value={doc.key}>
-                      {doc.label}
-                    </option>
-                  ))}
-              </select>
-            </label>
+                {companion ? (
+                  <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {companion ? "Single view" : "Split view"}
+              </button>
+            )}
+
+            {companion && (
+              <label className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:ml-auto">
+                <span className="hidden sm:inline">Alongside:</span>
+                <select
+                  value={companion.key}
+                  aria-label="Second document alongside"
+                  onChange={(event) =>
+                    navigate({
+                      to: "/viewer/",
+                      search: withSearch({ split: event.target.value }),
+                      replace: true,
+                    })
+                  }
+                  className="h-11 min-w-0 max-w-full rounded-md border border-border bg-card px-2.5 text-xs font-semibold text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 sm:h-auto sm:py-1"
+                >
+                  {docs
+                    .filter((doc) => doc.key !== active?.key)
+                    .map((doc) => (
+                      <option key={doc.key} value={doc.key}>
+                        {doc.label}
+                      </option>
+                    ))}
+                </select>
+              </label>
+            )}
+          </div>
+        )}
+
+        <div className="min-h-0 min-w-0 flex-1 overflow-hidden bg-muted">
+          {companion ? (
+            <div className="grid h-full min-h-0 min-w-0 grid-cols-1 grid-rows-2 gap-px bg-border sm:grid-cols-2 sm:grid-rows-1">
+              <Pane label={active?.label ?? "Document"} url={src} />
+              <Pane label={companion.label} url={companion.url} />
+            </div>
+          ) : (
+            <Pane label={active?.label ?? "Document"} url={src} />
           )}
         </div>
-      )}
-
-      <div className="min-h-0 min-w-0 flex-1 overflow-hidden bg-muted">
-        {companion ? (
-          <div className="grid h-full min-h-0 min-w-0 grid-cols-1 grid-rows-2 gap-px bg-border sm:grid-cols-2 sm:grid-rows-1">
-            <Pane label={active?.label ?? "Document"} url={src} />
-            <Pane label={companion.label} url={companion.url} />
-          </div>
-        ) : (
-          <Pane label={active?.label ?? "Document"} url={src} />
-        )}
-      </div>
       </main>
     </div>
   );

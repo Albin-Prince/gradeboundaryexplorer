@@ -668,7 +668,14 @@ describe("revision notes links", () => {
       version: 1,
       hoursPerWeek: 6,
       subjects: [
-        { id, qual: "GCSE", board: "AQA", subject: "Mathematics", tier: "Higher", examDate: "2027-06-01" },
+        {
+          id,
+          qual: "GCSE",
+          board: "AQA",
+          subject: "Mathematics",
+          tier: "Higher",
+          examDate: "2027-06-01",
+        },
       ],
     });
     expect(data.subjects[0].id).toBe(id);

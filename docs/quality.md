@@ -61,6 +61,7 @@ JSON-LD sample: Home has Organization, WebSite and BreadcrumbList; GCSE subject 
   - note page 390: 29 stops, 26 unique, 0 failures.
 
   All four passes had 0 failures and no focus traps; every focused control had a visible outline or ring.
+
 - **Regression test**: `src/a11y.test.ts` runs axe-core in jsdom against 15 static page types, including a note page, and is part of `npm test`. Colour contrast and region coverage are left to the real-browser audit because jsdom has no layout.
 
 ### Failures found and fixed

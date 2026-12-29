@@ -162,7 +162,8 @@ export function isAudioDocument(url: string): boolean {
     if (parsed.username || parsed.password) return false;
     const host = parsed.hostname.toLowerCase();
     const boardAudio =
-      BOARD_HOSTS.some((pattern) => pattern.test(host)) && /\.(mp3|m4a|wav)$/i.test(parsed.pathname);
+      BOARD_HOSTS.some((pattern) => pattern.test(host)) &&
+      /\.(mp3|m4a|wav)$/i.test(parsed.pathname);
     const sanityAudio =
       host === SANITY_HOST &&
       parsed.pathname.startsWith(SANITY_FILES_PREFIX) &&

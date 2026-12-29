@@ -51,11 +51,12 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
       hydration.sectionSlug === params.section &&
       hydration.topicSlug === params.topic
     ) {
-    const found = findTopicBySlug(hydration.manifest, params.topic);
+      const found = findTopicBySlug(hydration.manifest, params.topic);
       if (found) {
         const manifest = hydration.manifest;
         const path = `/courses/${slug}/${section}/${topic}`;
-        const summary = found.topic.description ||
+        const summary =
+          found.topic.description ||
           (hydration.markdown ? extractNoteDescription(hydration.markdown, 150) : "") ||
           found.topic.title;
         const title =

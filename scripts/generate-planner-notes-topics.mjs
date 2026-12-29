@@ -28,7 +28,8 @@ for (const course of map.courses ?? []) {
   if (!fs.existsSync(manifestFile)) continue;
   const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
   const available = (manifest.topics ?? []).filter(
-    (topic) => topic && typeof topic.slug === "string" && topic.slug && typeof topic.title === "string",
+    (topic) =>
+      topic && typeof topic.slug === "string" && topic.slug && typeof topic.title === "string",
   );
   const candidates = available.filter((topic) => !isOverview(topic));
   const pool = candidates.length >= 4 ? candidates : available;
