@@ -161,7 +161,6 @@ function Pager({
           to="/courses/$slug/$section/$topic/"
           params={{ slug: courseSlug, section: sectionSlug, topic: prev.slug }}
           reloadDocument={reloadStatic}
-          aria-label={`Previous topic: ${prev.title}`}
           className="card-panel card-hover flex min-h-14 min-w-0 items-center gap-2 p-3"
         >
           <ArrowLeft className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -186,7 +185,6 @@ function Pager({
           to="/courses/$slug/$section/$topic/"
           params={{ slug: courseSlug, section: sectionSlug, topic: next.slug }}
           reloadDocument={reloadStatic}
-          aria-label={`Next topic: ${next.title}`}
           className="card-panel card-hover flex min-h-14 min-w-0 items-center justify-end gap-2 p-3 text-right"
         >
           <span className="min-w-0">

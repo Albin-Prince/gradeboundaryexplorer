@@ -18,6 +18,10 @@ const PAGE_TYPES: { name: string; path: string }[] = [
   { name: "A-Level board", path: "/courses/a-level/aqa/" },
   { name: "A-Level subject", path: "/courses/a-level/aqa/biology/" },
   { name: "study notes hub", path: "/study-notes/" },
+  {
+    name: "note page",
+    path: "/courses/aqa-maths-higher/study-notes/8300-h-n1-order-positive-and-negative-integers-decimal/",
+  },
   { name: "study tools hub", path: "/study-tools/" },
   { name: "exam timetable", path: "/study-tools/exam-timetable/" },
   { name: "roadmap", path: "/roadmap/" },
