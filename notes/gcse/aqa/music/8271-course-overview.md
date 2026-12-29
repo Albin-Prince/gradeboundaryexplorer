@@ -20,7 +20,7 @@ GCSE Music is linear and untiered. Every student works towards grades 9 to 1 and
 
 **Component 3: Composing music (8271/C)** is internally marked and moderated. You submit **two compositions**: Composition 1 is written to an externally set brief (36 marks) and Composition 2 is free (36 marks). Their combined length must be **at least 3 minutes**. Each composition must use **at least four musical element types**, with at least two from rhythm, metre, texture, melody, structure or form, and at least two from harmony, tonality, timbre, dynamics, phrasing or articulation.
 
-![Assessment map](images/aqa/music/8271-paper-map.png)
+
 
 ### The four areas of study
 

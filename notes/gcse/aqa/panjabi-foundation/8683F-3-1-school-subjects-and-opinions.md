@@ -1,0 +1,23 @@
+**Specification:** AQA GCSE Panjabi (8683F) · Foundation tier · Theme 3: Current and Future Study and Employment · 3.1 My studies
+
+This leaf covers **School subjects and opinions** within 3.1 My studies. Use the vocabulary and grammar below to answer listening, speaking, reading and writing tasks accurately.
+
+## Key vocabulary
+
+| Gurmukhi | English |
+| --- | --- |
+| ਸਕੂਲ | school |
+| ਵਿਦਿਆਰਥੀ | student |
+
+## Grammar and usage
+
+**Present tense.** Use present endings to describe your school day: **ਮੈਂ ਸਕੂਲ ਜਾਂਦਾ/ਜਾਂਦੀ ਹਾਂ** (I go to school), **ਅਸੀਂ ਪੰਜਾਬੀ ਪੜ੍ਹਦੇ ਹਾਂ** (we study Panjabi), **ਉਹ ਅਧਿਆਪਕ ਹਨ** (they are teachers).
+
+## Exam tip
+
+- Check gender, number and tense before you finish each answer.
+- Re-read the question and check that every detail is clear.
+
+## Specification link
+
+AQA GCSE Panjabi (8683F) Foundation tier: Theme 3: Current and Future Study and Employment, topic 3.1 My studies. Focus: school subjects, timetables, likes and dislikes. Check the official AQA specification and tier vocabulary list.
