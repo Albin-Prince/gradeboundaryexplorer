@@ -192,7 +192,7 @@ export function ALevelSubjectPage({
           <div className="min-w-0 space-y-5">
             {studyNotesCourse ? (
               <div className="card-panel border-l-4 border-l-emerald-600 p-4 text-sm leading-6">
-                <p className="font-semibold text-foreground">Free study notes</p>
+                <p className="font-semibold text-foreground">Free course notes</p>
                 <p className="mt-1 text-muted-foreground">
                   Revise {subject.name} with free {board} A-Level spec-point notes, organised by
                   chapter and topic.
@@ -202,7 +202,7 @@ export function ALevelSubjectPage({
                   params={{ slug: studyNotesCourse, section: "study-notes" }}
                   className="btn btn-primary btn-sm mt-3"
                 >
-                  Open {subject.name} study notes →
+                  Open the {subject.name} course →
                 </Link>
               </div>
             ) : null}
@@ -363,7 +363,8 @@ function SeriesCard({
         >
           <table className="w-full text-left text-sm sm:min-w-[620px]">
             <caption className="sr-only">
-              {board} A-Level {subject} past papers, mark schemes and examiner reports for {series.label}
+              {board} A-Level {subject} past papers, mark schemes and examiner reports for{" "}
+              {series.label}
             </caption>
             <thead className="bg-[#f1f5f9] text-[11px] uppercase tracking-wider text-muted-foreground">
               <tr>

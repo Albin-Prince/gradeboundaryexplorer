@@ -368,8 +368,8 @@ function latestTable(latest) {
   const grades = availableGrades(latest.boundaries);
   return (
     '<div class="static-scroll" tabindex="0" role="region" aria-label="Data table"><table class="static-table">' +
-    "<thead><tr><th scope=\"col\">Grade</th>" +
-    grades.map((grade) => "<th scope=\"col\">" + esc(grade) + "</th>").join("") +
+    '<thead><tr><th scope="col">Grade</th>' +
+    grades.map((grade) => '<th scope="col">' + esc(grade) + "</th>").join("") +
     "</tr></thead>" +
     "<tbody><tr><td>Mark needed</td>" +
     grades
@@ -398,8 +398,8 @@ function seriesTable(data, tier, board) {
   if (years.length === 0) return '<p class="static-muted">No series published yet.</p>';
   return (
     '<div class="static-scroll" tabindex="0" role="region" aria-label="Data table"><table class="static-table">' +
-    "<thead><tr><th scope=\"col\">Series</th>" +
-    grades.map((grade) => "<th scope=\"col\">" + esc(grade) + "</th>").join("") +
+    '<thead><tr><th scope="col">Series</th>' +
+    grades.map((grade) => '<th scope="col">' + esc(grade) + "</th>").join("") +
     "</tr></thead>" +
     "<tbody>" +
     years
@@ -416,7 +416,7 @@ function seriesTable(data, tier, board) {
         );
       })
       .join("") +
-    "</tbody><tfoot><tr><th scope=\"col\">Official PDF</th>" +
+    '</tbody><tfoot><tr><th scope="col">Official PDF</th>' +
     years
       .map((year) => {
         const url = SERIES_SOURCES[board]?.[String(year)];
@@ -471,7 +471,7 @@ function header() {
     "</nav>" +
     '<details class="static-mobile-nav"><summary>Menu</summary>' +
     '<nav class="static-mobile-links" aria-label="Mobile">' +
-    '<a href="/gcse/">Grade boundaries</a><a href="/explorer/?qual=A-Level">A-Level boundaries</a><a href="/courses/">Past papers</a><a href="/explorer/">Compare</a><a href="/predictor/">Grade calculator</a><a href="/study-notes/">Study notes</a><a href="/study-tools/">Study tools</a>' +
+    '<a href="/gcse/">Grade boundaries</a><a href="/explorer/?qual=A-Level">A-Level boundaries</a><a href="/courses/">Past papers</a><a href="/explorer/">Compare</a><a href="/predictor/">Grade calculator</a><a href="/study-notes/">Courses</a><a href="/study-tools/">Study tools</a>' +
     "</nav></details></div></header>"
   );
 }
@@ -864,11 +864,11 @@ function doubleAwardHtml(board, subject) {
         years.some((year) => data.years[String(year)]?.[grade] != null),
       );
       const head =
-        "<tr><th scope=\"col\">Grade</th>" +
+        '<tr><th scope="col">Grade</th>' +
         years
           .map(
             (year) =>
-              "<th scope=\"col\">" +
+              '<th scope="col">' +
               year +
               (data.max_mark_by_year?.[String(year)] != null &&
               data.max_mark_by_year[String(year)] !== data.max_mark
@@ -881,7 +881,7 @@ function doubleAwardHtml(board, subject) {
       const rows = awarded
         .map(
           (grade) =>
-            "<tr><th scope=\"col\">" +
+            '<tr><th scope="col">' +
             grade +
             "</th>" +
             years
@@ -1115,7 +1115,7 @@ function explorerPage() {
         '<div class="static-grid"><section class="static-card"><h2>Example: GCSE Mathematics</h2><p class="static-muted">The same qualification can need a different mark from one board to the next. Pick any subject in the interactive explorer for the full table.</p>' +
         '<div class="static-scroll" tabindex="0" role="region" aria-label="Data table"><table class="static-table"><thead><tr><th scope=\"col\">Board</th><th scope=\"col\">Series</th>' +
         GRADES.slice(0, 6)
-          .map((grade) => "<th scope=\"col\">" + grade + "</th>")
+          .map((grade) => '<th scope="col">' + grade + "</th>")
           .join("") +
         "</tr></thead><tbody>" +
         rows
@@ -1596,16 +1596,16 @@ function aLevelSubjectPage(board, subject) {
         (() => {
           const notesCourse = ALEVEL_STUDY_NOTES[board.name]?.[subject.slug];
           return notesCourse
-            ? '<div class="static-card" style="margin-bottom:16px"><h2>Free study notes</h2><p class="static-muted">Revise ' +
+            ? '<div class="static-card" style="margin-bottom:16px"><h2>Free revision courses</h2><p class="static-muted">Revise ' +
                 esc(subject.name) +
-                ' with free ' +
+                " with free " +
                 esc(board.name) +
                 ' A-Level spec-point notes, organised by chapter and topic.</p><div class="static-actions"><a class="static-btn static-primary" href="/courses/' +
                 esc(notesCourse) +
                 '/study-notes/">Open ' +
                 esc(subject.name) +
-                ' study notes →</a></div></div>'
-            : '';
+                " course →</a></div></div>"
+            : "";
         })() +
         '<div class="static-card">' +
         aLevelSeriesTable(data, board.name, subject.name) +
@@ -2039,15 +2039,47 @@ function roadmapPage() {
 
 function studyToolsHubBody() {
   const tools = [
-    ["Grade calculator", "/predictor/", "Turn a raw mock mark into a grade for every published series."],
+    [
+      "Grade calculator",
+      "/predictor/",
+      "Turn a raw mock mark into a grade for every published series.",
+    ],
     ["Compare boundaries", "/explorer/", "Line up boards, subjects and series side by side."],
-    ["Grade boundary lookup", "/study-tools/boundary-lookup/", "Pick a board, subject and year to see every grade threshold."],
-    ["What mark do I need?", "/study-tools/mark-needed/", "Reverse calculator: choose a grade and series to see the minimum mark."],
-    ["Old ↔ new boundary converter", "/study-tools/grade-converter/", "Compare what a grade needed in an older series with the newest series."],
-    ["Old to new GCSE grade converter", "/study-tools/grade-converter-old-new/", "Compare old A*–G GCSE grades with new 9–1 grades using Ofqual's official mapping."],
-    ["Summer 2026 exam timetable", "/study-tools/exam-timetable/", "Filter official GCSE and A-Level exam dates by board, subject, tier and date."],
-    ["Revision planner", "/study-tools/revision-planner/", "Set exam dates and get a week-by-week plan linked to matching revision notes."],
-    ["Mock exam tracker", "/study-tools/mock-tracker/", "Log private mock results and see them against current grade boundaries."],
+    [
+      "Grade boundary lookup",
+      "/study-tools/boundary-lookup/",
+      "Pick a board, subject and year to see every grade threshold.",
+    ],
+    [
+      "What mark do I need?",
+      "/study-tools/mark-needed/",
+      "Reverse calculator: choose a grade and series to see the minimum mark.",
+    ],
+    [
+      "Old ↔ new boundary converter",
+      "/study-tools/grade-converter/",
+      "Compare what a grade needed in an older series with the newest series.",
+    ],
+    [
+      "Old to new GCSE grade converter",
+      "/study-tools/grade-converter-old-new/",
+      "Compare old A*–G GCSE grades with new 9–1 grades using Ofqual's official mapping.",
+    ],
+    [
+      "Summer 2026 exam timetable",
+      "/study-tools/exam-timetable/",
+      "Filter official GCSE and A-Level exam dates by board, subject, tier and date.",
+    ],
+    [
+      "Revision planner",
+      "/study-tools/revision-planner/",
+      "Set exam dates and get a week-by-week plan linked to matching revision notes.",
+    ],
+    [
+      "Mock exam tracker",
+      "/study-tools/mock-tracker/",
+      "Log private mock results and see them against current grade boundaries.",
+    ],
   ];
   return (
     '<div class="static-grid">' +
@@ -2112,8 +2144,7 @@ function boundaryLookupPage() {
       eyebrow: "Boundary lookup",
       h1: "Grade boundary lookup",
       lede: "Choose a board, subject and series to see the minimum mark for every grade, exactly as the official boundary table records it.",
-      main:
-        '<div class="static-card"><h2>What you can look up</h2><p class="static-muted">Every GCSE and A-Level subject in the archive, across AQA, Edexcel and OCR, with separate tier and route rows where boards publish them. Pick a series to see each grade, the minimum raw mark and the percentage of the total.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/boundary-lookup/">Open the boundary lookup</a><a class="static-btn" href="/study-tools/mark-needed/">What mark do I need?</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>What you can look up</h2><p class="static-muted">Every GCSE and A-Level subject in the archive, across AQA, Edexcel and OCR, with separate tier and route rows where boards publish them. Pick a series to see each grade, the minimum raw mark and the percentage of the total.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/boundary-lookup/">Open the boundary lookup</a><a class="static-btn" href="/study-tools/mark-needed/">What mark do I need?</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2140,8 +2171,7 @@ function markNeededPage() {
       eyebrow: "Reverse calculator",
       h1: "What mark do I need for grade X?",
       lede: "Pick the grade you are aiming for and the series you are sitting to see the exact minimum mark and percentage from the official grade boundaries.",
-      main:
-        '<div class="static-card"><h2>Grade to mark, in reverse</h2><p class="static-muted">Choose your qualification, board, subject, tier or route, series and target grade. The tool returns the lowest mark awarded that grade in that series, with the full boundary table for context. It uses the same boundary rows as the grade calculator, so the answer is exact, not an estimate.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mark-needed/">Open the reverse calculator</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>Grade to mark, in reverse</h2><p class="static-muted">Choose your qualification, board, subject, tier or route, series and target grade. The tool returns the lowest mark awarded that grade in that series, with the full boundary table for context. It uses the same boundary rows as the grade calculator, so the answer is exact, not an estimate.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mark-needed/">Open the reverse calculator</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2168,37 +2198,119 @@ function gradeConverterPage() {
       eyebrow: "Old ↔ new",
       h1: "Old ↔ new grade converter",
       lede: "Compare what each 9–1 grade (or A*–E grade at A-Level) needed in an older series with the newest series, using the site's published grade boundaries. You can also see what an old mark would earn in the new series.",
-      main:
-        '<div class="static-card"><h2>Compare any two series</h2><p class="static-muted">Choose a subject, tier or route, an old series and a new series. The converter shows the minimum mark for your chosen grade in both years, the grade your old mark would earn in the new series, and a full grade-by-grade comparison table. When a series used a different total, marks are scaled proportionally, just like the grade calculator.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter/">Open the grade converter</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>Compare any two series</h2><p class="static-muted">Choose a subject, tier or route, an old series and a new series. The converter shows the minimum mark for your chosen grade in both years, the grade your old mark would earn in the new series, and a full grade-by-grade comparison table. When a series used a different total, marks are scaled proportionally, just like the grade calculator.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter/">Open the grade converter</a><a class="static-btn" href="/study-tools/boundary-lookup/">Boundary lookup</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
 
+/** Static, ordered course list for /study-notes/ so crawlers and no-JS readers see
+ * the same level -> subject -> board -> tier order as the hydrated page. */
+function courseCardsHtml() {
+  let cards = [];
+  try {
+    const raw = JSON.parse(
+      fs.readFileSync(path.join(process.cwd(), "src/data/course-cards.json"), "utf8"),
+    );
+    cards = Array.isArray(raw?.courses) ? raw.courses : [];
+  } catch {
+    return "";
+  }
+  const boardRank = ["AQA", "Edexcel", "OCR", "WJEC", "Eduqas", "CCEA"];
+  const tierRank = { Foundation: 0, Higher: 1 };
+  const seen = new Set();
+  let html =
+    '<div class="static-cards">' +
+    [
+      ["core", "Core", "Maths, sciences, English and statistics"],
+      ["languages", "Languages", "Modern, community and classical languages"],
+      ["humanities", "Humanities", "History, geography, RS, business and more"],
+      ["extras", "Extras", "Arts, technology, social sciences and others"],
+    ]
+      .map(
+        ([id, label, blurb]) =>
+          '<div class="static-card"><span id="group-' +
+          id +
+          '"></span><strong>' +
+          label +
+          '</strong><span class="static-muted">' +
+          blurb +
+          "</span></div>",
+      )
+      .join("") +
+    "</div>";
+  for (const level of ["GCSE", "A-Level"]) {
+    const inLevel = cards.filter((card) => card.level === level);
+    if (!inLevel.length) continue;
+    const subjects = [...new Set(inLevel.map((card) => card.subject))];
+    html +=
+      '<section class="static-course-level" id="level-' +
+      esc(slugify(level)) +
+      '"><h2>' +
+      esc(level) +
+      " courses</h2>";
+    for (const subject of subjects) {
+      const list = inLevel
+        .filter((card) => card.subject === subject)
+        .sort(
+          (a, b) =>
+            boardRank.indexOf(a.board) - boardRank.indexOf(b.board) ||
+            (tierRank[a.tier] ?? 9) - (tierRank[b.tier] ?? 9) ||
+            String(a.title).localeCompare(String(b.title), "en"),
+        );
+      const slug = slugify(subject);
+      const anchor = seen.has(slug) ? "" : ' id="subject-' + esc(slug) + '"';
+      seen.add(slug);
+      html +=
+        '<section class="static-course-subject"' +
+        anchor +
+        "><h3>" +
+        esc(subject) +
+        '</h3><ul class="static-course-cards">';
+      for (const card of list) {
+        const chips = [
+          card.board,
+          card.tier,
+          card.noteCount + (card.noteCount === 1 ? " note" : " notes"),
+          card.newestYear ? "Newest exam " + card.newestYear : "",
+        ]
+          .filter(Boolean)
+          .join(" · ");
+        html +=
+          '<li><a class="static-card" href="' +
+          esc(card.href) +
+          '"><strong>' +
+          esc(card.title) +
+          '</strong><span class="static-muted">' +
+          esc(chips) +
+          "</span></a></li>";
+      }
+      html += "</ul></section>";
+    }
+    html += "</section>";
+  }
+  return html;
+}
+
 function studyNotesPage() {
   return {
-    title: "GCSE & A-Level revision notes by subject",
+    title: "GCSE & A-Level revision courses by subject",
     description: clipDescription(
-      "Free GCSE and A-level revision notes for Maths, Sciences, English, Languages, Humanities and more. Topic-by-topic notes with worked examples, no paywall and no ads.",
+      "Free GCSE and A-level revision courses for Maths, Sciences, English, Languages and Humanities. Browse by subject, board and tier, with worked examples.",
       DESCRIPTION_MAX,
     ),
     canonical: pageUrl("/study-notes"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
-      { name: "Study notes", path: "/study-notes" },
+      { name: "Courses", path: "/study-notes" },
     ]),
     body: pageHtml({
-      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Study notes" }],
-      eyebrow: "Revision notes",
-      h1: "Study Notes",
-      lede: "Free GCSE and A-level revision notes, written topic by topic with clear explanations and worked examples. A-level notes are grouped into chapters and expandable topics. Choose a subject group or jump straight to a subject. No paywall and no ads.",
+      breadcrumbs: [{ label: "Home", href: "/" }, { label: "Courses" }],
+      eyebrow: "Courses",
+      h1: "Courses",
+      lede: "Free GCSE and A-level revision courses, written topic by topic with clear explanations, worked examples and exam practice. Courses are ordered by level, then subject, board and tier. Search or filter to find yours. No paywall and no ads.",
       main:
-        '<div class="static-cards">' +
-        '<a class="static-card" href="/study-notes/#group-core"><strong>Core</strong><span class="static-muted">Maths, sciences, English and statistics</span></a>' +
-        '<a class="static-card" href="/study-notes/#group-languages"><strong>Languages</strong><span class="static-muted">Modern, community and classical languages</span></a>' +
-        '<a class="static-card" href="/study-notes/#group-humanities"><strong>Humanities</strong><span class="static-muted">History, geography, RS, business and more</span></a>' +
-        '<a class="static-card" href="/study-notes/#group-extras"><strong>Extras</strong><span class="static-muted">Arts, technology, social sciences and others</span></a>' +
-        "</div>" +
-        '<div class="static-actions"><a class="static-btn static-primary" href="/study-notes/">Open study notes</a><a class="static-btn" href="/courses/">Past papers</a><a class="static-btn" href="/study-tools/">Study tools</a></div>',
+        courseCardsHtml() +
+        '<div class="static-actions"><a class="static-btn static-primary" href="/study-notes/">Open courses</a><a class="static-btn" href="/courses/">Past papers</a><a class="static-btn" href="/study-tools/">Study tools</a></div>',
     }),
   };
 }
@@ -2226,7 +2338,9 @@ function examTimetablePage() {
       h1: "Summer 2026 exam timetable",
       lede: "Find official GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable.",
       main:
-        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">' + formatCount(TIMETABLE_EXAM_COUNT) + ' GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates. AQA and OCR rows cover GCSE and A-Level papers only (AS-only rows excluded); WJEC, Eduqas and CCEA include AS units inside the A-Level rows.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">' +
+        formatCount(TIMETABLE_EXAM_COUNT) +
+        ' GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates. AQA and OCR rows cover GCSE and A-Level papers only (AS-only rows excluded); WJEC, Eduqas and CCEA include AS units inside the A-Level rows.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2253,8 +2367,7 @@ function oldNewGradeConverterPage() {
       eyebrow: "Old GCSE grades → 9–1",
       h1: "Old to new GCSE grade converter",
       lede: "Compare an old A*–G GCSE grade with the 9–1 grades used in England since 2017. The scales are not directly interchangeable, so this tool shows Ofqual's official comparable points separately from the broad grade groups.",
-      main:
-        '<div class="static-card"><h2>Official comparable points</h2><p class="static-muted">Ofqual sets three comparable points: the bottom of grade 7 is aligned with the bottom of grade A, the bottom of grade 4 is aligned with the bottom of grade C, and the bottom of grade 1 is aligned with the bottom of grade G. The other grades are described as broad groups. The page names and links the official Ofqual and board sources.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter-old-new/">Open the old to new converter</a><a class="static-btn" href="/study-tools/grade-converter/">Compare series boundaries</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>Official comparable points</h2><p class="static-muted">Ofqual sets three comparable points: the bottom of grade 7 is aligned with the bottom of grade A, the bottom of grade 4 is aligned with the bottom of grade C, and the bottom of grade 1 is aligned with the bottom of grade G. The other grades are described as broad groups. The page names and links the official Ofqual and board sources.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/grade-converter-old-new/">Open the old to new converter</a><a class="static-btn" href="/study-tools/grade-converter/">Compare series boundaries</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2281,8 +2394,7 @@ function mockTrackerPage() {
       eyebrow: "Study tools",
       h1: "Mock exam tracker",
       lede: "Record mock results by subject, compare each paper with the current grade boundaries, and see the grade your latest mock would earn. Free, with no ads.",
-      main:
-        '<div class="static-card"><h2>Private by default</h2><p class="static-muted">When you are signed in, mock results and subjects are saved to your own account and protected by Supabase row-level security: only you can read, add, edit or delete your rows. Signed-out visitors can try the tracker, but those results stay only in this browser on this device.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mock-tracker/">Open the mock tracker</a><a class="static-btn" href="/study-tools/revision-planner/">Revision planner</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>Private by default</h2><p class="static-muted">When you are signed in, mock results and subjects are saved to your own account and protected by Supabase row-level security: only you can read, add, edit or delete your rows. Signed-out visitors can try the tracker, but those results stay only in this browser on this device.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/mock-tracker/">Open the mock tracker</a><a class="static-btn" href="/study-tools/revision-planner/">Revision planner</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2309,8 +2421,7 @@ function revisionPlannerPage() {
       eyebrow: "Study tools",
       h1: "Revision planner",
       lede: "Set your exam dates and weekly study hours to get a week-by-week revision plan. Each block links to a matching revision topic note, or to subject notes when only the course index is known — free, and it works without an account.",
-      main:
-        '<div class="static-card"><h2>Exam dates to weekly plan</h2><p class="static-muted">Add each subject and its exam date. The planner counts down to the next exam and builds a week-by-week plan that links each study block to a matching revision topic note from the notes for that course, or to subject notes when only the course index is known (for example on a weak-topic paper link). Tiered subjects with separate Foundation and Higher notes ask you to choose a tier. It works on this device without an account and syncs when you sign in.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/revision-planner/">Open the revision planner</a><a class="static-btn" href="/study-notes/">Browse study notes</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+      main: '<div class="static-card"><h2>Exam dates to weekly plan</h2><p class="static-muted">Add each subject and its exam date. The planner counts down to the next exam and builds a week-by-week plan that links each study block to a matching revision topic note from the notes for that course, or to subject notes when only the course index is known (for example on a weak-topic paper link). Tiered subjects with separate Foundation and Higher notes ask you to choose a tier. It works on this device without an account and syncs when you sign in.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/revision-planner/">Open the revision planner</a><a class="static-btn" href="/study-notes/">Browse courses</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2480,6 +2591,10 @@ export const STATIC_CSS = [
   ".static-list a,.static-links a{text-decoration:none;color:var(--blue);font-weight:600}",
   ".static-source{border-top:1px solid var(--line);margin:18px 0 0;padding-top:12px;color:var(--muted);font-size:12px;line-height:1.6}.static-source a{color:var(--blue)}",
   ".static-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}",
+  ".static-course-level{margin-top:26px}.static-course-level>h2{margin:0;font-family:'Newsreader',Georgia,serif;font-size:22px;color:var(--ink)}",
+  ".static-course-subject{margin-top:18px;scroll-margin-top:84px}.static-course-subject>h3{margin:0;font-size:17px;color:var(--ink)}",
+  ".static-course-cards{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}",
+  ".static-course-cards li{min-width:0}.static-course-cards .static-card{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:14px;min-width:0;overflow-wrap:anywhere}.static-course-cards .static-card strong{font-size:14px;line-height:1.35}.static-course-cards .static-muted{font-size:12px;margin:0}",
   ".static-board{display:flex;flex-direction:column;gap:5px;text-decoration:none}.static-board-mark{width:38px;height:38px;font-size:15px;margin-bottom:8px}",
   ".static-board strong{font-size:18px}.static-link{color:var(--blue);font-size:13.5px;font-weight:600;margin-top:10px}",
   ".static-subjects{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
@@ -2499,7 +2614,7 @@ export const STATIC_CSS = [
   ".static-footer-bottom{border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}",
   ".static-not-found{min-height:46vh;display:flex;flex-direction:column;justify-content:center;max-width:760px}",
   "@media(max-width:860px){.static-grid{grid-template-columns:1fr}.static-nav{display:none}.static-mobile-nav{display:block}.static-hero .static-wrap{padding-top:30px;padding-bottom:32px}.static-main{padding-top:26px}.static-subjects{grid-template-columns:1fr}.static-links{columns:1}.static-footer-grid{grid-template-columns:1fr 1fr;gap:22px}}",
-  "@media(max-width:639px){.static-cards{grid-template-columns:1fr}}",
+  "@media(max-width:639px){.static-cards{grid-template-columns:1fr}.static-course-cards{grid-template-columns:1fr}}",
   "@media(max-width:520px){h1{font-size:30px}.static-header-inner{gap:12px}.static-card{padding:18px}.static-table th,.static-table td{padding:9px 8px;font-size:12.5px}.static-footer-grid{grid-template-columns:1fr}}",
   ".static-note-back{margin-bottom:14px}",
   ".static-note-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}",
@@ -2711,7 +2826,10 @@ export function buildStaticHtml(shell, pathname) {
       .replace(/\u2029/g, "\\u2029");
     html = html.replace(
       "</body>",
-      () => '<script id="gbe-static-hydration" type="application/json">' + payload + "</script>\n</body>",
+      () =>
+        '<script id="gbe-static-hydration" type="application/json">' +
+        payload +
+        "</script>\n</body>",
     );
   }
   return { html, page };

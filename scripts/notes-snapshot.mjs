@@ -89,7 +89,11 @@ export function loadNoteCourses() {
       courseSlug,
       sectionSlug,
       courseTitle: entry.courseTitle || courseSlug,
-      sectionTitle: entry.sectionTitle || sectionSlug,
+      // The owner calls the notes part of the site "Courses"; keep the URL
+      // (/study-notes/) and the database record unchanged, show the new label.
+      sectionTitle: /^study\s+notes$/i.test(String(entry.sectionTitle || "").trim())
+        ? "Courses"
+        : entry.sectionTitle || sectionSlug,
       repoPath,
       manifest,
       topics,

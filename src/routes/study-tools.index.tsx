@@ -60,7 +60,11 @@ function StudyToolsPage() {
                 </div>
               </div>
               <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-violet-800">
-                Open tool <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                Open tool{" "}
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </span>
             </a>
           ))}
@@ -69,7 +73,7 @@ function StudyToolsPage() {
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           <div className="card-panel border-violet-100 p-5">
             <h2 className="font-serif-display text-xl font-semibold text-violet-950">
-              Revision notes and past papers
+              Courses and past papers
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
               Every helper works alongside the revision library: topic notes for GCSE subjects and
@@ -77,7 +81,7 @@ function StudyToolsPage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href="/study-notes/" className="btn btn-primary btn-sm">
-                Browse study notes
+                Browse courses
               </a>
               <a href="/courses/" className="btn btn-outline btn-sm">
                 Past papers

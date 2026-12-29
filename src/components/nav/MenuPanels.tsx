@@ -21,10 +21,7 @@ const GCSE_INDEX_GROUPS = gcseSubjectIndexGroups();
 const NOTES_GROUPS = notesIndexGroups();
 const NOTES_SHORTCUTS = notesShortcuts(NOTES_GROUPS);
 const NOTES_COURSE_COUNT = NOTES_GROUPS.reduce((total, group) => total + group.courseCount, 0);
-const NOTES_SUBJECT_COUNT = NOTES_GROUPS.reduce(
-  (total, group) => total + group.subjects.length,
-  0,
-);
+const NOTES_SUBJECT_COUNT = NOTES_GROUPS.reduce((total, group) => total + group.subjects.length, 0);
 
 const LINK =
   "block rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-violet-50 hover:text-violet-900 focus-visible:bg-violet-50 focus-visible:text-violet-900 focus-visible:outline-none";
@@ -96,13 +93,21 @@ function BoardColumn({
           {board.name}
         </PanelLink>
         <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold">
-          <PanelLink href={boundariesTo} onNavigate={onNavigate} className="rounded px-1 py-0.5 text-violet-700 hover:bg-violet-50 hover:text-violet-950 focus-visible:bg-violet-50 focus-visible:outline-none">
+          <PanelLink
+            href={boundariesTo}
+            onNavigate={onNavigate}
+            className="rounded px-1 py-0.5 text-violet-700 hover:bg-violet-50 hover:text-violet-950 focus-visible:bg-violet-50 focus-visible:outline-none"
+          >
             Boundaries
           </PanelLink>
           <span aria-hidden="true" className="text-violet-200">
             ·
           </span>
-          <PanelLink href={papersTo} onNavigate={onNavigate} className="rounded px-1 py-0.5 text-violet-700 hover:bg-violet-50 hover:text-violet-950 focus-visible:bg-violet-50 focus-visible:outline-none">
+          <PanelLink
+            href={papersTo}
+            onNavigate={onNavigate}
+            className="rounded px-1 py-0.5 text-violet-700 hover:bg-violet-50 hover:text-violet-950 focus-visible:bg-violet-50 focus-visible:outline-none"
+          >
             Papers
           </PanelLink>
         </span>
@@ -367,9 +372,9 @@ export function StudyNotesPanel({ onNavigate }: { onNavigate?: () => void }) {
     <PanelFrame>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <GroupTitle>Study notes</GroupTitle>
+          <GroupTitle>Courses</GroupTitle>
           <p className="mt-0.5 font-serif-display text-2xl font-semibold text-violet-950">
-            Free GCSE and A-level revision notes
+            Free GCSE and A-level revision courses
           </p>
           <p className="mt-1 text-[13px] text-slate-600">
             <span className="font-mono-num font-semibold text-slate-800">{NOTES_COURSE_COUNT}</span>{" "}
@@ -386,7 +391,7 @@ export function StudyNotesPanel({ onNavigate }: { onNavigate?: () => void }) {
             onNavigate={onNavigate}
             className="inline-flex items-center gap-1.5 rounded-lg bg-violet-800 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-900 focus-visible:bg-violet-900 focus-visible:outline-none"
           >
-            All study notes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            All courses <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </PanelLink>
           <PanelLink
             href="/courses/"
@@ -416,7 +421,10 @@ export function StudyNotesPanel({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {NOTES_GROUPS.map((group) => (
-          <div key={group.id} className="min-w-0 rounded-xl border border-violet-100 bg-violet-50/40 p-3.5">
+          <div
+            key={group.id}
+            className="min-w-0 rounded-xl border border-violet-100 bg-violet-50/40 p-3.5"
+          >
             <PanelLink
               href={`/study-notes/#group-${group.id}`}
               onNavigate={onNavigate}
@@ -503,15 +511,15 @@ export function StudyToolsPanel({ onNavigate }: { onNavigate?: () => void }) {
         ))}
       </div>
       <p className="mt-3 text-[11.5px] leading-relaxed text-slate-600">
-        Everything is free. No account is needed for the timetables, converters and planner;
-        the mock tracker works without an account on this device and syncs privately when you
-        sign in.
+        Everything is free. No account is needed for the timetables, converters and planner; the
+        mock tracker works without an account on this device and syncs privately when you sign in.
       </p>
     </PanelFrame>
   );
 }
 
-export type PanelId = "grade-boundaries" | "past-papers" | "gcse" | "a-level" | "study-notes" | "study-tools";
+export type PanelId =
+  "grade-boundaries" | "past-papers" | "gcse" | "a-level" | "study-notes" | "study-tools";
 
 export function MenuPanelContent({
   panel,

@@ -1,8 +1,19 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { AlertTriangle, ArrowLeft, ArrowRight, ChevronDown, RefreshCw } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Download,
+  Printer,
+  RefreshCw,
+} from "lucide-react";
 import "katex/dist/katex.min.css";
+import { NoteClip } from "@/components/courses/NoteClip";
+import { buildNotePdf, noteHtmlToPdfBlocks, notePdfFileName } from "@/lib/note-pdf";
 import {
   extractNoteDescription,
   findTopicBySlug,
@@ -319,6 +330,9 @@ export function NoteReader({
   });
   const markdown = noteQuery.data;
   const articleRef = useRef<HTMLDivElement>(null);
+  const [clipHosts, setClipHosts] = useState<
+    { node: HTMLElement; id: string; title: string; channel: string }[]
+  >([]);
 
   const rendered = useMemo(() => {
     if (!markdown || !topic) return null;
@@ -326,6 +340,30 @@ export function NoteReader({
   }, [markdown, topic]);
   const html = useMemo(() => (rendered ? sanitizeNoteHtml(rendered.html) : ""), [rendered]);
   const headings = rendered?.headings ?? [];
+
+  // Turn every ```youtube placeholder into a click-to-load React clip. The
+  // static fallback link inside the placeholder is replaced only when React
+  // mounts the interactive card, so no YouTube request happens before click.
+  useEffect(() => {
+    const element = articleRef.current;
+    if (!element) return;
+    type ClipHost = { node: HTMLElement; id: string; title: string; channel: string };
+    const found: (ClipHost | null)[] = Array.from(
+      element.querySelectorAll<HTMLElement>(".note-clip"),
+    ).map((node) => {
+      const id = node.getAttribute("data-youtube-id") ?? "";
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+      return {
+        node,
+        id,
+        title: node.getAttribute("data-youtube-title") || "YouTube clip",
+        channel: node.getAttribute("data-youtube-channel") ?? "",
+      };
+    });
+    const hosts = found.filter((item): item is ClipHost => item !== null);
+    for (const host of hosts) host.node.replaceChildren();
+    setClipHosts(hosts.map(({ node, id, title, channel }) => ({ node, id, title, channel })));
+  }, [html]);
 
   // Swap a failed jsDelivr image for the worker image proxy (capture phase,
   // because image error events do not bubble).
@@ -488,6 +526,35 @@ export function NoteReader({
   const notePending = !markdown && (noteQuery.isLoading || noteQuery.isPending) && !noteFailed;
   const unexpectedState = !markdown && !noteFailed && !notePending;
 
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const handleDownloadPdf = () => {
+    const root = articleRef.current;
+    if (!root || !topic) return;
+    const manifest = manifestQuery.data;
+    const label =
+      [manifest?.board, manifest?.qualification, manifest?.subject].filter(Boolean).join(" ") ||
+      courseTitle;
+    const subtitle = [label, topic.specCode ? `Spec ${topic.specCode}` : "", topic.tier]
+      .filter(Boolean)
+      .join(" · ");
+    let blocks = noteHtmlToPdfBlocks(root);
+    if (blocks.length === 0) blocks = [{ kind: "paragraph", text: topic.title }];
+    const bytes = buildNotePdf({ title: topic.title, subtitle, blocks });
+    const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = notePdfFileName(topic.slug);
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+  };
+
   return (
     <ReadingFrame
       courseSlug={courseSlug}
@@ -515,7 +582,35 @@ export function NoteReader({
 
           <Pager courseSlug={courseSlug} sectionSlug={sectionSlug} prev={prev} next={next} />
 
-          <article className="card-panel mt-4 min-w-0 p-4 sm:p-6 md:p-8">
+          {markdown && html && (
+            <div
+              className="note-toolbar no-print mt-4 flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Note tools"
+            >
+              <button
+                type="button"
+                className="btn btn-outline btn-sm min-h-11"
+                onClick={handlePrint}
+              >
+                <Printer className="h-4 w-4" aria-hidden="true" />
+                Print
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm min-h-11"
+                onClick={handleDownloadPdf}
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download PDF
+              </button>
+              <span className="text-xs text-muted-foreground">
+                Print or save this note. Both work in your browser with no account.
+              </span>
+            </div>
+          )}
+
+          <article className="card-panel note-article mt-4 min-w-0 p-4 sm:p-6 md:p-8">
             {notePending && <LoadingNote />}
             {(noteFailed || unexpectedState) && (
               <NoteError
@@ -530,11 +625,24 @@ export function NoteReader({
               />
             )}
             {markdown && html && (
-              <div
-                ref={articleRef}
-                className="notes-markdown rich-text-content max-w-none text-[var(--text-main)]"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
+              <>
+                <div
+                  ref={articleRef}
+                  className="notes-markdown rich-text-content max-w-none text-[var(--text-main)]"
+                  dangerouslySetInnerHTML={{ __html: html }}
+                />
+                {clipHosts.map((clip, index) =>
+                  createPortal(
+                    <NoteClip
+                      key={`${clip.id}-${index}`}
+                      id={clip.id}
+                      title={clip.title}
+                      channel={clip.channel}
+                    />,
+                    clip.node,
+                  ),
+                )}
+              </>
             )}
           </article>
 

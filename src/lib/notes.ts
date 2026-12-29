@@ -558,6 +558,31 @@ function plainHeadingText(raw: string): string {
  * Clean, rewrite images and render a note to safe HTML.
  * Raw HTML is escaped, relative image links point at jsDelivr, $...$ uses KaTeX.
  */
+/** A YouTube video id is exactly 11 URL-safe characters. */
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+
+/**
+ * Reads the body of a ```youtube block: `id: ...`, optional `title: ...` and
+ * `channel: ...` lines. Returns null when the id is missing or malformed so a
+ * bad block can never render a broken embed.
+ */
+export function parseYouTubeClip(
+  body: string,
+): { id: string; title: string; channel: string } | null {
+  let id = "";
+  let title = "";
+  let channel = "";
+  for (const line of body.split(/\r?\n/)) {
+    const m = /^\s*(id|title|channel)\s*:\s*(.+?)\s*$/.exec(line);
+    if (!m) continue;
+    if (m[1] === "id") id = m[2];
+    if (m[1] === "title") title = m[2];
+    if (m[1] === "channel") channel = m[2];
+  }
+  if (!YOUTUBE_ID.test(id)) return null;
+  return { id, title, channel };
+}
+
 export function renderNoteMarkdown(
   markdown: string,
   noteFile: string,
@@ -608,6 +633,31 @@ export function renderNoteMarkdown(
         },
       },
       {
+        name: "youtubeClip",
+        level: "block",
+        start(src: string) {
+          const i = src.indexOf("```youtube");
+          return i < 0 ? undefined : i;
+        },
+        tokenizer(src: string) {
+          const m = /^```youtube[ \t]*\n([\s\S]*?)```(?:\n+|$)/.exec(src);
+          if (m) return { type: "youtubeClip", raw: m[0], text: m[1] };
+          return undefined;
+        },
+        renderer(token: Tokens.Generic) {
+          const clip = parseYouTubeClip(String(token.text ?? ""));
+          if (!clip) return "";
+          const watch = `https://www.youtube.com/watch?v=${clip.id}`;
+          const title = clip.title || "YouTube clip";
+          const channel = clip.channel ? ` data-youtube-channel="${escapeAttr(clip.channel)}"` : "";
+          return (
+            `<div class="note-clip" data-youtube-id="${clip.id}" data-youtube-title="${escapeAttr(title)}"${channel}>` +
+            `<a href="${watch}" target="_blank" rel="noopener noreferrer">Watch on YouTube: ${escapeHtml(title)}</a>` +
+            `</div>\n`
+          );
+        },
+      },
+      {
         name: "mathInline",
         level: "inline",
         start(src: string) {
@@ -647,7 +697,9 @@ export function renderNoteMarkdown(
           headings.push({ id, text: plain, level: depth });
         }
         const inner = this.parser.parseInline(tokens);
-        return `<h${depth} id="${escapeAttr(id)}">${inner}</h${depth}>\n`;
+        const answers = depth === 2 && /^self[\s-]?check\s+answers\b/i.test(plain);
+        const answersAttr = answers ? ' class="note-answers-heading" data-note-answers="1"' : "";
+        return `<h${depth} id="${escapeAttr(id)}"${answersAttr}>${inner}</h${depth}>\n`;
       },
       link({ href: rawHref, title: rawTitle, tokens }: Tokens.Link) {
         const href = sanitizeLinkHref(rawHref);
@@ -679,7 +731,10 @@ export function renderNoteMarkdown(
   // Make wide note tables scrollable by keyboard and expose column headers to
   // screen readers. The wrapper is focusable so arrow keys scroll it on phones.
   const html = rawHtml
-    .replace(/<table>/g, '<div class="note-table-scroll" tabindex="0" role="region" aria-label="Data table"><table>')
+    .replace(
+      /<table>/g,
+      '<div class="note-table-scroll" tabindex="0" role="region" aria-label="Data table"><table>',
+    )
     .replace(/<\/table>/g, "</table></div>")
     .replace(/<th(?=[ >])/g, '<th scope="col"');
   return { html, headings, usedKatex };

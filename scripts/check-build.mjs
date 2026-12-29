@@ -21,7 +21,9 @@ import {
 
 const dist = path.resolve(process.cwd(), "dist");
 const failures = [];
-const notesMapRaw = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/data/notes-course-map.json"), "utf8"));
+const notesMapRaw = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "src/data/notes-course-map.json"), "utf8"),
+);
 const notesCourses = Array.isArray(notesMapRaw) ? notesMapRaw : notesMapRaw.courses;
 
 function read(relative) {
@@ -183,24 +185,35 @@ if (!aLevelSubject.includes("<h1>Mathematics A-Level past papers</h1>"))
 if (!aLevelSubject.includes("9MA0_01_que"))
   failures.push("Edexcel maths A-Level page has no official paper links");
 const sampleCourse = notesCourses[0];
-const sampleManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", sampleCourse.repoPath, "manifest.json"), "utf8"));
-const sampleFirst = sampleManifest.topics.find((t) => String(t.specCode).toUpperCase() !== "OVERVIEW") ?? sampleManifest.topics[0];
+const sampleManifest = JSON.parse(
+  fs.readFileSync(
+    path.join(process.cwd(), "notes", sampleCourse.repoPath, "manifest.json"),
+    "utf8",
+  ),
+);
+const sampleFirst =
+  sampleManifest.topics.find((t) => String(t.specCode).toUpperCase() !== "OVERVIEW") ??
+  sampleManifest.topics[0];
 const sampleBase = `/courses/${sampleCourse.courseSlug}/study-notes`;
 const sampleNotePath = `${sampleBase}/${sampleFirst.slug}`;
-const firstNote = read(`courses/${sampleCourse.courseSlug}/study-notes/${sampleFirst.slug}/index.html`);
-if (!firstNote.includes("<title data-static-head>")) failures.push("Static note page does not have its own title");
-if (!/name="description" content="[^"]+"/.test(firstNote)) failures.push("Static note page does not have its own meta description");
-if (!firstNote.includes(`rel="canonical" href="${SITE_URL}${sampleNotePath}/"`)) failures.push("Static note page has the wrong canonical URL");
-if (!firstNote.includes('"@type":"Article"')) failures.push("Static note page has no Article structured data");
-if (!firstNote.includes("<h2")) failures.push("Static note page does not contain rendered note headings");
-if (!firstNote.includes(`href="${sampleBase}/"`)) failures.push("Static note page has no back-to-topics link");
-if (!firstNote.includes('data-static-page="1"')) failures.push("Static note page is missing the static-page marker");
-for (const staticPath of [
-  sampleBase,
-  `${sampleBase}/`,
-  sampleNotePath,
-  `${sampleNotePath}/`,
-]) {
+const firstNote = read(
+  `courses/${sampleCourse.courseSlug}/study-notes/${sampleFirst.slug}/index.html`,
+);
+if (!firstNote.includes("<title data-static-head>"))
+  failures.push("Static note page does not have its own title");
+if (!/name="description" content="[^"]+"/.test(firstNote))
+  failures.push("Static note page does not have its own meta description");
+if (!firstNote.includes(`rel="canonical" href="${SITE_URL}${sampleNotePath}/"`))
+  failures.push("Static note page has the wrong canonical URL");
+if (!firstNote.includes('"@type":"Article"'))
+  failures.push("Static note page has no Article structured data");
+if (!firstNote.includes("<h2"))
+  failures.push("Static note page does not contain rendered note headings");
+if (!firstNote.includes(`href="${sampleBase}/"`))
+  failures.push("Static note page has no back-to-topics link");
+if (!firstNote.includes('data-static-page="1"'))
+  failures.push("Static note page is missing the static-page marker");
+for (const staticPath of [sampleBase, `${sampleBase}/`, sampleNotePath, `${sampleNotePath}/`]) {
   if (routesToWorker(staticPath)) {
     failures.push(`_routes.json routes static notes page ${staticPath} to the worker`);
   }
@@ -281,12 +294,20 @@ if (!includeRules.includes("/api/*")) {
 
 for (const course of notesCourses) {
   const list = read(`courses/${course.courseSlug}/study-notes/index.html`);
-  if (!list.includes("<h1>Study Notes</h1>")) failures.push(`${course.courseSlug} notes topic list has no visible H1`);
-  if (!list.includes("static-note-chapters")) failures.push(`${course.courseSlug} notes topic list has no chapter structure`);
-  if (!list.includes(`rel="canonical" href="${SITE_URL}/courses/${course.courseSlug}/study-notes/"`)) failures.push(`${course.courseSlug} notes topic list has the wrong canonical URL`);
-  const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"));
+  if (!list.includes("<h1>Courses</h1>"))
+    failures.push(`${course.courseSlug} notes topic list has no visible H1`);
+  if (!list.includes("static-note-chapters"))
+    failures.push(`${course.courseSlug} notes topic list has no chapter structure`);
+  if (
+    !list.includes(`rel="canonical" href="${SITE_URL}/courses/${course.courseSlug}/study-notes/"`)
+  )
+    failures.push(`${course.courseSlug} notes topic list has the wrong canonical URL`);
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"),
+  );
   const first = manifest.topics[0];
-  if (!first || !list.includes(`/courses/${course.courseSlug}/study-notes/${first.slug}/`)) failures.push(`${course.courseSlug} notes topic list is missing its first note link`);
+  if (!first || !list.includes(`/courses/${course.courseSlug}/study-notes/${first.slug}/`))
+    failures.push(`${course.courseSlug} notes topic list is missing its first note link`);
 }
 
 const aqaMathsALevel = read("courses/a-level/aqa/mathematics/index.html");
@@ -338,7 +359,33 @@ if (!roadmap.includes('id="v0.11.1"') || !roadmap.includes('href="#v0.11.1"')) {
 if (!roadmap.includes('data-roadmap-part="0.11.1"') || !roadmap.includes("data-roadmap-timeline")) {
   failures.push("roadmap page is missing its grouped timeline markup");
 }
-for (const subject of ["Maths", "Statistics", "French", "Sociology", "Media Studies", "Drama", "Computer Science", "Psychology", "Citizenship Studies", "Latin", "Economics", "Dance", "Engineering", "Ancient History", "Classical Civilisation", "Classical Greek", "Astronomy", "Biblical Hebrew", "English Language 2.0", "Physics B (Twenty First Century Science)", "AQA Mathematics", "AQA Biology", "AQA Chemistry", "AQA Physics", "Edexcel Mathematics"]) {
+for (const subject of [
+  "Maths",
+  "Statistics",
+  "French",
+  "Sociology",
+  "Media Studies",
+  "Drama",
+  "Computer Science",
+  "Psychology",
+  "Citizenship Studies",
+  "Latin",
+  "Economics",
+  "Dance",
+  "Engineering",
+  "Ancient History",
+  "Classical Civilisation",
+  "Classical Greek",
+  "Astronomy",
+  "Biblical Hebrew",
+  "English Language 2.0",
+  "Physics B (Twenty First Century Science)",
+  "AQA Mathematics",
+  "AQA Biology",
+  "AQA Chemistry",
+  "AQA Physics",
+  "Edexcel Mathematics",
+]) {
   if (!roadmap.includes(`>${subject}<`)) {
     failures.push(`roadmap page is missing the ${subject} subject set`);
   }
@@ -471,7 +518,9 @@ const robotsSitemapLine = robots
 if (!robotsSitemapLine) {
   failures.push("robots.txt does not point at the sitemap");
 } else if (robotsSitemapLine !== `Sitemap: ${SITE_URL}/sitemap.xml`) {
-  failures.push(`robots.txt points at ${robotsSitemapLine}, expected Sitemap: ${SITE_URL}/sitemap.xml`);
+  failures.push(
+    `robots.txt points at ${robotsSitemapLine}, expected Sitemap: ${SITE_URL}/sitemap.xml`,
+  );
 }
 if (!/^Allow:\s*\/\r?$/m.test(robots)) failures.push("robots.txt does not allow public pages");
 
@@ -490,7 +539,9 @@ if (urls !== staticPages) {
 }
 const duplicateLocs = [...new Set(locs.filter((loc, index) => locs.indexOf(loc) !== index))];
 if (duplicateLocs.length > 0) {
-  failures.push(`sitemap has ${duplicateLocs.length} duplicate URLs (e.g. ${duplicateLocs.slice(0, 3).join(", ")})`);
+  failures.push(
+    `sitemap has ${duplicateLocs.length} duplicate URLs (e.g. ${duplicateLocs.slice(0, 3).join(", ")})`,
+  );
 }
 const withoutSlash = locs.filter((loc) => loc !== `${SITE_URL}/` && !loc.endsWith("/"));
 if (withoutSlash.length > 0) {
@@ -560,12 +611,20 @@ if (!sitemap.includes("/gcse/aqa/mathematics/"))
 if (!sitemap.includes("/gcse/aqa/")) failures.push("sitemap is missing the AQA board index");
 for (const course of notesCourses) {
   const base = `/courses/${course.courseSlug}/study-notes/`;
-  if (!sitemap.includes(base)) failures.push(`sitemap is missing the ${course.courseSlug} notes topic list`);
-  const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"));
+  if (!sitemap.includes(base))
+    failures.push(`sitemap is missing the ${course.courseSlug} notes topic list`);
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(process.cwd(), "notes", course.repoPath, "manifest.json"), "utf8"),
+  );
   for (const topic of manifest.topics) {
     const url = `${base}${topic.slug}/`;
     if (!sitemap.includes(url)) failures.push(`sitemap is missing note page ${url}`);
-    if (!fs.existsSync(path.join(dist, `courses/${course.courseSlug}/study-notes/${topic.slug}/index.html`))) failures.push(`dist is missing note page ${url}`);
+    if (
+      !fs.existsSync(
+        path.join(dist, `courses/${course.courseSlug}/study-notes/${topic.slug}/index.html`),
+      )
+    )
+      failures.push(`dist is missing note page ${url}`);
   }
 }
 if (!sitemap.includes("/gcse/")) failures.push("sitemap is missing the GCSE board index");
@@ -573,7 +632,7 @@ if (!sitemap.includes("/roadmap/")) failures.push("sitemap is missing the roadma
 
 // Study notes index and Study Tools helpers are static pages with no worker call.
 for (const [route, h1] of [
-  ["study-notes", "Study Notes"],
+  ["study-notes", "Courses"],
   ["study-tools", "Study tools"],
   ["study-tools/boundary-lookup", "Grade boundary lookup"],
   ["study-tools/mark-needed", "What mark do I need for grade X?"],

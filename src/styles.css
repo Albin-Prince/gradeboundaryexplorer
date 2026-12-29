@@ -1167,3 +1167,210 @@ details[open] .series-chevron {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Note tools: click-to-load YouTube clips, print and PDF layout
+--------------------------------------------------------------------------- */
+
+.note-clip {
+  margin: 1.25rem 0;
+}
+.note-clip-card {
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--card);
+}
+.note-clip-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  text-align: left;
+  cursor: pointer;
+}
+.note-clip-preview:hover {
+  background: #eff6ff;
+}
+.note-clip-play {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+}
+.note-clip-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.note-clip-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.note-clip-channel {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #475569;
+}
+.note-clip-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+}
+.note-clip-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.note-clip-fallback {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 1rem;
+  border-top: 1px solid var(--border);
+  background: #ffffff;
+  color: #1e40af;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  /* Show only the note: hide the header, footer, breadcrumbs, table of
+     contents, pager and tool buttons with a visibility mask. */
+  body * {
+    visibility: hidden !important;
+  }
+  .note-article,
+  .note-article * {
+    visibility: visible !important;
+  }
+  .note-article {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  .note-toolbar,
+  .note-clip,
+  .note-clip-card,
+  .note-clip-frame,
+  .note-clip-preview,
+  .note-clip-fallback,
+  .no-print {
+    display: none !important;
+  }
+  .notes-markdown {
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+  }
+  .notes-markdown h2,
+  .notes-markdown h3,
+  .notes-markdown h4 {
+    break-after: avoid-page;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+  .notes-markdown h2 {
+    padding-bottom: 3pt;
+    border-bottom: 1px solid #94a3b8;
+    font-size: 16pt;
+  }
+  .notes-markdown h3 {
+    font-size: 13pt;
+  }
+  /* Answers to the self-check quiz start on their own page. */
+  .notes-markdown [data-note-answers] {
+    break-before: page;
+    page-break-before: always;
+  }
+  .notes-markdown p,
+  .notes-markdown li {
+    orphans: 3;
+    widows: 3;
+  }
+  .notes-markdown table,
+  .notes-markdown .note-table-scroll,
+  .notes-markdown img,
+  .notes-markdown .note-math-block,
+  .notes-markdown .katex-display,
+  .notes-markdown blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .notes-markdown .note-table-scroll {
+    overflow: visible !important;
+  }
+  .notes-markdown table {
+    display: table !important;
+    width: 100% !important;
+    overflow: visible !important;
+    font-size: 9.5pt !important;
+  }
+  .notes-markdown th,
+  .notes-markdown td {
+    min-width: 0 !important;
+    border: 1px solid #64748b !important;
+    color: #000000 !important;
+  }
+  .notes-markdown th {
+    background: #e2e8f0 !important;
+  }
+  .notes-markdown tr:nth-child(even) {
+    background: #ffffff !important;
+  }
+  .notes-markdown pre {
+    border: 1px solid #94a3b8;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .notes-markdown pre code,
+  .notes-markdown code {
+    background: #f1f5f9 !important;
+    color: #000000 !important;
+  }
+  .notes-markdown a {
+    color: #000000 !important;
+  }
+  .notes-markdown blockquote {
+    color: #000000 !important;
+    border-left-color: #64748b;
+  }
+}

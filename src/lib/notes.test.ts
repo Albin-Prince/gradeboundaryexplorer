@@ -391,6 +391,43 @@ describe("markdown cleaning and rendering", () => {
     );
   });
 
+  it("renders a click-to-load YouTube clip placeholder and drops bad ids", () => {
+    const md = [
+      "```youtube",
+      "id: JGwcDCeYRYo",
+      "title: Energy stores and systems",
+      "channel: Cognito",
+      "```",
+      "",
+      "```youtube",
+      "id: not-an-id",
+      "title: Broken",
+      "```",
+    ].join("\n");
+    const rendered = renderNoteMarkdown(md, NOTE_FILE);
+    expect(rendered.html).toContain('class="note-clip"');
+    expect(rendered.html).toContain('data-youtube-id="JGwcDCeYRYo"');
+    expect(rendered.html).toContain('data-youtube-channel="Cognito"');
+    expect(rendered.html).toContain("https://www.youtube.com/watch?v=JGwcDCeYRYo");
+    expect(rendered.html).not.toContain("<iframe");
+    expect(rendered.html).not.toContain("not-an-id");
+  });
+
+  it("marks the self-check answers heading for a page break when printed", () => {
+    const md = [
+      "## Self-check quiz",
+      "",
+      "1. Question?",
+      "",
+      "## Self-check answers",
+      "",
+      "1. Answer.",
+    ].join("\n");
+    const rendered = renderNoteMarkdown(md, NOTE_FILE);
+    expect(rendered.html).toContain('data-note-answers="1"');
+    expect(rendered.html).toContain('class="note-answers-heading"');
+  });
+
   it("extracts a plain-text description from the first paragraph", () => {
     const md = [
       "# Title",

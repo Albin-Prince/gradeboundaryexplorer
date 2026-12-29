@@ -13,7 +13,14 @@ import { MenuPanelContent, type PanelId } from "./nav/MenuPanels";
 type NavItem = {
   id: string;
   label: string;
-  to: "/gcse/" | "/courses/" | "/courses/gcse/" | "/courses/a-level/" | "/predictor/" | "/study-notes/" | "/study-tools/";
+  to:
+    | "/gcse/"
+    | "/courses/"
+    | "/courses/gcse/"
+    | "/courses/a-level/"
+    | "/predictor/"
+    | "/study-notes/"
+    | "/study-tools/";
   panel: PanelId | null;
 };
 
@@ -23,7 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "gcse", label: "GCSE", to: "/courses/gcse/", panel: "gcse" },
   { id: "a-level", label: "A Level", to: "/courses/a-level/", panel: "a-level" },
   { id: "grade-calculator", label: "Grade Calculator", to: "/predictor/", panel: null },
-  { id: "study-notes", label: "Study Notes", to: "/study-notes/", panel: "study-notes" },
+  { id: "study-notes", label: "Courses", to: "/study-notes/", panel: "study-notes" },
   { id: "study-tools", label: "Study Tools", to: "/study-tools/", panel: "study-tools" },
 ];
 
@@ -32,14 +39,25 @@ function cleanPath(pathname: string): string {
 }
 
 function isNavActive(id: string, path: string): boolean {
-  if (id === "grade-boundaries") return path === "/gcse" || path.startsWith("/gcse/") || path === "/explorer" || path.startsWith("/explorer/");
+  if (id === "grade-boundaries")
+    return (
+      path === "/gcse" ||
+      path.startsWith("/gcse/") ||
+      path === "/explorer" ||
+      path.startsWith("/explorer/")
+    );
   if (id === "past-papers") return path === "/courses";
   if (id === "gcse") return path === "/courses/gcse" || path.startsWith("/courses/gcse/");
   if (id === "a-level") return path === "/courses/a-level" || path.startsWith("/courses/a-level/");
   if (id === "grade-calculator") return path === "/predictor" || path.endsWith("/calculator");
   if (id === "study-notes") return path === "/study-notes" || path.includes("/study-notes");
   if (id === "study-tools")
-    return path === "/study-tools" || path.startsWith("/study-tools/") || path === "/planner" || path === "/mocks";
+    return (
+      path === "/study-tools" ||
+      path.startsWith("/study-tools/") ||
+      path === "/planner" ||
+      path === "/mocks"
+    );
   return false;
 }
 
@@ -291,7 +309,8 @@ export function SiteHeader() {
                           to={item.to}
                           onClick={closeMenu}
                           onFocus={() => {
-                            if (menuValueRef.current && menuValueRef.current !== item.id) closeMenu();
+                            if (menuValueRef.current && menuValueRef.current !== item.id)
+                              closeMenu();
                           }}
                           aria-current={active ? "page" : undefined}
                           className={`pressable inline-flex h-10 items-center rounded-l-lg px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 ${
@@ -309,7 +328,8 @@ export function SiteHeader() {
                           aria-label={`${item.label} menu`}
                           onClick={cancelTimers}
                           onFocus={() => {
-                            if (menuValueRef.current && menuValueRef.current !== item.id) closeMenu();
+                            if (menuValueRef.current && menuValueRef.current !== item.id)
+                              closeMenu();
                           }}
                           onKeyDown={(event) => {
                             if (
@@ -404,7 +424,11 @@ export function SiteHeader() {
         onSearch={() => setSearchOpen(true)}
         returnFocusRef={menuButtonRef}
       />
-      <SubjectSearchPanel open={searchOpen} onClose={() => setSearchOpen(false)} returnFocusRef={searchButtonRef} />
+      <SubjectSearchPanel
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        returnFocusRef={searchButtonRef}
+      />
     </>
   );
 }

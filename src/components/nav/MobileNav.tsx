@@ -20,18 +20,10 @@ const GCSE_INDEX_GROUPS = gcseSubjectIndexGroups();
 const NOTES_GROUPS = notesIndexGroups();
 const NOTES_SHORTCUTS = notesShortcuts(NOTES_GROUPS);
 const NOTES_COURSE_COUNT = NOTES_GROUPS.reduce((total, group) => total + group.courseCount, 0);
-const NOTES_SUBJECT_COUNT = NOTES_GROUPS.reduce(
-  (total, group) => total + group.subjects.length,
-  0,
-);
+const NOTES_SUBJECT_COUNT = NOTES_GROUPS.reduce((total, group) => total + group.subjects.length, 0);
 
 type MobilePanelId =
-  | "grade-boundaries"
-  | "past-papers"
-  | "gcse"
-  | "a-level"
-  | "study-notes"
-  | "study-tools";
+  "grade-boundaries" | "past-papers" | "gcse" | "a-level" | "study-notes" | "study-tools";
 
 const SECTIONS: { id: string; label: string; href: string; panel?: MobilePanelId }[] = [
   { id: "grade-boundaries", label: "Grade Boundaries", href: "/gcse/", panel: "grade-boundaries" },
@@ -39,7 +31,7 @@ const SECTIONS: { id: string; label: string; href: string; panel?: MobilePanelId
   { id: "gcse", label: "GCSE", href: "/courses/gcse/", panel: "gcse" },
   { id: "a-level", label: "A Level", href: "/courses/a-level/", panel: "a-level" },
   { id: "grade-calculator", label: "Grade Calculator", href: "/predictor/" },
-  { id: "study-notes", label: "Study Notes", href: "/study-notes/", panel: "study-notes" },
+  { id: "study-notes", label: "Courses", href: "/study-notes/", panel: "study-notes" },
   { id: "study-tools", label: "Study Tools", href: "/study-tools/", panel: "study-tools" },
 ];
 
@@ -54,7 +46,15 @@ function MobileGroupTitle({ children }: { children: ReactNode }) {
   return <p className={MOBILE_GROUP_TITLE}>{children}</p>;
 }
 
-function BoardDetails({ board, qual, onNavigate }: { board: NavBoard; qual: "GCSE" | "A-Level"; onNavigate: () => void }) {
+function BoardDetails({
+  board,
+  qual,
+  onNavigate,
+}: {
+  board: NavBoard;
+  qual: "GCSE" | "A-Level";
+  onNavigate: () => void;
+}) {
   const boundariesTo =
     qual === "GCSE"
       ? `/gcse/${board.slug}/`
@@ -97,12 +97,7 @@ function BoardDetails({ board, qual, onNavigate }: { board: NavBoard; qual: "GCS
             <MobileGroupTitle>{group.label}</MobileGroupTitle>
             <div className="mt-1.5 flex flex-col gap-1">
               {group.subjects.map((subject) => (
-                <a
-                  key={subject.to}
-                  href={subject.to}
-                  onClick={onNavigate}
-                  className={MOBILE_CHIP}
-                >
+                <a key={subject.to} href={subject.to} onClick={onNavigate} className={MOBILE_CHIP}>
                   {subject.label}
                 </a>
               ))}
@@ -225,7 +220,8 @@ function MobilePapers({ onNavigate }: { onNavigate: () => void }) {
           onClick={onNavigate}
           className="inline-flex items-center gap-1 px-1 text-[13px] font-semibold text-violet-700 hover:underline"
         >
-          All past papers and revision notes <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          All past papers and revision notes{" "}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
       <div className="space-y-2 pt-1">
@@ -262,7 +258,13 @@ function MobilePapers({ onNavigate }: { onNavigate: () => void }) {
   );
 }
 
-function MobileQualification({ qual, onNavigate }: { qual: "GCSE" | "A-Level"; onNavigate: () => void }) {
+function MobileQualification({
+  qual,
+  onNavigate,
+}: {
+  qual: "GCSE" | "A-Level";
+  onNavigate: () => void;
+}) {
   const boards = qual === "GCSE" ? GCSE_BOARDS : ALEVEL_BOARDS;
   const boundariesTo = qual === "GCSE" ? "/gcse/" : "/explorer/?qual=A-Level";
   const papersTo = qual === "GCSE" ? "/courses/gcse/" : "/courses/a-level/";
@@ -306,7 +308,7 @@ function MobileNotes({ onNavigate }: { onNavigate: () => void }) {
           onClick={onNavigate}
           className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-violet-800 px-3 py-2 text-[13px] font-semibold text-white hover:bg-violet-900"
         >
-          All study notes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          All courses <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
       <div>
@@ -483,13 +485,12 @@ export function MobileNav({
                 {SECTIONS.map((section) => {
                   const isOpen = expanded === section.id;
                   return (
-                    <li key={section.id} className="min-w-0 border-b border-violet-50 pb-1 last:border-b-0">
+                    <li
+                      key={section.id}
+                      className="min-w-0 border-b border-violet-50 pb-1 last:border-b-0"
+                    >
                       <div className="flex min-w-0 items-stretch gap-1">
-                        <a
-                          href={section.href}
-                          onClick={close}
-                          className={SECTION_LINK}
-                        >
+                        <a href={section.href} onClick={close} className={SECTION_LINK}>
                           <span className="min-w-0 break-words">{section.label}</span>
                         </a>
                         {section.panel ? (
@@ -509,10 +510,7 @@ export function MobileNav({
                         ) : null}
                       </div>
                       {section.panel && isOpen ? (
-                        <div
-                          id={`mobile-panel-${section.id}`}
-                          className="min-w-0 px-1 pb-3 pt-1"
-                        >
+                        <div id={`mobile-panel-${section.id}`} className="min-w-0 px-1 pb-3 pt-1">
                           <SectionBody panel={section.panel} onNavigate={close} />
                         </div>
                       ) : null}
