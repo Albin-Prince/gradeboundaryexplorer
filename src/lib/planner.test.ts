@@ -11,12 +11,15 @@ import {
   formatDaysFromToday,
   isNotesHref,
   loadPlanner,
+  isTopicNotesHref,
   makeSubjectId,
   mergePlanner,
   normalizePlanner,
   normalizeQual,
   notesHrefForSubject,
   notesLinkForSubject,
+  notesTierOptionsForSubject,
+  notesTopicsForSubject,
   parsePlanner,
   plannerForMetadata,
   plannerSubjectLabel,
@@ -41,7 +44,7 @@ function subject(
   const qual = overrides.qual ?? "GCSE";
   const board = overrides.board ?? "AQA";
   return {
-    id: makeSubjectId(qual, board, name),
+    id: makeSubjectId(qual, board, name, overrides.tier ?? ""),
     qual,
     board,
     subject: name,
@@ -271,7 +274,11 @@ describe("buildStudyPlan", () => {
   });
 
   it("builds weeks up to the last exam with weekly hours and exam week markers", () => {
-    const plan = buildStudyPlan(planner([subject("Mathematics", "2027-01-05")], 10), [], NOW);
+    const plan = buildStudyPlan(
+      planner([subject("Mathematics", "2027-01-05", { tier: "Foundation" })], 10),
+      [],
+      NOW,
+    );
     // 10 days away: week 1 covers days 0–6, week 2 covers days 7–13.
     expect(plan.weeks).toHaveLength(2);
     expect(plan.weeks[0].startDate).toBe("2026-12-26");
@@ -284,16 +291,19 @@ describe("buildStudyPlan", () => {
     expect(plan.weeks[0].exams).toEqual([]);
     expect(plan.weeks[1].exams).toHaveLength(1);
     expect(plan.weeks[1].exams[0]).toMatchObject({
-      label: "AQA GCSE Mathematics",
+      label: "AQA GCSE Mathematics (Foundation)",
       examDate: "2027-01-05",
       daysLeft: 10,
     });
     expect(plan.nextExam).toMatchObject({ examDate: "2027-01-05", daysLeft: 10 });
     expect(plan.examCount).toBe(1);
-    expect(plan.weeks[0].blocks[0].topic).toBe("Diagnostic: past paper + mark it");
-    expect(plan.weeks[1].blocks[0].topic).toBe("Topic review and flashcards");
+    expect(plan.weeks[0].blocks[0].topic).toBe("N1 Ordering numbers and inequalities");
+    expect(plan.weeks[1].blocks[0].topic).toBe("N13 Units and measures");
     expect(plan.weeks[0].blocks[0].topicHref).toBe("/gcse/aqa/mathematics/");
-    expect(plan.weeks[0].blocks[0].notesHref).toBe("/courses/aqa-maths-foundation/study-notes/");
+    expect(plan.weeks[0].blocks[0].notesHref).toBe(
+      "/courses/aqa-maths-foundation/study-notes/8300-n1-ordering-numbers-and-inequalities/",
+    );
+    expect(plan.weeks[0].blocks[0].notesKind).toBe("topic");
   });
 
   it("handles an exam today without dropping it", () => {
@@ -435,7 +445,11 @@ describe("buildStudyPlan", () => {
       weakTopic({ topic: "Number", percent: 25, href: "/papers/number" }),
       weakTopic({ topic: "Algebra", percent: 40, href: "/papers/algebra" }),
     ];
-    const plan = buildStudyPlan(planner([subject("Mathematics", "2027-01-05")], 8), weak, NOW);
+    const plan = buildStudyPlan(
+      planner([subject("Mathematics", "2027-01-05", { tier: "Foundation" })], 8),
+      weak,
+      NOW,
+    );
     const blocks = plan.weeks[0].blocks;
     expect(blocks.map((block) => block.topic)).toEqual(["Number", "Algebra", "Geometry"]);
     expect(blocks.every((block) => block.weak)).toBe(true);
@@ -443,6 +457,7 @@ describe("buildStudyPlan", () => {
     expect(blocks[0].topicHref).toBe("/papers/number");
     // A paper link is not a note link, so the block falls back to the notes index.
     expect(blocks[0].notesHref).toBe("/courses/aqa-maths-foundation/study-notes/");
+    expect(blocks[0].notesKind).toBe("subject");
     expect(blocks[0].hours).toBeGreaterThan(blocks[2].hours);
     expect(blocks.reduce((total, block) => total + block.hours, 0)).toBe(8);
     // The weakest topic stays first in later weeks too.
@@ -466,6 +481,7 @@ describe("buildStudyPlan", () => {
     );
     expect(plan.weeks[0].blocks[0].notesHref).toBe(direct);
     expect(plan.weeks[0].blocks[0].topicHref).toBe(direct);
+    expect(plan.weeks[0].blocks[0].notesKind).toBe("topic");
   });
 
   it("gives a weak subject more hours than a stronger subject with the same exam date", () => {
@@ -548,9 +564,20 @@ describe("labels and links", () => {
 describe("revision notes links", () => {
   it("resolves AQA, Edexcel and OCR subjects to their matching notes course", () => {
     expect(notesHrefForSubject(subject("Biology", ""))).toBe("/courses/biology/study-notes/");
-    expect(notesHrefForSubject(subject("Mathematics", ""))).toBe(
+    // Tiered subjects never silently pick Foundation or Higher.
+    expect(notesHrefForSubject(subject("Mathematics", ""))).toBeNull();
+    expect(notesHrefForSubject(subject("Mathematics", "", { tier: "Foundation" }))).toBe(
       "/courses/aqa-maths-foundation/study-notes/",
     );
+    expect(notesHrefForSubject(subject("Mathematics", "", { tier: "Higher" }))).toBe(
+      "/courses/aqa-maths-higher/study-notes/",
+    );
+    expect(notesTierOptionsForSubject(subject("Mathematics", ""))).toEqual([
+      "Foundation",
+      "Higher",
+    ]);
+    expect(notesTierOptionsForSubject(subject("Biology", ""))).toEqual([]);
+    expect(notesTierOptionsForSubject(subject("Mathematics (Higher)", ""))).toEqual([]);
     expect(
       notesHrefForSubject(subject("English Literature A", "", { qual: "A-Level", board: "AQA" })),
     ).toBe("/courses/aqa-a-level-english-literature/study-notes/");
@@ -591,6 +618,19 @@ describe("revision notes links", () => {
     );
   });
 
+  it("returns real topic notes for fallback blocks and keeps tiers apart", () => {
+    const foundation = notesTopicsForSubject(subject("Mathematics", "", { tier: "Foundation" }));
+    const higher = notesTopicsForSubject(subject("Mathematics", "", { tier: "Higher" }));
+    expect(foundation.length).toBeGreaterThan(2);
+    expect(foundation[0]).toEqual({
+      title: "N1 Ordering numbers and inequalities",
+      href: "/courses/aqa-maths-foundation/study-notes/8300-n1-ordering-numbers-and-inequalities/",
+    });
+    expect(higher[0].href).toContain("/courses/aqa-maths-higher/study-notes/");
+    // Without a chosen tier there is no silent topic fallback.
+    expect(notesTopicsForSubject(subject("Mathematics", ""))).toEqual([]);
+  });
+
   it("returns null when a subject has no matching notes yet", () => {
     expect(
       notesLinkForSubject(subject("French", "", { qual: "A-Level", board: "Edexcel" })),
@@ -622,9 +662,26 @@ describe("revision notes links", () => {
     }
   });
 
+  it("keeps a chosen tier in storage and in the subject label", () => {
+    const id = makeSubjectId("GCSE", "AQA", "Mathematics", "Higher");
+    const data = normalizePlanner({
+      version: 1,
+      hoursPerWeek: 6,
+      subjects: [
+        { id, qual: "GCSE", board: "AQA", subject: "Mathematics", tier: "Higher", examDate: "2027-06-01" },
+      ],
+    });
+    expect(data.subjects[0].id).toBe(id);
+    expect(data.subjects[0].tier).toBe("Higher");
+    expect(plannerSubjectLabel(data.subjects[0])).toBe("AQA GCSE Mathematics (Higher)");
+    expect(notesHrefForSubject(data.subjects[0])).toBe("/courses/aqa-maths-higher/study-notes/");
+  });
+
   it("recognises note hrefs and keeps other links separate", () => {
     expect(isNotesHref("/courses/biology/study-notes/")).toBe(true);
     expect(isNotesHref("/courses/biology/study-notes/4-1-cell-biology/")).toBe(true);
+    expect(isTopicNotesHref("/courses/biology/study-notes/")).toBe(false);
+    expect(isTopicNotesHref("/courses/biology/study-notes/4-1-cell-biology/")).toBe(true);
     expect(isNotesHref("/gcse/aqa/biology/")).toBe(false);
     expect(isNotesHref("/papers/number")).toBe(false);
     expect(isNotesHref("")).toBe(false);

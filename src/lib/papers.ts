@@ -196,6 +196,19 @@ function audioFormat(url: string): "ZIP" | "WAV" | "MP3" {
   return "MP3";
 }
 
+/** Language published in the recording filename, e.g. Mandarin or Cantonese. */
+export function alternateLanguageLabel(url: string): string {
+  let filename = url.split(/[?#]/)[0] ?? url;
+  try {
+    filename = decodeURIComponent(filename);
+  } catch {
+    // Keep the raw filename if it is not valid percent-encoding.
+  }
+  if (/cantonese/i.test(filename)) return "Cantonese";
+  if (/mandarin/i.test(filename)) return "Mandarin";
+  return "alternate language";
+}
+
 export function materialLabel(key: MaterialDocKey, url: string): string {
   if (key === "audio") {
     return `Listening audio (${audioFormat(url)})`;
@@ -204,7 +217,7 @@ export function materialLabel(key: MaterialDocKey, url: string): string {
     return `Extra-time listening audio (${audioFormat(url)})`;
   }
   if (key === "audioExtraAlt") {
-    return `Extra-time listening audio — alternate language (${audioFormat(url)})`;
+    return `Extra-time listening audio — ${alternateLanguageLabel(url)} (${audioFormat(url)})`;
   }
   if (key === "transcript") return "Transcript";
   if (key === "speaking") {

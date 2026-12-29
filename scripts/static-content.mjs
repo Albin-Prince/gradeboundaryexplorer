@@ -28,6 +28,19 @@ try {
 } catch {
   NOTES_STATIC_PAGES = {};
 }
+let TIMETABLE_EXAM_COUNT = 0;
+try {
+  const timetableDir = path.join(process.cwd(), "src/data/timetables");
+  for (const name of fs.readdirSync(timetableDir)) {
+    if (!name.endsWith(".json")) continue;
+    const board = JSON.parse(fs.readFileSync(path.join(timetableDir, name), "utf8"));
+    if (Array.isArray(board?.exams)) TIMETABLE_EXAM_COUNT += board.exams.length;
+  }
+} catch {
+  TIMETABLE_EXAM_COUNT = 0;
+}
+const formatCount = (value) => Number(value).toLocaleString("en-GB");
+
 let ROADMAP = { updated: "", entries: [] };
 try {
   ROADMAP = JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/data/roadmap.json"), "utf8"));
@@ -2038,13 +2051,11 @@ function studyToolsHubBody() {
     ["Compare boundaries", "/explorer/", "Line up boards, subjects and series side by side."],
     ["Grade boundary lookup", "/study-tools/boundary-lookup/", "Pick a board, subject and year to see every grade threshold."],
     ["What mark do I need?", "/study-tools/mark-needed/", "Reverse calculator: choose a grade and series to see the minimum mark."],
-    ["Old to new grade converter", "/study-tools/grade-converter/", "Compare what a grade needed in an older series with the newest series."],
+    ["Old ↔ new boundary converter", "/study-tools/grade-converter/", "Compare what a grade needed in an older series with the newest series."],
     ["Old to new GCSE grade converter", "/study-tools/grade-converter-old-new/", "Compare old A*–G GCSE grades with new 9–1 grades using Ofqual's official mapping."],
     ["Summer 2026 exam timetable", "/study-tools/exam-timetable/", "Filter official GCSE and A-Level exam dates by board, subject, tier and date."],
     ["Revision planner", "/study-tools/revision-planner/", "Set exam dates and get a week-by-week plan linked to matching revision notes."],
     ["Mock exam tracker", "/study-tools/mock-tracker/", "Log private mock results and see them against current grade boundaries."],
-    ["Study planner and exam countdown", "/planner/", "Add exam dates and weekly hours for a week-by-week revision plan."],
-    ["My progress tracker", "/mocks/", "Log mocks, papers and tests and watch your grades improve."],
   ];
   return (
     '<div class="static-grid">' +
@@ -2211,7 +2222,7 @@ function examTimetablePage() {
       h1: "Summer 2026 exam timetable",
       lede: "Find official GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable.",
       main:
-        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">1,220 GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">' + formatCount(TIMETABLE_EXAM_COUNT) + ' GCSE and A-Level exam rows are stored from the official Summer 2026 timetable PDFs of AQA, OCR, WJEC, Eduqas and CCEA. Edexcel is shown plainly as not published: Pearson&rsquo;s live timetable page lists Summer 2027 and Autumn 2026, and its Summer 2026 PDF links return 404. We do not invent dates. AQA and OCR rows cover GCSE and A-Level papers only (AS-only rows excluded); WJEC, Eduqas and CCEA include AS units inside the A-Level rows.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/exam-timetable/">Open the exam timetable</a><a class="static-btn" href="/study-tools/revision-planner/">Plan revision</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }
@@ -2272,7 +2283,7 @@ function revisionPlannerPage() {
   return {
     title: "Revision planner — exam dates and weekly notes plan | Grade Explorer",
     description:
-      "Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes. Free, and syncs when you sign in.",
+      "Set your exam dates and weekly study hours to get a week-by-week revision plan. Each block links to a matching revision topic note, or to subject notes when only the course index is known. Free, and syncs when you sign in.",
     canonical: pageUrl("/study-tools/revision-planner"),
     jsonLd: breadcrumbJson([
       { name: "Home", path: "/" },
@@ -2287,9 +2298,9 @@ function revisionPlannerPage() {
       ],
       eyebrow: "Study tools",
       h1: "Revision planner",
-      lede: "Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes — free, and it works without an account.",
+      lede: "Set your exam dates and weekly study hours to get a week-by-week revision plan. Each block links to a matching revision topic note, or to subject notes when only the course index is known — free, and it works without an account.",
       main:
-        '<div class="static-card"><h2>Exam dates to weekly plan</h2><p class="static-muted">Add each subject and its exam date. The planner counts down to the next exam and builds a week-by-week plan that links every study block to the matching revision notes or subject notes page. It works on this device without an account and syncs when you sign in.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/revision-planner/">Open the revision planner</a><a class="static-btn" href="/study-notes/">Browse study notes</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+        '<div class="static-card"><h2>Exam dates to weekly plan</h2><p class="static-muted">Add each subject and its exam date. The planner counts down to the next exam and builds a week-by-week plan that links each study block to a matching revision topic note from the notes for that course, or to subject notes when only the course index is known (for example on a weak-topic paper link). Tiered subjects with separate Foundation and Higher notes ask you to choose a tier. It works on this device without an account and syncs when you sign in.</p><div class="static-actions"><a class="static-btn static-primary" href="/study-tools/revision-planner/">Open the revision planner</a><a class="static-btn" href="/study-notes/">Browse study notes</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
     }),
   };
 }

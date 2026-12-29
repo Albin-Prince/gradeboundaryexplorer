@@ -426,7 +426,7 @@ export const STUDY_TOOLS: StudyTool[] = [
   },
   {
     id: "grade-converter",
-    title: "Old ↔ new grade converter",
+    title: "Old ↔ new boundary converter",
     to: "/study-tools/grade-converter/",
     blurb: "Compare what a grade needed in an older series with the newest series.",
     badge: "New",
@@ -458,17 +458,5 @@ export const STUDY_TOOLS: StudyTool[] = [
     to: "/study-tools/mock-tracker/",
     blurb: "Log private mock results and see them against current grade boundaries.",
     badge: "New",
-  },
-  {
-    id: "planner",
-    title: "Study planner & exam countdown",
-    to: "/planner/",
-    blurb: "Add exam dates and weekly hours for a week-by-week revision plan.",
-  },
-  {
-    id: "mocks",
-    title: "My progress tracker",
-    to: "/mocks/",
-    blurb: "Log mocks, papers and tests and watch your grades improve.",
   },
 ];

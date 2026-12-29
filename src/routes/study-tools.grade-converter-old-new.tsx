@@ -324,8 +324,9 @@ function OldNewGradeConverterPage() {
               Official sources
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              The comparison above uses the published guidance from Ofqual and the exam boards.
-              Source names are listed here, with links to the original pages.
+              The comparison above uses published guidance from Ofqual, with Pearson Edexcel board
+              guidance repeating the key alignment points. Source names are listed here, with links
+              to the original pages.
             </p>
             <ul className="mt-3 space-y-3">
               {GRADE_SCALE_SOURCES.map((source) => (

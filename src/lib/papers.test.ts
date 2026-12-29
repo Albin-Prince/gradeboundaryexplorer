@@ -189,7 +189,8 @@ describe("document link policy", () => {
       expect(paper.audioExtra).toMatch(new RegExp(first.replace(/\./g, "\\.") + "$"));
       expect(paper.audioExtraAlt).toMatch(new RegExp(second.replace(/\./g, "\\.") + "$"));
       const alt = materialLinks(paper).find((link) => link.key === "audioExtraAlt");
-      expect(alt?.label).toBe("Extra-time listening audio — alternate language (MP3)");
+      const language = /Cantonese/i.test(second) ? "Cantonese" : "Mandarin";
+      expect(alt?.label).toBe(`Extra-time listening audio — ${language} (MP3)`);
       expect(isAudioDocument(paper.audioExtraAlt!)).toBe(true);
     }
     let altCount = 0;

@@ -260,6 +260,14 @@ function ExamTimetablePage() {
               </li>
             ))}
           </ul>
+          <div className="mt-3">
+            <InfoNote>
+              <strong>Qualification scope.</strong> AQA and OCR rows cover GCSE and A-Level papers
+              only; AS-only rows and Cambridge Nationals are excluded. WJEC, Eduqas and CCEA include
+              AS units inside the A-Level rows. The qualification filter matches the labels stored
+              from each board timetable, so check the board notes for AS unit details.
+            </InfoNote>
+          </div>
         </ToolCard>
 
         {TIMETABLES.filter((item) => item.status !== "published").map((item) => (

@@ -67,16 +67,22 @@ function toMarkRecord(value: unknown): Record<string, number> {
   return out;
 }
 
-export function MockTrackerPage() {
+export function MockTrackerPage({
+  signInHref = "/mocks/",
+  showHero = true,
+}: {
+  signInHref?: string;
+  showHero?: boolean;
+} = {}) {
   const session = useSession();
   // `undefined` is "still asking Supabase", not "signed out". Rendering the
   // guest tracker here is what used to flash for returning users.
   if (session === undefined) return <MocksSkeleton />;
-  if (!session) return <MocksTracker mode="guest" />;
-  return <SignedInMocks />;
+  if (!session) return <MocksTracker mode="guest" signInHref={signInHref} showHero={showHero} />;
+  return <SignedInMocks signInHref={signInHref} showHero={showHero} />;
 }
 
-function SignedInMocks() {
+function SignedInMocks({ signInHref, showHero }: { signInHref: string; showHero: boolean }) {
   const navigate = useNavigate();
   const check = useServerFn(checkSuspended);
   const termsFn = useServerFn(getTermsStatus);
@@ -149,10 +155,18 @@ function SignedInMocks() {
     );
   }
   if (terms.data && !terms.data.accepted) return <MocksSkeleton />;
-  return <MocksTracker mode="account" />;
+  return <MocksTracker mode="account" signInHref={signInHref} showHero={showHero} />;
 }
 
-function MocksTracker({ mode }: { mode: "guest" | "account" }) {
+function MocksTracker({
+  mode,
+  signInHref,
+  showHero,
+}: {
+  mode: "guest" | "account";
+  signInHref: string;
+  showHero: boolean;
+}) {
   const guest = mode === "guest";
   const qc = useQueryClient();
   const pinnedFn = useServerFn(listPinned);
@@ -552,18 +566,26 @@ function MocksTracker({ mode }: { mode: "guest" | "account" }) {
   }
 
   return (
-    <div className="pb-20">
-      <section className="hero-surface">
-        <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <p className="eyebrow">Academic Progress Ledger</p>
-          <h1 className="mt-3">My progress</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Every mock, single paper, and class test in one ledger — tracked as percentages against
-            published exam board grade boundaries.
-          </p>
-        </div>
-      </section>
-      <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <div className={showHero ? "pb-20" : "pb-4"}>
+      {showHero ? (
+        <section className="hero-surface">
+          <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+            <p className="eyebrow">Academic Progress Ledger</p>
+            <h1 className="mt-3">My progress</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+              Every mock, single paper, and class test in one ledger — tracked as percentages
+              against published exam board grade boundaries.
+            </p>
+          </div>
+        </section>
+      ) : null}
+      <div
+        className={
+          showHero
+            ? "mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:px-6"
+            : "mx-auto w-full max-w-6xl space-y-6"
+        }
+      >
         {guest ? (
           <div
             role="status"
@@ -574,7 +596,7 @@ function MocksTracker({ mode }: { mode: "guest" | "account" }) {
               subjects and results are saved in this browser only. Sign in to sync them to your
               account and keep them across devices.
             </p>
-            <Link to="/auth/" search={{ next: "/mocks/" }} className="btn btn-primary btn-sm">
+            <Link to="/auth/" search={{ next: signInHref }} className="btn btn-primary btn-sm">
               Sign in to sync
             </Link>
           </div>

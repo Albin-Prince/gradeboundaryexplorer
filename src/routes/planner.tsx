@@ -28,6 +28,7 @@ import {
   formatDaysFromToday,
   makeSubjectId,
   notesLinkForSubject,
+  notesTierOptionsForSubject,
   plannerSubjectLabel,
   readGuestMocks,
   type PlannerMockInput,
@@ -179,12 +180,17 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
   const [qual, setQual] = useState("GCSE");
   const [board, setBoard] = useState("AQA");
   const [subject, setSubject] = useState("Mathematics");
+  const [tier, setTier] = useState("");
   const [examDate, setExamDate] = useState("");
   const [addNotice, setAddNotice] = useState("");
   const [hoursDraft, setHoursDraft] = useState(String(data.hoursPerWeek));
 
   const boardOptions = useMemo(() => boardsForQual(qual), [qual]);
   const subjectOptions = useMemo(() => subjectsFor(qual, board), [qual, board]);
+  const tierOptions = useMemo(
+    () => notesTierOptionsForSubject({ qual, board, subject }),
+    [board, qual, subject],
+  );
 
   // Keep the selected subject valid after qualification or board changes.
   useEffect(() => {
@@ -198,6 +204,15 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
       setSubject(subjectOptions[0]);
     }
   }, [board, boardOptions, qual, subject, subjectOptions]);
+
+  // Pick an explicit tier when the subject has separate Foundation/Higher notes.
+  useEffect(() => {
+    if (tierOptions.length === 0) {
+      if (tier !== "") setTier("");
+      return;
+    }
+    if (!tierOptions.includes(tier)) setTier(tierOptions[0]);
+  }, [tier, tierOptions]);
 
   useEffect(() => {
     if (ready) setHoursDraft(String(data.hoursPerWeek));
@@ -250,7 +265,8 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
 
   function addSubject() {
     if (!qual || !board || !subject) return;
-    const id = makeSubjectId(qual, board, subject);
+    const chosenTier = tierOptions.includes(tier) ? tier : "";
+    const id = makeSubjectId(qual, board, subject, chosenTier);
     const existing = data.subjects.find((item) => item.id === id);
     if (!existing && data.subjects.length >= 30) {
       setAddNotice("You can add up to 30 subjects.");
@@ -279,7 +295,12 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
       }
       return {
         ...current,
-        subjects: [...current.subjects, { id, qual, board, subject, examDate }],
+        subjects: [
+          ...current.subjects,
+          chosenTier
+            ? { id, qual, board, subject, tier: chosenTier, examDate }
+            : { id, qual, board, subject, examDate },
+        ],
       };
     });
     setExamDate("");
@@ -356,7 +377,7 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
           eyebrow="Study tools"
           title="Revision planner"
           current="Revision planner"
-          lede="Set your exam dates and weekly study hours to get a week-by-week revision plan. Every study block links to the matching revision notes — free, and it works without an account."
+          lede="Set your exam dates and weekly study hours to get a week-by-week revision plan. Each study block links to a matching revision topic note, or to subject notes when only the course index is known — free, and it works without an account."
         />
       ) : (
         <section className="hero-surface">
@@ -464,7 +485,9 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                 </div>
               </div>
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div
+                className={`mt-4 grid gap-3 sm:grid-cols-2 ${tierOptions.length > 0 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
+              >
                 <div className="min-w-0">
                   <label
                     htmlFor="planner-qual"
@@ -525,6 +548,31 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                     ))}
                   </select>
                 </div>
+                {tierOptions.length > 0 ? (
+                  <div className="min-w-0">
+                    <label
+                      htmlFor="planner-tier"
+                      className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
+                    >
+                      Tier
+                    </label>
+                    <select
+                      id="planner-tier"
+                      value={tier}
+                      onChange={(event) => {
+                        setTier(event.target.value);
+                        setAddNotice("");
+                      }}
+                      className={selectClass}
+                    >
+                      {tierOptions.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                ) : null}
                 <div className="min-w-0">
                   <label
                     htmlFor="planner-exam-date"
@@ -672,8 +720,9 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                   <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                     {weakTopics.length > 0
                       ? "Weak topics from your mock results come first in each subject."
-                      : "Log mock results in My progress to focus the plan on your weakest topics."}{" "}
-                    Open notes on each block to revise the matching topic.
+                      : `Log mock results in ${isStudyTool ? "the mock tracker" : "My progress"} to focus the plan on your weakest topics.`}{" "}
+                    Use the notes link on each block to open the matching topic note, or subject notes
+                    when only the course index is known (for example on a weak-topic paper link).
                   </p>
                 </div>
                 {plan.weeks.length > 0 ? (
@@ -711,9 +760,12 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                       </p>
                       {data.subjects.length === 0 ? (
                         <div className="mt-4 flex flex-wrap gap-2">
-                          <Link to="/mocks/" className="btn btn-outline btn-sm min-h-10">
+                          <a
+                            href={isStudyTool ? "/study-tools/mock-tracker/" : "/mocks/"}
+                            className="btn btn-outline btn-sm min-h-10"
+                          >
                             Log a mock result
-                          </Link>
+                          </a>
                           <Link to="/explorer/" className="btn btn-outline btn-sm min-h-10">
                             Browse grade boundaries
                           </Link>
@@ -800,14 +852,18 @@ export function PlannerScreen({ variant = "default" }: { variant?: "default" | "
                                   {block.notesHref ? (
                                     <a
                                       href={block.notesHref}
-                                      aria-label={`Open notes for ${block.label}: ${block.topic}`}
+                                      aria-label={
+                                        block.notesKind === "topic"
+                                          ? `Open topic notes for ${block.label}: ${block.topic}`
+                                          : `Open subject notes for ${block.label}`
+                                      }
                                       className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-violet-200 bg-violet-50/70 px-2.5 text-xs font-semibold text-violet-900 transition-colors hover:border-violet-400 hover:bg-violet-50 sm:min-h-9"
                                     >
                                       <BookOpen
                                         className="h-3.5 w-3.5 shrink-0"
                                         aria-hidden="true"
                                       />
-                                      Open notes
+                                      {block.notesKind === "topic" ? "Topic notes" : "Subject notes"}
                                     </a>
                                   ) : (
                                     <span className="inline-flex min-h-11 items-center text-xs text-muted-foreground sm:min-h-9">

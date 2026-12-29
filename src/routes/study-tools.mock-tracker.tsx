@@ -37,7 +37,7 @@ function StudyMockTrackerPage() {
           </InfoNote>
         </div>
         <div className="mt-6">
-          <MockTrackerPage />
+          <MockTrackerPage signInHref="/study-tools/mock-tracker/" showHero={false} />
         </div>
       </div>
     </div>

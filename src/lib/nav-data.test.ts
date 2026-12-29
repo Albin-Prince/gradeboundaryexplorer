@@ -111,8 +111,6 @@ describe("top bar navigation data", () => {
       "grade-converter-old-new",
       "revision-planner",
       "mock-tracker",
-      "planner",
-      "mocks",
     ]);
     for (const tool of STUDY_TOOLS) {
       expect(tool.to.endsWith("/")).toBe(true);

@@ -1,4 +1,5 @@
 import NOTES_MAP from "@/data/notes-course-map.json";
+import PLANNER_NOTES_TOPICS from "@/data/planner-notes-topics.json";
 import { boardSlug, subjectSlug } from "./subject-urls";
 
 /* ------------------------------------------------------------------ */
@@ -10,6 +11,8 @@ export type PlannerSubject = {
   qual: string;
   board: string;
   subject: string;
+  /** Optional tier for tiered subjects, e.g. "Foundation" or "Higher". */
+  tier?: string;
   /** Exam date as a local calendar day (`YYYY-MM-DD`), or "" when not set. */
   examDate: string;
 };
@@ -55,6 +58,8 @@ export type PlanBlock = {
   topicHref: string;
   /** Matching revision notes: a direct topic note when known, else the course index. */
   notesHref: string | null;
+  /** "topic" for a specific topic note, "subject" for the course notes index. */
+  notesKind: "topic" | "subject" | null;
   weak: boolean;
   percent?: number;
 };
@@ -191,8 +196,14 @@ export function normalizeQual(value: string): string {
   return trimmed;
 }
 
-export function makeSubjectId(qual: string, board: string, subject: string): string {
-  return `${normalizeQual(qual)}|${board.trim()}|${subject.trim()}`;
+export function makeSubjectId(
+  qual: string,
+  board: string,
+  subject: string,
+  tier = "",
+): string {
+  const base = `${normalizeQual(qual)}|${board.trim()}|${subject.trim()}`;
+  return tier.trim() ? `${base}|${tier.trim()}` : base;
 }
 
 export function defaultPlanner(): PlannerData {
@@ -220,8 +231,9 @@ function normalizeSubject(raw: unknown): PlannerSubject | null {
   const examDate = parsedDate
     ? toDateKey(new Date(parsedDate.year, parsedDate.month - 1, parsedDate.day))
     : "";
-  const id = cleanText(item.id, 200) || makeSubjectId(qual, board, subject);
-  return { id, qual, board, subject, examDate };
+  const tier = cleanText(item.tier, 20);
+  const id = cleanText(item.id, 240) || makeSubjectId(qual, board, subject, tier);
+  return tier ? { id, qual, board, subject, tier, examDate } : { id, qual, board, subject, examDate };
 }
 
 /** Accepts unknown JSON and always returns a safe, usable planner object. */
@@ -368,15 +380,20 @@ export function plannersEqual(a: PlannerData, b: PlannerData): boolean {
       subject.qual === other.qual &&
       subject.board === other.board &&
       subject.subject === other.subject &&
+      (subject.tier ?? "") === (other.tier ?? "") &&
       subject.examDate === other.examDate
     );
   });
 }
 
 export function plannerSubjectLabel(
-  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
+  subject: Pick<PlannerSubject, "qual" | "board" | "subject"> & { tier?: string },
 ): string {
-  return `${subject.board} ${subject.qual} ${subject.subject}`;
+  const label = `${subject.board} ${subject.qual} ${subject.subject}`;
+  const tier = String(subject.tier ?? "").trim();
+  if (!tier) return label;
+  const alreadyNamed = tierFromText(subject.subject).toLowerCase() === tier.toLowerCase();
+  return alreadyNamed ? label : `${label} (${tier})`;
 }
 
 /** Best public page for a subject when a weak topic has no direct paper link. */
@@ -479,15 +496,18 @@ const PARSED_NOTES_COURSES: ParsedNotesCourse[] = (
   ];
 });
 
-function notesMatchScore(
-  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
-  course: ParsedNotesCourse,
-): number {
+type NotesSubject = Pick<PlannerSubject, "qual" | "board" | "subject"> & { tier?: string };
+
+function wantedTierFor(subject: { subject: string; tier?: string }): string {
+  const explicit = String(subject.tier ?? "").trim();
+  if (explicit) return explicit.charAt(0).toUpperCase() + explicit.slice(1).toLowerCase();
+  return tierFromText(subject.subject);
+}
+
+/** Score a notes course against a subject without looking at the tier. */
+function notesBaseScore(subject: NotesSubject, course: ParsedNotesCourse): number {
   if (course.board.toLowerCase() !== subject.board.trim().toLowerCase()) return -1;
   if (course.qual !== normalizeQual(subject.qual)) return -1;
-
-  const wantedTier = tierFromText(subject.subject);
-  if (wantedTier && course.tier && wantedTier !== course.tier) return -1;
 
   const wanted = subjectTokens(subject.subject);
   const offered = subjectTokens(course.subjectLabel);
@@ -512,23 +532,59 @@ function notesMatchScore(
   if (!subset) return -1;
 
   const identical = wantedSet.size === offeredSet.size;
-  let score = identical ? 100 : 75 + (shorter.size / longer.size) * 20;
-  if (wantedTier && course.tier && wantedTier === course.tier) score += 10;
+  return identical ? 100 : 75 + (shorter.size / longer.size) * 20;
+}
+
+function notesMatchScore(subject: NotesSubject, course: ParsedNotesCourse): number {
+  const base = notesBaseScore(subject, course);
+  if (base < 0) return -1;
+  const wantedTier = wantedTierFor(subject);
+  if (wantedTier && course.tier && wantedTier.toLowerCase() !== course.tier.toLowerCase()) {
+    return -1;
+  }
+  let score = base;
+  if (wantedTier && course.tier) score += 10;
   if (!wantedTier && !course.tier) score += 2;
   return score;
 }
 
-/** Matching revision notes course for a planner subject, or null when none exist yet. */
-export function notesLinkForSubject(
+/**
+ * Tiers that have separate notes courses for this subject, e.g. Foundation and
+ * Higher for AQA GCSE Mathematics. Empty when the subject already names its
+ * tier or has only one notes course.
+ */
+export function notesTierOptionsForSubject(
   subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
-): PlannerNotesLink | null {
+): string[] {
+  if (tierFromText(subject.subject)) return [];
+  const tiers = new Set<string>();
+  for (const course of PARSED_NOTES_COURSES) {
+    if (notesBaseScore(subject, course) < 0 || !course.tier) continue;
+    tiers.add(course.tier);
+  }
+  if (tiers.size <= 1) return [];
+  const order = ["Foundation", "Higher", "Intermediate"];
+  return [...tiers].sort((a, b) => {
+    const left = order.indexOf(a);
+    const right = order.indexOf(b);
+    return (left === -1 ? 99 : left) - (right === -1 ? 99 : right) || a.localeCompare(b);
+  });
+}
+
+/** Matching revision notes course for a planner subject, or null when none exist yet. */
+export function notesLinkForSubject(subject: NotesSubject): PlannerNotesLink | null {
+  const wantedTier = wantedTierFor(subject);
   let best: { course: ParsedNotesCourse; score: number } | null = null;
+  const matchingTiers = new Set<string>();
   for (const course of PARSED_NOTES_COURSES) {
     const score = notesMatchScore(subject, course);
     if (score < 0) continue;
+    if (course.tier) matchingTiers.add(course.tier);
     if (!best || score > best.score) best = { course, score };
   }
   if (!best) return null;
+  // Never pick Foundation or Higher silently when the student has not chosen.
+  if (!wantedTier && matchingTiers.size > 1) return null;
   return {
     courseSlug: best.course.courseSlug,
     sectionSlug: best.course.sectionSlug,
@@ -537,11 +593,43 @@ export function notesLinkForSubject(
   };
 }
 
+type PlannerNotesTopicLink = { title: string; href: string };
+
+type PlannerNotesTopicData = {
+  courses?: Record<string, { sectionSlug?: string; topics?: { title?: string; slug?: string }[] }>;
+};
+
+/** Real topic notes for a planner subject, spread across its chapters. */
+export function notesTopicsForSubject(subject: NotesSubject): PlannerNotesTopicLink[] {
+  const link = notesLinkForSubject(subject);
+  if (!link) return [];
+  const course = (PLANNER_NOTES_TOPICS as PlannerNotesTopicData).courses?.[link.courseSlug];
+  if (!course || !Array.isArray(course.topics)) return [];
+  const section = course.sectionSlug || link.sectionSlug;
+  return course.topics.flatMap((topic) => {
+    const title = String(topic?.title ?? "").trim();
+    const slug = String(topic?.slug ?? "").trim();
+    if (!title || !slug) return [];
+    return [
+      {
+        title,
+        href: `/courses/${encodeURIComponent(link.courseSlug)}/${encodeURIComponent(section)}/${encodeURIComponent(slug)}/`,
+      },
+    ];
+  });
+}
+
 /** Notes course index URL for a planner subject, or null when no notes exist yet. */
-export function notesHrefForSubject(
-  subject: Pick<PlannerSubject, "qual" | "board" | "subject">,
-): string | null {
+export function notesHrefForSubject(subject: NotesSubject): string | null {
   return notesLinkForSubject(subject)?.href ?? null;
+}
+
+/** True when a href points at one specific topic note. */
+export function isTopicNotesHref(href: string | null | undefined): boolean {
+  return (
+    typeof href === "string" &&
+    /^\/courses\/[^/?#]+\/study-notes\/[^/?#]+\/?(?:[?#].*)?$/.test(href)
+  );
 }
 
 /** True when a weak-topic href already points at a revision note or notes index. */
@@ -687,12 +775,15 @@ function buildSubjectBlocks(
     topics.forEach((topic, index) => {
       const units = unitShares[index];
       if (units <= 0) return;
+      const directTopicNote = isTopicNotesHref(topic.href);
+      const notesHref = isNotesHref(topic.href) ? topic.href : subjectNotesHref;
       blocks.push({
         ...base,
         topic: topic.topic,
         hours: hoursOf(units),
         topicHref: topic.href || subjectHref(subject),
-        notesHref: isNotesHref(topic.href) ? topic.href : subjectNotesHref,
+        notesHref,
+        notesKind: directTopicNote ? "topic" : notesHref ? "subject" : null,
         weak: true,
         percent: topic.percent,
       });
@@ -700,6 +791,22 @@ function buildSubjectBlocks(
     return blocks;
   }
   if (subjectUnits <= 0) return [];
+  // No weak-topic mock data yet: use a real topic from the matching notes.
+  const noteTopics = notesTopicsForSubject(subject);
+  if (noteTopics.length > 0) {
+    const note = noteTopics[weekIndex % noteTopics.length];
+    return [
+      {
+        ...base,
+        topic: note.title,
+        hours: hoursOf(subjectUnits),
+        topicHref: subjectHref(subject),
+        notesHref: note.href,
+        notesKind: "topic",
+        weak: false,
+      },
+    ];
+  }
   return [
     {
       ...base,
@@ -707,6 +814,7 @@ function buildSubjectBlocks(
       hours: hoursOf(subjectUnits),
       topicHref: subjectHref(subject),
       notesHref: subjectNotesHref,
+      notesKind: subjectNotesHref ? "subject" : null,
       weak: false,
     },
   ];
