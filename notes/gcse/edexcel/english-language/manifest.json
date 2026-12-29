@@ -4,10 +4,10 @@
   "board": "Edexcel",
   "subject": "English Language",
   "spec": "1EN0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.1",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Overview",
       "slug": "1EN0-paper-1-overview-overview",
       "order": 1,
@@ -21,7 +21,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.2",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Paper 1 at a glance",
       "slug": "1EN0-paper-1-overview-paper-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.3",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Paper 1 at a glance",
       "slug": "1EN0-paper-1-overview-paper-1-at-a-glance-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.4",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Section A: reading the 19th-century fiction extract",
       "slug": "1EN0-paper-1-overview-section-a-reading-the-19th-century-fiction-extra",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.5",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Section A: reading the 19th-century fiction extract",
       "slug": "1EN0-paper-1-overview-section-a-reading-the-19th-century-fiction-extra-2",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.6",
       "title": "Paper 1 Overview: Fiction and Imaginative Writing — Common mistakes",
       "slug": "1EN0-paper-1-overview-common-mistakes",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.7",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Overview",
       "slug": "1EN0-paper-2-overview-overview",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.8",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Paper 2 at a glance",
       "slug": "1EN0-paper-2-overview-paper-2-at-a-glance",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.9",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Paper 2 at a glance",
       "slug": "1EN0-paper-2-overview-paper-2-at-a-glance-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.10",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Section A: reading two non-fiction texts",
       "slug": "1EN0-paper-2-overview-section-a-reading-two-non-fiction-texts",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.11",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Section A: reading two non-fiction texts",
       "slug": "1EN0-paper-2-overview-section-a-reading-two-non-fiction-texts-2",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.12",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Section A: reading two non-fiction texts",
       "slug": "1EN0-paper-2-overview-section-a-reading-two-non-fiction-texts-3",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.13",
       "title": "Paper 2 Overview: Non-fiction and Transactional Writing — Common mistakes",
       "slug": "1EN0-paper-2-overview-common-mistakes",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.14",
       "title": "Reading: Retrieval and Short Answers — Overview",
       "slug": "1EN0-reading-retrieval-overview",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.15",
       "title": "Reading: Retrieval and Short Answers — Where these questions appear",
       "slug": "1EN0-reading-retrieval-where-these-questions-appear",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.16",
       "title": "Reading: Retrieval and Short Answers — How to answer 1-mark and 2-mark questions",
       "slug": "1EN0-reading-retrieval-how-to-answer-1-mark-and-2-mark-questions",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.17",
       "title": "Reading: Retrieval and Short Answers — Paper 1 and Paper 2 differences",
       "slug": "1EN0-reading-retrieval-paper-1-and-paper-2-differences",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.18",
       "title": "Reading: Retrieval and Short Answers — Q7(a): synthesis of similarities (Paper 2, 6 marks)",
       "slug": "1EN0-reading-retrieval-q7-a-synthesis-of-similarities-paper-2-6-marks",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.19",
       "title": "Reading: Retrieval and Short Answers — Mark scheme in plain words",
       "slug": "1EN0-reading-retrieval-mark-scheme-in-plain-words",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.20",
       "title": "Reading: Retrieval and Short Answers — Common mistakes",
       "slug": "1EN0-reading-retrieval-common-mistakes",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.21",
       "title": "Reading: Language and Structure Analysis — Overview",
       "slug": "1EN0-reading-language-and-structure-overview",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.22",
       "title": "Reading: Language and Structure Analysis — Where these questions appear",
       "slug": "1EN0-reading-language-and-structure-where-these-questions-appear",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.23",
       "title": "Reading: Language and Structure Analysis — Language choices to look for",
       "slug": "1EN0-reading-language-and-structure-language-choices-to-look-for",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.24",
       "title": "Reading: Language and Structure Analysis — Common mistakes",
       "slug": "1EN0-reading-language-and-structure-common-mistakes",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.25",
       "title": "Reading: Evaluation — Overview",
       "slug": "1EN0-reading-evaluation-overview",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.26",
       "title": "Reading: Evaluation — Where these questions appear",
       "slug": "1EN0-reading-evaluation-where-these-questions-appear",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.27",
       "title": "Reading: Evaluation — A reliable method",
       "slug": "1EN0-reading-evaluation-a-reliable-method",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.28",
       "title": "Reading: Evaluation — Illustrative example (Paper 1 Q4 style)",
       "slug": "1EN0-reading-evaluation-illustrative-example-paper-1-q4-style",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.29",
       "title": "Reading: Evaluation — Mark scheme in plain words",
       "slug": "1EN0-reading-evaluation-mark-scheme-in-plain-words",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.30",
       "title": "Reading: Evaluation — Common mistakes",
       "slug": "1EN0-reading-evaluation-common-mistakes",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Reading: Evaluation"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.31",
       "title": "Reading: Comparison and Synthesis — Overview",
       "slug": "1EN0-reading-comparison-overview",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.32",
       "title": "Reading: Comparison and Synthesis — The two parts of Question 7",
       "slug": "1EN0-reading-comparison-the-two-parts-of-question-7",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.33",
       "title": "Reading: Comparison and Synthesis — Q7(a): synthesis of similarities (6 marks)",
       "slug": "1EN0-reading-comparison-q7-a-synthesis-of-similarities-6-marks",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.34",
       "title": "Reading: Comparison and Synthesis — Q7(b): comparing ideas and perspectives (14 marks)",
       "slug": "1EN0-reading-comparison-q7-b-comparing-ideas-and-perspectives-14-marks",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.35",
       "title": "Reading: Comparison and Synthesis — Q7(b): comparing ideas and perspectives (14 marks)",
       "slug": "1EN0-reading-comparison-q7-b-comparing-ideas-and-perspectives-14-marks-2",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.36",
       "title": "Reading: Comparison and Synthesis — Exam tips",
       "slug": "1EN0-reading-comparison-exam-tips",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.37",
       "title": "Reading: Comparison and Synthesis — Model sentence starters",
       "slug": "1EN0-reading-comparison-model-sentence-starters",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.38",
       "title": "Creative Writing — Overview",
       "slug": "1EN0-creative-writing-overview",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.39",
       "title": "Creative Writing — The task at a glance",
       "slug": "1EN0-creative-writing-the-task-at-a-glance",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.40",
       "title": "Creative Writing — Planning a strong piece",
       "slug": "1EN0-creative-writing-planning-a-strong-piece",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.41",
       "title": "Creative Writing — Planning a strong piece",
       "slug": "1EN0-creative-writing-planning-a-strong-piece-2",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.42",
       "title": "Creative Writing — Openings that hook the reader",
       "slug": "1EN0-creative-writing-openings-that-hook-the-reader",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.43",
       "title": "Creative Writing — Exam tips",
       "slug": "1EN0-creative-writing-exam-tips",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.44",
       "title": "Creative Writing — Model sentence starters",
       "slug": "1EN0-creative-writing-model-sentence-starters",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Creative Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.45",
       "title": "Transactional Writing — Overview",
       "slug": "1EN0-transactional-writing-overview",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.46",
       "title": "Transactional Writing — The task at a glance",
       "slug": "1EN0-transactional-writing-the-task-at-a-glance",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.47",
       "title": "Transactional Writing — Form conventions",
       "slug": "1EN0-transactional-writing-form-conventions",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.48",
       "title": "Transactional Writing — Exam tips",
       "slug": "1EN0-transactional-writing-exam-tips",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.49",
       "title": "Transactional Writing — Model sentence starters",
       "slug": "1EN0-transactional-writing-model-sentence-starters",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Transactional Writing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.50",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — Overview",
       "slug": "1EN0-writing-accuracy-overview",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.51",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — What AO6 rewards",
       "slug": "1EN0-writing-accuracy-what-ao6-rewards",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.52",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — Punctuation guide",
       "slug": "1EN0-writing-accuracy-punctuation-guide",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.53",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — Punctuation guide",
       "slug": "1EN0-writing-accuracy-punctuation-guide-2",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.54",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — Spelling strategies",
       "slug": "1EN0-writing-accuracy-spelling-strategies",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.55",
       "title": "Writing Accuracy: Spelling, Punctuation and Grammar — Model paragraph (with accurate punctuation)",
       "slug": "1EN0-writing-accuracy-model-paragraph-with-accurate-punctuation",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.56",
       "title": "Spoken Language Endorsement — Overview",
       "slug": "1EN0-spoken-language-overview",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.57",
       "title": "Spoken Language Endorsement — What the endorsement is",
       "slug": "1EN0-spoken-language-what-the-endorsement-is",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.58",
       "title": "Spoken Language Endorsement — Choosing a topic",
       "slug": "1EN0-spoken-language-choosing-a-topic",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.59",
       "title": "Spoken Language Endorsement — Making the talk sound spoken",
       "slug": "1EN0-spoken-language-making-the-talk-sound-spoken",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.60",
       "title": "Spoken Language Endorsement — Handling questions and feedback (AO8)",
       "slug": "1EN0-spoken-language-handling-questions-and-feedback-ao8",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.61",
       "title": "Spoken Language Endorsement — Model presentation extract",
       "slug": "1EN0-spoken-language-model-presentation-extract",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.62",
       "title": "Spoken Language Endorsement — Exam tips",
       "slug": "1EN0-spoken-language-exam-tips",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.63",
       "title": "Spoken Language Endorsement — Model sentence starters",
       "slug": "1EN0-spoken-language-model-sentence-starters",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.64",
       "title": "Exam Planning and Timing — Overview",
       "slug": "1EN0-exam-planning-and-timing-overview",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.65",
       "title": "Exam Planning and Timing — Paper 1 timing plan",
       "slug": "1EN0-exam-planning-and-timing-paper-1-timing-plan",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.66",
       "title": "Exam Planning and Timing — Paper 2 timing plan",
       "slug": "1EN0-exam-planning-and-timing-paper-2-timing-plan",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.67",
       "title": "Exam Planning and Timing — Paper 2 timing plan",
       "slug": "1EN0-exam-planning-and-timing-paper-2-timing-plan-2",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.68",
       "title": "Exam Planning and Timing — Common mistakes",
       "slug": "1EN0-exam-planning-and-timing-common-mistakes",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "1EN0",
+      "specCode": "1EN0.69",
       "title": "Exam Planning and Timing — Model sentence starters",
       "slug": "1EN0-exam-planning-and-timing-model-sentence-starters",
       "order": 69,

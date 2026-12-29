@@ -4,7 +4,7 @@
   "board": "AQA",
   "subject": "Drama",
   "spec": "8261",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "Full specification",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "Section A",
+      "specCode": "Section A.1",
       "title": "Theatre Roles and Responsibilities",
       "slug": "8261-section-a-theatre-roles",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Section A: Theatre roles, staging and terminology"
     },
     {
-      "specCode": "Section A",
+      "specCode": "Section A.2",
       "title": "Staging Types and Stage Positions",
       "slug": "8261-section-a-staging-positions",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Section A: Theatre roles, staging and terminology"
     },
     {
-      "specCode": "Section A",
+      "specCode": "Section A.3",
       "title": "Vocal and Physical Skills, and Design Choices",
       "slug": "8261-section-a-skills-design",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Section A: Theatre roles, staging and terminology"
     },
     {
-      "specCode": "Section B",
+      "specCode": "Section B.1",
       "title": "The Nine Set Plays: Context and Themes",
       "slug": "8261-section-b-set-plays-context",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Section B: Set play context, plot and characters"
     },
     {
-      "specCode": "Section B",
+      "specCode": "Section B.2",
       "title": "Revising the Whole Play and Using the Extract",
       "slug": "8261-section-b-whole-play-extract",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Section B: Set play context, plot and characters"
     },
     {
-      "specCode": "Section B",
+      "specCode": "Section B.3",
       "title": "Acting Answers: Interpretation and Performance Choices",
       "slug": "8261-section-b-acting-answers",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Section B: Directing, acting and design questions"
     },
     {
-      "specCode": "Section B",
+      "specCode": "Section B.4",
       "title": "Directing Answers: Staging and Production Choices",
       "slug": "8261-section-b-directing-answers",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Section B: Directing, acting and design questions"
     },
     {
-      "specCode": "Section B",
+      "specCode": "Section B.5",
       "title": "Design Answers and Whole-Play Links",
       "slug": "8261-section-b-design-whole-play",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Section B: Directing, acting and design questions"
     },
     {
-      "specCode": "Section C",
+      "specCode": "Section C.1",
       "title": "Choosing a Production and Making Live Notes",
       "slug": "8261-section-c-production-notes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Section C: Live theatre evaluation"
     },
     {
-      "specCode": "Section C",
+      "specCode": "Section C.2",
       "title": "Structuring the Answer and Evaluation Language",
       "slug": "8261-section-c-structure-evaluation",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Section C: Live theatre evaluation"
     },
     {
-      "specCode": "Component 2",
+      "specCode": "Component 2.1",
       "title": "Stimulus, Research and Collaborative Development",
       "slug": "8261-c2-stimulus-research-collaboration",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Devising drama: stimulus, research and log"
     },
     {
-      "specCode": "Component 2",
+      "specCode": "Component 2.2",
       "title": "Writing the Devising Log: Section 1",
       "slug": "8261-c2-devising-log-section-1",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Devising drama: stimulus, research and log"
     },
     {
-      "specCode": "Component 2",
+      "specCode": "Component 2.3",
       "title": "Devising Log: Sections 2 and 3",
       "slug": "8261-c2-devising-log-sections-2-3",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Devising drama: log analysis and evaluation"
     },
     {
-      "specCode": "Component 2",
+      "specCode": "Component 2.4",
       "title": "Devised Performance, Design Rules and Evaluation",
       "slug": "8261-c2-devising-performance-rules",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Devising drama: log analysis and evaluation"
     },
     {
-      "specCode": "Component 3",
+      "specCode": "Component 3.1",
       "title": "Choosing Extracts and Performing",
       "slug": "8261-c3-choosing-extracts-performing",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Texts in practice: two extracts"
     },
     {
-      "specCode": "Component 3",
+      "specCode": "Component 3.2",
       "title": "Working as a Designer",
       "slug": "8261-c3-working-as-designer",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Texts in practice: two extracts"
     },
     {
-      "specCode": "Component 3",
+      "specCode": "Component 3.3",
       "title": "Rehearsal Checklist and Assessment",
       "slug": "8261-c3-rehearsal-assessment",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Texts in practice: two extracts"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.1",
       "title": "Vocal and Physical Performance Skills",
       "slug": "8261-skills-vocal-physical",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Performance skills and design choices"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.2",
       "title": "Staging, Blocking and Design Choices",
       "slug": "8261-skills-staging-design",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Performance skills and design choices"
     },
     {
-      "specCode": "Component 1 written",
+      "specCode": "Component 1 written.1",
       "title": "Command Words and Written Paper Sections",
       "slug": "8261-exam-command-words-sections",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Exam skills and command words"
     },
     {
-      "specCode": "Component 1 written",
+      "specCode": "Component 1 written.2",
       "title": "Using Quotations, Stage Directions and Vocabulary",
       "slug": "8261-exam-evidence-vocabulary",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Exam skills and command words"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.3",
       "title": "Written Paper Timing and Revision Timetable",
       "slug": "8261-planning-timing-revision",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Exam planning and timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.4",
       "title": "NEA Milestones, Live Theatre Notes and Final Checks",
       "slug": "8261-planning-nea-live-checks",
       "order": 24,

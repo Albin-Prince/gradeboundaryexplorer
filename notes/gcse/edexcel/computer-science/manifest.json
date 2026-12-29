@@ -4,10 +4,10 @@
   "board": "Edexcel",
   "subject": "Computer Science",
   "spec": "1CP2",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.1",
       "title": "At a glance and Topic 5: Issues and impact (Section 5.1–5.3)",
       "slug": "1CP2-paper-1-overview-paper-1-overview-principles-of-computer-science-at-a-gl",
       "order": 1,
@@ -21,7 +21,7 @@
       "topicTitle": "Paper 1 Overview: Principles of Computer Science"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.2",
       "title": "Topic 1: Computational thinking (Section 1.1–1.3) and Topic 3:",
       "slug": "1CP2-paper-1-overview-paper-1-overview-principles-of-computer-science-topic-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Principles of Computer Science"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.3",
       "title": "Topic 2: Data (Section 2.1–2.3) and Topic 4: Networks (Section",
       "slug": "1CP2-paper-1-overview-paper-1-overview-principles-of-computer-science-topic-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Principles of Computer Science"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.4",
       "title": "At a glance and Mark scheme in plain words",
       "slug": "1CP2-paper-2-overview-paper-2-overview-application-of-computational-thinking-",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 Overview: Application of Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.5",
       "title": "What you need to know and Key terms",
       "slug": "1CP2-paper-2-overview-paper-2-overview-application-of-computational-thinking--2",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 2 Overview: Application of Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.6",
       "title": "What the examiner wants and Worked example",
       "slug": "1CP2-paper-2-overview-paper-2-overview-application-of-computational-thinking--3",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 2 Overview: Application of Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.7",
       "title": "At a glance and Trace tables and errors",
       "slug": "1CP2-algorithms-algorithms-and-computational-thinking-at-a-glance-and-t",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.8",
       "title": "Decomposition, abstraction and subprograms and Operators and",
       "slug": "1CP2-algorithms-algorithms-and-computational-thinking-decomposition-abs",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.9",
       "title": "How algorithms are written and Standard algorithms",
       "slug": "1CP2-algorithms-algorithms-and-computational-thinking-how-algorithms-ar",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.10",
       "title": "At a glance and Operators",
       "slug": "1CP2-programming-programming-fundamentals-in-python-at-a-glance-and-oper",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Programming Fundamentals in Python"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.11",
       "title": "Data types and variables and Strings, arrays and records",
       "slug": "1CP2-programming-programming-fundamentals-in-python-data-types-and-varia",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Programming Fundamentals in Python"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.12",
       "title": "Input and output and Selection and repetition",
       "slug": "1CP2-programming-programming-fundamentals-in-python-input-and-output-and",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Programming Fundamentals in Python"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.13",
       "title": "At a glance and Hexadecimal",
       "slug": "1CP2-data-representation-data-representation-binary-hex-and-data-units-at-a-glan",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.14",
       "title": "Why computers use binary and Two's complement and signed numbers",
       "slug": "1CP2-data-representation-data-representation-binary-hex-and-data-units-why-compu",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.15",
       "title": "Converting denary to binary and back and Binary addition,",
       "slug": "1CP2-data-representation-data-representation-binary-hex-and-data-units-convertin",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.16",
       "title": "At a glance and Secondary storage and embedded systems",
       "slug": "1CP2-computer-systems-computer-systems-architecture-and-boolean-logic-at-a-gl",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.17",
       "title": "Von Neumann architecture and the stored-program concept and",
       "slug": "1CP2-computer-systems-computer-systems-architecture-and-boolean-logic-von-neu",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.18",
       "title": "The fetch-decode-execute cycle and Operating systems and",
       "slug": "1CP2-computer-systems-computer-systems-architecture-and-boolean-logic-the-fet",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.19",
       "title": "At a glance and Network speed and transmission calculations",
       "slug": "1CP2-networks-computer-networks-and-protocols-at-a-glance-and-network",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.20",
       "title": "Why networks are used and the types of network and Protocols",
       "slug": "1CP2-networks-computer-networks-and-protocols-why-networks-are-used-a",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.21",
       "title": "How the internet is structured and Wired and wireless",
       "slug": "1CP2-networks-computer-networks-and-protocols-how-the-internet-is-str",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.22",
       "title": "At a glance and Technical vulnerabilities and how hackers",
       "slug": "1CP2-cyber-security-cyber-security-at-a-glance-and-technical-vulnerabilitie",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.23",
       "title": "Why cyber security matters and Social engineering",
       "slug": "1CP2-cyber-security-cyber-security-why-cyber-security-matters-and-social-en",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.24",
       "title": "Malware and Protection methods",
       "slug": "1CP2-cyber-security-cyber-security-malware-and-protection-methods",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.25",
       "title": "At a glance and Databases compared with CSV files",
       "slug": "1CP2-databases-relational-databases-and-sql-at-a-glance-and-databases-",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.26",
       "title": "What a database is and Mark scheme in plain words",
       "slug": "1CP2-databases-relational-databases-and-sql-what-a-database-is-and-mar",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.27",
       "title": "Relationships and SQL: the language of relational databases",
       "slug": "1CP2-databases-relational-databases-and-sql-relationships-and-sql-the-",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.28",
       "title": "At a glance and Artificial intelligence, machine learning and",
       "slug": "1CP2-legal-ethical-and-environmental-legal-ethical-and-environmental-impacts-at-a",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Legal, Ethical and Environmental Impacts"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.29",
       "title": "Environmental impacts of digital devices and Intellectual",
       "slug": "1CP2-legal-ethical-and-environmental-legal-ethical-and-environmental-impacts-envir",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Legal, Ethical and Environmental Impacts"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.30",
       "title": "Personal data: privacy, ownership, consent and misuse and Cyber",
       "slug": "1CP2-legal-ethical-and-environmental-legal-ethical-and-environmental-impacts-perso",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Legal, Ethical and Environmental Impacts"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.31",
       "title": "At a glance and Writing readable, robust code",
       "slug": "1CP2-programming-project-skills-programming-project-skills-design-test-and-refine",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.32",
       "title": "The project lifecycle and Worked project example: reading log",
       "slug": "1CP2-programming-project-skills-programming-project-skills-design-test-and-refine-2",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.33",
       "title": "Decomposition and design and Testing and debugging",
       "slug": "1CP2-programming-project-skills-programming-project-skills-design-test-and-refine-3",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.34",
       "title": "At a glance and Command words for Paper 1",
       "slug": "1CP2-exam-planning-and-timing-exam-planning-timing-and-model-answers-at-a-glance-a",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.35",
       "title": "What the assessment objectives mean and Timing plan for Paper 1",
       "slug": "1CP2-exam-planning-and-timing-exam-planning-timing-and-model-answers-what-the-asse",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1CP2",
+      "specCode": "1CP2.36",
       "title": "A revision plan that works and Timing plan for Paper 2 (120",
       "slug": "1CP2-exam-planning-and-timing-exam-planning-timing-and-model-answers-a-revision-pl",
       "order": 36,

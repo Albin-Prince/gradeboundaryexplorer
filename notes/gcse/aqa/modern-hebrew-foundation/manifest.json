@@ -5,7 +5,7 @@
   "subject": "Modern Hebrew",
   "spec": "8678F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -190,7 +190,7 @@
       "topicTitle": "Home and social issues"
     },
     {
-      "specCode": "Exam",
+      "specCode": "Exam.1",
       "title": "Listening exam technique",
       "slug": "8678F-exam-practice-listening-exam-technique",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Listening and Speaking"
     },
     {
-      "specCode": "Exam",
+      "specCode": "Exam.2",
       "title": "Speaking exam technique",
       "slug": "8678F-exam-practice-speaking-exam-technique",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Listening and Speaking"
     },
     {
-      "specCode": "Exam",
+      "specCode": "Exam.3",
       "title": "Reading exam technique",
       "slug": "8678F-exam-practice-reading-exam-technique",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Reading and Writing"
     },
     {
-      "specCode": "Exam",
+      "specCode": "Exam.4",
       "title": "Writing exam technique",
       "slug": "8678F-exam-practice-writing-exam-technique",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Reading and Writing"
     },
     {
-      "specCode": "Grammar",
+      "specCode": "Grammar.1",
       "title": "Present tense and pronouns",
       "slug": "8678F-grammar-vocabulary-present-tense-and-pronouns",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Core grammar"
     },
     {
-      "specCode": "Grammar",
+      "specCode": "Grammar.2",
       "title": "Past, future and opinions",
       "slug": "8678F-grammar-vocabulary-past-future-and-opinions",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Core grammar"
     },
     {
-      "specCode": "Grammar",
+      "specCode": "Grammar.3",
       "title": "Questions, negatives and connectives",
       "slug": "8678F-grammar-vocabulary-questions-negatives-and-connectives",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Vocabulary and common mistakes"
     },
     {
-      "specCode": "Grammar",
+      "specCode": "Grammar.4",
       "title": "High-frequency vocabulary and common mistakes",
       "slug": "8678F-grammar-vocabulary-high-frequency-vocabulary-and-common-mistakes",
       "order": 21,

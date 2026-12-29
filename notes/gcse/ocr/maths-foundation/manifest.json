@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Mathematics",
   "spec": "J560 Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.1",
       "title": "Number: Key terms and formulas",
       "slug": "J560-number-key-terms-and-formulas",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Number"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.2",
       "title": "Number: Fractions and decimals",
       "slug": "J560-number-fractions-and-decimals",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Number"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.3",
       "title": "Number: Worked example 2",
       "slug": "J560-number-worked-example-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Number"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.4",
       "title": "Algebra Basics: Key terms and formulas",
       "slug": "J560-algebra-basics-key-terms-and-formulas",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.5",
       "title": "Algebra Basics: Factorising",
       "slug": "J560-algebra-basics-factorising",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.6",
       "title": "Algebra Basics: Exam tips",
       "slug": "J560-algebra-basics-exam-tips",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.7",
       "title": "Equations and Inequalities: Key terms and formulas",
       "slug": "J560-equations-and-inequalities-key-terms-and-formulas",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.8",
       "title": "Equations and Inequalities: Simultaneous equations",
       "slug": "J560-equations-and-inequalities-simultaneous-equations",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.9",
       "title": "Equations and Inequalities: Exam tips",
       "slug": "J560-equations-and-inequalities-exam-tips",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.10",
       "title": "Sequences: Key terms and formulas",
       "slug": "J560-sequences-key-terms-and-formulas",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.11",
       "title": "Sequences: Finding the nth term of an arithmetic sequence",
       "slug": "J560-sequences-finding-the-nth-term-of-an-arithmetic-sequence",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.12",
       "title": "Sequences: Exam tips",
       "slug": "J560-sequences-exam-tips",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.13",
       "title": "Graphs: Key terms and formulas",
       "slug": "J560-graphs-key-terms-and-formulas",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.14",
       "title": "Graphs: Quadratic graphs",
       "slug": "J560-graphs-quadratic-graphs",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.15",
       "title": "Graphs: Exam tips",
       "slug": "J560-graphs-exam-tips",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.16",
       "title": "Ratio, Proportion and Rates: Key terms and formulas",
       "slug": "J560-ratio-proportion-and-rates-key-terms-and-formulas",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.17",
       "title": "Ratio, Proportion and Rates: Inverse proportion",
       "slug": "J560-ratio-proportion-and-rates-inverse-proportion",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.18",
       "title": "Ratio, Proportion and Rates: Exam tips",
       "slug": "J560-ratio-proportion-and-rates-exam-tips",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.19",
       "title": "Percentages and Interest: Key terms and formulas",
       "slug": "J560-percentages-and-interest-key-terms-and-formulas",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.20",
       "title": "Percentages and Interest: Reverse percentages",
       "slug": "J560-percentages-and-interest-reverse-percentages",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.21",
       "title": "Percentages and Interest: Exam tips",
       "slug": "J560-percentages-and-interest-exam-tips",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.22",
       "title": "Geometry Basics and Angles: Key terms and formulas",
       "slug": "J560-geometry-basics-and-angles-key-terms-and-formulas",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.23",
       "title": "Geometry Basics and Angles: Circles and 3D shapes",
       "slug": "J560-geometry-basics-and-angles-circles-and-3d-shapes",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.24",
       "title": "Geometry Basics and Angles: Exam tips",
       "slug": "J560-geometry-basics-and-angles-exam-tips",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.25",
       "title": "Perimeter, Area and Volume: Key terms and formulas",
       "slug": "J560-perimeter-area-and-volume-key-terms-and-formulas",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.26",
       "title": "Perimeter, Area and Volume: Area of triangles, quadrilaterals and circles",
       "slug": "J560-perimeter-area-and-volume-area-of-triangles-quadrilaterals-and-circles",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.27",
       "title": "Perimeter, Area and Volume: Exam tips",
       "slug": "J560-perimeter-area-and-volume-exam-tips",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.28",
       "title": "Pythagoras and Trigonometry: Key terms and formulas",
       "slug": "J560-pythagoras-and-trigonometry-key-terms-and-formulas",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.29",
       "title": "Pythagoras and Trigonometry: Trigonometry in right-angled triangles",
       "slug": "J560-pythagoras-and-trigonometry-trigonometry-in-right-angled-triangles",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.30",
       "title": "Pythagoras and Trigonometry: Exam tips",
       "slug": "J560-pythagoras-and-trigonometry-exam-tips",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.31",
       "title": "Transformations and Constructions: Key terms and formulas",
       "slug": "J560-transformations-and-constructions-key-terms-and-formulas",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.32",
       "title": "Transformations and Constructions: Reflections and rotations",
       "slug": "J560-transformations-and-constructions-reflections-and-rotations",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.33",
       "title": "Transformations and Constructions: Worked example 2",
       "slug": "J560-transformations-and-constructions-worked-example-2",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.34",
       "title": "Probability: Key terms and formulas",
       "slug": "J560-probability-key-terms-and-formulas",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.35",
       "title": "Probability: Two-way tables and Venn diagrams",
       "slug": "J560-probability-two-way-tables-and-venn-diagrams",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.36",
       "title": "Probability: Exam tips",
       "slug": "J560-probability-exam-tips",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.37",
       "title": "Statistics: Key terms and formulas",
       "slug": "J560-statistics-key-terms-and-formulas",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.38",
       "title": "Statistics: Averages, range and grouped data",
       "slug": "J560-statistics-averages-range-and-grouped-data",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "J560",
+      "specCode": "J560.39",
       "title": "Statistics: Worked example 2",
       "slug": "J560-statistics-worked-example-2",
       "order": 40,

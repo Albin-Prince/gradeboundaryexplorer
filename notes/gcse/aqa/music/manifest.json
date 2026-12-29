@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.1",
       "title": "Baroque music 1650–1750",
       "slug": "8271-aos1-baroque-music",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Baroque and Classical traditions"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.2",
       "title": "Classical music 1750–1820",
       "slug": "8271-aos1-classical-music",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Baroque and Classical traditions"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.3",
       "title": "Romantic music 1820–1910",
       "slug": "8271-aos1-romantic-music",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Romantic tradition and Beethoven"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.4",
       "title": "Beethoven Symphony No. 1 study piece",
       "slug": "8271-aos1-beethoven-study-piece",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Romantic tradition and Beethoven"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.5",
       "title": "Musical elements and orchestral genres",
       "slug": "8271-aos1-elements-and-genres",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Musical elements and listening"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.6",
       "title": "Listening skills and score markings",
       "slug": "8271-aos1-listening-and-markings",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Musical elements and listening"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.7",
       "title": "Broadway musicals 1950s–1990s",
       "slug": "8271-aos2-broadway-musicals",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Broadway and rock styles"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.8",
       "title": "Rock music 1960s–1970s",
       "slug": "8271-aos2-rock-music",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Broadway and rock styles"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.9",
       "title": "Film and computer gaming music 1990s–present",
       "slug": "8271-aos2-film-and-gaming",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Film, gaming and pop music"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.10",
       "title": "Pop music 1990s–present",
       "slug": "8271-aos2-pop-music",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Film, gaming and pop music"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.11",
       "title": "Queen: Bohemian Rhapsody and Love of My Life",
       "slug": "8271-aos2-queen-bohemian-love",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Queen study pieces"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.12",
       "title": "Queen: The Seven Seas of Rhye and listening",
       "slug": "8271-aos2-queen-rhye-listening",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Queen study pieces"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.13",
       "title": "Blues music 1920–1950",
       "slug": "8271-aos3-blues-music",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Blues and fusion"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.14",
       "title": "Fusion music using African and/or Caribbean music",
       "slug": "8271-aos3-fusion-music",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Blues and fusion"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.15",
       "title": "Contemporary Latin music",
       "slug": "8271-aos3-contemporary-latin",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Latin and folk traditions"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.16",
       "title": "Contemporary folk music of the British Isles",
       "slug": "8271-aos3-contemporary-folk",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Latin and folk traditions"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.17",
       "title": "Esperanza Spalding: the study pieces",
       "slug": "8271-aos3-spalding-study-pieces",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Esperanza Spalding study pieces"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.18",
       "title": "Traditional music listening and comparison",
       "slug": "8271-aos3-listening-and-comparison",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Esperanza Spalding study pieces"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.19",
       "title": "Music after 1910 and Copland",
       "slug": "8271-aos4-after-1910-copland",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Orchestral and British music"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.20",
       "title": "British music: Arnold, Britten, Maxwell-Davies and Tavener",
       "slug": "8271-aos4-british-music",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Orchestral and British music"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.21",
       "title": "Kodály and Bartók",
       "slug": "8271-aos4-kodaly-bartok",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Kodály, Bartók and minimalism"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.22",
       "title": "Minimalist music",
       "slug": "8271-aos4-minimalism",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Kodály, Bartók and minimalism"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.23",
       "title": "Bartók: Hungarian Pictures movements",
       "slug": "8271-aos4-bartok-hungarian-pictures",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Bartók study piece"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.24",
       "title": "Bartók listening and comparison skills",
       "slug": "8271-aos4-bartok-listening-comparison",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Bartók study piece"
     },
     {
-      "specCode": "8271/P",
+      "specCode": "8271/P.1",
       "title": "Solo performance: requirements and choice",
       "slug": "8271-performing-solo-requirements",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Solo performance"
     },
     {
-      "specCode": "8271/P",
+      "specCode": "8271/P.2",
       "title": "Solo performance: rehearsal and marks",
       "slug": "8271-performing-solo-rehearsal",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Solo performance"
     },
     {
-      "specCode": "8271/P",
+      "specCode": "8271/P.3",
       "title": "Ensemble performance: requirements and balance",
       "slug": "8271-performing-ensemble-requirements",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Ensemble performance"
     },
     {
-      "specCode": "8271/P",
+      "specCode": "8271/P.4",
       "title": "Ensemble performance: rehearsal and communication",
       "slug": "8271-performing-ensemble-rehearsal",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Ensemble performance"
     },
     {
-      "specCode": "8271/C",
+      "specCode": "8271/C.1",
       "title": "Understanding the set brief",
       "slug": "8271-composing-brief-understanding",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Composition 1: set brief"
     },
     {
-      "specCode": "8271/C",
+      "specCode": "8271/C.2",
       "title": "Developing ideas for the brief",
       "slug": "8271-composing-brief-developing",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Composition 1: set brief"
     },
     {
-      "specCode": "8271/C",
+      "specCode": "8271/C.3",
       "title": "Planning a free composition",
       "slug": "8271-composing-free-planning",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Composition 2: free composition"
     },
     {
-      "specCode": "8271/C",
+      "specCode": "8271/C.4",
       "title": "Notating and recording compositions",
       "slug": "8271-composing-notation-recording",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Composition 2: free composition"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.25",
       "title": "Section A: command words and listening",
       "slug": "8271-exam-section-a-command-words",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Section A unfamiliar listening"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.26",
       "title": "Section A: elements, notation and extended answers",
       "slug": "8271-exam-section-a-elements-notation",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Section A unfamiliar listening"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.27",
       "title": "Section B: revising the study pieces",
       "slug": "8271-exam-section-b-study-pieces",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Section B study pieces and timing"
     },
     {
-      "specCode": "8271/W",
+      "specCode": "8271/W.28",
       "title": "Exam timing and final preparation",
       "slug": "8271-exam-timing-final-preparation",
       "order": 37,

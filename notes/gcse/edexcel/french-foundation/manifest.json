@@ -5,7 +5,7 @@
   "subject": "French",
   "spec": "1FR1F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1FR1F",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.1",
       "title": "My Personal World — Overview",
       "slug": "1FR1F-my-personal-world-overview",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.2",
       "title": "My Personal World — 2. What you need to know",
       "slug": "1FR1F-my-personal-world-2-what-you-need-to-know",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.3",
       "title": "My Personal World — 2. What you need to know",
       "slug": "1FR1F-my-personal-world-2-what-you-need-to-know-2",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.4",
       "title": "My Personal World — 2. What you need to know",
       "slug": "1FR1F-my-personal-world-2-what-you-need-to-know-3",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.5",
       "title": "My Personal World — 4. Mark scheme in plain words",
       "slug": "1FR1F-my-personal-world-4-mark-scheme-in-plain-words",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.6",
       "title": "My Personal World — 6. Exam tips",
       "slug": "1FR1F-my-personal-world-6-exam-tips",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.7",
       "title": "My Personal World — 8. Key terms",
       "slug": "1FR1F-my-personal-world-8-key-terms",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.8",
       "title": "Lifestyle and Wellbeing — Overview",
       "slug": "1FR1F-lifestyle-and-wellbeing-overview",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.9",
       "title": "Lifestyle and Wellbeing — 2. What you need to know",
       "slug": "1FR1F-lifestyle-and-wellbeing-2-what-you-need-to-know",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.10",
       "title": "Lifestyle and Wellbeing — 2. What you need to know",
       "slug": "1FR1F-lifestyle-and-wellbeing-2-what-you-need-to-know-2",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.11",
       "title": "Lifestyle and Wellbeing — 2. What you need to know",
       "slug": "1FR1F-lifestyle-and-wellbeing-2-what-you-need-to-know-3",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.12",
       "title": "Lifestyle and Wellbeing — 2. What you need to know",
       "slug": "1FR1F-lifestyle-and-wellbeing-2-what-you-need-to-know-4",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.13",
       "title": "Lifestyle and Wellbeing — 4. Mark scheme in plain words",
       "slug": "1FR1F-lifestyle-and-wellbeing-4-mark-scheme-in-plain-words",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.14",
       "title": "Lifestyle and Wellbeing — 6. Exam tips",
       "slug": "1FR1F-lifestyle-and-wellbeing-6-exam-tips",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.15",
       "title": "Lifestyle and Wellbeing — 8. Key terms",
       "slug": "1FR1F-lifestyle-and-wellbeing-8-key-terms",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.16",
       "title": "My Neighbourhood — Overview",
       "slug": "1FR1F-my-neighbourhood-overview",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.17",
       "title": "My Neighbourhood — 2. What you need to know",
       "slug": "1FR1F-my-neighbourhood-2-what-you-need-to-know",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.18",
       "title": "My Neighbourhood — 2. What you need to know",
       "slug": "1FR1F-my-neighbourhood-2-what-you-need-to-know-2",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.19",
       "title": "My Neighbourhood — 2. What you need to know",
       "slug": "1FR1F-my-neighbourhood-2-what-you-need-to-know-3",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.20",
       "title": "My Neighbourhood — 2. What you need to know",
       "slug": "1FR1F-my-neighbourhood-2-what-you-need-to-know-4",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.21",
       "title": "My Neighbourhood — 4. Mark scheme in plain words",
       "slug": "1FR1F-my-neighbourhood-4-mark-scheme-in-plain-words",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.22",
       "title": "My Neighbourhood — 6. Exam tips",
       "slug": "1FR1F-my-neighbourhood-6-exam-tips",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.23",
       "title": "My Neighbourhood — 8. Key terms",
       "slug": "1FR1F-my-neighbourhood-8-key-terms",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.24",
       "title": "Media and Technology — Overview",
       "slug": "1FR1F-media-and-technology-overview",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.25",
       "title": "Media and Technology — 2. What you need to know",
       "slug": "1FR1F-media-and-technology-2-what-you-need-to-know",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.26",
       "title": "Media and Technology — 2. What you need to know",
       "slug": "1FR1F-media-and-technology-2-what-you-need-to-know-2",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.27",
       "title": "Media and Technology — 2. What you need to know",
       "slug": "1FR1F-media-and-technology-2-what-you-need-to-know-3",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.28",
       "title": "Media and Technology — 3. What the examiner wants",
       "slug": "1FR1F-media-and-technology-3-what-the-examiner-wants",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.29",
       "title": "Media and Technology — 5. Worked example",
       "slug": "1FR1F-media-and-technology-5-worked-example",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.30",
       "title": "Media and Technology — 7. Common mistakes",
       "slug": "1FR1F-media-and-technology-7-common-mistakes",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.31",
       "title": "Studying and My Future — Overview",
       "slug": "1FR1F-studying-and-my-future-overview",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.32",
       "title": "Studying and My Future — 2. What you need to know",
       "slug": "1FR1F-studying-and-my-future-2-what-you-need-to-know",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.33",
       "title": "Studying and My Future — 2. What you need to know",
       "slug": "1FR1F-studying-and-my-future-2-what-you-need-to-know-2",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.34",
       "title": "Studying and My Future — 2. What you need to know",
       "slug": "1FR1F-studying-and-my-future-2-what-you-need-to-know-3",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.35",
       "title": "Studying and My Future — 2. What you need to know",
       "slug": "1FR1F-studying-and-my-future-2-what-you-need-to-know-4",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.36",
       "title": "Studying and My Future — 4. Mark scheme in plain words",
       "slug": "1FR1F-studying-and-my-future-4-mark-scheme-in-plain-words",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.37",
       "title": "Studying and My Future — 6. Exam tips",
       "slug": "1FR1F-studying-and-my-future-6-exam-tips",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.38",
       "title": "Studying and My Future — 8. Key terms",
       "slug": "1FR1F-studying-and-my-future-8-key-terms",
       "order": 39,
@@ -554,7 +554,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.39",
       "title": "Travel and Tourism — Overview",
       "slug": "1FR1F-travel-and-tourism-overview",
       "order": 40,
@@ -568,7 +568,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.40",
       "title": "Travel and Tourism — 2. What you need to know",
       "slug": "1FR1F-travel-and-tourism-2-what-you-need-to-know",
       "order": 41,
@@ -582,7 +582,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.41",
       "title": "Travel and Tourism — 2. What you need to know",
       "slug": "1FR1F-travel-and-tourism-2-what-you-need-to-know-2",
       "order": 42,
@@ -596,7 +596,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.42",
       "title": "Travel and Tourism — 2. What you need to know",
       "slug": "1FR1F-travel-and-tourism-2-what-you-need-to-know-3",
       "order": 43,
@@ -610,7 +610,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.43",
       "title": "Travel and Tourism — 2. What you need to know",
       "slug": "1FR1F-travel-and-tourism-2-what-you-need-to-know-4",
       "order": 44,
@@ -624,7 +624,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.44",
       "title": "Travel and Tourism — 4. Mark scheme in plain words",
       "slug": "1FR1F-travel-and-tourism-4-mark-scheme-in-plain-words",
       "order": 45,
@@ -638,7 +638,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.45",
       "title": "Travel and Tourism — 5. Worked example",
       "slug": "1FR1F-travel-and-tourism-5-worked-example",
       "order": 46,
@@ -652,7 +652,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.46",
       "title": "Travel and Tourism — 6. Exam tips",
       "slug": "1FR1F-travel-and-tourism-6-exam-tips",
       "order": 47,
@@ -666,7 +666,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.47",
       "title": "Travel and Tourism — 8. Key terms",
       "slug": "1FR1F-travel-and-tourism-8-key-terms",
       "order": 48,
@@ -680,7 +680,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.48",
       "title": "Paper 1: Speaking Exam Technique — Overview",
       "slug": "1FR1F-paper-1-speaking-overview",
       "order": 49,
@@ -694,7 +694,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.49",
       "title": "Paper 1: Speaking Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-1-speaking-2-what-you-need-to-know",
       "order": 50,
@@ -708,7 +708,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.50",
       "title": "Paper 1: Speaking Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-1-speaking-2-what-you-need-to-know-2",
       "order": 51,
@@ -722,7 +722,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.51",
       "title": "Paper 1: Speaking Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-1-speaking-2-what-you-need-to-know-3",
       "order": 52,
@@ -736,7 +736,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.52",
       "title": "Paper 1: Speaking Exam Technique — 5. Worked example",
       "slug": "1FR1F-paper-1-speaking-5-worked-example",
       "order": 53,
@@ -750,7 +750,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.53",
       "title": "Paper 1: Speaking Exam Technique — 7. Common mistakes",
       "slug": "1FR1F-paper-1-speaking-7-common-mistakes",
       "order": 54,
@@ -764,7 +764,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.54",
       "title": "Paper 2: Listening Exam Technique — Overview",
       "slug": "1FR1F-paper-2-listening-overview",
       "order": 55,
@@ -778,7 +778,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.55",
       "title": "Paper 2: Listening Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-2-listening-2-what-you-need-to-know",
       "order": 56,
@@ -792,7 +792,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.56",
       "title": "Paper 2: Listening Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-2-listening-2-what-you-need-to-know-2",
       "order": 57,
@@ -806,7 +806,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.57",
       "title": "Paper 2: Listening Exam Technique — 3. What the examiner wants",
       "slug": "1FR1F-paper-2-listening-3-what-the-examiner-wants",
       "order": 58,
@@ -820,7 +820,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.58",
       "title": "Paper 2: Listening Exam Technique — 5. Worked example",
       "slug": "1FR1F-paper-2-listening-5-worked-example",
       "order": 59,
@@ -834,7 +834,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.59",
       "title": "Paper 2: Listening Exam Technique — 7. Common mistakes",
       "slug": "1FR1F-paper-2-listening-7-common-mistakes",
       "order": 60,
@@ -848,7 +848,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.60",
       "title": "Paper 3: Reading Exam Technique — Overview",
       "slug": "1FR1F-paper-3-reading-overview",
       "order": 61,
@@ -862,7 +862,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.61",
       "title": "Paper 3: Reading Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-3-reading-2-what-you-need-to-know",
       "order": 62,
@@ -876,7 +876,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.62",
       "title": "Paper 3: Reading Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-3-reading-2-what-you-need-to-know-2",
       "order": 63,
@@ -890,7 +890,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.63",
       "title": "Paper 3: Reading Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-3-reading-2-what-you-need-to-know-3",
       "order": 64,
@@ -904,7 +904,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.64",
       "title": "Paper 3: Reading Exam Technique — 4. Mark scheme in plain words",
       "slug": "1FR1F-paper-3-reading-4-mark-scheme-in-plain-words",
       "order": 65,
@@ -918,7 +918,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.65",
       "title": "Paper 3: Reading Exam Technique — 6. Exam tips",
       "slug": "1FR1F-paper-3-reading-6-exam-tips",
       "order": 66,
@@ -932,7 +932,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.66",
       "title": "Paper 3: Reading Exam Technique — 8. Key terms",
       "slug": "1FR1F-paper-3-reading-8-key-terms",
       "order": 67,
@@ -946,7 +946,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.67",
       "title": "Paper 4: Writing Exam Technique — Overview",
       "slug": "1FR1F-paper-4-writing-overview",
       "order": 68,
@@ -960,7 +960,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.68",
       "title": "Paper 4: Writing Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-4-writing-2-what-you-need-to-know",
       "order": 69,
@@ -974,7 +974,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.69",
       "title": "Paper 4: Writing Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-4-writing-2-what-you-need-to-know-2",
       "order": 70,
@@ -988,7 +988,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.70",
       "title": "Paper 4: Writing Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-4-writing-2-what-you-need-to-know-3",
       "order": 71,
@@ -1002,7 +1002,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.71",
       "title": "Paper 4: Writing Exam Technique — 2. What you need to know",
       "slug": "1FR1F-paper-4-writing-2-what-you-need-to-know-4",
       "order": 72,
@@ -1016,7 +1016,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.72",
       "title": "Paper 4: Writing Exam Technique — 4. Mark scheme in plain words",
       "slug": "1FR1F-paper-4-writing-4-mark-scheme-in-plain-words",
       "order": 73,
@@ -1030,7 +1030,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.73",
       "title": "Paper 4: Writing Exam Technique — 5. Worked example",
       "slug": "1FR1F-paper-4-writing-5-worked-example",
       "order": 74,
@@ -1044,7 +1044,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.74",
       "title": "Paper 4: Writing Exam Technique — 7. Common mistakes",
       "slug": "1FR1F-paper-4-writing-7-common-mistakes",
       "order": 75,
@@ -1058,7 +1058,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.75",
       "title": "Grammar and Vocabulary Guide — Overview",
       "slug": "1FR1F-grammar-and-vocabulary-guide-overview",
       "order": 76,
@@ -1072,7 +1072,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.76",
       "title": "Grammar and Vocabulary Guide — 2. What you need to know",
       "slug": "1FR1F-grammar-and-vocabulary-guide-2-what-you-need-to-know",
       "order": 77,
@@ -1086,7 +1086,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.77",
       "title": "Grammar and Vocabulary Guide — 2. What you need to know",
       "slug": "1FR1F-grammar-and-vocabulary-guide-2-what-you-need-to-know-2",
       "order": 78,
@@ -1100,7 +1100,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.78",
       "title": "Grammar and Vocabulary Guide — 2. What you need to know",
       "slug": "1FR1F-grammar-and-vocabulary-guide-2-what-you-need-to-know-3",
       "order": 79,
@@ -1114,7 +1114,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.79",
       "title": "Grammar and Vocabulary Guide — 3. What the examiner wants",
       "slug": "1FR1F-grammar-and-vocabulary-guide-3-what-the-examiner-wants",
       "order": 80,
@@ -1128,7 +1128,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.80",
       "title": "Grammar and Vocabulary Guide — 5. Worked example",
       "slug": "1FR1F-grammar-and-vocabulary-guide-5-worked-example",
       "order": 81,
@@ -1142,7 +1142,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1FR1F",
+      "specCode": "1FR1F.81",
       "title": "Grammar and Vocabulary Guide — 7. Common mistakes",
       "slug": "1FR1F-grammar-and-vocabulary-guide-7-common-mistakes",
       "order": 82,

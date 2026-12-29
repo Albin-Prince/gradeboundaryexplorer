@@ -4,7 +4,7 @@
   "board": "AQA",
   "subject": "Engineering",
   "spec": "8852",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "8852",
@@ -203,7 +203,7 @@
       "topicTitle": "3.2.5–3.2.7 Joining, treatment and finishing"
     },
     {
-      "specCode": "3.3.1",
+      "specCode": "3.3.1.1",
       "title": "Mechanical Systems: Linkages, Motion and Cams",
       "slug": "8852-3-3-1a-mechanical-systems-motion",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "3.3.1 Mechanical systems"
     },
     {
-      "specCode": "3.3.1",
+      "specCode": "3.3.1.2",
       "title": "Mechanical Systems: Gears, Pulleys and Bearings",
       "slug": "8852-3-3-1b-mechanical-systems-gears",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "3.3.1 Mechanical systems"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.1",
       "title": "Electrical Systems: Supplies and Outputs",
       "slug": "8852-3-3-2a-electrical-supplies-outputs",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "3.3.2 Electrical systems"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.2",
       "title": "Electrical Systems: Output Devices and AC/DC",
       "slug": "8852-3-3-2b-electrical-outputs-ac-dc",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "3.3.2 Electrical systems"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.1",
       "title": "Electronic Systems: Inputs, Signals and Process Devices",
       "slug": "8852-3-3-3a-electronic-inputs-process",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "3.3.3 Electronic systems"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.2",
       "title": "Electronic Systems: Programmable Devices, Interfacing and Outputs",
       "slug": "8852-3-3-3b-electronic-programming-outputs",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "3.3.3 Electronic systems"
     },
     {
-      "specCode": "3.3.4",
+      "specCode": "3.3.4.1",
       "title": "Structural Systems: Loads and Structures",
       "slug": "8852-3-3-4a-structural-loads",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "3.3.4–3.3.5 Structural and pneumatic systems"
     },
     {
-      "specCode": "3.3.4",
+      "specCode": "3.3.4.2",
       "title": "Structural Systems: Failure Modes and Factor of Safety",
       "slug": "8852-3-3-4b-structural-failure-safety",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "3.3.4–3.3.5 Structural and pneumatic systems"
     },
     {
-      "specCode": "3.3.5",
+      "specCode": "3.3.5.1",
       "title": "Pneumatic and Hydraulic Systems: Differences",
       "slug": "8852-3-3-5a-pneumatic-hydraulic-differences",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "3.3.4–3.3.5 Structural and pneumatic systems"
     },
     {
-      "specCode": "3.3.5",
+      "specCode": "3.3.5.2",
       "title": "Pneumatic Systems: Uses and Applications",
       "slug": "8852-3-3-5b-pneumatic-uses",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "3.3.4–3.3.5 Structural and pneumatic systems"
     },
     {
-      "specCode": "3.4.1",
+      "specCode": "3.4.1.1",
       "title": "Modelling and Calculating: Materials and Structures",
       "slug": "8852-3-4-1a-modelling-materials-structures",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "3.4.1 Modelling and calculating"
     },
     {
-      "specCode": "3.4.1",
+      "specCode": "3.4.1.2",
       "title": "Modelling and Calculating: Electrical Systems",
       "slug": "8852-3-4-1b-modelling-electrical",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "3.4.1 Modelling and calculating"
     },
     {
-      "specCode": "3.4.2",
+      "specCode": "3.4.2.1",
       "title": "Testing Materials and Structural Behaviour",
       "slug": "8852-3-4-2a-testing-materials-structures",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "3.4.2 Testing"
     },
     {
-      "specCode": "3.4.2",
+      "specCode": "3.4.2.2",
       "title": "Testing Control Programs and Quality Control",
       "slug": "8852-3-4-2b-testing-programs-quality",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "3.4.2 Testing"
     },
     {
-      "specCode": "3.4.3",
+      "specCode": "3.4.3.1",
       "title": "Aerodynamics: Lift and Drag",
       "slug": "8852-3-4-3a-aerodynamics-lift-drag",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "3.4.3 Aerodynamics"
     },
     {
-      "specCode": "3.4.3",
+      "specCode": "3.4.3.2",
       "title": "Aerodynamics: Thrust and Applications",
       "slug": "8852-3-4-3b-aerodynamics-thrust",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "3.4.3 Aerodynamics"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.1",
       "title": "Engineering Drawings and Conventions",
       "slug": "8852-3-6-1-drawings-conventions",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Drawings, CAD and problem solving"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.2",
       "title": "Computer-Aided Design and Manufacture",
       "slug": "8852-3-6-2-cad-cam",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Drawings, CAD and problem solving"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.3",
       "title": "Logical Problem Solving and Existing Solutions",
       "slug": "8852-3-6-3-problem-solving",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Drawings, CAD and problem solving"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.4",
       "title": "Selecting and Using Tools, Materials and Components",
       "slug": "8852-3-6-4-tools-materials",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Tools, testing and production planning"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.5",
       "title": "Testing Materials Under Load",
       "slug": "8852-3-6-5-testing-materials",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Tools, testing and production planning"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.6",
       "title": "Production Planning and Safety",
       "slug": "8852-3-6-6-production-plan",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Tools, testing and production planning"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.7",
       "title": "Predicting Performance with Calculations and Models",
       "slug": "8852-3-6-7-predict-performance",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Modelling, quality and evaluation"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.8",
       "title": "Quality Control Methods",
       "slug": "8852-3-6-8-quality-control",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Modelling, quality and evaluation"
     },
     {
-      "specCode": "3.6",
+      "specCode": "3.6.9",
       "title": "Designing Tests and Evaluating a Finished Product",
       "slug": "8852-3-6-9-design-tests",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Modelling, quality and evaluation"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.1",
       "title": "NEA: Brief, Problem Solving and Drawings",
       "slug": "8852-nea-brief-problem-drawings",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "NEA engineering design task"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.2",
       "title": "NEA: Production Planning and Engineering Skills",
       "slug": "8852-nea-production-planning-skills",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "NEA engineering design task"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.3",
       "title": "NEA: Systems Technology, Testing and Evaluation",
       "slug": "8852-nea-systems-testing-evaluation",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "NEA engineering design task"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.4",
       "title": "NEA: Feedback Rules, Timing and Mark Strategy",
       "slug": "8852-nea-feedback-timing-strategy",
       "order": 43,
@@ -637,7 +637,7 @@
       "topicTitle": "Written paper and assessment objectives"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.5",
       "title": "NEA Brief, Portfolio and Evidence Requirements",
       "slug": "8852-exam-nea-requirements",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "NEA requirements and criteria"
     },
     {
-      "specCode": "8852/C",
+      "specCode": "8852/C.6",
       "title": "NEA Criteria and Feedback Rules",
       "slug": "8852-exam-nea-criteria",
       "order": 47,

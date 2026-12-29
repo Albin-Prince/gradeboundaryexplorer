@@ -5,7 +5,7 @@
   "subject": "German",
   "spec": "1GN1F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1GN1F",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.1",
       "title": "My Personal World: Core content and key terms",
       "slug": "1GN1F-my-personal-world-core-content",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.2",
       "title": "My Personal World: Exam technique and worked examples",
       "slug": "1GN1F-my-personal-world-exam-technique",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.3",
       "title": "Lifestyle and Wellbeing: Core content and key terms",
       "slug": "1GN1F-lifestyle-and-wellbeing-core-content",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.4",
       "title": "Lifestyle and Wellbeing: Exam technique and worked examples",
       "slug": "1GN1F-lifestyle-and-wellbeing-exam-technique",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.5",
       "title": "My Neighbourhood: Core content and key terms",
       "slug": "1GN1F-my-neighbourhood-core-content",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.6",
       "title": "My Neighbourhood: Exam technique and worked examples",
       "slug": "1GN1F-my-neighbourhood-exam-technique",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.7",
       "title": "Media and Technology: Core content and key terms",
       "slug": "1GN1F-media-and-technology-core-content",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.8",
       "title": "Media and Technology: Exam technique and worked examples",
       "slug": "1GN1F-media-and-technology-exam-technique",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.9",
       "title": "Studying and My Future: Core content and key terms",
       "slug": "1GN1F-studying-and-my-future-core-content",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.10",
       "title": "Studying and My Future: Exam technique and worked examples",
       "slug": "1GN1F-studying-and-my-future-exam-technique",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.11",
       "title": "Travel and Tourism: Core content and key terms",
       "slug": "1GN1F-travel-and-tourism-core-content",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.12",
       "title": "Travel and Tourism: Exam technique and worked examples",
       "slug": "1GN1F-travel-and-tourism-exam-technique",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.13",
       "title": "Paper 1: Speaking Exam Technique: Core content and key terms",
       "slug": "1GN1F-paper-1-speaking-core-content",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.14",
       "title": "Paper 1: Speaking Exam Technique: Exam technique and worked examples",
       "slug": "1GN1F-paper-1-speaking-exam-technique",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.15",
       "title": "Paper 2: Listening Exam Technique: Core content and key terms",
       "slug": "1GN1F-paper-2-listening-core-content",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.16",
       "title": "Paper 2: Listening Exam Technique: Exam technique and worked examples",
       "slug": "1GN1F-paper-2-listening-exam-technique",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.17",
       "title": "Paper 3: Reading Exam Technique: Core content and key terms",
       "slug": "1GN1F-paper-3-reading-core-content",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.18",
       "title": "Paper 3: Reading Exam Technique: Exam technique and worked examples",
       "slug": "1GN1F-paper-3-reading-exam-technique",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.19",
       "title": "Paper 4: Writing Exam Technique: Core content and key terms",
       "slug": "1GN1F-paper-4-writing-core-content",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.20",
       "title": "Paper 4: Writing Exam Technique: Exam technique and worked examples",
       "slug": "1GN1F-paper-4-writing-exam-technique",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.21",
       "title": "Grammar and Vocabulary Guide: Core content and key terms",
       "slug": "1GN1F-grammar-and-vocabulary-guide-core-content",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1GN1F",
+      "specCode": "1GN1F.22",
       "title": "Grammar and Vocabulary Guide: Exam technique and worked examples",
       "slug": "1GN1F-grammar-and-vocabulary-guide-exam-technique",
       "order": 23,

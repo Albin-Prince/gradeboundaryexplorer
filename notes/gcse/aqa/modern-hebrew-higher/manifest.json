@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1.1",
+      "specCode": "1.1.1",
       "title": "Family members and relationships (1.1 Me, my family and friends)",
       "slug": "8678H-1-1-family-members-and-relationships",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "1.1 Me, my family and friends"
     },
     {
-      "specCode": "1.1",
+      "specCode": "1.1.2",
       "title": "Friends and describing people (1.1 Me, my family and friends)",
       "slug": "8678H-1-1-friends-and-describing-people-practice",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "1.1 Me, my family and friends"
     },
     {
-      "specCode": "1.2",
+      "specCode": "1.2.1",
       "title": "Devices and daily technology use (1.2 Technology in everyday life)",
       "slug": "8678H-1-2-devices-and-daily-technology-use",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "1.2 Technology in everyday life"
     },
     {
-      "specCode": "1.2",
+      "specCode": "1.2.2",
       "title": "Online safety and opinions on technology (1.2 Technology in everyday life)",
       "slug": "8678H-1-2-online-safety-and-opinions-on-technology-practice",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "1.2 Technology in everyday life"
     },
     {
-      "specCode": "1.3",
+      "specCode": "1.3.1",
       "title": "Hobbies, sport and music (1.3 Free-time activities)",
       "slug": "8678H-1-3-hobbies-sport-and-music",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "1.3 Free-time activities"
     },
     {
-      "specCode": "1.3",
+      "specCode": "1.3.2",
       "title": "Food, shopping and media (1.3 Free-time activities)",
       "slug": "8678H-1-3-food-shopping-and-media-practice",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "1.3 Free-time activities"
     },
     {
-      "specCode": "1.4",
+      "specCode": "1.4.1",
       "title": "Festivals and traditions (1.4 Customs and festivals)",
       "slug": "8678H-1-4-festivals-and-traditions",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "1.4 Customs and festivals"
     },
     {
-      "specCode": "1.4",
+      "specCode": "1.4.2",
       "title": "Celebrations and family occasions (1.4 Customs and festivals)",
       "slug": "8678H-1-4-celebrations-and-family-occasions-practice",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "1.4 Customs and festivals"
     },
     {
-      "specCode": "2.1",
+      "specCode": "2.1.1",
       "title": "Home and local area (2.1 Home, town, neighbourhood and region)",
       "slug": "8678H-2-1-home-and-local-area",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "2.1 Home, town, neighbourhood and region"
     },
     {
-      "specCode": "2.1",
+      "specCode": "2.1.2",
       "title": "Town facilities and region (2.1 Home, town, neighbourhood and region)",
       "slug": "8678H-2-1-town-facilities-and-region-practice",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "2.1 Home, town, neighbourhood and region"
     },
     {
-      "specCode": "2.2",
+      "specCode": "2.2.1",
       "title": "Charity and voluntary work (2.2 Social issues)",
       "slug": "8678H-2-2-charity-and-voluntary-work",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "2.2 Social issues"
     },
     {
-      "specCode": "2.2",
+      "specCode": "2.2.2",
       "title": "Healthy living and lifestyle (2.2 Social issues)",
       "slug": "8678H-2-2-healthy-living-and-lifestyle-practice",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "2.2 Social issues"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.1",
       "title": "Environment and sustainability (2.3 Global issues)",
       "slug": "8678H-2-3-environment-and-sustainability",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "2.3 Global issues"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.2",
       "title": "Poverty and homelessness (2.3 Global issues)",
       "slug": "8678H-2-3-poverty-and-homelessness-practice",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "2.3 Global issues"
     },
     {
-      "specCode": "2.4",
+      "specCode": "2.4.1",
       "title": "Holidays and destinations (2.4 Travel and tourism)",
       "slug": "8678H-2-4-holidays-and-destinations",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "2.4 Travel and tourism"
     },
     {
-      "specCode": "2.4",
+      "specCode": "2.4.2",
       "title": "Travel, transport and problems (2.4 Travel and tourism)",
       "slug": "8678H-2-4-travel-transport-and-problems-practice",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "2.4 Travel and tourism"
     },
     {
-      "specCode": "3.1",
+      "specCode": "3.1.1",
       "title": "School subjects and opinions (3.1 My studies)",
       "slug": "8678H-3-1-school-subjects-and-opinions",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "3.1 My studies"
     },
     {
-      "specCode": "3.1",
+      "specCode": "3.1.2",
       "title": "A typical school day (3.1 My studies)",
       "slug": "8678H-3-1-a-typical-school-day-practice",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "3.1 My studies"
     },
     {
-      "specCode": "3.2",
+      "specCode": "3.2.1",
       "title": "School rules and pressures (3.2 Life at school/college)",
       "slug": "8678H-3-2-school-rules-and-pressures",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "3.2 Life at school/college"
     },
     {
-      "specCode": "3.2",
+      "specCode": "3.2.2",
       "title": "School trips and exchanges (3.2 Life at school/college)",
       "slug": "8678H-3-2-school-trips-and-exchanges-practice",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "3.2 Life at school/college"
     },
     {
-      "specCode": "3.3",
+      "specCode": "3.3.1",
       "title": "Post-16 options (3.3 Education post-16)",
       "slug": "8678H-3-3-post-16-options",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "3.3 Education post-16"
     },
     {
-      "specCode": "3.3",
+      "specCode": "3.3.2",
       "title": "University and training (3.3 Education post-16)",
       "slug": "8678H-3-3-university-and-training-practice",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "3.3 Education post-16"
     },
     {
-      "specCode": "3.4",
+      "specCode": "3.4.1",
       "title": "Jobs and personal qualities (3.4 Jobs, career choices and ambitions)",
       "slug": "8678H-3-4-jobs-and-personal-qualities",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "3.4 Jobs, career choices and ambitions"
     },
     {
-      "specCode": "3.4",
+      "specCode": "3.4.2",
       "title": "Future plans and ambitions (3.4 Jobs, career choices and ambitions)",
       "slug": "8678H-3-4-future-plans-and-ambitions-practice",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "3.4 Jobs, career choices and ambitions"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.1",
       "title": "Paper 1 Listening: format and question types",
       "slug": "8678H-paper-1-listening-method",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.2",
       "title": "Paper 1 Listening: traps, timing and accuracy",
       "slug": "8678H-paper-1-listening-practice",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.3",
       "title": "Paper 2 Speaking: role-play and photo card",
       "slug": "8678H-paper-2-speaking-method",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.4",
       "title": "Paper 2 Speaking: general conversation and fluency",
       "slug": "8678H-paper-2-speaking-practice",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.5",
       "title": "Paper 3 Reading: question types and method",
       "slug": "8678H-paper-3-reading-method",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.6",
       "title": "Paper 3 Reading: translation and vocabulary in context",
       "slug": "8678H-paper-3-reading-practice",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.7",
       "title": "Paper 4 Writing: tasks and planning",
       "slug": "8678H-paper-4-writing-method",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8678H",
+      "specCode": "8678H.8",
       "title": "Paper 4 Writing: translation, grammar and range",
       "slug": "8678H-paper-4-writing-practice",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.1",
       "title": "Verbs, pronouns and present forms",
       "slug": "8678H-grammar-verbs-pronouns-and-present-forms",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Verbs, tenses and agreement"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.2",
       "title": "Past, future and noun agreement",
       "slug": "8678H-grammar-past-future-and-noun-agreement",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Verbs, tenses and agreement"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.3",
       "title": "Questions, negatives and connectives",
       "slug": "8678H-grammar-questions-negatives-and-connectives",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "Sentence patterns and vocabulary"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.4",
       "title": "High-frequency vocabulary and study routine",
       "slug": "8678H-grammar-high-frequency-vocabulary-and-study-routine",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "Sentence patterns and vocabulary"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.5",
       "title": "Examiner tips and common traps",
       "slug": "8678H-grammar-examiner-tips-and-common-traps",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "Accuracy and exam practice"
     },
     {
-      "specCode": "GRAMMAR",
+      "specCode": "GRAMMAR.6",
       "title": "Common mistakes and model accuracy",
       "slug": "8678H-grammar-common-mistakes-and-model-accuracy",
       "order": 39,

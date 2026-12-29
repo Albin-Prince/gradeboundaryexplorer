@@ -5,7 +5,7 @@
   "subject": "Portuguese",
   "spec": "1PG0F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.1",
       "title": "Theme 1: Identity and Culture: At a glance",
       "slug": "1PG0F-theme-1-identity-and-culture-1-at-a-glance-listening",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.2",
       "title": "Theme 1: Identity and Culture: Speaking",
       "slug": "1PG0F-theme-1-identity-and-culture-2-speaking-reading",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.3",
       "title": "Theme 1: Identity and Culture: Writing",
       "slug": "1PG0F-theme-1-identity-and-culture-3-writing-vocabulary-for-this-theme",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.4",
       "title": "Theme 1: Identity and Culture: Grammar for this theme",
       "slug": "1PG0F-theme-1-identity-and-culture-4-grammar-for-this-theme",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.5",
       "title": "Theme 1: Identity and Culture: What the examiner wants",
       "slug": "1PG0F-theme-1-identity-and-culture-5-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.6",
       "title": "Theme 1: Identity and Culture: Worked example",
       "slug": "1PG0F-theme-1-identity-and-culture-6-worked-example-exam-tips",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.7",
       "title": "Theme 1: Identity and Culture: Common mistakes",
       "slug": "1PG0F-theme-1-identity-and-culture-7-common-mistakes-key-terms",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.8",
       "title": "Theme 1: Identity and Culture: Specification links",
       "slug": "1PG0F-theme-1-identity-and-culture-8-specification-links",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.9",
       "title": "Theme 2: Local Area, Holiday and Travel: At a glance",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-1-at-a-glance-listening",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.10",
       "title": "Theme 2: Local Area, Holiday and Travel: Speaking",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-2-speaking",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.11",
       "title": "Theme 2: Local Area, Holiday and Travel: Reading",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-3-reading",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.12",
       "title": "Theme 2: Local Area, Holiday and Travel: Writing",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-4-writing-vocabulary-for-this-theme",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.13",
       "title": "Theme 2: Local Area, Holiday and Travel: Grammar for this theme",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-5-grammar-for-this-theme",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.14",
       "title": "Theme 2: Local Area, Holiday and Travel: What the examiner wants",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-6-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.15",
       "title": "Theme 2: Local Area, Holiday and Travel: Worked example",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-7-worked-example-exam-tips",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.16",
       "title": "Theme 2: Local Area, Holiday and Travel: Common mistakes",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-8-common-mistakes-key-terms",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.17",
       "title": "Theme 2: Local Area, Holiday and Travel: Specification links",
       "slug": "1PG0F-theme-2-local-area-holiday-and-travel-9-specification-links",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.18",
       "title": "Theme 3: School: At a glance",
       "slug": "1PG0F-theme-3-school-1-at-a-glance-listening",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.19",
       "title": "Theme 3: School: Speaking",
       "slug": "1PG0F-theme-3-school-2-speaking",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.20",
       "title": "Theme 3: School: Reading",
       "slug": "1PG0F-theme-3-school-3-reading",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.21",
       "title": "Theme 3: School: Writing",
       "slug": "1PG0F-theme-3-school-4-writing-vocabulary-for-this-theme",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.22",
       "title": "Theme 3: School: Grammar for this theme",
       "slug": "1PG0F-theme-3-school-5-grammar-for-this-theme",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.23",
       "title": "Theme 3: School: What the examiner wants",
       "slug": "1PG0F-theme-3-school-6-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.24",
       "title": "Theme 3: School: Worked example",
       "slug": "1PG0F-theme-3-school-7-worked-example-exam-tips",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.25",
       "title": "Theme 3: School: Common mistakes",
       "slug": "1PG0F-theme-3-school-8-common-mistakes-key-terms",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.26",
       "title": "Theme 3: School: Specification links",
       "slug": "1PG0F-theme-3-school-9-specification-links",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.27",
       "title": "Theme 4: Future Aspirations, Study and Work: At a glance",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-1-at-a-glance-listening",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.28",
       "title": "Theme 4: Future Aspirations, Study and Work: Speaking",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-2-speaking",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.29",
       "title": "Theme 4: Future Aspirations, Study and Work: Reading",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-3-reading",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.30",
       "title": "Theme 4: Future Aspirations, Study and Work: Writing",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-4-writing-vocabulary-for-this-theme",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.31",
       "title": "Theme 4: Future Aspirations, Study and Work: Grammar for this theme",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-5-grammar-for-this-theme",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.32",
       "title": "Theme 4: Future Aspirations, Study and Work: What the examiner wants",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-6-what-the-examiner-wants-mark-scheme-in",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.33",
       "title": "Theme 4: Future Aspirations, Study and Work: Worked example",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-7-worked-example-exam-tips",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.34",
       "title": "Theme 4: Future Aspirations, Study and Work: Common mistakes",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-8-common-mistakes-key-terms",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.35",
       "title": "Theme 4: Future Aspirations, Study and Work: Specification links",
       "slug": "1PG0F-theme-4-future-aspirations-study-and-work-9-specification-links",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.36",
       "title": "Theme 5: International and Global Dimension: At a glance",
       "slug": "1PG0F-theme-5-international-and-global-dimension-1-at-a-glance-listening",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.37",
       "title": "Theme 5: International and Global Dimension: Speaking",
       "slug": "1PG0F-theme-5-international-and-global-dimension-2-speaking",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.38",
       "title": "Theme 5: International and Global Dimension: Reading",
       "slug": "1PG0F-theme-5-international-and-global-dimension-3-reading",
       "order": 39,
@@ -554,7 +554,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.39",
       "title": "Theme 5: International and Global Dimension: Writing",
       "slug": "1PG0F-theme-5-international-and-global-dimension-4-writing-vocabulary-for-this-theme",
       "order": 40,
@@ -568,7 +568,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.40",
       "title": "Theme 5: International and Global Dimension: Grammar for this theme",
       "slug": "1PG0F-theme-5-international-and-global-dimension-5-grammar-for-this-theme",
       "order": 41,
@@ -582,7 +582,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.41",
       "title": "Theme 5: International and Global Dimension: What the examiner wants",
       "slug": "1PG0F-theme-5-international-and-global-dimension-6-what-the-examiner-wants-mark-scheme-i",
       "order": 42,
@@ -596,7 +596,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.42",
       "title": "Theme 5: International and Global Dimension: Worked example",
       "slug": "1PG0F-theme-5-international-and-global-dimension-7-worked-example-exam-tips",
       "order": 43,
@@ -610,7 +610,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.43",
       "title": "Theme 5: International and Global Dimension: Common mistakes",
       "slug": "1PG0F-theme-5-international-and-global-dimension-8-common-mistakes-key-terms",
       "order": 44,
@@ -624,7 +624,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.44",
       "title": "Theme 5: International and Global Dimension: Specification links",
       "slug": "1PG0F-theme-5-international-and-global-dimension-9-specification-links",
       "order": 45,
@@ -638,7 +638,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.45",
       "title": "Paper 1: Listening Exam Technique: At a glance",
       "slug": "1PG0F-paper-1-listening-1-at-a-glance-how-the-paper-works",
       "order": 46,
@@ -652,7 +652,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.46",
       "title": "Paper 1: Listening Exam Technique: Using the 5-minute reading time",
       "slug": "1PG0F-paper-1-listening-2-using-the-5-minute-reading-time-what-to-li",
       "order": 47,
@@ -666,7 +666,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.47",
       "title": "Paper 1: Listening Exam Technique: A method for each question",
       "slug": "1PG0F-paper-1-listening-3-a-method-for-each-question-points-based-ma",
       "order": 48,
@@ -680,7 +680,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.48",
       "title": "Paper 1: Listening Exam Technique: Original practice transcript",
       "slug": "1PG0F-paper-1-listening-4-original-practice-transcript",
       "order": 49,
@@ -694,7 +694,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.49",
       "title": "Paper 1: Listening Exam Technique: Portuguese sounds and spelling to notice",
       "slug": "1PG0F-paper-1-listening-5-portuguese-sounds-and-spelling-to-notice-w",
       "order": 50,
@@ -708,7 +708,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.50",
       "title": "Paper 1: Listening Exam Technique: Worked example",
       "slug": "1PG0F-paper-1-listening-6-worked-example-exam-tips",
       "order": 51,
@@ -722,7 +722,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.51",
       "title": "Paper 1: Listening Exam Technique: Common mistakes",
       "slug": "1PG0F-paper-1-listening-7-common-mistakes-key-terms",
       "order": 52,
@@ -736,7 +736,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.52",
       "title": "Paper 1: Listening Exam Technique: Specification links",
       "slug": "1PG0F-paper-1-listening-8-specification-links",
       "order": 53,
@@ -750,7 +750,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.53",
       "title": "Paper 2: Speaking Exam Technique: At a glance",
       "slug": "1PG0F-paper-2-speaking-1-at-a-glance-the-order-of-the-test",
       "order": 54,
@@ -764,7 +764,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.54",
       "title": "Paper 2: Speaking Exam Technique: Task 1: Role play (10 marks, about 1–1.5 minutes)",
       "slug": "1PG0F-paper-2-speaking-2-task-1-role-play-10-marks-about-1-1-5-minu",
       "order": 55,
@@ -778,7 +778,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.55",
       "title": "Paper 2: Speaking Exam Technique: Task 2: Picture-based task (24 marks, about 2.5–3 minutes)",
       "slug": "1PG0F-paper-2-speaking-3-task-2-picture-based-task-24-marks-about-2",
       "order": 56,
@@ -792,7 +792,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.56",
       "title": "Paper 2: Speaking Exam Technique: Task 3: Conversation on two themes (36 marks, about 3.5–4.5 minutes)",
       "slug": "1PG0F-paper-2-speaking-4-task-3-conversation-on-two-themes-36-marks",
       "order": 57,
@@ -806,7 +806,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.57",
       "title": "Paper 2: Speaking Exam Technique: Pronunciation, intonation and fluency",
       "slug": "1PG0F-paper-2-speaking-5-pronunciation-intonation-and-fluency-how-t",
       "order": 58,
@@ -820,7 +820,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.58",
       "title": "Paper 2: Speaking Exam Technique: Mark scheme in plain words",
       "slug": "1PG0F-paper-2-speaking-6-mark-scheme-in-plain-words-worked-example",
       "order": 59,
@@ -834,7 +834,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.59",
       "title": "Paper 2: Speaking Exam Technique: Exam tips",
       "slug": "1PG0F-paper-2-speaking-7-exam-tips-common-mistakes",
       "order": 60,
@@ -848,7 +848,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.60",
       "title": "Paper 2: Speaking Exam Technique: Key terms",
       "slug": "1PG0F-paper-2-speaking-8-key-terms-specification-links",
       "order": 61,
@@ -862,7 +862,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.61",
       "title": "Paper 3: Reading Exam Technique: At a glance",
       "slug": "1PG0F-paper-3-reading-1-at-a-glance-how-the-paper-works",
       "order": 62,
@@ -876,7 +876,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.62",
       "title": "Paper 3: Reading Exam Technique: Timing plan for 45 minutes",
       "slug": "1PG0F-paper-3-reading-2-timing-plan-for-45-minutes-reading-method",
       "order": 63,
@@ -890,7 +890,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.63",
       "title": "Paper 3: Reading Exam Technique: Text types to expect",
       "slug": "1PG0F-paper-3-reading-3-text-types-to-expect-original-practice-tex",
       "order": 64,
@@ -904,7 +904,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.64",
       "title": "Paper 3: Reading Exam Technique: Original practice text",
       "slug": "1PG0F-paper-3-reading-4-original-practice-text-continued-original",
       "order": 65,
@@ -918,7 +918,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.65",
       "title": "Paper 3: Reading Exam Technique: Translation technique: Portuguese into English",
       "slug": "1PG0F-paper-3-reading-5-translation-technique-portuguese-into-engl",
       "order": 66,
@@ -932,7 +932,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.66",
       "title": "Paper 3: Reading Exam Technique: Guessing vocabulary from context",
       "slug": "1PG0F-paper-3-reading-6-guessing-vocabulary-from-context-what-the",
       "order": 67,
@@ -946,7 +946,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.67",
       "title": "Paper 3: Reading Exam Technique: Worked example",
       "slug": "1PG0F-paper-3-reading-7-worked-example-exam-tips",
       "order": 68,
@@ -960,7 +960,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.68",
       "title": "Paper 3: Reading Exam Technique: Common mistakes",
       "slug": "1PG0F-paper-3-reading-8-common-mistakes-key-terms",
       "order": 69,
@@ -974,7 +974,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.69",
       "title": "Paper 3: Reading Exam Technique: Specification links",
       "slug": "1PG0F-paper-3-reading-9-specification-links",
       "order": 70,
@@ -988,7 +988,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.70",
       "title": "Paper 4: Writing Exam Technique: At a glance",
       "slug": "1PG0F-paper-4-writing-1-at-a-glance",
       "order": 71,
@@ -1002,7 +1002,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.71",
       "title": "Paper 4: Writing Exam Technique: Question-by-question requirements",
       "slug": "1PG0F-paper-4-writing-2-question-by-question-requirements",
       "order": 72,
@@ -1016,7 +1016,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.72",
       "title": "Paper 4: Writing Exam Technique: Time plan for 1 hour 15 minutes",
       "slug": "1PG0F-paper-4-writing-3-time-plan-for-1-hour-15-minutes-planning-a",
       "order": 73,
@@ -1030,7 +1030,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.73",
       "title": "Paper 4: Writing Exam Technique: Register: formal and informal",
       "slug": "1PG0F-paper-4-writing-4-register-formal-and-informal",
       "order": 74,
@@ -1044,7 +1044,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.74",
       "title": "Paper 4: Writing Exam Technique: How the mark scheme works in plain words",
       "slug": "1PG0F-paper-4-writing-5-how-the-mark-scheme-works-in-plain-words-w",
       "order": 75,
@@ -1058,7 +1058,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.75",
       "title": "Paper 4: Writing Exam Technique: Mark scheme in plain words",
       "slug": "1PG0F-paper-4-writing-6-mark-scheme-in-plain-words-worked-example",
       "order": 76,
@@ -1072,7 +1072,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.76",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PG0F-paper-4-writing-7-worked-example-continued",
       "order": 77,
@@ -1086,7 +1086,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.77",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PG0F-paper-4-writing-8-worked-example-continued-exam-tips",
       "order": 78,
@@ -1100,7 +1100,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.78",
       "title": "Paper 4: Writing Exam Technique: Common mistakes",
       "slug": "1PG0F-paper-4-writing-9-common-mistakes-key-terms",
       "order": 79,
@@ -1114,7 +1114,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.79",
       "title": "Paper 4: Writing Exam Technique: Specification links",
       "slug": "1PG0F-paper-4-writing-10-specification-links",
       "order": 80,
@@ -1128,7 +1128,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.80",
       "title": "Grammar and Vocabulary Guide: At a glance",
       "slug": "1PG0F-grammar-and-vocabulary-guide-1-at-a-glance-pronunciation-and-spelling-ess",
       "order": 81,
@@ -1142,7 +1142,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.81",
       "title": "Grammar and Vocabulary Guide: Nouns, articles and contractions",
       "slug": "1PG0F-grammar-and-vocabulary-guide-2-nouns-articles-and-contractions-adjectives",
       "order": 82,
@@ -1156,7 +1156,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.82",
       "title": "Grammar and Vocabulary Guide: Pronouns and possessives",
       "slug": "1PG0F-grammar-and-vocabulary-guide-3-pronouns-and-possessives",
       "order": 83,
@@ -1170,7 +1170,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.83",
       "title": "Grammar and Vocabulary Guide: Core verb tables",
       "slug": "1PG0F-grammar-and-vocabulary-guide-4-core-verb-tables-core-verb-tables-continue",
       "order": 84,
@@ -1184,7 +1184,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.84",
       "title": "Grammar and Vocabulary Guide: Core verb tables",
       "slug": "1PG0F-grammar-and-vocabulary-guide-5-core-verb-tables-continued-core-verb-table",
       "order": 85,
@@ -1198,7 +1198,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.85",
       "title": "Grammar and Vocabulary Guide: Core verb tables",
       "slug": "1PG0F-grammar-and-vocabulary-guide-6-core-verb-tables-continued",
       "order": 86,
@@ -1212,7 +1212,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.86",
       "title": "Grammar and Vocabulary Guide: Sentence building",
       "slug": "1PG0F-grammar-and-vocabulary-guide-7-sentence-building",
       "order": 87,
@@ -1226,7 +1226,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.87",
       "title": "Grammar and Vocabulary Guide: Vocabulary by theme",
       "slug": "1PG0F-grammar-and-vocabulary-guide-8-vocabulary-by-theme",
       "order": 88,
@@ -1240,7 +1240,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.88",
       "title": "Grammar and Vocabulary Guide: Vocabulary by theme",
       "slug": "1PG0F-grammar-and-vocabulary-guide-9-vocabulary-by-theme-continued",
       "order": 89,
@@ -1254,7 +1254,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.89",
       "title": "Grammar and Vocabulary Guide: Vocabulary by theme",
       "slug": "1PG0F-grammar-and-vocabulary-guide-10-vocabulary-by-theme-continued-study-routin",
       "order": 90,
@@ -1268,7 +1268,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.90",
       "title": "Grammar and Vocabulary Guide: Exam traps",
       "slug": "1PG0F-grammar-and-vocabulary-guide-11-exam-traps-what-the-examiner-wants",
       "order": 91,
@@ -1282,7 +1282,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.91",
       "title": "Grammar and Vocabulary Guide: Mark scheme in plain words",
       "slug": "1PG0F-grammar-and-vocabulary-guide-12-mark-scheme-in-plain-words-worked-example",
       "order": 92,
@@ -1296,7 +1296,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.92",
       "title": "Grammar and Vocabulary Guide: Exam tips",
       "slug": "1PG0F-grammar-and-vocabulary-guide-13-exam-tips-common-mistakes",
       "order": 93,
@@ -1310,7 +1310,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PG0F",
+      "specCode": "1PG0F.93",
       "title": "Grammar and Vocabulary Guide: Key terms",
       "slug": "1PG0F-grammar-and-vocabulary-guide-14-key-terms-specification-links",
       "order": 94,

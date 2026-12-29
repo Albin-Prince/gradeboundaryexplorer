@@ -259,7 +259,7 @@
       "topicTitle": "Investigation, wider challenges and the work of others"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.1",
       "title": "The work of others",
       "slug": "8552-3-3-3-the-work-of-others",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Investigation, wider challenges and the work of others"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.2",
       "title": "Designers and design movements",
       "slug": "8552-3-3-3-designers-and-design-movements",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Investigation, wider challenges and the work of others"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.3",
       "title": "Planned obsolescence and life cycle analysis",
       "slug": "8552-3-3-3-planned-obsolescence-and-life-cycle-analysis",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Investigation, wider challenges and the work of others"
     },
     {
-      "specCode": "3.3.3",
+      "specCode": "3.3.3.4",
       "title": "Ergonomics, anthropometrics and user needs",
       "slug": "8552-3-3-3-ergonomics-anthropometrics-and-user-needs",
       "order": 22,
@@ -357,7 +357,7 @@
       "topicTitle": "Design strategies, communication and prototypes"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.1",
       "title": "Units and conversions",
       "slug": "8552-maths-units-and-conversions",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.2",
       "title": "Percentages, ratios and scale",
       "slug": "8552-maths-percentages-ratios-and-scale",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.3",
       "title": "Area, volume and cost",
       "slug": "8552-maths-area-volume-and-cost",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.4",
       "title": "Forces, stress and mechanics",
       "slug": "8552-science-forces-stress-and-mechanics",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.5",
       "title": "Energy and electricity",
       "slug": "8552-science-energy-and-electricity",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "Maths and science skills",
+      "specCode": "Maths and science skills.6",
       "title": "Data and graphs",
       "slug": "8552-science-data-and-graphs",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Mathematical and scientific skills for D&T"
     },
     {
-      "specCode": "8552/C",
+      "specCode": "8552/C.1",
       "title": "Starting the project, brief and specification",
       "slug": "8552-nea-starting-brief-and-specification",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Design and make project"
     },
     {
-      "specCode": "8552/C",
+      "specCode": "8552/C.2",
       "title": "Generating and developing ideas",
       "slug": "8552-nea-generating-and-developing-ideas",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Design and make project"
     },
     {
-      "specCode": "8552/C",
+      "specCode": "8552/C.3",
       "title": "Realising the prototype",
       "slug": "8552-nea-realising-the-prototype",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Design and make project"
     },
     {
-      "specCode": "8552/C",
+      "specCode": "8552/C.4",
       "title": "Analysing and evaluating",
       "slug": "8552-nea-analysing-and-evaluating",
       "order": 35,

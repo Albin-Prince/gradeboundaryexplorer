@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Religious Studies",
   "spec": "1RA0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.1",
       "title": "Paper 2 Overview: Study of Second Religion: Key content and concepts",
       "slug": "1RA0-paper-2-overview-key-content",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 Overview: Study of Second Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.2",
       "title": "Paper 2 Overview: Study of Second Religion: Exam skills and worked examples",
       "slug": "1RA0-paper-2-overview-exam-skills",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 Overview: Study of Second Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.3",
       "title": "Paper 2 Overview: Study of Second Religion: Revision, mistakes and key terms",
       "slug": "1RA0-paper-2-overview-revision",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 Overview: Study of Second Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.4",
       "title": "Paper 3 Overview: Philosophy and Ethics: Key content and concepts",
       "slug": "1RA0-paper-3-overview-key-content",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 3 Overview: Philosophy and Ethics"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.5",
       "title": "Paper 3 Overview: Philosophy and Ethics: Exam skills and worked examples",
       "slug": "1RA0-paper-3-overview-exam-skills",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 3 Overview: Philosophy and Ethics"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.6",
       "title": "Paper 3 Overview: Philosophy and Ethics: Revision, mistakes and key terms",
       "slug": "1RA0-paper-3-overview-revision",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 3 Overview: Philosophy and Ethics"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.7",
       "title": "Paper 4 Overview: Textual Studies: Key content and concepts",
       "slug": "1RA0-paper-4-overview-key-content",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 4 Overview: Textual Studies"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.8",
       "title": "Paper 4 Overview: Textual Studies: Exam skills and worked examples",
       "slug": "1RA0-paper-4-overview-exam-skills",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 4 Overview: Textual Studies"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.9",
       "title": "Paper 4 Overview: Textual Studies: Revision, mistakes and key terms",
       "slug": "1RA0-paper-4-overview-revision",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 4 Overview: Textual Studies"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.10",
       "title": "Study of Religion: Skills for Any Religion: Key content and concepts",
       "slug": "1RA0-study-of-religion-skills-key-content",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Study of Religion: Skills for Any Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.11",
       "title": "Study of Religion: Skills for Any Religion: Exam skills and worked examples",
       "slug": "1RA0-study-of-religion-skills-exam-skills",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Study of Religion: Skills for Any Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.12",
       "title": "Study of Religion: Skills for Any Religion: Revision, mistakes and key terms",
       "slug": "1RA0-study-of-religion-skills-revision",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Study of Religion: Skills for Any Religion"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.13",
       "title": "Christianity: Beliefs, Teachings and Practices: Key content and concepts",
       "slug": "1RA0-christianity-key-content",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Christianity: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.14",
       "title": "Christianity: Beliefs, Teachings and Practices: Exam skills and worked examples",
       "slug": "1RA0-christianity-exam-skills",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Christianity: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.15",
       "title": "Christianity: Beliefs, Teachings and Practices: Revision, mistakes and key terms",
       "slug": "1RA0-christianity-revision",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Christianity: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.16",
       "title": "Islam: Beliefs, Teachings and Practices: Key content and concepts",
       "slug": "1RA0-islam-key-content",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Islam: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.17",
       "title": "Islam: Beliefs, Teachings and Practices: Exam skills and worked examples",
       "slug": "1RA0-islam-exam-skills",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Islam: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.18",
       "title": "Islam: Beliefs, Teachings and Practices: Revision, mistakes and key terms",
       "slug": "1RA0-islam-revision",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Islam: Beliefs, Teachings and Practices"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.19",
       "title": "Philosophy and Ethics: Content and Exam Skills: Key content and concepts",
       "slug": "1RA0-philosophy-and-ethics-key-content",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Philosophy and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.20",
       "title": "Philosophy and Ethics: Content and Exam Skills: Exam skills and worked examples",
       "slug": "1RA0-philosophy-and-ethics-exam-skills",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Philosophy and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.21",
       "title": "Philosophy and Ethics: Content and Exam Skills: Revision, mistakes and key terms",
       "slug": "1RA0-philosophy-and-ethics-revision",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Philosophy and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.22",
       "title": "Textual Studies: Mark's Gospel and The Qur'an: Key content and concepts",
       "slug": "1RA0-textual-studies-key-content",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Textual Studies: Mark's Gospel and The Qur'an"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.23",
       "title": "Textual Studies: Mark's Gospel and The Qur'an: Exam skills and worked examples",
       "slug": "1RA0-textual-studies-exam-skills",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Textual Studies: Mark's Gospel and The Qur'an"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.24",
       "title": "Textual Studies: Mark's Gospel and The Qur'an: Revision, mistakes and key terms",
       "slug": "1RA0-textual-studies-revision",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Textual Studies: Mark's Gospel and The Qur'an"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.25",
       "title": "Exam Planning, Timing and Model Answers: Key content and concepts",
       "slug": "1RA0-exam-planning-and-timing-key-content",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.26",
       "title": "Exam Planning, Timing and Model Answers: Exam skills and worked examples",
       "slug": "1RA0-exam-planning-and-timing-exam-skills",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1RA0",
+      "specCode": "1RA0.27",
       "title": "Exam Planning, Timing and Model Answers: Revision, mistakes and key terms",
       "slug": "1RA0-exam-planning-and-timing-revision",
       "order": 28,

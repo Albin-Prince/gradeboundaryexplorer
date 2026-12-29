@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Biology",
   "spec": "J247 / J250",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "B1",
+      "specCode": "B1.1",
       "title": "Cell level systems – Core content 1",
       "slug": "b1-cell-level-systems-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Cell level systems"
     },
     {
-      "specCode": "B1",
+      "specCode": "B1.2",
       "title": "Cell level systems – Key detail 2",
       "slug": "b1-cell-level-systems-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Cell level systems"
     },
     {
-      "specCode": "B1",
+      "specCode": "B1.3",
       "title": "Cell level systems – Exam application 3",
       "slug": "b1-cell-level-systems-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Cell level systems"
     },
     {
-      "specCode": "B2",
+      "specCode": "B2.1",
       "title": "Scaling up – Core content 1",
       "slug": "b2-scaling-up-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Scaling up"
     },
     {
-      "specCode": "B2",
+      "specCode": "B2.2",
       "title": "Scaling up – Key detail 2",
       "slug": "b2-scaling-up-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Scaling up"
     },
     {
-      "specCode": "B2",
+      "specCode": "B2.3",
       "title": "Scaling up – Exam application 3",
       "slug": "b2-scaling-up-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Scaling up"
     },
     {
-      "specCode": "B3",
+      "specCode": "B3.1",
       "title": "Organism level systems – Core content 1",
       "slug": "b3-organism-level-systems-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Organism level systems"
     },
     {
-      "specCode": "B3",
+      "specCode": "B3.2",
       "title": "Organism level systems – Key detail 2",
       "slug": "b3-organism-level-systems-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Organism level systems"
     },
     {
-      "specCode": "B3",
+      "specCode": "B3.3",
       "title": "Organism level systems – Exam application 3",
       "slug": "b3-organism-level-systems-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Organism level systems"
     },
     {
-      "specCode": "B4",
+      "specCode": "B4.1",
       "title": "Community level systems – Core content 1",
       "slug": "b4-community-level-systems-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Community level systems"
     },
     {
-      "specCode": "B4",
+      "specCode": "B4.2",
       "title": "Community level systems – Key detail 2",
       "slug": "b4-community-level-systems-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Community level systems"
     },
     {
-      "specCode": "B4",
+      "specCode": "B4.3",
       "title": "Community level systems – Exam application 3",
       "slug": "b4-community-level-systems-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Community level systems"
     },
     {
-      "specCode": "B5",
+      "specCode": "B5.1",
       "title": "Genes, inheritance and selection – Core content 1",
       "slug": "b5-genes-inheritance-and-selection-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Genes, inheritance and selection"
     },
     {
-      "specCode": "B5",
+      "specCode": "B5.2",
       "title": "Genes, inheritance and selection – Key detail 2",
       "slug": "b5-genes-inheritance-and-selection-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Genes, inheritance and selection"
     },
     {
-      "specCode": "B5",
+      "specCode": "B5.3",
       "title": "Genes, inheritance and selection – Exam application 3",
       "slug": "b5-genes-inheritance-and-selection-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Genes, inheritance and selection"
     },
     {
-      "specCode": "B6",
+      "specCode": "B6.1",
       "title": "Global challenges – Core content 1",
       "slug": "b6-global-challenges-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Global challenges"
     },
     {
-      "specCode": "B6",
+      "specCode": "B6.2",
       "title": "Global challenges – Key detail 2",
       "slug": "b6-global-challenges-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Global challenges"
     },
     {
-      "specCode": "B6",
+      "specCode": "B6.3",
       "title": "Global challenges – Exam application 3",
       "slug": "b6-global-challenges-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Global challenges"
     },
     {
-      "specCode": "B7",
+      "specCode": "B7.1",
       "title": "Practical skills – Core content 1",
       "slug": "b7-practical-skills-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Practical skills"
     },
     {
-      "specCode": "B7",
+      "specCode": "B7.2",
       "title": "Practical skills – Key detail 2",
       "slug": "b7-practical-skills-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Practical skills"
     },
     {
-      "specCode": "B7",
+      "specCode": "B7.3",
       "title": "Practical skills – Exam application 3",
       "slug": "b7-practical-skills-3",
       "order": 22,

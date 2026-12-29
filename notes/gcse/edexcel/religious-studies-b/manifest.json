@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Religious Studies",
   "spec": "1RB0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.1",
       "title": "Paper 2 Overview: Religion, Peace and Conflict: Key content and concepts",
       "slug": "1RB0-paper-2-overview-key-content",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 Overview: Religion, Peace and Conflict"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.2",
       "title": "Paper 2 Overview: Religion, Peace and Conflict: Exam skills and worked examples",
       "slug": "1RB0-paper-2-overview-exam-skills",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 Overview: Religion, Peace and Conflict"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.3",
       "title": "Paper 2 Overview: Religion, Peace and Conflict: Revision, mistakes and key terms",
       "slug": "1RB0-paper-2-overview-revision",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 Overview: Religion, Peace and Conflict"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.4",
       "title": "Paper 3 Overview: Religion, Philosophy and Social Justice: Key content and concepts",
       "slug": "1RB0-paper-3-overview-key-content",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 3 Overview: Religion, Philosophy and Social Justice"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.5",
       "title": "Paper 3 Overview: Religion, Philosophy and Social Justice: Exam skills and worked examples",
       "slug": "1RB0-paper-3-overview-exam-skills",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 3 Overview: Religion, Philosophy and Social Justice"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.6",
       "title": "Paper 3 Overview: Religion, Philosophy and Social Justice: Revision, mistakes and key terms",
       "slug": "1RB0-paper-3-overview-revision",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 3 Overview: Religion, Philosophy and Social Justice"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.7",
       "title": "Religion and Ethics: Content and Exam Skills: Key content and concepts",
       "slug": "1RB0-religion-and-ethics-key-content",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Religion and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.8",
       "title": "Religion and Ethics: Content and Exam Skills: Exam skills and worked examples",
       "slug": "1RB0-religion-and-ethics-exam-skills",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Religion and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.9",
       "title": "Religion and Ethics: Content and Exam Skills: Revision, mistakes and key terms",
       "slug": "1RB0-religion-and-ethics-revision",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Religion and Ethics: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.10",
       "title": "Religion, Peace and Conflict: Content and Exam Skills: Key content and concepts",
       "slug": "1RB0-religion-peace-and-conflict-key-content",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Religion, Peace and Conflict: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.11",
       "title": "Religion, Peace and Conflict: Content and Exam Skills: Exam skills and worked examples",
       "slug": "1RB0-religion-peace-and-conflict-exam-skills",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Religion, Peace and Conflict: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.12",
       "title": "Religion, Peace and Conflict: Content and Exam Skills: Revision, mistakes and key terms",
       "slug": "1RB0-religion-peace-and-conflict-revision",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Religion, Peace and Conflict: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.13",
       "title": "Religion, Philosophy and Social Justice: Content and Exam Skills: Key content and concepts",
       "slug": "1RB0-religion-philosophy-and-social-justice-key-content",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Religion, Philosophy and Social Justice: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.14",
       "title": "Religion, Philosophy and Social Justice: Content and Exam Skills: Exam skills and worked examples",
       "slug": "1RB0-religion-philosophy-and-social-justice-exam-skills",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Religion, Philosophy and Social Justice: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.15",
       "title": "Religion, Philosophy and Social Justice: Content and Exam Skills: Revision, mistakes and key terms",
       "slug": "1RB0-religion-philosophy-and-social-justice-revision",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Religion, Philosophy and Social Justice: Content and Exam Skills"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.16",
       "title": "Religions, Sources of Wisdom and Authority: Key content and concepts",
       "slug": "1RB0-religions-and-sources-key-content",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Religions, Sources of Wisdom and Authority"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.17",
       "title": "Religions, Sources of Wisdom and Authority: Exam skills and worked examples",
       "slug": "1RB0-religions-and-sources-exam-skills",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Religions, Sources of Wisdom and Authority"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.18",
       "title": "Religions, Sources of Wisdom and Authority: Revision, mistakes and key terms",
       "slug": "1RB0-religions-and-sources-revision",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Religions, Sources of Wisdom and Authority"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.19",
       "title": "Exam Planning, Timing and Model Answers: Key content and concepts",
       "slug": "1RB0-exam-planning-and-timing-key-content",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.20",
       "title": "Exam Planning, Timing and Model Answers: Exam skills and worked examples",
       "slug": "1RB0-exam-planning-and-timing-exam-skills",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1RB0",
+      "specCode": "1RB0.21",
       "title": "Exam Planning, Timing and Model Answers: Revision, mistakes and key terms",
       "slug": "1RB0-exam-planning-and-timing-revision",
       "order": 22,

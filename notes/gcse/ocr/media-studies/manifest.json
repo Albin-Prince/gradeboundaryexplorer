@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Media Studies",
   "spec": "J200",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "Media language",
+      "specCode": "Media language.1",
       "title": "Media Language: At a glance",
       "slug": "J200-media-language-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Media language",
+      "specCode": "Media language.2",
       "title": "Media Language: Genre",
       "slug": "J200-media-language-genre",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Media language",
+      "specCode": "Media language.3",
       "title": "Media Language: Worked example",
       "slug": "J200-media-language-worked-example",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Media representations",
+      "specCode": "Media representations.1",
       "title": "Media Representations: At a glance",
       "slug": "J200-media-representations-at-a-glance",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Media Representations"
     },
     {
-      "specCode": "Media representations",
+      "specCode": "Media representations.2",
       "title": "Media Representations: Race, ethnicity, age, class, disability and sexuality",
       "slug": "J200-media-representations-race-ethnicity-age-class-disability-and-sexuality",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Media Representations"
     },
     {
-      "specCode": "Media representations",
+      "specCode": "Media representations.3",
       "title": "Media Representations: Worked example",
       "slug": "J200-media-representations-worked-example",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Media Representations"
     },
     {
-      "specCode": "Media industries",
+      "specCode": "Media industries.1",
       "title": "Media Industries: At a glance",
       "slug": "J200-media-industries-at-a-glance",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Media industries",
+      "specCode": "Media industries.2",
       "title": "Media Industries: Global scale and specialised audiences",
       "slug": "J200-media-industries-global-scale-and-specialised-audiences",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Media industries",
+      "specCode": "Media industries.3",
       "title": "Media Industries: Worked example",
       "slug": "J200-media-industries-worked-example",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Media audiences",
+      "specCode": "Media audiences.1",
       "title": "Media Audiences: At a glance",
       "slug": "J200-media-audiences-at-a-glance",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Media audiences",
+      "specCode": "Media audiences.2",
       "title": "Media Audiences: Active and passive audiences",
       "slug": "J200-media-audiences-active-and-passive-audiences",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Media audiences",
+      "specCode": "Media audiences.3",
       "title": "Media Audiences: Worked example",
       "slug": "J200-media-audiences-worked-example",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Contexts",
+      "specCode": "Contexts.1",
       "title": "Contexts of Media: At a glance",
       "slug": "J200-contexts-of-media-at-a-glance",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Contexts of Media"
     },
     {
-      "specCode": "Contexts",
+      "specCode": "Contexts.2",
       "title": "Contexts of Media: *The Lego Movie* and promoting media",
       "slug": "J200-contexts-of-media-the-lego-movie-and-promoting-media",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Contexts of Media"
     },
     {
-      "specCode": "Contexts",
+      "specCode": "Contexts.3",
       "title": "Contexts of Media: Worked example",
       "slug": "J200-contexts-of-media-worked-example",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Contexts of Media"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.1",
       "title": "Set Products and Texts Guide: At a glance",
       "slug": "J200-set-products-and-texts-at-a-glance",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Set Products and Texts Guide"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.2",
       "title": "Set Products and Texts Guide: Centre-chosen products and rules",
       "slug": "J200-set-products-and-texts-centre-chosen-products-and-rules",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Set Products and Texts Guide"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.3",
       "title": "Set Products and Texts Guide: Mark scheme in plain words",
       "slug": "J200-set-products-and-texts-mark-scheme-in-plain-words",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Set Products and Texts Guide"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.1",
       "title": "Component 01 Section A: Television — Vigil and The Avengers: At a glance",
       "slug": "J200-component-01-television-at-a-glance",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Component 01 Section A: Television — Vigil and The Avengers"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.2",
       "title": "Component 01 Section A: Television — Vigil and The Avengers: Comparing the two programmes",
       "slug": "J200-component-01-television-comparing-the-two-programmes",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Component 01 Section A: Television — Vigil and The Avengers"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.3",
       "title": "Component 01 Section A: Television — Vigil and The Avengers: Worked example",
       "slug": "J200-component-01-television-worked-example",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Component 01 Section A: Television — Vigil and The Avengers"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.4",
       "title": "Component 01 Section B: Promoting Media — The Lego Movie: At a glance",
       "slug": "J200-component-01-promoting-media-at-a-glance",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Component 01 Section B: Promoting Media — The Lego Movie"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.5",
       "title": "Component 01 Section B: Promoting Media — The Lego Movie: Advertising and marketing: the UK TV trailer",
       "slug": "J200-component-01-promoting-media-advertising-and-marketing-the-uk-tv-trailer",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Component 01 Section B: Promoting Media — The Lego Movie"
     },
     {
-      "specCode": "J200/01",
+      "specCode": "J200/01.6",
       "title": "Component 01 Section B: Promoting Media — The Lego Movie: Worked example",
       "slug": "J200-component-01-promoting-media-worked-example",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Component 01 Section B: Promoting Media — The Lego Movie"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.1",
       "title": "Component 02 Section A: Magazines — MOJO: At a glance",
       "slug": "J200-component-02-magazines-at-a-glance",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Component 02 Section A: Magazines — MOJO"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.2",
       "title": "Component 02 Section A: Magazines — MOJO: Media industries: Bauer Media and magazine publishing",
       "slug": "J200-component-02-magazines-media-industries-bauer-media-and-magazine-publishing",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Component 02 Section A: Magazines — MOJO"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.3",
       "title": "Component 02 Section A: Magazines — MOJO: Worked example",
       "slug": "J200-component-02-magazines-worked-example",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Component 02 Section A: Magazines — MOJO"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.4",
       "title": "Component 02 Section A: Music Videos — Comparative Study: At a glance",
       "slug": "J200-component-02-music-videos-at-a-glance",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Component 02 Section A: Music Videos — Comparative Study"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.5",
       "title": "Component 02 Section A: Music Videos — Comparative Study: Pair 4: Tinie Tempah and Jess Glynne, \"Not Letting Go\" and Paloma Faith, \"Picking Up the Pieces\"",
       "slug": "J200-component-02-music-videos-pair-4-tinie-tempah-and-jess-glynne-not-letting-go-and-palom",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Component 02 Section A: Music Videos — Comparative Study"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.6",
       "title": "Component 02 Section A: Music Videos — Comparative Study: Worked example",
       "slug": "J200-component-02-music-videos-worked-example",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Component 02 Section A: Music Videos — Comparative Study"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.7",
       "title": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge: At a glance",
       "slug": "J200-component-02-radio-at-a-glance",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.8",
       "title": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge: Media audiences: who listens and why?",
       "slug": "J200-component-02-radio-media-audiences-who-listens-and-why",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.9",
       "title": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge: Worked example",
       "slug": "J200-component-02-radio-worked-example",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Component 02 Section A: Radio — BBC Radio 1 Live Lounge"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.10",
       "title": "Component 02 Section B: The News — The Observer Online and Newspaper Covers: At a glance",
       "slug": "J200-component-02-the-news-at-a-glance",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Component 02 Section B: The News — The Observer Online and Newspaper Covers"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.11",
       "title": "Component 02 Section B: The News — The Observer Online and Newspaper Covers: Media representations and news values",
       "slug": "J200-component-02-the-news-media-representations-and-news-values",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Component 02 Section B: The News — The Observer Online and Newspaper Covers"
     },
     {
-      "specCode": "J200/02",
+      "specCode": "J200/02.12",
       "title": "Component 02 Section B: The News — The Observer Online and Newspaper Covers: Worked example",
       "slug": "J200-component-02-the-news-worked-example",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Component 02 Section B: The News — The Observer Online and Newspaper Covers"
     },
     {
-      "specCode": "J200/03 or J200/04",
+      "specCode": "J200/03 or J200/04.1",
       "title": "Non-Exam Assessment: Creating Media: At a glance",
       "slug": "J200-non-exam-assessment-at-a-glance",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Non-Exam Assessment: Creating Media"
     },
     {
-      "specCode": "J200/03 or J200/04",
+      "specCode": "J200/03 or J200/04.2",
       "title": "Non-Exam Assessment: Creating Media: Length, supervision and authenticity",
       "slug": "J200-non-exam-assessment-length-supervision-and-authenticity",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Non-Exam Assessment: Creating Media"
     },
     {
-      "specCode": "J200/03 or J200/04",
+      "specCode": "J200/03 or J200/04.3",
       "title": "Non-Exam Assessment: Creating Media: Worked example",
       "slug": "J200-non-exam-assessment-worked-example",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Non-Exam Assessment: Creating Media"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.1",
       "title": "Exam Skills and Command Words: At a glance",
       "slug": "J200-exam-skills-and-command-words-at-a-glance",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.2",
       "title": "Exam Skills and Command Words: Mark scheme in plain words",
       "slug": "J200-exam-skills-and-command-words-mark-scheme-in-plain-words",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.3",
       "title": "Exam Skills and Command Words: Exam tips",
       "slug": "J200-exam-skills-and-command-words-exam-tips",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.4",
       "title": "Exam Planning and Timing: At a glance",
       "slug": "J200-exam-planning-and-timing-at-a-glance",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.5",
       "title": "Exam Planning and Timing: Exam timing plans",
       "slug": "J200-exam-planning-and-timing-exam-timing-plans",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "J200/01 and J200/02",
+      "specCode": "J200/01 and J200/02.6",
       "title": "Exam Planning and Timing: Exam tips",
       "slug": "J200-exam-planning-and-timing-exam-tips",
       "order": 46,

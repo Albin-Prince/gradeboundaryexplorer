@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "History",
   "spec": "1HI0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Paper 1 Overview: Thematic Study and Historic Environment"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.1",
       "title": "Paper 2 Overview: Period Study and British Depth Study: What the paper tests",
       "slug": "1HI0-paper-2-overview-what-the-paper-tests",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 Overview: Period Study and British Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.2",
       "title": "Paper 2 Overview: Period Study and British Depth Study: Task method and worked example",
       "slug": "1HI0-paper-2-overview-task-method-and-worked-example",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 Overview: Period Study and British Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.3",
       "title": "Paper 2 Overview: Period Study and British Depth Study: Exam tips and mistakes",
       "slug": "1HI0-paper-2-overview-exam-tips-and-mistakes",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 Overview: Period Study and British Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.4",
       "title": "Paper 3 Overview: Modern Depth Study: What the paper tests",
       "slug": "1HI0-paper-3-overview-what-the-paper-tests",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 3 Overview: Modern Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.5",
       "title": "Paper 3 Overview: Modern Depth Study: Task method and worked example",
       "slug": "1HI0-paper-3-overview-task-method-and-worked-example",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 3 Overview: Modern Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.6",
       "title": "Paper 3 Overview: Modern Depth Study: Exam tips and mistakes",
       "slug": "1HI0-paper-3-overview-exam-tips-and-mistakes",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 3 Overview: Modern Depth Study"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.7",
       "title": "Thematic Study and Historic Environment: Skills for Any Option: Key facts and content",
       "slug": "1HI0-thematic-study-and-historic-environment-key-facts-and-content",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Thematic Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.8",
       "title": "Thematic Study and Historic Environment: Skills for Any Option: Question method and worked example",
       "slug": "1HI0-thematic-study-and-historic-environment-question-method-and-worked-example",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Thematic Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.9",
       "title": "Thematic Study and Historic Environment: Skills for Any Option: Exam tips and mistakes",
       "slug": "1HI0-thematic-study-and-historic-environment-exam-tips-and-mistakes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Thematic Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.10",
       "title": "Period Study: Skills for Any Option: Key facts and content",
       "slug": "1HI0-period-study-key-facts-and-content",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.11",
       "title": "Period Study: Skills for Any Option: Question method and worked example",
       "slug": "1HI0-period-study-question-method-and-worked-example",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.12",
       "title": "Period Study: Skills for Any Option: Exam tips and mistakes",
       "slug": "1HI0-period-study-exam-tips-and-mistakes",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.13",
       "title": "British Depth Study: Skills for Any Option: Key facts and content",
       "slug": "1HI0-british-depth-study-key-facts-and-content",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.14",
       "title": "British Depth Study: Skills for Any Option: Question method and worked example",
       "slug": "1HI0-british-depth-study-question-method-and-worked-example",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.15",
       "title": "British Depth Study: Skills for Any Option: Exam tips and mistakes",
       "slug": "1HI0-british-depth-study-exam-tips-and-mistakes",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.16",
       "title": "Modern Depth Study: Skills for Any Option: Key facts and content",
       "slug": "1HI0-modern-depth-study-key-facts-and-content",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Modern Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.17",
       "title": "Modern Depth Study: Skills for Any Option: Question method and worked example",
       "slug": "1HI0-modern-depth-study-question-method-and-worked-example",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Modern Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.18",
       "title": "Modern Depth Study: Skills for Any Option: Exam tips and mistakes",
       "slug": "1HI0-modern-depth-study-exam-tips-and-mistakes",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Modern Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.19",
       "title": "Sources and Interpretations: Exam Method: Key facts and content",
       "slug": "1HI0-sources-and-interpretations-key-facts-and-content",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.20",
       "title": "Sources and Interpretations: Exam Method: Question method and worked example",
       "slug": "1HI0-sources-and-interpretations-question-method-and-worked-example",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.21",
       "title": "Sources and Interpretations: Exam Method: Exam tips and mistakes",
       "slug": "1HI0-sources-and-interpretations-exam-tips-and-mistakes",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.22",
       "title": "Significance, Change and Continuity: Exam Method: Key facts and content",
       "slug": "1HI0-significance-change-and-continuity-key-facts-and-content",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.23",
       "title": "Significance, Change and Continuity: Exam Method: Question method and worked example",
       "slug": "1HI0-significance-change-and-continuity-question-method-and-worked-example",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.24",
       "title": "Significance, Change and Continuity: Exam Method: Exam tips and mistakes",
       "slug": "1HI0-significance-change-and-continuity-exam-tips-and-mistakes",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.25",
       "title": "Exam Planning, Timing and Model Answers: Key facts and content",
       "slug": "1HI0-exam-planning-and-timing-key-facts-and-content",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.26",
       "title": "Exam Planning, Timing and Model Answers: Question method and worked example",
       "slug": "1HI0-exam-planning-and-timing-question-method-and-worked-example",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "1HI0",
+      "specCode": "1HI0.27",
       "title": "Exam Planning, Timing and Model Answers: Exam tips and mistakes",
       "slug": "1HI0-exam-planning-and-timing-exam-tips-and-mistakes",
       "order": 28,

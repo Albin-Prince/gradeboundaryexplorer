@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Food Preparation and Nutrition",
   "spec": "J309",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "Full specification",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.1",
       "title": "Food, Nutrition and Health — At A Glance",
       "slug": "J309-food-nutrition-and-health-p1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.2",
       "title": "Food, Nutrition and Health — What You Need To Know",
       "slug": "J309-food-nutrition-and-health-p2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.3",
       "title": "Food, Nutrition and Health — What You Need To Know",
       "slug": "J309-food-nutrition-and-health-p3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.4",
       "title": "Food, Nutrition and Health — What You Need To Know",
       "slug": "J309-food-nutrition-and-health-p4",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.5",
       "title": "Food, Nutrition and Health — What The Examiner Wants",
       "slug": "J309-food-nutrition-and-health-p5",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.6",
       "title": "Food, Nutrition and Health — Exam Tips",
       "slug": "J309-food-nutrition-and-health-p6",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area A",
+      "specCode": "Content area A.7",
       "title": "Food, Nutrition and Health — Key Terms",
       "slug": "J309-food-nutrition-and-health-p7",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Food, Nutrition and Health"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.1",
       "title": "Food Science — At A Glance",
       "slug": "J309-food-science-p1",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.2",
       "title": "Food Science — What You Need To Know",
       "slug": "J309-food-science-p2",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.3",
       "title": "Food Science — What You Need To Know",
       "slug": "J309-food-science-p3",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.4",
       "title": "Food Science — What You Need To Know",
       "slug": "J309-food-science-p4",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.5",
       "title": "Food Science — What The Examiner Wants",
       "slug": "J309-food-science-p5",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.6",
       "title": "Food Science — Worked Example",
       "slug": "J309-food-science-p6",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C",
+      "specCode": "Content area C.7",
       "title": "Food Science — Common Mistakes",
       "slug": "J309-food-science-p7",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Food Science"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.1",
       "title": "Food Safety — At A Glance",
       "slug": "J309-food-safety-p1",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.2",
       "title": "Food Safety — What You Need To Know",
       "slug": "J309-food-safety-p2",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.3",
       "title": "Food Safety — What You Need To Know",
       "slug": "J309-food-safety-p3",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.4",
       "title": "Food Safety — What You Need To Know",
       "slug": "J309-food-safety-p4",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.5",
       "title": "Food Safety — Mark Scheme In Plain Words",
       "slug": "J309-food-safety-p5",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.6",
       "title": "Food Safety — Exam Tips",
       "slug": "J309-food-safety-p6",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area C and D",
+      "specCode": "Content area C and D.7",
       "title": "Food Safety — Key Terms",
       "slug": "J309-food-safety-p7",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Food Safety"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.1",
       "title": "Food Choice — At A Glance",
       "slug": "J309-food-choice-p1",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.2",
       "title": "Food Choice — What You Need To Know",
       "slug": "J309-food-choice-p2",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.3",
       "title": "Food Choice — What You Need To Know",
       "slug": "J309-food-choice-p3",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.4",
       "title": "Food Choice — What You Need To Know",
       "slug": "J309-food-choice-p4",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.5",
       "title": "Food Choice — What You Need To Know",
       "slug": "J309-food-choice-p5",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.6",
       "title": "Food Choice — Worked Example",
       "slug": "J309-food-choice-p6",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.7",
       "title": "Food Choice — Common Mistakes",
       "slug": "J309-food-choice-p7",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.8",
       "title": "Food Choice — Key Terms",
       "slug": "J309-food-choice-p8",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Food Choice"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.9",
       "title": "Food Provenance and Sustainability — At A Glance",
       "slug": "J309-food-provenance-p1",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.10",
       "title": "Food Provenance and Sustainability — What You Need To Know",
       "slug": "J309-food-provenance-p2",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.11",
       "title": "Food Provenance and Sustainability — What You Need To Know",
       "slug": "J309-food-provenance-p3",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.12",
       "title": "Food Provenance and Sustainability — What You Need To Know",
       "slug": "J309-food-provenance-p4",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.13",
       "title": "Food Provenance and Sustainability — Mark Scheme In Plain Words",
       "slug": "J309-food-provenance-p5",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.14",
       "title": "Food Provenance and Sustainability — Exam Tips",
       "slug": "J309-food-provenance-p6",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area B",
+      "specCode": "Content area B.15",
       "title": "Food Provenance and Sustainability — Key Terms",
       "slug": "J309-food-provenance-p7",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Food Provenance and Sustainability"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.1",
       "title": "Food Preparation Skills and Cooking Methods — At A Glance",
       "slug": "J309-food-preparation-skills-p1",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.2",
       "title": "Food Preparation Skills and Cooking Methods — What You Need To Know",
       "slug": "J309-food-preparation-skills-p2",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.3",
       "title": "Food Preparation Skills and Cooking Methods — What You Need To Know",
       "slug": "J309-food-preparation-skills-p3",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.4",
       "title": "Food Preparation Skills and Cooking Methods — What You Need To Know",
       "slug": "J309-food-preparation-skills-p4",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.5",
       "title": "Food Preparation Skills and Cooking Methods — What The Examiner Wants",
       "slug": "J309-food-preparation-skills-p5",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.6",
       "title": "Food Preparation Skills and Cooking Methods — Worked Example",
       "slug": "J309-food-preparation-skills-p6",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "Content area D",
+      "specCode": "Content area D.7",
       "title": "Food Preparation Skills and Cooking Methods — Key Terms",
       "slug": "J309-food-preparation-skills-p7",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.1",
       "title": "Food Investigation and Food Preparation — At A Glance",
       "slug": "J309-nea-food-investigation-and-preparation-p1",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.2",
       "title": "Food Investigation and Food Preparation — What You Need To Know",
       "slug": "J309-nea-food-investigation-and-preparation-p2",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.3",
       "title": "Food Investigation and Food Preparation — What You Need To Know",
       "slug": "J309-nea-food-investigation-and-preparation-p3",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.4",
       "title": "Food Investigation and Food Preparation — What The Examiner Wants",
       "slug": "J309-nea-food-investigation-and-preparation-p4",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.5",
       "title": "Food Investigation and Food Preparation — Worked Example",
       "slug": "J309-nea-food-investigation-and-preparation-p5",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.6",
       "title": "Food Investigation and Food Preparation — Exam Tips",
       "slug": "J309-nea-food-investigation-and-preparation-p6",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/02–05",
+      "specCode": "J309/02–05.7",
       "title": "Food Investigation and Food Preparation — Key Terms",
       "slug": "J309-nea-food-investigation-and-preparation-p7",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Food Investigation and Food Preparation"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.1",
       "title": "Exam Skills and Command Words — At A Glance",
       "slug": "J309-exam-skills-and-command-words-p1",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.2",
       "title": "Exam Skills and Command Words — What You Need To Know",
       "slug": "J309-exam-skills-and-command-words-p2",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.3",
       "title": "Exam Skills and Command Words — What You Need To Know",
       "slug": "J309-exam-skills-and-command-words-p3",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.4",
       "title": "Exam Skills and Command Words — What You Need To Know",
       "slug": "J309-exam-skills-and-command-words-p4",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.5",
       "title": "Exam Skills and Command Words — Mark Scheme In Plain Words",
       "slug": "J309-exam-skills-and-command-words-p5",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.6",
       "title": "Exam Skills and Command Words — Worked Example",
       "slug": "J309-exam-skills-and-command-words-p6",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "J309/01",
+      "specCode": "J309/01.7",
       "title": "Exam Skills and Command Words — Key Terms",
       "slug": "J309-exam-skills-and-command-words-p7",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.1",
       "title": "Exam Planning and Timing — At A Glance",
       "slug": "J309-exam-planning-and-timing-p1",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.2",
       "title": "Exam Planning and Timing — What You Need To Know",
       "slug": "J309-exam-planning-and-timing-p2",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.3",
       "title": "Exam Planning and Timing — What You Need To Know",
       "slug": "J309-exam-planning-and-timing-p3",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.4",
       "title": "Exam Planning and Timing — What You Need To Know",
       "slug": "J309-exam-planning-and-timing-p4",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.5",
       "title": "Exam Planning and Timing — Mark Scheme In Plain Words",
       "slug": "J309-exam-planning-and-timing-p5",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.6",
       "title": "Exam Planning and Timing — Worked Example",
       "slug": "J309-exam-planning-and-timing-p6",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.7",
       "title": "Exam Planning and Timing — Key Terms",
       "slug": "J309-exam-planning-and-timing-p7",
       "order": 65,

@@ -5,7 +5,7 @@
   "subject": "Greek",
   "spec": "1GK0F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1GK0F",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.1",
       "title": "Theme 1: Identity and Culture: Core content and key terms",
       "slug": "1GK0F-theme-1-identity-and-culture-core-content",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.2",
       "title": "Theme 1: Identity and Culture: Exam technique and worked examples",
       "slug": "1GK0F-theme-1-identity-and-culture-exam-technique",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.3",
       "title": "Theme 2: Local Area, Holiday and Travel: Core content and key terms",
       "slug": "1GK0F-theme-2-local-area-holiday-and-travel-core-content",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.4",
       "title": "Theme 2: Local Area, Holiday and Travel: Exam technique and worked examples",
       "slug": "1GK0F-theme-2-local-area-holiday-and-travel-exam-technique",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.5",
       "title": "Theme 3: School: Core content and key terms",
       "slug": "1GK0F-theme-3-school-core-content",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.6",
       "title": "Theme 3: School: Exam technique and worked examples",
       "slug": "1GK0F-theme-3-school-exam-technique",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.7",
       "title": "Theme 4: Future Aspirations, Study and Work: Core content and key terms",
       "slug": "1GK0F-theme-4-future-aspirations-study-and-work-core-content",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.8",
       "title": "Theme 4: Future Aspirations, Study and Work: Exam technique and worked examples",
       "slug": "1GK0F-theme-4-future-aspirations-study-and-work-exam-technique",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.9",
       "title": "Theme 5: International and Global Dimension: Core content and key terms",
       "slug": "1GK0F-theme-5-international-and-global-dimension-core-content",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.10",
       "title": "Theme 5: International and Global Dimension: Exam technique and worked examples",
       "slug": "1GK0F-theme-5-international-and-global-dimension-exam-technique",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.11",
       "title": "Paper 1: Listening Exam Technique: Core content and key terms",
       "slug": "1GK0F-paper-1-listening-core-content",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.12",
       "title": "Paper 1: Listening Exam Technique: Exam technique and worked examples",
       "slug": "1GK0F-paper-1-listening-exam-technique",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.13",
       "title": "Paper 2: Speaking Exam Technique: Core content and key terms",
       "slug": "1GK0F-paper-2-speaking-core-content",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.14",
       "title": "Paper 2: Speaking Exam Technique: Exam technique and worked examples",
       "slug": "1GK0F-paper-2-speaking-exam-technique",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.15",
       "title": "Paper 3: Reading Exam Technique: Core content and key terms",
       "slug": "1GK0F-paper-3-reading-core-content",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.16",
       "title": "Paper 3: Reading Exam Technique: Exam technique and worked examples",
       "slug": "1GK0F-paper-3-reading-exam-technique",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.17",
       "title": "Paper 4: Writing Exam Technique: Core content and key terms",
       "slug": "1GK0F-paper-4-writing-core-content",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.18",
       "title": "Paper 4: Writing Exam Technique: Exam technique and worked examples",
       "slug": "1GK0F-paper-4-writing-exam-technique",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.19",
       "title": "Grammar and Vocabulary Guide: Core content and key terms",
       "slug": "1GK0F-grammar-and-vocabulary-guide-core-content",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1GK0F",
+      "specCode": "1GK0F.20",
       "title": "Grammar and Vocabulary Guide: Exam technique and worked examples",
       "slug": "1GK0F-grammar-and-vocabulary-guide-exam-technique",
       "order": 21,

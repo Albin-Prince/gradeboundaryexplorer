@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Psychology",
   "spec": "J203",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "Criminal Psychology",
+      "specCode": "Criminal Psychology.1",
       "title": "Criminal Psychology: 1. At a glance and 2. What you need to know",
       "slug": "J203-criminal-psychology-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Criminal Psychology",
+      "specCode": "Criminal Psychology.2",
       "title": "Criminal Psychology: Eysenck's Criminal Personality Theory",
       "slug": "J203-criminal-psychology-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Criminal Psychology",
+      "specCode": "Criminal Psychology.3",
       "title": "Criminal Psychology: 3. What the examiner wants and 4. Mark scheme in plain words",
       "slug": "J203-criminal-psychology-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Development",
+      "specCode": "Development.1",
       "title": "Development: 1. At a glance and 2. What you need to know",
       "slug": "J203-development-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Development",
+      "specCode": "Development.2",
       "title": "Development: Dweck's Mindset Theory and Willingham's Learning Theory",
       "slug": "J203-development-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Development",
+      "specCode": "Development.3",
       "title": "Development: 3. What the examiner wants and 4. Mark scheme in plain words",
       "slug": "J203-development-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Psychological Problems",
+      "specCode": "Psychological Problems.1",
       "title": "Psychological Problems: 1. At a glance and 2. What you need to know",
       "slug": "J203-psychological-problems-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Psychological Problems",
+      "specCode": "Psychological Problems.2",
       "title": "Psychological Problems: Part 2",
       "slug": "J203-psychological-problems-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Psychological Problems",
+      "specCode": "Psychological Problems.3",
       "title": "Psychological Problems: 3. What the examiner wants and 4. Mark scheme in plain words",
       "slug": "J203-psychological-problems-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Social Influence",
+      "specCode": "Social Influence.1",
       "title": "Social Influence: 1. At a glance and 2. What you need to know",
       "slug": "J203-social-influence-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Social Influence",
+      "specCode": "Social Influence.2",
       "title": "Social Influence: Part 2",
       "slug": "J203-social-influence-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Social Influence",
+      "specCode": "Social Influence.3",
       "title": "Social Influence: 4. Mark scheme in plain words and 5. Worked example",
       "slug": "J203-social-influence-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Memory",
+      "specCode": "Memory.1",
       "title": "Memory: 1. At a glance and 2. What you need to know",
       "slug": "J203-memory-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Memory",
+      "specCode": "Memory.2",
       "title": "Memory: The theory of reconstructive memory",
       "slug": "J203-memory-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Memory",
+      "specCode": "Memory.3",
       "title": "Memory: 4. Mark scheme in plain words",
       "slug": "J203-memory-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Sleep and Dreaming",
+      "specCode": "Sleep and Dreaming.1",
       "title": "Sleep and Dreaming: 1. At a glance and 2. What you need to know",
       "slug": "J203-sleep-and-dreaming-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Sleep and Dreaming",
+      "specCode": "Sleep and Dreaming.2",
       "title": "Sleep and Dreaming: The Activation Synthesis Theory of dreaming",
       "slug": "J203-sleep-and-dreaming-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Sleep and Dreaming",
+      "specCode": "Sleep and Dreaming.3",
       "title": "Sleep and Dreaming: 4. Mark scheme in plain words",
       "slug": "J203-sleep-and-dreaming-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Research Methods",
+      "specCode": "Research Methods.1",
       "title": "Research Methods: 1. At a glance",
       "slug": "J203-research-methods-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Research Methods"
     },
     {
-      "specCode": "Research Methods",
+      "specCode": "Research Methods.2",
       "title": "Research Methods: Doing research: case studies and correlations",
       "slug": "J203-research-methods-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Research Methods"
     },
     {
-      "specCode": "Research Methods",
+      "specCode": "Research Methods.3",
       "title": "Research Methods: Designing an investigation for Section D and 3. What the examiner wants",
       "slug": "J203-research-methods-3",
       "order": 22,

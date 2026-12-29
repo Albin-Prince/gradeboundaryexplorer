@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Business",
   "spec": "J204",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 Overview: Operations, Finance and Influences on Business"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.1",
       "title": "Business Activity – Core content 1",
       "slug": "J204-business-activity-1",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Business Activity"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.2",
       "title": "Business Activity – Key detail 2",
       "slug": "J204-business-activity-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Business Activity"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.3",
       "title": "Business Activity – Exam application 3",
       "slug": "J204-business-activity-3",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Business Activity"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.4",
       "title": "Marketing – Core content 1",
       "slug": "J204-marketing-1",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Marketing"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.5",
       "title": "Marketing – Key detail 2",
       "slug": "J204-marketing-2",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Marketing"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.6",
       "title": "Marketing – Exam application 3",
       "slug": "J204-marketing-3",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Marketing"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.7",
       "title": "People – Core content 1",
       "slug": "J204-people-1",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "People"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.8",
       "title": "People – Key detail 2",
       "slug": "J204-people-2",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "People"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.9",
       "title": "People – Exam application 3",
       "slug": "J204-people-3",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "People"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.10",
       "title": "Operations – Core content 1",
       "slug": "J204-operations-1",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Operations"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.11",
       "title": "Operations – Key detail 2",
       "slug": "J204-operations-2",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Operations"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.12",
       "title": "Operations – Exam application 3",
       "slug": "J204-operations-3",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Operations"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.13",
       "title": "Finance – Core content 1",
       "slug": "J204-finance-1",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Finance"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.14",
       "title": "Finance – Key detail 2",
       "slug": "J204-finance-2",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Finance"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.15",
       "title": "Finance – Exam application 3",
       "slug": "J204-finance-3",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Finance"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.16",
       "title": "Influences on Business – Core content 1",
       "slug": "J204-influences-on-business-1",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Influences on Business"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.17",
       "title": "Influences on Business – Key detail 2",
       "slug": "J204-influences-on-business-2",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Influences on Business"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.18",
       "title": "Influences on Business – Exam application 3",
       "slug": "J204-influences-on-business-3",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Influences on Business"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.19",
       "title": "Interdependence of Business and Quantitative Skills – Core content 1",
       "slug": "J204-interdependence-and-quantitative-skills-1",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Interdependence of Business and Quantitative Skills"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.20",
       "title": "Interdependence of Business and Quantitative Skills – Key detail 2",
       "slug": "J204-interdependence-and-quantitative-skills-2",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Interdependence of Business and Quantitative Skills"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.21",
       "title": "Interdependence of Business and Quantitative Skills – Exam application 3",
       "slug": "J204-interdependence-and-quantitative-skills-3",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Interdependence of Business and Quantitative Skills"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.22",
       "title": "Exam Planning, Timing and Model Answers – Core content 1",
       "slug": "J204-exam-planning-and-timing-1",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.23",
       "title": "Exam Planning, Timing and Model Answers – Key detail 2",
       "slug": "J204-exam-planning-and-timing-2",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J204",
+      "specCode": "J204.24",
       "title": "Exam Planning, Timing and Model Answers – Exam application 3",
       "slug": "J204-exam-planning-and-timing-3",
       "order": 26,

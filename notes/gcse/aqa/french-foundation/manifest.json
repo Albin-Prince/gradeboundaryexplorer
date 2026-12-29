@@ -5,7 +5,7 @@
   "subject": "French",
   "spec": "8652F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 3: Communication and the world around us"
     },
     {
-      "specCode": "8652/LF",
+      "specCode": "8652/LF.1",
       "title": "Listening: sections, question types and method",
       "slug": "8652F-listening-method",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8652/LF",
+      "specCode": "8652/LF.2",
       "title": "Listening: dictation, accents and checking",
       "slug": "8652F-listening-dictation",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8652/SF",
+      "specCode": "8652/SF.1",
       "title": "Speaking: role-play and photo card",
       "slug": "8652F-speaking-tasks",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8652/SF",
+      "specCode": "8652/SF.2",
       "title": "Speaking: conversation, fluency and accuracy",
       "slug": "8652F-speaking-fluency",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8652/RF",
+      "specCode": "8652/RF.1",
       "title": "Reading: sections, clues and comprehension",
       "slug": "8652F-reading-method",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8652/RF",
+      "specCode": "8652/RF.2",
       "title": "Reading: translation and difficult words",
       "slug": "8652F-reading-translation",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8652/WF",
+      "specCode": "8652/WF.1",
       "title": "Writing: tasks, bullets and structure",
       "slug": "8652F-writing-tasks",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8652/WF",
+      "specCode": "8652/WF.2",
       "title": "Writing: translation, grammar and checking",
       "slug": "8652F-writing-accuracy",
       "order": 18,

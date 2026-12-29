@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Physical Education (Short Course)",
   "spec": "3PE0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -105,7 +105,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.1",
       "title": "Applied Anatomy and Physiology: At a glance",
       "slug": "3PE0-applied-anatomy-and-physiology-1-at-a-glance-the-skeletal-system",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.2",
       "title": "Applied Anatomy and Physiology: The muscular system",
       "slug": "3PE0-applied-anatomy-and-physiology-2-the-muscular-system-the-cardiovascular-sys",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.3",
       "title": "Applied Anatomy and Physiology: The respiratory system",
       "slug": "3PE0-applied-anatomy-and-physiology-3-the-respiratory-system-aerobic-and-anaerob",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.4",
       "title": "Applied Anatomy and Physiology: What the examiner wants",
       "slug": "3PE0-applied-anatomy-and-physiology-4-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.5",
       "title": "Applied Anatomy and Physiology: Exam tips",
       "slug": "3PE0-applied-anatomy-and-physiology-5-exam-tips-common-mistakes",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.6",
       "title": "Applied Anatomy and Physiology: Key terms",
       "slug": "3PE0-applied-anatomy-and-physiology-6-key-terms-specification-links",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.1",
       "title": "Movement Analysis and Health: At a glance",
       "slug": "3PE0-movement-analysis-and-health-1-at-a-glance-lever-systems",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.2",
       "title": "Movement Analysis and Health: Planes and axes",
       "slug": "3PE0-movement-analysis-and-health-2-planes-and-axes-health-fitness-and-well-be",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.3",
       "title": "Movement Analysis and Health: Somatotypes and sedentary lifestyles",
       "slug": "3PE0-movement-analysis-and-health-3-somatotypes-and-sedentary-lifestyles-what",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.4",
       "title": "Movement Analysis and Health: Worked example",
       "slug": "3PE0-movement-analysis-and-health-4-worked-example-exam-tips",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.5",
       "title": "Movement Analysis and Health: Common mistakes",
       "slug": "3PE0-movement-analysis-and-health-5-common-mistakes-key-terms",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "Topics 2 and 3",
+      "specCode": "Topics 2 and 3.6",
       "title": "Movement Analysis and Health: Specification links",
       "slug": "3PE0-movement-analysis-and-health-6-specification-links",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Movement Analysis and Health"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.1",
       "title": "Component 2: Practical Performance: At a glance",
       "slug": "3PE0-practical-performance-1-at-a-glance-what-you-are-assessed-in",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Practical Performance"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.2",
       "title": "Component 2: Practical Performance: How each activity is marked",
       "slug": "3PE0-practical-performance-2-how-each-activity-is-marked-what-good-perf",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Practical Performance"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.3",
       "title": "Component 2: Practical Performance: Safety and fairness",
       "slug": "3PE0-practical-performance-3-safety-and-fairness-what-the-examiner-want",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Practical Performance"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.4",
       "title": "Component 2: Practical Performance: Worked example",
       "slug": "3PE0-practical-performance-4-worked-example",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Practical Performance"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.5",
       "title": "Component 2: Practical Performance: Exam tips",
       "slug": "3PE0-practical-performance-5-exam-tips-common-mistakes",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Practical Performance"
     },
     {
-      "specCode": "3PE0/02",
+      "specCode": "3PE0/02.6",
       "title": "Component 2: Practical Performance: Key terms",
       "slug": "3PE0-practical-performance-6-key-terms-specification-links",
       "order": 25,

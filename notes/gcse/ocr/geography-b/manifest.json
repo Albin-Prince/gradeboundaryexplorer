@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.1",
       "title": "Paper 1 Overview: Our Natural World: 1. At a glance",
       "slug": "J384-paper-1-overview-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.2",
       "title": "Paper 1 Overview: Our Natural World: 2. What you need to know (part 1)",
       "slug": "J384-paper-1-overview-2-what-you-need-to-know-part-1",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.3",
       "title": "Paper 1 Overview: Our Natural World: 2. What you need to know (part 2)",
       "slug": "J384-paper-1-overview-2-what-you-need-to-know-part-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.4",
       "title": "Paper 1 Overview: Our Natural World: 2. What you need to know (part 3)",
       "slug": "J384-paper-1-overview-2-what-you-need-to-know-part-3",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.5",
       "title": "Paper 1 Overview: Our Natural World: 3. What the examiner wants",
       "slug": "J384-paper-1-overview-3-what-the-examiner-wants",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.6",
       "title": "Paper 1 Overview: Our Natural World: 4. Mark scheme in plain words",
       "slug": "J384-paper-1-overview-4-mark-scheme-in-plain-words",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.7",
       "title": "Paper 1 Overview: Our Natural World: 5. Worked example",
       "slug": "J384-paper-1-overview-5-worked-example",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.8",
       "title": "Paper 1 Overview: Our Natural World: 6. Exam tips",
       "slug": "J384-paper-1-overview-6-exam-tips",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.9",
       "title": "Paper 1 Overview: Our Natural World: 7. Common mistakes",
       "slug": "J384-paper-1-overview-7-common-mistakes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.10",
       "title": "Paper 1 Overview: Our Natural World: 8. Key terms",
       "slug": "J384-paper-1-overview-8-key-terms",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.11",
       "title": "Paper 1 Overview: Our Natural World: 9. Specification links",
       "slug": "J384-paper-1-overview-9-specification-links",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 1 Overview: Our Natural World"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.12",
       "title": "Paper 2 Overview: People and Society: 1. At a glance",
       "slug": "J384-paper-2-overview-1-at-a-glance",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.13",
       "title": "Paper 2 Overview: People and Society: 2. What you need to know (part 1)",
       "slug": "J384-paper-2-overview-2-what-you-need-to-know-part-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.14",
       "title": "Paper 2 Overview: People and Society: 2. What you need to know (part 2)",
       "slug": "J384-paper-2-overview-2-what-you-need-to-know-part-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.15",
       "title": "Paper 2 Overview: People and Society: 2. What you need to know (part 3)",
       "slug": "J384-paper-2-overview-2-what-you-need-to-know-part-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.16",
       "title": "Paper 2 Overview: People and Society: 3. What the examiner wants",
       "slug": "J384-paper-2-overview-3-what-the-examiner-wants",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.17",
       "title": "Paper 2 Overview: People and Society: 4. Mark scheme in plain words",
       "slug": "J384-paper-2-overview-4-mark-scheme-in-plain-words",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.18",
       "title": "Paper 2 Overview: People and Society: 5. Worked example",
       "slug": "J384-paper-2-overview-5-worked-example",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.19",
       "title": "Paper 2 Overview: People and Society: 6. Exam tips",
       "slug": "J384-paper-2-overview-6-exam-tips",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.20",
       "title": "Paper 2 Overview: People and Society: 7. Common mistakes",
       "slug": "J384-paper-2-overview-7-common-mistakes",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.21",
       "title": "Paper 2 Overview: People and Society: 8. Key terms",
       "slug": "J384-paper-2-overview-8-key-terms",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.22",
       "title": "Paper 2 Overview: People and Society: 9. Specification links",
       "slug": "J384-paper-2-overview-9-specification-links",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Paper 2 Overview: People and Society"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.23",
       "title": "Paper 3 Overview: Geographical Exploration: 1. At a glance (part 1)",
       "slug": "J384-paper-3-overview-1-at-a-glance-part-1",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.24",
       "title": "Paper 3 Overview: Geographical Exploration: 1. At a glance (part 2)",
       "slug": "J384-paper-3-overview-1-at-a-glance-part-2",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.25",
       "title": "Paper 3 Overview: Geographical Exploration: 2. What you need to know (part 1)",
       "slug": "J384-paper-3-overview-2-what-you-need-to-know-part-1",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.26",
       "title": "Paper 3 Overview: Geographical Exploration: 2. What you need to know (part 2)",
       "slug": "J384-paper-3-overview-2-what-you-need-to-know-part-2",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.27",
       "title": "Paper 3 Overview: Geographical Exploration: 3. What the examiner wants",
       "slug": "J384-paper-3-overview-3-what-the-examiner-wants",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.28",
       "title": "Paper 3 Overview: Geographical Exploration: 4. Mark scheme in plain words",
       "slug": "J384-paper-3-overview-4-mark-scheme-in-plain-words",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.29",
       "title": "Paper 3 Overview: Geographical Exploration: 5. Worked example",
       "slug": "J384-paper-3-overview-5-worked-example",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.30",
       "title": "Paper 3 Overview: Geographical Exploration: 6. Exam tips",
       "slug": "J384-paper-3-overview-6-exam-tips",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.31",
       "title": "Paper 3 Overview: Geographical Exploration: 7. Common mistakes",
       "slug": "J384-paper-3-overview-7-common-mistakes",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.32",
       "title": "Paper 3 Overview: Geographical Exploration: 8. Key terms",
       "slug": "J384-paper-3-overview-8-key-terms",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.33",
       "title": "Paper 3 Overview: Geographical Exploration: 9. Specification links",
       "slug": "J384-paper-3-overview-9-specification-links",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Exploration"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.34",
       "title": "Global Hazards: 1. At a glance",
       "slug": "J384-global-hazards-1-at-a-glance",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.35",
       "title": "Global Hazards: 2. What you need to know (part 1)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-1",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.36",
       "title": "Global Hazards: 2. What you need to know (part 2)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-2",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.37",
       "title": "Global Hazards: 2. What you need to know (part 3)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-3",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.38",
       "title": "Global Hazards: 2. What you need to know (part 4)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-4",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.39",
       "title": "Global Hazards: 2. What you need to know (part 5)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-5",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.40",
       "title": "Global Hazards: 2. What you need to know (part 6)",
       "slug": "J384-global-hazards-2-what-you-need-to-know-part-6",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.41",
       "title": "Global Hazards: 3. What the examiner wants",
       "slug": "J384-global-hazards-3-what-the-examiner-wants",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.42",
       "title": "Global Hazards: 4. Mark scheme in plain words",
       "slug": "J384-global-hazards-4-mark-scheme-in-plain-words",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.43",
       "title": "Global Hazards: 5. Worked example",
       "slug": "J384-global-hazards-5-worked-example",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.44",
       "title": "Global Hazards: 6. Exam tips",
       "slug": "J384-global-hazards-6-exam-tips",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.45",
       "title": "Global Hazards: 7. Common mistakes",
       "slug": "J384-global-hazards-7-common-mistakes",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.46",
       "title": "Global Hazards: 8. Key terms",
       "slug": "J384-global-hazards-8-key-terms",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.47",
       "title": "Global Hazards: 9. Specification links",
       "slug": "J384-global-hazards-9-specification-links",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Global Hazards"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.48",
       "title": "Changing Climate: 1. At a glance",
       "slug": "J384-changing-climate-1-at-a-glance",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.49",
       "title": "Changing Climate: 2. What you need to know (part 1)",
       "slug": "J384-changing-climate-2-what-you-need-to-know-part-1",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.50",
       "title": "Changing Climate: 2. What you need to know (part 2)",
       "slug": "J384-changing-climate-2-what-you-need-to-know-part-2",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.51",
       "title": "Changing Climate: 2. What you need to know (part 3)",
       "slug": "J384-changing-climate-2-what-you-need-to-know-part-3",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.52",
       "title": "Changing Climate: 2. What you need to know (part 4)",
       "slug": "J384-changing-climate-2-what-you-need-to-know-part-4",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.53",
       "title": "Changing Climate: 2. What you need to know (part 5)",
       "slug": "J384-changing-climate-2-what-you-need-to-know-part-5",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.54",
       "title": "Changing Climate: 3. What the examiner wants",
       "slug": "J384-changing-climate-3-what-the-examiner-wants",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.55",
       "title": "Changing Climate: 4. Mark scheme in plain words",
       "slug": "J384-changing-climate-4-mark-scheme-in-plain-words",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.56",
       "title": "Changing Climate: 5. Worked example",
       "slug": "J384-changing-climate-5-worked-example",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.57",
       "title": "Changing Climate: 6. Exam tips",
       "slug": "J384-changing-climate-6-exam-tips",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.58",
       "title": "Changing Climate: 7. Common mistakes",
       "slug": "J384-changing-climate-7-common-mistakes",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.59",
       "title": "Changing Climate: 8. Key terms",
       "slug": "J384-changing-climate-8-key-terms",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.60",
       "title": "Changing Climate: 9. Specification links",
       "slug": "J384-changing-climate-9-specification-links",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Changing Climate"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.61",
       "title": "Distinctive Landscapes: 1. At a glance",
       "slug": "J384-distinctive-landscapes-1-at-a-glance",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.62",
       "title": "Distinctive Landscapes: 2. What you need to know (part 1)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-1",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.63",
       "title": "Distinctive Landscapes: 2. What you need to know (part 2)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-2",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.64",
       "title": "Distinctive Landscapes: 2. What you need to know (part 3)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-3",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.65",
       "title": "Distinctive Landscapes: 2. What you need to know (part 4)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-4",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.66",
       "title": "Distinctive Landscapes: 2. What you need to know (part 5)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-5",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.67",
       "title": "Distinctive Landscapes: 2. What you need to know (part 6)",
       "slug": "J384-distinctive-landscapes-2-what-you-need-to-know-part-6",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.68",
       "title": "Distinctive Landscapes: 3. What the examiner wants",
       "slug": "J384-distinctive-landscapes-3-what-the-examiner-wants",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.69",
       "title": "Distinctive Landscapes: 4. Mark scheme in plain words",
       "slug": "J384-distinctive-landscapes-4-mark-scheme-in-plain-words",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.70",
       "title": "Distinctive Landscapes: 5. Worked example",
       "slug": "J384-distinctive-landscapes-5-worked-example",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.71",
       "title": "Distinctive Landscapes: 6. Exam tips",
       "slug": "J384-distinctive-landscapes-6-exam-tips",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.72",
       "title": "Distinctive Landscapes: 7. Common mistakes",
       "slug": "J384-distinctive-landscapes-7-common-mistakes",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.73",
       "title": "Distinctive Landscapes: 8. Key terms",
       "slug": "J384-distinctive-landscapes-8-key-terms",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.74",
       "title": "Distinctive Landscapes: 9. Specification links",
       "slug": "J384-distinctive-landscapes-9-specification-links",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "Distinctive Landscapes"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.75",
       "title": "Sustaining Ecosystems: 1. At a glance",
       "slug": "J384-sustaining-ecosystems-1-at-a-glance",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.76",
       "title": "Sustaining Ecosystems: 2. What you need to know (part 1)",
       "slug": "J384-sustaining-ecosystems-2-what-you-need-to-know-part-1",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.77",
       "title": "Sustaining Ecosystems: 2. What you need to know (part 2)",
       "slug": "J384-sustaining-ecosystems-2-what-you-need-to-know-part-2",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.78",
       "title": "Sustaining Ecosystems: 2. What you need to know (part 3)",
       "slug": "J384-sustaining-ecosystems-2-what-you-need-to-know-part-3",
       "order": 79,
@@ -1113,7 +1113,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.79",
       "title": "Sustaining Ecosystems: 2. What you need to know (part 4)",
       "slug": "J384-sustaining-ecosystems-2-what-you-need-to-know-part-4",
       "order": 80,
@@ -1127,7 +1127,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.80",
       "title": "Sustaining Ecosystems: 2. What you need to know (part 5)",
       "slug": "J384-sustaining-ecosystems-2-what-you-need-to-know-part-5",
       "order": 81,
@@ -1141,7 +1141,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.81",
       "title": "Sustaining Ecosystems: 3. What the examiner wants",
       "slug": "J384-sustaining-ecosystems-3-what-the-examiner-wants",
       "order": 82,
@@ -1155,7 +1155,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.82",
       "title": "Sustaining Ecosystems: 4. Mark scheme in plain words",
       "slug": "J384-sustaining-ecosystems-4-mark-scheme-in-plain-words",
       "order": 83,
@@ -1169,7 +1169,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.83",
       "title": "Sustaining Ecosystems: 5. Worked example",
       "slug": "J384-sustaining-ecosystems-5-worked-example",
       "order": 84,
@@ -1183,7 +1183,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.84",
       "title": "Sustaining Ecosystems: 6. Exam tips",
       "slug": "J384-sustaining-ecosystems-6-exam-tips",
       "order": 85,
@@ -1197,7 +1197,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.85",
       "title": "Sustaining Ecosystems: 7. Common mistakes",
       "slug": "J384-sustaining-ecosystems-7-common-mistakes",
       "order": 86,
@@ -1211,7 +1211,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.86",
       "title": "Sustaining Ecosystems: 8. Key terms",
       "slug": "J384-sustaining-ecosystems-8-key-terms",
       "order": 87,
@@ -1225,7 +1225,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.87",
       "title": "Sustaining Ecosystems: 9. Specification links",
       "slug": "J384-sustaining-ecosystems-9-specification-links",
       "order": 88,
@@ -1239,7 +1239,7 @@
       "topicTitle": "Sustaining Ecosystems"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.88",
       "title": "Urban Futures: 1. At a glance",
       "slug": "J384-urban-futures-1-at-a-glance",
       "order": 89,
@@ -1253,7 +1253,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.89",
       "title": "Urban Futures: 2. What you need to know (part 1)",
       "slug": "J384-urban-futures-2-what-you-need-to-know-part-1",
       "order": 90,
@@ -1267,7 +1267,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.90",
       "title": "Urban Futures: 2. What you need to know (part 2)",
       "slug": "J384-urban-futures-2-what-you-need-to-know-part-2",
       "order": 91,
@@ -1281,7 +1281,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.91",
       "title": "Urban Futures: 2. What you need to know (part 3)",
       "slug": "J384-urban-futures-2-what-you-need-to-know-part-3",
       "order": 92,
@@ -1295,7 +1295,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.92",
       "title": "Urban Futures: 2. What you need to know (part 4)",
       "slug": "J384-urban-futures-2-what-you-need-to-know-part-4",
       "order": 93,
@@ -1309,7 +1309,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.93",
       "title": "Urban Futures: 2. What you need to know (part 5)",
       "slug": "J384-urban-futures-2-what-you-need-to-know-part-5",
       "order": 94,
@@ -1323,7 +1323,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.94",
       "title": "Urban Futures: 3. What the examiner wants",
       "slug": "J384-urban-futures-3-what-the-examiner-wants",
       "order": 95,
@@ -1337,7 +1337,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.95",
       "title": "Urban Futures: 4. Mark scheme in plain words",
       "slug": "J384-urban-futures-4-mark-scheme-in-plain-words",
       "order": 96,
@@ -1351,7 +1351,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.96",
       "title": "Urban Futures: 5. Worked example",
       "slug": "J384-urban-futures-5-worked-example",
       "order": 97,
@@ -1365,7 +1365,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.97",
       "title": "Urban Futures: 6. Exam tips",
       "slug": "J384-urban-futures-6-exam-tips",
       "order": 98,
@@ -1379,7 +1379,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.98",
       "title": "Urban Futures: 7. Common mistakes",
       "slug": "J384-urban-futures-7-common-mistakes",
       "order": 99,
@@ -1393,7 +1393,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.99",
       "title": "Urban Futures: 8. Key terms",
       "slug": "J384-urban-futures-8-key-terms",
       "order": 100,
@@ -1407,7 +1407,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.100",
       "title": "Urban Futures: 9. Specification links",
       "slug": "J384-urban-futures-9-specification-links",
       "order": 101,
@@ -1421,7 +1421,7 @@
       "topicTitle": "Urban Futures"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.101",
       "title": "Dynamic Development: 1. At a glance",
       "slug": "J384-dynamic-development-1-at-a-glance",
       "order": 102,
@@ -1435,7 +1435,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.102",
       "title": "Dynamic Development: 2. What you need to know (part 1)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-1",
       "order": 103,
@@ -1449,7 +1449,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.103",
       "title": "Dynamic Development: 2. What you need to know (part 2)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-2",
       "order": 104,
@@ -1463,7 +1463,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.104",
       "title": "Dynamic Development: 2. What you need to know (part 3)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-3",
       "order": 105,
@@ -1477,7 +1477,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.105",
       "title": "Dynamic Development: 2. What you need to know (part 4)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-4",
       "order": 106,
@@ -1491,7 +1491,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.106",
       "title": "Dynamic Development: 2. What you need to know (part 5)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-5",
       "order": 107,
@@ -1505,7 +1505,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.107",
       "title": "Dynamic Development: 2. What you need to know (part 6)",
       "slug": "J384-dynamic-development-2-what-you-need-to-know-part-6",
       "order": 108,
@@ -1519,7 +1519,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.108",
       "title": "Dynamic Development: 3. What the examiner wants",
       "slug": "J384-dynamic-development-3-what-the-examiner-wants",
       "order": 109,
@@ -1533,7 +1533,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.109",
       "title": "Dynamic Development: 4. Mark scheme in plain words",
       "slug": "J384-dynamic-development-4-mark-scheme-in-plain-words",
       "order": 110,
@@ -1547,7 +1547,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.110",
       "title": "Dynamic Development: 5. Worked example",
       "slug": "J384-dynamic-development-5-worked-example",
       "order": 111,
@@ -1561,7 +1561,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.111",
       "title": "Dynamic Development: 6. Exam tips",
       "slug": "J384-dynamic-development-6-exam-tips",
       "order": 112,
@@ -1575,7 +1575,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.112",
       "title": "Dynamic Development: 7. Common mistakes",
       "slug": "J384-dynamic-development-7-common-mistakes",
       "order": 113,
@@ -1589,7 +1589,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.113",
       "title": "Dynamic Development: 8. Key terms",
       "slug": "J384-dynamic-development-8-key-terms",
       "order": 114,
@@ -1603,7 +1603,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.114",
       "title": "Dynamic Development: 9. Specification links",
       "slug": "J384-dynamic-development-9-specification-links",
       "order": 115,
@@ -1617,7 +1617,7 @@
       "topicTitle": "Dynamic Development"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.115",
       "title": "UK in the 21st Century: 1. At a glance",
       "slug": "J384-uk-in-the-21st-century-1-at-a-glance",
       "order": 116,
@@ -1631,7 +1631,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.116",
       "title": "UK in the 21st Century: 2. What you need to know (part 1)",
       "slug": "J384-uk-in-the-21st-century-2-what-you-need-to-know-part-1",
       "order": 117,
@@ -1645,7 +1645,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.117",
       "title": "UK in the 21st Century: 2. What you need to know (part 2)",
       "slug": "J384-uk-in-the-21st-century-2-what-you-need-to-know-part-2",
       "order": 118,
@@ -1659,7 +1659,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.118",
       "title": "UK in the 21st Century: 2. What you need to know (part 3)",
       "slug": "J384-uk-in-the-21st-century-2-what-you-need-to-know-part-3",
       "order": 119,
@@ -1673,7 +1673,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.119",
       "title": "UK in the 21st Century: 2. What you need to know (part 4)",
       "slug": "J384-uk-in-the-21st-century-2-what-you-need-to-know-part-4",
       "order": 120,
@@ -1687,7 +1687,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.120",
       "title": "UK in the 21st Century: 2. What you need to know (part 5)",
       "slug": "J384-uk-in-the-21st-century-2-what-you-need-to-know-part-5",
       "order": 121,
@@ -1701,7 +1701,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.121",
       "title": "UK in the 21st Century: 3. What the examiner wants",
       "slug": "J384-uk-in-the-21st-century-3-what-the-examiner-wants",
       "order": 122,
@@ -1715,7 +1715,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.122",
       "title": "UK in the 21st Century: 4. Mark scheme in plain words",
       "slug": "J384-uk-in-the-21st-century-4-mark-scheme-in-plain-words",
       "order": 123,
@@ -1729,7 +1729,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.123",
       "title": "UK in the 21st Century: 5. Worked example",
       "slug": "J384-uk-in-the-21st-century-5-worked-example",
       "order": 124,
@@ -1743,7 +1743,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.124",
       "title": "UK in the 21st Century: 6. Exam tips",
       "slug": "J384-uk-in-the-21st-century-6-exam-tips",
       "order": 125,
@@ -1757,7 +1757,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.125",
       "title": "UK in the 21st Century: 7. Common mistakes",
       "slug": "J384-uk-in-the-21st-century-7-common-mistakes",
       "order": 126,
@@ -1771,7 +1771,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.126",
       "title": "UK in the 21st Century: 8. Key terms",
       "slug": "J384-uk-in-the-21st-century-8-key-terms",
       "order": 127,
@@ -1785,7 +1785,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.127",
       "title": "UK in the 21st Century: 9. Specification links",
       "slug": "J384-uk-in-the-21st-century-9-specification-links",
       "order": 128,
@@ -1799,7 +1799,7 @@
       "topicTitle": "UK in the 21st Century"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.128",
       "title": "Resource Reliance: 1. At a glance",
       "slug": "J384-resource-reliance-1-at-a-glance",
       "order": 129,
@@ -1813,7 +1813,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.129",
       "title": "Resource Reliance: 2. What you need to know (part 1)",
       "slug": "J384-resource-reliance-2-what-you-need-to-know-part-1",
       "order": 130,
@@ -1827,7 +1827,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.130",
       "title": "Resource Reliance: 2. What you need to know (part 2)",
       "slug": "J384-resource-reliance-2-what-you-need-to-know-part-2",
       "order": 131,
@@ -1841,7 +1841,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.131",
       "title": "Resource Reliance: 2. What you need to know (part 3)",
       "slug": "J384-resource-reliance-2-what-you-need-to-know-part-3",
       "order": 132,
@@ -1855,7 +1855,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.132",
       "title": "Resource Reliance: 2. What you need to know (part 4)",
       "slug": "J384-resource-reliance-2-what-you-need-to-know-part-4",
       "order": 133,
@@ -1869,7 +1869,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.133",
       "title": "Resource Reliance: 2. What you need to know (part 5)",
       "slug": "J384-resource-reliance-2-what-you-need-to-know-part-5",
       "order": 134,
@@ -1883,7 +1883,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.134",
       "title": "Resource Reliance: 3. What the examiner wants",
       "slug": "J384-resource-reliance-3-what-the-examiner-wants",
       "order": 135,
@@ -1897,7 +1897,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.135",
       "title": "Resource Reliance: 4. Mark scheme in plain words",
       "slug": "J384-resource-reliance-4-mark-scheme-in-plain-words",
       "order": 136,
@@ -1911,7 +1911,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.136",
       "title": "Resource Reliance: 5. Worked example",
       "slug": "J384-resource-reliance-5-worked-example",
       "order": 137,
@@ -1925,7 +1925,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.137",
       "title": "Resource Reliance: 6. Exam tips",
       "slug": "J384-resource-reliance-6-exam-tips",
       "order": 138,
@@ -1939,7 +1939,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.138",
       "title": "Resource Reliance: 7. Common mistakes",
       "slug": "J384-resource-reliance-7-common-mistakes",
       "order": 139,
@@ -1953,7 +1953,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.139",
       "title": "Resource Reliance: 8. Key terms",
       "slug": "J384-resource-reliance-8-key-terms",
       "order": 140,
@@ -1967,7 +1967,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.140",
       "title": "Resource Reliance: 9. Specification links",
       "slug": "J384-resource-reliance-9-specification-links",
       "order": 141,
@@ -1981,7 +1981,7 @@
       "topicTitle": "Resource Reliance"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.141",
       "title": "Fieldwork and Geographical Skills: 1. At a glance",
       "slug": "J384-fieldwork-and-geographical-skills-1-at-a-glance",
       "order": 142,
@@ -1995,7 +1995,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.142",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 1)",
       "slug": "J384-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-1",
       "order": 143,
@@ -2009,7 +2009,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.143",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 2)",
       "slug": "J384-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-2",
       "order": 144,
@@ -2023,7 +2023,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.144",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 3)",
       "slug": "J384-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-3",
       "order": 145,
@@ -2037,7 +2037,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.145",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 4)",
       "slug": "J384-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-4",
       "order": 146,
@@ -2051,7 +2051,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.146",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 5)",
       "slug": "J384-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-5",
       "order": 147,
@@ -2065,7 +2065,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.147",
       "title": "Fieldwork and Geographical Skills: 3. What the examiner wants",
       "slug": "J384-fieldwork-and-geographical-skills-3-what-the-examiner-wants",
       "order": 148,
@@ -2079,7 +2079,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.148",
       "title": "Fieldwork and Geographical Skills: 4. Mark scheme in plain words",
       "slug": "J384-fieldwork-and-geographical-skills-4-mark-scheme-in-plain-words",
       "order": 149,
@@ -2093,7 +2093,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.149",
       "title": "Fieldwork and Geographical Skills: 5. Worked example",
       "slug": "J384-fieldwork-and-geographical-skills-5-worked-example",
       "order": 150,
@@ -2107,7 +2107,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.150",
       "title": "Fieldwork and Geographical Skills: 6. Exam tips",
       "slug": "J384-fieldwork-and-geographical-skills-6-exam-tips",
       "order": 151,
@@ -2121,7 +2121,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.151",
       "title": "Fieldwork and Geographical Skills: 7. Common mistakes",
       "slug": "J384-fieldwork-and-geographical-skills-7-common-mistakes",
       "order": 152,
@@ -2135,7 +2135,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.152",
       "title": "Fieldwork and Geographical Skills: 8. Key terms",
       "slug": "J384-fieldwork-and-geographical-skills-8-key-terms",
       "order": 153,
@@ -2149,7 +2149,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.153",
       "title": "Fieldwork and Geographical Skills: 9. Specification links",
       "slug": "J384-fieldwork-and-geographical-skills-9-specification-links",
       "order": 154,
@@ -2163,7 +2163,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.154",
       "title": "Decision-Making Exercise: Paper 3: Topic overview",
       "slug": "J384-decision-making-exercise-topic-overview",
       "order": 155,
@@ -2177,7 +2177,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.155",
       "title": "Decision-Making Exercise: Paper 3: 1. At a glance",
       "slug": "J384-decision-making-exercise-1-at-a-glance",
       "order": 156,
@@ -2191,7 +2191,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.156",
       "title": "Decision-Making Exercise: Paper 3: 2. What you need to know (part 1)",
       "slug": "J384-decision-making-exercise-2-what-you-need-to-know-part-1",
       "order": 157,
@@ -2205,7 +2205,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.157",
       "title": "Decision-Making Exercise: Paper 3: 2. What you need to know (part 2)",
       "slug": "J384-decision-making-exercise-2-what-you-need-to-know-part-2",
       "order": 158,
@@ -2219,7 +2219,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.158",
       "title": "Decision-Making Exercise: Paper 3: 2. What you need to know (part 3)",
       "slug": "J384-decision-making-exercise-2-what-you-need-to-know-part-3",
       "order": 159,
@@ -2233,7 +2233,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.159",
       "title": "Decision-Making Exercise: Paper 3: 2. What you need to know (part 4)",
       "slug": "J384-decision-making-exercise-2-what-you-need-to-know-part-4",
       "order": 160,
@@ -2247,7 +2247,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.160",
       "title": "Decision-Making Exercise: Paper 3: 3. What the examiner wants",
       "slug": "J384-decision-making-exercise-3-what-the-examiner-wants",
       "order": 161,
@@ -2261,7 +2261,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.161",
       "title": "Decision-Making Exercise: Paper 3: 4. Mark scheme in plain words",
       "slug": "J384-decision-making-exercise-4-mark-scheme-in-plain-words",
       "order": 162,
@@ -2275,7 +2275,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.162",
       "title": "Decision-Making Exercise: Paper 3: 5. Worked example (part 1)",
       "slug": "J384-decision-making-exercise-5-worked-example-part-1",
       "order": 163,
@@ -2289,7 +2289,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.163",
       "title": "Decision-Making Exercise: Paper 3: 5. Worked example (part 2)",
       "slug": "J384-decision-making-exercise-5-worked-example-part-2",
       "order": 164,
@@ -2303,7 +2303,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.164",
       "title": "Decision-Making Exercise: Paper 3: 6. Exam tips",
       "slug": "J384-decision-making-exercise-6-exam-tips",
       "order": 165,
@@ -2317,7 +2317,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.165",
       "title": "Decision-Making Exercise: Paper 3: 7. Common mistakes",
       "slug": "J384-decision-making-exercise-7-common-mistakes",
       "order": 166,
@@ -2331,7 +2331,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.166",
       "title": "Decision-Making Exercise: Paper 3: 8. Key terms",
       "slug": "J384-decision-making-exercise-8-key-terms",
       "order": 167,
@@ -2345,7 +2345,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.167",
       "title": "Decision-Making Exercise: Paper 3: 9. Specification links",
       "slug": "J384-decision-making-exercise-9-specification-links",
       "order": 168,
@@ -2359,7 +2359,7 @@
       "topicTitle": "Decision-Making Exercise: Paper 3"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.168",
       "title": "Case Studies: Named Examples to Learn: 1. At a glance",
       "slug": "J384-case-studies-1-at-a-glance",
       "order": 169,
@@ -2373,7 +2373,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.169",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 1)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-1",
       "order": 170,
@@ -2387,7 +2387,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.170",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 2)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-2",
       "order": 171,
@@ -2401,7 +2401,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.171",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 3)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-3",
       "order": 172,
@@ -2415,7 +2415,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.172",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 4)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-4",
       "order": 173,
@@ -2429,7 +2429,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.173",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 5)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-5",
       "order": 174,
@@ -2443,7 +2443,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.174",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 6)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-6",
       "order": 175,
@@ -2457,7 +2457,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.175",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 7)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-7",
       "order": 176,
@@ -2471,7 +2471,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.176",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 8)",
       "slug": "J384-case-studies-2-what-you-need-to-know-part-8",
       "order": 177,
@@ -2485,7 +2485,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.177",
       "title": "Case Studies: Named Examples to Learn: 3. What the examiner wants",
       "slug": "J384-case-studies-3-what-the-examiner-wants",
       "order": 178,
@@ -2499,7 +2499,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.178",
       "title": "Case Studies: Named Examples to Learn: 4. Mark scheme in plain words",
       "slug": "J384-case-studies-4-mark-scheme-in-plain-words",
       "order": 179,
@@ -2513,7 +2513,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.179",
       "title": "Case Studies: Named Examples to Learn: 5. Worked example",
       "slug": "J384-case-studies-5-worked-example",
       "order": 180,
@@ -2527,7 +2527,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.180",
       "title": "Case Studies: Named Examples to Learn: 6. Exam tips",
       "slug": "J384-case-studies-6-exam-tips",
       "order": 181,
@@ -2541,7 +2541,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.181",
       "title": "Case Studies: Named Examples to Learn: 7. Common mistakes",
       "slug": "J384-case-studies-7-common-mistakes",
       "order": 182,
@@ -2555,7 +2555,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.182",
       "title": "Case Studies: Named Examples to Learn: 8. Key terms",
       "slug": "J384-case-studies-8-key-terms",
       "order": 183,
@@ -2569,7 +2569,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.183",
       "title": "Case Studies: Named Examples to Learn: 9. Specification links",
       "slug": "J384-case-studies-9-specification-links",
       "order": 184,
@@ -2583,7 +2583,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.184",
       "title": "Exam Planning, Timing and Model Answers: 1. At a glance",
       "slug": "J384-exam-planning-and-timing-1-at-a-glance",
       "order": 185,
@@ -2597,7 +2597,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.185",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 1)",
       "slug": "J384-exam-planning-and-timing-2-what-you-need-to-know-part-1",
       "order": 186,
@@ -2611,7 +2611,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.186",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 2)",
       "slug": "J384-exam-planning-and-timing-2-what-you-need-to-know-part-2",
       "order": 187,
@@ -2625,7 +2625,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.187",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 3)",
       "slug": "J384-exam-planning-and-timing-2-what-you-need-to-know-part-3",
       "order": 188,
@@ -2639,7 +2639,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.188",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 4)",
       "slug": "J384-exam-planning-and-timing-2-what-you-need-to-know-part-4",
       "order": 189,
@@ -2653,7 +2653,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.189",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 5)",
       "slug": "J384-exam-planning-and-timing-2-what-you-need-to-know-part-5",
       "order": 190,
@@ -2667,7 +2667,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.190",
       "title": "Exam Planning, Timing and Model Answers: 3. What the examiner wants",
       "slug": "J384-exam-planning-and-timing-3-what-the-examiner-wants",
       "order": 191,
@@ -2681,7 +2681,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.191",
       "title": "Exam Planning, Timing and Model Answers: 4. Mark scheme in plain words",
       "slug": "J384-exam-planning-and-timing-4-mark-scheme-in-plain-words",
       "order": 192,
@@ -2695,7 +2695,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.192",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example",
       "slug": "J384-exam-planning-and-timing-5-worked-example",
       "order": 193,
@@ -2709,7 +2709,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.193",
       "title": "Exam Planning, Timing and Model Answers: 6. Exam tips",
       "slug": "J384-exam-planning-and-timing-6-exam-tips",
       "order": 194,
@@ -2723,7 +2723,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.194",
       "title": "Exam Planning, Timing and Model Answers: 7. Common mistakes",
       "slug": "J384-exam-planning-and-timing-7-common-mistakes",
       "order": 195,
@@ -2737,7 +2737,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.195",
       "title": "Exam Planning, Timing and Model Answers: 8. Key terms",
       "slug": "J384-exam-planning-and-timing-8-key-terms",
       "order": 196,
@@ -2751,7 +2751,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J384",
+      "specCode": "J384.196",
       "title": "Exam Planning, Timing and Model Answers: 9. Specification links",
       "slug": "J384-exam-planning-and-timing-9-specification-links",
       "order": 197,

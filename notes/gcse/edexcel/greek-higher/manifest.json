@@ -5,7 +5,7 @@
   "subject": "Greek",
   "spec": "1GK0H",
   "tier": "Higher",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.1",
       "title": "Theme 1: Identity and Culture: Vocabulary and key facts",
       "slug": "1GK0H-theme-1-identity-and-culture-vocabulary-and-key-facts",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.2",
       "title": "Theme 1: Identity and Culture: Exam skills and practice",
       "slug": "1GK0H-theme-1-identity-and-culture-exam-skills-and-practice",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.3",
       "title": "Theme 1: Identity and Culture: Grammar, tips and pitfalls",
       "slug": "1GK0H-theme-1-identity-and-culture-grammar-tips-and-pitfalls",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.4",
       "title": "Theme 2: Local Area, Holiday and Travel: Vocabulary and key facts",
       "slug": "1GK0H-theme-2-local-area-holiday-and-travel-vocabulary-and-key-facts",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.5",
       "title": "Theme 2: Local Area, Holiday and Travel: Exam skills and practice",
       "slug": "1GK0H-theme-2-local-area-holiday-and-travel-exam-skills-and-practice",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.6",
       "title": "Theme 2: Local Area, Holiday and Travel: Grammar, tips and pitfalls",
       "slug": "1GK0H-theme-2-local-area-holiday-and-travel-grammar-tips-and-pitfalls",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.7",
       "title": "Theme 3: School: Vocabulary and key facts",
       "slug": "1GK0H-theme-3-school-vocabulary-and-key-facts",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.8",
       "title": "Theme 3: School: Exam skills and practice",
       "slug": "1GK0H-theme-3-school-exam-skills-and-practice",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.9",
       "title": "Theme 3: School: Grammar, tips and pitfalls",
       "slug": "1GK0H-theme-3-school-grammar-tips-and-pitfalls",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.10",
       "title": "Theme 4: Future Aspirations, Study and Work: Vocabulary and key facts",
       "slug": "1GK0H-theme-4-future-aspirations-study-and-work-vocabulary-and-key-facts",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.11",
       "title": "Theme 4: Future Aspirations, Study and Work: Exam skills and practice",
       "slug": "1GK0H-theme-4-future-aspirations-study-and-work-exam-skills-and-practice",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.12",
       "title": "Theme 4: Future Aspirations, Study and Work: Grammar, tips and pitfalls",
       "slug": "1GK0H-theme-4-future-aspirations-study-and-work-grammar-tips-and-pitfalls",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.13",
       "title": "Theme 5: International and Global Dimension: Vocabulary and key facts",
       "slug": "1GK0H-theme-5-international-and-global-dimension-vocabulary-and-key-facts",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.14",
       "title": "Theme 5: International and Global Dimension: Exam skills and practice",
       "slug": "1GK0H-theme-5-international-and-global-dimension-exam-skills-and-practice",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.15",
       "title": "Theme 5: International and Global Dimension: Grammar, tips and pitfalls",
       "slug": "1GK0H-theme-5-international-and-global-dimension-grammar-tips-and-pitfalls",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.16",
       "title": "Paper 1: Listening Exam Technique: What the paper tests",
       "slug": "1GK0H-paper-1-listening-what-the-paper-tests",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.17",
       "title": "Paper 1: Listening Exam Technique: Task method and worked example",
       "slug": "1GK0H-paper-1-listening-task-method-and-worked-example",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.18",
       "title": "Paper 1: Listening Exam Technique: Exam tips and mistakes",
       "slug": "1GK0H-paper-1-listening-exam-tips-and-mistakes",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.19",
       "title": "Paper 2: Speaking Exam Technique: What the paper tests",
       "slug": "1GK0H-paper-2-speaking-what-the-paper-tests",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.20",
       "title": "Paper 2: Speaking Exam Technique: Task method and worked example",
       "slug": "1GK0H-paper-2-speaking-task-method-and-worked-example",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.21",
       "title": "Paper 2: Speaking Exam Technique: Exam tips and mistakes",
       "slug": "1GK0H-paper-2-speaking-exam-tips-and-mistakes",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.22",
       "title": "Paper 3: Reading Exam Technique: What the paper tests",
       "slug": "1GK0H-paper-3-reading-what-the-paper-tests",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.23",
       "title": "Paper 3: Reading Exam Technique: Task method and worked example",
       "slug": "1GK0H-paper-3-reading-task-method-and-worked-example",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.24",
       "title": "Paper 3: Reading Exam Technique: Exam tips and mistakes",
       "slug": "1GK0H-paper-3-reading-exam-tips-and-mistakes",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.25",
       "title": "Paper 4: Writing Exam Technique: What the paper tests",
       "slug": "1GK0H-paper-4-writing-what-the-paper-tests",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.26",
       "title": "Paper 4: Writing Exam Technique: Task method and worked example",
       "slug": "1GK0H-paper-4-writing-task-method-and-worked-example",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.27",
       "title": "Paper 4: Writing Exam Technique: Exam tips and mistakes",
       "slug": "1GK0H-paper-4-writing-exam-tips-and-mistakes",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.28",
       "title": "Grammar and Vocabulary Guide: Grammar rules and examples",
       "slug": "1GK0H-grammar-and-vocabulary-guide-grammar-rules-and-examples",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.29",
       "title": "Grammar and Vocabulary Guide: Vocabulary and translation",
       "slug": "1GK0H-grammar-and-vocabulary-guide-vocabulary-and-translation",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1GK0H",
+      "specCode": "1GK0H.30",
       "title": "Grammar and Vocabulary Guide: Exam tips and mistakes",
       "slug": "1GK0H-grammar-and-vocabulary-guide-exam-tips-and-mistakes",
       "order": 31,

@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Physics",
   "spec": "J249 / J250",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "P1",
+      "specCode": "P1.1",
       "title": "Matter: 1. The Particle Model and Worked example: density",
       "slug": "p1-matter-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Matter"
     },
     {
-      "specCode": "P1",
+      "specCode": "P1.2",
       "title": "Matter: Specific heat capacity and Worked example: heating water",
       "slug": "p1-matter-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Matter"
     },
     {
-      "specCode": "P1",
+      "specCode": "P1.3",
       "title": "Matter: Pressure in a liquid (HT) and Atmospheric pressure",
       "slug": "p1-matter-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Matter"
     },
     {
-      "specCode": "P2",
+      "specCode": "P2.1",
       "title": "Forces: 1. Scalars, Vectors and Motion and Motion graphs",
       "slug": "p2-forces-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Forces"
     },
     {
-      "specCode": "P2",
+      "specCode": "P2.2",
       "title": "Forces: Worked example: Newton's second law and 3. Forces in Action",
       "slug": "p2-forces-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Forces"
     },
     {
-      "specCode": "P2",
+      "specCode": "P2.3",
       "title": "Forces: 4. Moments, Levers and Gears and 5. Pressure in Fluids",
       "slug": "p2-forces-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Forces"
     },
     {
-      "specCode": "P3",
+      "specCode": "P3.1",
       "title": "Electricity: 1. Static Charge and Electric fields (Separate Physics only)",
       "slug": "p3-electricity-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Electricity"
     },
     {
-      "specCode": "P3",
+      "specCode": "P3.2",
       "title": "Electricity: Factors that affect resistance and Required practical: current–potential difference characteristics",
       "slug": "p3-electricity-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Electricity"
     },
     {
-      "specCode": "P3",
+      "specCode": "P3.3",
       "title": "Electricity: 5. Circuit Components and Uses and 6. Mains Electricity and Safety",
       "slug": "p3-electricity-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Electricity"
     },
     {
-      "specCode": "P4",
+      "specCode": "P4.1",
       "title": "Magnetism and Magnetic Fields: 1. Magnets and Magnetic Fields and Permanent and induced magnets",
       "slug": "p4-magnetism-and-magnetic-fields-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Magnetism and Magnetic Fields"
     },
     {
-      "specCode": "P4",
+      "specCode": "P4.2",
       "title": "Magnetism and Magnetic Fields: Worked example: force on a wire and Electric motors",
       "slug": "p4-magnetism-and-magnetic-fields-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Magnetism and Magnetic Fields"
     },
     {
-      "specCode": "P4",
+      "specCode": "P4.3",
       "title": "Magnetism and Magnetic Fields: Transformers and Worked example: transformer",
       "slug": "p4-magnetism-and-magnetic-fields-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Magnetism and Magnetic Fields"
     },
     {
-      "specCode": "P5",
+      "specCode": "P5.1",
       "title": "Waves in Matter: 1. What Waves Do and Wave measurements",
       "slug": "p5-waves-in-matter-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Waves in Matter"
     },
     {
-      "specCode": "P5",
+      "specCode": "P5.2",
       "title": "Waves in Matter: 3. The Electromagnetic Spectrum and 4. Wave Interaction",
       "slug": "p5-waves-in-matter-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Waves in Matter"
     },
     {
-      "specCode": "P5",
+      "specCode": "P5.3",
       "title": "Waves in Matter: Lenses and ray diagrams and Visible light and colour",
       "slug": "p5-waves-in-matter-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Waves in Matter"
     },
     {
-      "specCode": "P6",
+      "specCode": "P6.1",
       "title": "Radioactivity: 1. Atoms and Isotopes and 2. Radioactive Emissions",
       "slug": "p6-radioactivity-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "P6",
+      "specCode": "P6.2",
       "title": "Radioactivity: Worked example: half-life and Background radiation",
       "slug": "p6-radioactivity-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "P6",
+      "specCode": "P6.3",
       "title": "Radioactivity: Dangers and 5. Nuclear Fission and Fusion",
       "slug": "p6-radioactivity-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "P7",
+      "specCode": "P7.1",
       "title": "Energy: 1. Energy Stores and Transfers and 2. Work Done",
       "slug": "p7-energy-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Energy"
     },
     {
-      "specCode": "P7",
+      "specCode": "P7.2",
       "title": "Energy: Worked example: lifting a box and Kinetic energy",
       "slug": "p7-energy-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Energy"
     },
     {
-      "specCode": "P7",
+      "specCode": "P7.3",
       "title": "Energy: Worked example: efficiency and Reducing unwanted energy transfer",
       "slug": "p7-energy-3",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Energy"
     },
     {
-      "specCode": "P8",
+      "specCode": "P8.1",
       "title": "Global Challenges: 1. Physics on the Move and Thinking distance",
       "slug": "p8-global-challenges-1",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Global Challenges"
     },
     {
-      "specCode": "P8",
+      "specCode": "P8.2",
       "title": "Global Challenges: Worked example: efficiency of a power station and The National Grid",
       "slug": "p8-global-challenges-2",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Global Challenges"
     },
     {
-      "specCode": "P8",
+      "specCode": "P8.3",
       "title": "Global Challenges: The life cycle of a star and Red-shift and the Big Bang",
       "slug": "p8-global-challenges-3",
       "order": 25,

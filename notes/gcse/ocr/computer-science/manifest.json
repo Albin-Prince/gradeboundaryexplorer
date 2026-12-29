@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Computer Science",
   "spec": "J277",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "J277",
@@ -21,7 +21,7 @@
       "topicTitle": "Paper 1 Overview: Computer Systems"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.1",
       "title": "Paper 2 Overview: Computational Thinking, Algorithms and Programming:  and  and ",
       "slug": "J277-paper-2-overview-1-part-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 Overview: Computational Thinking, Algorithms and Programming"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.2",
       "title": "Paper 2 Overview: Computational Thinking, Algorithms and Programming:  and  and ",
       "slug": "J277-paper-2-overview-2-part-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 Overview: Computational Thinking, Algorithms and Programming"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.3",
       "title": "Paper 2 Overview: Computational Thinking, Algorithms and Programming:  and  and ",
       "slug": "J277-paper-2-overview-3-part-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 Overview: Computational Thinking, Algorithms and Programming"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.4",
       "title": "Algorithms and Computational Thinking:  and  and ",
       "slug": "J277-algorithms-1-part-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.5",
       "title": "Algorithms and Computational Thinking:  and  and ",
       "slug": "J277-algorithms-2-part-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.6",
       "title": "Algorithms and Computational Thinking:  and  and ",
       "slug": "J277-algorithms-3-part-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Algorithms and Computational Thinking"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.7",
       "title": "Programming Fundamentals and Robust Programs:  and  and ",
       "slug": "J277-programming-1-part-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Programming Fundamentals and Robust Programs"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.8",
       "title": "Programming Fundamentals and Robust Programs:  and  and ",
       "slug": "J277-programming-2-part-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Programming Fundamentals and Robust Programs"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.9",
       "title": "Programming Fundamentals and Robust Programs:  and  and ",
       "slug": "J277-programming-3-part-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Programming Fundamentals and Robust Programs"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.10",
       "title": "Data Representation: Binary, Hex and Data Units:  and  and ",
       "slug": "J277-data-representation-1-part-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.11",
       "title": "Data Representation: Binary, Hex and Data Units:  and  and ",
       "slug": "J277-data-representation-2-part-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.12",
       "title": "Data Representation: Binary, Hex and Data Units:  and  and ",
       "slug": "J277-data-representation-3-part-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.13",
       "title": "Computer Systems, Architecture and Boolean Logic:  and  and ",
       "slug": "J277-computer-systems-1-part-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.14",
       "title": "Computer Systems, Architecture and Boolean Logic:  and  and ",
       "slug": "J277-computer-systems-2-part-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.15",
       "title": "Computer Systems, Architecture and Boolean Logic:  and  and ",
       "slug": "J277-computer-systems-3-part-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.16",
       "title": "Computer Networks and Protocols:  and  and ",
       "slug": "J277-networks-1-part-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.17",
       "title": "Computer Networks and Protocols:  and  and ",
       "slug": "J277-networks-2-part-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.18",
       "title": "Computer Networks and Protocols:  and  and ",
       "slug": "J277-networks-3-part-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Computer Networks and Protocols"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.19",
       "title": "Cyber Security:  and  and ",
       "slug": "J277-cyber-security-1-part-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.20",
       "title": "Cyber Security:  and  and ",
       "slug": "J277-cyber-security-2-part-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.21",
       "title": "Cyber Security:  and  and ",
       "slug": "J277-cyber-security-3-part-3",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Cyber Security"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.22",
       "title": "Relational Databases and SQL:  and  and ",
       "slug": "J277-databases-1-part-1",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.23",
       "title": "Relational Databases and SQL:  and  and ",
       "slug": "J277-databases-2-part-2",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.24",
       "title": "Relational Databases and SQL:  and  and ",
       "slug": "J277-databases-3-part-3",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Relational Databases and SQL"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.25",
       "title": "Legal, Ethical, Cultural and Environmental Impacts:  and  and ",
       "slug": "J277-legal-ethical-and-cultural-1-part-1",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Legal, Ethical, Cultural and Environmental Impacts"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.26",
       "title": "Legal, Ethical, Cultural and Environmental Impacts:  and  and ",
       "slug": "J277-legal-ethical-and-cultural-2-part-2",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Legal, Ethical, Cultural and Environmental Impacts"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.27",
       "title": "Legal, Ethical, Cultural and Environmental Impacts:  and  and ",
       "slug": "J277-legal-ethical-and-cultural-3-part-3",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Legal, Ethical, Cultural and Environmental Impacts"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.28",
       "title": "Programming Project Skills: Design, Test and Refine:  and  and ",
       "slug": "J277-programming-project-skills-1-part-1",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.29",
       "title": "Programming Project Skills: Design, Test and Refine:  and  and ",
       "slug": "J277-programming-project-skills-2-part-2",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.30",
       "title": "Programming Project Skills: Design, Test and Refine:  and  and ",
       "slug": "J277-programming-project-skills-3-part-3",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.31",
       "title": "Exam Planning, Timing and Model Answers:  and  and ",
       "slug": "J277-exam-planning-and-timing-1-part-1",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.32",
       "title": "Exam Planning, Timing and Model Answers:  and  and ",
       "slug": "J277-exam-planning-and-timing-2-part-2",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J277",
+      "specCode": "J277.33",
       "title": "Exam Planning, Timing and Model Answers:  and  and ",
       "slug": "J277-exam-planning-and-timing-3-part-3",
       "order": 34,

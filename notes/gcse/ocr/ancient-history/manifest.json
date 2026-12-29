@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Ancient History",
   "spec": "J198",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.1",
       "title": "Ancient Sources, Second-Order Concepts and Exam Skills – Core content 1",
       "slug": "J198-ancient-sources-and-exam-skills-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Ancient Sources, Second-Order Concepts and Exam Skills"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.2",
       "title": "Ancient Sources, Second-Order Concepts and Exam Skills – Key detail 2",
       "slug": "J198-ancient-sources-and-exam-skills-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Ancient Sources, Second-Order Concepts and Exam Skills"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.3",
       "title": "Ancient Sources, Second-Order Concepts and Exam Skills – Exam application 3",
       "slug": "J198-ancient-sources-and-exam-skills-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Ancient Sources, Second-Order Concepts and Exam Skills"
     },
     {
-      "specCode": "Period study",
+      "specCode": "Period study.1",
       "title": "The Persian Empire, 559–465 BC – Core content 1",
       "slug": "J198-persian-empire-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "The Persian Empire, 559–465 BC"
     },
     {
-      "specCode": "Period study",
+      "specCode": "Period study.2",
       "title": "The Persian Empire, 559–465 BC – Key detail 2",
       "slug": "J198-persian-empire-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "The Persian Empire, 559–465 BC"
     },
     {
-      "specCode": "Period study",
+      "specCode": "Period study.3",
       "title": "The Persian Empire, 559–465 BC – Exam application 3",
       "slug": "J198-persian-empire-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "The Persian Empire, 559–465 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.1",
       "title": "From Tyranny to Democracy, 546–483 BC – Core content 1",
       "slug": "J198-from-tyranny-to-democracy-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "From Tyranny to Democracy, 546–483 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.2",
       "title": "From Tyranny to Democracy, 546–483 BC – Key detail 2",
       "slug": "J198-from-tyranny-to-democracy-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "From Tyranny to Democracy, 546–483 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.3",
       "title": "From Tyranny to Democracy, 546–483 BC – Exam application 3",
       "slug": "J198-from-tyranny-to-democracy-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "From Tyranny to Democracy, 546–483 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.1",
       "title": "Athens in the Age of Pericles, 462–429 BC – Core content 1",
       "slug": "J198-athens-age-of-pericles-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Athens in the Age of Pericles, 462–429 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.2",
       "title": "Athens in the Age of Pericles, 462–429 BC – Key detail 2",
       "slug": "J198-athens-age-of-pericles-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Athens in the Age of Pericles, 462–429 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.3",
       "title": "Athens in the Age of Pericles, 462–429 BC – Exam application 3",
       "slug": "J198-athens-age-of-pericles-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Athens in the Age of Pericles, 462–429 BC"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.1",
       "title": "Alexander the Great, 356–323 BC – Core content 1",
       "slug": "J198-alexander-the-great-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Alexander the Great, 356–323 BC"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.2",
       "title": "Alexander the Great, 356–323 BC – Key detail 2",
       "slug": "J198-alexander-the-great-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Alexander the Great, 356–323 BC"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.3",
       "title": "Alexander the Great, 356–323 BC – Exam application 3",
       "slug": "J198-alexander-the-great-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Alexander the Great, 356–323 BC"
     },
     {
-      "specCode": "Longer period study",
+      "specCode": "Longer period study.1",
       "title": "The foundations of Rome: from kingship to republic, 753–440 BC – Core content 1",
       "slug": "J198-foundations-of-rome-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "The foundations of Rome: from kingship to republic, 753–440 BC"
     },
     {
-      "specCode": "Longer period study",
+      "specCode": "Longer period study.2",
       "title": "The foundations of Rome: from kingship to republic, 753–440 BC – Key detail 2",
       "slug": "J198-foundations-of-rome-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "The foundations of Rome: from kingship to republic, 753–440 BC"
     },
     {
-      "specCode": "Longer period study",
+      "specCode": "Longer period study.3",
       "title": "The foundations of Rome: from kingship to republic, 753–440 BC – Exam application 3",
       "slug": "J198-foundations-of-rome-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "The foundations of Rome: from kingship to republic, 753–440 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.4",
       "title": "Hannibal and the Second Punic War, 218–201 BC – Core content 1",
       "slug": "J198-hannibal-second-punic-war-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Hannibal and the Second Punic War, 218–201 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.5",
       "title": "Hannibal and the Second Punic War, 218–201 BC – Key detail 2",
       "slug": "J198-hannibal-second-punic-war-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Hannibal and the Second Punic War, 218–201 BC"
     },
     {
-      "specCode": "Depth study B",
+      "specCode": "Depth study B.6",
       "title": "Hannibal and the Second Punic War, 218–201 BC – Exam application 3",
       "slug": "J198-hannibal-second-punic-war-3",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Hannibal and the Second Punic War, 218–201 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.4",
       "title": "Cleopatra: Rome and Egypt, 69–30 BC – Core content 1",
       "slug": "J198-cleopatra-rome-and-egypt-1",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Cleopatra: Rome and Egypt, 69–30 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.5",
       "title": "Cleopatra: Rome and Egypt, 69–30 BC – Key detail 2",
       "slug": "J198-cleopatra-rome-and-egypt-2",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Cleopatra: Rome and Egypt, 69–30 BC"
     },
     {
-      "specCode": "Depth study C",
+      "specCode": "Depth study C.6",
       "title": "Cleopatra: Rome and Egypt, 69–30 BC – Exam application 3",
       "slug": "J198-cleopatra-rome-and-egypt-3",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Cleopatra: Rome and Egypt, 69–30 BC"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.4",
       "title": "Britannia: from conquest to province, AD 43–c.84 – Core content 1",
       "slug": "J198-britannia-1",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Britannia: from conquest to province, AD 43–c.84"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.5",
       "title": "Britannia: from conquest to province, AD 43–c.84 – Key detail 2",
       "slug": "J198-britannia-2",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Britannia: from conquest to province, AD 43–c.84"
     },
     {
-      "specCode": "Depth study D",
+      "specCode": "Depth study D.6",
       "title": "Britannia: from conquest to province, AD 43–c.84 – Exam application 3",
       "slug": "J198-britannia-3",
       "order": 28,

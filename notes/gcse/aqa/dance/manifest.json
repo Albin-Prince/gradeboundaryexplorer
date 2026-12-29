@@ -49,7 +49,7 @@
       "topicTitle": "Solo and duet/trio performance"
     },
     {
-      "specCode": "3.1.3",
+      "specCode": "3.1.3.1",
       "title": "Performance skills in context",
       "slug": "8236-3-1-3-performance-skills-in-context",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Solo and duet/trio performance"
     },
     {
-      "specCode": "3.1.3",
+      "specCode": "3.1.3.2",
       "title": "Mental skills for performance",
       "slug": "8236-3-1-3-mental-skills-for-performance",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Solo and duet/trio performance"
     },
     {
-      "specCode": "3.1.3",
+      "specCode": "3.1.3.3",
       "title": "Evidence and moderation rules",
       "slug": "8236-3-1-3-evidence-and-moderation-rules",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Solo and duet/trio performance"
     },
     {
-      "specCode": "3.1.4",
+      "specCode": "3.1.4.1",
       "title": "Physical skills and attributes",
       "slug": "8236-3-1-4-physical-skills-and-attributes",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Performance skills"
     },
     {
-      "specCode": "3.1.4",
+      "specCode": "3.1.4.2",
       "title": "Technical skills",
       "slug": "8236-3-1-4-technical-skills",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Performance skills"
     },
     {
-      "specCode": "3.1.4",
+      "specCode": "3.1.4.3",
       "title": "Expressive skills",
       "slug": "8236-3-1-4-expressive-skills",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Performance skills"
     },
     {
-      "specCode": "3.1.4",
+      "specCode": "3.1.4.4",
       "title": "Mental skills and attributes",
       "slug": "8236-3-1-4-mental-skills-and-attributes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Performance skills"
     },
     {
-      "specCode": "3.1.4",
+      "specCode": "3.1.4.5",
       "title": "Applying performance skills in set phrases and performance",
       "slug": "8236-3-1-4-applying-performance-skills",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Performance skills"
     },
     {
-      "specCode": "3.1.5",
+      "specCode": "3.1.5.1",
       "title": "Warming up and cooling down",
       "slug": "8236-3-1-5-warming-up-and-cooling-down",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Safe practice"
     },
     {
-      "specCode": "3.1.5",
+      "specCode": "3.1.5.2",
       "title": "Nutrition, hydration and wellbeing",
       "slug": "8236-3-1-5-nutrition-hydration-and-wellbeing",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Safe practice"
     },
     {
-      "specCode": "3.1.5",
+      "specCode": "3.1.5.3",
       "title": "Safe execution and injury prevention",
       "slug": "8236-3-1-5-safe-execution-and-injury-prevention",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Safe practice"
     },
     {
-      "specCode": "3.1.5",
+      "specCode": "3.1.5.4",
       "title": "Dancewear, footwear, hair and jewellery",
       "slug": "8236-3-1-5-dancewear-footwear-hair-and-jewellery",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Safe practice"
     },
     {
-      "specCode": "3.1.5",
+      "specCode": "3.1.5.5",
       "title": "Safe practice in the written exam",
       "slug": "8236-3-1-5-safe-practice-in-the-written-exam",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Safe practice"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.1",
       "title": "The choreography task and current requirements",
       "slug": "8236-3-2-1-the-choreography-task-and-requirements",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "The choreography task"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.2",
       "title": "Solo or group choreography",
       "slug": "8236-3-2-1-solo-or-group-choreography",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "The choreography task"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.3",
       "title": "Assessment and programme note",
       "slug": "8236-3-2-1-assessment-and-programme-note",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "The choreography task"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.1",
       "title": "Choreographic processes",
       "slug": "8236-3-2-2-choreographic-processes",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Choreographic processes, devices and structure"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.2",
       "title": "Choreographic devices",
       "slug": "8236-3-2-2-choreographic-devices",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Choreographic processes, devices and structure"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.3",
       "title": "Structuring devices and form",
       "slug": "8236-3-2-2-structuring-devices-and-form",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Choreographic processes, devices and structure"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.4",
       "title": "Aural setting and performance environment",
       "slug": "8236-3-2-2-aural-setting-and-performance-environment",
       "order": 23,
@@ -343,7 +343,7 @@
       "topicTitle": "Dance appreciation skills and exam technique"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.1",
       "title": "Section A: choreographic processes and performing skills",
       "slug": "8236-3-3-2-section-a-choreographic-processes-and-skills",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Dance appreciation skills and exam technique"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.2",
       "title": "Section C: critical appreciation of professional works",
       "slug": "8236-3-3-2-section-c-critical-appreciation-of-professional-works",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Dance appreciation skills and exam technique"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.3",
       "title": "The framework for analysing any work",
       "slug": "8236-3-3-2-framework-for-analysing-any-work",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Dance appreciation skills and exam technique"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.4",
       "title": "Command words and timing plan",
       "slug": "8236-3-3-2-command-words-and-timing-plan",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Dance appreciation skills and exam technique"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.5",
       "title": "The six professional works: anthology overview",
       "slug": "8236-professional-works-overview",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.6",
       "title": "Artificial Things (Stopgap Dance Company, Lucy Bennett)",
       "slug": "8236-artificial-things",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.7",
       "title": "A Linha Curva (Rambert Dance Company, Itzik Galili)",
       "slug": "8236-a-linha-curva",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.8",
       "title": "Infra (The Royal Ballet, Wayne McGregor)",
       "slug": "8236-infra",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.9",
       "title": "Shadows (Phoenix Dance Theatre, Christopher Bruce)",
       "slug": "8236-shadows",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.10",
       "title": "Within Her Eyes (James Cousins Company, James Cousins)",
       "slug": "8236-within-her-eyes",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Anthology of professional works"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.11",
       "title": "Emancipation of Expressionism (Boy Blue Entertainment, Kenrick H2O Sandy)",
       "slug": "8236-emancipation-of-expressionism",
       "order": 35,

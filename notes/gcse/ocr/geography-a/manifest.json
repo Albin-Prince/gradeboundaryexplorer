@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.1",
       "title": "Paper 1 Overview: Living in the UK Today: 1. At a glance (part 1)",
       "slug": "J383-paper-1-overview-1-at-a-glance-part-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.2",
       "title": "Paper 1 Overview: Living in the UK Today: 1. At a glance (part 2)",
       "slug": "J383-paper-1-overview-1-at-a-glance-part-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.3",
       "title": "Paper 1 Overview: Living in the UK Today: 2. What you need to know (part 1)",
       "slug": "J383-paper-1-overview-2-what-you-need-to-know-part-1",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.4",
       "title": "Paper 1 Overview: Living in the UK Today: 2. What you need to know (part 2)",
       "slug": "J383-paper-1-overview-2-what-you-need-to-know-part-2",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.5",
       "title": "Paper 1 Overview: Living in the UK Today: 3. What the examiner wants",
       "slug": "J383-paper-1-overview-3-what-the-examiner-wants",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.6",
       "title": "Paper 1 Overview: Living in the UK Today: 4. Mark scheme in plain words",
       "slug": "J383-paper-1-overview-4-mark-scheme-in-plain-words",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.7",
       "title": "Paper 1 Overview: Living in the UK Today: 5. Worked example",
       "slug": "J383-paper-1-overview-5-worked-example",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.8",
       "title": "Paper 1 Overview: Living in the UK Today: 6. Exam tips",
       "slug": "J383-paper-1-overview-6-exam-tips",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.9",
       "title": "Paper 1 Overview: Living in the UK Today: 7. Common mistakes",
       "slug": "J383-paper-1-overview-7-common-mistakes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.10",
       "title": "Paper 1 Overview: Living in the UK Today: 8. Key terms",
       "slug": "J383-paper-1-overview-8-key-terms",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.11",
       "title": "Paper 1 Overview: Living in the UK Today: 9. Specification links",
       "slug": "J383-paper-1-overview-9-specification-links",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.12",
       "title": "Paper 2 Overview: The World Around Us: 1. At a glance (part 1)",
       "slug": "J383-paper-2-overview-1-at-a-glance-part-1",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.13",
       "title": "Paper 2 Overview: The World Around Us: 1. At a glance (part 2)",
       "slug": "J383-paper-2-overview-1-at-a-glance-part-2",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.14",
       "title": "Paper 2 Overview: The World Around Us: 2. What you need to know (part 1)",
       "slug": "J383-paper-2-overview-2-what-you-need-to-know-part-1",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.15",
       "title": "Paper 2 Overview: The World Around Us: 2. What you need to know (part 2)",
       "slug": "J383-paper-2-overview-2-what-you-need-to-know-part-2",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.16",
       "title": "Paper 2 Overview: The World Around Us: 3. What the examiner wants",
       "slug": "J383-paper-2-overview-3-what-the-examiner-wants",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.17",
       "title": "Paper 2 Overview: The World Around Us: 4. Mark scheme in plain words",
       "slug": "J383-paper-2-overview-4-mark-scheme-in-plain-words",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.18",
       "title": "Paper 2 Overview: The World Around Us: 5. Worked example",
       "slug": "J383-paper-2-overview-5-worked-example",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.19",
       "title": "Paper 2 Overview: The World Around Us: 6. Exam tips",
       "slug": "J383-paper-2-overview-6-exam-tips",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.20",
       "title": "Paper 2 Overview: The World Around Us: 7. Common mistakes",
       "slug": "J383-paper-2-overview-7-common-mistakes",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.21",
       "title": "Paper 2 Overview: The World Around Us: 8. Key terms",
       "slug": "J383-paper-2-overview-8-key-terms",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.22",
       "title": "Paper 2 Overview: The World Around Us: 9. Specification links",
       "slug": "J383-paper-2-overview-9-specification-links",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.23",
       "title": "Paper 3 Overview: Geographical Skills: 1. At a glance",
       "slug": "J383-paper-3-overview-1-at-a-glance",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.24",
       "title": "Paper 3 Overview: Geographical Skills: 2. What you need to know (part 1)",
       "slug": "J383-paper-3-overview-2-what-you-need-to-know-part-1",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.25",
       "title": "Paper 3 Overview: Geographical Skills: 2. What you need to know (part 2)",
       "slug": "J383-paper-3-overview-2-what-you-need-to-know-part-2",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.26",
       "title": "Paper 3 Overview: Geographical Skills: 3. What the examiner wants",
       "slug": "J383-paper-3-overview-3-what-the-examiner-wants",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.27",
       "title": "Paper 3 Overview: Geographical Skills: 4. Mark scheme in plain words",
       "slug": "J383-paper-3-overview-4-mark-scheme-in-plain-words",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.28",
       "title": "Paper 3 Overview: Geographical Skills: 5. Worked example",
       "slug": "J383-paper-3-overview-5-worked-example",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.29",
       "title": "Paper 3 Overview: Geographical Skills: 6. Exam tips",
       "slug": "J383-paper-3-overview-6-exam-tips",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.30",
       "title": "Paper 3 Overview: Geographical Skills: 7. Common mistakes",
       "slug": "J383-paper-3-overview-7-common-mistakes",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.31",
       "title": "Paper 3 Overview: Geographical Skills: 8. Key terms",
       "slug": "J383-paper-3-overview-8-key-terms",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.32",
       "title": "Paper 3 Overview: Geographical Skills: 9. Specification links",
       "slug": "J383-paper-3-overview-9-specification-links",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.33",
       "title": "Landscapes of the UK: Topic overview",
       "slug": "J383-landscapes-of-the-uk-topic-overview",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.34",
       "title": "Landscapes of the UK: 1. At a glance",
       "slug": "J383-landscapes-of-the-uk-1-at-a-glance",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.35",
       "title": "Landscapes of the UK: 2. What you need to know (part 1)",
       "slug": "J383-landscapes-of-the-uk-2-what-you-need-to-know-part-1",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.36",
       "title": "Landscapes of the UK: 2. What you need to know (part 2)",
       "slug": "J383-landscapes-of-the-uk-2-what-you-need-to-know-part-2",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.37",
       "title": "Landscapes of the UK: 2. What you need to know (part 3)",
       "slug": "J383-landscapes-of-the-uk-2-what-you-need-to-know-part-3",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.38",
       "title": "Landscapes of the UK: 2. What you need to know (part 4)",
       "slug": "J383-landscapes-of-the-uk-2-what-you-need-to-know-part-4",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.39",
       "title": "Landscapes of the UK: 3. What the examiner wants",
       "slug": "J383-landscapes-of-the-uk-3-what-the-examiner-wants",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.40",
       "title": "Landscapes of the UK: 4. Mark scheme in plain words",
       "slug": "J383-landscapes-of-the-uk-4-mark-scheme-in-plain-words",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.41",
       "title": "Landscapes of the UK: 5. Worked example",
       "slug": "J383-landscapes-of-the-uk-5-worked-example",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.42",
       "title": "Landscapes of the UK: 6. Exam tips",
       "slug": "J383-landscapes-of-the-uk-6-exam-tips",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.43",
       "title": "Landscapes of the UK: 7. Common mistakes",
       "slug": "J383-landscapes-of-the-uk-7-common-mistakes",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.44",
       "title": "Landscapes of the UK: 8. Key terms",
       "slug": "J383-landscapes-of-the-uk-8-key-terms",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.45",
       "title": "Landscapes of the UK: 9. Specification links",
       "slug": "J383-landscapes-of-the-uk-9-specification-links",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Landscapes of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.46",
       "title": "People of the UK: 1. At a glance",
       "slug": "J383-people-of-the-uk-1-at-a-glance",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.47",
       "title": "People of the UK: 2. What you need to know (part 1)",
       "slug": "J383-people-of-the-uk-2-what-you-need-to-know-part-1",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.48",
       "title": "People of the UK: 2. What you need to know (part 2)",
       "slug": "J383-people-of-the-uk-2-what-you-need-to-know-part-2",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.49",
       "title": "People of the UK: 2. What you need to know (part 3)",
       "slug": "J383-people-of-the-uk-2-what-you-need-to-know-part-3",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.50",
       "title": "People of the UK: 2. What you need to know (part 4)",
       "slug": "J383-people-of-the-uk-2-what-you-need-to-know-part-4",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.51",
       "title": "People of the UK: 2. What you need to know (part 5)",
       "slug": "J383-people-of-the-uk-2-what-you-need-to-know-part-5",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.52",
       "title": "People of the UK: 3. What the examiner wants",
       "slug": "J383-people-of-the-uk-3-what-the-examiner-wants",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.53",
       "title": "People of the UK: 4. Mark scheme in plain words",
       "slug": "J383-people-of-the-uk-4-mark-scheme-in-plain-words",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.54",
       "title": "People of the UK: 5. Worked example",
       "slug": "J383-people-of-the-uk-5-worked-example",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.55",
       "title": "People of the UK: 6. Exam tips",
       "slug": "J383-people-of-the-uk-6-exam-tips",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.56",
       "title": "People of the UK: 7. Common mistakes",
       "slug": "J383-people-of-the-uk-7-common-mistakes",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.57",
       "title": "People of the UK: 8. Key terms",
       "slug": "J383-people-of-the-uk-8-key-terms",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.58",
       "title": "People of the UK: 9. Specification links",
       "slug": "J383-people-of-the-uk-9-specification-links",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "People of the UK"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.59",
       "title": "UK Environmental Challenges: 1. At a glance",
       "slug": "J383-uk-environmental-challenges-1-at-a-glance",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.60",
       "title": "UK Environmental Challenges: 2. What you need to know (part 1)",
       "slug": "J383-uk-environmental-challenges-2-what-you-need-to-know-part-1",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.61",
       "title": "UK Environmental Challenges: 2. What you need to know (part 2)",
       "slug": "J383-uk-environmental-challenges-2-what-you-need-to-know-part-2",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.62",
       "title": "UK Environmental Challenges: 2. What you need to know (part 3)",
       "slug": "J383-uk-environmental-challenges-2-what-you-need-to-know-part-3",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.63",
       "title": "UK Environmental Challenges: 2. What you need to know (part 4)",
       "slug": "J383-uk-environmental-challenges-2-what-you-need-to-know-part-4",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.64",
       "title": "UK Environmental Challenges: 3. What the examiner wants",
       "slug": "J383-uk-environmental-challenges-3-what-the-examiner-wants",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.65",
       "title": "UK Environmental Challenges: 4. Mark scheme in plain words",
       "slug": "J383-uk-environmental-challenges-4-mark-scheme-in-plain-words",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.66",
       "title": "UK Environmental Challenges: 5. Worked example",
       "slug": "J383-uk-environmental-challenges-5-worked-example",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.67",
       "title": "UK Environmental Challenges: 6. Exam tips",
       "slug": "J383-uk-environmental-challenges-6-exam-tips",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.68",
       "title": "UK Environmental Challenges: 7. Common mistakes",
       "slug": "J383-uk-environmental-challenges-7-common-mistakes",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.69",
       "title": "UK Environmental Challenges: 8. Key terms",
       "slug": "J383-uk-environmental-challenges-8-key-terms",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.70",
       "title": "UK Environmental Challenges: 9. Specification links",
       "slug": "J383-uk-environmental-challenges-9-specification-links",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "UK Environmental Challenges"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.71",
       "title": "Ecosystems of the Planet: 1. At a glance",
       "slug": "J383-ecosystems-of-the-planet-1-at-a-glance",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.72",
       "title": "Ecosystems of the Planet: 2. What you need to know (part 1)",
       "slug": "J383-ecosystems-of-the-planet-2-what-you-need-to-know-part-1",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.73",
       "title": "Ecosystems of the Planet: 2. What you need to know (part 2)",
       "slug": "J383-ecosystems-of-the-planet-2-what-you-need-to-know-part-2",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.74",
       "title": "Ecosystems of the Planet: 2. What you need to know (part 3)",
       "slug": "J383-ecosystems-of-the-planet-2-what-you-need-to-know-part-3",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.75",
       "title": "Ecosystems of the Planet: 2. What you need to know (part 4)",
       "slug": "J383-ecosystems-of-the-planet-2-what-you-need-to-know-part-4",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.76",
       "title": "Ecosystems of the Planet: 2. What you need to know (part 5)",
       "slug": "J383-ecosystems-of-the-planet-2-what-you-need-to-know-part-5",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.77",
       "title": "Ecosystems of the Planet: 3. What the examiner wants",
       "slug": "J383-ecosystems-of-the-planet-3-what-the-examiner-wants",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.78",
       "title": "Ecosystems of the Planet: 4. Mark scheme in plain words",
       "slug": "J383-ecosystems-of-the-planet-4-mark-scheme-in-plain-words",
       "order": 79,
@@ -1113,7 +1113,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.79",
       "title": "Ecosystems of the Planet: 5. Worked example",
       "slug": "J383-ecosystems-of-the-planet-5-worked-example",
       "order": 80,
@@ -1127,7 +1127,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.80",
       "title": "Ecosystems of the Planet: 6. Exam tips",
       "slug": "J383-ecosystems-of-the-planet-6-exam-tips",
       "order": 81,
@@ -1141,7 +1141,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.81",
       "title": "Ecosystems of the Planet: 7. Common mistakes",
       "slug": "J383-ecosystems-of-the-planet-7-common-mistakes",
       "order": 82,
@@ -1155,7 +1155,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.82",
       "title": "Ecosystems of the Planet: 8. Key terms",
       "slug": "J383-ecosystems-of-the-planet-8-key-terms",
       "order": 83,
@@ -1169,7 +1169,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.83",
       "title": "Ecosystems of the Planet: 9. Specification links",
       "slug": "J383-ecosystems-of-the-planet-9-specification-links",
       "order": 84,
@@ -1183,7 +1183,7 @@
       "topicTitle": "Ecosystems of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.84",
       "title": "People of the Planet: Topic overview",
       "slug": "J383-people-of-the-planet-topic-overview",
       "order": 85,
@@ -1197,7 +1197,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.85",
       "title": "People of the Planet: 1. At a glance",
       "slug": "J383-people-of-the-planet-1-at-a-glance",
       "order": 86,
@@ -1211,7 +1211,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.86",
       "title": "People of the Planet: 2. What you need to know (part 1)",
       "slug": "J383-people-of-the-planet-2-what-you-need-to-know-part-1",
       "order": 87,
@@ -1225,7 +1225,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.87",
       "title": "People of the Planet: 2. What you need to know (part 2)",
       "slug": "J383-people-of-the-planet-2-what-you-need-to-know-part-2",
       "order": 88,
@@ -1239,7 +1239,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.88",
       "title": "People of the Planet: 2. What you need to know (part 3)",
       "slug": "J383-people-of-the-planet-2-what-you-need-to-know-part-3",
       "order": 89,
@@ -1253,7 +1253,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.89",
       "title": "People of the Planet: 2. What you need to know (part 4)",
       "slug": "J383-people-of-the-planet-2-what-you-need-to-know-part-4",
       "order": 90,
@@ -1267,7 +1267,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.90",
       "title": "People of the Planet: 2. What you need to know (part 5)",
       "slug": "J383-people-of-the-planet-2-what-you-need-to-know-part-5",
       "order": 91,
@@ -1281,7 +1281,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.91",
       "title": "People of the Planet: 3. What the examiner wants",
       "slug": "J383-people-of-the-planet-3-what-the-examiner-wants",
       "order": 92,
@@ -1295,7 +1295,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.92",
       "title": "People of the Planet: 4. Mark scheme in plain words",
       "slug": "J383-people-of-the-planet-4-mark-scheme-in-plain-words",
       "order": 93,
@@ -1309,7 +1309,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.93",
       "title": "People of the Planet: 5. Worked example",
       "slug": "J383-people-of-the-planet-5-worked-example",
       "order": 94,
@@ -1323,7 +1323,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.94",
       "title": "People of the Planet: 6. Exam tips",
       "slug": "J383-people-of-the-planet-6-exam-tips",
       "order": 95,
@@ -1337,7 +1337,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.95",
       "title": "People of the Planet: 7. Common mistakes",
       "slug": "J383-people-of-the-planet-7-common-mistakes",
       "order": 96,
@@ -1351,7 +1351,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.96",
       "title": "People of the Planet: 8. Key terms",
       "slug": "J383-people-of-the-planet-8-key-terms",
       "order": 97,
@@ -1365,7 +1365,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.97",
       "title": "People of the Planet: 9. Specification links",
       "slug": "J383-people-of-the-planet-9-specification-links",
       "order": 98,
@@ -1379,7 +1379,7 @@
       "topicTitle": "People of the Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.98",
       "title": "Environmental Threats to Our Planet: 1. At a glance",
       "slug": "J383-environmental-threats-to-our-planet-1-at-a-glance",
       "order": 99,
@@ -1393,7 +1393,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.99",
       "title": "Environmental Threats to Our Planet: 2. What you need to know (part 1)",
       "slug": "J383-environmental-threats-to-our-planet-2-what-you-need-to-know-part-1",
       "order": 100,
@@ -1407,7 +1407,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.100",
       "title": "Environmental Threats to Our Planet: 2. What you need to know (part 2)",
       "slug": "J383-environmental-threats-to-our-planet-2-what-you-need-to-know-part-2",
       "order": 101,
@@ -1421,7 +1421,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.101",
       "title": "Environmental Threats to Our Planet: 2. What you need to know (part 3)",
       "slug": "J383-environmental-threats-to-our-planet-2-what-you-need-to-know-part-3",
       "order": 102,
@@ -1435,7 +1435,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.102",
       "title": "Environmental Threats to Our Planet: 2. What you need to know (part 4)",
       "slug": "J383-environmental-threats-to-our-planet-2-what-you-need-to-know-part-4",
       "order": 103,
@@ -1449,7 +1449,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.103",
       "title": "Environmental Threats to Our Planet: 2. What you need to know (part 5)",
       "slug": "J383-environmental-threats-to-our-planet-2-what-you-need-to-know-part-5",
       "order": 104,
@@ -1463,7 +1463,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.104",
       "title": "Environmental Threats to Our Planet: 3. What the examiner wants",
       "slug": "J383-environmental-threats-to-our-planet-3-what-the-examiner-wants",
       "order": 105,
@@ -1477,7 +1477,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.105",
       "title": "Environmental Threats to Our Planet: 4. Mark scheme in plain words",
       "slug": "J383-environmental-threats-to-our-planet-4-mark-scheme-in-plain-words",
       "order": 106,
@@ -1491,7 +1491,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.106",
       "title": "Environmental Threats to Our Planet: 5. Worked example",
       "slug": "J383-environmental-threats-to-our-planet-5-worked-example",
       "order": 107,
@@ -1505,7 +1505,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.107",
       "title": "Environmental Threats to Our Planet: 6. Exam tips",
       "slug": "J383-environmental-threats-to-our-planet-6-exam-tips",
       "order": 108,
@@ -1519,7 +1519,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.108",
       "title": "Environmental Threats to Our Planet: 7. Common mistakes",
       "slug": "J383-environmental-threats-to-our-planet-7-common-mistakes",
       "order": 109,
@@ -1533,7 +1533,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.109",
       "title": "Environmental Threats to Our Planet: 8. Key terms",
       "slug": "J383-environmental-threats-to-our-planet-8-key-terms",
       "order": 110,
@@ -1547,7 +1547,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.110",
       "title": "Environmental Threats to Our Planet: 9. Specification links",
       "slug": "J383-environmental-threats-to-our-planet-9-specification-links",
       "order": 111,
@@ -1561,7 +1561,7 @@
       "topicTitle": "Environmental Threats to Our Planet"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.111",
       "title": "Fieldwork and Geographical Skills: Topic overview",
       "slug": "J383-fieldwork-and-geographical-skills-topic-overview",
       "order": 112,
@@ -1575,7 +1575,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.112",
       "title": "Fieldwork and Geographical Skills: 1. At a glance",
       "slug": "J383-fieldwork-and-geographical-skills-1-at-a-glance",
       "order": 113,
@@ -1589,7 +1589,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.113",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 1)",
       "slug": "J383-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-1",
       "order": 114,
@@ -1603,7 +1603,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.114",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 2)",
       "slug": "J383-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-2",
       "order": 115,
@@ -1617,7 +1617,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.115",
       "title": "Fieldwork and Geographical Skills: 2. What you need to know (part 3)",
       "slug": "J383-fieldwork-and-geographical-skills-2-what-you-need-to-know-part-3",
       "order": 116,
@@ -1631,7 +1631,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.116",
       "title": "Fieldwork and Geographical Skills: 3. What the examiner wants",
       "slug": "J383-fieldwork-and-geographical-skills-3-what-the-examiner-wants",
       "order": 117,
@@ -1645,7 +1645,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.117",
       "title": "Fieldwork and Geographical Skills: 4. Mark scheme in plain words",
       "slug": "J383-fieldwork-and-geographical-skills-4-mark-scheme-in-plain-words",
       "order": 118,
@@ -1659,7 +1659,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.118",
       "title": "Fieldwork and Geographical Skills: 5. Worked example",
       "slug": "J383-fieldwork-and-geographical-skills-5-worked-example",
       "order": 119,
@@ -1673,7 +1673,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.119",
       "title": "Fieldwork and Geographical Skills: 6. Exam tips",
       "slug": "J383-fieldwork-and-geographical-skills-6-exam-tips",
       "order": 120,
@@ -1687,7 +1687,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.120",
       "title": "Fieldwork and Geographical Skills: 7. Common mistakes",
       "slug": "J383-fieldwork-and-geographical-skills-7-common-mistakes",
       "order": 121,
@@ -1701,7 +1701,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.121",
       "title": "Fieldwork and Geographical Skills: 8. Key terms",
       "slug": "J383-fieldwork-and-geographical-skills-8-key-terms",
       "order": 122,
@@ -1715,7 +1715,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.122",
       "title": "Fieldwork and Geographical Skills: 9. Specification links",
       "slug": "J383-fieldwork-and-geographical-skills-9-specification-links",
       "order": 123,
@@ -1729,7 +1729,7 @@
       "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.123",
       "title": "Case Studies: Named Examples to Learn: 1. At a glance (part 1)",
       "slug": "J383-case-studies-1-at-a-glance-part-1",
       "order": 124,
@@ -1743,7 +1743,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.124",
       "title": "Case Studies: Named Examples to Learn: 1. At a glance (part 2)",
       "slug": "J383-case-studies-1-at-a-glance-part-2",
       "order": 125,
@@ -1757,7 +1757,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.125",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 1)",
       "slug": "J383-case-studies-2-what-you-need-to-know-part-1",
       "order": 126,
@@ -1771,7 +1771,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.126",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 2)",
       "slug": "J383-case-studies-2-what-you-need-to-know-part-2",
       "order": 127,
@@ -1785,7 +1785,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.127",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 3)",
       "slug": "J383-case-studies-2-what-you-need-to-know-part-3",
       "order": 128,
@@ -1799,7 +1799,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.128",
       "title": "Case Studies: Named Examples to Learn: 2. What you need to know (part 4)",
       "slug": "J383-case-studies-2-what-you-need-to-know-part-4",
       "order": 129,
@@ -1813,7 +1813,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.129",
       "title": "Case Studies: Named Examples to Learn: 3. What the examiner wants",
       "slug": "J383-case-studies-3-what-the-examiner-wants",
       "order": 130,
@@ -1827,7 +1827,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.130",
       "title": "Case Studies: Named Examples to Learn: 4. Mark scheme in plain words",
       "slug": "J383-case-studies-4-mark-scheme-in-plain-words",
       "order": 131,
@@ -1841,7 +1841,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.131",
       "title": "Case Studies: Named Examples to Learn: 5. Worked example",
       "slug": "J383-case-studies-5-worked-example",
       "order": 132,
@@ -1855,7 +1855,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.132",
       "title": "Case Studies: Named Examples to Learn: 6. Exam tips",
       "slug": "J383-case-studies-6-exam-tips",
       "order": 133,
@@ -1869,7 +1869,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.133",
       "title": "Case Studies: Named Examples to Learn: 7. Common mistakes",
       "slug": "J383-case-studies-7-common-mistakes",
       "order": 134,
@@ -1883,7 +1883,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.134",
       "title": "Case Studies: Named Examples to Learn: 8. Key terms",
       "slug": "J383-case-studies-8-key-terms",
       "order": 135,
@@ -1897,7 +1897,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.135",
       "title": "Case Studies: Named Examples to Learn: 9. Specification links",
       "slug": "J383-case-studies-9-specification-links",
       "order": 136,
@@ -1911,7 +1911,7 @@
       "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.136",
       "title": "Exam Planning, Timing and Model Answers: 1. At a glance",
       "slug": "J383-exam-planning-and-timing-1-at-a-glance",
       "order": 137,
@@ -1925,7 +1925,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.137",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 1)",
       "slug": "J383-exam-planning-and-timing-2-what-you-need-to-know-part-1",
       "order": 138,
@@ -1939,7 +1939,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.138",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 2)",
       "slug": "J383-exam-planning-and-timing-2-what-you-need-to-know-part-2",
       "order": 139,
@@ -1953,7 +1953,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.139",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 3)",
       "slug": "J383-exam-planning-and-timing-2-what-you-need-to-know-part-3",
       "order": 140,
@@ -1967,7 +1967,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.140",
       "title": "Exam Planning, Timing and Model Answers: 3. What the examiner wants",
       "slug": "J383-exam-planning-and-timing-3-what-the-examiner-wants",
       "order": 141,
@@ -1981,7 +1981,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.141",
       "title": "Exam Planning, Timing and Model Answers: 4. Mark scheme in plain words",
       "slug": "J383-exam-planning-and-timing-4-mark-scheme-in-plain-words",
       "order": 142,
@@ -1995,7 +1995,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.142",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example",
       "slug": "J383-exam-planning-and-timing-5-worked-example",
       "order": 143,
@@ -2009,7 +2009,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.143",
       "title": "Exam Planning, Timing and Model Answers: 6. Exam tips",
       "slug": "J383-exam-planning-and-timing-6-exam-tips",
       "order": 144,
@@ -2023,7 +2023,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.144",
       "title": "Exam Planning, Timing and Model Answers: 7. Common mistakes",
       "slug": "J383-exam-planning-and-timing-7-common-mistakes",
       "order": 145,
@@ -2037,7 +2037,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.145",
       "title": "Exam Planning, Timing and Model Answers: 8. Key terms",
       "slug": "J383-exam-planning-and-timing-8-key-terms",
       "order": 146,
@@ -2051,7 +2051,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J383",
+      "specCode": "J383.146",
       "title": "Exam Planning, Timing and Model Answers: 9. Specification links",
       "slug": "J383-exam-planning-and-timing-9-specification-links",
       "order": 147,

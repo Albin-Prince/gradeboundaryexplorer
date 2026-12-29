@@ -5,7 +5,7 @@
   "subject": "Persian",
   "spec": "1PN0F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.1",
       "title": "Theme 1: Identity and Culture: 3. What the examiner wants",
       "slug": "1PN0F-theme-1-identity-and-culture-3-what-the-examiner-wants",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.2",
       "title": "Theme 1: Identity and Culture: 5. Worked example",
       "slug": "1PN0F-theme-1-identity-and-culture-5-worked-example",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.3",
       "title": "Theme 1: Identity and Culture: 7. Common mistakes",
       "slug": "1PN0F-theme-1-identity-and-culture-7-common-mistakes",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.4",
       "title": "Theme 1: Identity and Culture: ",
       "slug": "1PN0F-theme-1-identity-and-culture-part-1",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.5",
       "title": "Theme 1: Identity and Culture: What you need to know — Listening",
       "slug": "1PN0F-theme-1-identity-and-culture-what-you-need-to-know-listening",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.6",
       "title": "Theme 1: Identity and Culture: What you need to know — Reading",
       "slug": "1PN0F-theme-1-identity-and-culture-what-you-need-to-know-reading",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.7",
       "title": "Theme 1: Identity and Culture: What you need to know — Vocabulary for this theme",
       "slug": "1PN0F-theme-1-identity-and-culture-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.8",
       "title": "Theme 2: Local Area, Holiday and Travel: 3. What the examiner wants",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-3-what-the-examiner-wants",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.9",
       "title": "Theme 2: Local Area, Holiday and Travel: 5. Worked example",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-5-worked-example",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.10",
       "title": "Theme 2: Local Area, Holiday and Travel: 7. Common mistakes",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-7-common-mistakes",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.11",
       "title": "Theme 2: Local Area, Holiday and Travel: ",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-part-1",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.12",
       "title": "Theme 2: Local Area, Holiday and Travel: What you need to know — Listening",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-what-you-need-to-know-listening",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.13",
       "title": "Theme 2: Local Area, Holiday and Travel: What you need to know — Reading",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-what-you-need-to-know-reading",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.14",
       "title": "Theme 2: Local Area, Holiday and Travel: What you need to know — Vocabulary for this theme",
       "slug": "1PN0F-theme-2-local-area-holiday-and-travel-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.15",
       "title": "Theme 3: School: 3. What the examiner wants",
       "slug": "1PN0F-theme-3-school-3-what-the-examiner-wants",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.16",
       "title": "Theme 3: School: 5. Worked example",
       "slug": "1PN0F-theme-3-school-5-worked-example",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.17",
       "title": "Theme 3: School: 7. Common mistakes",
       "slug": "1PN0F-theme-3-school-7-common-mistakes",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.18",
       "title": "Theme 3: School: ",
       "slug": "1PN0F-theme-3-school-part-1",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.19",
       "title": "Theme 3: School: What you need to know — Listening",
       "slug": "1PN0F-theme-3-school-what-you-need-to-know-listening",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.20",
       "title": "Theme 3: School: What you need to know — Reading",
       "slug": "1PN0F-theme-3-school-what-you-need-to-know-reading",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.21",
       "title": "Theme 3: School: What you need to know — Vocabulary for this theme",
       "slug": "1PN0F-theme-3-school-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.22",
       "title": "Theme 4: Future Aspirations, Study and Work: 3. What the examiner wants",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-3-what-the-examiner-wants",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.23",
       "title": "Theme 4: Future Aspirations, Study and Work: 5. Worked example",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-5-worked-example",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.24",
       "title": "Theme 4: Future Aspirations, Study and Work: 7. Common mistakes",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-7-common-mistakes",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.25",
       "title": "Theme 4: Future Aspirations, Study and Work: ",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-part-1",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.26",
       "title": "Theme 4: Future Aspirations, Study and Work: What you need to know — Listening",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-what-you-need-to-know-listening",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.27",
       "title": "Theme 4: Future Aspirations, Study and Work: What you need to know — Reading",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-what-you-need-to-know-reading",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.28",
       "title": "Theme 4: Future Aspirations, Study and Work: What you need to know — Vocabulary for this theme",
       "slug": "1PN0F-theme-4-future-aspirations-study-and-work-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.29",
       "title": "Theme 5: International and Global Dimension: 3. What the examiner wants",
       "slug": "1PN0F-theme-5-international-and-global-dimension-3-what-the-examiner-wants",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.30",
       "title": "Theme 5: International and Global Dimension: 5. Worked example",
       "slug": "1PN0F-theme-5-international-and-global-dimension-5-worked-example",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.31",
       "title": "Theme 5: International and Global Dimension: 7. Common mistakes",
       "slug": "1PN0F-theme-5-international-and-global-dimension-7-common-mistakes",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.32",
       "title": "Theme 5: International and Global Dimension: ",
       "slug": "1PN0F-theme-5-international-and-global-dimension-part-1",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.33",
       "title": "Theme 5: International and Global Dimension: What you need to know — Listening",
       "slug": "1PN0F-theme-5-international-and-global-dimension-what-you-need-to-know-listening",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.34",
       "title": "Theme 5: International and Global Dimension: What you need to know — Reading",
       "slug": "1PN0F-theme-5-international-and-global-dimension-what-you-need-to-know-reading",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.35",
       "title": "Theme 5: International and Global Dimension: What you need to know — Vocabulary for this theme",
       "slug": "1PN0F-theme-5-international-and-global-dimension-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.36",
       "title": "Paper 1: Listening Exam Technique: 3. What the examiner wants",
       "slug": "1PN0F-paper-1-listening-3-what-the-examiner-wants",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.37",
       "title": "Paper 1: Listening Exam Technique: 5. Worked example",
       "slug": "1PN0F-paper-1-listening-5-worked-example",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.38",
       "title": "Paper 1: Listening Exam Technique: 7. Common mistakes",
       "slug": "1PN0F-paper-1-listening-7-common-mistakes",
       "order": 39,
@@ -554,7 +554,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.39",
       "title": "Paper 1: Listening Exam Technique: ",
       "slug": "1PN0F-paper-1-listening-part-1",
       "order": 40,
@@ -568,7 +568,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.40",
       "title": "Paper 1: Listening Exam Technique: What you need to know — Original practice transcript",
       "slug": "1PN0F-paper-1-listening-what-you-need-to-know-original-practice-transcript",
       "order": 41,
@@ -582,7 +582,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.41",
       "title": "Paper 1: Listening Exam Technique: What you need to know — Paper structure",
       "slug": "1PN0F-paper-1-listening-what-you-need-to-know-paper-structure",
       "order": 42,
@@ -596,7 +596,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.42",
       "title": "Paper 1: Listening Exam Technique: What you need to know — Question types and clues",
       "slug": "1PN0F-paper-1-listening-what-you-need-to-know-question-types-and-clues",
       "order": 43,
@@ -610,7 +610,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.43",
       "title": "Paper 2: Speaking Exam Technique: 4. Mark scheme in plain words",
       "slug": "1PN0F-paper-2-speaking-4-mark-scheme-in-plain-words",
       "order": 44,
@@ -624,7 +624,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.44",
       "title": "Paper 2: Speaking Exam Technique: 5. Worked example",
       "slug": "1PN0F-paper-2-speaking-5-worked-example",
       "order": 45,
@@ -638,7 +638,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.45",
       "title": "Paper 2: Speaking Exam Technique: 7. Common mistakes",
       "slug": "1PN0F-paper-2-speaking-7-common-mistakes",
       "order": 46,
@@ -652,7 +652,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.46",
       "title": "Paper 2: Speaking Exam Technique: ",
       "slug": "1PN0F-paper-2-speaking-part-1",
       "order": 47,
@@ -666,7 +666,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.47",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Pronunciation, intonation and fluency",
       "slug": "1PN0F-paper-2-speaking-what-you-need-to-know-pronunciation-intonation-and-f",
       "order": 48,
@@ -680,7 +680,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.48",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Task 1: Role play (10 marks)",
       "slug": "1PN0F-paper-2-speaking-what-you-need-to-know-task-1-role-play-10-marks",
       "order": 49,
@@ -694,7 +694,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.49",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Task 1: Role play (10 marks)",
       "slug": "1PN0F-paper-2-speaking-what-you-need-to-know-task-1-role-play-10-marks-2",
       "order": 50,
@@ -708,7 +708,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.50",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Task 2: Picture-based task (24 marks)",
       "slug": "1PN0F-paper-2-speaking-what-you-need-to-know-task-2-picture-based-task-24-m",
       "order": 51,
@@ -722,7 +722,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.51",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — The three tasks in order",
       "slug": "1PN0F-paper-2-speaking-what-you-need-to-know-the-three-tasks-in-order",
       "order": 52,
@@ -736,7 +736,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.52",
       "title": "Paper 3: Reading Exam Technique: 4. Mark scheme in plain words",
       "slug": "1PN0F-paper-3-reading-4-mark-scheme-in-plain-words",
       "order": 53,
@@ -750,7 +750,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.53",
       "title": "Paper 3: Reading Exam Technique: 6. Exam tips",
       "slug": "1PN0F-paper-3-reading-6-exam-tips",
       "order": 54,
@@ -764,7 +764,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.54",
       "title": "Paper 3: Reading Exam Technique: 8. Key terms",
       "slug": "1PN0F-paper-3-reading-8-key-terms",
       "order": 55,
@@ -778,7 +778,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.55",
       "title": "Paper 3: Reading Exam Technique: ",
       "slug": "1PN0F-paper-3-reading-part-1",
       "order": 56,
@@ -792,7 +792,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.56",
       "title": "Paper 3: Reading Exam Technique: What you need to know — Original Foundation practice text",
       "slug": "1PN0F-paper-3-reading-what-you-need-to-know-original-foundation-practice-t",
       "order": 57,
@@ -806,7 +806,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.57",
       "title": "Paper 3: Reading Exam Technique: What you need to know — Original Foundation practice text",
       "slug": "1PN0F-paper-3-reading-what-you-need-to-know-original-foundation-practice-t-2",
       "order": 58,
@@ -820,7 +820,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.58",
       "title": "Paper 3: Reading Exam Technique: What you need to know — Paper structure and timing plan",
       "slug": "1PN0F-paper-3-reading-what-you-need-to-know-paper-structure-and-timing-pla",
       "order": 59,
@@ -834,7 +834,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.59",
       "title": "Paper 4: Writing Exam Technique: 5. Worked example",
       "slug": "1PN0F-paper-4-writing-5-worked-example",
       "order": 60,
@@ -848,7 +848,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.60",
       "title": "Paper 4: Writing Exam Technique: 5. Worked example",
       "slug": "1PN0F-paper-4-writing-5-worked-example-2",
       "order": 61,
@@ -862,7 +862,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.61",
       "title": "Paper 4: Writing Exam Technique: 6. Exam tips",
       "slug": "1PN0F-paper-4-writing-6-exam-tips",
       "order": 62,
@@ -876,7 +876,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.62",
       "title": "Paper 4: Writing Exam Technique: 8. Key terms",
       "slug": "1PN0F-paper-4-writing-8-key-terms",
       "order": 63,
@@ -890,7 +890,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.63",
       "title": "Paper 4: Writing Exam Technique: ",
       "slug": "1PN0F-paper-4-writing-part-1",
       "order": 64,
@@ -904,7 +904,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.64",
       "title": "Paper 4: Writing Exam Technique: What you need to know — Planning and timing",
       "slug": "1PN0F-paper-4-writing-what-you-need-to-know-planning-and-timing",
       "order": 65,
@@ -918,7 +918,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.65",
       "title": "Paper 4: Writing Exam Technique: What you need to know — Question-by-question requirements",
       "slug": "1PN0F-paper-4-writing-what-you-need-to-know-question-by-question-requireme",
       "order": 66,
@@ -932,7 +932,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.66",
       "title": "Grammar and Vocabulary Guide: 3. What the examiner wants",
       "slug": "1PN0F-grammar-and-vocabulary-guide-3-what-the-examiner-wants",
       "order": 67,
@@ -946,7 +946,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.67",
       "title": "Grammar and Vocabulary Guide: 5. Worked example",
       "slug": "1PN0F-grammar-and-vocabulary-guide-5-worked-example",
       "order": 68,
@@ -960,7 +960,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.68",
       "title": "Grammar and Vocabulary Guide: 7. Common mistakes",
       "slug": "1PN0F-grammar-and-vocabulary-guide-7-common-mistakes",
       "order": 69,
@@ -974,7 +974,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.69",
       "title": "Grammar and Vocabulary Guide: ",
       "slug": "1PN0F-grammar-and-vocabulary-guide-part-1",
       "order": 70,
@@ -988,7 +988,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.70",
       "title": "Grammar and Vocabulary Guide: What you need to know — Past, present perfect and future",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-past-present-perfect-and-futur",
       "order": 71,
@@ -1002,7 +1002,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.71",
       "title": "Grammar and Vocabulary Guide: What you need to know — Pronouns and possessives",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-pronouns-and-possessives",
       "order": 72,
@@ -1016,7 +1016,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.72",
       "title": "Grammar and Vocabulary Guide: What you need to know — Questions, negatives and connectives",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-questions-negatives-and-connec",
       "order": 73,
@@ -1030,7 +1030,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.73",
       "title": "Grammar and Vocabulary Guide: What you need to know — Study routine and dictionary advice",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-study-routine-and-dictionary-a",
       "order": 74,
@@ -1044,7 +1044,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.74",
       "title": "Grammar and Vocabulary Guide: What you need to know — The Persian script and sounds",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-the-persian-script-and-sounds",
       "order": 75,
@@ -1058,7 +1058,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0F",
+      "specCode": "1PN0F.75",
       "title": "Grammar and Vocabulary Guide: What you need to know — Vocabulary by theme",
       "slug": "1PN0F-grammar-and-vocabulary-guide-what-you-need-to-know-vocabulary-by-theme",
       "order": 76,

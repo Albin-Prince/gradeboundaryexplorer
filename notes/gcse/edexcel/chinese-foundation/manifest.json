@@ -5,7 +5,7 @@
   "subject": "Chinese",
   "spec": "1CN0F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1CN0F",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.1",
       "title": "At a glance and Writing",
       "slug": "1CN0F-theme-1-identity-and-culture-theme-1-identity-and-culture-at-a-glance-and-wr",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.2",
       "title": "Listening and Reading",
       "slug": "1CN0F-theme-1-identity-and-culture-theme-1-identity-and-culture-listening-and-read",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.3",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0F-theme-1-identity-and-culture-theme-1-identity-and-culture-speaking-and-vocab",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.4",
       "title": "At a glance and Writing",
       "slug": "1CN0F-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.5",
       "title": "Listening and Reading",
       "slug": "1CN0F-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel-2",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.6",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0F-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel-3",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.7",
       "title": "At a glance and Writing",
       "slug": "1CN0F-theme-3-school-theme-3-school-at-a-glance-and-writing",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.8",
       "title": "Listening and Reading",
       "slug": "1CN0F-theme-3-school-theme-3-school-listening-and-reading",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.9",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0F-theme-3-school-theme-3-school-speaking-and-vocabulary-for-this-theme",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.10",
       "title": "At a glance and Writing",
       "slug": "1CN0F-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.11",
       "title": "Listening and Reading",
       "slug": "1CN0F-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a-2",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.12",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0F-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a-3",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.13",
       "title": "At a glance and Writing",
       "slug": "1CN0F-theme-5-international-and-global-dimension-theme-5-international-and-global",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.14",
       "title": "Listening and Reading",
       "slug": "1CN0F-theme-5-international-and-global-dimension-theme-5-international-and-global-2",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.15",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0F-theme-5-international-and-global-dimension-theme-5-international-and-global-3",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.16",
       "title": "At a glance and Listening for opinions and time frames",
       "slug": "1CN0F-paper-1-listening-paper-1-listening-exam-technique-at-a-glance-and-listen",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.17",
       "title": "How the paper works and Listening for numbers, dates and times",
       "slug": "1CN0F-paper-1-listening-paper-1-listening-exam-technique-how-the-paper-works-an",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.18",
       "title": "The method and Listening for negatives and corrections",
       "slug": "1CN0F-paper-1-listening-paper-1-listening-exam-technique-the-method-and-listeni",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.19",
       "title": "At a glance and Task 2: Picture-based task",
       "slug": "1CN0F-paper-2-speaking-paper-2-speaking-exam-technique-at-a-glance-and-task-2-",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.20",
       "title": "The three tasks and Task 3: Conversation",
       "slug": "1CN0F-paper-2-speaking-paper-2-speaking-exam-technique-the-three-tasks-and-tas",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.21",
       "title": "Task 1: Role-play and What the examiner wants",
       "slug": "1CN0F-paper-2-speaking-paper-2-speaking-exam-technique-task-1-role-play-and-wh",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.22",
       "title": "At a glance and Key question words and clues",
       "slug": "1CN0F-paper-3-reading-paper-3-reading-exam-technique-at-a-glance-and-key-ques",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.23",
       "title": "How the paper works and Synonyms and distractors",
       "slug": "1CN0F-paper-3-reading-paper-3-reading-exam-technique-how-the-paper-works-and-",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.24",
       "title": "Reading method and Practice text (simplified characters)",
       "slug": "1CN0F-paper-3-reading-paper-3-reading-exam-technique-reading-method-and-pract",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.25",
       "title": "At a glance and How to hit each question",
       "slug": "1CN0F-paper-4-writing-paper-4-writing-exam-technique-at-a-glance-and-how-to-h",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.26",
       "title": "The four questions and Mark scheme in plain words",
       "slug": "1CN0F-paper-4-writing-paper-4-writing-exam-technique-the-four-questions-and-m",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.27",
       "title": "Script and presentation and Planning and timing (80 minutes)",
       "slug": "1CN0F-paper-4-writing-paper-4-writing-exam-technique-script-and-presentation-",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.28",
       "title": "At a glance and Questions and negation",
       "slug": "1CN0F-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-at-a-glance-and-qu",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.29",
       "title": "Word order and High-frequency verbs",
       "slug": "1CN0F-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-word-order-and-hig",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1CN0F",
+      "specCode": "1CN0F.30",
       "title": "Core verbs and time frames and 的 (de), measure words and nouns",
       "slug": "1CN0F-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-core-verbs-and-tim",
       "order": 31,

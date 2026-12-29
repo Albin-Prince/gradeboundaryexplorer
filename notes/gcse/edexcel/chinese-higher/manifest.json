@@ -5,7 +5,7 @@
   "subject": "Chinese",
   "spec": "1CN0H",
   "tier": "Higher",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1CN0H",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.1",
       "title": "At a glance and Vocabulary for this theme",
       "slug": "1CN0H-theme-1-identity-and-culture-theme-1-identity-and-culture-at-a-glance-and-vo",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.2",
       "title": "Listening and Reading",
       "slug": "1CN0H-theme-1-identity-and-culture-theme-1-identity-and-culture-listening-and-read",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.3",
       "title": "Speaking and Writing",
       "slug": "1CN0H-theme-1-identity-and-culture-theme-1-identity-and-culture-speaking-and-writi",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.4",
       "title": "At a glance and Writing",
       "slug": "1CN0H-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.5",
       "title": "Listening and Reading",
       "slug": "1CN0H-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel-2",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.6",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0H-theme-2-local-area-holiday-and-travel-theme-2-local-area-holiday-and-travel-3",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.7",
       "title": "At a glance and Vocabulary for this theme",
       "slug": "1CN0H-theme-3-school-theme-3-school-at-a-glance-and-vocabulary-for-this-them",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.8",
       "title": "Listening and Reading",
       "slug": "1CN0H-theme-3-school-theme-3-school-listening-and-reading",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.9",
       "title": "Speaking and Writing",
       "slug": "1CN0H-theme-3-school-theme-3-school-speaking-and-writing",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.10",
       "title": "At a glance and Vocabulary for this theme",
       "slug": "1CN0H-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.11",
       "title": "Listening and Reading",
       "slug": "1CN0H-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a-2",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.12",
       "title": "Speaking and Writing",
       "slug": "1CN0H-theme-4-future-aspirations-study-and-work-theme-4-future-aspirations-study-a-3",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.13",
       "title": "At a glance and Reading",
       "slug": "1CN0H-theme-5-international-and-global-dimension-theme-5-international-and-global",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.14",
       "title": "Listening and Writing",
       "slug": "1CN0H-theme-5-international-and-global-dimension-theme-5-international-and-global-2",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.15",
       "title": "Speaking and Vocabulary for this theme",
       "slug": "1CN0H-theme-5-international-and-global-dimension-theme-5-international-and-global-3",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.16",
       "title": "At a glance and Listening method during the recording",
       "slug": "1CN0H-paper-1-listening-paper-1-listening-exam-technique-at-a-glance-and-listen",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.17",
       "title": "How the paper works and Using the 5-minute reading time",
       "slug": "1CN0H-paper-1-listening-paper-1-listening-exam-technique-how-the-paper-works-an",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.18",
       "title": "Question types and what they test and Distractors and traps in",
       "slug": "1CN0H-paper-1-listening-paper-1-listening-exam-technique-question-types-and-wha",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.19",
       "title": "At a glance and Task 2: Picture-based task",
       "slug": "1CN0H-paper-2-speaking-paper-2-speaking-exam-technique-at-a-glance-and-task-2-",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.20",
       "title": "How the test works and Task 3: Conversation",
       "slug": "1CN0H-paper-2-speaking-paper-2-speaking-exam-technique-how-the-test-works-and-",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.21",
       "title": "Task 1: Role-play and Pronunciation, tones and fluency",
       "slug": "1CN0H-paper-2-speaking-paper-2-speaking-exam-technique-task-1-role-play-and-pr",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.22",
       "title": "At a glance and Practice comprehension task",
       "slug": "1CN0H-paper-3-reading-paper-3-reading-exam-technique-at-a-glance-and-practice",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.23",
       "title": "How the paper works and Handling traditional and simplified",
       "slug": "1CN0H-paper-3-reading-paper-3-reading-exam-technique-how-the-paper-works-and-",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.24",
       "title": "Reading method for Section A and Distractors and inference in",
       "slug": "1CN0H-paper-3-reading-paper-3-reading-exam-technique-reading-method-for-secti",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.25",
       "title": "At a glance and Mark scheme in plain words",
       "slug": "1CN0H-paper-4-writing-paper-4-writing-exam-technique-at-a-glance-and-mark-sch",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.26",
       "title": "How the paper works and Question 2: formal task (28 marks)",
       "slug": "1CN0H-paper-4-writing-paper-4-writing-exam-technique-how-the-paper-works-and-",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.27",
       "title": "Question 1: informal task (20 marks) and Question 3:",
       "slug": "1CN0H-paper-4-writing-paper-4-writing-exam-technique-question-1-informal-task",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.28",
       "title": "At a glance and Aspect: 了, 过 and ongoing actions",
       "slug": "1CN0H-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-at-a-glance-and-as",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.29",
       "title": "Sentence word order and Measure words",
       "slug": "1CN0H-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-sentence-word-orde",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1CN0H",
+      "specCode": "1CN0H.30",
       "title": "Pronouns and 的 and Modals and adverbs",
       "slug": "1CN0H-grammar-and-vocabulary-guide-grammar-and-vocabulary-guide-pronouns-and-and-m",
       "order": 31,

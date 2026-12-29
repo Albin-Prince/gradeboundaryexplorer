@@ -4,7 +4,7 @@
   "board": "AQA",
   "subject": "Economics",
   "spec": "8136",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -567,7 +567,7 @@
       "topicTitle": "3.2.5 The role of money and financial markets"
     },
     {
-      "specCode": "EXAM",
+      "specCode": "EXAM.1",
       "title": "Multiple-Choice Questions: Economic Knowledge and Application",
       "slug": "8136-8136-exam-multiple-choice",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Exam skills and question practice"
     },
     {
-      "specCode": "EXAM",
+      "specCode": "EXAM.2",
       "title": "Calculations and Quantitative Skills",
       "slug": "8136-8136-exam-calculations",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Exam skills and question practice"
     },
     {
-      "specCode": "EXAM",
+      "specCode": "EXAM.3",
       "title": "Data Response and Economic Figures",
       "slug": "8136-8136-exam-data-response",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Exam skills and question practice"
     },
     {
-      "specCode": "EXAM",
+      "specCode": "EXAM.4",
       "title": "Extended Answers and Judgements",
       "slug": "8136-8136-exam-extended-answers",
       "order": 44,

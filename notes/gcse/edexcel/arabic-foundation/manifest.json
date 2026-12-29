@@ -5,7 +5,7 @@
   "subject": "Arabic",
   "spec": "1AA0F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1AA0F",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.1",
       "title": "Theme 1: Identity and Culture: . At a glance",
       "slug": "1AA0F-theme-1-identity-and-culture-part-1",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.2",
       "title": "Theme 1: Identity and Culture: . Mark scheme in plain words",
       "slug": "1AA0F-theme-1-identity-and-culture-part-2",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.3",
       "title": "Theme 1: Identity and Culture: . Exam tips",
       "slug": "1AA0F-theme-1-identity-and-culture-part-3",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.4",
       "title": "Theme 1: Identity and Culture: . Key terms",
       "slug": "1AA0F-theme-1-identity-and-culture-part-4",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Theme 1: Identity and Culture"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.5",
       "title": "Theme 2: Local Area, Holiday and Travel: . At a glance",
       "slug": "1AA0F-theme-2-local-area-holiday-and-travel-part-1",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.6",
       "title": "Theme 2: Local Area, Holiday and Travel: . Mark scheme in plain words",
       "slug": "1AA0F-theme-2-local-area-holiday-and-travel-part-2",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.7",
       "title": "Theme 2: Local Area, Holiday and Travel: . Exam tips",
       "slug": "1AA0F-theme-2-local-area-holiday-and-travel-part-3",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.8",
       "title": "Theme 2: Local Area, Holiday and Travel: . Key terms",
       "slug": "1AA0F-theme-2-local-area-holiday-and-travel-part-4",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.9",
       "title": "Theme 3: School: . At a glance",
       "slug": "1AA0F-theme-3-school-part-1",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.10",
       "title": "Theme 3: School: . Mark scheme in plain words",
       "slug": "1AA0F-theme-3-school-part-2",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.11",
       "title": "Theme 3: School: . Common mistakes",
       "slug": "1AA0F-theme-3-school-part-3",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Theme 3: School"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.12",
       "title": "Theme 4: Future Aspirations, Study and Work: . At a glance",
       "slug": "1AA0F-theme-4-future-aspirations-study-and-work-part-1",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.13",
       "title": "Theme 4: Future Aspirations, Study and Work: . Mark scheme in plain words",
       "slug": "1AA0F-theme-4-future-aspirations-study-and-work-part-2",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.14",
       "title": "Theme 4: Future Aspirations, Study and Work: . Exam tips",
       "slug": "1AA0F-theme-4-future-aspirations-study-and-work-part-3",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.15",
       "title": "Theme 4: Future Aspirations, Study and Work: . Key terms",
       "slug": "1AA0F-theme-4-future-aspirations-study-and-work-part-4",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.16",
       "title": "Theme 5: International and Global Dimension: . At a glance",
       "slug": "1AA0F-theme-5-international-and-global-dimension-part-1",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.17",
       "title": "Theme 5: International and Global Dimension: . Mark scheme in plain words",
       "slug": "1AA0F-theme-5-international-and-global-dimension-part-2",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.18",
       "title": "Theme 5: International and Global Dimension: . Common mistakes",
       "slug": "1AA0F-theme-5-international-and-global-dimension-part-3",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.19",
       "title": "Paper 1: Listening Exam Technique: . At a glance",
       "slug": "1AA0F-paper-1-listening-part-1",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.20",
       "title": "Paper 1: Listening Exam Technique: . Mark scheme in plain words",
       "slug": "1AA0F-paper-1-listening-part-2",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.21",
       "title": "Paper 1: Listening Exam Technique: . Common mistakes",
       "slug": "1AA0F-paper-1-listening-part-3",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.22",
       "title": "Paper 2: Speaking Exam Technique: . At a glance",
       "slug": "1AA0F-paper-2-speaking-part-1",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.23",
       "title": "Paper 2: Speaking Exam Technique: . Mark scheme in plain words",
       "slug": "1AA0F-paper-2-speaking-part-2",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.24",
       "title": "Paper 2: Speaking Exam Technique: . Common mistakes",
       "slug": "1AA0F-paper-2-speaking-part-3",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.25",
       "title": "Paper 3: Reading Exam Technique: . At a glance",
       "slug": "1AA0F-paper-3-reading-part-1",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.26",
       "title": "Paper 3: Reading Exam Technique: . Mark scheme in plain words",
       "slug": "1AA0F-paper-3-reading-part-2",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.27",
       "title": "Paper 3: Reading Exam Technique: . Common mistakes",
       "slug": "1AA0F-paper-3-reading-part-3",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.28",
       "title": "Paper 4: Writing Exam Technique: . At a glance",
       "slug": "1AA0F-paper-4-writing-part-1",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.29",
       "title": "Paper 4: Writing Exam Technique: . Mark scheme in plain words",
       "slug": "1AA0F-paper-4-writing-part-2",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.30",
       "title": "Paper 4: Writing Exam Technique: . Exam tips",
       "slug": "1AA0F-paper-4-writing-part-3",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.31",
       "title": "Paper 4: Writing Exam Technique: . Key terms",
       "slug": "1AA0F-paper-4-writing-part-4",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.32",
       "title": "Grammar and Vocabulary Guide: . At a glance",
       "slug": "1AA0F-grammar-and-vocabulary-guide-part-1",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.33",
       "title": "Grammar and Vocabulary Guide: . Mark scheme in plain words",
       "slug": "1AA0F-grammar-and-vocabulary-guide-part-2",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.34",
       "title": "Grammar and Vocabulary Guide: . Exam tips",
       "slug": "1AA0F-grammar-and-vocabulary-guide-part-3",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1AA0F",
+      "specCode": "1AA0F.35",
       "title": "Grammar and Vocabulary Guide: . Key terms",
       "slug": "1AA0F-grammar-and-vocabulary-guide-part-4",
       "order": 36,

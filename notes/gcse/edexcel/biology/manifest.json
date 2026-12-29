@@ -4,10 +4,10 @@
   "board": "Edexcel",
   "subject": "Biology",
   "spec": "1BI0 / 1SC0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
-      "specCode": "1",
+      "specCode": "1.1",
       "title": "Key Concepts in Biology: Key terms",
       "slug": "1-key-concepts-in-biology-part-1",
       "order": 1,
@@ -21,7 +21,7 @@
       "topicTitle": "Key Concepts in Biology"
     },
     {
-      "specCode": "1",
+      "specCode": "1.2",
       "title": "Key Concepts in Biology: Core practical 1.6: Using a light microscope",
       "slug": "1-key-concepts-in-biology-part-2",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Key Concepts in Biology"
     },
     {
-      "specCode": "1",
+      "specCode": "1.3",
       "title": "Key Concepts in Biology: . Food tests and calorimetry (Separate Biology only)",
       "slug": "1-key-concepts-in-biology-part-3",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Key Concepts in Biology"
     },
     {
-      "specCode": "1",
+      "specCode": "1.4",
       "title": "Key Concepts in Biology: . Transport into and out of cells",
       "slug": "1-key-concepts-in-biology-part-4",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Key Concepts in Biology"
     },
     {
-      "specCode": "1",
+      "specCode": "1.5",
       "title": "Key Concepts in Biology: Exam tips",
       "slug": "1-key-concepts-in-biology-part-5",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Key Concepts in Biology"
     },
     {
-      "specCode": "2",
+      "specCode": "2.1",
       "title": "Cells and Control: Key terms",
       "slug": "2-cells-and-control-part-1",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Cells and Control"
     },
     {
-      "specCode": "2",
+      "specCode": "2.2",
       "title": "Cells and Control: . The nervous system",
       "slug": "2-cells-and-control-part-2",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Cells and Control"
     },
     {
-      "specCode": "2",
+      "specCode": "2.3",
       "title": "Cells and Control: Worked example: growth and percentiles",
       "slug": "2-cells-and-control-part-3",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Cells and Control"
     },
     {
-      "specCode": "2",
+      "specCode": "2.4",
       "title": "Cells and Control: Common mistakes",
       "slug": "2-cells-and-control-part-4",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Cells and Control"
     },
     {
-      "specCode": "3",
+      "specCode": "3.1",
       "title": "Genetics: Key terms",
       "slug": "3-genetics-part-1",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Genetics"
     },
     {
-      "specCode": "3",
+      "specCode": "3.2",
       "title": "Genetics: . Protein synthesis and genetic variants (Separate Biology only)",
       "slug": "3-genetics-part-2",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Genetics"
     },
     {
-      "specCode": "3",
+      "specCode": "3.3",
       "title": "Genetics: Worked example: monohybrid cross",
       "slug": "3-genetics-part-3",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Genetics"
     },
     {
-      "specCode": "3",
+      "specCode": "3.4",
       "title": "Genetics: Common mistakes",
       "slug": "3-genetics-part-4",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Genetics"
     },
     {
-      "specCode": "4",
+      "specCode": "4.1",
       "title": "Natural Selection and Genetic Modification: Key terms",
       "slug": "4-natural-selection-and-genetic-modification-part-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Natural Selection and Genetic Modification"
     },
     {
-      "specCode": "4",
+      "specCode": "4.2",
       "title": "Natural Selection and Genetic Modification: . Selective breeding (4.8)",
       "slug": "4-natural-selection-and-genetic-modification-part-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Natural Selection and Genetic Modification"
     },
     {
-      "specCode": "4",
+      "specCode": "4.3",
       "title": "Natural Selection and Genetic Modification: Exam tips",
       "slug": "4-natural-selection-and-genetic-modification-part-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Natural Selection and Genetic Modification"
     },
     {
-      "specCode": "5",
+      "specCode": "5.1",
       "title": "Health, Disease and the Development of Medicines: Key terms",
       "slug": "5-health-disease-and-the-development-of-medicines-part-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Health, Disease and the Development of Medicines"
     },
     {
-      "specCode": "5",
+      "specCode": "5.2",
       "title": "Health, Disease and the Development of Medicines: . Human defences and the immune system",
       "slug": "5-health-disease-and-the-development-of-medicines-part-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Health, Disease and the Development of Medicines"
     },
     {
-      "specCode": "5",
+      "specCode": "5.3",
       "title": "Health, Disease and the Development of Medicines: . Developing medicines and monoclonal antibodies",
       "slug": "5-health-disease-and-the-development-of-medicines-part-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Health, Disease and the Development of Medicines"
     },
     {
-      "specCode": "5",
+      "specCode": "5.4",
       "title": "Health, Disease and the Development of Medicines: Worked examples",
       "slug": "5-health-disease-and-the-development-of-medicines-part-4",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Health, Disease and the Development of Medicines"
     },
     {
-      "specCode": "5",
+      "specCode": "5.5",
       "title": "Health, Disease and the Development of Medicines: Common mistakes",
       "slug": "5-health-disease-and-the-development-of-medicines-part-5",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Health, Disease and the Development of Medicines"
     },
     {
-      "specCode": "6",
+      "specCode": "6.1",
       "title": "Plant Structures and Their Functions: Key terms",
       "slug": "6-plant-structures-and-their-functions-part-1",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Plant Structures and Their Functions"
     },
     {
-      "specCode": "6",
+      "specCode": "6.2",
       "title": "Plant Structures and Their Functions: Core practical 6.5: Effect of light intensity on the rate of photosynthesis",
       "slug": "6-plant-structures-and-their-functions-part-2",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Plant Structures and Their Functions"
     },
     {
-      "specCode": "6",
+      "specCode": "6.3",
       "title": "Plant Structures and Their Functions: Worked examples",
       "slug": "6-plant-structures-and-their-functions-part-3",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Plant Structures and Their Functions"
     },
     {
-      "specCode": "6",
+      "specCode": "6.4",
       "title": "Plant Structures and Their Functions: Common mistakes",
       "slug": "6-plant-structures-and-their-functions-part-4",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Plant Structures and Their Functions"
     },
     {
-      "specCode": "7",
+      "specCode": "7.1",
       "title": "Animal Coordination, Control and Homeostasis: Key terms",
       "slug": "7-animal-coordination-control-and-homeostasis-part-1",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Animal Coordination, Control and Homeostasis"
     },
     {
-      "specCode": "7",
+      "specCode": "7.2",
       "title": "Animal Coordination, Control and Homeostasis: . Homeostasis and thermoregulation",
       "slug": "7-animal-coordination-control-and-homeostasis-part-2",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Animal Coordination, Control and Homeostasis"
     },
     {
-      "specCode": "7",
+      "specCode": "7.3",
       "title": "Animal Coordination, Control and Homeostasis: Worked example: BMI and waist:hip ratio",
       "slug": "7-animal-coordination-control-and-homeostasis-part-3",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Animal Coordination, Control and Homeostasis"
     },
     {
-      "specCode": "7",
+      "specCode": "7.4",
       "title": "Animal Coordination, Control and Homeostasis: Common mistakes",
       "slug": "7-animal-coordination-control-and-homeostasis-part-4",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Animal Coordination, Control and Homeostasis"
     },
     {
-      "specCode": "8",
+      "specCode": "8.1",
       "title": "Exchange and Transport in Animals: Key terms",
       "slug": "8-exchange-and-transport-in-animals-part-1",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Exchange and Transport in Animals"
     },
     {
-      "specCode": "8",
+      "specCode": "8.2",
       "title": "Exchange and Transport in Animals: . The heart and circulatory system",
       "slug": "8-exchange-and-transport-in-animals-part-2",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Exchange and Transport in Animals"
     },
     {
-      "specCode": "8",
+      "specCode": "8.3",
       "title": "Exchange and Transport in Animals: Worked examples",
       "slug": "8-exchange-and-transport-in-animals-part-3",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Exchange and Transport in Animals"
     },
     {
-      "specCode": "8",
+      "specCode": "8.4",
       "title": "Exchange and Transport in Animals: Common mistakes",
       "slug": "8-exchange-and-transport-in-animals-part-4",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Exchange and Transport in Animals"
     },
     {
-      "specCode": "9",
+      "specCode": "9.1",
       "title": "Ecosystems and Material Cycles: Key terms",
       "slug": "9-ecosystems-and-material-cycles-part-1",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Ecosystems and Material Cycles"
     },
     {
-      "specCode": "9",
+      "specCode": "9.2",
       "title": "Ecosystems and Material Cycles: . Estimating population size (9.6)",
       "slug": "9-ecosystems-and-material-cycles-part-2",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Ecosystems and Material Cycles"
     },
     {
-      "specCode": "9",
+      "specCode": "9.3",
       "title": "Ecosystems and Material Cycles: . Food security (Separate Biology only)",
       "slug": "9-ecosystems-and-material-cycles-part-3",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Ecosystems and Material Cycles"
     },
     {
-      "specCode": "9",
+      "specCode": "9.4",
       "title": "Ecosystems and Material Cycles: Worked examples",
       "slug": "9-ecosystems-and-material-cycles-part-4",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Ecosystems and Material Cycles"
     },
     {
-      "specCode": "9",
+      "specCode": "9.5",
       "title": "Ecosystems and Material Cycles: Common mistakes",
       "slug": "9-ecosystems-and-material-cycles-part-5",
       "order": 38,

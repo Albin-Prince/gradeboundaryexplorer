@@ -4,7 +4,7 @@
   "board": "AQA",
   "subject": "Geography",
   "spec": "8035",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -273,7 +273,7 @@
       "topicTitle": "River and glacial landscapes"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.1",
       "title": "Global urban change: urbanisation and megacities",
       "slug": "8035-urban-global-change",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Global urban change and LIC/NEE cities"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.2",
       "title": "Rio de Janeiro: urban opportunities, challenges and planning",
       "slug": "8035-urban-rio-case-study",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Global urban change and LIC/NEE cities"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.3",
       "title": "London: UK urban change, migration and regeneration",
       "slug": "8035-urban-london-case-study",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "UK urban change and sustainability"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.4",
       "title": "Sustainable urban living and transport strategies",
       "slug": "8035-urban-sustainability",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "UK urban change and sustainability"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.1",
       "title": "Measuring development and the development gap",
       "slug": "8035-development-gap",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Development and the development gap"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.2",
       "title": "Strategies for reducing the global development gap",
       "slug": "8035-reducing-development-gap",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Development and the development gap"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.3",
       "title": "Nigeria: rapid economic development, TNCs and aid",
       "slug": "8035-econ-nigeria-case-study",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "LIC/NEE case study and UK economic change"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.4",
       "title": "UK economic change: post-industrial economy, rural change and regional differences",
       "slug": "8035-uk-economic-change",
       "order": 27,

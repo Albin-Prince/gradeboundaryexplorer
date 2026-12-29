@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "English Literature",
   "spec": "J352",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "J352",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.1",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Overview",
       "slug": "J352-paper-2-overview-p1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.2",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Key Terms",
       "slug": "J352-paper-2-overview-p2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.3",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Paper Map",
       "slug": "J352-paper-2-overview-p3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.4",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Suggested Timing (Continued)",
       "slug": "J352-paper-2-overview-p4",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.5",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — What The Examiner Wants (Continued)",
       "slug": "J352-paper-2-overview-p5",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.6",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Mark Scheme In Plain Words (Continued)",
       "slug": "J352-paper-2-overview-p6",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.7",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Common Mistakes",
       "slug": "J352-paper-2-overview-p7",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.8",
       "title": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare — Specification Links",
       "slug": "J352-paper-2-overview-p8",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 2 overview and exam skills"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.9",
       "title": "How to Write About Your Play — Key Ideas",
       "slug": "J352-shakespeare-p1",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.10",
       "title": "How to Write About Your Play — Key Terms",
       "slug": "J352-shakespeare-p2",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.11",
       "title": "How to Write About Your Play — The Two Question Choices",
       "slug": "J352-shakespeare-p3",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.12",
       "title": "How to Write About Your Play — How To Write About Character",
       "slug": "J352-shakespeare-p4",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.13",
       "title": "How to Write About Your Play — How To Write About Theme",
       "slug": "J352-shakespeare-p5",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.14",
       "title": "How to Write About Your Play — How To Write About Context",
       "slug": "J352-shakespeare-p6",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.15",
       "title": "How to Write About Your Play — How To Write About Structure",
       "slug": "J352-shakespeare-p7",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.16",
       "title": "How to Write About Your Play — Planning Under Time",
       "slug": "J352-shakespeare-p8",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.17",
       "title": "How to Write About Your Play — Mark Scheme In Plain Words",
       "slug": "J352-shakespeare-p9",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.18",
       "title": "How to Write About Your Play — Model Paragraph",
       "slug": "J352-shakespeare-p10",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.19",
       "title": "How to Write About Your Play — Specification Links",
       "slug": "J352-shakespeare-p11",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "How to Write About Your Play"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.20",
       "title": "How to Write About Your Text — Key Ideas",
       "slug": "J352-19th-century-novel-p1",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.21",
       "title": "How to Write About Your Text — Key Terms",
       "slug": "J352-19th-century-novel-p2",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.22",
       "title": "How to Write About Your Text — The Two Question Choices",
       "slug": "J352-19th-century-novel-p3",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.23",
       "title": "How to Write About Your Text — How To Write About Character",
       "slug": "J352-19th-century-novel-p4",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.24",
       "title": "How to Write About Your Text — How To Write About Theme",
       "slug": "J352-19th-century-novel-p5",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.25",
       "title": "How to Write About Your Text — How To Write About Context",
       "slug": "J352-19th-century-novel-p6",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.26",
       "title": "How to Write About Your Text — Planning Under Time",
       "slug": "J352-19th-century-novel-p7",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.27",
       "title": "How to Write About Your Text — Exam Tips",
       "slug": "J352-19th-century-novel-p8",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.28",
       "title": "How to Write About Your Text — Model Paragraph",
       "slug": "J352-19th-century-novel-p9",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.29",
       "title": "How to Write About Your Text — Specification Links",
       "slug": "J352-19th-century-novel-p10",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.30",
       "title": "How to Write About Your Text — Key Ideas",
       "slug": "J352-modern-text-p1",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.31",
       "title": "How to Write About Your Text — Key Terms",
       "slug": "J352-modern-text-p2",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.32",
       "title": "How to Write About Your Text — How Section A Works",
       "slug": "J352-modern-text-p3",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.33",
       "title": "How to Write About Your Text — How To Write About Character",
       "slug": "J352-modern-text-p4",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.34",
       "title": "How to Write About Your Text — How To Write About Theme",
       "slug": "J352-modern-text-p5",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.35",
       "title": "How to Write About Your Text — How To Write About Context",
       "slug": "J352-modern-text-p6",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.36",
       "title": "How to Write About Your Text — How To Write About Structure",
       "slug": "J352-modern-text-p7",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.37",
       "title": "How to Write About Your Text — Planning Under Time",
       "slug": "J352-modern-text-p8",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.38",
       "title": "How to Write About Your Text — Exam Tips",
       "slug": "J352-modern-text-p9",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.39",
       "title": "How to Write About Your Text — Model Paragraph",
       "slug": "J352-modern-text-p10",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.40",
       "title": "How to Write About Your Text — OCR Modern Prose Or Drama Choices",
       "slug": "J352-modern-text-p11",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "How to Write About Your Text"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.41",
       "title": "How to Write About Your Cluster — Key Ideas",
       "slug": "J352-poetry-anthology-p1",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.42",
       "title": "How to Write About Your Cluster — Key Terms",
       "slug": "J352-poetry-anthology-p2",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.43",
       "title": "How to Write About Your Cluster — How Section A Works",
       "slug": "J352-poetry-anthology-p3",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.44",
       "title": "How to Write About Your Cluster — How To Write About Character And Voice",
       "slug": "J352-poetry-anthology-p4",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.45",
       "title": "How to Write About Your Cluster — How To Write About Theme",
       "slug": "J352-poetry-anthology-p5",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.46",
       "title": "How to Write About Your Cluster — How To Write About Context",
       "slug": "J352-poetry-anthology-p6",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.47",
       "title": "How to Write About Your Cluster — How To Write About Structure And Form",
       "slug": "J352-poetry-anthology-p7",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.48",
       "title": "How to Write About Your Cluster — Mark Scheme In Plain Words",
       "slug": "J352-poetry-anthology-p8",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.49",
       "title": "How to Write About Your Cluster — Common Mistakes",
       "slug": "J352-poetry-anthology-p9",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.50",
       "title": "How to Write About Your Cluster — Model Paragraph",
       "slug": "J352-poetry-anthology-p10",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.51",
       "title": "How to Write About Your Cluster — OCR Poetry Clusters",
       "slug": "J352-poetry-anthology-p11",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "How to Write About Your Cluster"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.52",
       "title": "How to Compare and Analyse — Key Ideas",
       "slug": "J352-unseen-poetry-p1",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.53",
       "title": "How to Compare and Analyse — Key Terms",
       "slug": "J352-unseen-poetry-p2",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.54",
       "title": "How to Compare and Analyse — How To Read An Unseen Poem Or Extract",
       "slug": "J352-unseen-poetry-p3",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.55",
       "title": "How to Compare and Analyse — How To Compare",
       "slug": "J352-unseen-poetry-p4",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.56",
       "title": "How to Compare and Analyse — Worked Example With An Unseen Poem",
       "slug": "J352-unseen-poetry-p5",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.57",
       "title": "How to Compare and Analyse — Worked Example With An Unseen Poem",
       "slug": "J352-unseen-poetry-p6",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.58",
       "title": "How to Compare and Analyse — Planning Under Time",
       "slug": "J352-unseen-poetry-p7",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.59",
       "title": "How to Compare and Analyse — Exam Tips",
       "slug": "J352-unseen-poetry-p8",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.60",
       "title": "How to Compare and Analyse — Model Sentence Starters",
       "slug": "J352-unseen-poetry-p9",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "How to Compare and Analyse"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.61",
       "title": "Using Quotations — Key Ideas",
       "slug": "J352-using-quotations-p1",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.62",
       "title": "Using Quotations — Why Short Quotations Work Better Than Long Ones",
       "slug": "J352-using-quotations-p2",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.63",
       "title": "Using Quotations — How To Choose Quotations",
       "slug": "J352-using-quotations-p3",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.64",
       "title": "Using Quotations — How To Analyse A Quotation",
       "slug": "J352-using-quotations-p4",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.65",
       "title": "Using Quotations — Learning Quotations For A Closed-Book Exam",
       "slug": "J352-using-quotations-p5",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.66",
       "title": "Using Quotations — Using Quotations In Each Part Of The Exam",
       "slug": "J352-using-quotations-p6",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.67",
       "title": "Using Quotations — Mark Scheme In Plain Words",
       "slug": "J352-using-quotations-p7",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.68",
       "title": "Using Quotations — Model Paragraph",
       "slug": "J352-using-quotations-p8",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.69",
       "title": "Planning Under Time — Key Ideas",
       "slug": "J352-planning-under-time-p1",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.70",
       "title": "Planning Under Time — Overall Timings",
       "slug": "J352-planning-under-time-p2",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.71",
       "title": "Planning Under Time — Checkpoints",
       "slug": "J352-planning-under-time-p3",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.72",
       "title": "Planning Under Time — The Four-Step Plan",
       "slug": "J352-planning-under-time-p4",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.73",
       "title": "Planning Under Time — Worked Plan: Component 02 Section A Part (B)",
       "slug": "J352-planning-under-time-p5",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.74",
       "title": "Planning Under Time — Worked Plan: Component 01 Section B (19th-Century Prose)",
       "slug": "J352-planning-under-time-p6",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.75",
       "title": "Planning Under Time — Planning For Each Question Type",
       "slug": "J352-planning-under-time-p7",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.76",
       "title": "Planning Under Time — What To Do If You Get Stuck",
       "slug": "J352-planning-under-time-p8",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.77",
       "title": "Planning Under Time — Exam Tips",
       "slug": "J352-planning-under-time-p9",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "J352",
+      "specCode": "J352.78",
       "title": "Planning Under Time — Model Sentence Starters",
       "slug": "J352-planning-under-time-p10",
       "order": 79,

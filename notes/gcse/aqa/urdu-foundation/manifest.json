@@ -5,7 +5,7 @@
   "subject": "Urdu",
   "spec": "8648F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -190,7 +190,7 @@
       "topicTitle": "3.3 Education post-16 / 3.4 Jobs, career choices and ambitions"
     },
     {
-      "specCode": "8648/LF",
+      "specCode": "8648/LF.1",
       "title": "8648/LF How the paper works",
       "slug": "8648-lf-how-the-paper-works",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8648/LF",
+      "specCode": "8648/LF.2",
       "title": "8648/LF Task-by-task method",
       "slug": "8648-lf-task-by-task-method",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8648/LF",
+      "specCode": "8648/LF.3",
       "title": "8648/LF Practice task",
       "slug": "8648-lf-practice-task",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8648/LF",
+      "specCode": "8648/LF.4",
       "title": "8648/LF Key listening traps and How the 5 minutes reading time helps",
       "slug": "8648-lf-key-listening-traps-and-how-the-5-minutes-reading-time-helps",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Paper 1: Listening"
     },
     {
-      "specCode": "8648/SF",
+      "specCode": "8648/SF.1",
       "title": "8648/SF How the test works",
       "slug": "8648-sf-how-the-test-works",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8648/SF",
+      "specCode": "8648/SF.2",
       "title": "8648/SF Part 1: Role-play (15 marks)",
       "slug": "8648-sf-part-1-role-play-15-marks",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8648/SF",
+      "specCode": "8648/SF.3",
       "title": "8648/SF Part 2: Photo card (15 marks)",
       "slug": "8648-sf-part-2-photo-card-15-marks",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8648/SF",
+      "specCode": "8648/SF.4",
       "title": "8648/SF Part 3: General conversation (30 marks) and How to handle problems",
       "slug": "8648-sf-part-3-general-conversation-30-marks-and-how-to-handle-problems",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Paper 2: Speaking"
     },
     {
-      "specCode": "8648/RF",
+      "specCode": "8648/RF.1",
       "title": "8648/RF How the paper works",
       "slug": "8648-rf-how-the-paper-works",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8648/RF",
+      "specCode": "8648/RF.2",
       "title": "8648/RF Reading method",
       "slug": "8648-rf-reading-method",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8648/RF",
+      "specCode": "8648/RF.3",
       "title": "8648/RF Practice text (Section A style)",
       "slug": "8648-rf-practice-text-section-a-style",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8648/RF",
+      "specCode": "8648/RF.4",
       "title": "8648/RF Practice text (Section B style) and Section C: Translation into English",
       "slug": "8648-rf-practice-text-section-b-style-and-section-c-translation-into-english",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Paper 3: Reading"
     },
     {
-      "specCode": "8648/WF",
+      "specCode": "8648/WF.1",
       "title": "8648/WF The four questions",
       "slug": "8648-wf-the-four-questions",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8648/WF",
+      "specCode": "8648/WF.2",
       "title": "8648/WF How the mark bands work",
       "slug": "8648-wf-how-the-mark-bands-work",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8648/WF",
+      "specCode": "8648/WF.3",
       "title": "8648/WF Model answer for Q4",
       "slug": "8648-wf-model-answer-for-q4",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8648/WF",
+      "specCode": "8648/WF.4",
       "title": "8648/WF Translation into Urdu (Q3)",
       "slug": "8648-wf-translation-into-urdu-q3",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Paper 4: Writing"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.1",
       "title": "8648F-G Word order and basic sentence building",
       "slug": "8648f-g-word-order-and-basic-sentence-building",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.2",
       "title": "8648F-G Pronouns",
       "slug": "8648f-g-pronouns",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.3",
       "title": "8648F-G Core tenses",
       "slug": "8648f-g-core-tenses",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.4",
       "title": "8648F-G Gender, number and adjectives",
       "slug": "8648f-g-gender-number-and-adjectives",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.5",
       "title": "8648F-G Postpositions",
       "slug": "8648f-g-postpositions",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.6",
       "title": "8648F-G Questions and negation",
       "slug": "8648f-g-questions-and-negation",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.7",
       "title": "8648F-G Connectives and opinion phrases",
       "slug": "8648f-g-connectives-and-opinion-phrases",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "Grammar and vocabulary guide"
     },
     {
-      "specCode": "8648F-G",
+      "specCode": "8648F-G.8",
       "title": "8648F-G High-frequency vocabulary by theme and Script and dictionary advice",
       "slug": "8648f-g-high-frequency-vocabulary-by-theme-and-script-and-dictionary-advice",
       "order": 37,

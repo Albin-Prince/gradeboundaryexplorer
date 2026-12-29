@@ -4,10 +4,10 @@
   "board": "Edexcel",
   "subject": "Physics",
   "spec": "1PH0 / 1SC0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "topics": [
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.1",
       "title": "Key Concepts of Physics: Working with SI units",
       "slug": "1-key-concepts-of-physics-1-working-with-si-units",
       "order": 1,
@@ -21,7 +21,7 @@
       "topicTitle": "Key Concepts of Physics"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.2",
       "title": "Key Concepts of Physics: Prefixes and standard form",
       "slug": "1-key-concepts-of-physics-2-prefixes-and-standard-form-worked-example",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Key Concepts of Physics"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.3",
       "title": "Key Concepts of Physics: Scalars and vectors",
       "slug": "1-key-concepts-of-physics-3-scalars-and-vectors-significant-figures-an",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Key Concepts of Physics"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.4",
       "title": "Key Concepts of Physics: Practical skills",
       "slug": "1-key-concepts-of-physics-4-practical-skills-practical-example-exam-ti",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Key Concepts of Physics"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.5",
       "title": "Key Concepts of Physics: Common mistakes",
       "slug": "1-key-concepts-of-physics-5-common-mistakes",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Key Concepts of Physics"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.1",
       "title": "Motion and Forces: Speed, velocity and acceleration",
       "slug": "2-motion-and-forces-1-speed-velocity-and-acceleration-motion-gra",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Motion and Forces"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.2",
       "title": "Motion and Forces: Forces and Newton's laws",
       "slug": "2-motion-and-forces-2-forces-and-newtons-laws-worked-example",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Motion and Forces"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.3",
       "title": "Motion and Forces: Terminal velocity",
       "slug": "2-motion-and-forces-3-terminal-velocity-stopping-distances",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Motion and Forces"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.4",
       "title": "Motion and Forces: Momentum and safety",
       "slug": "2-motion-and-forces-4-momentum-and-safety-worked-example-core-pr",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Motion and Forces"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.5",
       "title": "Motion and Forces: Common mistakes",
       "slug": "2-motion-and-forces-5-common-mistakes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Motion and Forces"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.1",
       "title": "Conservation of Energy: Energy stores and pathways",
       "slug": "3-conservation-of-energy-1-energy-stores-and-pathways-kinetic-energy",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Conservation of Energy"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.2",
       "title": "Conservation of Energy: Work done by a force",
       "slug": "3-conservation-of-energy-2-work-done-by-a-force-worked-example-fallin",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Conservation of Energy"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.3",
       "title": "Conservation of Energy: Energy resources",
       "slug": "3-conservation-of-energy-3-energy-resources",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Conservation of Energy"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.4",
       "title": "Conservation of Energy: Energy, the environment and sustainability",
       "slug": "3-conservation-of-energy-4-energy-the-environment-and-sustainability",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Conservation of Energy"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.5",
       "title": "Conservation of Energy: Common mistakes",
       "slug": "3-conservation-of-energy-5-common-mistakes",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Conservation of Energy"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.1",
       "title": "Waves: What is a wave?",
       "slug": "4-waves-1-what-is-a-wave-the-wave-equation",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Waves"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.2",
       "title": "Waves: Worked example",
       "slug": "4-waves-2-worked-example-reflection-refraction-trans",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Waves"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.3",
       "title": "Waves: Separate Physics only: reflection, sound, ultrasound and infrasound",
       "slug": "4-waves-3-separate-physics-only-reflection-sound-ult",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Waves"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.4",
       "title": "Waves: Worked example: sonar",
       "slug": "4-waves-4-worked-example-sonar-core-practical-measur",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Waves"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.5",
       "title": "Waves: Common mistakes",
       "slug": "4-waves-5-common-mistakes",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Waves"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.1",
       "title": "Light and the Electromagnetic Spectrum: Reflection and refraction of light",
       "slug": "5-light-and-the-electromagnetic-spectrum-1-reflection-and-refraction-of-light-reflect",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.2",
       "title": "Light and the Electromagnetic Spectrum: Total internal reflection (Separate Physics only: 5.1P, 5.2P)",
       "slug": "5-light-and-the-electromagnetic-spectrum-2-total-internal-reflection-separate-physics",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.3",
       "title": "Light and the Electromagnetic Spectrum: Separate Physics only: lenses and colour (5.3P–5.6P)",
       "slug": "5-light-and-the-electromagnetic-spectrum-3-separate-physics-only-lenses-and-colour-5",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.4",
       "title": "Light and the Electromagnetic Spectrum: Separate Physics only: thermal radiation (5.15P–5.19P)",
       "slug": "5-light-and-the-electromagnetic-spectrum-4-separate-physics-only-thermal-radiation-5",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.5",
       "title": "Light and the Electromagnetic Spectrum: Exam tips",
       "slug": "5-light-and-the-electromagnetic-spectrum-5-exam-tips-common-mistakes",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.1",
       "title": "Radioactivity: Inside the atom",
       "slug": "6-radioactivity-1-inside-the-atom",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.2",
       "title": "Radioactivity: Types of nuclear radiation",
       "slug": "6-radioactivity-2-types-of-nuclear-radiation-nuclear-decay-e",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.3",
       "title": "Radioactivity: Gamma emission",
       "slug": "6-radioactivity-3-gamma-emission-worked-example-random-decay",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.4",
       "title": "Radioactivity: Background radiation",
       "slug": "6-radioactivity-4-background-radiation-hazards-contamination",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.5",
       "title": "Radioactivity: Uses of radioactivity (6.28P)",
       "slug": "6-radioactivity-5-uses-of-radioactivity-6-28p-medical-uses-6",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.6",
       "title": "Radioactivity: How half-life affects danger and precautions (6.30P)",
       "slug": "6-radioactivity-6-how-half-life-affects-danger-and-precautio",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.7",
       "title": "Radioactivity: Exam tips",
       "slug": "6-radioactivity-7-exam-tips-common-mistakes",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Radioactivity"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.1",
       "title": "Astronomy: Our solar system",
       "slug": "7-astronomy-1-our-solar-system",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Astronomy"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.2",
       "title": "Astronomy: Gravity and orbits",
       "slug": "7-astronomy-2-gravity-and-orbits",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Astronomy"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.3",
       "title": "Astronomy: The life cycle of stars",
       "slug": "7-astronomy-3-the-life-cycle-of-stars",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Astronomy"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.4",
       "title": "Astronomy: Red-shift and the expanding universe",
       "slug": "7-astronomy-4-red-shift-and-the-expanding-universe",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Astronomy"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.5",
       "title": "Astronomy: Worked example: weight and mass on another planet",
       "slug": "7-astronomy-5-worked-example-weight-and-mass-on-another",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Astronomy"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.1",
       "title": "Energy – Forces Doing Work: Energy stores and systems",
       "slug": "8-energy-forces-doing-work-1-energy-stores-and-systems-work-done-by-a-f",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Energy – Forces Doing Work"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.2",
       "title": "Energy – Forces Doing Work: Kinetic and gravitational potential energy",
       "slug": "8-energy-forces-doing-work-2-kinetic-and-gravitational-potential-energy",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Energy – Forces Doing Work"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.3",
       "title": "Energy – Forces Doing Work: Dissipation and efficiency",
       "slug": "8-energy-forces-doing-work-3-dissipation-and-efficiency-worked-example",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Energy – Forces Doing Work"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.4",
       "title": "Energy – Forces Doing Work: Exam tips",
       "slug": "8-energy-forces-doing-work-4-exam-tips-common-mistakes",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Energy – Forces Doing Work"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.1",
       "title": "Forces and Their Effects: How objects interact",
       "slug": "9-forces-and-their-effects-1-how-objects-interact-scalars-vectors-and-f",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Forces and Their Effects"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.2",
       "title": "Forces and Their Effects: Resolving forces with scale drawings",
       "slug": "9-forces-and-their-effects-2-resolving-forces-with-scale-drawings-lubri",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Forces and Their Effects"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.3",
       "title": "Forces and Their Effects: Worked example: balanced beam",
       "slug": "9-forces-and-their-effects-3-worked-example-balanced-beam-levers-and-ge",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Forces and Their Effects"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.4",
       "title": "Forces and Their Effects: Common mistakes",
       "slug": "9-forces-and-their-effects-4-common-mistakes",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Forces and Their Effects"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.1",
       "title": "Electricity and Circuits: Atoms, charge and current",
       "slug": "10-electricity-and-circuits-1-atoms-charge-and-current-circuit-diagrams",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.2",
       "title": "Electricity and Circuits: Potential difference, resistance and Ohm's law",
       "slug": "10-electricity-and-circuits-2-potential-difference-resistance-and-ohms-l",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.3",
       "title": "Electricity and Circuits: Series and parallel circuits",
       "slug": "10-electricity-and-circuits-3-series-and-parallel-circuits-worked-exampl",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.4",
       "title": "Electricity and Circuits: Energy transfers and power",
       "slug": "10-electricity-and-circuits-4-energy-transfers-and-power-worked-example",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.5",
       "title": "Electricity and Circuits: Mains electricity and safety",
       "slug": "10-electricity-and-circuits-5-mains-electricity-and-safety",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.6",
       "title": "Electricity and Circuits: Exam tips",
       "slug": "10-electricity-and-circuits-6-exam-tips-common-mistakes",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Electricity and Circuits"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.1",
       "title": "Static Electricity: Charging by friction",
       "slug": "11-static-electricity-1-charging-by-friction-common-electrostatic",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Static Electricity"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.2",
       "title": "Static Electricity: Earthing",
       "slug": "11-static-electricity-2-earthing-uses-and-dangers-of-static-electr",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Static Electricity"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.3",
       "title": "Static Electricity: Electric fields",
       "slug": "11-static-electricity-3-electric-fields-explanation-example-exam-t",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Static Electricity"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.4",
       "title": "Static Electricity: Common mistakes",
       "slug": "11-static-electricity-4-common-mistakes",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Static Electricity"
     },
     {
-      "specCode": "Topic 12",
+      "specCode": "Topic 12.1",
       "title": "Magnetism and the Motor Effect: Magnets and magnetic materials",
       "slug": "12-magnetism-and-the-motor-effect-1-magnets-and-magnetic-materials-magnetic-fi",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Magnetism and the Motor Effect"
     },
     {
-      "specCode": "Topic 12",
+      "specCode": "Topic 12.2",
       "title": "Magnetism and the Motor Effect: Magnetic fields from currents",
       "slug": "12-magnetism-and-the-motor-effect-2-magnetic-fields-from-currents",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Magnetism and the Motor Effect"
     },
     {
-      "specCode": "Topic 12",
+      "specCode": "Topic 12.3",
       "title": "Magnetism and the Motor Effect: The motor effect",
       "slug": "12-magnetism-and-the-motor-effect-3-the-motor-effect-worked-example-force-on-a",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Magnetism and the Motor Effect"
     },
     {
-      "specCode": "Topic 12",
+      "specCode": "Topic 12.4",
       "title": "Magnetism and the Motor Effect: Electric motors — Separate Physics only (12.14P)",
       "slug": "12-magnetism-and-the-motor-effect-4-electric-motors-separate-physics-only-12-1",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Magnetism and the Motor Effect"
     },
     {
-      "specCode": "Topic 12",
+      "specCode": "Topic 12.5",
       "title": "Magnetism and the Motor Effect: Common mistakes",
       "slug": "12-magnetism-and-the-motor-effect-5-common-mistakes",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Magnetism and the Motor Effect"
     },
     {
-      "specCode": "Topic 13",
+      "specCode": "Topic 13.1",
       "title": "Electromagnetic Induction: Electromagnetic induction",
       "slug": "13-electromagnetic-induction-1-electromagnetic-induction",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Electromagnetic Induction"
     },
     {
-      "specCode": "Topic 13",
+      "specCode": "Topic 13.2",
       "title": "Electromagnetic Induction: Generators — Separate Physics only (13.3P)",
       "slug": "13-electromagnetic-induction-2-generators-separate-physics-only-13-3p-mic",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Electromagnetic Induction"
     },
     {
-      "specCode": "Topic 13",
+      "specCode": "Topic 13.3",
       "title": "Electromagnetic Induction: Transformers",
       "slug": "13-electromagnetic-induction-3-transformers",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Electromagnetic Induction"
     },
     {
-      "specCode": "Topic 13",
+      "specCode": "Topic 13.4",
       "title": "Electromagnetic Induction: Worked example: transformer",
       "slug": "13-electromagnetic-induction-4-worked-example-transformer-transformers-an",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Electromagnetic Induction"
     },
     {
-      "specCode": "Topic 13",
+      "specCode": "Topic 13.5",
       "title": "Electromagnetic Induction: Exam tips",
       "slug": "13-electromagnetic-induction-5-exam-tips-common-mistakes",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Electromagnetic Induction"
     },
     {
-      "specCode": "Topic 14",
+      "specCode": "Topic 14.1",
       "title": "Particle Model: States of matter and kinetic theory",
       "slug": "14-particle-model-1-states-of-matter-and-kinetic-theory-densit",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Particle Model"
     },
     {
-      "specCode": "Topic 14",
+      "specCode": "Topic 14.2",
       "title": "Particle Model: Internal energy and changes of state",
       "slug": "14-particle-model-2-internal-energy-and-changes-of-state-speci",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Particle Model"
     },
     {
-      "specCode": "Topic 14",
+      "specCode": "Topic 14.3",
       "title": "Particle Model: Worked example: heating water",
       "slug": "14-particle-model-3-worked-example-heating-water-gas-pressure",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Particle Model"
     },
     {
-      "specCode": "Topic 14",
+      "specCode": "Topic 14.4",
       "title": "Particle Model: Gas pressure and volume — Separate Physics only (14.16P–14.20P)",
       "slug": "14-particle-model-4-gas-pressure-and-volume-separate-physics-o",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "Particle Model"
     },
     {
-      "specCode": "Topic 14",
+      "specCode": "Topic 14.5",
       "title": "Particle Model: Common mistakes",
       "slug": "14-particle-model-5-common-mistakes",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "Particle Model"
     },
     {
-      "specCode": "Topic 15",
+      "specCode": "Topic 15.1",
       "title": "Forces and Matter: Deforming objects",
       "slug": "15-forces-and-matter-1-deforming-objects-hookes-law-and-spring-co",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "Forces and Matter"
     },
     {
-      "specCode": "Topic 15",
+      "specCode": "Topic 15.2",
       "title": "Forces and Matter: Core Practical: stretching a spring",
       "slug": "15-forces-and-matter-2-core-practical-stretching-a-spring-energy",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Forces and Matter"
     },
     {
-      "specCode": "Topic 15",
+      "specCode": "Topic 15.3",
       "title": "Forces and Matter: Pressure in fluids — Separate Physics only (15.7P–15.17P)",
       "slug": "15-forces-and-matter-3-pressure-in-fluids-separate-physics-only-1",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Forces and Matter"
     },
     {
-      "specCode": "Topic 15",
+      "specCode": "Topic 15.4",
       "title": "Forces and Matter: Pressure in fluids — Separate Physics only (15.7P–15.17P)",
       "slug": "15-forces-and-matter-4-pressure-in-fluids-separate-physics-only-1",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Forces and Matter"
     },
     {
-      "specCode": "Topic 15",
+      "specCode": "Topic 15.5",
       "title": "Forces and Matter: Worked example: pressure and upthrust",
       "slug": "15-forces-and-matter-5-worked-example-pressure-and-upthrust-exam",
       "order": 75,

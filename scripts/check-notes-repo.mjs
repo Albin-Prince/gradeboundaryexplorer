@@ -111,6 +111,8 @@ for (const course of courses) {
   if (hierarchyRequired) {
     const chapterCounts = new Map();
     const topicCounts = new Map();
+    const specCodes = new Map();
+    const isGcse = String(course.manifest.qualification ?? "").toUpperCase() === "GCSE";
     for (const item of rawItems) {
       if (!item || typeof item !== "object") continue;
       if (
@@ -123,6 +125,19 @@ for (const course of courses) {
       const topicKey = `${chapter}|${String(item.topicCode ?? "")}`;
       chapterCounts.set(chapter, (chapterCounts.get(chapter) ?? 0) + 1);
       topicCounts.set(topicKey, (topicCounts.get(topicKey) ?? 0) + 1);
+      if (isGcse) {
+        const code = String(item.specCode ?? "").trim();
+        specCodes.set(code, (specCodes.get(code) ?? 0) + 1);
+      }
+    }
+    if (isGcse) {
+      for (const [code, count] of specCodes) {
+        if (count > 1) {
+          failures.push(
+            `${course.repoPath}: specCode ${code} is shared by ${count} GCSE notes; each leaf needs a unique decimal sub-point code`,
+          );
+        }
+      }
     }
     for (const [chapter, count] of chapterCounts) {
       if (count < 2) {

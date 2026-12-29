@@ -5,7 +5,7 @@
   "subject": "Persian",
   "spec": "1PN0H",
   "tier": "Higher",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.1",
       "title": "Theme 1: Identity and Culture: At a glance",
       "slug": "1PN0H-theme-1-identity-and-culture-1-at-a-glance-listening",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.2",
       "title": "Theme 1: Identity and Culture: Listening",
       "slug": "1PN0H-theme-1-identity-and-culture-2-listening-continued-listening-continued",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.3",
       "title": "Theme 1: Identity and Culture: Speaking",
       "slug": "1PN0H-theme-1-identity-and-culture-3-speaking",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.4",
       "title": "Theme 1: Identity and Culture: Reading",
       "slug": "1PN0H-theme-1-identity-and-culture-4-reading",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.5",
       "title": "Theme 1: Identity and Culture: Reading",
       "slug": "1PN0H-theme-1-identity-and-culture-5-reading-continued-writing",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.6",
       "title": "Theme 1: Identity and Culture: Writing",
       "slug": "1PN0H-theme-1-identity-and-culture-6-writing-continued-vocabulary-for-this-them",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.7",
       "title": "Theme 1: Identity and Culture: Grammar for this theme",
       "slug": "1PN0H-theme-1-identity-and-culture-7-grammar-for-this-theme",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.8",
       "title": "Theme 1: Identity and Culture: What the examiner wants",
       "slug": "1PN0H-theme-1-identity-and-culture-8-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.9",
       "title": "Theme 1: Identity and Culture: Worked example",
       "slug": "1PN0H-theme-1-identity-and-culture-9-worked-example-worked-example-continued",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.10",
       "title": "Theme 1: Identity and Culture: Worked example",
       "slug": "1PN0H-theme-1-identity-and-culture-10-worked-example-continued-exam-tips",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.11",
       "title": "Theme 1: Identity and Culture: Common mistakes",
       "slug": "1PN0H-theme-1-identity-and-culture-11-common-mistakes",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.12",
       "title": "Theme 1: Identity and Culture: Key terms",
       "slug": "1PN0H-theme-1-identity-and-culture-12-key-terms-specification-links",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.13",
       "title": "Theme 2: Local Area, Holiday and Travel: At a glance",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-1-at-a-glance-listening",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.14",
       "title": "Theme 2: Local Area, Holiday and Travel: Listening",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-2-listening-continued",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.15",
       "title": "Theme 2: Local Area, Holiday and Travel: Listening",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-3-listening-continued-speaking",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.16",
       "title": "Theme 2: Local Area, Holiday and Travel: Reading",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-4-reading-reading-continued",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.17",
       "title": "Theme 2: Local Area, Holiday and Travel: Reading",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-5-reading-continued-writing",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.18",
       "title": "Theme 2: Local Area, Holiday and Travel: Writing",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-6-writing-continued-vocabulary-for-this-them",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.19",
       "title": "Theme 2: Local Area, Holiday and Travel: Grammar for this theme",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-7-grammar-for-this-theme",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.20",
       "title": "Theme 2: Local Area, Holiday and Travel: What the examiner wants",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-8-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.21",
       "title": "Theme 2: Local Area, Holiday and Travel: Worked example",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-9-worked-example",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.22",
       "title": "Theme 2: Local Area, Holiday and Travel: Worked example",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-10-worked-example-continued-exam-tips",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.23",
       "title": "Theme 2: Local Area, Holiday and Travel: Common mistakes",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-11-common-mistakes",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.24",
       "title": "Theme 2: Local Area, Holiday and Travel: Key terms",
       "slug": "1PN0H-theme-2-local-area-holiday-and-travel-12-key-terms-specification-links",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.25",
       "title": "Theme 3: School: At a glance",
       "slug": "1PN0H-theme-3-school-1-at-a-glance-listening-listening-continued",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.26",
       "title": "Theme 3: School: Listening",
       "slug": "1PN0H-theme-3-school-2-listening-continued-speaking",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.27",
       "title": "Theme 3: School: Reading",
       "slug": "1PN0H-theme-3-school-3-reading-reading-continued",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.28",
       "title": "Theme 3: School: Reading",
       "slug": "1PN0H-theme-3-school-4-reading-continued-writing",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.29",
       "title": "Theme 3: School: Writing",
       "slug": "1PN0H-theme-3-school-5-writing-continued",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.30",
       "title": "Theme 3: School: Writing",
       "slug": "1PN0H-theme-3-school-6-writing-continued-vocabulary-for-this-them",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.31",
       "title": "Theme 3: School: Grammar for this theme",
       "slug": "1PN0H-theme-3-school-7-grammar-for-this-theme",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.32",
       "title": "Theme 3: School: What the examiner wants",
       "slug": "1PN0H-theme-3-school-8-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.33",
       "title": "Theme 3: School: Worked example",
       "slug": "1PN0H-theme-3-school-9-worked-example",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.34",
       "title": "Theme 3: School: Worked example",
       "slug": "1PN0H-theme-3-school-10-worked-example-continued-exam-tips",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.35",
       "title": "Theme 3: School: Common mistakes",
       "slug": "1PN0H-theme-3-school-11-common-mistakes",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.36",
       "title": "Theme 3: School: Key terms",
       "slug": "1PN0H-theme-3-school-12-key-terms-specification-links",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.37",
       "title": "Theme 4: Future Aspirations, Study and Work: At a glance",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-1-at-a-glance-listening",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.38",
       "title": "Theme 4: Future Aspirations, Study and Work: Listening",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-2-listening-continued",
       "order": 39,
@@ -554,7 +554,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.39",
       "title": "Theme 4: Future Aspirations, Study and Work: Listening",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-3-listening-continued",
       "order": 40,
@@ -568,7 +568,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.40",
       "title": "Theme 4: Future Aspirations, Study and Work: Speaking",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-4-speaking-reading",
       "order": 41,
@@ -582,7 +582,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.41",
       "title": "Theme 4: Future Aspirations, Study and Work: Reading",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-5-reading-continued",
       "order": 42,
@@ -596,7 +596,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.42",
       "title": "Theme 4: Future Aspirations, Study and Work: Reading",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-6-reading-continued-writing",
       "order": 43,
@@ -610,7 +610,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.43",
       "title": "Theme 4: Future Aspirations, Study and Work: Writing",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-7-writing-continued",
       "order": 44,
@@ -624,7 +624,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.44",
       "title": "Theme 4: Future Aspirations, Study and Work: Writing",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-8-writing-continued-vocabulary-for-this",
       "order": 45,
@@ -638,7 +638,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.45",
       "title": "Theme 4: Future Aspirations, Study and Work: Grammar for this theme",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-9-grammar-for-this-theme",
       "order": 46,
@@ -652,7 +652,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.46",
       "title": "Theme 4: Future Aspirations, Study and Work: What the examiner wants",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-10-what-the-examiner-wants-mark-scheme-i",
       "order": 47,
@@ -666,7 +666,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.47",
       "title": "Theme 4: Future Aspirations, Study and Work: Worked example",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-11-worked-example-continued",
       "order": 48,
@@ -680,7 +680,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.48",
       "title": "Theme 4: Future Aspirations, Study and Work: Worked example",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-12-worked-example-continued",
       "order": 49,
@@ -694,7 +694,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.49",
       "title": "Theme 4: Future Aspirations, Study and Work: Exam tips",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-13-exam-tips-common-mistakes",
       "order": 50,
@@ -708,7 +708,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.50",
       "title": "Theme 4: Future Aspirations, Study and Work: Key terms",
       "slug": "1PN0H-theme-4-future-aspirations-study-and-work-14-key-terms-specification-links",
       "order": 51,
@@ -722,7 +722,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.51",
       "title": "Theme 5: International and Global Dimension: At a glance",
       "slug": "1PN0H-theme-5-international-and-global-dimension-1-at-a-glance-listening-listening-conti",
       "order": 52,
@@ -736,7 +736,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.52",
       "title": "Theme 5: International and Global Dimension: Listening",
       "slug": "1PN0H-theme-5-international-and-global-dimension-2-listening-continued",
       "order": 53,
@@ -750,7 +750,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.53",
       "title": "Theme 5: International and Global Dimension: Speaking",
       "slug": "1PN0H-theme-5-international-and-global-dimension-3-speaking-reading",
       "order": 54,
@@ -764,7 +764,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.54",
       "title": "Theme 5: International and Global Dimension: Reading",
       "slug": "1PN0H-theme-5-international-and-global-dimension-4-reading-continued",
       "order": 55,
@@ -778,7 +778,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.55",
       "title": "Theme 5: International and Global Dimension: Reading",
       "slug": "1PN0H-theme-5-international-and-global-dimension-5-reading-continued-writing",
       "order": 56,
@@ -792,7 +792,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.56",
       "title": "Theme 5: International and Global Dimension: Writing",
       "slug": "1PN0H-theme-5-international-and-global-dimension-6-writing-continued",
       "order": 57,
@@ -806,7 +806,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.57",
       "title": "Theme 5: International and Global Dimension: Writing",
       "slug": "1PN0H-theme-5-international-and-global-dimension-7-writing-continued",
       "order": 58,
@@ -820,7 +820,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.58",
       "title": "Theme 5: International and Global Dimension: Vocabulary for this theme",
       "slug": "1PN0H-theme-5-international-and-global-dimension-8-vocabulary-for-this-theme",
       "order": 59,
@@ -834,7 +834,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.59",
       "title": "Theme 5: International and Global Dimension: Grammar for this theme",
       "slug": "1PN0H-theme-5-international-and-global-dimension-9-grammar-for-this-theme",
       "order": 60,
@@ -848,7 +848,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.60",
       "title": "Theme 5: International and Global Dimension: What the examiner wants",
       "slug": "1PN0H-theme-5-international-and-global-dimension-10-what-the-examiner-wants-mark-scheme",
       "order": 61,
@@ -862,7 +862,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.61",
       "title": "Theme 5: International and Global Dimension: Worked example",
       "slug": "1PN0H-theme-5-international-and-global-dimension-11-worked-example-continued",
       "order": 62,
@@ -876,7 +876,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.62",
       "title": "Theme 5: International and Global Dimension: Worked example",
       "slug": "1PN0H-theme-5-international-and-global-dimension-12-worked-example-continued",
       "order": 63,
@@ -890,7 +890,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.63",
       "title": "Theme 5: International and Global Dimension: Exam tips",
       "slug": "1PN0H-theme-5-international-and-global-dimension-13-exam-tips",
       "order": 64,
@@ -904,7 +904,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.64",
       "title": "Theme 5: International and Global Dimension: Common mistakes",
       "slug": "1PN0H-theme-5-international-and-global-dimension-14-common-mistakes",
       "order": 65,
@@ -918,7 +918,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.65",
       "title": "Theme 5: International and Global Dimension: Key terms",
       "slug": "1PN0H-theme-5-international-and-global-dimension-15-key-terms-specification-links",
       "order": 66,
@@ -932,7 +932,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.66",
       "title": "Paper 1: Listening Exam Technique: At a glance",
       "slug": "1PN0H-paper-1-listening-1-at-a-glance",
       "order": 67,
@@ -946,7 +946,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.67",
       "title": "Paper 1: Listening Exam Technique: Paper structure",
       "slug": "1PN0H-paper-1-listening-2-paper-structure-using-the-5-minutes-readin",
       "order": 68,
@@ -960,7 +960,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.68",
       "title": "Paper 1: Listening Exam Technique: Higher-level listening skills",
       "slug": "1PN0H-paper-1-listening-3-higher-level-listening-skills-a-task-by-ta",
       "order": 69,
@@ -974,7 +974,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.69",
       "title": "Paper 1: Listening Exam Technique: Original practice transcript",
       "slug": "1PN0H-paper-1-listening-4-original-practice-transcript",
       "order": 70,
@@ -988,7 +988,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.70",
       "title": "Paper 1: Listening Exam Technique: Original practice transcript",
       "slug": "1PN0H-paper-1-listening-5-original-practice-transcript-continued",
       "order": 71,
@@ -1002,7 +1002,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.71",
       "title": "Paper 1: Listening Exam Technique: Recognising paraphrase and avoiding traps",
       "slug": "1PN0H-paper-1-listening-6-recognising-paraphrase-and-avoiding-traps",
       "order": 72,
@@ -1016,7 +1016,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.72",
       "title": "Paper 1: Listening Exam Technique: Mark scheme in plain words",
       "slug": "1PN0H-paper-1-listening-7-mark-scheme-in-plain-words",
       "order": 73,
@@ -1030,7 +1030,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.73",
       "title": "Paper 1: Listening Exam Technique: Worked example",
       "slug": "1PN0H-paper-1-listening-8-worked-example",
       "order": 74,
@@ -1044,7 +1044,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.74",
       "title": "Paper 1: Listening Exam Technique: Exam tips",
       "slug": "1PN0H-paper-1-listening-9-exam-tips",
       "order": 75,
@@ -1058,7 +1058,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.75",
       "title": "Paper 1: Listening Exam Technique: Common mistakes",
       "slug": "1PN0H-paper-1-listening-10-common-mistakes",
       "order": 76,
@@ -1072,7 +1072,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.76",
       "title": "Paper 1: Listening Exam Technique: Key terms",
       "slug": "1PN0H-paper-1-listening-11-key-terms-specification-links",
       "order": 77,
@@ -1086,7 +1086,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.77",
       "title": "Paper 2: Speaking Exam Technique: At a glance",
       "slug": "1PN0H-paper-2-speaking-1-at-a-glance-the-three-tasks-in-order",
       "order": 78,
@@ -1100,7 +1100,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.78",
       "title": "Paper 2: Speaking Exam Technique: Using the 12 minutes of supervised preparation",
       "slug": "1PN0H-paper-2-speaking-2-using-the-12-minutes-of-supervised-prepara",
       "order": 79,
@@ -1114,7 +1114,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.79",
       "title": "Paper 2: Speaking Exam Technique: Task 1: Role play (10 marks)",
       "slug": "1PN0H-paper-2-speaking-3-task-1-role-play-10-marks-continued",
       "order": 80,
@@ -1128,7 +1128,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.80",
       "title": "Paper 2: Speaking Exam Technique: Task 1: Role play (10 marks)",
       "slug": "1PN0H-paper-2-speaking-4-task-1-role-play-10-marks-continued-task-2",
       "order": 81,
@@ -1142,7 +1142,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.81",
       "title": "Paper 2: Speaking Exam Technique: Task 2: Picture-based task (24 marks)",
       "slug": "1PN0H-paper-2-speaking-5-task-2-picture-based-task-24-marks-continu",
       "order": 82,
@@ -1156,7 +1156,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.82",
       "title": "Paper 2: Speaking Exam Technique: Task 3: Conversation on two themes (36 marks)",
       "slug": "1PN0H-paper-2-speaking-6-task-3-conversation-on-two-themes-36-marks",
       "order": 83,
@@ -1170,7 +1170,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.83",
       "title": "Paper 2: Speaking Exam Technique: Task 3: Conversation on two themes (36 marks)",
       "slug": "1PN0H-paper-2-speaking-7-task-3-conversation-on-two-themes-36-marks",
       "order": 84,
@@ -1184,7 +1184,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.84",
       "title": "Paper 2: Speaking Exam Technique: What the examiner wants",
       "slug": "1PN0H-paper-2-speaking-8-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 85,
@@ -1198,7 +1198,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.85",
       "title": "Paper 2: Speaking Exam Technique: Worked example",
       "slug": "1PN0H-paper-2-speaking-9-worked-example-continued",
       "order": 86,
@@ -1212,7 +1212,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.86",
       "title": "Paper 2: Speaking Exam Technique: Worked example",
       "slug": "1PN0H-paper-2-speaking-10-worked-example-continued",
       "order": 87,
@@ -1226,7 +1226,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.87",
       "title": "Paper 2: Speaking Exam Technique: Exam tips",
       "slug": "1PN0H-paper-2-speaking-11-exam-tips",
       "order": 88,
@@ -1240,7 +1240,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.88",
       "title": "Paper 2: Speaking Exam Technique: Common mistakes",
       "slug": "1PN0H-paper-2-speaking-12-common-mistakes",
       "order": 89,
@@ -1254,7 +1254,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.89",
       "title": "Paper 2: Speaking Exam Technique: Key terms",
       "slug": "1PN0H-paper-2-speaking-13-key-terms-specification-links",
       "order": 90,
@@ -1268,7 +1268,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.90",
       "title": "Paper 3: Reading Exam Technique: At a glance",
       "slug": "1PN0H-paper-3-reading-1-at-a-glance",
       "order": 91,
@@ -1282,7 +1282,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.91",
       "title": "Paper 3: Reading Exam Technique: Paper structure and timing plan",
       "slug": "1PN0H-paper-3-reading-2-paper-structure-and-timing-plan",
       "order": 92,
@@ -1296,7 +1296,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.92",
       "title": "Paper 3: Reading Exam Technique: Reading method for Higher tier",
       "slug": "1PN0H-paper-3-reading-3-reading-method-for-higher-tier",
       "order": 93,
@@ -1310,7 +1310,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.93",
       "title": "Paper 3: Reading Exam Technique: Original Higher practice text",
       "slug": "1PN0H-paper-3-reading-4-original-higher-practice-text",
       "order": 94,
@@ -1324,7 +1324,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.94",
       "title": "Paper 3: Reading Exam Technique: Original Higher practice text",
       "slug": "1PN0H-paper-3-reading-5-original-higher-practice-text-continued",
       "order": 95,
@@ -1338,7 +1338,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.95",
       "title": "Paper 3: Reading Exam Technique: Original Higher practice text",
       "slug": "1PN0H-paper-3-reading-6-original-higher-practice-text-continued",
       "order": 96,
@@ -1352,7 +1352,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.96",
       "title": "Paper 3: Reading Exam Technique: Original Higher practice text",
       "slug": "1PN0H-paper-3-reading-7-original-higher-practice-text-continued-gu",
       "order": 97,
@@ -1366,7 +1366,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.97",
       "title": "Paper 3: Reading Exam Technique: What the examiner wants",
       "slug": "1PN0H-paper-3-reading-8-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 98,
@@ -1380,7 +1380,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.98",
       "title": "Paper 3: Reading Exam Technique: Worked example",
       "slug": "1PN0H-paper-3-reading-9-worked-example-exam-tips",
       "order": 99,
@@ -1394,7 +1394,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.99",
       "title": "Paper 3: Reading Exam Technique: Common mistakes",
       "slug": "1PN0H-paper-3-reading-10-common-mistakes",
       "order": 100,
@@ -1408,7 +1408,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.100",
       "title": "Paper 3: Reading Exam Technique: Key terms",
       "slug": "1PN0H-paper-3-reading-11-key-terms-specification-links",
       "order": 101,
@@ -1422,7 +1422,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.101",
       "title": "Paper 4: Writing Exam Technique: At a glance",
       "slug": "1PN0H-paper-4-writing-1-at-a-glance-question-by-question-requireme",
       "order": 102,
@@ -1436,7 +1436,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.102",
       "title": "Paper 4: Writing Exam Technique: Mark scheme in plain words",
       "slug": "1PN0H-paper-4-writing-2-mark-scheme-in-plain-words-planning-and-ti",
       "order": 103,
@@ -1450,7 +1450,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.103",
       "title": "Paper 4: Writing Exam Technique: What the examiner wants",
       "slug": "1PN0H-paper-4-writing-3-what-the-examiner-wants-mark-scheme-in-pla",
       "order": 104,
@@ -1464,7 +1464,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.104",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-4-worked-example",
       "order": 105,
@@ -1478,7 +1478,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.105",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-5-worked-example-continued",
       "order": 106,
@@ -1492,7 +1492,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.106",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-6-worked-example-continued",
       "order": 107,
@@ -1506,7 +1506,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.107",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-7-worked-example-continued",
       "order": 108,
@@ -1520,7 +1520,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.108",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-8-worked-example-continued",
       "order": 109,
@@ -1534,7 +1534,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.109",
       "title": "Paper 4: Writing Exam Technique: Worked example",
       "slug": "1PN0H-paper-4-writing-9-worked-example-continued-exam-tips",
       "order": 110,
@@ -1548,7 +1548,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.110",
       "title": "Paper 4: Writing Exam Technique: Common mistakes",
       "slug": "1PN0H-paper-4-writing-10-common-mistakes",
       "order": 111,
@@ -1562,7 +1562,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.111",
       "title": "Paper 4: Writing Exam Technique: Key terms",
       "slug": "1PN0H-paper-4-writing-11-key-terms-specification-links",
       "order": 112,
@@ -1576,7 +1576,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.112",
       "title": "Grammar and Vocabulary Guide: At a glance",
       "slug": "1PN0H-grammar-and-vocabulary-guide-1-at-a-glance",
       "order": 113,
@@ -1590,7 +1590,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.113",
       "title": "Grammar and Vocabulary Guide: Script, pronunciation and register",
       "slug": "1PN0H-grammar-and-vocabulary-guide-2-script-pronunciation-and-register",
       "order": 114,
@@ -1604,7 +1604,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.114",
       "title": "Grammar and Vocabulary Guide: Word order, ezafe and را",
       "slug": "1PN0H-grammar-and-vocabulary-guide-3-word-order-ezafe-and",
       "order": 115,
@@ -1618,7 +1618,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.115",
       "title": "Grammar and Vocabulary Guide: Pronouns, possessives and خود",
       "slug": "1PN0H-grammar-and-vocabulary-guide-4-pronouns-possessives-and",
       "order": 116,
@@ -1632,7 +1632,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.116",
       "title": "Grammar and Vocabulary Guide: Verb system",
       "slug": "1PN0H-grammar-and-vocabulary-guide-5-verb-system",
       "order": 117,
@@ -1646,7 +1646,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.117",
       "title": "Grammar and Vocabulary Guide: Verb system",
       "slug": "1PN0H-grammar-and-vocabulary-guide-6-verb-system-continued",
       "order": 118,
@@ -1660,7 +1660,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.118",
       "title": "Grammar and Vocabulary Guide: Time frames",
       "slug": "1PN0H-grammar-and-vocabulary-guide-7-time-frames",
       "order": 119,
@@ -1674,7 +1674,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.119",
       "title": "Grammar and Vocabulary Guide: Time frames",
       "slug": "1PN0H-grammar-and-vocabulary-guide-8-time-frames-continued",
       "order": 120,
@@ -1688,7 +1688,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.120",
       "title": "Grammar and Vocabulary Guide: Compound verbs",
       "slug": "1PN0H-grammar-and-vocabulary-guide-9-compound-verbs",
       "order": 121,
@@ -1702,7 +1702,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.121",
       "title": "Grammar and Vocabulary Guide: Nouns, adjectives and comparison",
       "slug": "1PN0H-grammar-and-vocabulary-guide-10-nouns-adjectives-and-comparison",
       "order": 122,
@@ -1716,7 +1716,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.122",
       "title": "Grammar and Vocabulary Guide: Questions, negation and connectives",
       "slug": "1PN0H-grammar-and-vocabulary-guide-11-questions-negation-and-connectives",
       "order": 123,
@@ -1730,7 +1730,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.123",
       "title": "Grammar and Vocabulary Guide: Conditionals and relative clauses",
       "slug": "1PN0H-grammar-and-vocabulary-guide-12-conditionals-and-relative-clauses",
       "order": 124,
@@ -1744,7 +1744,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.124",
       "title": "Grammar and Vocabulary Guide: Reported speech",
       "slug": "1PN0H-grammar-and-vocabulary-guide-13-reported-speech-vocabulary-by-theme",
       "order": 125,
@@ -1758,7 +1758,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.125",
       "title": "Grammar and Vocabulary Guide: Vocabulary by theme",
       "slug": "1PN0H-grammar-and-vocabulary-guide-14-vocabulary-by-theme-continued",
       "order": 126,
@@ -1772,7 +1772,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.126",
       "title": "Grammar and Vocabulary Guide: Vocabulary by theme",
       "slug": "1PN0H-grammar-and-vocabulary-guide-15-vocabulary-by-theme-continued-study-routin",
       "order": 127,
@@ -1786,7 +1786,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.127",
       "title": "Grammar and Vocabulary Guide: Exam traps",
       "slug": "1PN0H-grammar-and-vocabulary-guide-16-exam-traps-what-the-examiner-wants-mark-sc",
       "order": 128,
@@ -1800,7 +1800,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.128",
       "title": "Grammar and Vocabulary Guide: Worked example",
       "slug": "1PN0H-grammar-and-vocabulary-guide-17-worked-example",
       "order": 129,
@@ -1814,7 +1814,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.129",
       "title": "Grammar and Vocabulary Guide: Exam tips",
       "slug": "1PN0H-grammar-and-vocabulary-guide-18-exam-tips-common-mistakes",
       "order": 130,
@@ -1828,7 +1828,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1PN0H",
+      "specCode": "1PN0H.130",
       "title": "Grammar and Vocabulary Guide: Key terms",
       "slug": "1PN0H-grammar-and-vocabulary-guide-19-key-terms-specification-links",
       "order": 131,

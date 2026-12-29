@@ -4,7 +4,7 @@
   "board": "AQA",
   "subject": "Religious Studies",
   "spec": "8062",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview"
     },
     {
-      "specCode": "8062",
+      "specCode": "8062.1",
       "title": "8062 The six thematic studies",
       "slug": "8062-paper-2-overview-the-six-thematic-studies",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 2 overview: Thematic Studies"
     },
     {
-      "specCode": "8062",
+      "specCode": "8062.2",
       "title": "8062 The two textual studies",
       "slug": "8062-paper-2-overview-the-two-textual-studies",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 2 overview: Thematic Studies"
     },
     {
-      "specCode": "8062",
+      "specCode": "8062.3",
       "title": "8062 How each theme question works",
       "slug": "8062-paper-2-overview-how-each-theme-question-works",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 2 overview: Thematic Studies"
     },
     {
-      "specCode": "8062",
+      "specCode": "8062.4",
       "title": "8062 Applying religion to a theme",
       "slug": "8062-paper-2-overview-applying-religion-to-a-theme",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 2 overview: Thematic Studies"
     },
     {
-      "specCode": "8062",
+      "specCode": "8062.5",
       "title": "8062 Non-religious views and Sources of authority",
       "slug": "8062-paper-2-overview-non-religious-views-and-sources-of-authority",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 2 overview: Thematic Studies"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.1",
       "title": "EXAM-SKILLS The seven religion options",
       "slug": "exam-skills-study-of-religions-skills-the-seven-religion-options",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Study of Religions: skills for any religion"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.2",
       "title": "EXAM-SKILLS Beliefs, teachings and practices",
       "slug": "exam-skills-study-of-religions-skills-beliefs-teachings-and-practices",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Study of Religions: skills for any religion"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.3",
       "title": "EXAM-SKILLS Types of belief and teaching",
       "slug": "exam-skills-study-of-religions-skills-types-of-belief-and-teaching",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Study of Religions: skills for any religion"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.4",
       "title": "EXAM-SKILLS Types of practice and Sources of authority",
       "slug": "exam-skills-study-of-religions-skills-types-of-practice-and-sources-of-authority",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Study of Religions: skills for any religion"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.5",
       "title": "EXAM-SKILLS How to answer a five-part question and How to adapt to your own religion",
       "slug": "exam-skills-study-of-religions-skills-how-to-answer-a-five-part-question-and-how",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Study of Religions: skills for any religion"
     },
     {
-      "specCode": "3.1.1",
+      "specCode": "3.1.1.1",
       "title": "3.1.1 The nature of God and Creation",
       "slug": "3-1-1-christianity-the-nature-of-god-and-creation",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Christianity: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.1.1",
+      "specCode": "3.1.1.2",
       "title": "3.1.1 Jesus Christ and Salvation",
       "slug": "3-1-1-christianity-jesus-christ-and-salvation",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Christianity: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.1.1",
+      "specCode": "3.1.1.3",
       "title": "3.1.1 The afterlife and Evil and suffering",
       "slug": "3-1-1-christianity-the-afterlife-and-evil-and-suffering",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Christianity: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.1.2",
+      "specCode": "3.1.2.1",
       "title": "3.1.2 Practices: worship and prayer",
       "slug": "3-1-2-christianity-practices-worship-and-prayer",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Christianity: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.1.2",
+      "specCode": "3.1.2.2",
       "title": "3.1.2 Practices: sacraments and rites and Practices: pilgrimage and festivals and Mission",
       "slug": "3-1-2-christianity-practices-sacraments-and-rites-and-practices-pilgrimage-and-f",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Christianity: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.1",
       "title": "3.2.1 The nature of Allah and Prophethood and authority",
       "slug": "3-2-1-islam-the-nature-of-allah-and-prophethood-and-authority",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Islam: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.2",
       "title": "3.2.1 Angels and predestination",
       "slug": "3-2-1-islam-angels-and-predestination",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Islam: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.2.1",
+      "specCode": "3.2.1.3",
       "title": "3.2.1 Life after death and Foundations of faith",
       "slug": "3-2-1-islam-life-after-death-and-foundations-of-faith",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Islam: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.1",
       "title": "3.2.2 The Five Pillars",
       "slug": "3-2-2-islam-the-five-pillars",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Islam: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.2.2",
+      "specCode": "3.2.2.2",
       "title": "3.2.2 Worship and festivals and Daily life, food and charity",
       "slug": "3-2-2-islam-worship-and-festivals-and-daily-life-food-and-charity",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Islam: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.3.1",
+      "specCode": "3.3.1.1",
       "title": "3.3.1 The nature of God and Torah and authority",
       "slug": "3-3-1-judaism-the-nature-of-god-and-torah-and-authority",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Judaism: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.3.1",
+      "specCode": "3.3.1.2",
       "title": "3.3.1 The Messiah and life after death",
       "slug": "3-3-1-judaism-the-messiah-and-life-after-death",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Judaism: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.3.1",
+      "specCode": "3.3.1.3",
       "title": "3.3.1 Free will and evil and The synagogue and worship",
       "slug": "3-3-1-judaism-free-will-and-evil-and-the-synagogue-and-worship",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Judaism: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.1",
       "title": "3.3.2 Shabbat",
       "slug": "3-3-2-judaism-shabbat",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Judaism: beliefs, teachings and practices"
     },
     {
-      "specCode": "3.3.2",
+      "specCode": "3.3.2.2",
       "title": "3.3.2 Festivals and kashrut and Rites of passage and daily life",
       "slug": "3-3-2-judaism-festivals-and-kashrut-and-rites-of-passage-and-daily-life",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Judaism: beliefs, teachings and practices"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.1",
       "title": "4.1 Human sexuality",
       "slug": "4-1-theme-a-relationships-and-families-human-sexuality",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.2",
       "title": "4.1 Sexual relationships before and outside marriage",
       "slug": "4-1-theme-a-relationships-and-families-sexual-relationships-before-and-outside-m",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.3",
       "title": "4.1 Contraception",
       "slug": "4-1-theme-a-relationships-and-families-contraception",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.4",
       "title": "4.1 Roles of men and women",
       "slug": "4-1-theme-a-relationships-and-families-roles-of-men-and-women",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.5",
       "title": "4.1 Marriage",
       "slug": "4-1-theme-a-relationships-and-families-marriage",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.6",
       "title": "4.1 Family",
       "slug": "4-1-theme-a-relationships-and-families-family",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.1",
+      "specCode": "4.1.7",
       "title": "4.1 Divorce and remarriage",
       "slug": "4-1-theme-a-relationships-and-families-divorce-and-remarriage",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Theme A: Relationships and families"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.1",
       "title": "4.2 Origins of the universe",
       "slug": "4-2-theme-b-religion-and-life-origins-of-the-universe",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.2",
       "title": "4.2 Origins of life",
       "slug": "4-2-theme-b-religion-and-life-origins-of-life",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.3",
       "title": "4.2 Value of the world and the environment",
       "slug": "4-2-theme-b-religion-and-life-value-of-the-world-and-the-environment",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.4",
       "title": "4.2 Value of human life",
       "slug": "4-2-theme-b-religion-and-life-value-of-human-life",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.5",
       "title": "4.2 Abortion",
       "slug": "4-2-theme-b-religion-and-life-abortion",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.2",
+      "specCode": "4.2.6",
       "title": "4.2 Euthanasia and Animal testing",
       "slug": "4-2-theme-b-religion-and-life-euthanasia-and-animal-testing",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Theme B: Religion and life"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.1",
       "title": "4.3 The design argument",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-the-design-argument",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.2",
       "title": "4.3 The first cause argument",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-the-first-cause-argument",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.3",
       "title": "4.3 Miracles and religious experiences",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-miracles-and-religious-experiences",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.4",
       "title": "4.3 Revelation",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-revelation",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.5",
       "title": "4.3 The nature of God",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-the-nature-of-god",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.3",
+      "specCode": "4.3.6",
       "title": "4.3 Evil and suffering and Science and religion",
       "slug": "4-3-theme-c-existence-of-god-and-revelation-evil-and-suffering-and-science-and-r",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Theme C: The existence of God and revelation"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.1",
       "title": "4.4 Reasons for war",
       "slug": "4-4-theme-d-religion-peace-and-conflict-reasons-for-war",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.2",
       "title": "4.4 Just war theory",
       "slug": "4-4-theme-d-religion-peace-and-conflict-just-war-theory",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.3",
       "title": "4.4 Holy war",
       "slug": "4-4-theme-d-religion-peace-and-conflict-holy-war",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.4",
       "title": "4.4 Terrorism",
       "slug": "4-4-theme-d-religion-peace-and-conflict-terrorism",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.5",
       "title": "4.4 Pacifism",
       "slug": "4-4-theme-d-religion-peace-and-conflict-pacifism",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.6",
       "title": "4.4 Religion and war",
       "slug": "4-4-theme-d-religion-peace-and-conflict-religion-and-war",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.4",
+      "specCode": "4.4.7",
       "title": "4.4 Forgiveness and reconciliation and Victims of war and weapons of mass destruction",
       "slug": "4-4-theme-d-religion-peace-and-conflict-forgiveness-and-reconciliation-and-victi",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Theme D: Religion, peace and conflict"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.1",
       "title": "4.5 Types of crime",
       "slug": "4-5-theme-e-religion-crime-and-punishment-types-of-crime",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.2",
       "title": "4.5 Causes of crime",
       "slug": "4-5-theme-e-religion-crime-and-punishment-causes-of-crime",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.3",
       "title": "4.5 Aims of punishment",
       "slug": "4-5-theme-e-religion-crime-and-punishment-aims-of-punishment",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.4",
       "title": "4.5 Christian views on crime and punishment",
       "slug": "4-5-theme-e-religion-crime-and-punishment-christian-views-on-crime-and-punishmen",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.5",
       "title": "4.5 Muslim views on crime and punishment",
       "slug": "4-5-theme-e-religion-crime-and-punishment-muslim-views-on-crime-and-punishment",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.6",
       "title": "4.5 Jewish views on crime and punishment",
       "slug": "4-5-theme-e-religion-crime-and-punishment-jewish-views-on-crime-and-punishment",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.7",
       "title": "4.5 Capital punishment",
       "slug": "4-5-theme-e-religion-crime-and-punishment-capital-punishment",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.5",
+      "specCode": "4.5.8",
       "title": "4.5 Prison and community sentences and Forgiveness and victims",
       "slug": "4-5-theme-e-religion-crime-and-punishment-prison-and-community-sentences-and-for",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Theme E: Religion, crime and punishment"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.1",
       "title": "4.6 Human rights",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-human-rights",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.2",
       "title": "4.6 Social justice",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-social-justice",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.3",
       "title": "4.6 Prejudice and discrimination",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-prejudice-and-discriminatio",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.4",
       "title": "4.6 Wealth and poverty",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-wealth-and-poverty",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.5",
       "title": "4.6 Exploitation and fair trade",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-exploitation-and-fair-trade",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.6",
       "title": "4.6 Gender equality",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-gender-equality",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.6",
+      "specCode": "4.6.7",
       "title": "4.6 Freedom of religion and expression",
       "slug": "4-6-theme-f-religion-human-rights-and-social-justice-freedom-of-religion-and-exp",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Theme F: Religion, human rights and social justice"
     },
     {
-      "specCode": "4.7",
+      "specCode": "4.7.1",
       "title": "4.7 Background to Mark's Gospel",
       "slug": "4-7-st-marks-gospel-background-to-mark-s-gospel",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "St Mark's Gospel: textual studies"
     },
     {
-      "specCode": "4.7",
+      "specCode": "4.7.2",
       "title": "4.7 Theme G: The life of Jesus",
       "slug": "4-7-st-marks-gospel-theme-g-the-life-of-jesus",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "St Mark's Gospel: textual studies"
     },
     {
-      "specCode": "4.8",
+      "specCode": "4.8.1",
       "title": "4.8 Why Mark's Gospel matters to Christians",
       "slug": "4-8-st-marks-gospel-why-mark-s-gospel-matters-to-christians",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "St Mark's Gospel: textual studies"
     },
     {
-      "specCode": "4.8",
+      "specCode": "4.8.2",
       "title": "4.8 Theme H: Mark's Gospel as a source of religious, moral and spiritual truths and Sources",
       "slug": "4-8-st-marks-gospel-theme-h-mark-s-gospel-as-a-source-of-religious-moral-and-spi",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "St Mark's Gospel: textual studies"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.6",
       "title": "EXAM-SKILLS Timing plan",
       "slug": "exam-skills-exam-planning-and-timing-timing-plan",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Exam planning, timing and model answers"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.7",
       "title": "EXAM-SKILLS Command words and Structure for 1- and 4-mark answers",
       "slug": "exam-skills-exam-planning-and-timing-command-words-and-structure-for-1-and-4-mar",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Exam planning, timing and model answers"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.8",
       "title": "EXAM-SKILLS Structure for 6-mark answers",
       "slug": "exam-skills-exam-planning-and-timing-structure-for-6-mark-answers",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Exam planning, timing and model answers"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.9",
       "title": "EXAM-SKILLS Structure for 12-mark answers",
       "slug": "exam-skills-exam-planning-and-timing-structure-for-12-mark-answers",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "Exam planning, timing and model answers"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.10",
       "title": "EXAM-SKILLS Using sources of authority and SPaG marks",
       "slug": "exam-skills-exam-planning-and-timing-using-sources-of-authority-and-spag-marks",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "Exam planning, timing and model answers"
     },
     {
-      "specCode": "EXAM-SKILLS",
+      "specCode": "EXAM-SKILLS.11",
       "title": "EXAM-SKILLS Model answer for a 12-mark question",
       "slug": "exam-skills-exam-planning-and-timing-model-answer-for-a-12-mark-question",
       "order": 77,

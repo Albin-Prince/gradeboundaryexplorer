@@ -553,7 +553,7 @@
       "topicTitle": "Relational databases, keys and SQL"
     },
     {
-      "specCode": "3.7.2",
+      "specCode": "3.7.2.1",
       "title": "SQL: retrieving data",
       "slug": "8525-3-7-2-sql-retrieving-data",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Relational databases, keys and SQL"
     },
     {
-      "specCode": "3.7.2",
+      "specCode": "3.7.2.2",
       "title": "SQL: querying two tables",
       "slug": "8525-3-7-2-sql-querying-two-tables",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Relational databases, keys and SQL"
     },
     {
-      "specCode": "3.7.2",
+      "specCode": "3.7.2.3",
       "title": "SQL: inserting, updating and deleting data",
       "slug": "8525-3-7-2-sql-insert-update-delete",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Relational databases, keys and SQL"
     },
     {
-      "specCode": "3.8.1",
+      "specCode": "3.8.1.1",
       "title": "Ethical impacts",
       "slug": "8525-3-8-1-ethical-impacts",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Impacts of digital technology on wider society"
     },
     {
-      "specCode": "3.8.1",
+      "specCode": "3.8.1.2",
       "title": "Legal impacts",
       "slug": "8525-3-8-1-legal-impacts",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Impacts of digital technology on wider society"
     },
     {
-      "specCode": "3.8.1",
+      "specCode": "3.8.1.3",
       "title": "Privacy",
       "slug": "8525-3-8-1-privacy",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Impacts of digital technology on wider society"
     },
     {
-      "specCode": "3.8.1",
+      "specCode": "3.8.1.4",
       "title": "Environmental impacts",
       "slug": "8525-3-8-1-environmental-impacts",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Impacts of digital technology on wider society"
     },
     {
-      "specCode": "3.8.1",
+      "specCode": "3.8.1.5",
       "title": "Applying the issues to named areas",
       "slug": "8525-3-8-1-applying-the-issues",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Impacts of digital technology on wider society"
     },
     {
-      "specCode": "3.9.1",
+      "specCode": "3.9.1.1",
       "title": "Requirements and decomposition",
       "slug": "8525-3-9-1-requirements-and-decomposition",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Designing, testing, refining and evaluating a project"
     },
     {
-      "specCode": "3.9.1",
+      "specCode": "3.9.1.2",
       "title": "Writing clear modular code",
       "slug": "8525-3-9-1-modular-code",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Designing, testing, refining and evaluating a project"
     },
     {
-      "specCode": "3.9.1",
+      "specCode": "3.9.1.3",
       "title": "Testing the project",
       "slug": "8525-3-9-1-testing",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Designing, testing, refining and evaluating a project"
     },
     {
-      "specCode": "3.9.1",
+      "specCode": "3.9.1.4",
       "title": "Debugging and refining",
       "slug": "8525-3-9-1-debugging-and-refining",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Designing, testing, refining and evaluating a project"
     },
     {
-      "specCode": "3.9.1",
+      "specCode": "3.9.1.5",
       "title": "Evaluation",
       "slug": "8525-3-9-1-evaluation",
       "order": 52,

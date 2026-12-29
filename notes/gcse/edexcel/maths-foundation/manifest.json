@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Mathematics",
   "spec": "1MA1 Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.1",
       "title": "Algebra Basics: 2. Algebraic notation and vocabulary (A1, A3)",
       "slug": "1MA1-algebra-basics-2-algebraic-notation-and-vocabulary-a1-a3",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.2",
       "title": "Algebra Basics: 4. Simplifying expressions and expanding brackets (A4)",
       "slug": "1MA1-algebra-basics-4-simplifying-expressions-and-expanding-brackets-a4",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.3",
       "title": "Algebra Basics: 7. Identities and equivalent expressions (A6)",
       "slug": "1MA1-algebra-basics-7-identities-and-equivalent-expressions-a6",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.4",
       "title": "Algebra Basics: ",
       "slug": "1MA1-algebra-basics-part-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.5",
       "title": "Algebra Basics: Tier notes",
       "slug": "1MA1-algebra-basics-tier-notes",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.6",
       "title": "Algebra Basics: Worked examples — Worked example 2 (exam-style)",
       "slug": "1MA1-algebra-basics-worked-examples-worked-example-2-exam-style",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Algebra Basics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.7",
       "title": "Equations and Inequalities: 2. Solving linear equations (A17)",
       "slug": "1MA1-equations-and-inequalities-2-solving-linear-equations-a17",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.8",
       "title": "Equations and Inequalities: 4. Simultaneous equations (A19)",
       "slug": "1MA1-equations-and-inequalities-4-simultaneous-equations-a19",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.9",
       "title": "Equations and Inequalities: 6. Solving equations using a graph (A17, A18, A19)",
       "slug": "1MA1-equations-and-inequalities-6-solving-equations-using-a-graph-a17-a18-a19",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.10",
       "title": "Equations and Inequalities: Common mistakes",
       "slug": "1MA1-equations-and-inequalities-common-mistakes",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.11",
       "title": "Equations and Inequalities: ",
       "slug": "1MA1-equations-and-inequalities-part-1",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.12",
       "title": "Equations and Inequalities: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-equations-and-inequalities-worked-examples-worked-example-1-easy",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Equations and Inequalities"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.13",
       "title": "Sequences: 2. Term-to-term and position-to-term rules (A23)",
       "slug": "1MA1-sequences-2-term-to-term-and-position-to-term-rules-a23",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.14",
       "title": "Sequences: 4. Finding the nth term of a linear sequence (A25)",
       "slug": "1MA1-sequences-4-finding-the-nth-term-of-a-linear-sequence-a25",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.15",
       "title": "Sequences: Exam tips",
       "slug": "1MA1-sequences-exam-tips",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.16",
       "title": "Sequences: ",
       "slug": "1MA1-sequences-part-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.17",
       "title": "Sequences: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-sequences-worked-examples-worked-example-1-easy",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Sequences"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.18",
       "title": "Graphs: 3. Straight-line graphs (A9, A10)",
       "slug": "1MA1-graphs-3-straight-line-graphs-a9-a10",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.19",
       "title": "Graphs: 5. Cubic and reciprocal graphs (A12)",
       "slug": "1MA1-graphs-5-cubic-and-reciprocal-graphs-a12",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.20",
       "title": "Graphs: Exam tips",
       "slug": "1MA1-graphs-exam-tips",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.21",
       "title": "Graphs: ",
       "slug": "1MA1-graphs-part-1",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.22",
       "title": "Graphs: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-graphs-worked-examples-worked-example-1-easy",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Graphs"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.23",
       "title": "Ratio, Proportion and Rates: 2. Ratio notation, simplifying and fractions (R3, R4, R6, R8)",
       "slug": "1MA1-ratio-proportion-and-rates-2-ratio-notation-simplifying-and-fractions-r3-r4-r6-",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.24",
       "title": "Ratio, Proportion and Rates: 4. Proportion as equality of ratios and scale factors (R2, R7)",
       "slug": "1MA1-ratio-proportion-and-rates-4-proportion-as-equality-of-ratios-and-scale-factors",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.25",
       "title": "Ratio, Proportion and Rates: 6. Compound measures and converting units (R1, R11)",
       "slug": "1MA1-ratio-proportion-and-rates-6-compound-measures-and-converting-units-r1-r11",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.26",
       "title": "Ratio, Proportion and Rates: Common mistakes",
       "slug": "1MA1-ratio-proportion-and-rates-common-mistakes",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.27",
       "title": "Ratio, Proportion and Rates: ",
       "slug": "1MA1-ratio-proportion-and-rates-part-1",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.28",
       "title": "Ratio, Proportion and Rates: Worked examples — Worked example 2 (exam-style)",
       "slug": "1MA1-ratio-proportion-and-rates-worked-examples-worked-example-2-exam-style",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Ratio, Proportion and Rates"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.29",
       "title": "Percentages and Interest: 2. Fractions, decimals and percentages (N10, N12, R9)",
       "slug": "1MA1-percentages-and-interest-2-fractions-decimals-and-percentages-n10-n12-r9",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.30",
       "title": "Percentages and Interest: 4. Reverse percentages (R9)",
       "slug": "1MA1-percentages-and-interest-4-reverse-percentages-r9",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.31",
       "title": "Percentages and Interest: 6. Compound interest and depreciation (R16)",
       "slug": "1MA1-percentages-and-interest-6-compound-interest-and-depreciation-r16",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.32",
       "title": "Percentages and Interest: ",
       "slug": "1MA1-percentages-and-interest-part-1",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.33",
       "title": "Percentages and Interest: Tier notes",
       "slug": "1MA1-percentages-and-interest-tier-notes",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.34",
       "title": "Percentages and Interest: Worked examples — Worked example 3 (exam-style)",
       "slug": "1MA1-percentages-and-interest-worked-examples-worked-example-3-exam-style",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Percentages and Interest"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.35",
       "title": "Geometry Basics and Angles: 2. Angle facts and parallel lines (G3)",
       "slug": "1MA1-geometry-basics-and-angles-2-angle-facts-and-parallel-lines-g3",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.36",
       "title": "Geometry Basics and Angles: 4. Polygons and regular polygons (G3)",
       "slug": "1MA1-geometry-basics-and-angles-4-polygons-and-regular-polygons-g3",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.37",
       "title": "Geometry Basics and Angles: 6. Circle definitions and properties (G9)",
       "slug": "1MA1-geometry-basics-and-angles-6-circle-definitions-and-properties-g9",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.38",
       "title": "Geometry Basics and Angles: Exam tips",
       "slug": "1MA1-geometry-basics-and-angles-exam-tips",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.39",
       "title": "Geometry Basics and Angles: ",
       "slug": "1MA1-geometry-basics-and-angles-part-1",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.40",
       "title": "Geometry Basics and Angles: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-geometry-basics-and-angles-worked-examples-worked-example-1-easy",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Geometry Basics and Angles"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.41",
       "title": "Perimeter, Area and Volume: 2. Perimeter and area of 2D shapes (G16)",
       "slug": "1MA1-perimeter-area-and-volume-2-perimeter-and-area-of-2d-shapes-g16",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.42",
       "title": "Perimeter, Area and Volume: 4. 3D solids, their properties and views (G12, G13)",
       "slug": "1MA1-perimeter-area-and-volume-4-3d-solids-their-properties-and-views-g12-g13",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.43",
       "title": "Perimeter, Area and Volume: 6. Units of measure (G14)",
       "slug": "1MA1-perimeter-area-and-volume-6-units-of-measure-g14",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.44",
       "title": "Perimeter, Area and Volume: Common mistakes",
       "slug": "1MA1-perimeter-area-and-volume-common-mistakes",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.45",
       "title": "Perimeter, Area and Volume: ",
       "slug": "1MA1-perimeter-area-and-volume-part-1",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.46",
       "title": "Perimeter, Area and Volume: Worked examples — Worked example 2 (exam-style)",
       "slug": "1MA1-perimeter-area-and-volume-worked-examples-worked-example-2-exam-style",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Perimeter, Area and Volume"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.47",
       "title": "Pythagoras and Trigonometry: 2. Pythagoras' theorem (G6, G20)",
       "slug": "1MA1-pythagoras-and-trigonometry-2-pythagoras-theorem-g6-g20",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.48",
       "title": "Pythagoras and Trigonometry: 4. Solving real-life right-angled triangle problems",
       "slug": "1MA1-pythagoras-and-trigonometry-4-solving-real-life-right-angled-triangle-problems",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.49",
       "title": "Pythagoras and Trigonometry: Common mistakes",
       "slug": "1MA1-pythagoras-and-trigonometry-common-mistakes",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.50",
       "title": "Pythagoras and Trigonometry: ",
       "slug": "1MA1-pythagoras-and-trigonometry-part-1",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.51",
       "title": "Pythagoras and Trigonometry: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-pythagoras-and-trigonometry-worked-examples-worked-example-1-easy",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Pythagoras and Trigonometry"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.52",
       "title": "Transformations and Constructions: 2. Reflections, rotations and translations (G7)",
       "slug": "1MA1-transformations-and-constructions-2-reflections-rotations-and-translations-g7",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.53",
       "title": "Transformations and Constructions: 4. Congruence and similar shapes (G19)",
       "slug": "1MA1-transformations-and-constructions-4-congruence-and-similar-shapes-g19",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.54",
       "title": "Transformations and Constructions: 6. Loci (G2)",
       "slug": "1MA1-transformations-and-constructions-6-loci-g2",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.55",
       "title": "Transformations and Constructions: Exam tips",
       "slug": "1MA1-transformations-and-constructions-exam-tips",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.56",
       "title": "Transformations and Constructions: ",
       "slug": "1MA1-transformations-and-constructions-part-1",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.57",
       "title": "Transformations and Constructions: Worked examples — Worked example 1 (easy)",
       "slug": "1MA1-transformations-and-constructions-worked-examples-worked-example-1-easy",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Transformations and Constructions"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.58",
       "title": "Probability: 2. The probability scale and basic probability (P3, P4)",
       "slug": "1MA1-probability-2-the-probability-scale-and-basic-probability-p3-p4",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.59",
       "title": "Probability: 4. Listing outcomes, sample spaces and Venn diagrams (P6, P7)",
       "slug": "1MA1-probability-4-listing-outcomes-sample-spaces-and-venn-diagrams-p",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.60",
       "title": "Probability: 6. Dependent events and tree diagrams (P8)",
       "slug": "1MA1-probability-6-dependent-events-and-tree-diagrams-p8",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.61",
       "title": "Probability: Common mistakes",
       "slug": "1MA1-probability-common-mistakes",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.62",
       "title": "Probability: ",
       "slug": "1MA1-probability-part-1",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.63",
       "title": "Probability: Worked examples — Worked example 2 (exam-style)",
       "slug": "1MA1-probability-worked-examples-worked-example-2-exam-style",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Probability"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.64",
       "title": "Statistics: 2. Sampling and populations (S1, S5)",
       "slug": "1MA1-statistics-2-sampling-and-populations-s1-s5",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.65",
       "title": "Statistics: 4. Averages and spread (S4, S5)",
       "slug": "1MA1-statistics-4-averages-and-spread-s4-s5",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.66",
       "title": "Statistics: 6. Scatter graphs and correlation (S6)",
       "slug": "1MA1-statistics-6-scatter-graphs-and-correlation-s6",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.67",
       "title": "Statistics: Exam tips",
       "slug": "1MA1-statistics-exam-tips",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.68",
       "title": "Statistics: ",
       "slug": "1MA1-statistics-part-1",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "Statistics"
     },
     {
-      "specCode": "1MA1",
+      "specCode": "1MA1.69",
       "title": "Statistics: Worked examples — Worked example 2 (exam-style)",
       "slug": "1MA1-statistics-worked-examples-worked-example-2-exam-style",
       "order": 70,

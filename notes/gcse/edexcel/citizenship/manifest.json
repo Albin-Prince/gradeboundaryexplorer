@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Citizenship Studies",
   "spec": "1CS0",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "Full specification",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.1",
       "title": "At a glance and Short-answer and 4-mark questions",
       "slug": "1CS0-source-questions-and-exam-skills-source-questions-and-exam-skills-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Source Questions and Exam Skills"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.2",
       "title": "What you need to know and Step 1: Read the source actively",
       "slug": "1CS0-source-questions-and-exam-skills-source-questions-and-exam-skills-what-you-ne",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Source Questions and Exam Skills"
     },
     {
-      "specCode": "Exam skills",
+      "specCode": "Exam skills.3",
       "title": "Where each question type appears and -mark source answers",
       "slug": "1CS0-source-questions-and-exam-skills-source-questions-and-exam-skills-where-each",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Source Questions and Exam Skills"
     },
     {
-      "specCode": "Theme A",
+      "specCode": "Theme A.1",
       "title": "At a glance and What are democratic values and where do they",
       "slug": "1CS0-theme-a-living-together-in-the-uk-living-together-in-the-uk-at-a-glance-and-w",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Living Together in the UK"
     },
     {
-      "specCode": "Theme A",
+      "specCode": "Theme A.2",
       "title": "How have communities developed in the UK? and Mark scheme in",
       "slug": "1CS0-theme-a-living-together-in-the-uk-living-together-in-the-uk-how-have-communit",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Living Together in the UK"
     },
     {
-      "specCode": "Theme A",
+      "specCode": "Theme A.3",
       "title": "What is identity? and How does local democracy work?",
       "slug": "1CS0-theme-a-living-together-in-the-uk-living-together-in-the-uk-what-is-identity",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Living Together in the UK"
     },
     {
-      "specCode": "Theme B",
+      "specCode": "Theme B.1",
       "title": "At a glance and How is power shared between Westminster and the",
       "slug": "1CS0-theme-b-democracy-at-work-in-the-uk-democracy-at-work-in-the-uk-at-a-glance-a",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Democracy at Work in the UK"
     },
     {
-      "specCode": "Theme B",
+      "specCode": "Theme B.2",
       "title": "Who runs the country? and Mark scheme in plain words",
       "slug": "1CS0-theme-b-democracy-at-work-in-the-uk-democracy-at-work-in-the-uk-who-runs-the",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Democracy at Work in the UK"
     },
     {
-      "specCode": "Theme B",
+      "specCode": "Theme B.3",
       "title": "How does Parliament work? and Exam tips",
       "slug": "1CS0-theme-b-democracy-at-work-in-the-uk-democracy-at-work-in-the-uk-how-does-parl",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Democracy at Work in the UK"
     },
     {
-      "specCode": "Theme C",
+      "specCode": "Theme C.1",
       "title": "At a glance and The justice system in England and Wales",
       "slug": "1CS0-theme-c-law-and-justice-law-and-justice-at-a-glance-and-the-justice-system-in",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Law and Justice"
     },
     {
-      "specCode": "Theme C",
+      "specCode": "Theme C.2",
       "title": "The role of law in everyday life and Courts and tribunals",
       "slug": "1CS0-theme-c-law-and-justice-law-and-justice-the-role-of-law-in-everyday-life-and",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Law and Justice"
     },
     {
-      "specCode": "Theme C",
+      "specCode": "Theme C.3",
       "title": "Principles and sources of law and Civil and criminal law",
       "slug": "1CS0-theme-c-law-and-justice-law-and-justice-principles-and-sources-of-law-and-civ",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Law and Justice"
     },
     {
-      "specCode": "Theme D",
+      "specCode": "Theme D.1",
       "title": "At a glance and The role of the media and a free press",
       "slug": "1CS0-theme-d-power-and-influence-power-and-influence-at-a-glance-and-the-role-of-t",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Power and Influence"
     },
     {
-      "specCode": "Theme D",
+      "specCode": "Theme D.2",
       "title": "Citizen participation in politics and society and Rights and",
       "slug": "1CS0-theme-d-power-and-influence-power-and-influence-citizen-participation-in-poli",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Power and Influence"
     },
     {
-      "specCode": "Theme D",
+      "specCode": "Theme D.3",
       "title": "The role of groups and organisations in democratic society and",
       "slug": "1CS0-theme-d-power-and-influence-power-and-influence-the-role-of-groups-and-organi",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Power and Influence"
     },
     {
-      "specCode": "Theme E",
+      "specCode": "Theme E.1",
       "title": "At a glance and Types of action and advocacy",
       "slug": "1CS0-theme-e-taking-citizenship-action-taking-citizenship-action-at-a-glance-and-t",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Taking Citizenship Action"
     },
     {
-      "specCode": "Theme E",
+      "specCode": "Theme E.2",
       "title": "What citizenship action is and The six stages",
       "slug": "1CS0-theme-e-taking-citizenship-action-taking-citizenship-action-what-citizenship",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Taking Citizenship Action"
     },
     {
-      "specCode": "Theme E",
+      "specCode": "Theme E.3",
       "title": "Course requirements and authentication and Primary and",
       "slug": "1CS0-theme-e-taking-citizenship-action-taking-citizenship-action-course-requiremen",
       "order": 19,

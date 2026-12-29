@@ -4,7 +4,7 @@
   "board": "Eduqas",
   "subject": "Media Studies",
   "spec": "C680",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.1",
       "title": "Set Products and Annual Changes 2027–2028: Why set products change",
       "slug": "C680-set-products-and-changes-1",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.2",
       "title": "Set Products and Annual Changes 2027–2028: What the examiner wants",
       "slug": "C680-set-products-and-changes-2",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "Set products",
+      "specCode": "Set products.3",
       "title": "Set Products and Annual Changes 2027–2028: Worked example",
       "slug": "C680-set-products-and-changes-3",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.1",
       "title": "Media Language: Forms of media language and semiotics",
       "slug": "C680-media-language-1",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.2",
       "title": "Media Language: What the examiner wants",
       "slug": "C680-media-language-2",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.3",
       "title": "Media Language: Exam tips",
       "slug": "C680-media-language-3",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Media Language"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.4",
       "title": "Media Representation: Re-presentation: selection, construction and mediation",
       "slug": "C680-media-representation-1",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Media Representation"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.5",
       "title": "Media Representation: What the examiner wants",
       "slug": "C680-media-representation-2",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Media Representation"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.6",
       "title": "Media Representation: Exam tips",
       "slug": "C680-media-representation-3",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Media Representation"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.7",
       "title": "Media Industries: The nature of media production",
       "slug": "C680-media-industries-1",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.8",
       "title": "Media Industries: What the examiner wants",
       "slug": "C680-media-industries-2",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.9",
       "title": "Media Industries: Exam tips",
       "slug": "C680-media-industries-3",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Media Industries"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.10",
       "title": "Media Audiences: Range of audiences",
       "slug": "C680-media-audiences-1",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.11",
       "title": "Media Audiences: What the examiner wants",
       "slug": "C680-media-audiences-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.12",
       "title": "Media Audiences: Exam tips",
       "slug": "C680-media-audiences-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Media Audiences"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.13",
       "title": "Media Contexts and Synopticity: Historical context",
       "slug": "C680-media-contexts-and-synopticity-1",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Media Contexts and Synopticity"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.14",
       "title": "Media Contexts and Synopticity: What the examiner wants",
       "slug": "C680-media-contexts-and-synopticity-2",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Media Contexts and Synopticity"
     },
     {
-      "specCode": "Component 1 and 2",
+      "specCode": "Component 1 and 2.15",
       "title": "Media Contexts and Synopticity: Worked example",
       "slug": "C680-media-contexts-and-synopticity-3",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Media Contexts and Synopticity"
     },
     {
-      "specCode": "2.1 Section A",
+      "specCode": "2.1 Section A.1",
       "title": "Component 1 Section A: Print Set Products: How the exam works",
       "slug": "C680-component-1-section-a-print-set-products-1",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.1 Section A",
+      "specCode": "2.1 Section A.2",
       "title": "Component 1 Section A: Print Set Products: What the examiner wants",
       "slug": "C680-component-1-section-a-print-set-products-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.1 Section A",
+      "specCode": "2.1 Section A.3",
       "title": "Component 1 Section A: Print Set Products: Exam tips",
       "slug": "C680-component-1-section-a-print-set-products-3",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.1 Section B",
+      "specCode": "2.1 Section B.1",
       "title": "Component 1 Section B: Industries and Audiences Set Products: Newspapers: The Sun",
       "slug": "C680-component-1-section-b-industries-audiences-1",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.1 Section B",
+      "specCode": "2.1 Section B.2",
       "title": "Component 1 Section B: Industries and Audiences Set Products: What the examiner wants",
       "slug": "C680-component-1-section-b-industries-audiences-2",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.1 Section B",
+      "specCode": "2.1 Section B.3",
       "title": "Component 1 Section B: Industries and Audiences Set Products: Worked example",
       "slug": "C680-component-1-section-b-industries-audiences-3",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Set Products and Annual Changes"
     },
     {
-      "specCode": "2.2 Section A",
+      "specCode": "2.2 Section A.1",
       "title": "Component 2 Section A: Television — Crime Drama or Sitcom: Set options from 2027 onwards",
       "slug": "C680-component-2-section-a-television-1",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Component 2 Section A: Television — Crime Drama or Sitcom"
     },
     {
-      "specCode": "2.2 Section A",
+      "specCode": "2.2 Section A.2",
       "title": "Component 2 Section A: Television — Crime Drama or Sitcom: What the examiner wants",
       "slug": "C680-component-2-section-a-television-2",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Component 2 Section A: Television — Crime Drama or Sitcom"
     },
     {
-      "specCode": "2.2 Section A",
+      "specCode": "2.2 Section A.3",
       "title": "Component 2 Section A: Television — Crime Drama or Sitcom: Exam tips",
       "slug": "C680-component-2-section-a-television-3",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Component 2 Section A: Television — Crime Drama or Sitcom"
     },
     {
-      "specCode": "2.2 Section B",
+      "specCode": "2.2 Section B.1",
       "title": "Component 2 Section B: Music — Music Videos and Online Media: Set product options",
       "slug": "C680-component-2-section-b-music-1",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Component 2 Section B: Music — Music Videos and Online Media"
     },
     {
-      "specCode": "2.2 Section B",
+      "specCode": "2.2 Section B.2",
       "title": "Component 2 Section B: Music — Music Videos and Online Media: What the examiner wants",
       "slug": "C680-component-2-section-b-music-2",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Component 2 Section B: Music — Music Videos and Online Media"
     },
     {
-      "specCode": "2.2 Section B",
+      "specCode": "2.2 Section B.3",
       "title": "Component 2 Section B: Music — Music Videos and Online Media: Exam tips",
       "slug": "C680-component-2-section-b-music-3",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Component 2 Section B: Music — Music Videos and Online Media"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.1",
       "title": "Component 3: Creating Media Products: The rules of Component 3",
       "slug": "C680-component-3-creating-media-products-1",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Component 3: Creating Media Products"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.2",
       "title": "Component 3: Creating Media Products: What the examiner wants",
       "slug": "C680-component-3-creating-media-products-2",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Component 3: Creating Media Products"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.3",
       "title": "Component 3: Creating Media Products: Exam tips",
       "slug": "C680-component-3-creating-media-products-3",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Component 3: Creating Media Products"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.1",
       "title": "Exam Skills and Command Words: Component 1: timing and structure",
       "slug": "C680-exam-skills-and-command-words-1",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.2",
       "title": "Exam Skills and Command Words: What the examiner wants",
       "slug": "C680-exam-skills-and-command-words-2",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.3",
       "title": "Exam Skills and Command Words: Exam tips",
       "slug": "C680-exam-skills-and-command-words-3",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.4",
       "title": "Exam Planning and Timing: Know what is examined in each paper",
       "slug": "C680-exam-planning-and-timing-1",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.5",
       "title": "Exam Planning and Timing: What the examiner wants",
       "slug": "C680-exam-planning-and-timing-2",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "C680/1 and C680/2",
+      "specCode": "C680/1 and C680/2.6",
       "title": "Exam Planning and Timing: Worked example",
       "slug": "C680-exam-planning-and-timing-3",
       "order": 40,

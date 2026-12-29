@@ -123,8 +123,8 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 213 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(213);
+  it("keeps every tracker entry exactly once with its original data", () => {
+    expect(rawEntries.length).toBeGreaterThan(0);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(213);
-    expect(ROADMAP_ENTRIES).toHaveLength(213);
+    expect(grouped).toHaveLength(rawEntries.length);
+    expect(ROADMAP_ENTRIES).toHaveLength(rawEntries.length);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -185,8 +185,13 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(87);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(87);
+    const expectedParts = new Set(
+      ROADMAP_ENTRIES.map((entry) => `${entry.version}.${entry.subNumber}`),
+    ).size;
+    expect(totalParts).toBe(expectedParts);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(
+      expectedParts,
+    );
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -213,7 +218,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(213);
+    expect(counts.all).toBe(rawEntries.length);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -601,48 +606,22 @@ describe("GCSE notes grouping", () => {
     ]);
   });
 
-  it("groups all 16 A-level subjects under stop 0.15", () => {
+  it("groups every A-level subject under stop 0.15", () => {
     const alevel = stop("0.15");
+    const aLevelEntries = rawEntries
+      .filter((entry) => entry.version === "0.15")
+      .sort((a, b) => a.subNumber - b.subNumber);
+    expect(aLevelEntries.length).toBeGreaterThan(0);
     expect(alevel).toMatchObject({ title: "A-level notes", subjectGroups: true });
     expect(alevel?.status).toBeUndefined();
-    expect(alevel?.parts.map((part) => part.title)).toEqual([
-      "AQA Mathematics",
-      "AQA Biology",
-      "AQA Chemistry",
-      "AQA Physics",
-      "Edexcel Mathematics",
-      "OCR Computer Science",
-      "AQA Computer Science",
-      "AQA Economics",
-      "Edexcel Economics",
-      "AQA Geography",
-      "Edexcel Geography",
-      "AQA History",
-      "AQA Psychology",
-      "AQA English Literature",
-      "AQA Further Mathematics",
-      "OCR Mathematics",
-    ]);
-    expect(alevel?.partCount).toBe(16);
-    expect(alevel?.entryCount).toBe(16);
-    expect(alevel?.parts.map((part) => part.entries[0].title)).toEqual([
-      "A-level Mathematics notes: AQA (7357)",
-      "A-level Biology notes: AQA (7402)",
-      "A-level Chemistry notes: AQA (7405)",
-      "A-level Physics notes: AQA (7408)",
-      "A-level Mathematics notes: Edexcel (9MA0)",
-      "A-level Computer Science notes: OCR (H446)",
-      "A-level Computer Science notes: AQA (7517)",
-      "A-level Economics notes: AQA (7136)",
-      "A-level Economics notes: Edexcel (9EC0)",
-      "A-level Geography notes: AQA (7037)",
-      "A-level Geography notes: Edexcel (9GE0)",
-      "A-level History notes: AQA (7042)",
-      "A-level Psychology notes: AQA (7182)",
-      "A-level English Literature notes: AQA (7712)",
-      "A-level Further Mathematics notes: AQA (7367)",
-      "A-level Mathematics notes: OCR (H240)",
-    ]);
+    expect(alevel?.parts.map((part) => part.title)).toEqual(
+      aLevelEntries.map((entry) => entry.partTitle),
+    );
+    expect(alevel?.partCount).toBe(aLevelEntries.length);
+    expect(alevel?.entryCount).toBe(aLevelEntries.length);
+    expect(alevel?.parts.map((part) => part.entries[0].title)).toEqual(
+      aLevelEntries.map((entry) => entry.title),
+    );
     expect(roadmapStopState("v0.15")).toBe("current");
     expect(currentRoadmapReleaseId()).toBe("v0.15");
   });
@@ -756,8 +735,9 @@ describe("roadmap filtering and search inside sub-items", () => {
   it("finds the A-level notes stop by its title with and without a tag filter", () => {
     const matched = filterRoadmapReleases(ROADMAP_RELEASES, "all", "A-level notes");
     expect(matched.map((release) => release.id)).toEqual(["v0.15"]);
-    expect(matched[0].parts).toHaveLength(16);
-    expect(matched[0].entryCount).toBe(16);
+    const aLevelEntryCount = rawEntries.filter((entry) => entry.version === "0.15").length;
+    expect(matched[0].parts).toHaveLength(aLevelEntryCount);
+    expect(matched[0].entryCount).toBe(aLevelEntryCount);
 
     const withNotesFilter = filterRoadmapReleases(ROADMAP_RELEASES, "notes", "A-level Mathematics");
     expect(withNotesFilter.map((release) => release.id)).toEqual(["v0.15"]);

@@ -5,7 +5,7 @@
   "subject": "Spanish",
   "spec": "1SP1H",
   "tier": "Higher",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.1",
       "title": "My Personal World — At a glance",
       "slug": "1SP1H-my-personal-world",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.2",
       "title": "My Personal World — Vocabulary for this thematic context",
       "slug": "1SP1H-my-personal-world-part-2",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.3",
       "title": "My Personal World — Worked example",
       "slug": "1SP1H-my-personal-world-part-3",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.4",
       "title": "Lifestyle and Wellbeing — At a glance",
       "slug": "1SP1H-lifestyle-and-wellbeing",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.5",
       "title": "Lifestyle and Wellbeing — Vocabulary for this thematic context",
       "slug": "1SP1H-lifestyle-and-wellbeing-part-2",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.6",
       "title": "Lifestyle and Wellbeing — Worked example",
       "slug": "1SP1H-lifestyle-and-wellbeing-part-3",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.7",
       "title": "My Neighbourhood — At a glance",
       "slug": "1SP1H-my-neighbourhood",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.8",
       "title": "My Neighbourhood — Vocabulary for this thematic context",
       "slug": "1SP1H-my-neighbourhood-part-2",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.9",
       "title": "My Neighbourhood — Worked example",
       "slug": "1SP1H-my-neighbourhood-part-3",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.10",
       "title": "Media and Technology — At a glance",
       "slug": "1SP1H-media-and-technology",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.11",
       "title": "Media and Technology — Vocabulary for this thematic context",
       "slug": "1SP1H-media-and-technology-part-2",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.12",
       "title": "Media and Technology — Worked example",
       "slug": "1SP1H-media-and-technology-part-3",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.13",
       "title": "Studying and My Future — At a glance",
       "slug": "1SP1H-studying-and-my-future",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.14",
       "title": "Studying and My Future — Vocabulary for this thematic context",
       "slug": "1SP1H-studying-and-my-future-part-2",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.15",
       "title": "Studying and My Future — Worked example",
       "slug": "1SP1H-studying-and-my-future-part-3",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.16",
       "title": "Travel and Tourism — At a glance",
       "slug": "1SP1H-travel-and-tourism",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.17",
       "title": "Travel and Tourism — Vocabulary for this thematic context",
       "slug": "1SP1H-travel-and-tourism-part-2",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.18",
       "title": "Travel and Tourism — Worked example",
       "slug": "1SP1H-travel-and-tourism-part-3",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.19",
       "title": "Paper 1: Speaking Exam Technique — At a glance",
       "slug": "1SP1H-paper-1-speaking",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.20",
       "title": "Paper 1: Speaking Exam Technique — Picture task and conversation",
       "slug": "1SP1H-paper-1-speaking-part-2",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.21",
       "title": "Paper 1: Speaking Exam Technique — Worked example",
       "slug": "1SP1H-paper-1-speaking-part-3",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.22",
       "title": "Paper 2: Listening Exam Technique — At a glance",
       "slug": "1SP1H-paper-2-listening",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.23",
       "title": "Paper 2: Listening Exam Technique — Section B: dictation",
       "slug": "1SP1H-paper-2-listening-part-2",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.24",
       "title": "Paper 2: Listening Exam Technique — Exam tips",
       "slug": "1SP1H-paper-2-listening-part-3",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.25",
       "title": "Paper 3: Reading Exam Technique — At a glance",
       "slug": "1SP1H-paper-3-reading",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.26",
       "title": "Paper 3: Reading Exam Technique — Section B: translation into English",
       "slug": "1SP1H-paper-3-reading-part-2",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.27",
       "title": "Paper 3: Reading Exam Technique — Exam tips",
       "slug": "1SP1H-paper-3-reading-part-3",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.28",
       "title": "Paper 4: Writing Exam Technique — At a glance",
       "slug": "1SP1H-paper-4-writing",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.29",
       "title": "Paper 4: Writing Exam Technique — Writing accurately",
       "slug": "1SP1H-paper-4-writing-part-2",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.30",
       "title": "Paper 4: Writing Exam Technique — Exam tips",
       "slug": "1SP1H-paper-4-writing-part-3",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.31",
       "title": "Grammar and Vocabulary Guide — At a glance",
       "slug": "1SP1H-grammar-and-vocabulary-guide",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.32",
       "title": "Grammar and Vocabulary Guide — Other Higher-tier structures",
       "slug": "1SP1H-grammar-and-vocabulary-guide-part-2",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1SP1H",
+      "specCode": "1SP1H.33",
       "title": "Grammar and Vocabulary Guide — Exam tips",
       "slug": "1SP1H-grammar-and-vocabulary-guide-part-3",
       "order": 34,

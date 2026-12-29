@@ -4,7 +4,7 @@
   "board": "OCR",
   "subject": "Physical Education",
   "spec": "J587",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "J587/01",
+      "specCode": "J587/01.1",
       "title": "Component 01 Overview: Physical Factors: At a glance",
       "slug": "J587-component-1-overview-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Component 01 Overview: Physical Factors"
     },
     {
-      "specCode": "J587/01",
+      "specCode": "J587/01.2",
       "title": "Component 01 Overview: Physical Factors: Making links",
       "slug": "J587-component-1-overview-making-links",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Component 01 Overview: Physical Factors"
     },
     {
-      "specCode": "J587/01",
+      "specCode": "J587/01.3",
       "title": "Component 01 Overview: Physical Factors: Exam tips",
       "slug": "J587-component-1-overview-exam-tips",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Component 01 Overview: Physical Factors"
     },
     {
-      "specCode": "1.1",
+      "specCode": "1.1.1",
       "title": "Applied Anatomy and Physiology: At a glance",
       "slug": "J587-applied-anatomy-and-physiology-at-a-glance",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "1.1",
+      "specCode": "1.1.2",
       "title": "Applied Anatomy and Physiology: The respiratory system",
       "slug": "J587-applied-anatomy-and-physiology-the-respiratory-system",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "1.1",
+      "specCode": "1.1.3",
       "title": "Applied Anatomy and Physiology: Worked example",
       "slug": "J587-applied-anatomy-and-physiology-worked-example",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Applied Anatomy and Physiology"
     },
     {
-      "specCode": "1.2",
+      "specCode": "1.2.1",
       "title": "Physical Training: At a glance",
       "slug": "J587-physical-training-at-a-glance",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Physical Training"
     },
     {
-      "specCode": "1.2",
+      "specCode": "1.2.2",
       "title": "Physical Training: Principles of training",
       "slug": "J587-physical-training-principles-of-training",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Physical Training"
     },
     {
-      "specCode": "1.2",
+      "specCode": "1.2.3",
       "title": "Physical Training: Worked example",
       "slug": "J587-physical-training-worked-example",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Physical Training"
     },
     {
-      "specCode": "J587/02",
+      "specCode": "J587/02.1",
       "title": "Component 02 Overview: Socio-cultural Issues and Sports Psychology: At a glance",
       "slug": "J587-component-2-overview-at-a-glance",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Component 02 Overview: Socio-cultural Issues and Sports Psychology"
     },
     {
-      "specCode": "J587/02",
+      "specCode": "J587/02.2",
       "title": "Component 02 Overview: Socio-cultural Issues and Sports Psychology: 3 Health, fitness and well-being",
       "slug": "J587-component-2-overview-3-health-fitness-and-well-being",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Component 02 Overview: Socio-cultural Issues and Sports Psychology"
     },
     {
-      "specCode": "J587/02",
+      "specCode": "J587/02.3",
       "title": "Component 02 Overview: Socio-cultural Issues and Sports Psychology: Exam tips",
       "slug": "J587-component-2-overview-exam-tips",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Component 02 Overview: Socio-cultural Issues and Sports Psychology"
     },
     {
-      "specCode": "2.1",
+      "specCode": "2.1.1",
       "title": "Socio-cultural Influences: At a glance",
       "slug": "J587-socio-cultural-influences-at-a-glance",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Socio-cultural Influences"
     },
     {
-      "specCode": "2.1",
+      "specCode": "2.1.2",
       "title": "Socio-cultural Influences: Technology in sport",
       "slug": "J587-socio-cultural-influences-technology-in-sport",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Socio-cultural Influences"
     },
     {
-      "specCode": "2.1",
+      "specCode": "2.1.3",
       "title": "Socio-cultural Influences: Worked example",
       "slug": "J587-socio-cultural-influences-worked-example",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Socio-cultural Influences"
     },
     {
-      "specCode": "2.2",
+      "specCode": "2.2.1",
       "title": "Sports Psychology: At a glance",
       "slug": "J587-sports-psychology-at-a-glance",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Sports Psychology"
     },
     {
-      "specCode": "2.2",
+      "specCode": "2.2.2",
       "title": "Sports Psychology: Feedback",
       "slug": "J587-sports-psychology-feedback",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Sports Psychology"
     },
     {
-      "specCode": "2.2",
+      "specCode": "2.2.3",
       "title": "Sports Psychology: Worked example",
       "slug": "J587-sports-psychology-worked-example",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Sports Psychology"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.1",
       "title": "Health, Fitness and Well-being: At a glance",
       "slug": "J587-health-fitness-and-wellbeing-at-a-glance",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Health, Fitness and Well-being"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.2",
       "title": "Health, Fitness and Well-being: Diet and nutrition",
       "slug": "J587-health-fitness-and-wellbeing-diet-and-nutrition",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Health, Fitness and Well-being"
     },
     {
-      "specCode": "2.3",
+      "specCode": "2.3.3",
       "title": "Health, Fitness and Well-being: Worked example",
       "slug": "J587-health-fitness-and-wellbeing-worked-example",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Health, Fitness and Well-being"
     },
     {
-      "specCode": "J587/04",
+      "specCode": "J587/04.1",
       "title": "Practical Performances: At a glance",
       "slug": "J587-practical-performances-at-a-glance",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Practical Performances"
     },
     {
-      "specCode": "J587/04",
+      "specCode": "J587/04.2",
       "title": "Practical Performances: What is assessed",
       "slug": "J587-practical-performances-what-is-assessed",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Practical Performances"
     },
     {
-      "specCode": "J587/04",
+      "specCode": "J587/04.3",
       "title": "Practical Performances: Exam tips",
       "slug": "J587-practical-performances-exam-tips",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Practical Performances"
     },
     {
-      "specCode": "J587/05",
+      "specCode": "J587/05.1",
       "title": "Analysing and Evaluating Performance: At a glance",
       "slug": "J587-analysing-and-evaluating-performance-at-a-glance",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Analysing and Evaluating Performance"
     },
     {
-      "specCode": "J587/05",
+      "specCode": "J587/05.2",
       "title": "Analysing and Evaluating Performance: Making it specific and useful",
       "slug": "J587-analysing-and-evaluating-performance-making-it-specific-and-useful",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Analysing and Evaluating Performance"
     },
     {
-      "specCode": "J587/05",
+      "specCode": "J587/05.3",
       "title": "Analysing and Evaluating Performance: Exam tips",
       "slug": "J587-analysing-and-evaluating-performance-exam-tips",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Analysing and Evaluating Performance"
     },
     {
-      "specCode": "Both papers",
+      "specCode": "Both papers.1",
       "title": "Use of Data and Exam Skills: At a glance",
       "slug": "J587-use-of-data-and-exam-skills-at-a-glance",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Use of Data and Exam Skills"
     },
     {
-      "specCode": "Both papers",
+      "specCode": "Both papers.2",
       "title": "Use of Data and Exam Skills: Common calculations",
       "slug": "J587-use-of-data-and-exam-skills-common-calculations",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Use of Data and Exam Skills"
     },
     {
-      "specCode": "Both papers",
+      "specCode": "Both papers.3",
       "title": "Use of Data and Exam Skills: Worked example",
       "slug": "J587-use-of-data-and-exam-skills-worked-example",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Use of Data and Exam Skills"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.1",
       "title": "Exam Planning and Timing: At a glance",
       "slug": "J587-exam-planning-and-timing-at-a-glance",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.2",
       "title": "Exam Planning and Timing: Prepare the practical and AEP early",
       "slug": "J587-exam-planning-and-timing-prepare-the-practical-and-aep-early",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.3",
       "title": "Exam Planning and Timing: Exam tips",
       "slug": "J587-exam-planning-and-timing-exam-tips",
       "order": 34,

@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.1",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 1. At a glance",
       "slug": "J411-paper-1-overview-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.2",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 2. What you need to know (part 1)",
       "slug": "J411-paper-1-overview-2-what-you-need-to-know-part-1",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.3",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 2. What you need to know (part 2)",
       "slug": "J411-paper-1-overview-2-what-you-need-to-know-part-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.4",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 2. What you need to know (part 3)",
       "slug": "J411-paper-1-overview-2-what-you-need-to-know-part-3",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.5",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 3. What the examiner wants",
       "slug": "J411-paper-1-overview-3-what-the-examiner-wants",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.6",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 4. Mark scheme in plain words (part 1)",
       "slug": "J411-paper-1-overview-4-mark-scheme-in-plain-words-part-1",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.7",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 4. Mark scheme in plain words (part 2)",
       "slug": "J411-paper-1-overview-4-mark-scheme-in-plain-words-part-2",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.8",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 5. Worked example",
       "slug": "J411-paper-1-overview-5-worked-example",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.9",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 6. Exam tips",
       "slug": "J411-paper-1-overview-6-exam-tips",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.10",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 7. Common mistakes",
       "slug": "J411-paper-1-overview-7-common-mistakes",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.11",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 8. Key terms",
       "slug": "J411-paper-1-overview-8-key-terms",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.12",
       "title": "Paper 1 Overview: British History (Thematic and Depth Studies): 9. Specification links",
       "slug": "J411-paper-1-overview-9-specification-links",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.13",
       "title": "Paper 2 Overview: History Around Us: 1. At a glance",
       "slug": "J411-paper-2-overview-1-at-a-glance",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.14",
       "title": "Paper 2 Overview: History Around Us: 2. What you need to know (part 1)",
       "slug": "J411-paper-2-overview-2-what-you-need-to-know-part-1",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.15",
       "title": "Paper 2 Overview: History Around Us: 2. What you need to know (part 2)",
       "slug": "J411-paper-2-overview-2-what-you-need-to-know-part-2",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.16",
       "title": "Paper 2 Overview: History Around Us: 2. What you need to know (part 3)",
       "slug": "J411-paper-2-overview-2-what-you-need-to-know-part-3",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.17",
       "title": "Paper 2 Overview: History Around Us: 2. What you need to know (part 4)",
       "slug": "J411-paper-2-overview-2-what-you-need-to-know-part-4",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.18",
       "title": "Paper 2 Overview: History Around Us: 3. What the examiner wants",
       "slug": "J411-paper-2-overview-3-what-the-examiner-wants",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.19",
       "title": "Paper 2 Overview: History Around Us: 4. Mark scheme in plain words",
       "slug": "J411-paper-2-overview-4-mark-scheme-in-plain-words",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.20",
       "title": "Paper 2 Overview: History Around Us: 5. Worked example (part 1)",
       "slug": "J411-paper-2-overview-5-worked-example-part-1",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.21",
       "title": "Paper 2 Overview: History Around Us: 5. Worked example (part 2)",
       "slug": "J411-paper-2-overview-5-worked-example-part-2",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.22",
       "title": "Paper 2 Overview: History Around Us: 6. Exam tips",
       "slug": "J411-paper-2-overview-6-exam-tips",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.23",
       "title": "Paper 2 Overview: History Around Us: 7. Common mistakes",
       "slug": "J411-paper-2-overview-7-common-mistakes",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.24",
       "title": "Paper 2 Overview: History Around Us: 8. Key terms",
       "slug": "J411-paper-2-overview-8-key-terms",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.25",
       "title": "Paper 2 Overview: History Around Us: 9. Specification links",
       "slug": "J411-paper-2-overview-9-specification-links",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.26",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 1. At a glance",
       "slug": "J411-paper-3-overview-1-at-a-glance",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.27",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 2. What you need to know (part 1)",
       "slug": "J411-paper-3-overview-2-what-you-need-to-know-part-1",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.28",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 2. What you need to know (part 2)",
       "slug": "J411-paper-3-overview-2-what-you-need-to-know-part-2",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.29",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 2. What you need to know (part 3)",
       "slug": "J411-paper-3-overview-2-what-you-need-to-know-part-3",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.30",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 3. What the examiner wants",
       "slug": "J411-paper-3-overview-3-what-the-examiner-wants",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.31",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 4. Mark scheme in plain words (part 1)",
       "slug": "J411-paper-3-overview-4-mark-scheme-in-plain-words-part-1",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.32",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 4. Mark scheme in plain words (part 2)",
       "slug": "J411-paper-3-overview-4-mark-scheme-in-plain-words-part-2",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.33",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 5. Worked example (part 1)",
       "slug": "J411-paper-3-overview-5-worked-example-part-1",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.34",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 5. Worked example (part 2)",
       "slug": "J411-paper-3-overview-5-worked-example-part-2",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.35",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 6. Exam tips",
       "slug": "J411-paper-3-overview-6-exam-tips",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.36",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 7. Common mistakes",
       "slug": "J411-paper-3-overview-7-common-mistakes",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.37",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 8. Key terms",
       "slug": "J411-paper-3-overview-8-key-terms",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.38",
       "title": "Paper 3 Overview: World History (Period and Depth Studies): 9. Specification links",
       "slug": "J411-paper-3-overview-9-specification-links",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.39",
       "title": "Thematic Study: Skills for Any Option: Topic overview",
       "slug": "J411-thematic-study-topic-overview",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.40",
       "title": "Thematic Study: Skills for Any Option: 1. At a glance",
       "slug": "J411-thematic-study-1-at-a-glance",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.41",
       "title": "Thematic Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J411-thematic-study-2-what-you-need-to-know-part-1",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.42",
       "title": "Thematic Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J411-thematic-study-2-what-you-need-to-know-part-2",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.43",
       "title": "Thematic Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J411-thematic-study-2-what-you-need-to-know-part-3",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.44",
       "title": "Thematic Study: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J411-thematic-study-2-what-you-need-to-know-part-4",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.45",
       "title": "Thematic Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J411-thematic-study-3-what-the-examiner-wants",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.46",
       "title": "Thematic Study: Skills for Any Option: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-thematic-study-4-mark-scheme-in-plain-words-part-1",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.47",
       "title": "Thematic Study: Skills for Any Option: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-thematic-study-4-mark-scheme-in-plain-words-part-2",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.48",
       "title": "Thematic Study: Skills for Any Option: 5. Worked example (part 1)",
       "slug": "J411-thematic-study-5-worked-example-part-1",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.49",
       "title": "Thematic Study: Skills for Any Option: 5. Worked example (part 2)",
       "slug": "J411-thematic-study-5-worked-example-part-2",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.50",
       "title": "Thematic Study: Skills for Any Option: 5. Worked example (part 3)",
       "slug": "J411-thematic-study-5-worked-example-part-3",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.51",
       "title": "Thematic Study: Skills for Any Option: 6. Exam tips",
       "slug": "J411-thematic-study-6-exam-tips",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.52",
       "title": "Thematic Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J411-thematic-study-7-common-mistakes",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.53",
       "title": "Thematic Study: Skills for Any Option: 8. Key terms",
       "slug": "J411-thematic-study-8-key-terms",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.54",
       "title": "Thematic Study: Skills for Any Option: 9. Specification links",
       "slug": "J411-thematic-study-9-specification-links",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.55",
       "title": "British Depth Study: Skills for Any Option: Topic overview",
       "slug": "J411-british-depth-study-topic-overview",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.56",
       "title": "British Depth Study: Skills for Any Option: 1. At a glance",
       "slug": "J411-british-depth-study-1-at-a-glance",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.57",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-1",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.58",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-2",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.59",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-3",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.60",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-4",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.61",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 5)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-5",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.62",
       "title": "British Depth Study: Skills for Any Option: 2. What you need to know (part 6)",
       "slug": "J411-british-depth-study-2-what-you-need-to-know-part-6",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.63",
       "title": "British Depth Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J411-british-depth-study-3-what-the-examiner-wants",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.64",
       "title": "British Depth Study: Skills for Any Option: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-british-depth-study-4-mark-scheme-in-plain-words-part-1",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.65",
       "title": "British Depth Study: Skills for Any Option: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-british-depth-study-4-mark-scheme-in-plain-words-part-2",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.66",
       "title": "British Depth Study: Skills for Any Option: 5. Worked example (part 1)",
       "slug": "J411-british-depth-study-5-worked-example-part-1",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.67",
       "title": "British Depth Study: Skills for Any Option: 5. Worked example (part 2)",
       "slug": "J411-british-depth-study-5-worked-example-part-2",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.68",
       "title": "British Depth Study: Skills for Any Option: 6. Exam tips",
       "slug": "J411-british-depth-study-6-exam-tips",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.69",
       "title": "British Depth Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J411-british-depth-study-7-common-mistakes",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.70",
       "title": "British Depth Study: Skills for Any Option: 8. Key terms",
       "slug": "J411-british-depth-study-8-key-terms",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.71",
       "title": "British Depth Study: Skills for Any Option: 9. Specification links",
       "slug": "J411-british-depth-study-9-specification-links",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.72",
       "title": "History Around Us: Site Study Skills for Any Site: Topic overview",
       "slug": "J411-history-around-us-topic-overview",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.73",
       "title": "History Around Us: Site Study Skills for Any Site: 1. At a glance",
       "slug": "J411-history-around-us-1-at-a-glance",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.74",
       "title": "History Around Us: Site Study Skills for Any Site: 2. What you need to know (part 1)",
       "slug": "J411-history-around-us-2-what-you-need-to-know-part-1",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.75",
       "title": "History Around Us: Site Study Skills for Any Site: 2. What you need to know (part 2)",
       "slug": "J411-history-around-us-2-what-you-need-to-know-part-2",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.76",
       "title": "History Around Us: Site Study Skills for Any Site: 2. What you need to know (part 3)",
       "slug": "J411-history-around-us-2-what-you-need-to-know-part-3",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.77",
       "title": "History Around Us: Site Study Skills for Any Site: 2. What you need to know (part 4)",
       "slug": "J411-history-around-us-2-what-you-need-to-know-part-4",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.78",
       "title": "History Around Us: Site Study Skills for Any Site: 3. What the examiner wants",
       "slug": "J411-history-around-us-3-what-the-examiner-wants",
       "order": 79,
@@ -1113,7 +1113,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.79",
       "title": "History Around Us: Site Study Skills for Any Site: 4. Mark scheme in plain words",
       "slug": "J411-history-around-us-4-mark-scheme-in-plain-words",
       "order": 80,
@@ -1127,7 +1127,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.80",
       "title": "History Around Us: Site Study Skills for Any Site: 5. Worked example (part 1)",
       "slug": "J411-history-around-us-5-worked-example-part-1",
       "order": 81,
@@ -1141,7 +1141,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.81",
       "title": "History Around Us: Site Study Skills for Any Site: 5. Worked example (part 2)",
       "slug": "J411-history-around-us-5-worked-example-part-2",
       "order": 82,
@@ -1155,7 +1155,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.82",
       "title": "History Around Us: Site Study Skills for Any Site: 6. Exam tips",
       "slug": "J411-history-around-us-6-exam-tips",
       "order": 83,
@@ -1169,7 +1169,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.83",
       "title": "History Around Us: Site Study Skills for Any Site: 7. Common mistakes",
       "slug": "J411-history-around-us-7-common-mistakes",
       "order": 84,
@@ -1183,7 +1183,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.84",
       "title": "History Around Us: Site Study Skills for Any Site: 8. Key terms",
       "slug": "J411-history-around-us-8-key-terms",
       "order": 85,
@@ -1197,7 +1197,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.85",
       "title": "History Around Us: Site Study Skills for Any Site: 9. Specification links",
       "slug": "J411-history-around-us-9-specification-links",
       "order": 86,
@@ -1211,7 +1211,7 @@
       "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.86",
       "title": "World Period Study: Skills for Any Option: Topic overview",
       "slug": "J411-world-period-study-topic-overview",
       "order": 87,
@@ -1225,7 +1225,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.87",
       "title": "World Period Study: Skills for Any Option: 1. At a glance",
       "slug": "J411-world-period-study-1-at-a-glance",
       "order": 88,
@@ -1239,7 +1239,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.88",
       "title": "World Period Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J411-world-period-study-2-what-you-need-to-know-part-1",
       "order": 89,
@@ -1253,7 +1253,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.89",
       "title": "World Period Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J411-world-period-study-2-what-you-need-to-know-part-2",
       "order": 90,
@@ -1267,7 +1267,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.90",
       "title": "World Period Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J411-world-period-study-2-what-you-need-to-know-part-3",
       "order": 91,
@@ -1281,7 +1281,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.91",
       "title": "World Period Study: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J411-world-period-study-2-what-you-need-to-know-part-4",
       "order": 92,
@@ -1295,7 +1295,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.92",
       "title": "World Period Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J411-world-period-study-3-what-the-examiner-wants",
       "order": 93,
@@ -1309,7 +1309,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.93",
       "title": "World Period Study: Skills for Any Option: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-world-period-study-4-mark-scheme-in-plain-words-part-1",
       "order": 94,
@@ -1323,7 +1323,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.94",
       "title": "World Period Study: Skills for Any Option: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-world-period-study-4-mark-scheme-in-plain-words-part-2",
       "order": 95,
@@ -1337,7 +1337,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.95",
       "title": "World Period Study: Skills for Any Option: 5. Worked example (part 1)",
       "slug": "J411-world-period-study-5-worked-example-part-1",
       "order": 96,
@@ -1351,7 +1351,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.96",
       "title": "World Period Study: Skills for Any Option: 5. Worked example (part 2)",
       "slug": "J411-world-period-study-5-worked-example-part-2",
       "order": 97,
@@ -1365,7 +1365,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.97",
       "title": "World Period Study: Skills for Any Option: 6. Exam tips",
       "slug": "J411-world-period-study-6-exam-tips",
       "order": 98,
@@ -1379,7 +1379,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.98",
       "title": "World Period Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J411-world-period-study-7-common-mistakes",
       "order": 99,
@@ -1393,7 +1393,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.99",
       "title": "World Period Study: Skills for Any Option: 8. Key terms",
       "slug": "J411-world-period-study-8-key-terms",
       "order": 100,
@@ -1407,7 +1407,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.100",
       "title": "World Period Study: Skills for Any Option: 9. Specification links",
       "slug": "J411-world-period-study-9-specification-links",
       "order": 101,
@@ -1421,7 +1421,7 @@
       "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.101",
       "title": "World Depth Study: Skills for Any Option: Topic overview",
       "slug": "J411-world-depth-study-topic-overview",
       "order": 102,
@@ -1435,7 +1435,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.102",
       "title": "World Depth Study: Skills for Any Option: 1. At a glance",
       "slug": "J411-world-depth-study-1-at-a-glance",
       "order": 103,
@@ -1449,7 +1449,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.103",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-1",
       "order": 104,
@@ -1463,7 +1463,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.104",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-2",
       "order": 105,
@@ -1477,7 +1477,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.105",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-3",
       "order": 106,
@@ -1491,7 +1491,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.106",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-4",
       "order": 107,
@@ -1505,7 +1505,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.107",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 5)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-5",
       "order": 108,
@@ -1519,7 +1519,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.108",
       "title": "World Depth Study: Skills for Any Option: 2. What you need to know (part 6)",
       "slug": "J411-world-depth-study-2-what-you-need-to-know-part-6",
       "order": 109,
@@ -1533,7 +1533,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.109",
       "title": "World Depth Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J411-world-depth-study-3-what-the-examiner-wants",
       "order": 110,
@@ -1547,7 +1547,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.110",
       "title": "World Depth Study: Skills for Any Option: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-world-depth-study-4-mark-scheme-in-plain-words-part-1",
       "order": 111,
@@ -1561,7 +1561,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.111",
       "title": "World Depth Study: Skills for Any Option: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-world-depth-study-4-mark-scheme-in-plain-words-part-2",
       "order": 112,
@@ -1575,7 +1575,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.112",
       "title": "World Depth Study: Skills for Any Option: 5. Worked example (part 1)",
       "slug": "J411-world-depth-study-5-worked-example-part-1",
       "order": 113,
@@ -1589,7 +1589,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.113",
       "title": "World Depth Study: Skills for Any Option: 5. Worked example (part 2)",
       "slug": "J411-world-depth-study-5-worked-example-part-2",
       "order": 114,
@@ -1603,7 +1603,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.114",
       "title": "World Depth Study: Skills for Any Option: 6. Exam tips",
       "slug": "J411-world-depth-study-6-exam-tips",
       "order": 115,
@@ -1617,7 +1617,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.115",
       "title": "World Depth Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J411-world-depth-study-7-common-mistakes",
       "order": 116,
@@ -1631,7 +1631,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.116",
       "title": "World Depth Study: Skills for Any Option: 8. Key terms",
       "slug": "J411-world-depth-study-8-key-terms",
       "order": 117,
@@ -1645,7 +1645,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.117",
       "title": "World Depth Study: Skills for Any Option: 9. Specification links",
       "slug": "J411-world-depth-study-9-specification-links",
       "order": 118,
@@ -1659,7 +1659,7 @@
       "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.118",
       "title": "Sources and Interpretations: Exam Method: Topic overview",
       "slug": "J411-sources-and-interpretations-topic-overview",
       "order": 119,
@@ -1673,7 +1673,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.119",
       "title": "Sources and Interpretations: Exam Method: 1. At a glance (part 1)",
       "slug": "J411-sources-and-interpretations-1-at-a-glance-part-1",
       "order": 120,
@@ -1687,7 +1687,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.120",
       "title": "Sources and Interpretations: Exam Method: 1. At a glance (part 2)",
       "slug": "J411-sources-and-interpretations-1-at-a-glance-part-2",
       "order": 121,
@@ -1701,7 +1701,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.121",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 1)",
       "slug": "J411-sources-and-interpretations-2-what-you-need-to-know-part-1",
       "order": 122,
@@ -1715,7 +1715,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.122",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 2)",
       "slug": "J411-sources-and-interpretations-2-what-you-need-to-know-part-2",
       "order": 123,
@@ -1729,7 +1729,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.123",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 3)",
       "slug": "J411-sources-and-interpretations-2-what-you-need-to-know-part-3",
       "order": 124,
@@ -1743,7 +1743,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.124",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 4)",
       "slug": "J411-sources-and-interpretations-2-what-you-need-to-know-part-4",
       "order": 125,
@@ -1757,7 +1757,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.125",
       "title": "Sources and Interpretations: Exam Method: 3. What the examiner wants",
       "slug": "J411-sources-and-interpretations-3-what-the-examiner-wants",
       "order": 126,
@@ -1771,7 +1771,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.126",
       "title": "Sources and Interpretations: Exam Method: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-sources-and-interpretations-4-mark-scheme-in-plain-words-part-1",
       "order": 127,
@@ -1785,7 +1785,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.127",
       "title": "Sources and Interpretations: Exam Method: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-sources-and-interpretations-4-mark-scheme-in-plain-words-part-2",
       "order": 128,
@@ -1799,7 +1799,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.128",
       "title": "Sources and Interpretations: Exam Method: 5. Worked example (part 1)",
       "slug": "J411-sources-and-interpretations-5-worked-example-part-1",
       "order": 129,
@@ -1813,7 +1813,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.129",
       "title": "Sources and Interpretations: Exam Method: 5. Worked example (part 2)",
       "slug": "J411-sources-and-interpretations-5-worked-example-part-2",
       "order": 130,
@@ -1827,7 +1827,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.130",
       "title": "Sources and Interpretations: Exam Method: 5. Worked example (part 3)",
       "slug": "J411-sources-and-interpretations-5-worked-example-part-3",
       "order": 131,
@@ -1841,7 +1841,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.131",
       "title": "Sources and Interpretations: Exam Method: 6. Exam tips",
       "slug": "J411-sources-and-interpretations-6-exam-tips",
       "order": 132,
@@ -1855,7 +1855,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.132",
       "title": "Sources and Interpretations: Exam Method: 7. Common mistakes",
       "slug": "J411-sources-and-interpretations-7-common-mistakes",
       "order": 133,
@@ -1869,7 +1869,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.133",
       "title": "Sources and Interpretations: Exam Method: 8. Key terms",
       "slug": "J411-sources-and-interpretations-8-key-terms",
       "order": 134,
@@ -1883,7 +1883,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.134",
       "title": "Sources and Interpretations: Exam Method: 9. Specification links",
       "slug": "J411-sources-and-interpretations-9-specification-links",
       "order": 135,
@@ -1897,7 +1897,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.135",
       "title": "Significance, Change and Continuity: Exam Method: 1. At a glance (part 1)",
       "slug": "J411-significance-change-and-continuity-1-at-a-glance-part-1",
       "order": 136,
@@ -1911,7 +1911,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.136",
       "title": "Significance, Change and Continuity: Exam Method: 1. At a glance (part 2)",
       "slug": "J411-significance-change-and-continuity-1-at-a-glance-part-2",
       "order": 137,
@@ -1925,7 +1925,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.137",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 1)",
       "slug": "J411-significance-change-and-continuity-2-what-you-need-to-know-part-1",
       "order": 138,
@@ -1939,7 +1939,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.138",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 2)",
       "slug": "J411-significance-change-and-continuity-2-what-you-need-to-know-part-2",
       "order": 139,
@@ -1953,7 +1953,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.139",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 3)",
       "slug": "J411-significance-change-and-continuity-2-what-you-need-to-know-part-3",
       "order": 140,
@@ -1967,7 +1967,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.140",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 4)",
       "slug": "J411-significance-change-and-continuity-2-what-you-need-to-know-part-4",
       "order": 141,
@@ -1981,7 +1981,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.141",
       "title": "Significance, Change and Continuity: Exam Method: 3. What the examiner wants",
       "slug": "J411-significance-change-and-continuity-3-what-the-examiner-wants",
       "order": 142,
@@ -1995,7 +1995,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.142",
       "title": "Significance, Change and Continuity: Exam Method: 4. Mark scheme in plain words",
       "slug": "J411-significance-change-and-continuity-4-mark-scheme-in-plain-words",
       "order": 143,
@@ -2009,7 +2009,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.143",
       "title": "Significance, Change and Continuity: Exam Method: 5. Worked example (part 1)",
       "slug": "J411-significance-change-and-continuity-5-worked-example-part-1",
       "order": 144,
@@ -2023,7 +2023,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.144",
       "title": "Significance, Change and Continuity: Exam Method: 5. Worked example (part 2)",
       "slug": "J411-significance-change-and-continuity-5-worked-example-part-2",
       "order": 145,
@@ -2037,7 +2037,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.145",
       "title": "Significance, Change and Continuity: Exam Method: 5. Worked example (part 3)",
       "slug": "J411-significance-change-and-continuity-5-worked-example-part-3",
       "order": 146,
@@ -2051,7 +2051,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.146",
       "title": "Significance, Change and Continuity: Exam Method: 6. Exam tips",
       "slug": "J411-significance-change-and-continuity-6-exam-tips",
       "order": 147,
@@ -2065,7 +2065,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.147",
       "title": "Significance, Change and Continuity: Exam Method: 7. Common mistakes",
       "slug": "J411-significance-change-and-continuity-7-common-mistakes",
       "order": 148,
@@ -2079,7 +2079,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.148",
       "title": "Significance, Change and Continuity: Exam Method: 8. Key terms",
       "slug": "J411-significance-change-and-continuity-8-key-terms",
       "order": 149,
@@ -2093,7 +2093,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.149",
       "title": "Significance, Change and Continuity: Exam Method: 9. Specification links",
       "slug": "J411-significance-change-and-continuity-9-specification-links",
       "order": 150,
@@ -2107,7 +2107,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.150",
       "title": "Exam Planning, Timing and Model Answers: 1. At a glance",
       "slug": "J411-exam-planning-and-timing-1-at-a-glance",
       "order": 151,
@@ -2121,7 +2121,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.151",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 1)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-1",
       "order": 152,
@@ -2135,7 +2135,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.152",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 2)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-2",
       "order": 153,
@@ -2149,7 +2149,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.153",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 3)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-3",
       "order": 154,
@@ -2163,7 +2163,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.154",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 4)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-4",
       "order": 155,
@@ -2177,7 +2177,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.155",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 5)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-5",
       "order": 156,
@@ -2191,7 +2191,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.156",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 6)",
       "slug": "J411-exam-planning-and-timing-2-what-you-need-to-know-part-6",
       "order": 157,
@@ -2205,7 +2205,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.157",
       "title": "Exam Planning, Timing and Model Answers: 3. What the examiner wants",
       "slug": "J411-exam-planning-and-timing-3-what-the-examiner-wants",
       "order": 158,
@@ -2219,7 +2219,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.158",
       "title": "Exam Planning, Timing and Model Answers: 4. Mark scheme in plain words (part 1)",
       "slug": "J411-exam-planning-and-timing-4-mark-scheme-in-plain-words-part-1",
       "order": 159,
@@ -2233,7 +2233,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.159",
       "title": "Exam Planning, Timing and Model Answers: 4. Mark scheme in plain words (part 2)",
       "slug": "J411-exam-planning-and-timing-4-mark-scheme-in-plain-words-part-2",
       "order": 160,
@@ -2247,7 +2247,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.160",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example (part 1)",
       "slug": "J411-exam-planning-and-timing-5-worked-example-part-1",
       "order": 161,
@@ -2261,7 +2261,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.161",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example (part 2)",
       "slug": "J411-exam-planning-and-timing-5-worked-example-part-2",
       "order": 162,
@@ -2275,7 +2275,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.162",
       "title": "Exam Planning, Timing and Model Answers: 6. Exam tips",
       "slug": "J411-exam-planning-and-timing-6-exam-tips",
       "order": 163,
@@ -2289,7 +2289,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.163",
       "title": "Exam Planning, Timing and Model Answers: 7. Common mistakes",
       "slug": "J411-exam-planning-and-timing-7-common-mistakes",
       "order": 164,
@@ -2303,7 +2303,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.164",
       "title": "Exam Planning, Timing and Model Answers: 8. Key terms",
       "slug": "J411-exam-planning-and-timing-8-key-terms",
       "order": 165,
@@ -2317,7 +2317,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J411",
+      "specCode": "J411.165",
       "title": "Exam Planning, Timing and Model Answers: 9. Specification links",
       "slug": "J411-exam-planning-and-timing-9-specification-links",
       "order": 166,

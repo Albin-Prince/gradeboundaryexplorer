@@ -5,7 +5,7 @@
   "subject": "Japanese",
   "spec": "1JA0F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.1",
       "title": "Theme 1: Identity and Culture: 3. What the examiner wants",
       "slug": "1JA0F-theme-1-identity-and-culture-3-what-the-examiner-wants",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.2",
       "title": "Theme 1: Identity and Culture: 6. Exam tips",
       "slug": "1JA0F-theme-1-identity-and-culture-6-exam-tips",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.3",
       "title": "Theme 1: Identity and Culture: ",
       "slug": "1JA0F-theme-1-identity-and-culture-part-1",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.4",
       "title": "Theme 1: Identity and Culture: What you need to know — Speaking",
       "slug": "1JA0F-theme-1-identity-and-culture-what-you-need-to-know-speaking",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.5",
       "title": "Theme 1: Identity and Culture: What you need to know — Vocabulary for this theme",
       "slug": "1JA0F-theme-1-identity-and-culture-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.6",
       "title": "Theme 2: Local Area, Holiday and Travel: 3. What the examiner wants",
       "slug": "1JA0F-theme-2-local-area-holiday-and-travel-3-what-the-examiner-wants",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.7",
       "title": "Theme 2: Local Area, Holiday and Travel: 6. Exam tips",
       "slug": "1JA0F-theme-2-local-area-holiday-and-travel-6-exam-tips",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.8",
       "title": "Theme 2: Local Area, Holiday and Travel: ",
       "slug": "1JA0F-theme-2-local-area-holiday-and-travel-part-1",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.9",
       "title": "Theme 2: Local Area, Holiday and Travel: What you need to know — Speaking",
       "slug": "1JA0F-theme-2-local-area-holiday-and-travel-what-you-need-to-know-speaking",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.10",
       "title": "Theme 2: Local Area, Holiday and Travel: What you need to know — Vocabulary for this theme",
       "slug": "1JA0F-theme-2-local-area-holiday-and-travel-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.11",
       "title": "Theme 3: School: 3. What the examiner wants",
       "slug": "1JA0F-theme-3-school-3-what-the-examiner-wants",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.12",
       "title": "Theme 3: School: 6. Exam tips",
       "slug": "1JA0F-theme-3-school-6-exam-tips",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.13",
       "title": "Theme 3: School: ",
       "slug": "1JA0F-theme-3-school-part-1",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.14",
       "title": "Theme 3: School: What you need to know — Speaking",
       "slug": "1JA0F-theme-3-school-what-you-need-to-know-speaking",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.15",
       "title": "Theme 3: School: What you need to know — Vocabulary for this theme",
       "slug": "1JA0F-theme-3-school-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.16",
       "title": "Theme 4: Future Aspirations, Study and Work: 3. What the examiner wants",
       "slug": "1JA0F-theme-4-future-aspirations-study-and-work-3-what-the-examiner-wants",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.17",
       "title": "Theme 4: Future Aspirations, Study and Work: 6. Exam tips",
       "slug": "1JA0F-theme-4-future-aspirations-study-and-work-6-exam-tips",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.18",
       "title": "Theme 4: Future Aspirations, Study and Work: ",
       "slug": "1JA0F-theme-4-future-aspirations-study-and-work-part-1",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.19",
       "title": "Theme 4: Future Aspirations, Study and Work: What you need to know — Speaking",
       "slug": "1JA0F-theme-4-future-aspirations-study-and-work-what-you-need-to-know-speaking",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.20",
       "title": "Theme 4: Future Aspirations, Study and Work: What you need to know — Vocabulary for this theme",
       "slug": "1JA0F-theme-4-future-aspirations-study-and-work-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.21",
       "title": "Theme 5: International and Global Dimension: 3. What the examiner wants",
       "slug": "1JA0F-theme-5-international-and-global-dimension-3-what-the-examiner-wants",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.22",
       "title": "Theme 5: International and Global Dimension: 6. Exam tips",
       "slug": "1JA0F-theme-5-international-and-global-dimension-6-exam-tips",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.23",
       "title": "Theme 5: International and Global Dimension: ",
       "slug": "1JA0F-theme-5-international-and-global-dimension-part-1",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.24",
       "title": "Theme 5: International and Global Dimension: What you need to know — Speaking",
       "slug": "1JA0F-theme-5-international-and-global-dimension-what-you-need-to-know-speaking",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.25",
       "title": "Theme 5: International and Global Dimension: What you need to know — Vocabulary for this theme",
       "slug": "1JA0F-theme-5-international-and-global-dimension-what-you-need-to-know-vocabulary-for-this-theme",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.26",
       "title": "Paper 1: Listening Exam Technique: 6. Exam tips",
       "slug": "1JA0F-paper-1-listening-6-exam-tips",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.27",
       "title": "Paper 1: Listening Exam Technique: ",
       "slug": "1JA0F-paper-1-listening-part-1",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.28",
       "title": "Paper 1: Listening Exam Technique: What you need to know — A task-by-task method",
       "slug": "1JA0F-paper-1-listening-what-you-need-to-know-a-task-by-task-method",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.29",
       "title": "Paper 1: Listening Exam Technique: What you need to know — Points-based marking",
       "slug": "1JA0F-paper-1-listening-what-you-need-to-know-points-based-marking",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.30",
       "title": "Paper 2: Speaking Exam Technique: 4. Mark scheme in plain words",
       "slug": "1JA0F-paper-2-speaking-4-mark-scheme-in-plain-words",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.31",
       "title": "Paper 2: Speaking Exam Technique: 7. Common mistakes",
       "slug": "1JA0F-paper-2-speaking-7-common-mistakes",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.32",
       "title": "Paper 2: Speaking Exam Technique: ",
       "slug": "1JA0F-paper-2-speaking-part-1",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.33",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Pronunciation, intonation and fluency",
       "slug": "1JA0F-paper-2-speaking-what-you-need-to-know-pronunciation-intonation-and-f",
       "order": 34,
@@ -484,7 +484,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.34",
       "title": "Paper 2: Speaking Exam Technique: What you need to know — Task 2: Picture-based task (24 marks)",
       "slug": "1JA0F-paper-2-speaking-what-you-need-to-know-task-2-picture-based-task-24-m",
       "order": 35,
@@ -498,7 +498,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.35",
       "title": "Paper 3: Reading Exam Technique: 3. What the examiner wants",
       "slug": "1JA0F-paper-3-reading-3-what-the-examiner-wants",
       "order": 36,
@@ -512,7 +512,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.36",
       "title": "Paper 3: Reading Exam Technique: 6. Exam tips",
       "slug": "1JA0F-paper-3-reading-6-exam-tips",
       "order": 37,
@@ -526,7 +526,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.37",
       "title": "Paper 3: Reading Exam Technique: ",
       "slug": "1JA0F-paper-3-reading-part-1",
       "order": 38,
@@ -540,7 +540,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.38",
       "title": "Paper 3: Reading Exam Technique: What you need to know — Question words and patterns",
       "slug": "1JA0F-paper-3-reading-what-you-need-to-know-question-words-and-patterns",
       "order": 39,
@@ -554,7 +554,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.39",
       "title": "Paper 4: Writing Exam Technique: 5. Worked example",
       "slug": "1JA0F-paper-4-writing-5-worked-example",
       "order": 40,
@@ -568,7 +568,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.40",
       "title": "Paper 4: Writing Exam Technique: 7. Common mistakes",
       "slug": "1JA0F-paper-4-writing-7-common-mistakes",
       "order": 41,
@@ -582,7 +582,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.41",
       "title": "Paper 4: Writing Exam Technique: ",
       "slug": "1JA0F-paper-4-writing-part-1",
       "order": 42,
@@ -596,7 +596,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.42",
       "title": "Paper 4: Writing Exam Technique: What you need to know — Accuracy checklist",
       "slug": "1JA0F-paper-4-writing-what-you-need-to-know-accuracy-checklist",
       "order": 43,
@@ -610,7 +610,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.43",
       "title": "Paper 4: Writing Exam Technique: What you need to know — Register and style",
       "slug": "1JA0F-paper-4-writing-what-you-need-to-know-register-and-style",
       "order": 44,
@@ -624,7 +624,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.44",
       "title": "Grammar and Vocabulary Guide: 5. Worked example",
       "slug": "1JA0F-grammar-and-vocabulary-guide-5-worked-example",
       "order": 45,
@@ -638,7 +638,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.45",
       "title": "Grammar and Vocabulary Guide: 8. Key terms",
       "slug": "1JA0F-grammar-and-vocabulary-guide-8-key-terms",
       "order": 46,
@@ -652,7 +652,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.46",
       "title": "Grammar and Vocabulary Guide: ",
       "slug": "1JA0F-grammar-and-vocabulary-guide-part-1",
       "order": 47,
@@ -666,7 +666,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.47",
       "title": "Grammar and Vocabulary Guide: What you need to know — 1. Polite verb forms",
       "slug": "1JA0F-grammar-and-vocabulary-guide-what-you-need-to-know-1-polite-verb-forms",
       "order": 48,
@@ -680,7 +680,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.48",
       "title": "Grammar and Vocabulary Guide: What you need to know — 3. Particles",
       "slug": "1JA0F-grammar-and-vocabulary-guide-what-you-need-to-know-3-particles",
       "order": 49,
@@ -694,7 +694,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.49",
       "title": "Grammar and Vocabulary Guide: What you need to know — 5. Time frames, wishes and requests",
       "slug": "1JA0F-grammar-and-vocabulary-guide-what-you-need-to-know-5-time-frames-wishes-and-reque",
       "order": 50,
@@ -708,7 +708,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.50",
       "title": "Grammar and Vocabulary Guide: What you need to know — 7. Vocabulary by the five themes",
       "slug": "1JA0F-grammar-and-vocabulary-guide-what-you-need-to-know-7-vocabulary-by-the-five-theme",
       "order": 51,
@@ -722,7 +722,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1JA0F",
+      "specCode": "1JA0F.51",
       "title": "Grammar and Vocabulary Guide: What you need to know — 9. Exam traps to avoid",
       "slug": "1JA0F-grammar-and-vocabulary-guide-what-you-need-to-know-9-exam-traps-to-avoid",
       "order": 52,

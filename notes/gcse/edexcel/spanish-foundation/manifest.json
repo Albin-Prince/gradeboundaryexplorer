@@ -5,7 +5,7 @@
   "subject": "Spanish",
   "spec": "1SP1F",
   "tier": "Foundation",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.1",
       "title": "My Personal World: Key content and concepts",
       "slug": "1SP1F-my-personal-world-key-content",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.2",
       "title": "My Personal World: Exam skills and worked examples",
       "slug": "1SP1F-my-personal-world-exam-skills",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.3",
       "title": "My Personal World: Revision, mistakes and key terms",
       "slug": "1SP1F-my-personal-world-revision",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "My Personal World"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.4",
       "title": "Lifestyle and Wellbeing: Key content and concepts",
       "slug": "1SP1F-lifestyle-and-wellbeing-key-content",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.5",
       "title": "Lifestyle and Wellbeing: Exam skills and worked examples",
       "slug": "1SP1F-lifestyle-and-wellbeing-exam-skills",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.6",
       "title": "Lifestyle and Wellbeing: Revision, mistakes and key terms",
       "slug": "1SP1F-lifestyle-and-wellbeing-revision",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Lifestyle and Wellbeing"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.7",
       "title": "My Neighbourhood: Key content and concepts",
       "slug": "1SP1F-my-neighbourhood-key-content",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.8",
       "title": "My Neighbourhood: Exam skills and worked examples",
       "slug": "1SP1F-my-neighbourhood-exam-skills",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.9",
       "title": "My Neighbourhood: Revision, mistakes and key terms",
       "slug": "1SP1F-my-neighbourhood-revision",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "My Neighbourhood"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.10",
       "title": "Media and Technology: Key content and concepts",
       "slug": "1SP1F-media-and-technology-key-content",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.11",
       "title": "Media and Technology: Exam skills and worked examples",
       "slug": "1SP1F-media-and-technology-exam-skills",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.12",
       "title": "Media and Technology: Revision, mistakes and key terms",
       "slug": "1SP1F-media-and-technology-revision",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Media and Technology"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.13",
       "title": "Studying and My Future: Key content and concepts",
       "slug": "1SP1F-studying-and-my-future-key-content",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.14",
       "title": "Studying and My Future: Exam skills and worked examples",
       "slug": "1SP1F-studying-and-my-future-exam-skills",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.15",
       "title": "Studying and My Future: Revision, mistakes and key terms",
       "slug": "1SP1F-studying-and-my-future-revision",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "Studying and My Future"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.16",
       "title": "Travel and Tourism: Key content and concepts",
       "slug": "1SP1F-travel-and-tourism-key-content",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.17",
       "title": "Travel and Tourism: Exam skills and worked examples",
       "slug": "1SP1F-travel-and-tourism-exam-skills",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.18",
       "title": "Travel and Tourism: Revision, mistakes and key terms",
       "slug": "1SP1F-travel-and-tourism-revision",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Travel and Tourism"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.19",
       "title": "Paper 1: Speaking Exam Technique: Key content and concepts",
       "slug": "1SP1F-paper-1-speaking-key-content",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.20",
       "title": "Paper 1: Speaking Exam Technique: Exam skills and worked examples",
       "slug": "1SP1F-paper-1-speaking-exam-skills",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.21",
       "title": "Paper 1: Speaking Exam Technique: Revision, mistakes and key terms",
       "slug": "1SP1F-paper-1-speaking-revision",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.22",
       "title": "Paper 2: Listening Exam Technique: Key content and concepts",
       "slug": "1SP1F-paper-2-listening-key-content",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.23",
       "title": "Paper 2: Listening Exam Technique: Exam skills and worked examples",
       "slug": "1SP1F-paper-2-listening-exam-skills",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.24",
       "title": "Paper 2: Listening Exam Technique: Revision, mistakes and key terms",
       "slug": "1SP1F-paper-2-listening-revision",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.25",
       "title": "Paper 3: Reading Exam Technique: Key content and concepts",
       "slug": "1SP1F-paper-3-reading-key-content",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.26",
       "title": "Paper 3: Reading Exam Technique: Exam skills and worked examples",
       "slug": "1SP1F-paper-3-reading-exam-skills",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.27",
       "title": "Paper 3: Reading Exam Technique: Revision, mistakes and key terms",
       "slug": "1SP1F-paper-3-reading-revision",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.28",
       "title": "Paper 4: Writing Exam Technique: Key content and concepts",
       "slug": "1SP1F-paper-4-writing-key-content",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.29",
       "title": "Paper 4: Writing Exam Technique: Exam skills and worked examples",
       "slug": "1SP1F-paper-4-writing-exam-skills",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.30",
       "title": "Paper 4: Writing Exam Technique: Revision, mistakes and key terms",
       "slug": "1SP1F-paper-4-writing-revision",
       "order": 31,
@@ -442,7 +442,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.31",
       "title": "Grammar and Vocabulary Guide: Key content and concepts",
       "slug": "1SP1F-grammar-and-vocabulary-guide-key-content",
       "order": 32,
@@ -456,7 +456,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.32",
       "title": "Grammar and Vocabulary Guide: Exam skills and worked examples",
       "slug": "1SP1F-grammar-and-vocabulary-guide-exam-skills",
       "order": 33,
@@ -470,7 +470,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1SP1F",
+      "specCode": "1SP1F.33",
       "title": "Grammar and Vocabulary Guide: Revision, mistakes and key terms",
       "slug": "1SP1F-grammar-and-vocabulary-guide-revision",
       "order": 34,

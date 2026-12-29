@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Psychology",
   "spec": "1PS0",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.1",
       "title": "Development: Key content and concepts",
       "slug": "1PS0-topic-1-development-key-content",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.2",
       "title": "Development: Exam skills and worked examples",
       "slug": "1PS0-topic-1-development-exam-skills",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Topic 1",
+      "specCode": "Topic 1.3",
       "title": "Development: Revision, mistakes and key terms",
       "slug": "1PS0-topic-1-development-revision",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Development"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.1",
       "title": "Memory: Key content and concepts",
       "slug": "1PS0-topic-2-memory-key-content",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.2",
       "title": "Memory: Exam skills and worked examples",
       "slug": "1PS0-topic-2-memory-exam-skills",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Topic 2",
+      "specCode": "Topic 2.3",
       "title": "Memory: Revision, mistakes and key terms",
       "slug": "1PS0-topic-2-memory-revision",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Memory"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.1",
       "title": "Psychological Problems: Key content and concepts",
       "slug": "1PS0-topic-3-psychological-problems-key-content",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.2",
       "title": "Psychological Problems: Exam skills and worked examples",
       "slug": "1PS0-topic-3-psychological-problems-exam-skills",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Topic 3",
+      "specCode": "Topic 3.3",
       "title": "Psychological Problems: Revision, mistakes and key terms",
       "slug": "1PS0-topic-3-psychological-problems-revision",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Psychological Problems"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.1",
       "title": "Brain and Neuropsychology: Key content and concepts",
       "slug": "1PS0-topic-4-brain-and-neuropsychology-key-content",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Brain and Neuropsychology"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.2",
       "title": "Brain and Neuropsychology: Exam skills and worked examples",
       "slug": "1PS0-topic-4-brain-and-neuropsychology-exam-skills",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Brain and Neuropsychology"
     },
     {
-      "specCode": "Topic 4",
+      "specCode": "Topic 4.3",
       "title": "Brain and Neuropsychology: Revision, mistakes and key terms",
       "slug": "1PS0-topic-4-brain-and-neuropsychology-revision",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Brain and Neuropsychology"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.1",
       "title": "Social Influence: Key content and concepts",
       "slug": "1PS0-topic-5-social-influence-key-content",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.2",
       "title": "Social Influence: Exam skills and worked examples",
       "slug": "1PS0-topic-5-social-influence-exam-skills",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Topic 5",
+      "specCode": "Topic 5.3",
       "title": "Social Influence: Revision, mistakes and key terms",
       "slug": "1PS0-topic-5-social-influence-revision",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Social Influence"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.1",
       "title": "Criminal Psychology: Key content and concepts",
       "slug": "1PS0-topic-6-criminal-psychology-key-content",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.2",
       "title": "Criminal Psychology: Exam skills and worked examples",
       "slug": "1PS0-topic-6-criminal-psychology-exam-skills",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Topic 6",
+      "specCode": "Topic 6.3",
       "title": "Criminal Psychology: Revision, mistakes and key terms",
       "slug": "1PS0-topic-6-criminal-psychology-revision",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Criminal Psychology"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.1",
       "title": "The Self: Key content and concepts",
       "slug": "1PS0-topic-7-the-self-key-content",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "The Self"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.2",
       "title": "The Self: Exam skills and worked examples",
       "slug": "1PS0-topic-7-the-self-exam-skills",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "The Self"
     },
     {
-      "specCode": "Topic 7",
+      "specCode": "Topic 7.3",
       "title": "The Self: Revision, mistakes and key terms",
       "slug": "1PS0-topic-7-the-self-revision",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "The Self"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.1",
       "title": "Perception: Key content and concepts",
       "slug": "1PS0-topic-8-perception-key-content",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Perception"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.2",
       "title": "Perception: Exam skills and worked examples",
       "slug": "1PS0-topic-8-perception-exam-skills",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Perception"
     },
     {
-      "specCode": "Topic 8",
+      "specCode": "Topic 8.3",
       "title": "Perception: Revision, mistakes and key terms",
       "slug": "1PS0-topic-8-perception-revision",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Perception"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.1",
       "title": "Sleep and Dreaming: Key content and concepts",
       "slug": "1PS0-topic-9-sleep-and-dreaming-key-content",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.2",
       "title": "Sleep and Dreaming: Exam skills and worked examples",
       "slug": "1PS0-topic-9-sleep-and-dreaming-exam-skills",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Topic 9",
+      "specCode": "Topic 9.3",
       "title": "Sleep and Dreaming: Revision, mistakes and key terms",
       "slug": "1PS0-topic-9-sleep-and-dreaming-revision",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Sleep and Dreaming"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.1",
       "title": "Language, Thought and Communication: Key content and concepts",
       "slug": "1PS0-topic-10-language-thought-and-communication-key-content",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Language, Thought and Communication"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.2",
       "title": "Language, Thought and Communication: Exam skills and worked examples",
       "slug": "1PS0-topic-10-language-thought-and-communication-exam-skills",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Language, Thought and Communication"
     },
     {
-      "specCode": "Topic 10",
+      "specCode": "Topic 10.3",
       "title": "Language, Thought and Communication: Revision, mistakes and key terms",
       "slug": "1PS0-topic-10-language-thought-and-communication-revision",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Language, Thought and Communication"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.1",
       "title": "Research Methods: Key content and concepts",
       "slug": "1PS0-topic-11-research-methods-key-content",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Research Methods"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.2",
       "title": "Research Methods: Exam skills and worked examples",
       "slug": "1PS0-topic-11-research-methods-exam-skills",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Research Methods"
     },
     {
-      "specCode": "Topic 11",
+      "specCode": "Topic 11.3",
       "title": "Research Methods: Revision, mistakes and key terms",
       "slug": "1PS0-topic-11-research-methods-revision",
       "order": 34,

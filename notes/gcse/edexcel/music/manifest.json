@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "Music",
   "spec": "1MU0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.1",
       "title": "Exam Planning and Timing: 1. At a glance",
       "slug": "1MU0-exam-planning-and-timing-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.2",
       "title": "Exam Planning and Timing: 5. Worked example",
       "slug": "1MU0-exam-planning-and-timing-5-worked-example",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.3",
       "title": "Exam Planning and Timing: 7. Common mistakes",
       "slug": "1MU0-exam-planning-and-timing-7-common-mistakes",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.4",
       "title": "Exam Planning and Timing: What you need to know — A six-step approach to Section A",
       "slug": "1MU0-exam-planning-and-timing-what-you-need-to-know-a-six-step-approach-to-section",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "All components",
+      "specCode": "All components.5",
       "title": "Exam Planning and Timing: What you need to know — Building a revision routine",
       "slug": "1MU0-exam-planning-and-timing-what-you-need-to-know-building-a-revision-routine",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Exam Planning and Timing"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.1",
       "title": "Instrumental Music 1700–1820: 1. At a glance",
       "slug": "1MU0-instrumental-music-1700-1820-1-at-a-glance",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.2",
       "title": "Instrumental Music 1700–1820: 4. Mark scheme in plain words",
       "slug": "1MU0-instrumental-music-1700-1820-4-mark-scheme-in-plain-words",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.3",
       "title": "Instrumental Music 1700–1820: 6. Exam tips",
       "slug": "1MU0-instrumental-music-1700-1820-6-exam-tips",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.4",
       "title": "Instrumental Music 1700–1820: 8. Key terms",
       "slug": "1MU0-instrumental-music-1700-1820-8-key-terms",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.5",
       "title": "Instrumental Music 1700–1820: What you need to know — Bach: Brandenburg Concerto No. 5 in D major, movement 3",
       "slug": "1MU0-instrumental-music-1700-1820-what-you-need-to-know-bach-brandenburg-concerto-no-5",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 1",
+      "specCode": "Area of Study 1.6",
       "title": "Instrumental Music 1700–1820: What you need to know — Beethoven: Piano Sonata No. 8 in C minor, 'Pathétique', movement 1",
       "slug": "1MU0-instrumental-music-1700-1820-what-you-need-to-know-beethoven-piano-sonata-no-8-in",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Instrumental Music 1700–1820"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.1",
       "title": "Vocal Music: 1. At a glance",
       "slug": "1MU0-vocal-music-1-at-a-glance",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.2",
       "title": "Vocal Music: 4. Mark scheme in plain words",
       "slug": "1MU0-vocal-music-4-mark-scheme-in-plain-words",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.3",
       "title": "Vocal Music: 6. Exam tips",
       "slug": "1MU0-vocal-music-6-exam-tips",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.4",
       "title": "Vocal Music: 8. Key terms",
       "slug": "1MU0-vocal-music-8-key-terms",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.5",
       "title": "Vocal Music: What you need to know — Purcell: 'Music for a While'",
       "slug": "1MU0-vocal-music-what-you-need-to-know-purcell-music-for-a-while",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 2",
+      "specCode": "Area of Study 2.6",
       "title": "Vocal Music: What you need to know — Queen: 'Killer Queen'",
       "slug": "1MU0-vocal-music-what-you-need-to-know-queen-killer-queen",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Vocal Music"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.1",
       "title": "Music for Stage and Screen: 1. At a glance",
       "slug": "1MU0-music-for-stage-and-screen-1-at-a-glance",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.2",
       "title": "Music for Stage and Screen: 5. Worked example",
       "slug": "1MU0-music-for-stage-and-screen-5-worked-example",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.3",
       "title": "Music for Stage and Screen: 7. Common mistakes",
       "slug": "1MU0-music-for-stage-and-screen-7-common-mistakes",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.4",
       "title": "Music for Stage and Screen: What you need to know — Comparing stage and screen",
       "slug": "1MU0-music-for-stage-and-screen-what-you-need-to-know-comparing-stage-and-screen",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.5",
       "title": "Music for Stage and Screen: What you need to know — John Williams: 'Main Title/Rebel Blockade Runner' from *Star Wars Episode IV: A New Hope*",
       "slug": "1MU0-music-for-stage-and-screen-what-you-need-to-know-john-williams-main-title-rebel",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 3",
+      "specCode": "Area of Study 3.6",
       "title": "Music for Stage and Screen: What you need to know — Stephen Schwartz: 'Defying Gravity' from *Wicked*",
       "slug": "1MU0-music-for-stage-and-screen-what-you-need-to-know-stephen-schwartz-defying-gravi",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Music for Stage and Screen"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.1",
       "title": "Fusions: 1. At a glance",
       "slug": "1MU0-fusions-1-at-a-glance",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.2",
       "title": "Fusions: 4. Mark scheme in plain words",
       "slug": "1MU0-fusions-4-mark-scheme-in-plain-words",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.3",
       "title": "Fusions: 6. Exam tips",
       "slug": "1MU0-fusions-6-exam-tips",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.4",
       "title": "Fusions: 8. Key terms",
       "slug": "1MU0-fusions-8-key-terms",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.5",
       "title": "Fusions: What you need to know — Afro Celt Sound System: 'Release'",
       "slug": "1MU0-fusions-what-you-need-to-know-afro-celt-sound-system-release",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Area of Study 4",
+      "specCode": "Area of Study 4.6",
       "title": "Fusions: What you need to know — Esperanza Spalding: 'Samba Em Prelúdio'",
       "slug": "1MU0-fusions-what-you-need-to-know-esperanza-spalding-samba-em-pr",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Fusions"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.1",
       "title": "Musical Elements and Vocabulary: 1. At a glance",
       "slug": "1MU0-musical-elements-and-vocabulary-1-at-a-glance",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.2",
       "title": "Musical Elements and Vocabulary: 3. What the examiner wants",
       "slug": "1MU0-musical-elements-and-vocabulary-3-what-the-examiner-wants",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.3",
       "title": "Musical Elements and Vocabulary: 5. Worked example",
       "slug": "1MU0-musical-elements-and-vocabulary-5-worked-example",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.4",
       "title": "Musical Elements and Vocabulary: 7. Common mistakes",
       "slug": "1MU0-musical-elements-and-vocabulary-7-common-mistakes",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.5",
       "title": "Musical Elements and Vocabulary: What you need to know — Rhythm and metre",
       "slug": "1MU0-musical-elements-and-vocabulary-what-you-need-to-know-rhythm-and-metre",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "Appraising vocabulary",
+      "specCode": "Appraising vocabulary.6",
       "title": "Musical Elements and Vocabulary: What you need to know — Structure and form",
       "slug": "1MU0-musical-elements-and-vocabulary-what-you-need-to-know-structure-and-form",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Musical Elements and Vocabulary"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.1",
       "title": "Performing Music (Component 1): 1. At a glance",
       "slug": "1MU0-performing-music-1-at-a-glance",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.2",
       "title": "Performing Music (Component 1): 4. Mark scheme in plain words",
       "slug": "1MU0-performing-music-4-mark-scheme-in-plain-words",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.3",
       "title": "Performing Music (Component 1): 6. Exam tips",
       "slug": "1MU0-performing-music-6-exam-tips",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.4",
       "title": "Performing Music (Component 1): 8. Key terms",
       "slug": "1MU0-performing-music-8-key-terms",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.5",
       "title": "Performing Music (Component 1): What you need to know — How the 30 marks are awarded",
       "slug": "1MU0-performing-music-what-you-need-to-know-how-the-30-marks-are-awarded",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/01",
+      "specCode": "1MU0/01.6",
       "title": "Performing Music (Component 1): What you need to know — Preparing and recording",
       "slug": "1MU0-performing-music-what-you-need-to-know-preparing-and-recording",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Performing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.1",
       "title": "Composing Music (Component 2): 1. At a glance",
       "slug": "1MU0-composing-music-1-at-a-glance",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.2",
       "title": "Composing Music (Component 2): 4. Mark scheme in plain words",
       "slug": "1MU0-composing-music-4-mark-scheme-in-plain-words",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.3",
       "title": "Composing Music (Component 2): 6. Exam tips",
       "slug": "1MU0-composing-music-6-exam-tips",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.4",
       "title": "Composing Music (Component 2): 8. Key terms",
       "slug": "1MU0-composing-music-8-key-terms",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.5",
       "title": "Composing Music (Component 2): What you need to know — Responding to the set brief",
       "slug": "1MU0-composing-music-what-you-need-to-know-responding-to-the-set-brief",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/02",
+      "specCode": "1MU0/02.6",
       "title": "Composing Music (Component 2): What you need to know — Structure and balance",
       "slug": "1MU0-composing-music-what-you-need-to-know-structure-and-balance",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Composing Music"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.1",
       "title": "Exam Skills and Command Words: 1. At a glance",
       "slug": "1MU0-exam-skills-and-command-words-1-at-a-glance",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.2",
       "title": "Exam Skills and Command Words: 4. Mark scheme in plain words",
       "slug": "1MU0-exam-skills-and-command-words-4-mark-scheme-in-plain-words",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.3",
       "title": "Exam Skills and Command Words: 6. Exam tips",
       "slug": "1MU0-exam-skills-and-command-words-6-exam-tips",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.4",
       "title": "Exam Skills and Command Words: 8. Key terms",
       "slug": "1MU0-exam-skills-and-command-words-8-key-terms",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.5",
       "title": "Exam Skills and Command Words: What you need to know — Analysing an unfamiliar piece",
       "slug": "1MU0-exam-skills-and-command-words-what-you-need-to-know-analysing-an-unfamiliar-piece",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Exam Skills and Command Words"
     },
     {
-      "specCode": "1MU0/03",
+      "specCode": "1MU0/03.6",
       "title": "Exam Skills and Command Words: What you need to know — Question types in Section A",
       "slug": "1MU0-exam-skills-and-command-words-what-you-need-to-know-question-types-in-section-a",
       "order": 54,

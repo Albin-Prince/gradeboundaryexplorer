@@ -4,7 +4,7 @@
   "board": "Edexcel",
   "subject": "English Language 2.0",
   "spec": "1EN2",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "1EN2",
@@ -21,7 +21,7 @@
       "topicTitle": "Course Overview and Assessment"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.1",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 1. At a glance",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.2",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.3",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.4",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-3",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.5",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-4",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.6",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-5",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.7",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-6",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.8",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 2. What you need to know",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-2-what-you-need-to-know-7",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.9",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 4. Mark scheme in plain words",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-4-mark-scheme-in-plain-words",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.10",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 5. Worked example",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-5-worked-example",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.11",
       "title": "Paper 1 Reading: 19th-Century Non-Fiction — 8. Key terms",
       "slug": "1EN2-paper-1-reading-19th-century-non-fiction-8-key-terms",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.12",
       "title": "Paper 1 Writing: Transactional Writing — 1. At a glance",
       "slug": "1EN2-paper-1-writing-transactional-1-at-a-glance",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.13",
       "title": "Paper 1 Writing: Transactional Writing — 2. What you need to know",
       "slug": "1EN2-paper-1-writing-transactional-2-what-you-need-to-know",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.14",
       "title": "Paper 1 Writing: Transactional Writing — 2. What you need to know",
       "slug": "1EN2-paper-1-writing-transactional-2-what-you-need-to-know-2",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.15",
       "title": "Paper 1 Writing: Transactional Writing — 2. What you need to know",
       "slug": "1EN2-paper-1-writing-transactional-2-what-you-need-to-know-3",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.16",
       "title": "Paper 1 Writing: Transactional Writing — 2. What you need to know",
       "slug": "1EN2-paper-1-writing-transactional-2-what-you-need-to-know-4",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.17",
       "title": "Paper 1 Writing: Transactional Writing — 2. What you need to know",
       "slug": "1EN2-paper-1-writing-transactional-2-what-you-need-to-know-5",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.18",
       "title": "Paper 1 Writing: Transactional Writing — 3. What the examiner wants",
       "slug": "1EN2-paper-1-writing-transactional-3-what-the-examiner-wants",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.19",
       "title": "Paper 1 Writing: Transactional Writing — 5. Worked example",
       "slug": "1EN2-paper-1-writing-transactional-5-worked-example",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.20",
       "title": "Paper 1 Writing: Transactional Writing — 5. Worked example",
       "slug": "1EN2-paper-1-writing-transactional-5-worked-example-2",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.21",
       "title": "Paper 1 Writing: Transactional Writing — 7. Common mistakes",
       "slug": "1EN2-paper-1-writing-transactional-7-common-mistakes",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/01",
+      "specCode": "1EN2/01.22",
       "title": "Paper 1 Writing: Transactional Writing — 8. Key terms",
       "slug": "1EN2-paper-1-writing-transactional-8-key-terms",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.1",
       "title": "Paper 2 Reading: Contemporary Texts — 1. At a glance",
       "slug": "1EN2-paper-2-reading-contemporary-texts-1-at-a-glance",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.2",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.3",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-2",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.4",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-3",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.5",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-4",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.6",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-5",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.7",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-6",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.8",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-7",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.9",
       "title": "Paper 2 Reading: Contemporary Texts — 2. What you need to know",
       "slug": "1EN2-paper-2-reading-contemporary-texts-2-what-you-need-to-know-8",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.10",
       "title": "Paper 2 Reading: Contemporary Texts — 3. What the examiner wants",
       "slug": "1EN2-paper-2-reading-contemporary-texts-3-what-the-examiner-wants",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.11",
       "title": "Paper 2 Reading: Contemporary Texts — 5. Worked example",
       "slug": "1EN2-paper-2-reading-contemporary-texts-5-worked-example",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.12",
       "title": "Paper 2 Reading: Contemporary Texts — 5. Worked example",
       "slug": "1EN2-paper-2-reading-contemporary-texts-5-worked-example-2",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.13",
       "title": "Paper 2 Reading: Contemporary Texts — 7. Common mistakes",
       "slug": "1EN2-paper-2-reading-contemporary-texts-7-common-mistakes",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.14",
       "title": "Paper 2 Reading: Contemporary Texts — 8. Key terms",
       "slug": "1EN2-paper-2-reading-contemporary-texts-8-key-terms",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.15",
       "title": "Paper 2 Writing: Imaginative Writing — 1. At a glance",
       "slug": "1EN2-paper-2-writing-imaginative-1-at-a-glance",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.16",
       "title": "Paper 2 Writing: Imaginative Writing — 2. What you need to know",
       "slug": "1EN2-paper-2-writing-imaginative-2-what-you-need-to-know",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.17",
       "title": "Paper 2 Writing: Imaginative Writing — 2. What you need to know",
       "slug": "1EN2-paper-2-writing-imaginative-2-what-you-need-to-know-2",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.18",
       "title": "Paper 2 Writing: Imaginative Writing — 2. What you need to know",
       "slug": "1EN2-paper-2-writing-imaginative-2-what-you-need-to-know-3",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.19",
       "title": "Paper 2 Writing: Imaginative Writing — 2. What you need to know",
       "slug": "1EN2-paper-2-writing-imaginative-2-what-you-need-to-know-4",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.20",
       "title": "Paper 2 Writing: Imaginative Writing — 2. What you need to know",
       "slug": "1EN2-paper-2-writing-imaginative-2-what-you-need-to-know-5",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.21",
       "title": "Paper 2 Writing: Imaginative Writing — 3. What the examiner wants",
       "slug": "1EN2-paper-2-writing-imaginative-3-what-the-examiner-wants",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.22",
       "title": "Paper 2 Writing: Imaginative Writing — 5. Worked example",
       "slug": "1EN2-paper-2-writing-imaginative-5-worked-example",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.23",
       "title": "Paper 2 Writing: Imaginative Writing — 5. Worked example",
       "slug": "1EN2-paper-2-writing-imaginative-5-worked-example-2",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.24",
       "title": "Paper 2 Writing: Imaginative Writing — 5. Worked example",
       "slug": "1EN2-paper-2-writing-imaginative-5-worked-example-3",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.25",
       "title": "Paper 2 Writing: Imaginative Writing — 8. Key terms",
       "slug": "1EN2-paper-2-writing-imaginative-8-key-terms",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.26",
       "title": "Paper 2 Writing: Imaginative Writing — 8. Key terms",
       "slug": "1EN2-paper-2-writing-imaginative-8-key-terms-2",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.1",
       "title": "Language and Structure Analysis — 1. At a glance",
       "slug": "1EN2-language-and-structure-analysis-1-at-a-glance",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.2",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.3",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know-2",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.4",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know-3",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.5",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know-4",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.6",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know-5",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.7",
       "title": "Language and Structure Analysis — 2. What you need to know",
       "slug": "1EN2-language-and-structure-analysis-2-what-you-need-to-know-6",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.8",
       "title": "Language and Structure Analysis — 4. Mark scheme in plain words",
       "slug": "1EN2-language-and-structure-analysis-4-mark-scheme-in-plain-words",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.9",
       "title": "Language and Structure Analysis — 5. Worked example",
       "slug": "1EN2-language-and-structure-analysis-5-worked-example",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.10",
       "title": "Language and Structure Analysis — 5. Worked example",
       "slug": "1EN2-language-and-structure-analysis-5-worked-example-2",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Language and Structure Analysis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.27",
       "title": "Comparing Texts and Synthesis — 1. At a glance",
       "slug": "1EN2-comparing-texts-and-synthesis-1-at-a-glance",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.28",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.29",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know-2",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.30",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know-3",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.31",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know-4",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.32",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know-5",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.33",
       "title": "Comparing Texts and Synthesis — 2. What you need to know",
       "slug": "1EN2-comparing-texts-and-synthesis-2-what-you-need-to-know-6",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.34",
       "title": "Comparing Texts and Synthesis — 4. Mark scheme in plain words",
       "slug": "1EN2-comparing-texts-and-synthesis-4-mark-scheme-in-plain-words",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2/02",
+      "specCode": "1EN2/02.35",
       "title": "Comparing Texts and Synthesis — 5. Worked example",
       "slug": "1EN2-comparing-texts-and-synthesis-5-worked-example",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "Comparing Texts and Synthesis"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.11",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 1. At a glance",
       "slug": "1EN2-spag-and-writing-accuracy-1-at-a-glance",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.12",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.13",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know-2",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.14",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know-3",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.15",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know-4",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.16",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know-5",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.17",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 2. What you need to know",
       "slug": "1EN2-spag-and-writing-accuracy-2-what-you-need-to-know-6",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.18",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 4. Mark scheme in plain words",
       "slug": "1EN2-spag-and-writing-accuracy-4-mark-scheme-in-plain-words",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.19",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 5. Worked example",
       "slug": "1EN2-spag-and-writing-accuracy-5-worked-example",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.20",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 5. Worked example",
       "slug": "1EN2-spag-and-writing-accuracy-5-worked-example-2",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.21",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 7. Common mistakes",
       "slug": "1EN2-spag-and-writing-accuracy-7-common-mistakes",
       "order": 79,
@@ -1113,7 +1113,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.22",
       "title": "Spelling, Punctuation, Grammar and Vocabulary — 8. Key terms",
       "slug": "1EN2-spag-and-writing-accuracy-8-key-terms",
       "order": 80,
@@ -1127,7 +1127,7 @@
       "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.1",
       "title": "Spoken Language Endorsement — 1. At a glance",
       "slug": "1EN2-spoken-language-endorsement-1-at-a-glance",
       "order": 81,
@@ -1141,7 +1141,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.2",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know",
       "order": 82,
@@ -1155,7 +1155,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.3",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know-2",
       "order": 83,
@@ -1169,7 +1169,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.4",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know-3",
       "order": 84,
@@ -1183,7 +1183,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.5",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know-4",
       "order": 85,
@@ -1197,7 +1197,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.6",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know-5",
       "order": 86,
@@ -1211,7 +1211,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.7",
       "title": "Spoken Language Endorsement — 2. What you need to know",
       "slug": "1EN2-spoken-language-endorsement-2-what-you-need-to-know-6",
       "order": 87,
@@ -1225,7 +1225,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.8",
       "title": "Spoken Language Endorsement — 3. What the examiner wants",
       "slug": "1EN2-spoken-language-endorsement-3-what-the-examiner-wants",
       "order": 88,
@@ -1239,7 +1239,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.9",
       "title": "Spoken Language Endorsement — 5. Worked example",
       "slug": "1EN2-spoken-language-endorsement-5-worked-example",
       "order": 89,
@@ -1253,7 +1253,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2/03",
+      "specCode": "1EN2/03.10",
       "title": "Spoken Language Endorsement — 5. Worked example",
       "slug": "1EN2-spoken-language-endorsement-5-worked-example-2",
       "order": 90,
@@ -1267,7 +1267,7 @@
       "topicTitle": "Spoken Language Endorsement"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.23",
       "title": "Exam Skills and Model Answers — 1. At a glance",
       "slug": "1EN2-exam-skills-and-model-answers-1-at-a-glance",
       "order": 91,
@@ -1281,7 +1281,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.24",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know",
       "order": 92,
@@ -1295,7 +1295,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.25",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-2",
       "order": 93,
@@ -1309,7 +1309,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.26",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-3",
       "order": 94,
@@ -1323,7 +1323,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.27",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-4",
       "order": 95,
@@ -1337,7 +1337,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.28",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-5",
       "order": 96,
@@ -1351,7 +1351,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.29",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-6",
       "order": 97,
@@ -1365,7 +1365,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.30",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-7",
       "order": 98,
@@ -1379,7 +1379,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.31",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-8",
       "order": 99,
@@ -1393,7 +1393,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.32",
       "title": "Exam Skills and Model Answers — 2. What you need to know",
       "slug": "1EN2-exam-skills-and-model-answers-2-what-you-need-to-know-9",
       "order": 100,
@@ -1407,7 +1407,7 @@
       "topicTitle": "Exam Skills and Model Answers"
     },
     {
-      "specCode": "1EN2",
+      "specCode": "1EN2.33",
       "title": "Exam Skills and Model Answers — 3. What the examiner wants",
       "slug": "1EN2-exam-skills-and-model-answers-3-what-the-examiner-wants",
       "order": 101,

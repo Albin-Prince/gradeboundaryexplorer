@@ -21,7 +21,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.1",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 1. At a glance",
       "slug": "J410-paper-1-overview-1-at-a-glance",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.2",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 2. What you need to know (part 1)",
       "slug": "J410-paper-1-overview-2-what-you-need-to-know-part-1",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.3",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 2. What you need to know (part 2)",
       "slug": "J410-paper-1-overview-2-what-you-need-to-know-part-2",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.4",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 2. What you need to know (part 3)",
       "slug": "J410-paper-1-overview-2-what-you-need-to-know-part-3",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.5",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 3. What the examiner wants",
       "slug": "J410-paper-1-overview-3-what-the-examiner-wants",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.6",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 4. Mark scheme in plain words (part 1)",
       "slug": "J410-paper-1-overview-4-mark-scheme-in-plain-words-part-1",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.7",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 4. Mark scheme in plain words (part 2)",
       "slug": "J410-paper-1-overview-4-mark-scheme-in-plain-words-part-2",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.8",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 5. Worked example",
       "slug": "J410-paper-1-overview-5-worked-example",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.9",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 6. Exam tips",
       "slug": "J410-paper-1-overview-6-exam-tips",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.10",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 7. Common mistakes",
       "slug": "J410-paper-1-overview-7-common-mistakes",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.11",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 8. Key terms",
       "slug": "J410-paper-1-overview-8-key-terms",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.12",
       "title": "Paper 1 Overview: Period Study and Non-British Depth Study: 9. Specification links",
       "slug": "J410-paper-1-overview-9-specification-links",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.13",
       "title": "Paper 2 Overview: British Thematic Study: 1. At a glance",
       "slug": "J410-paper-2-overview-1-at-a-glance",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.14",
       "title": "Paper 2 Overview: British Thematic Study: 2. What you need to know (part 1)",
       "slug": "J410-paper-2-overview-2-what-you-need-to-know-part-1",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.15",
       "title": "Paper 2 Overview: British Thematic Study: 2. What you need to know (part 2)",
       "slug": "J410-paper-2-overview-2-what-you-need-to-know-part-2",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.16",
       "title": "Paper 2 Overview: British Thematic Study: 2. What you need to know (part 3)",
       "slug": "J410-paper-2-overview-2-what-you-need-to-know-part-3",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.17",
       "title": "Paper 2 Overview: British Thematic Study: 3. What the examiner wants",
       "slug": "J410-paper-2-overview-3-what-the-examiner-wants",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.18",
       "title": "Paper 2 Overview: British Thematic Study: 4. Mark scheme in plain words (part 1)",
       "slug": "J410-paper-2-overview-4-mark-scheme-in-plain-words-part-1",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.19",
       "title": "Paper 2 Overview: British Thematic Study: 4. Mark scheme in plain words (part 2)",
       "slug": "J410-paper-2-overview-4-mark-scheme-in-plain-words-part-2",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.20",
       "title": "Paper 2 Overview: British Thematic Study: 5. Worked example",
       "slug": "J410-paper-2-overview-5-worked-example",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.21",
       "title": "Paper 2 Overview: British Thematic Study: 6. Exam tips",
       "slug": "J410-paper-2-overview-6-exam-tips",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.22",
       "title": "Paper 2 Overview: British Thematic Study: 7. Common mistakes",
       "slug": "J410-paper-2-overview-7-common-mistakes",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.23",
       "title": "Paper 2 Overview: British Thematic Study: 8. Key terms",
       "slug": "J410-paper-2-overview-8-key-terms",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.24",
       "title": "Paper 2 Overview: British Thematic Study: 9. Specification links",
       "slug": "J410-paper-2-overview-9-specification-links",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.25",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 1. At a glance",
       "slug": "J410-paper-3-overview-1-at-a-glance",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.26",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 2. What you need to know (part 1)",
       "slug": "J410-paper-3-overview-2-what-you-need-to-know-part-1",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.27",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 2. What you need to know (part 2)",
       "slug": "J410-paper-3-overview-2-what-you-need-to-know-part-2",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.28",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 2. What you need to know (part 3)",
       "slug": "J410-paper-3-overview-2-what-you-need-to-know-part-3",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.29",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 3. What the examiner wants",
       "slug": "J410-paper-3-overview-3-what-the-examiner-wants",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.30",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 4. Mark scheme in plain words (part 1)",
       "slug": "J410-paper-3-overview-4-mark-scheme-in-plain-words-part-1",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.31",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 4. Mark scheme in plain words (part 2)",
       "slug": "J410-paper-3-overview-4-mark-scheme-in-plain-words-part-2",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.32",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 5. Worked example (part 1)",
       "slug": "J410-paper-3-overview-5-worked-example-part-1",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.33",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 5. Worked example (part 2)",
       "slug": "J410-paper-3-overview-5-worked-example-part-2",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.34",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 6. Exam tips",
       "slug": "J410-paper-3-overview-6-exam-tips",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.35",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 7. Common mistakes",
       "slug": "J410-paper-3-overview-7-common-mistakes",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.36",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 8. Key terms",
       "slug": "J410-paper-3-overview-8-key-terms",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.37",
       "title": "Paper 3 Overview: British Depth Study and Historic Environment: 9. Specification links",
       "slug": "J410-paper-3-overview-9-specification-links",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.38",
       "title": "Period Study: Skills for Any Option: 1. At a glance (part 1)",
       "slug": "J410-period-study-1-at-a-glance-part-1",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.39",
       "title": "Period Study: Skills for Any Option: 1. At a glance (part 2)",
       "slug": "J410-period-study-1-at-a-glance-part-2",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.40",
       "title": "Period Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J410-period-study-2-what-you-need-to-know-part-1",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.41",
       "title": "Period Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J410-period-study-2-what-you-need-to-know-part-2",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.42",
       "title": "Period Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J410-period-study-2-what-you-need-to-know-part-3",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.43",
       "title": "Period Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J410-period-study-3-what-the-examiner-wants",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.44",
       "title": "Period Study: Skills for Any Option: 4. Mark scheme in plain words",
       "slug": "J410-period-study-4-mark-scheme-in-plain-words",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.45",
       "title": "Period Study: Skills for Any Option: 5. Worked example (part 1)",
       "slug": "J410-period-study-5-worked-example-part-1",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.46",
       "title": "Period Study: Skills for Any Option: 5. Worked example (part 2)",
       "slug": "J410-period-study-5-worked-example-part-2",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.47",
       "title": "Period Study: Skills for Any Option: 6. Exam tips",
       "slug": "J410-period-study-6-exam-tips",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.48",
       "title": "Period Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J410-period-study-7-common-mistakes",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.49",
       "title": "Period Study: Skills for Any Option: 8. Key terms",
       "slug": "J410-period-study-8-key-terms",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.50",
       "title": "Period Study: Skills for Any Option: 9. Specification links",
       "slug": "J410-period-study-9-specification-links",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Period Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.51",
       "title": "Non-British Depth Study: Skills for Any Option: Topic overview",
       "slug": "J410-world-depth-study-topic-overview",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.52",
       "title": "Non-British Depth Study: Skills for Any Option: 1. At a glance",
       "slug": "J410-world-depth-study-1-at-a-glance",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.53",
       "title": "Non-British Depth Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J410-world-depth-study-2-what-you-need-to-know-part-1",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.54",
       "title": "Non-British Depth Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J410-world-depth-study-2-what-you-need-to-know-part-2",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.55",
       "title": "Non-British Depth Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J410-world-depth-study-2-what-you-need-to-know-part-3",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.56",
       "title": "Non-British Depth Study: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J410-world-depth-study-2-what-you-need-to-know-part-4",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.57",
       "title": "Non-British Depth Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J410-world-depth-study-3-what-the-examiner-wants",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.58",
       "title": "Non-British Depth Study: Skills for Any Option: 4. Mark scheme in plain words",
       "slug": "J410-world-depth-study-4-mark-scheme-in-plain-words",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.59",
       "title": "Non-British Depth Study: Skills for Any Option: 5. Worked example",
       "slug": "J410-world-depth-study-5-worked-example",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.60",
       "title": "Non-British Depth Study: Skills for Any Option: 6. Exam tips",
       "slug": "J410-world-depth-study-6-exam-tips",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.61",
       "title": "Non-British Depth Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J410-world-depth-study-7-common-mistakes",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.62",
       "title": "Non-British Depth Study: Skills for Any Option: 8. Key terms",
       "slug": "J410-world-depth-study-8-key-terms",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.63",
       "title": "Non-British Depth Study: Skills for Any Option: 9. Specification links",
       "slug": "J410-world-depth-study-9-specification-links",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.64",
       "title": "British Thematic Study: Skills for Any Option: 1. At a glance (part 1)",
       "slug": "J410-thematic-study-1-at-a-glance-part-1",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.65",
       "title": "British Thematic Study: Skills for Any Option: 1. At a glance (part 2)",
       "slug": "J410-thematic-study-1-at-a-glance-part-2",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.66",
       "title": "British Thematic Study: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J410-thematic-study-2-what-you-need-to-know-part-1",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.67",
       "title": "British Thematic Study: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J410-thematic-study-2-what-you-need-to-know-part-2",
       "order": 68,
@@ -959,7 +959,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.68",
       "title": "British Thematic Study: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J410-thematic-study-2-what-you-need-to-know-part-3",
       "order": 69,
@@ -973,7 +973,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.69",
       "title": "British Thematic Study: Skills for Any Option: 3. What the examiner wants",
       "slug": "J410-thematic-study-3-what-the-examiner-wants",
       "order": 70,
@@ -987,7 +987,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.70",
       "title": "British Thematic Study: Skills for Any Option: 4. Mark scheme in plain words",
       "slug": "J410-thematic-study-4-mark-scheme-in-plain-words",
       "order": 71,
@@ -1001,7 +1001,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.71",
       "title": "British Thematic Study: Skills for Any Option: 5. Worked example",
       "slug": "J410-thematic-study-5-worked-example",
       "order": 72,
@@ -1015,7 +1015,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.72",
       "title": "British Thematic Study: Skills for Any Option: 6. Exam tips",
       "slug": "J410-thematic-study-6-exam-tips",
       "order": 73,
@@ -1029,7 +1029,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.73",
       "title": "British Thematic Study: Skills for Any Option: 7. Common mistakes",
       "slug": "J410-thematic-study-7-common-mistakes",
       "order": 74,
@@ -1043,7 +1043,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.74",
       "title": "British Thematic Study: Skills for Any Option: 8. Key terms",
       "slug": "J410-thematic-study-8-key-terms",
       "order": 75,
@@ -1057,7 +1057,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.75",
       "title": "British Thematic Study: Skills for Any Option: 9. Specification links",
       "slug": "J410-thematic-study-9-specification-links",
       "order": 76,
@@ -1071,7 +1071,7 @@
       "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.76",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: Topic overview",
       "slug": "J410-british-depth-study-and-historic-environment-topic-overview",
       "order": 77,
@@ -1085,7 +1085,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.77",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 1. At a glance (part 1)",
       "slug": "J410-british-depth-study-and-historic-environment-1-at-a-glance-part-1",
       "order": 78,
@@ -1099,7 +1099,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.78",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 1. At a glance (part 2)",
       "slug": "J410-british-depth-study-and-historic-environment-1-at-a-glance-part-2",
       "order": 79,
@@ -1113,7 +1113,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.79",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 2. What you need to know (part 1)",
       "slug": "J410-british-depth-study-and-historic-environment-2-what-you-need-to-know-part-1",
       "order": 80,
@@ -1127,7 +1127,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.80",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 2. What you need to know (part 2)",
       "slug": "J410-british-depth-study-and-historic-environment-2-what-you-need-to-know-part-2",
       "order": 81,
@@ -1141,7 +1141,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.81",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 2. What you need to know (part 3)",
       "slug": "J410-british-depth-study-and-historic-environment-2-what-you-need-to-know-part-3",
       "order": 82,
@@ -1155,7 +1155,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.82",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 2. What you need to know (part 4)",
       "slug": "J410-british-depth-study-and-historic-environment-2-what-you-need-to-know-part-4",
       "order": 83,
@@ -1169,7 +1169,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.83",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 3. What the examiner wants",
       "slug": "J410-british-depth-study-and-historic-environment-3-what-the-examiner-wants",
       "order": 84,
@@ -1183,7 +1183,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.84",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 4. Mark scheme in plain words (part 1)",
       "slug": "J410-british-depth-study-and-historic-environment-4-mark-scheme-in-plain-words-part-1",
       "order": 85,
@@ -1197,7 +1197,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.85",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 4. Mark scheme in plain words (part 2)",
       "slug": "J410-british-depth-study-and-historic-environment-4-mark-scheme-in-plain-words-part-2",
       "order": 86,
@@ -1211,7 +1211,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.86",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 5. Worked example",
       "slug": "J410-british-depth-study-and-historic-environment-5-worked-example",
       "order": 87,
@@ -1225,7 +1225,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.87",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 6. Exam tips",
       "slug": "J410-british-depth-study-and-historic-environment-6-exam-tips",
       "order": 88,
@@ -1239,7 +1239,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.88",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 7. Common mistakes",
       "slug": "J410-british-depth-study-and-historic-environment-7-common-mistakes",
       "order": 89,
@@ -1253,7 +1253,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.89",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 8. Key terms",
       "slug": "J410-british-depth-study-and-historic-environment-8-key-terms",
       "order": 90,
@@ -1267,7 +1267,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.90",
       "title": "British Depth Study and Historic Environment: Skills for Any Option: 9. Specification links",
       "slug": "J410-british-depth-study-and-historic-environment-9-specification-links",
       "order": 91,
@@ -1281,7 +1281,7 @@
       "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.91",
       "title": "Sources and Interpretations: Exam Method: 1. At a glance (part 1)",
       "slug": "J410-sources-and-interpretations-1-at-a-glance-part-1",
       "order": 92,
@@ -1295,7 +1295,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.92",
       "title": "Sources and Interpretations: Exam Method: 1. At a glance (part 2)",
       "slug": "J410-sources-and-interpretations-1-at-a-glance-part-2",
       "order": 93,
@@ -1309,7 +1309,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.93",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 1)",
       "slug": "J410-sources-and-interpretations-2-what-you-need-to-know-part-1",
       "order": 94,
@@ -1323,7 +1323,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.94",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 2)",
       "slug": "J410-sources-and-interpretations-2-what-you-need-to-know-part-2",
       "order": 95,
@@ -1337,7 +1337,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.95",
       "title": "Sources and Interpretations: Exam Method: 2. What you need to know (part 3)",
       "slug": "J410-sources-and-interpretations-2-what-you-need-to-know-part-3",
       "order": 96,
@@ -1351,7 +1351,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.96",
       "title": "Sources and Interpretations: Exam Method: 3. What the examiner wants",
       "slug": "J410-sources-and-interpretations-3-what-the-examiner-wants",
       "order": 97,
@@ -1365,7 +1365,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.97",
       "title": "Sources and Interpretations: Exam Method: 4. Mark scheme in plain words (part 1)",
       "slug": "J410-sources-and-interpretations-4-mark-scheme-in-plain-words-part-1",
       "order": 98,
@@ -1379,7 +1379,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.98",
       "title": "Sources and Interpretations: Exam Method: 4. Mark scheme in plain words (part 2)",
       "slug": "J410-sources-and-interpretations-4-mark-scheme-in-plain-words-part-2",
       "order": 99,
@@ -1393,7 +1393,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.99",
       "title": "Sources and Interpretations: Exam Method: 5. Worked example",
       "slug": "J410-sources-and-interpretations-5-worked-example",
       "order": 100,
@@ -1407,7 +1407,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.100",
       "title": "Sources and Interpretations: Exam Method: 6. Exam tips",
       "slug": "J410-sources-and-interpretations-6-exam-tips",
       "order": 101,
@@ -1421,7 +1421,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.101",
       "title": "Sources and Interpretations: Exam Method: 7. Common mistakes",
       "slug": "J410-sources-and-interpretations-7-common-mistakes",
       "order": 102,
@@ -1435,7 +1435,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.102",
       "title": "Sources and Interpretations: Exam Method: 8. Key terms",
       "slug": "J410-sources-and-interpretations-8-key-terms",
       "order": 103,
@@ -1449,7 +1449,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.103",
       "title": "Sources and Interpretations: Exam Method: 9. Specification links",
       "slug": "J410-sources-and-interpretations-9-specification-links",
       "order": 104,
@@ -1463,7 +1463,7 @@
       "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.104",
       "title": "Significance, Change and Continuity: Exam Method: 1. At a glance (part 1)",
       "slug": "J410-significance-change-and-continuity-1-at-a-glance-part-1",
       "order": 105,
@@ -1477,7 +1477,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.105",
       "title": "Significance, Change and Continuity: Exam Method: 1. At a glance (part 2)",
       "slug": "J410-significance-change-and-continuity-1-at-a-glance-part-2",
       "order": 106,
@@ -1491,7 +1491,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.106",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 1)",
       "slug": "J410-significance-change-and-continuity-2-what-you-need-to-know-part-1",
       "order": 107,
@@ -1505,7 +1505,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.107",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 2)",
       "slug": "J410-significance-change-and-continuity-2-what-you-need-to-know-part-2",
       "order": 108,
@@ -1519,7 +1519,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.108",
       "title": "Significance, Change and Continuity: Exam Method: 2. What you need to know (part 3)",
       "slug": "J410-significance-change-and-continuity-2-what-you-need-to-know-part-3",
       "order": 109,
@@ -1533,7 +1533,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.109",
       "title": "Significance, Change and Continuity: Exam Method: 3. What the examiner wants",
       "slug": "J410-significance-change-and-continuity-3-what-the-examiner-wants",
       "order": 110,
@@ -1547,7 +1547,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.110",
       "title": "Significance, Change and Continuity: Exam Method: 4. Mark scheme in plain words",
       "slug": "J410-significance-change-and-continuity-4-mark-scheme-in-plain-words",
       "order": 111,
@@ -1561,7 +1561,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.111",
       "title": "Significance, Change and Continuity: Exam Method: 5. Worked example",
       "slug": "J410-significance-change-and-continuity-5-worked-example",
       "order": 112,
@@ -1575,7 +1575,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.112",
       "title": "Significance, Change and Continuity: Exam Method: 6. Exam tips",
       "slug": "J410-significance-change-and-continuity-6-exam-tips",
       "order": 113,
@@ -1589,7 +1589,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.113",
       "title": "Significance, Change and Continuity: Exam Method: 7. Common mistakes",
       "slug": "J410-significance-change-and-continuity-7-common-mistakes",
       "order": 114,
@@ -1603,7 +1603,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.114",
       "title": "Significance, Change and Continuity: Exam Method: 8. Key terms",
       "slug": "J410-significance-change-and-continuity-8-key-terms",
       "order": 115,
@@ -1617,7 +1617,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.115",
       "title": "Significance, Change and Continuity: Exam Method: 9. Specification links",
       "slug": "J410-significance-change-and-continuity-9-specification-links",
       "order": 116,
@@ -1631,7 +1631,7 @@
       "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.116",
       "title": "Exam Planning, Timing and Model Answers: 1. At a glance (part 1)",
       "slug": "J410-exam-planning-and-timing-1-at-a-glance-part-1",
       "order": 117,
@@ -1645,7 +1645,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.117",
       "title": "Exam Planning, Timing and Model Answers: 1. At a glance (part 2)",
       "slug": "J410-exam-planning-and-timing-1-at-a-glance-part-2",
       "order": 118,
@@ -1659,7 +1659,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.118",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 1)",
       "slug": "J410-exam-planning-and-timing-2-what-you-need-to-know-part-1",
       "order": 119,
@@ -1673,7 +1673,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.119",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 2)",
       "slug": "J410-exam-planning-and-timing-2-what-you-need-to-know-part-2",
       "order": 120,
@@ -1687,7 +1687,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.120",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 3)",
       "slug": "J410-exam-planning-and-timing-2-what-you-need-to-know-part-3",
       "order": 121,
@@ -1701,7 +1701,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.121",
       "title": "Exam Planning, Timing and Model Answers: 2. What you need to know (part 4)",
       "slug": "J410-exam-planning-and-timing-2-what-you-need-to-know-part-4",
       "order": 122,
@@ -1715,7 +1715,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.122",
       "title": "Exam Planning, Timing and Model Answers: 3. What the examiner wants",
       "slug": "J410-exam-planning-and-timing-3-what-the-examiner-wants",
       "order": 123,
@@ -1729,7 +1729,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.123",
       "title": "Exam Planning, Timing and Model Answers: 4. Mark scheme in plain words",
       "slug": "J410-exam-planning-and-timing-4-mark-scheme-in-plain-words",
       "order": 124,
@@ -1743,7 +1743,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.124",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example (part 1)",
       "slug": "J410-exam-planning-and-timing-5-worked-example-part-1",
       "order": 125,
@@ -1757,7 +1757,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.125",
       "title": "Exam Planning, Timing and Model Answers: 5. Worked example (part 2)",
       "slug": "J410-exam-planning-and-timing-5-worked-example-part-2",
       "order": 126,
@@ -1771,7 +1771,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.126",
       "title": "Exam Planning, Timing and Model Answers: 6. Exam tips",
       "slug": "J410-exam-planning-and-timing-6-exam-tips",
       "order": 127,
@@ -1785,7 +1785,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.127",
       "title": "Exam Planning, Timing and Model Answers: 7. Common mistakes",
       "slug": "J410-exam-planning-and-timing-7-common-mistakes",
       "order": 128,
@@ -1799,7 +1799,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.128",
       "title": "Exam Planning, Timing and Model Answers: 8. Key terms",
       "slug": "J410-exam-planning-and-timing-8-key-terms",
       "order": 129,
@@ -1813,7 +1813,7 @@
       "topicTitle": "Exam Planning, Timing and Model Answers"
     },
     {
-      "specCode": "J410",
+      "specCode": "J410.129",
       "title": "Exam Planning, Timing and Model Answers: 9. Specification links",
       "slug": "J410-exam-planning-and-timing-9-specification-links",
       "order": 130,

@@ -5,7 +5,7 @@
   "subject": "Urdu",
   "spec": "1UR0F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course and Exam Overview"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.1",
       "title": "Theme 1: Identity and Culture — At a glance",
       "slug": "1UR0F-theme-1-identity-and-culture",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.2",
       "title": "Theme 1: Identity and Culture — Writing",
       "slug": "1UR0F-theme-1-identity-and-culture-part-2",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.3",
       "title": "Theme 1: Identity and Culture — Mark scheme in plain words",
       "slug": "1UR0F-theme-1-identity-and-culture-part-3",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.4",
       "title": "Theme 2: Local Area, Holiday and Travel — At a glance",
       "slug": "1UR0F-theme-2-local-area-holiday-and-travel",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.5",
       "title": "Theme 2: Local Area, Holiday and Travel — Writing",
       "slug": "1UR0F-theme-2-local-area-holiday-and-travel-part-2",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.6",
       "title": "Theme 2: Local Area, Holiday and Travel — Mark scheme in plain words",
       "slug": "1UR0F-theme-2-local-area-holiday-and-travel-part-3",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.7",
       "title": "Theme 3: School — At a glance",
       "slug": "1UR0F-theme-3-school",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.8",
       "title": "Theme 3: School — Writing",
       "slug": "1UR0F-theme-3-school-part-2",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.9",
       "title": "Theme 3: School — Mark scheme in plain words",
       "slug": "1UR0F-theme-3-school-part-3",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.10",
       "title": "Theme 4: Future Aspirations, Study and Work — At a glance",
       "slug": "1UR0F-theme-4-future-aspirations-study-and-work",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.11",
       "title": "Theme 4: Future Aspirations, Study and Work — Reading",
       "slug": "1UR0F-theme-4-future-aspirations-study-and-work-part-2",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.12",
       "title": "Theme 4: Future Aspirations, Study and Work — What the examiner wants",
       "slug": "1UR0F-theme-4-future-aspirations-study-and-work-part-3",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.13",
       "title": "Theme 5: International and Global Dimension — At a glance",
       "slug": "1UR0F-theme-5-international-and-global-dimension",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.14",
       "title": "Theme 5: International and Global Dimension — Writing",
       "slug": "1UR0F-theme-5-international-and-global-dimension-part-2",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.15",
       "title": "Theme 5: International and Global Dimension — Mark scheme in plain words",
       "slug": "1UR0F-theme-5-international-and-global-dimension-part-3",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.16",
       "title": "Paper 1: Listening Exam Technique — At a glance",
       "slug": "1UR0F-paper-1-listening",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.17",
       "title": "Paper 1: Listening Exam Technique — Points-based marking",
       "slug": "1UR0F-paper-1-listening-part-2",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.18",
       "title": "Paper 1: Listening Exam Technique — Worked example",
       "slug": "1UR0F-paper-1-listening-part-3",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.19",
       "title": "Paper 2: Speaking Exam Technique — At a glance",
       "slug": "1UR0F-paper-2-speaking",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.20",
       "title": "Paper 2: Speaking Exam Technique — Task 2: Picture-based task method and model answer",
       "slug": "1UR0F-paper-2-speaking-part-2",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.21",
       "title": "Paper 2: Speaking Exam Technique — Mark scheme in plain words",
       "slug": "1UR0F-paper-2-speaking-part-3",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.22",
       "title": "Paper 3: Reading Exam Technique — At a glance",
       "slug": "1UR0F-paper-3-reading",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.23",
       "title": "Paper 3: Reading Exam Technique — Original practice text",
       "slug": "1UR0F-paper-3-reading-part-2",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.24",
       "title": "Paper 3: Reading Exam Technique — What the examiner wants",
       "slug": "1UR0F-paper-3-reading-part-3",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.25",
       "title": "Paper 4: Writing Exam Technique — At a glance",
       "slug": "1UR0F-paper-4-writing",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.26",
       "title": "Paper 4: Writing Exam Technique — What the examiner wants",
       "slug": "1UR0F-paper-4-writing-part-2",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.27",
       "title": "Paper 4: Writing Exam Technique — Worked example (continued)",
       "slug": "1UR0F-paper-4-writing-part-3",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.28",
       "title": "Grammar and Vocabulary Guide — At a glance",
       "slug": "1UR0F-grammar-and-vocabulary-guide",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.29",
       "title": "Grammar and Vocabulary Guide — Pronouns, possessives and oblique forms",
       "slug": "1UR0F-grammar-and-vocabulary-guide-part-2",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1UR0F",
+      "specCode": "1UR0F.30",
       "title": "Grammar and Vocabulary Guide — Study routine, script and dictionary advice",
       "slug": "1UR0F-grammar-and-vocabulary-guide-part-3",
       "order": 31,

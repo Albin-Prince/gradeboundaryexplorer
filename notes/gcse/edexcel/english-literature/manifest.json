@@ -4,10 +4,10 @@
   "board": "Edexcel",
   "subject": "English Literature",
   "spec": "1ET0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "topics": [
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.1",
       "title": "Paper 1 Overview: Shakespeare and Post-1914 Literature — Overview",
       "slug": "1ET0-paper-1-overview-overview",
       "order": 1,
@@ -21,7 +21,7 @@
       "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.2",
       "title": "Paper 1 Overview: Shakespeare and Post-1914 Literature — Paper map",
       "slug": "1ET0-paper-1-overview-paper-map",
       "order": 2,
@@ -35,7 +35,7 @@
       "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.3",
       "title": "Paper 1 Overview: Shakespeare and Post-1914 Literature — What each section asks",
       "slug": "1ET0-paper-1-overview-what-each-section-asks",
       "order": 3,
@@ -49,7 +49,7 @@
       "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.4",
       "title": "Paper 1 Overview: Shakespeare and Post-1914 Literature — Mark scheme in plain words",
       "slug": "1ET0-paper-1-overview-mark-scheme-in-plain-words",
       "order": 4,
@@ -63,7 +63,7 @@
       "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.5",
       "title": "Paper 1 Overview: Shakespeare and Post-1914 Literature — Common mistakes",
       "slug": "1ET0-paper-1-overview-common-mistakes",
       "order": 5,
@@ -77,7 +77,7 @@
       "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.6",
       "title": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789 — Overview",
       "slug": "1ET0-paper-2-overview-overview",
       "order": 6,
@@ -91,7 +91,7 @@
       "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.7",
       "title": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789 — Paper map",
       "slug": "1ET0-paper-2-overview-paper-map",
       "order": 7,
@@ -105,7 +105,7 @@
       "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.8",
       "title": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789 — What each section asks",
       "slug": "1ET0-paper-2-overview-what-each-section-asks",
       "order": 8,
@@ -119,7 +119,7 @@
       "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.9",
       "title": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789 — Mark scheme in plain words",
       "slug": "1ET0-paper-2-overview-mark-scheme-in-plain-words",
       "order": 9,
@@ -133,7 +133,7 @@
       "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.10",
       "title": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789 — Common mistakes",
       "slug": "1ET0-paper-2-overview-common-mistakes",
       "order": 10,
@@ -147,7 +147,7 @@
       "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.11",
       "title": "Shakespeare: How to Write About Your Play — Overview",
       "slug": "1ET0-shakespeare-overview",
       "order": 11,
@@ -161,7 +161,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.12",
       "title": "Shakespeare: How to Write About Your Play — Your set play choices",
       "slug": "1ET0-shakespeare-your-set-play-choices",
       "order": 12,
@@ -175,7 +175,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.13",
       "title": "Shakespeare: How to Write About Your Play — How to write about character",
       "slug": "1ET0-shakespeare-how-to-write-about-character",
       "order": 13,
@@ -189,7 +189,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.14",
       "title": "Shakespeare: How to Write About Your Play — How to write about context",
       "slug": "1ET0-shakespeare-how-to-write-about-context",
       "order": 14,
@@ -203,7 +203,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.15",
       "title": "Shakespeare: How to Write About Your Play — Part (a): close analysis of the extract",
       "slug": "1ET0-shakespeare-part-a-close-analysis-of-the-extract",
       "order": 15,
@@ -217,7 +217,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.16",
       "title": "Shakespeare: How to Write About Your Play — Worked example: Macbeth",
       "slug": "1ET0-shakespeare-worked-example-macbeth",
       "order": 16,
@@ -231,7 +231,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.17",
       "title": "Shakespeare: How to Write About Your Play — Worked example: Macbeth",
       "slug": "1ET0-shakespeare-worked-example-macbeth-2",
       "order": 17,
@@ -245,7 +245,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.18",
       "title": "Shakespeare: How to Write About Your Play — Mark scheme in plain words",
       "slug": "1ET0-shakespeare-mark-scheme-in-plain-words",
       "order": 18,
@@ -259,7 +259,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.19",
       "title": "Shakespeare: How to Write About Your Play — Common mistakes",
       "slug": "1ET0-shakespeare-common-mistakes",
       "order": 19,
@@ -273,7 +273,7 @@
       "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.20",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Overview",
       "slug": "1ET0-19th-century-novel-overview",
       "order": 20,
@@ -287,7 +287,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.21",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Your set novel choices",
       "slug": "1ET0-19th-century-novel-your-set-novel-choices",
       "order": 21,
@@ -301,7 +301,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.22",
       "title": "The 19th-Century Novel: How to Write About Your Novel — How to write about character",
       "slug": "1ET0-19th-century-novel-how-to-write-about-character",
       "order": 22,
@@ -315,7 +315,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.23",
       "title": "The 19th-Century Novel: How to Write About Your Novel — How to write about context",
       "slug": "1ET0-19th-century-novel-how-to-write-about-context",
       "order": 23,
@@ -329,7 +329,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.24",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Part (a): close analysis of the extract",
       "slug": "1ET0-19th-century-novel-part-a-close-analysis-of-the-extract",
       "order": 24,
@@ -343,7 +343,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.25",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Worked example: A Christmas Carol",
       "slug": "1ET0-19th-century-novel-worked-example-a-christmas-carol",
       "order": 25,
@@ -357,7 +357,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.26",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Worked example: A Christmas Carol",
       "slug": "1ET0-19th-century-novel-worked-example-a-christmas-carol-2",
       "order": 26,
@@ -371,7 +371,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.27",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Mark scheme in plain words",
       "slug": "1ET0-19th-century-novel-mark-scheme-in-plain-words",
       "order": 27,
@@ -385,7 +385,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.28",
       "title": "The 19th-Century Novel: How to Write About Your Novel — Common mistakes",
       "slug": "1ET0-19th-century-novel-common-mistakes",
       "order": 28,
@@ -399,7 +399,7 @@
       "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.29",
       "title": "Post-1914 Literature: How to Write About Your Text — Overview",
       "slug": "1ET0-modern-text-overview",
       "order": 29,
@@ -413,7 +413,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.30",
       "title": "Post-1914 Literature: How to Write About Your Text — Your set text choices",
       "slug": "1ET0-modern-text-your-set-text-choices",
       "order": 30,
@@ -427,7 +427,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.31",
       "title": "Post-1914 Literature: How to Write About Your Text — How to write about character",
       "slug": "1ET0-modern-text-how-to-write-about-character",
       "order": 31,
@@ -441,7 +441,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.32",
       "title": "Post-1914 Literature: How to Write About Your Text — How to write about structure",
       "slug": "1ET0-modern-text-how-to-write-about-structure",
       "order": 32,
@@ -455,7 +455,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.33",
       "title": "Post-1914 Literature: How to Write About Your Text — Planning under time",
       "slug": "1ET0-modern-text-planning-under-time",
       "order": 33,
@@ -469,7 +469,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.34",
       "title": "Post-1914 Literature: How to Write About Your Text — Worked example: An Inspector Calls",
       "slug": "1ET0-modern-text-worked-example-an-inspector-calls",
       "order": 34,
@@ -483,7 +483,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.35",
       "title": "Post-1914 Literature: How to Write About Your Text — Exam tips",
       "slug": "1ET0-modern-text-exam-tips",
       "order": 35,
@@ -497,7 +497,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.36",
       "title": "Post-1914 Literature: How to Write About Your Text — Model sentence starters",
       "slug": "1ET0-modern-text-model-sentence-starters",
       "order": 36,
@@ -511,7 +511,7 @@
       "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.37",
       "title": "Poetry Anthology: How to Write About Your Collection — Overview",
       "slug": "1ET0-poetry-anthology-overview",
       "order": 37,
@@ -525,7 +525,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.38",
       "title": "Poetry Anthology: How to Write About Your Collection — The four collections",
       "slug": "1ET0-poetry-anthology-the-four-collections",
       "order": 38,
@@ -539,7 +539,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.39",
       "title": "Poetry Anthology: How to Write About Your Collection — How to choose your second poem",
       "slug": "1ET0-poetry-anthology-how-to-choose-your-second-poem",
       "order": 39,
@@ -553,7 +553,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.40",
       "title": "Poetry Anthology: How to Write About Your Collection — How to write about theme",
       "slug": "1ET0-poetry-anthology-how-to-write-about-theme",
       "order": 40,
@@ -567,7 +567,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.41",
       "title": "Poetry Anthology: How to Write About Your Collection — How to write about form and structure",
       "slug": "1ET0-poetry-anthology-how-to-write-about-form-and-structure",
       "order": 41,
@@ -581,7 +581,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.42",
       "title": "Poetry Anthology: How to Write About Your Collection — Worked example: Relationships",
       "slug": "1ET0-poetry-anthology-worked-example-relationships",
       "order": 42,
@@ -595,7 +595,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.43",
       "title": "Poetry Anthology: How to Write About Your Collection — Worked example: Relationships",
       "slug": "1ET0-poetry-anthology-worked-example-relationships-2",
       "order": 43,
@@ -609,7 +609,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.44",
       "title": "Poetry Anthology: How to Write About Your Collection — Planning under time",
       "slug": "1ET0-poetry-anthology-planning-under-time",
       "order": 44,
@@ -623,7 +623,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.45",
       "title": "Poetry Anthology: How to Write About Your Collection — Exam tips",
       "slug": "1ET0-poetry-anthology-exam-tips",
       "order": 45,
@@ -637,7 +637,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.46",
       "title": "Poetry Anthology: How to Write About Your Collection — Model sentence starters",
       "slug": "1ET0-poetry-anthology-model-sentence-starters",
       "order": 46,
@@ -651,7 +651,7 @@
       "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.47",
       "title": "Unseen Poetry: How to Compare Two Poems — Overview",
       "slug": "1ET0-unseen-poetry-overview",
       "order": 47,
@@ -665,7 +665,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.48",
       "title": "Unseen Poetry: How to Compare Two Poems — How the question works",
       "slug": "1ET0-unseen-poetry-how-the-question-works",
       "order": 48,
@@ -679,7 +679,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.49",
       "title": "Unseen Poetry: How to Compare Two Poems — Step 2: plan a strong comparison",
       "slug": "1ET0-unseen-poetry-step-2-plan-a-strong-comparison",
       "order": 49,
@@ -693,7 +693,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.50",
       "title": "Unseen Poetry: How to Compare Two Poems — Original practice poems",
       "slug": "1ET0-unseen-poetry-original-practice-poems",
       "order": 50,
@@ -707,7 +707,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.51",
       "title": "Unseen Poetry: How to Compare Two Poems — Original practice poems",
       "slug": "1ET0-unseen-poetry-original-practice-poems-2",
       "order": 51,
@@ -721,7 +721,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.52",
       "title": "Unseen Poetry: How to Compare Two Poems — Worked model paragraph",
       "slug": "1ET0-unseen-poetry-worked-model-paragraph",
       "order": 52,
@@ -735,7 +735,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.53",
       "title": "Unseen Poetry: How to Compare Two Poems — Exam tips",
       "slug": "1ET0-unseen-poetry-exam-tips",
       "order": 53,
@@ -749,7 +749,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.54",
       "title": "Unseen Poetry: How to Compare Two Poems — Model sentence starters",
       "slug": "1ET0-unseen-poetry-model-sentence-starters",
       "order": 54,
@@ -763,7 +763,7 @@
       "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.55",
       "title": "Using Quotations — Overview",
       "slug": "1ET0-using-quotations-overview",
       "order": 55,
@@ -777,7 +777,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.56",
       "title": "Using Quotations — How many quotations do you need?",
       "slug": "1ET0-using-quotations-how-many-quotations-do-you-need",
       "order": 56,
@@ -791,7 +791,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.57",
       "title": "Using Quotations — How to embed a quotation",
       "slug": "1ET0-using-quotations-how-to-embed-a-quotation",
       "order": 57,
@@ -805,7 +805,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.58",
       "title": "Using Quotations — Using quotations in poetry comparisons",
       "slug": "1ET0-using-quotations-using-quotations-in-poetry-comparisons",
       "order": 58,
@@ -819,7 +819,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.59",
       "title": "Using Quotations — Building a quote bank",
       "slug": "1ET0-using-quotations-building-a-quote-bank",
       "order": 59,
@@ -833,7 +833,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.60",
       "title": "Using Quotations — Exam tips",
       "slug": "1ET0-using-quotations-exam-tips",
       "order": 60,
@@ -847,7 +847,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.61",
       "title": "Using Quotations — Model sentence starters",
       "slug": "1ET0-using-quotations-model-sentence-starters",
       "order": 61,
@@ -861,7 +861,7 @@
       "topicTitle": "Using Quotations"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.62",
       "title": "Planning Under Time — Overview",
       "slug": "1ET0-planning-under-time-overview",
       "order": 62,
@@ -875,7 +875,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.63",
       "title": "Planning Under Time — The paper map",
       "slug": "1ET0-planning-under-time-the-paper-map",
       "order": 63,
@@ -889,7 +889,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.64",
       "title": "Planning Under Time — Planning the Shakespeare and 19th-century two-part questions",
       "slug": "1ET0-planning-under-time-planning-the-shakespeare-and-19th-century-two-pa",
       "order": 64,
@@ -903,7 +903,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.65",
       "title": "Planning Under Time — Planning the poetry comparisons",
       "slug": "1ET0-planning-under-time-planning-the-poetry-comparisons",
       "order": 65,
@@ -917,7 +917,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.66",
       "title": "Planning Under Time — Checking routine",
       "slug": "1ET0-planning-under-time-checking-routine",
       "order": 66,
@@ -931,7 +931,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.67",
       "title": "Planning Under Time — Exam tips",
       "slug": "1ET0-planning-under-time-exam-tips",
       "order": 67,
@@ -945,7 +945,7 @@
       "topicTitle": "Planning Under Time"
     },
     {
-      "specCode": "1ET0",
+      "specCode": "1ET0.68",
       "title": "Planning Under Time — Model sentence starters",
       "slug": "1ET0-planning-under-time-model-sentence-starters",
       "order": 68,

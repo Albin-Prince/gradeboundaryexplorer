@@ -5,7 +5,7 @@
   "subject": "Russian",
   "spec": "1RU0F",
   "tier": "Foundation",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "topics": [
     {
       "specCode": "OVERVIEW",
@@ -22,7 +22,7 @@
       "topicTitle": "Course overview and assessment"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.1",
       "title": "Theme 1: Identity and Culture: Key content and concepts",
       "slug": "1RU0F-theme-1-identity-and-culture-key-content",
       "order": 2,
@@ -36,7 +36,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.2",
       "title": "Theme 1: Identity and Culture: Exam skills and worked examples",
       "slug": "1RU0F-theme-1-identity-and-culture-exam-skills",
       "order": 3,
@@ -50,7 +50,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.3",
       "title": "Theme 1: Identity and Culture: Revision, mistakes and key terms",
       "slug": "1RU0F-theme-1-identity-and-culture-revision",
       "order": 4,
@@ -64,7 +64,7 @@
       "topicTitle": "Identity and Culture"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.4",
       "title": "Theme 2: Local Area, Holiday and Travel: Key content and concepts",
       "slug": "1RU0F-theme-2-local-area-holiday-and-travel-key-content",
       "order": 5,
@@ -78,7 +78,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.5",
       "title": "Theme 2: Local Area, Holiday and Travel: Exam skills and worked examples",
       "slug": "1RU0F-theme-2-local-area-holiday-and-travel-exam-skills",
       "order": 6,
@@ -92,7 +92,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.6",
       "title": "Theme 2: Local Area, Holiday and Travel: Revision, mistakes and key terms",
       "slug": "1RU0F-theme-2-local-area-holiday-and-travel-revision",
       "order": 7,
@@ -106,7 +106,7 @@
       "topicTitle": "Local Area, Holiday and Travel"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.7",
       "title": "Theme 3: School: Key content and concepts",
       "slug": "1RU0F-theme-3-school-key-content",
       "order": 8,
@@ -120,7 +120,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.8",
       "title": "Theme 3: School: Exam skills and worked examples",
       "slug": "1RU0F-theme-3-school-exam-skills",
       "order": 9,
@@ -134,7 +134,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.9",
       "title": "Theme 3: School: Revision, mistakes and key terms",
       "slug": "1RU0F-theme-3-school-revision",
       "order": 10,
@@ -148,7 +148,7 @@
       "topicTitle": "School"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.10",
       "title": "Theme 4: Future Aspirations, Study and Work: Key content and concepts",
       "slug": "1RU0F-theme-4-future-aspirations-study-and-work-key-content",
       "order": 11,
@@ -162,7 +162,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.11",
       "title": "Theme 4: Future Aspirations, Study and Work: Exam skills and worked examples",
       "slug": "1RU0F-theme-4-future-aspirations-study-and-work-exam-skills",
       "order": 12,
@@ -176,7 +176,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.12",
       "title": "Theme 4: Future Aspirations, Study and Work: Revision, mistakes and key terms",
       "slug": "1RU0F-theme-4-future-aspirations-study-and-work-revision",
       "order": 13,
@@ -190,7 +190,7 @@
       "topicTitle": "Future Aspirations, Study and Work"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.13",
       "title": "Theme 5: International and Global Dimension: Key content and concepts",
       "slug": "1RU0F-theme-5-international-and-global-dimension-key-content",
       "order": 14,
@@ -204,7 +204,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.14",
       "title": "Theme 5: International and Global Dimension: Exam skills and worked examples",
       "slug": "1RU0F-theme-5-international-and-global-dimension-exam-skills",
       "order": 15,
@@ -218,7 +218,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.15",
       "title": "Theme 5: International and Global Dimension: Revision, mistakes and key terms",
       "slug": "1RU0F-theme-5-international-and-global-dimension-revision",
       "order": 16,
@@ -232,7 +232,7 @@
       "topicTitle": "International and Global Dimension"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.16",
       "title": "Paper 1: Listening Exam Technique: Key content and concepts",
       "slug": "1RU0F-paper-1-listening-key-content",
       "order": 17,
@@ -246,7 +246,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.17",
       "title": "Paper 1: Listening Exam Technique: Exam skills and worked examples",
       "slug": "1RU0F-paper-1-listening-exam-skills",
       "order": 18,
@@ -260,7 +260,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.18",
       "title": "Paper 1: Listening Exam Technique: Revision, mistakes and key terms",
       "slug": "1RU0F-paper-1-listening-revision",
       "order": 19,
@@ -274,7 +274,7 @@
       "topicTitle": "Listening Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.19",
       "title": "Paper 2: Speaking Exam Technique: Key content and concepts",
       "slug": "1RU0F-paper-2-speaking-key-content",
       "order": 20,
@@ -288,7 +288,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.20",
       "title": "Paper 2: Speaking Exam Technique: Exam skills and worked examples",
       "slug": "1RU0F-paper-2-speaking-exam-skills",
       "order": 21,
@@ -302,7 +302,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.21",
       "title": "Paper 2: Speaking Exam Technique: Revision, mistakes and key terms",
       "slug": "1RU0F-paper-2-speaking-revision",
       "order": 22,
@@ -316,7 +316,7 @@
       "topicTitle": "Speaking Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.22",
       "title": "Paper 3: Reading Exam Technique: Key content and concepts",
       "slug": "1RU0F-paper-3-reading-key-content",
       "order": 23,
@@ -330,7 +330,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.23",
       "title": "Paper 3: Reading Exam Technique: Exam skills and worked examples",
       "slug": "1RU0F-paper-3-reading-exam-skills",
       "order": 24,
@@ -344,7 +344,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.24",
       "title": "Paper 3: Reading Exam Technique: Revision, mistakes and key terms",
       "slug": "1RU0F-paper-3-reading-revision",
       "order": 25,
@@ -358,7 +358,7 @@
       "topicTitle": "Reading Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.25",
       "title": "Paper 4: Writing Exam Technique: Key content and concepts",
       "slug": "1RU0F-paper-4-writing-key-content",
       "order": 26,
@@ -372,7 +372,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.26",
       "title": "Paper 4: Writing Exam Technique: Exam skills and worked examples",
       "slug": "1RU0F-paper-4-writing-exam-skills",
       "order": 27,
@@ -386,7 +386,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.27",
       "title": "Paper 4: Writing Exam Technique: Revision, mistakes and key terms",
       "slug": "1RU0F-paper-4-writing-revision",
       "order": 28,
@@ -400,7 +400,7 @@
       "topicTitle": "Writing Exam Technique"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.28",
       "title": "Grammar and Vocabulary Guide: Key content and concepts",
       "slug": "1RU0F-grammar-and-vocabulary-guide-key-content",
       "order": 29,
@@ -414,7 +414,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.29",
       "title": "Grammar and Vocabulary Guide: Exam skills and worked examples",
       "slug": "1RU0F-grammar-and-vocabulary-guide-exam-skills",
       "order": 30,
@@ -428,7 +428,7 @@
       "topicTitle": "Grammar and Vocabulary Guide"
     },
     {
-      "specCode": "1RU0F",
+      "specCode": "1RU0F.30",
       "title": "Grammar and Vocabulary Guide: Revision, mistakes and key terms",
       "slug": "1RU0F-grammar-and-vocabulary-guide-revision",
       "order": 31,
