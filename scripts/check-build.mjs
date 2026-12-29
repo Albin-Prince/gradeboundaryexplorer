@@ -181,22 +181,24 @@ if (!aLevelSubject.includes("<h1>Mathematics A-Level past papers</h1>"))
   failures.push("Edexcel maths A-Level page has no visible H1");
 if (!aLevelSubject.includes("9MA0_01_que"))
   failures.push("Edexcel maths A-Level page has no official paper links");
-const physicsManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", "gcse/aqa/physics/manifest.json"), "utf8"));
-const physicsFirst = physicsManifest.topics.find((t) => String(t.specCode).toUpperCase() !== "OVERVIEW") ?? physicsManifest.topics[0];
-const physicsNotePath = `/courses/physics/study-notes/${physicsFirst.slug}`;
-const firstNote = read(`courses/physics/study-notes/${physicsFirst.slug}/index.html`);
+const sampleCourse = notesCourses[0];
+const sampleManifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "notes", sampleCourse.repoPath, "manifest.json"), "utf8"));
+const sampleFirst = sampleManifest.topics.find((t) => String(t.specCode).toUpperCase() !== "OVERVIEW") ?? sampleManifest.topics[0];
+const sampleBase = `/courses/${sampleCourse.courseSlug}/study-notes`;
+const sampleNotePath = `${sampleBase}/${sampleFirst.slug}`;
+const firstNote = read(`courses/${sampleCourse.courseSlug}/study-notes/${sampleFirst.slug}/index.html`);
 if (!firstNote.includes("<title data-static-head>")) failures.push("Static note page does not have its own title");
 if (!/name="description" content="[^"]+"/.test(firstNote)) failures.push("Static note page does not have its own meta description");
-if (!firstNote.includes(`rel="canonical" href="${SITE_URL}${physicsNotePath}/"`)) failures.push("Static note page has the wrong canonical URL");
+if (!firstNote.includes(`rel="canonical" href="${SITE_URL}${sampleNotePath}/"`)) failures.push("Static note page has the wrong canonical URL");
 if (!firstNote.includes('"@type":"Article"')) failures.push("Static note page has no Article structured data");
 if (!firstNote.includes("<h2")) failures.push("Static note page does not contain rendered note headings");
-if (!firstNote.includes('href="/courses/physics/study-notes/"')) failures.push("Static note page has no back-to-topics link");
+if (!firstNote.includes(`href="${sampleBase}/"`)) failures.push("Static note page has no back-to-topics link");
 if (!firstNote.includes('data-static-page="1"')) failures.push("Static note page is missing the static-page marker");
 for (const staticPath of [
-  "/courses/physics/study-notes",
-  "/courses/physics/study-notes/",
-  physicsNotePath,
-  `${physicsNotePath}/`,
+  sampleBase,
+  `${sampleBase}/`,
+  sampleNotePath,
+  `${sampleNotePath}/`,
 ]) {
   if (routesToWorker(staticPath)) {
     failures.push(`_routes.json routes static notes page ${staticPath} to the worker`);

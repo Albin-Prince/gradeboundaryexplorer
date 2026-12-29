@@ -108,6 +108,37 @@ for (const course of courses) {
       failures.push(`manifest entry path and file differ: ${label}`);
     }
   }
+  if (hierarchyRequired) {
+    const chapterCounts = new Map();
+    const topicCounts = new Map();
+    for (const item of rawItems) {
+      if (!item || typeof item !== "object") continue;
+      if (
+        String(item.specCode ?? "").toUpperCase() === "OVERVIEW" ||
+        String(item.chapterCode ?? "").toUpperCase() === "OVERVIEW"
+      ) {
+        continue;
+      }
+      const chapter = String(item.chapterCode ?? "");
+      const topicKey = `${chapter}|${String(item.topicCode ?? "")}`;
+      chapterCounts.set(chapter, (chapterCounts.get(chapter) ?? 0) + 1);
+      topicCounts.set(topicKey, (topicCounts.get(topicKey) ?? 0) + 1);
+    }
+    for (const [chapter, count] of chapterCounts) {
+      if (count < 2) {
+        failures.push(
+          `${course.repoPath}: chapter ${chapter} holds ${count} note; every non-overview chapter needs at least 2 notes`,
+        );
+      }
+    }
+    for (const [topicKey, count] of topicCounts) {
+      if (count < 2) {
+        failures.push(
+          `${course.repoPath}: topic ${topicKey} holds ${count} note; every non-overview topic needs at least 2 notes`,
+        );
+      }
+    }
+  }
   for (const topic of course.topics) {
     topicCount += 1;
     const file = path.join(NOTES_ROOT, topic.file);
