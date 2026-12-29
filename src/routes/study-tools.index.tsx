@@ -11,7 +11,7 @@ export const Route = createFileRoute("/study-tools/")({
     pageHead({
       title: "Free GCSE & A-Level study tools",
       description:
-        "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2026 exam timetable, revision planner and private mock tracker.",
+        "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2027 exam timetable, revision planner and private mock tracker.",
       path: "/study-tools",
       jsonLd: breadcrumbJsonLd([
         { name: "Home", path: "/" },
@@ -89,15 +89,7 @@ function StudyToolsPage() {
             </div>
           </div>
           <div className="card-panel border-violet-100 bg-violet-50/40 p-5">
-            <h2 className="flex items-center gap-2 font-serif-display text-xl font-semibold text-violet-950">
-              <Info className="h-5 w-5 text-violet-700" aria-hidden="true" />
-              Not built yet: exam timetable view
-            </h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              A timetable view needs an official dataset of exam dates by board, subject and paper.
-              The site does not hold that data yet, so no timetable is shown here. Add your own exam
-              dates in the study planner to get a countdown and a week-by-week plan.
-            </p>
+
             <div className="mt-4">
               <a href="/planner/" className="btn btn-outline btn-sm">
                 Open study planner

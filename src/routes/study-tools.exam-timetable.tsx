@@ -1,13 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import {
-  AlertTriangle,
-  CalendarDays,
-  Clock,
-  ExternalLink,
-  RotateCcw,
-  Search,
-} from "lucide-react";
+import { AlertTriangle, CalendarDays, Clock, ExternalLink, RotateCcw, Search } from "lucide-react";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import {
@@ -34,9 +27,9 @@ import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-too
 export const Route = createFileRoute("/study-tools/exam-timetable")({
   head: () =>
     pageHead({
-      title: "Summer 2026 exam timetable: GCSE & A-Level",
+      title: "Summer 2027 exam timetable: GCSE & A-Level",
       description:
-        "Search official Summer 2026 GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
+        "Search official Summer 2027 GCSE and A-Level exam dates for AQA, Edexcel, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Dates come only from each board's own timetable PDF.",
       path: "/study-tools/exam-timetable",
       jsonLd: breadcrumbJsonLd([
         { name: "Home", path: "/" },
@@ -65,12 +58,7 @@ function untieredAvailable(board: string, qualification: string, subject: string
   );
 }
 
-function keepTier(
-  value: string,
-  board: string,
-  qualification: string,
-  subject: string,
-): string {
+function keepTier(value: string, board: string, qualification: string, subject: string): string {
   if (!value) return "";
   if (value === UNTIERED_VALUE) {
     return untieredAvailable(board, qualification, subject) ? value : "";
@@ -115,15 +103,10 @@ function ExamTimetablePage() {
     toDate,
     query,
   };
-  const rows = useMemo(() => filterExams(TIMETABLES, filters), [
-    board,
-    qualification,
-    subject,
-    tier,
-    fromDate,
-    toDate,
-    query,
-  ]);
+  const rows = useMemo(
+    () => filterExams(TIMETABLES, filters),
+    [board, qualification, subject, tier, fromDate, toDate, query],
+  );
   const groups = useMemo(() => groupExamsByDate(rows), [rows]);
   const selectedBoard = TIMETABLES.find((item) => item.board === board) ?? null;
   const selectedUnpublished = selectedBoard?.status === "not_published";
@@ -132,7 +115,12 @@ function ExamTimetablePage() {
   );
   const tierFilterVisible = namedTiers.length > 0 || hasUntiered || Boolean(tier);
 
-  function clearDatesIfOutside(nextBoard: string, nextQual: string, nextSubject: string, nextTier: string) {
+  function clearDatesIfOutside(
+    nextBoard: string,
+    nextQual: string,
+    nextSubject: string,
+    nextTier: string,
+  ) {
     const nextBounds = dateBounds(TIMETABLES, {
       board: nextBoard,
       qualification: nextQual,
@@ -149,11 +137,14 @@ function ExamTimetablePage() {
   }
 
   function changeBoard(nextBoard: string) {
-    const nextQual = qualification && qualificationOptions(TIMETABLES, { board: nextBoard }).includes(qualification)
-      ? qualification
-      : "";
+    const nextQual =
+      qualification &&
+      qualificationOptions(TIMETABLES, { board: nextBoard }).includes(qualification)
+        ? qualification
+        : "";
     const nextSubject =
-      subject && subjectOptions(TIMETABLES, { board: nextBoard, qualification: nextQual }).includes(subject)
+      subject &&
+      subjectOptions(TIMETABLES, { board: nextBoard, qualification: nextQual }).includes(subject)
         ? subject
         : "";
     const nextTier = keepTier(tier, nextBoard, nextQual, nextSubject);
@@ -197,8 +188,8 @@ function ExamTimetablePage() {
     <div>
       <ToolHero
         eyebrow="Exam timetable"
-        title="Summer 2026 exam timetable"
-        lede="Find official GCSE and A-Level exam dates for AQA, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable."
+        title="Summer 2027 exam timetable"
+        lede="Find official GCSE and A-Level exam dates for AQA, Edexcel, OCR, WJEC, Eduqas and CCEA. Filter by board, subject, tier and date. Every date comes from the board's own timetable."
         current="Exam timetable"
       />
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
@@ -209,7 +200,7 @@ function ExamTimetablePage() {
             <CalendarDays className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
               {summary.series} · {summary.exams.toLocaleString("en-GB")} exams across{" "}
-              {summary.publishedBoards} published boards
+              {summary.publishedBoards} of {summary.boards} boards published
             </span>
           </span>
           <span>Official sources checked {formatCheckedDate(summary.checkedAt)}</span>
@@ -284,12 +275,11 @@ function ExamTimetablePage() {
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <div className="min-w-0">
                 <p className="font-semibold">
-                  {item.board} Summer 2026 timetable is{" "}
-                  {getStatusLabel(item.status).toLowerCase()}.
+                  {item.board} Summer 2027 timetable is {getStatusLabel(item.status).toLowerCase()}.
                 </p>
                 <p className="mt-0.5 text-xs leading-relaxed">
-                  Checked {formatCheckedDate(item.checkedAt)}. No {item.board} rows are shown because
-                  the board has not published an official Summer 2026 timetable on its site.
+                  Checked {formatCheckedDate(item.checkedAt)}. No {item.board} rows are shown
+                  because the board has not published an official Summer 2027 timetable on its site.
                 </p>
                 {item.sourcePage ? (
                   <a
@@ -308,9 +298,7 @@ function ExamTimetablePage() {
         ))}
 
         <ToolCard className="mt-5">
-          <h2 className="font-serif-display text-xl font-semibold text-violet-950">
-            Filter exams
-          </h2>
+          <h2 className="font-serif-display text-xl font-semibold text-violet-950">Filter exams</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div className="min-w-0">
               <label
@@ -482,13 +470,16 @@ function ExamTimetablePage() {
           </div>
           <div className="mt-3">
             <InfoNote>
-              Filters search only the rows stored from each board's official Summer 2026
-              timetable PDF. Nothing is estimated, guessed or copied from a third party.{" "}
+              Filters search only the rows stored from each board's official Summer 2027 timetable
+              PDF or spreadsheet. Nothing is estimated, guessed or copied from a third party. For the
+              full per-subject list, open the official source PDF on the board's site.{" "}
               {selectedBoard ? (
                 <>
                   Selected board: {selectedBoard.board} —{" "}
                   {selectedBoard.status === "published"
-                    ? "official timetable checked " + formatCheckedDate(selectedBoard.checkedAt) + "."
+                    ? "official Summer 2027 timetable checked " +
+                      formatCheckedDate(selectedBoard.checkedAt) +
+                      "."
                     : "not published by the board; no rows shown."}
                 </>
               ) : (
@@ -502,13 +493,11 @@ function ExamTimetablePage() {
           {selectedUnpublished && selectedBoard ? (
             <div role="status">
               <h2 className="font-serif-display text-2xl font-semibold text-violet-950">
-                No {selectedBoard.board} Summer 2026 timetable is published
+                No {selectedBoard.board} Summer 2027 timetable is published
               </h2>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                Pearson's official timetable page currently lists Summer 2027 and Autumn 2026, and
-                the old Summer 2026 links return “Page not found”. We checked the board's own site on{" "}
-                {formatCheckedDate(selectedBoard.checkedAt)}. No {selectedBoard.board} rows are shown
-                because there is no official Summer 2026 timetable to read dates from.
+                We checked the board's own site on {formatCheckedDate(selectedBoard.checkedAt)}. The
+                Summer 2027 rows come from Pearson's final Summer 2027 timetable PDFs and spreadsheets.
               </p>
               {selectedBoard.sourcePage ? (
                 <a
@@ -536,7 +525,7 @@ function ExamTimetablePage() {
               <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
                 {fromDate && toDate && fromDate > toDate
                   ? "The From date is after the To date. Swap the dates or clear one of them."
-                  : "Try another subject, tier or date range. Only official Summer 2026 rows are listed."}
+                  : "Try another subject, tier or date range. Only official Summer 2027 rows are listed."}
               </p>
               <button
                 type="button"
@@ -554,20 +543,23 @@ function ExamTimetablePage() {
                   <h2 className="font-serif-display text-2xl font-semibold text-violet-950">
                     Exam dates
                   </h2>
-                  <p className="mt-1 text-xs text-muted-foreground" role="status" aria-live="polite">
-                    {rows.length.toLocaleString("en-GB")} exam{rows.length === 1 ? "" : "s"} across{" "}
+                  <p
+                    className="mt-1 text-xs text-muted-foreground"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    Showing {rows.length.toLocaleString("en-GB")} exam{rows.length === 1 ? "" : "s"} across{" "}
                     {countDateGroups(rows).toLocaleString("en-GB")} date
                     {countDateGroups(rows) === 1 ? "" : "s"}
                     {selectedBoard ? ` · ${selectedBoard.board}` : ""}
                     {fromDate || toDate
-                      ? ` · ${fromDate ? formatExamDate(fromDate) : "start"} to ${
-                          toDate ? formatExamDate(toDate) : "end"
-                        }`
+                      ? ` from ${fromDate ? formatExamDate(fromDate) : "…"} to ${toDate ? formatExamDate(toDate) : "…"}`
                       : ""}
+                    {rows.length === 0 && !selectedUnpublished ? " · No exams match these filters." : ""}
                   </p>
                 </div>
                 <span className="text-xs font-medium text-muted-foreground">
-                  Dates from official board timetables
+                  Dates from official board Summer 2027 timetables
                 </span>
               </div>
 
@@ -636,7 +628,10 @@ function ExamTimetablePage() {
           )}
         </ToolCard>
 
-        <section className="card-panel mt-5 min-w-0 p-5 sm:p-6" aria-labelledby="timetable-sources-heading">
+        <section
+          className="card-panel mt-5 min-w-0 p-5 sm:p-6"
+          aria-labelledby="timetable-sources-heading"
+        >
           <h2
             id="timetable-sources-heading"
             className="font-serif-display text-xl font-semibold text-violet-950"
@@ -644,9 +639,9 @@ function ExamTimetablePage() {
             Official sources
           </h2>
           <p className="mt-1.5 max-w-3xl text-xs leading-relaxed text-muted-foreground">
-            Each board's rows come from a timetable page and PDF published by that board. Sources
-            were checked on {formatCheckedDate(summary.checkedAt)}. Open the official document to
-            confirm a room, start time or late change.
+            Each board's rows come from a timetable page, PDF or spreadsheet published by that board
+            for Summer 2027. Sources were checked on {formatCheckedDate(summary.checkedAt)}. Open the
+            official document to confirm a room, start time or late change.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TIMETABLES.map((item) => (
@@ -689,7 +684,9 @@ function ExamTimetablePage() {
                       </a>
                     ))
                   ) : (
-                    <span className="text-xs text-muted-foreground">No official link recorded.</span>
+                    <span className="text-xs text-muted-foreground">
+                      No official link recorded.
+                    </span>
                   )}
                 </div>
                 <details className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
