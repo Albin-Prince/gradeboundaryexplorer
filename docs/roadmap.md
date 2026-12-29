@@ -35,9 +35,11 @@ The notes work is regrouped into five stops (`0.11`–`0.15`):
 | `0.13` | GCSE Humanities notes | `0.13.1` History, `0.13.2` Geography, `0.13.3` Religious Studies, `0.13.4` Sociology, `0.13.5` Business, `0.13.6` Media Studies                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `0.14` | GCSE Extras notes     | `0.14.1` Art and Design, `0.14.2` Design and Technology, `0.14.3` Food Preparation and Nutrition, `0.14.4` Drama, `0.14.5` Music, `0.14.6` Physical Education, `0.14.7` Computer Science, `0.14.8` Psychology, `0.14.9` Citizenship Studies, `0.14.10` Latin, `0.14.11` Economics, `0.14.12` Dance, `0.14.13` Engineering, `0.14.14` Ancient History, `0.14.15` Classical Civilisation, `0.14.16` Classical Greek, `0.14.17` Astronomy, `0.14.18` Biblical Hebrew, `0.14.19` English Language 2.0, `0.14.20` Physics B (Twenty First Century Science) |
 | `0.15` | A-level notes         | 16 parts (`0.15.1`–`0.15.16`): AQA Mathematics, Biology, Chemistry, Physics, Computer Science, Economics, Geography, History, Psychology, English Literature, Further Mathematics; Edexcel Mathematics, Economics, Geography; OCR Computer Science, Mathematics                                                                                                                                                                                                                                                                                       |
+| `0.16` | Summer 2027 exam timetable | One part (`0.16.1`): the Summer 2027 exam timetable — data, two views (month grid calendar and plain text list), a per-board-and-month .ics download, the wording pass to Summer 2027, a sampled live link audit and the material-gaps doc refresh. |
 
-`0.15` is the current point of the road and the stop that starts open. There is no planned
-stop at present; `nextTopLevelVersion()` returns `0.16` for the next new stop.
+`0.15` is the current point of the road and the stop that starts open. `0.16` is the next
+stop and is open for this release. There is no planned stop at present; `nextTopLevelVersion()`
+returns `0.17` for the next new stop.
 
 The old per-subject notes releases (`0.11`–`0.28` before the regroup) were folded into
 `0.11`–`0.15`. Every original entry is kept with its date, tag, title, description and commit
