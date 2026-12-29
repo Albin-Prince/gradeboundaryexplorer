@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Geography",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/geography-a/J383-paper-1-overview.md",
       "path": "gcse/ocr/geography-a/J383-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Structure, timing, marks, themes and examiner expectations for OCR Geography A Paper 1: Living in the UK Today."
+      "description": "Structure, timing, marks, themes and examiner expectations for OCR Geography A Paper 1: Living in the UK Today.",
+      "chapterCode": "J383-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J383-00.1",
+      "topicTitle": "Paper 1 Overview: Living in the UK Today"
     },
     {
       "specCode": "J383",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/geography-a/J383-paper-2-overview.md",
       "path": "gcse/ocr/geography-a/J383-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Structure, timing, marks, themes and examiner expectations for OCR Geography A Paper 2: The World Around Us."
+      "description": "Structure, timing, marks, themes and examiner expectations for OCR Geography A Paper 2: The World Around Us.",
+      "chapterCode": "J383-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J383-00.2",
+      "topicTitle": "Paper 2 Overview: The World Around Us"
     },
     {
       "specCode": "J383",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/geography-a/J383-paper-3-overview.md",
       "path": "gcse/ocr/geography-a/J383-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Structure, timing, marks, synoptic skills and fieldwork expectations for OCR Geography A Paper 3: Geographical Skills."
+      "description": "Structure, timing, marks, synoptic skills and fieldwork expectations for OCR Geography A Paper 3: Geographical Skills.",
+      "chapterCode": "J383-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J383-00.3",
+      "topicTitle": "Paper 3 Overview: Geographical Skills"
     },
     {
       "specCode": "J383",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/geography-a/J383-landscapes-of-the-uk.md",
       "path": "gcse/ocr/geography-a/J383-landscapes-of-the-uk.md",
       "tier": "GCSE",
-      "description": "UK upland, lowland and glaciated landscapes, geomorphic processes, river and coastal landforms, and the River Tees and Holderness Coast case studies."
+      "description": "UK upland, lowland and glaciated landscapes, geomorphic processes, river and coastal landforms, and the River Tees and Holderness Coast case studies.",
+      "chapterCode": "J383/01",
+      "chapterTitle": "Paper 1: Living in the UK Today",
+      "topicCode": "J383/01.1",
+      "topicTitle": "Landscapes of the UK"
     },
     {
       "specCode": "J383",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/geography-a/J383-people-of-the-uk.md",
       "path": "gcse/ocr/geography-a/J383-people-of-the-uk.md",
       "tier": "GCSE",
-      "description": "UK trade, geographical inequality, uneven development, population change, migration and the London and Teesside case studies."
+      "description": "UK trade, geographical inequality, uneven development, population change, migration and the London and Teesside case studies.",
+      "chapterCode": "J383/01",
+      "chapterTitle": "Paper 1: Living in the UK Today",
+      "topicCode": "J383/01.2",
+      "topicTitle": "People of the UK"
     },
     {
       "specCode": "J383",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/geography-a/J383-uk-environmental-challenges.md",
       "path": "gcse/ocr/geography-a/J383-uk-environmental-challenges.md",
       "tier": "GCSE",
-      "description": "UK air masses and extreme weather, the Cumbria Storm Desmond flood, managing ecosystems, energy sources and sustainable energy strategies."
+      "description": "UK air masses and extreme weather, the Cumbria Storm Desmond flood, managing ecosystems, energy sources and sustainable energy strategies.",
+      "chapterCode": "J383/01",
+      "chapterTitle": "Paper 1: Living in the UK Today",
+      "topicCode": "J383/01.3",
+      "topicTitle": "UK Environmental Challenges"
     },
     {
       "specCode": "J383",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/geography-a/J383-ecosystems-of-the-planet.md",
       "path": "gcse/ocr/geography-a/J383-ecosystems-of-the-planet.md",
       "tier": "GCSE",
-      "description": "Global ecosystems, tropical rainforest and coral reef processes, and the Amazon rainforest and Great Barrier Reef case studies."
+      "description": "Global ecosystems, tropical rainforest and coral reef processes, and the Amazon rainforest and Great Barrier Reef case studies.",
+      "chapterCode": "J383/02",
+      "chapterTitle": "Paper 2: The World Around Us",
+      "topicCode": "J383/02.1",
+      "topicTitle": "Ecosystems of the Planet"
     },
     {
       "specCode": "J383",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/geography-a/J383-people-of-the-planet.md",
       "path": "gcse/ocr/geography-a/J383-people-of-the-planet.md",
       "tier": "GCSE",
-      "description": "Development indicators, uneven development, Ethiopia and Lagos case studies, Rostow's model and rapid urbanisation."
+      "description": "Development indicators, uneven development, Ethiopia and Lagos case studies, Rostow's model and rapid urbanisation.",
+      "chapterCode": "J383/02",
+      "chapterTitle": "Paper 2: The World Around Us",
+      "topicCode": "J383/02.2",
+      "topicTitle": "People of the Planet"
     },
     {
       "specCode": "J383",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/geography-a/J383-environmental-threats-to-our-planet.md",
       "path": "gcse/ocr/geography-a/J383-environmental-threats-to-our-planet.md",
       "tier": "GCSE",
-      "description": "Quaternary climate change, evidence and causes, the enhanced greenhouse effect, global atmospheric circulation, tropical storms and El Nino drought."
+      "description": "Quaternary climate change, evidence and causes, the enhanced greenhouse effect, global atmospheric circulation, tropical storms and El Nino drought.",
+      "chapterCode": "J383/02",
+      "chapterTitle": "Paper 2: The World Around Us",
+      "topicCode": "J383/02.3",
+      "topicTitle": "Environmental Threats to Our Planet"
     },
     {
       "specCode": "J383",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/geography-a/J383-fieldwork-and-geographical-skills.md",
       "path": "gcse/ocr/geography-a/J383-fieldwork-and-geographical-skills.md",
       "tier": "GCSE",
-      "description": "Paper 3 cartographic, graphical, numerical and statistical skills, the enquiry process and physical and human fieldwork questions."
+      "description": "Paper 3 cartographic, graphical, numerical and statistical skills, the enquiry process and physical and human fieldwork questions.",
+      "chapterCode": "J383/03",
+      "chapterTitle": "Paper 3: Geographical skills and fieldwork",
+      "topicCode": "J383/03.1",
+      "topicTitle": "Fieldwork and Geographical Skills"
     },
     {
       "specCode": "J383",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/geography-a/J383-case-studies.md",
       "path": "gcse/ocr/geography-a/J383-case-studies.md",
       "tier": "GCSE",
-      "description": "A learnable table of named OCR J383 case studies with locations, key facts, management and exam use."
+      "description": "A learnable table of named OCR J383 case studies with locations, key facts, management and exam use.",
+      "chapterCode": "J383-SK",
+      "chapterTitle": "Case studies and exam preparation",
+      "topicCode": "J383-SK.1",
+      "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
       "specCode": "J383",
@@ -124,7 +168,11 @@
       "file": "gcse/ocr/geography-a/J383-exam-planning-and-timing.md",
       "path": "gcse/ocr/geography-a/J383-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Question tariffs, timing plans, command words, model answers and revision planning for all three OCR J383 papers."
+      "description": "Question tariffs, timing plans, command words, model answers and revision planning for all three OCR J383 papers.",
+      "chapterCode": "J383-SK",
+      "chapterTitle": "Case studies and exam preparation",
+      "topicCode": "J383-SK.2",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

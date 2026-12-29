@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "English Language",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/english-language/8700-paper-1-overview.md",
       "path": "gcse/aqa/english-language/8700-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Timing, question order, marks, sections, assessment objectives and examiner expectations for AQA English Language Paper 1."
+      "description": "Timing, question order, marks, sections, assessment objectives and examiner expectations for AQA English Language Paper 1.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "P1",
+      "topicTitle": "Paper 1 overview: explorations in creative reading and writing"
     },
     {
       "specCode": "8700",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/english-language/8700-paper-2-overview.md",
       "path": "gcse/aqa/english-language/8700-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Timing, question order, marks, sections, assessment objectives and examiner expectations for AQA English Language Paper 2."
+      "description": "Timing, question order, marks, sections, assessment objectives and examiner expectations for AQA English Language Paper 2.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "P2",
+      "topicTitle": "Paper 2 overview: writers' viewpoints and perspectives"
     },
     {
       "specCode": "8700",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/english-language/8700-reading-retrieval.md",
       "path": "gcse/aqa/english-language/8700-reading-retrieval.md",
       "tier": "GCSE",
-      "description": "How to answer retrieval, multiple-choice, true-statement and summary/inference questions on both papers."
+      "description": "How to answer retrieval, multiple-choice, true-statement and summary/inference questions on both papers.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "R1",
+      "topicTitle": "Retrieval and short answers"
     },
     {
       "specCode": "8700",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/english-language/8700-reading-language-and-structure.md",
       "path": "gcse/aqa/english-language/8700-reading-language-and-structure.md",
       "tier": "GCSE",
-      "description": "How to analyse words, phrases, language features, sentences and whole-text structure for Paper 1 Q2 and Q3 and Paper 2 Q3."
+      "description": "How to analyse words, phrases, language features, sentences and whole-text structure for Paper 1 Q2 and Q3 and Paper 2 Q3.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "R2",
+      "topicTitle": "Language and structure analysis"
     },
     {
       "specCode": "8700",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/english-language/8700-reading-evaluation.md",
       "path": "gcse/aqa/english-language/8700-reading-evaluation.md",
       "tier": "GCSE",
-      "description": "How to build a critical, evidence-based judgement for the 20-mark Paper 1 Q4 evaluation question."
+      "description": "How to build a critical, evidence-based judgement for the 20-mark Paper 1 Q4 evaluation question.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "R3",
+      "topicTitle": "Evaluation"
     },
     {
       "specCode": "8700",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/english-language/8700-reading-comparison.md",
       "path": "gcse/aqa/english-language/8700-reading-comparison.md",
       "tier": "GCSE",
-      "description": "How to synthesise evidence from both Paper 2 sources and compare writers' ideas and perspectives for Q2 and Q4."
+      "description": "How to synthesise evidence from both Paper 2 sources and compare writers' ideas and perspectives for Q2 and Q4.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "R4",
+      "topicTitle": "Comparison and synthesis"
     },
     {
       "specCode": "8700",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/english-language/8700-creative-writing.md",
       "path": "gcse/aqa/english-language/8700-creative-writing.md",
       "tier": "GCSE",
-      "description": "How to plan, structure and write a descriptive or narrative answer for Paper 1 Q5, with AO5 and AO6 mark-scheme guidance."
+      "description": "How to plan, structure and write a descriptive or narrative answer for Paper 1 Q5, with AO5 and AO6 mark-scheme guidance.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "W1",
+      "topicTitle": "Creative writing"
     },
     {
       "specCode": "8700",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/english-language/8700-transactional-writing.md",
       "path": "gcse/aqa/english-language/8700-transactional-writing.md",
       "tier": "GCSE",
-      "description": "How to plan and write the Paper 2 Q5 viewpoint task for a given audience, purpose and form."
+      "description": "How to plan and write the Paper 2 Q5 viewpoint task for a given audience, purpose and form.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "W2",
+      "topicTitle": "Transactional writing"
     },
     {
       "specCode": "8700",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/english-language/8700-writing-accuracy.md",
       "path": "gcse/aqa/english-language/8700-writing-accuracy.md",
       "tier": "GCSE",
-      "description": "Sentence variety, punctuation, vocabulary, spelling and grammar strategies for the 16 AO6 marks on each writing task."
+      "description": "Sentence variety, punctuation, vocabulary, spelling and grammar strategies for the 16 AO6 marks on each writing task.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "W3",
+      "topicTitle": "Writing accuracy: spelling, punctuation and grammar"
     },
     {
       "specCode": "8700",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/english-language/8700-spoken-language.md",
       "path": "gcse/aqa/english-language/8700-spoken-language.md",
       "tier": "GCSE",
-      "description": "How the separate Pass/Merit/Distinction Spoken Language endorsement works, how to present and how to answer questions."
+      "description": "How the separate Pass/Merit/Distinction Spoken Language endorsement works, how to present and how to answer questions.",
+      "chapterCode": "SPOKEN",
+      "chapterTitle": "Spoken language endorsement",
+      "topicCode": "SLC",
+      "topicTitle": "Spoken language endorsement"
     },
     {
       "specCode": "8700",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/english-language/8700-exam-planning-and-timing.md",
       "path": "gcse/aqa/english-language/8700-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Practical timing plans, planning grids, proofreading routines and exam-day tactics for both AQA English Language papers."
+      "description": "Practical timing plans, planning grids, proofreading routines and exam-day tactics for both AQA English Language papers.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam planning and timing",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam planning and timing"
     }
   ]
 }

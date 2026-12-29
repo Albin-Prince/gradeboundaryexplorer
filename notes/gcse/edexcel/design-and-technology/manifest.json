@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Design and Technology",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-course-overview.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Section A: Core content",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-core-technical-principles.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-core-technical-principles.md",
       "tier": "GCSE",
-      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties."
+      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties.",
+      "chapterCode": "PRINCIPLES",
+      "chapterTitle": "Technical and designing principles",
+      "topicCode": "CORE-PRINCIPLES",
+      "topicTitle": "Core Technical Principles"
     },
     {
       "specCode": "Section B: Material category",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-specialist-technical-principles.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-specialist-technical-principles.md",
       "tier": "GCSE",
-      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes."
+      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes.",
+      "chapterCode": "PRINCIPLES",
+      "chapterTitle": "Technical and designing principles",
+      "topicCode": "SPECIALIST-PRINCIPLES",
+      "topicTitle": "Specialist Technical Principles and Materials"
     },
     {
       "specCode": "Designing and making principles",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-designing-and-making-principles.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-designing-and-making-principles.md",
       "tier": "GCSE",
-      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes."
+      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes.",
+      "chapterCode": "PRINCIPLES",
+      "chapterTitle": "Technical and designing principles",
+      "topicCode": "DESIGNING-MAKING",
+      "topicTitle": "Designing and Making Principles"
     },
     {
       "specCode": "Section A: Wider issues",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-designers-and-wider-issues.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-designers-and-wider-issues.md",
       "tier": "GCSE",
-      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design."
+      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design.",
+      "chapterCode": "PRINCIPLES",
+      "chapterTitle": "Technical and designing principles",
+      "topicCode": "WIDER-ISSUES",
+      "topicTitle": "Designers, Design Movements and Wider Issues"
     },
     {
       "specCode": "1DT0/02",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-nea-design-and-make.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-nea-design-and-make.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge."
+      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge.",
+      "chapterCode": "NEA",
+      "chapterTitle": "Non-exam assessment",
+      "topicCode": "NEA",
+      "topicTitle": "Non-Exam Assessment: Design and Make Project"
     },
     {
       "specCode": "Maths and science skills",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-maths-and-science-skills.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-maths-and-science-skills.md",
       "tier": "GCSE",
-      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions."
+      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Maths, science and exam skills",
+      "topicCode": "MATHS-SCIENCE",
+      "topicTitle": "Maths and Science in Design and Technology"
     },
     {
       "specCode": "1DT0/1A–1F",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-exam-skills-and-command-words.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples."
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Maths, science and exam skills",
+      "topicCode": "EXAM-SKILLS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/design-and-technology/1DT0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/design-and-technology/1DT0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Maths, science and exam skills",
+      "topicCode": "EXAM-PLANNING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

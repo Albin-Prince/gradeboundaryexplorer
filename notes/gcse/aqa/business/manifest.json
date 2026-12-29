@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Business",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/business/8132-paper-1-overview.md",
       "path": "gcse/aqa/business/8132-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Influences of Operations and HRM on Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Paper 1 Overview: Influences of Operations and HRM on Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "P1",
+      "topicTitle": "Paper 1 overview: influences of operations and HRM on business activity"
     },
     {
       "specCode": "8132",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/business/8132-paper-2-overview.md",
       "path": "gcse/aqa/business/8132-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Influences of Marketing and Finance on Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Paper 2 Overview: Influences of Marketing and Finance on Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "P2",
+      "topicTitle": "Paper 2 overview: influences of marketing and finance on business activity"
     },
     {
       "specCode": "8132",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/business/8132-business-in-the-real-world.md",
       "path": "gcse/aqa/business/8132-business-in-the-real-world.md",
       "tier": "GCSE",
-      "description": "Business in the Real World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Business in the Real World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.1–3.2",
+      "chapterTitle": "Business in the real world and influences on business",
+      "topicCode": "3.1",
+      "topicTitle": "Business in the real world"
     },
     {
       "specCode": "8132",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/business/8132-influences-on-business.md",
       "path": "gcse/aqa/business/8132-influences-on-business.md",
       "tier": "GCSE",
-      "description": "Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.1–3.2",
+      "chapterTitle": "Business in the real world and influences on business",
+      "topicCode": "3.2",
+      "topicTitle": "Influences on business"
     },
     {
       "specCode": "8132",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/business/8132-business-operations.md",
       "path": "gcse/aqa/business/8132-business-operations.md",
       "tier": "GCSE",
-      "description": "Business Operations: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Business Operations: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.3–3.4",
+      "chapterTitle": "Business operations and human resources",
+      "topicCode": "3.3",
+      "topicTitle": "Business operations"
     },
     {
       "specCode": "8132",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/business/8132-human-resources.md",
       "path": "gcse/aqa/business/8132-human-resources.md",
       "tier": "GCSE",
-      "description": "Human Resources: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Human Resources: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.3–3.4",
+      "chapterTitle": "Business operations and human resources",
+      "topicCode": "3.4",
+      "topicTitle": "Human resources"
     },
     {
       "specCode": "8132",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/business/8132-marketing.md",
       "path": "gcse/aqa/business/8132-marketing.md",
       "tier": "GCSE",
-      "description": "Marketing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Marketing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.5–3.6",
+      "chapterTitle": "Marketing and finance",
+      "topicCode": "3.5",
+      "topicTitle": "Marketing"
     },
     {
       "specCode": "8132",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/business/8132-finance.md",
       "path": "gcse/aqa/business/8132-finance.md",
       "tier": "GCSE",
-      "description": "Finance: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Finance: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "3.5–3.6",
+      "chapterTitle": "Marketing and finance",
+      "topicCode": "3.6",
+      "topicTitle": "Finance"
     },
     {
       "specCode": "8132",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/business/8132-business-calculations.md",
       "path": "gcse/aqa/business/8132-business-calculations.md",
       "tier": "GCSE",
-      "description": "Business Calculations and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Business Calculations and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "CALC",
+      "topicTitle": "Business calculations and quantitative skills"
     },
     {
       "specCode": "8132",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/business/8132-exam-planning-and-timing.md",
       "path": "gcse/aqa/business/8132-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Business.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam planning, timing and model answers"
     }
   ]
 }

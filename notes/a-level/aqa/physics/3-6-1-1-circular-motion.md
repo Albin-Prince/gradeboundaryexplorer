@@ -1,44 +1,32 @@
-**Specification:** AQA A-Level Physics 7408 — 3.6.1.1 Circular motion (A-level only).
+**Specification:** AQA A-Level Physics 7408 — 3.6.1.1 Circular motion.
 
-## 1. Key facts and equations
+## Key facts
 
-For an object moving in a circle of radius $r$ at constant speed $v$, the **angular speed** is
+Angular displacement θ is arc length divided by radius, measured in radians. Angular velocity ω = Δθ/Δt = 2π/T = 2πf, where T is period and f frequency. Linear speed v = ωr. A body moving in a circle at constant speed accelerates towards the centre with centripetal acceleration a = v²/r = ω²r, so the resultant centripetal force is F = mv²/r = mω²r. This force is provided by tension, gravity, friction or a normal reaction, depending on the situation; it is not a new force. If the force is removed, the body moves along the tangent (Newton's first law).
 
-$$\omega=\frac{v}{r}=\frac{2\pi}{T}=2\pi f,$$
+## Equations and relationships
 
-where $T$ is the period. The direction of velocity is constantly changing, so the object has a **centripetal acceleration** directed towards the centre:
+- ω = 2π/T = 2πf
+- v = ωr
+- a = v²/r = ω²r; F = mv²/r = mω²r
+- Banked track at design speed: tanθ = v²/(rg)
 
-$$a=\frac{v^2}{r}=\omega^2 r.$$
+## Worked example
 
-By Newton's second law, the resultant **centripetal force** is
+A 0.80 kg ball on a 1.5 m string moves at 6.0 m s⁻¹ in a horizontal circle. Centripetal acceleration a = 6.0²/1.5 = 24 m s⁻² and tension F = 0.80 × 24 = 19.2 N. The period T = 2πr/v = 2π(1.5)/6.0 = 1.57 s.
 
-$$F=\frac{mv^2}{r}=m\omega^2 r.$$
+## Exam tips and common mistakes
 
-This is not a new type of force: it is provided by tension, friction, gravity, normal contact force, electrostatic force or a combination.
+**Exam tips**
 
-## 2. Applications
+- Name the physical force providing the centripetal force before writing F = mv²/r.
+- Remember velocity is tangential while acceleration and resultant force point to the centre of the circle.
 
-- **Conical pendulum:** tension provides vertical component $T\cos\theta=mg$ and horizontal centripetal force $T\sin\theta=mv^2/r$.
-- **Banked track:** on a frictionless bank at angle $\theta$, the horizontal component of the normal force provides the centripetal force; $\tan\theta=v^2/(rg)$.
-- **Vertical circle:** at the top, weight and tension (or normal force) both point towards the centre; minimum speed for a string to stay taut occurs when tension is zero, so $v_{\min}=\sqrt{gr}$.
-- **Satellites and planets:** gravitational attraction provides the centripetal force, leading to orbital speed $v=\sqrt{GM/r}$ and $T^2\propto r^3$.
+**Common mistakes**
 
-## 3. Worked example
+- Treating centripetal force as an outward force on the object.
+- Using the diameter instead of the radius in v²/r.
 
-A 0.20 kg ball on a string of length 0.80 m moves in a horizontal circle at 3.0 m s⁻¹. Centripetal acceleration $a=v^2/r=9.0/0.80=11.25\text{ m s}^{-2}$. Centripetal force $F=ma=0.20\times11.25=2.25\text{ N}$. Period $T=2\pi r/v=2\pi(0.80)/3.0=1.68\text{ s}$.
+## Specification link
 
-## 4. Exam tips
-
-- Draw the free-body diagram and identify which force(s) point towards the centre.
-- Remember that speed is constant but velocity is not, because direction changes.
-- For vertical circles, treat top and bottom separately; do not assume tension equals weight.
-
-## 5. Common mistakes
-
-- Adding a separate outward "centrifugal force" to the force diagram; it is not a real force in an inertial frame.
-- Using $v=\omega r$ with $\omega$ in revolutions per second instead of rad s⁻¹.
-- Thinking centripetal force does work; it is perpendicular to velocity, so it changes direction but not speed.
-
-## 6. Specification link
-
-AQA A-Level Physics 7408, 3.6.1.1 Circular motion (A-level only).
+AQA A-Level Physics 7408, 3.6.1.1 Circular motion. Examined in Paper 1.

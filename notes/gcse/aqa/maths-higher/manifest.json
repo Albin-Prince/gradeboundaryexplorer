@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Mathematics",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/maths-higher/8300-number.md",
       "path": "gcse/aqa/maths-higher/8300-number.md",
       "tier": "Higher",
-      "description": "Place value, factors and multiples, index laws, fractional indices, standard form, surds, recurring decimals, estimation, error intervals and bounds."
+      "description": "Place value, factors and multiples, index laws, fractional indices, standard form, surds, recurring decimals, estimation, error intervals and bounds.",
+      "chapterCode": "NUMBER",
+      "chapterTitle": "Number",
+      "topicCode": "NUMBER",
+      "topicTitle": "Number"
     },
     {
       "specCode": "8300",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/maths-higher/8300-algebra-basics.md",
       "path": "gcse/aqa/maths-higher/8300-algebra-basics.md",
       "tier": "Higher",
-      "description": "Algebraic notation, substitution, collecting like terms, expanding brackets, factorising quadratics, algebraic fractions and rearranging formulae."
+      "description": "Algebraic notation, substitution, collecting like terms, expanding brackets, factorising quadratics, algebraic fractions and rearranging formulae.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "ALGEBRA-BASICS",
+      "topicTitle": "Algebra Basics"
     },
     {
       "specCode": "8300",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/maths-higher/8300-further-algebra-and-proof.md",
       "path": "gcse/aqa/maths-higher/8300-further-algebra-and-proof.md",
       "tier": "Higher",
-      "description": "Algebraic proof, completing the square, turning points, function notation, inverse functions and composite functions."
+      "description": "Algebraic proof, completing the square, turning points, function notation, inverse functions and composite functions.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "FURTHER-ALGEBRA-PROOF",
+      "topicTitle": "Further Algebra and Proof"
     },
     {
       "specCode": "8300",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/maths-higher/8300-equations-and-inequalities.md",
       "path": "gcse/aqa/maths-higher/8300-equations-and-inequalities.md",
       "tier": "Higher",
-      "description": "Linear, quadratic and simultaneous equations, forming equations, linear and quadratic inequalities, set notation and iteration."
+      "description": "Linear, quadratic and simultaneous equations, forming equations, linear and quadratic inequalities, set notation and iteration.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "EQUATIONS-INEQUALITIES",
+      "topicTitle": "Equations and Inequalities"
     },
     {
       "specCode": "8300",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/maths-higher/8300-sequences.md",
       "path": "gcse/aqa/maths-higher/8300-sequences.md",
       "tier": "Higher",
-      "description": "Term-to-term and position-to-term rules, special sequences, nth term of linear and quadratic sequences, geometric sequences and recursion."
+      "description": "Term-to-term and position-to-term rules, special sequences, nth term of linear and quadratic sequences, geometric sequences and recursion.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "SEQUENCES",
+      "topicTitle": "Sequences"
     },
     {
       "specCode": "8300",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/maths-higher/8300-graphs.md",
       "path": "gcse/aqa/maths-higher/8300-graphs.md",
       "tier": "Higher",
-      "description": "Coordinates, straight-line graphs, gradients and intercepts, parallel and perpendicular lines, quadratic graphs and real-life graphs."
+      "description": "Coordinates, straight-line graphs, gradients and intercepts, parallel and perpendicular lines, quadratic graphs and real-life graphs.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "GRAPHS",
+      "topicTitle": "Graphs"
     },
     {
       "specCode": "8300",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/maths-higher/8300-further-graphs-and-functions.md",
       "path": "gcse/aqa/maths-higher/8300-further-graphs-and-functions.md",
       "tier": "Higher",
-      "description": "Cubic, reciprocal, exponential and trigonometric graphs, graph transformations, gradients of curves, areas under graphs and the equation of a circle."
+      "description": "Cubic, reciprocal, exponential and trigonometric graphs, graph transformations, gradients of curves, areas under graphs and the equation of a circle.",
+      "chapterCode": "ALGEBRA",
+      "chapterTitle": "Algebra",
+      "topicCode": "FURTHER-GRAPHS-FUNCTIONS",
+      "topicTitle": "Further Graphs and Functions"
     },
     {
       "specCode": "8300",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/maths-higher/8300-ratio-proportion-and-rates.md",
       "path": "gcse/aqa/maths-higher/8300-ratio-proportion-and-rates.md",
       "tier": "Higher",
-      "description": "Ratio, scale factors, maps, direct and inverse proportion, proportion graphs, compound units and rates of change."
+      "description": "Ratio, scale factors, maps, direct and inverse proportion, proportion graphs, compound units and rates of change.",
+      "chapterCode": "RATIO",
+      "chapterTitle": "Ratio, Proportion and Rates of Change",
+      "topicCode": "RATIO-PROPORTION-RATES",
+      "topicTitle": "Ratio, Proportion and Rates"
     },
     {
       "specCode": "8300",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/maths-higher/8300-percentages-interest-and-growth.md",
       "path": "gcse/aqa/maths-higher/8300-percentages-interest-and-growth.md",
       "tier": "Higher",
-      "description": "Percentage change, multipliers, reverse percentages, repeated percentage change, compound interest, depreciation and iterative growth and decay."
+      "description": "Percentage change, multipliers, reverse percentages, repeated percentage change, compound interest, depreciation and iterative growth and decay.",
+      "chapterCode": "RATIO",
+      "chapterTitle": "Ratio, Proportion and Rates of Change",
+      "topicCode": "PERCENTAGES-GROWTH",
+      "topicTitle": "Percentages, Interest and Growth"
     },
     {
       "specCode": "8300",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/maths-higher/8300-geometry-basics-and-angles.md",
       "path": "gcse/aqa/maths-higher/8300-geometry-basics-and-angles.md",
       "tier": "Higher",
-      "description": "Angle facts, parallel lines, triangles, quadrilaterals, polygons, congruence and simple proof, bearings, scale drawings, coordinates and plans."
+      "description": "Angle facts, parallel lines, triangles, quadrilaterals, polygons, congruence and simple proof, bearings, scale drawings, coordinates and plans.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "GEOMETRY-ANGLES",
+      "topicTitle": "Geometry Basics and Angles"
     },
     {
       "specCode": "8300",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/maths-higher/8300-perimeter-area-and-volume.md",
       "path": "gcse/aqa/maths-higher/8300-perimeter-area-and-volume.md",
       "tier": "Higher",
-      "description": "Area and perimeter, circles, arcs and sectors, prisms, cylinders, cones, spheres, pyramids, frustums and similar-shape area and volume ratios."
+      "description": "Area and perimeter, circles, arcs and sectors, prisms, cylinders, cones, spheres, pyramids, frustums and similar-shape area and volume ratios.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "PERIMETER-AREA-VOLUME",
+      "topicTitle": "Perimeter, Area and Volume"
     },
     {
       "specCode": "8300",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/maths-higher/8300-pythagoras-and-trigonometry.md",
       "path": "gcse/aqa/maths-higher/8300-pythagoras-and-trigonometry.md",
       "tier": "Higher",
-      "description": "Pythagoras in 2D and 3D, right-angled trigonometry, exact values, angles of elevation and depression, sine rule, cosine rule and triangle area."
+      "description": "Pythagoras in 2D and 3D, right-angled trigonometry, exact values, angles of elevation and depression, sine rule, cosine rule and triangle area.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "PYTHAGORAS-TRIGONOMETRY",
+      "topicTitle": "Pythagoras and Trigonometry"
     },
     {
       "specCode": "8300",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/maths-higher/8300-circle-theorems.md",
       "path": "gcse/aqa/maths-higher/8300-circle-theorems.md",
       "tier": "Higher",
-      "description": "Circle vocabulary and all standard circle theorems: centre, semicircle, same segment, cyclic quadrilaterals, tangents, chords and alternate segment."
+      "description": "Circle vocabulary and all standard circle theorems: centre, semicircle, same segment, cyclic quadrilaterals, tangents, chords and alternate segment.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "CIRCLE-THEOREMS",
+      "topicTitle": "Circle Theorems"
     },
     {
       "specCode": "8300",
@@ -144,7 +196,11 @@
       "file": "gcse/aqa/maths-higher/8300-transformations-similarity-and-constructions.md",
       "path": "gcse/aqa/maths-higher/8300-transformations-similarity-and-constructions.md",
       "tier": "Higher",
-      "description": "Translations, reflections, rotations and enlargements, congruence, similarity, ruler-and-compass constructions and loci."
+      "description": "Translations, reflections, rotations and enlargements, congruence, similarity, ruler-and-compass constructions and loci.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "TRANSFORMATIONS-SIMILARITY",
+      "topicTitle": "Transformations, Similarity and Constructions"
     },
     {
       "specCode": "8300",
@@ -154,7 +210,11 @@
       "file": "gcse/aqa/maths-higher/8300-vectors.md",
       "path": "gcse/aqa/maths-higher/8300-vectors.md",
       "tier": "Higher",
-      "description": "Column vectors, vector addition, subtraction and scalar multiplication, magnitude, and geometric arguments and proofs using vectors."
+      "description": "Column vectors, vector addition, subtraction and scalar multiplication, magnitude, and geometric arguments and proofs using vectors.",
+      "chapterCode": "GEOMETRY",
+      "chapterTitle": "Geometry and Measures",
+      "topicCode": "VECTORS",
+      "topicTitle": "Vectors"
     },
     {
       "specCode": "8300",
@@ -164,7 +224,11 @@
       "file": "gcse/aqa/maths-higher/8300-probability.md",
       "path": "gcse/aqa/maths-higher/8300-probability.md",
       "tier": "Higher",
-      "description": "Probability scale, sample spaces, expected outcomes, relative frequency, Venn diagrams, tree diagrams, combined events and conditional probability."
+      "description": "Probability scale, sample spaces, expected outcomes, relative frequency, Venn diagrams, tree diagrams, combined events and conditional probability.",
+      "chapterCode": "PROBABILITY",
+      "chapterTitle": "Probability",
+      "topicCode": "PROBABILITY",
+      "topicTitle": "Probability"
     },
     {
       "specCode": "8300",
@@ -174,7 +238,11 @@
       "file": "gcse/aqa/maths-higher/8300-statistics.md",
       "path": "gcse/aqa/maths-higher/8300-statistics.md",
       "tier": "Higher",
-      "description": "Sampling, averages and spread, statistical charts, quartiles and IQR, box plots, cumulative frequency graphs, histograms, scatter graphs and correlation."
+      "description": "Sampling, averages and spread, statistical charts, quartiles and IQR, box plots, cumulative frequency graphs, histograms, scatter graphs and correlation.",
+      "chapterCode": "STATISTICS",
+      "chapterTitle": "Statistics",
+      "topicCode": "STATISTICS",
+      "topicTitle": "Statistics"
     }
   ]
 }

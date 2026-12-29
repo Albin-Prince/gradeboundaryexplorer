@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "History",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/history-a/J410-paper-1-overview.md",
       "path": "gcse/ocr/history-a/J410-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 structure, timings, question types, assessment objectives and current non-British depth study options for OCR History A."
+      "description": "Paper 1 structure, timings, question types, assessment objectives and current non-British depth study options for OCR History A.",
+      "chapterCode": "J410-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J410-00.1",
+      "topicTitle": "Paper 1 Overview: Period Study and Non-British Depth Study"
     },
     {
       "specCode": "J410",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/history-a/J410-paper-2-overview.md",
       "path": "gcse/ocr/history-a/J410-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 structure, timings, question types, mark schemes and current British thematic study options for OCR History A."
+      "description": "Paper 2 structure, timings, question types, mark schemes and current British thematic study options for OCR History A.",
+      "chapterCode": "J410-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J410-00.2",
+      "topicTitle": "Paper 2 Overview: British Thematic Study"
     },
     {
       "specCode": "J410",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/history-a/J410-paper-3-overview.md",
       "path": "gcse/ocr/history-a/J410-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Paper 3 structure, timings, question types, SPaG, mark schemes and current British depth study and historic environment options."
+      "description": "Paper 3 structure, timings, question types, SPaG, mark schemes and current British depth study and historic environment options.",
+      "chapterCode": "J410-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J410-00.3",
+      "topicTitle": "Paper 3 Overview: British Depth Study and Historic Environment"
     },
     {
       "specCode": "J410",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/history-a/J410-period-study.md",
       "path": "gcse/ocr/history-a/J410-period-study.md",
       "tier": "GCSE",
-      "description": "How to answer the International Relations period study questions: explanation, interpretation fairness and disagreement, with worked examples."
+      "description": "How to answer the International Relations period study questions: explanation, interpretation fairness and disagreement, with worked examples.",
+      "chapterCode": "J410/01",
+      "chapterTitle": "Paper 1: Period study and non-British depth study",
+      "topicCode": "J410/01.1",
+      "topicTitle": "Period Study: Skills for Any Option"
     },
     {
       "specCode": "J410",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/history-a/J410-world-depth-study.md",
       "path": "gcse/ocr/history-a/J410-world-depth-study.md",
       "tier": "GCSE",
-      "description": "How to answer Section B non-British depth study questions for any of the five current options: describe, explain, source purpose and reliability, and judgement essay."
+      "description": "How to answer Section B non-British depth study questions for any of the five current options: describe, explain, source purpose and reliability, and judgement essay.",
+      "chapterCode": "J410/01",
+      "chapterTitle": "Paper 1: Period study and non-British depth study",
+      "topicCode": "J410/01.2",
+      "topicTitle": "Non-British Depth Study: Skills for Any Option"
     },
     {
       "specCode": "J410",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/history-a/J410-thematic-study.md",
       "path": "gcse/ocr/history-a/J410-thematic-study.md",
       "tier": "GCSE",
-      "description": "Skills and exam method for any British thematic study option: change and continuity, significance, explanation and the 24-mark judgement essay."
+      "description": "Skills and exam method for any British thematic study option: change and continuity, significance, explanation and the 24-mark judgement essay.",
+      "chapterCode": "J410/02",
+      "chapterTitle": "Paper 2: British thematic study",
+      "topicCode": "J410/02.1",
+      "topicTitle": "British Thematic Study: Skills for Any Option"
     },
     {
       "specCode": "J410",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/history-a/J410-british-depth-study-and-historic-environment.md",
       "path": "gcse/ocr/history-a/J410-british-depth-study-and-historic-environment.md",
       "tier": "GCSE",
-      "description": "Skills and exam method for any British depth study and linked historic environment: explain why, source conviction, site change and source usefulness."
+      "description": "Skills and exam method for any British depth study and linked historic environment: explain why, source conviction, site change and source usefulness.",
+      "chapterCode": "J410/03",
+      "chapterTitle": "Paper 3: British depth study and historic environment",
+      "topicCode": "J410/03.1",
+      "topicTitle": "British Depth Study and Historic Environment: Skills for Any Option"
     },
     {
       "specCode": "J410",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/history-a/J410-sources-and-interpretations.md",
       "path": "gcse/ocr/history-a/J410-sources-and-interpretations.md",
       "tier": "GCSE",
-      "description": "Source and interpretation method for OCR J410: content, provenance, purpose, context, reliability, usefulness, fairness and why historians disagree."
+      "description": "Source and interpretation method for OCR J410: content, provenance, purpose, context, reliability, usefulness, fairness and why historians disagree.",
+      "chapterCode": "J410-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J410-SK.1",
+      "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
       "specCode": "J410",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/history-a/J410-significance-change-and-continuity.md",
       "path": "gcse/ocr/history-a/J410-significance-change-and-continuity.md",
       "tier": "GCSE",
-      "description": "Second-order concepts for OCR J410: significance, change and continuity, cause and consequence, and similarity and difference."
+      "description": "Second-order concepts for OCR J410: significance, change and continuity, cause and consequence, and similarity and difference.",
+      "chapterCode": "J410-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J410-SK.2",
+      "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
       "specCode": "J410",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/history-a/J410-exam-planning-and-timing.md",
       "path": "gcse/ocr/history-a/J410-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Planning, timing and model answers across all three OCR J410 papers, including SPaG and how to use the planning grid."
+      "description": "Planning, timing and model answers across all three OCR J410 papers, including SPaG and how to use the planning grid.",
+      "chapterCode": "J410-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J410-SK.3",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

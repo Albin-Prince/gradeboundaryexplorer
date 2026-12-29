@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Physics",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/physics/8463-specification-summary.md",
       "path": "gcse/aqa/physics/8463-specification-summary.md",
       "tier": "Combined and Separate",
-      "description": "Overview of AQA GCSE Physics papers, topics and required practicals."
+      "description": "Overview of AQA GCSE Physics papers, topics and required practicals.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Specification Summary"
     },
     {
       "specCode": "4.1.1 & 4.1.2",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/physics/4.1.1-4.1.2-energy-stores-transfers-and-conservation.md",
       "path": "gcse/aqa/physics/4.1.1-4.1.2-energy-stores-transfers-and-conservation.md",
       "tier": "Combined and Separate",
-      "description": "Energy stores, transfers, calculations, specific heat capacity, conservation and efficiency."
+      "description": "Energy stores, transfers, calculations, specific heat capacity, conservation and efficiency.",
+      "chapterCode": "4.1",
+      "chapterTitle": "Energy",
+      "topicCode": "4.1.1-4.1.2",
+      "topicTitle": "Energy Stores, Transfers and Conservation"
     },
     {
       "specCode": "4.1.3",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/physics/4.1.3-national-and-global-energy-resources.md",
       "path": "gcse/aqa/physics/4.1.3-national-and-global-energy-resources.md",
       "tier": "Combined and Separate",
-      "description": "Renewable and non-renewable energy resources, their advantages, disadvantages and use."
+      "description": "Renewable and non-renewable energy resources, their advantages, disadvantages and use.",
+      "chapterCode": "4.1",
+      "chapterTitle": "Energy",
+      "topicCode": "4.1.3",
+      "topicTitle": "National and Global Energy Resources"
     },
     {
       "specCode": "4.2.1",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/physics/4.2.1-current-potential-difference-and-resistance.md",
       "path": "gcse/aqa/physics/4.2.1-current-potential-difference-and-resistance.md",
       "tier": "Combined and Separate",
-      "description": "Circuit symbols, charge, current, potential difference, resistance, I–V graphs and resistors."
+      "description": "Circuit symbols, charge, current, potential difference, resistance, I–V graphs and resistors.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Electricity",
+      "topicCode": "4.2.1",
+      "topicTitle": "Current, Potential Difference and Resistance"
     },
     {
       "specCode": "4.2.2",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/physics/4.2.2-series-and-parallel-circuits.md",
       "path": "gcse/aqa/physics/4.2.2-series-and-parallel-circuits.md",
       "tier": "Combined and Separate",
-      "description": "How current, potential difference and resistance behave in series and parallel circuits."
+      "description": "How current, potential difference and resistance behave in series and parallel circuits.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Electricity",
+      "topicCode": "4.2.2",
+      "topicTitle": "Series and Parallel Circuits"
     },
     {
       "specCode": "4.2.3",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/physics/4.2.3-domestic-uses-and-safety.md",
       "path": "gcse/aqa/physics/4.2.3-domestic-uses-and-safety.md",
       "tier": "Combined and Separate",
-      "description": "Direct and alternating current, mains electricity, plugs, fuses, earthing and safety."
+      "description": "Direct and alternating current, mains electricity, plugs, fuses, earthing and safety.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Electricity",
+      "topicCode": "4.2.3",
+      "topicTitle": "Domestic Uses and Safety"
     },
     {
       "specCode": "4.2.4",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/physics/4.2.4-energy-transfers.md",
       "path": "gcse/aqa/physics/4.2.4-energy-transfers.md",
       "tier": "Combined and Separate",
-      "description": "Electrical power and energy transfers, everyday appliances and the National Grid."
+      "description": "Electrical power and energy transfers, everyday appliances and the National Grid.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Electricity",
+      "topicCode": "4.2.4",
+      "topicTitle": "Energy Transfers"
     },
     {
       "specCode": "4.2.5",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/physics/4.2.5-static-electricity.md",
       "path": "gcse/aqa/physics/4.2.5-static-electricity.md",
       "tier": "Separate only",
-      "description": "Static charge, charging by friction, electric fields and their uses and hazards."
+      "description": "Static charge, charging by friction, electric fields and their uses and hazards.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Electricity",
+      "topicCode": "4.2.5",
+      "topicTitle": "Static Electricity"
     },
     {
       "specCode": "4.3",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/physics/4.3-particle-model-of-matter.md",
       "path": "gcse/aqa/physics/4.3-particle-model-of-matter.md",
       "tier": "Combined and Separate",
-      "description": "Density, states of matter, internal energy, specific heat capacity, latent heat and gas pressure."
+      "description": "Density, states of matter, internal energy, specific heat capacity, latent heat and gas pressure.",
+      "chapterCode": "4.3",
+      "chapterTitle": "Particle Model of Matter",
+      "topicCode": "4.3",
+      "topicTitle": "Particle Model of Matter"
     },
     {
       "specCode": "4.4.1 & 4.4.2",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/physics/4.4.1-4.4.2-atoms-isotopes-and-nuclear-radiation.md",
       "path": "gcse/aqa/physics/4.4.1-4.4.2-atoms-isotopes-and-nuclear-radiation.md",
       "tier": "Combined and Separate",
-      "description": "Atomic structure, isotopes, the nuclear model, radioactive decay, half-life and nuclear equations."
+      "description": "Atomic structure, isotopes, the nuclear model, radioactive decay, half-life and nuclear equations.",
+      "chapterCode": "4.4",
+      "chapterTitle": "Atomic Structure",
+      "topicCode": "4.4.1-4.4.2",
+      "topicTitle": "Atoms, Isotopes and Nuclear Radiation"
     },
     {
       "specCode": "4.4.3 & 4.4.4",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/physics/4.4.3-4.4.4-radioactive-hazards-uses-fission-and-fusion.md",
       "path": "gcse/aqa/physics/4.4.3-4.4.4-radioactive-hazards-uses-fission-and-fusion.md",
       "tier": "Separate only",
-      "description": "Background radiation, uses and hazards of radiation, nuclear fission and nuclear fusion."
+      "description": "Background radiation, uses and hazards of radiation, nuclear fission and nuclear fusion.",
+      "chapterCode": "4.4",
+      "chapterTitle": "Atomic Structure",
+      "topicCode": "4.4.3-4.4.4",
+      "topicTitle": "Radioactive Hazards, Uses, Fission and Fusion"
     },
     {
       "specCode": "4.5.1",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md",
       "path": "gcse/aqa/physics/4.5.1-forces-and-their-interactions.md",
       "tier": "Combined and Separate",
-      "description": "Scalars, vectors, contact and non-contact forces, gravity and resultant forces."
+      "description": "Scalars, vectors, contact and non-contact forces, gravity and resultant forces.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.1",
+      "topicTitle": "Forces and Their Interactions"
     },
     {
       "specCode": "4.5.2",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/physics/4.5.2-work-done-and-energy-transfer.md",
       "path": "gcse/aqa/physics/4.5.2-work-done-and-energy-transfer.md",
       "tier": "Combined and Separate",
-      "description": "Work done by a force and energy transfer, including the equation W = F s."
+      "description": "Work done by a force and energy transfer, including the equation W = F s.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.2",
+      "topicTitle": "Work Done and Energy Transfer"
     },
     {
       "specCode": "4.5.3",
@@ -144,7 +196,11 @@
       "file": "gcse/aqa/physics/4.5.3-forces-and-elasticity.md",
       "path": "gcse/aqa/physics/4.5.3-forces-and-elasticity.md",
       "tier": "Combined and Separate",
-      "description": "Hooke's law, spring constant, elastic deformation and elastic potential energy."
+      "description": "Hooke's law, spring constant, elastic deformation and elastic potential energy.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.3",
+      "topicTitle": "Forces and Elasticity"
     },
     {
       "specCode": "4.5.4",
@@ -154,7 +210,11 @@
       "file": "gcse/aqa/physics/4.5.4-moments-levers-and-gears.md",
       "path": "gcse/aqa/physics/4.5.4-moments-levers-and-gears.md",
       "tier": "Separate only",
-      "description": "Moments, the principle of moments, levers and gears as force multipliers."
+      "description": "Moments, the principle of moments, levers and gears as force multipliers.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.4",
+      "topicTitle": "Moments, Levers and Gears"
     },
     {
       "specCode": "4.5.5",
@@ -164,7 +224,11 @@
       "file": "gcse/aqa/physics/4.5.5-pressure-and-pressure-differences-in-fluids.md",
       "path": "gcse/aqa/physics/4.5.5-pressure-and-pressure-differences-in-fluids.md",
       "tier": "Separate only",
-      "description": "Pressure in fluids, atmospheric pressure, upthrust and floating or sinking."
+      "description": "Pressure in fluids, atmospheric pressure, upthrust and floating or sinking.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.5",
+      "topicTitle": "Pressure and Pressure Differences in Fluids"
     },
     {
       "specCode": "4.5.6.1 & 4.5.6.2",
@@ -174,7 +238,11 @@
       "file": "gcse/aqa/physics/4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs.md",
       "path": "gcse/aqa/physics/4.5.6.1-4.5.6.2-linear-motion-and-motion-graphs.md",
       "tier": "Combined and Separate",
-      "description": "Distance, displacement, speed, velocity, acceleration and motion graphs."
+      "description": "Distance, displacement, speed, velocity, acceleration and motion graphs.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.6.1-4.5.6.2",
+      "topicTitle": "Linear Motion and Motion Graphs"
     },
     {
       "specCode": "4.5.6.3 & 4.5.6.4",
@@ -184,7 +252,11 @@
       "file": "gcse/aqa/physics/4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances.md",
       "path": "gcse/aqa/physics/4.5.6.3-4.5.6.4-newtons-laws-and-stopping-distances.md",
       "tier": "Combined and Separate",
-      "description": "Newton's three laws, resultant force, stopping distances and reaction time."
+      "description": "Newton's three laws, resultant force, stopping distances and reaction time.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.6.3-4.5.6.4",
+      "topicTitle": "Newton's Laws and Stopping Distances"
     },
     {
       "specCode": "4.5.7",
@@ -194,7 +266,11 @@
       "file": "gcse/aqa/physics/4.5.7-momentum.md",
       "path": "gcse/aqa/physics/4.5.7-momentum.md",
       "tier": "Combined and Separate (HT)",
-      "description": "Momentum, conservation of momentum and changes in momentum (Higher tier)."
+      "description": "Momentum, conservation of momentum and changes in momentum (Higher tier).",
+      "chapterCode": "4.5",
+      "chapterTitle": "Forces",
+      "topicCode": "4.5.7",
+      "topicTitle": "Momentum"
     },
     {
       "specCode": "4.6.1",
@@ -204,7 +280,11 @@
       "file": "gcse/aqa/physics/4.6.1-wave-properties.md",
       "path": "gcse/aqa/physics/4.6.1-wave-properties.md",
       "tier": "Combined and Separate",
-      "description": "Transverse and longitudinal waves, wave measurements, the wave equation and wave behaviour."
+      "description": "Transverse and longitudinal waves, wave measurements, the wave equation and wave behaviour.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Waves",
+      "topicCode": "4.6.1",
+      "topicTitle": "Wave Properties"
     },
     {
       "specCode": "4.6.2",
@@ -214,7 +294,11 @@
       "file": "gcse/aqa/physics/4.6.2-reflection-and-refraction.md",
       "path": "gcse/aqa/physics/4.6.2-reflection-and-refraction.md",
       "tier": "Separate only",
-      "description": "Reflection, refraction, ray diagrams and required practical work with waves."
+      "description": "Reflection, refraction, ray diagrams and required practical work with waves.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Waves",
+      "topicCode": "4.6.2",
+      "topicTitle": "Reflection and Refraction"
     },
     {
       "specCode": "4.6.3",
@@ -224,7 +308,11 @@
       "file": "gcse/aqa/physics/4.6.3-sound-and-seismic-waves.md",
       "path": "gcse/aqa/physics/4.6.3-sound-and-seismic-waves.md",
       "tier": "Separate only",
-      "description": "Sound waves, ultrasound, seismic waves and waves used for detection and exploration."
+      "description": "Sound waves, ultrasound, seismic waves and waves used for detection and exploration.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Waves",
+      "topicCode": "4.6.3",
+      "topicTitle": "Sound and Seismic Waves"
     },
     {
       "specCode": "4.6.4",
@@ -234,7 +322,11 @@
       "file": "gcse/aqa/physics/4.6.4-the-electromagnetic-spectrum.md",
       "path": "gcse/aqa/physics/4.6.4-the-electromagnetic-spectrum.md",
       "tier": "Combined and Separate",
-      "description": "The electromagnetic spectrum, uses and hazards, and black body radiation."
+      "description": "The electromagnetic spectrum, uses and hazards, and black body radiation.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Waves",
+      "topicCode": "4.6.4",
+      "topicTitle": "The Electromagnetic Spectrum"
     },
     {
       "specCode": "4.6.5",
@@ -244,7 +336,11 @@
       "file": "gcse/aqa/physics/4.6.5-visible-light-and-lenses.md",
       "path": "gcse/aqa/physics/4.6.5-visible-light-and-lenses.md",
       "tier": "Separate only",
-      "description": "Visible light, colour, lenses, ray diagrams and images."
+      "description": "Visible light, colour, lenses, ray diagrams and images.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Waves",
+      "topicCode": "4.6.5",
+      "topicTitle": "Visible Light and Lenses"
     },
     {
       "specCode": "4.7.1 & 4.7.2",
@@ -254,7 +350,11 @@
       "file": "gcse/aqa/physics/4.7.1-4.7.2-magnetism-and-the-motor-effect.md",
       "path": "gcse/aqa/physics/4.7.1-4.7.2-magnetism-and-the-motor-effect.md",
       "tier": "Combined and Separate",
-      "description": "Poles, magnetic fields, electromagnetism, Fleming's left-hand rule, motors and loudspeakers."
+      "description": "Poles, magnetic fields, electromagnetism, Fleming's left-hand rule, motors and loudspeakers.",
+      "chapterCode": "4.7",
+      "chapterTitle": "Magnetism and Electromagnetism",
+      "topicCode": "4.7.1-4.7.2",
+      "topicTitle": "Magnetism and the Motor Effect"
     },
     {
       "specCode": "4.7.3",
@@ -264,7 +364,11 @@
       "file": "gcse/aqa/physics/4.7.3-induced-potential-transformers-and-the-national-grid.md",
       "path": "gcse/aqa/physics/4.7.3-induced-potential-transformers-and-the-national-grid.md",
       "tier": "Separate only",
-      "description": "The generator effect, alternators, microphones, transformers and the National Grid."
+      "description": "The generator effect, alternators, microphones, transformers and the National Grid.",
+      "chapterCode": "4.7",
+      "chapterTitle": "Magnetism and Electromagnetism",
+      "topicCode": "4.7.3",
+      "topicTitle": "Induced Potential, Transformers and the National Grid"
     },
     {
       "specCode": "4.8",
@@ -274,7 +378,11 @@
       "file": "gcse/aqa/physics/4.8-space-physics.md",
       "path": "gcse/aqa/physics/4.8-space-physics.md",
       "tier": "Separate only",
-      "description": "The solar system, life cycle of stars, orbital motion, satellites and red-shift."
+      "description": "The solar system, life cycle of stars, orbital motion, satellites and red-shift.",
+      "chapterCode": "4.8",
+      "chapterTitle": "Space Physics",
+      "topicCode": "4.8",
+      "topicTitle": "Space Physics"
     }
   ]
 }

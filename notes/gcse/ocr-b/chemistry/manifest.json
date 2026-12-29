@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR B",
   "subject": "Chemistry",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr-b/chemistry/c1-air-and-water.md",
       "path": "gcse/ocr-b/chemistry/c1-air-and-water.md",
       "tier": "Combined and Separate",
-      "description": "Earth's changing atmosphere, exothermic and endothermic reactions, fuel cells, climate change evidence and potable water."
+      "description": "Earth's changing atmosphere, exothermic and endothermic reactions, fuel cells, climate change evidence and potable water.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C1",
+      "topicTitle": "Air and Water"
     },
     {
       "specCode": "C2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr-b/chemistry/c2-chemical-patterns.md",
       "path": "gcse/ocr-b/chemistry/c2-chemical-patterns.md",
       "tier": "Combined and Separate",
-      "description": "Atomic models and isotopes, the Periodic Table, Group 1, 7 and 0 trends, bonding, equations and transition metals."
+      "description": "Atomic models and isotopes, the Periodic Table, Group 1, 7 and 0 trends, bonding, equations and transition metals.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C2",
+      "topicTitle": "Chemical Patterns"
     },
     {
       "specCode": "C3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr-b/chemistry/c3-chemicals-of-the-natural-environment.md",
       "path": "gcse/ocr-b/chemistry/c3-chemicals-of-the-natural-environment.md",
       "tier": "Combined and Separate",
-      "description": "Metallic bonding and alloys, extraction and reactivity, electrolysis, crude oil, cracking and organic families."
+      "description": "Metallic bonding and alloys, extraction and reactivity, electrolysis, crude oil, cracking and organic families.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C3",
+      "topicTitle": "Chemicals of the Natural Environment"
     },
     {
       "specCode": "C4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr-b/chemistry/c4-material-choices.md",
       "path": "gcse/ocr-b/chemistry/c4-material-choices.md",
       "tier": "Combined and Separate",
-      "description": "Choosing materials from data, polymers, bonding and properties, nanoparticles, recycling, life cycle assessment and corrosion."
+      "description": "Choosing materials from data, polymers, bonding and properties, nanoparticles, recycling, life cycle assessment and corrosion.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C4",
+      "topicTitle": "Material Choices"
     },
     {
       "specCode": "C5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr-b/chemistry/c5-chemical-analysis.md",
       "path": "gcse/ocr-b/chemistry/c5-chemical-analysis.md",
       "tier": "Combined and Separate",
-      "description": "Purity, separating mixtures, chromatography, ion tests, reacting masses, moles, yield, concentration and titration."
+      "description": "Purity, separating mixtures, chromatography, ion tests, reacting masses, moles, yield, concentration and titration.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C5",
+      "topicTitle": "Chemical Analysis"
     },
     {
       "specCode": "C6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr-b/chemistry/c6-making-useful-chemicals.md",
       "path": "gcse/ocr-b/chemistry/c6-making-useful-chemicals.md",
       "tier": "Combined and Separate",
-      "description": "Acids and salts, rates of reaction and collision theory, reversible reactions, equilibrium, the Haber process and fertilisers."
+      "description": "Acids and salts, rates of reaction and collision theory, reversible reactions, equilibrium, the Haber process and fertilisers.",
+      "chapterCode": "C1-C6",
+      "chapterTitle": "Chemistry content (C1–C6)",
+      "topicCode": "C6",
+      "topicTitle": "Making Useful Chemicals"
     },
     {
       "specCode": "C7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr-b/chemistry/c7-ideas-about-science.md",
       "path": "gcse/ocr-b/chemistry/c7-ideas-about-science.md",
       "tier": "Combined and Separate",
-      "description": "Scientific investigations, variables, data analysis, uncertainty, peer review and the impact of science on society."
+      "description": "Scientific investigations, variables, data analysis, uncertainty, peer review and the impact of science on society.",
+      "chapterCode": "C7-C8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "C7",
+      "topicTitle": "Ideas about Science"
     },
     {
       "specCode": "C8",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr-b/chemistry/c8-practical-skills.md",
       "path": "gcse/ocr-b/chemistry/c8-practical-skills.md",
       "tier": "Combined and Separate",
-      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, and summaries of chemistry PAGs 1-8 and C1-C5."
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, and summaries of chemistry PAGs 1-8 and C1-C5.",
+      "chapterCode": "C7-C8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "C8",
+      "topicTitle": "Practical Skills"
     }
   ]
 }

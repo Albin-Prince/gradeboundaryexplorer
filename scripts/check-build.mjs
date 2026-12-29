@@ -363,6 +363,17 @@ for (const [course, sampleNeedle] of [
   ["aqa-a-level-chemistry", "Inorganic chemistry"],
   ["aqa-a-level-physics", "Particles and radiation"],
   ["edexcel-a-level-mathematics", "Algebra and functions"],
+  ["ocr-a-level-computer-science", "Computer systems"],
+  ["aqa-a-level-computer-science", "Fundamentals of algorithms"],
+  ["aqa-a-level-economics", "Economic methodology"],
+  ["edexcel-a-level-economics", "Theme 1"],
+  ["aqa-a-level-geography", "Water and carbon cycles"],
+  ["edexcel-a-level-geography", "Tectonic Processes and Hazards"],
+  ["aqa-a-level-history", "The Tudors"],
+  ["aqa-a-level-psychology", "Social influence"],
+  ["aqa-a-level-english-literature", "Love through the ages"],
+  ["aqa-a-level-further-mathematics", "Compulsory content"],
+  ["ocr-a-level-mathematics", "1.01 Proof"],
 ]) {
   const list = read(`courses/${course}/study-notes/index.html`);
   if (!list.includes("<h1>Study Notes</h1>")) {
@@ -513,7 +524,7 @@ if (staticRailSegments !== staticDoneStops) {
     `roadmap static rail has ${staticRailSegments} fill segments but there are ${staticDoneStops} done stops`,
   );
 }
-if (staticEntryCount !== 202 || staticPartCount !== 76 || staticStopCount !== 15) {
+if (staticEntryCount !== 213 || staticPartCount !== 87 || staticStopCount !== 15) {
   failures.push(
     `roadmap page counts changed: ${staticStopCount} stops, ${staticPartCount} parts, ${staticEntryCount} updates`,
   );
@@ -628,8 +639,19 @@ for (const [course, topic] of [
   ["aqa-a-level-mathematics", "ot1-ot3-overarching-themes"],
   ["aqa-a-level-biology", "3-1-1-monomers-and-polymers"],
   ["aqa-a-level-chemistry", "3-1-1-atomic-structure"],
-  ["aqa-a-level-physics", "3-1-1-si-units-measurements-and-estimation"],
+  ["aqa-a-level-physics", "3-1-1-use-of-si-units-and-their-prefixes"],
   ["edexcel-a-level-mathematics", "pure-1-1-proof"],
+  ["ocr-a-level-computer-science", "1-1-1-structure-and-function-of-the-processor"],
+  ["aqa-a-level-computer-science", "4-1-1-programming-data-types-constructs-and-subroutines"],
+  ["aqa-a-level-economics", "3-1-1-1-economic-methodology"],
+  ["edexcel-a-level-economics", "1-1-1-economics-as-a-social-science"],
+  ["aqa-a-level-geography", "3-1-1-1-water-carbon-cycles-natural-systems"],
+  ["edexcel-a-level-geography", "1-1-to-1-3-tectonic-hazards-and-plate-boundaries"],
+  ["aqa-a-level-history", "paper-1-interpretations"],
+  ["aqa-a-level-psychology", "4-1-1-conformity-asch-and-explanations"],
+  ["aqa-a-level-english-literature", "love-through-the-ages-theme-map"],
+  ["aqa-a-level-further-mathematics", "a1-proof-induction"],
+  ["ocr-a-level-mathematics", "1-01a-proof-by-deduction-and-exhaustion"],
 ]) {
   if (!sitemap.includes(`/courses/${course}/study-notes/`)) {
     failures.push(`sitemap is missing the ${course} notes topic list`);

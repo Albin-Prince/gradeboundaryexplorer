@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Biology",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/biology/b1-cell-level-systems.md",
       "path": "gcse/ocr/biology/b1-cell-level-systems.md",
       "tier": "Combined and Separate",
-      "description": "Cells, microscopy, DNA and protein synthesis, enzymes, respiration, photosynthesis and biological molecules."
+      "description": "Cells, microscopy, DNA and protein synthesis, enzymes, respiration, photosynthesis and biological molecules.",
+      "chapterCode": "B1",
+      "chapterTitle": "B1 Cell level systems",
+      "topicCode": "B1.1",
+      "topicTitle": "Cell level systems"
     },
     {
       "specCode": "B2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/biology/b2-scaling-up.md",
       "path": "gcse/ocr/biology/b2-scaling-up.md",
       "tier": "Combined and Separate",
-      "description": "Diffusion, osmosis, active transport, mitosis, stem cells, the heart, blood, plant transport, transpiration and potometers."
+      "description": "Diffusion, osmosis, active transport, mitosis, stem cells, the heart, blood, plant transport, transpiration and potometers.",
+      "chapterCode": "B2",
+      "chapterTitle": "B2 Scaling up",
+      "topicCode": "B2.1",
+      "topicTitle": "Scaling up"
     },
     {
       "specCode": "B3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/biology/b3-organism-level-systems.md",
       "path": "gcse/ocr/biology/b3-organism-level-systems.md",
       "tier": "Combined and Separate",
-      "description": "Nervous and endocrine systems, the eye and brain, plant hormones, blood glucose, temperature control, kidneys and ADH."
+      "description": "Nervous and endocrine systems, the eye and brain, plant hormones, blood glucose, temperature control, kidneys and ADH.",
+      "chapterCode": "B3",
+      "chapterTitle": "B3 Organism level systems",
+      "topicCode": "B3.1",
+      "topicTitle": "Organism level systems"
     },
     {
       "specCode": "B4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/biology/b4-community-level-systems.md",
       "path": "gcse/ocr/biology/b4-community-level-systems.md",
       "tier": "Combined and Separate",
-      "description": "Ecosystems, carbon and water cycles, decomposers, decay, abiotic and biotic factors, food chains, trophic levels and biomass."
+      "description": "Ecosystems, carbon and water cycles, decomposers, decay, abiotic and biotic factors, food chains, trophic levels and biomass.",
+      "chapterCode": "B4",
+      "chapterTitle": "B4 Community level systems",
+      "topicCode": "B4.1",
+      "topicTitle": "Community level systems"
     },
     {
       "specCode": "B5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/biology/b5-genes-inheritance-and-selection.md",
       "path": "gcse/ocr/biology/b5-genes-inheritance-and-selection.md",
       "tier": "Combined and Separate",
-      "description": "Genomes, DNA variants, meiosis, Punnett squares, sex determination, natural selection, evolution and classification."
+      "description": "Genomes, DNA variants, meiosis, Punnett squares, sex determination, natural selection, evolution and classification.",
+      "chapterCode": "B5",
+      "chapterTitle": "B5 Genes, inheritance and selection",
+      "topicCode": "B5.1",
+      "topicTitle": "Genes, inheritance and selection"
     },
     {
       "specCode": "B6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/biology/b6-global-challenges.md",
       "path": "gcse/ocr/biology/b6-global-challenges.md",
       "tier": "Combined and Separate",
-      "description": "Field sampling, biodiversity, food security, selective breeding, genetic engineering, disease, immunity, vaccines and medicine."
+      "description": "Field sampling, biodiversity, food security, selective breeding, genetic engineering, disease, immunity, vaccines and medicine.",
+      "chapterCode": "B6",
+      "chapterTitle": "B6 Global challenges",
+      "topicCode": "B6.1",
+      "topicTitle": "Global challenges"
     },
     {
       "specCode": "B7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/biology/b7-practical-skills.md",
       "path": "gcse/ocr/biology/b7-practical-skills.md",
       "tier": "Combined and Separate",
-      "description": "Working scientifically, data and graphs, safety and summaries of the eight J247 PAGs and five J250 biology PAGs."
+      "description": "Working scientifically, data and graphs, safety and summaries of the eight J247 PAGs and five J250 biology PAGs.",
+      "chapterCode": "B7",
+      "chapterTitle": "B7 Practical skills",
+      "topicCode": "B7.1",
+      "topicTitle": "Practical skills"
     }
   ]
 }

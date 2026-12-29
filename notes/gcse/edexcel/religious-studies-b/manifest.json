@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Religious Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-paper-1-overview.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Religion and Ethics: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Paper 1 Overview: Religion and Ethics: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P1",
+      "chapterTitle": "Paper 1: Religion and Ethics",
+      "topicCode": "1RB0-P1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview: Religion and Ethics"
     },
     {
       "specCode": "1RB0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-paper-2-overview.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Paper 2 Overview: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P2",
+      "chapterTitle": "Paper 2: Religion, Peace and Conflict",
+      "topicCode": "1RB0-P2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview: Religion, Peace and Conflict"
     },
     {
       "specCode": "1RB0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-paper-3-overview.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Paper 3 Overview: Religion, Philosophy and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Paper 3 Overview: Religion, Philosophy and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P3",
+      "chapterTitle": "Paper 3: Religion, Philosophy and Social Justice",
+      "topicCode": "1RB0-P3-OVERVIEW",
+      "topicTitle": "Paper 3 Overview: Religion, Philosophy and Social Justice"
     },
     {
       "specCode": "1RB0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-religion-and-ethics.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-religion-and-ethics.md",
       "tier": "GCSE",
-      "description": "Religion and Ethics: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Religion and Ethics: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P1",
+      "chapterTitle": "Paper 1: Religion and Ethics",
+      "topicCode": "1RB0-P1-ETHICS",
+      "topicTitle": "Religion and Ethics: Content and Exam Skills"
     },
     {
       "specCode": "1RB0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-religion-peace-and-conflict.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-religion-peace-and-conflict.md",
       "tier": "GCSE",
-      "description": "Religion, Peace and Conflict: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Religion, Peace and Conflict: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P2",
+      "chapterTitle": "Paper 2: Religion, Peace and Conflict",
+      "topicCode": "1RB0-P2-PEACE",
+      "topicTitle": "Religion, Peace and Conflict: Content and Exam Skills"
     },
     {
       "specCode": "1RB0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-religion-philosophy-and-social-justice.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-religion-philosophy-and-social-justice.md",
       "tier": "GCSE",
-      "description": "Religion, Philosophy and Social Justice: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Religion, Philosophy and Social Justice: Content and Exam Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-P3",
+      "chapterTitle": "Paper 3: Religion, Philosophy and Social Justice",
+      "topicCode": "1RB0-P3-JUSTICE",
+      "topicTitle": "Religion, Philosophy and Social Justice: Content and Exam Skills"
     },
     {
       "specCode": "1RB0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-religions-and-sources.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-religions-and-sources.md",
       "tier": "GCSE",
-      "description": "Religions, Sources of Wisdom and Authority: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Religions, Sources of Wisdom and Authority: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-SOURCES",
+      "chapterTitle": "Religions, Sources of Wisdom and Authority",
+      "topicCode": "1RB0-SOURCES",
+      "topicTitle": "Religions, Sources of Wisdom and Authority"
     },
     {
       "specCode": "1RB0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/religious-studies-b/1RB0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/religious-studies-b/1RB0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Religious Studies B.",
+      "chapterCode": "1RB0-EXAM",
+      "chapterTitle": "Exam Skills and Planning",
+      "topicCode": "1RB0-EXAM-PLANNING",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

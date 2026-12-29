@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Music",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/music/J536-course-overview.md",
       "path": "gcse/ocr/music/J536-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the two NEA components and the listening exam fit together, with marks, weights, areas of study and revision priorities."
+      "description": "Course Overview and Assessment: How the two NEA components and the listening exam fit together, with marks, weights, areas of study and revision priorities.",
+      "chapterCode": "J536-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J536-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Area of Study 2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/music/J536-the-concerto-through-time.md",
       "path": "gcse/ocr/music/J536-the-concerto-through-time.md",
       "tier": "GCSE",
-      "description": "The Concerto Through Time: Baroque, Classical and Romantic concertos: solo instruments, the orchestra, ritornello, sonata form, the cadenza and changing musical style."
+      "description": "The Concerto Through Time: Baroque, Classical and Romantic concertos: solo instruments, the orchestra, ritornello, sonata form, the cadenza and changing musical style.",
+      "chapterCode": "J536-AOS",
+      "chapterTitle": "Areas of Study 2–5: Listening and appraising",
+      "topicCode": "J536-AOS.1",
+      "topicTitle": "The Concerto Through Time"
     },
     {
       "specCode": "Area of Study 3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/music/J536-rhythms-of-the-world.md",
       "path": "gcse/ocr/music/J536-rhythms-of-the-world.md",
       "tier": "GCSE",
-      "description": "Rhythms of the World: Indian classical music, Bhangra, Eastern Mediterranean and Middle Eastern music, African drumming and Central and South American music."
+      "description": "Rhythms of the World: Indian classical music, Bhangra, Eastern Mediterranean and Middle Eastern music, African drumming and Central and South American music.",
+      "chapterCode": "J536-AOS",
+      "chapterTitle": "Areas of Study 2–5: Listening and appraising",
+      "topicCode": "J536-AOS.2",
+      "topicTitle": "Rhythms of the World"
     },
     {
       "specCode": "Area of Study 4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/music/J536-film-music.md",
       "path": "gcse/ocr/music/J536-film-music.md",
       "tier": "GCSE",
-      "description": "Film Music: How film composers use mood, leitmotifs, orchestration, diegetic and non-diegetic sound, silence and technology to support a scene."
+      "description": "Film Music: How film composers use mood, leitmotifs, orchestration, diegetic and non-diegetic sound, silence and technology to support a scene.",
+      "chapterCode": "J536-AOS",
+      "chapterTitle": "Areas of Study 2–5: Listening and appraising",
+      "topicCode": "J536-AOS.3",
+      "topicTitle": "Film Music"
     },
     {
       "specCode": "Area of Study 5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/music/J536-conventions-of-pop.md",
       "path": "gcse/ocr/music/J536-conventions-of-pop.md",
       "tier": "GCSE",
-      "description": "Conventions of Pop: Rock 'n' roll, rock anthems, pop ballads and solo artists, with instruments, harmony, structure, rhythm, lyrics and recording technology."
+      "description": "Conventions of Pop: Rock 'n' roll, rock anthems, pop ballads and solo artists, with instruments, harmony, structure, rhythm, lyrics and recording technology.",
+      "chapterCode": "J536-AOS",
+      "chapterTitle": "Areas of Study 2–5: Listening and appraising",
+      "topicCode": "J536-AOS.4",
+      "topicTitle": "Conventions of Pop"
     },
     {
       "specCode": "Areas of Study 2–5",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/music/J536-musical-elements-and-listening-skills.md",
       "path": "gcse/ocr/music/J536-musical-elements-and-listening-skills.md",
       "tier": "GCSE",
-      "description": "Musical Elements and Listening Skills: The musical elements you need to describe any extract: melody, rhythm, harmony, texture, structure, dynamics, timbre and tempo, plus dictation and instrument recognition."
+      "description": "Musical Elements and Listening Skills: The musical elements you need to describe any extract: melody, rhythm, harmony, texture, structure, dynamics, timbre and tempo, plus dictation and instrument recognition.",
+      "chapterCode": "J536-AOS",
+      "chapterTitle": "Areas of Study 2–5: Listening and appraising",
+      "topicCode": "J536-AOS.5",
+      "topicTitle": "Musical Elements and Listening Skills"
     },
     {
       "specCode": "J536/01, J536/02, J536/03, J536/04",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/music/J536-performing-music.md",
       "path": "gcse/ocr/music/J536-performing-music.md",
       "tier": "GCSE",
-      "description": "Performing Music: The solo and ensemble performance tasks, the NEA duration rules, choosing repertoire, rehearsal, ensemble skills and recording."
+      "description": "Performing Music: The solo and ensemble performance tasks, the NEA duration rules, choosing repertoire, rehearsal, ensemble skills and recording.",
+      "chapterCode": "J536/01-04",
+      "chapterTitle": "Performing and composing",
+      "topicCode": "J536/01-04.1",
+      "topicTitle": "Performing Music"
     },
     {
       "specCode": "J536/01, J536/02, J536/03, J536/04",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/music/J536-composing-music.md",
       "path": "gcse/ocr/music/J536-composing-music.md",
       "tier": "GCSE",
-      "description": "Composing Music: The two compositions, the OCR-set brief, planning and developing musical ideas, harmony, texture, structure and recording your work."
+      "description": "Composing Music: The two compositions, the OCR-set brief, planning and developing musical ideas, harmony, texture, structure and recording your work.",
+      "chapterCode": "J536/01-04",
+      "chapterTitle": "Performing and composing",
+      "topicCode": "J536/01-04.2",
+      "topicTitle": "Composing Music"
     },
     {
       "specCode": "J536/05",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/music/J536-exam-skills-and-command-words.md",
       "path": "gcse/ocr/music/J536-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: How to answer the Listening and Appraising paper: question types, command words, listening method, dictation and extended answers."
+      "description": "Exam Skills and Command Words: How to answer the Listening and Appraising paper: question types, command words, listening method, dictation and extended answers.",
+      "chapterCode": "J536/05",
+      "chapterTitle": "Listening and appraising examination",
+      "topicCode": "J536/05.1",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/music/J536-exam-planning-and-timing.md",
       "path": "gcse/ocr/music/J536-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A practical plan for the NEA performing and composing tasks, weekly listening revision and timing in the 1 hour 30 minute listening paper."
+      "description": "Exam Planning and Timing: A practical plan for the NEA performing and composing tasks, weekly listening revision and timing in the 1 hour 30 minute listening paper.",
+      "chapterCode": "J536/05",
+      "chapterTitle": "Listening and appraising examination",
+      "topicCode": "J536/05.2",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

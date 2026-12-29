@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Computer Science",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-paper-1-overview.md",
       "path": "gcse/edexcel/computer-science/1CP2-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Timing, five-question structure, topics, assessment objectives and examiner expectations for Edexcel 1CP2 Paper 1."
+      "description": "Timing, five-question structure, topics, assessment objectives and examiner expectations for Edexcel 1CP2 Paper 1.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1 Overview: Principles of Computer Science"
     },
     {
       "specCode": "1CP2",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-paper-2-overview.md",
       "path": "gcse/edexcel/computer-science/1CP2-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "How the two-hour onscreen Python 3 exam works, what marks reward and how to plan the six practical questions."
+      "description": "How the two-hour onscreen Python 3 exam works, what marks reward and how to plan the six practical questions.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2 Overview: Application of Computational Thinking"
     },
     {
       "specCode": "1CP2",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-algorithms.md",
       "path": "gcse/edexcel/computer-science/1CP2-algorithms.md",
       "tier": "GCSE",
-      "description": "Decomposition, abstraction, trace tables, searching and sorting algorithms, errors and truth tables for Paper 1 Topic 1."
+      "description": "Decomposition, abstraction, trace tables, searching and sorting algorithms, errors and truth tables for Paper 1 Topic 1.",
+      "chapterCode": "PROGRAMMING",
+      "chapterTitle": "Algorithms and programming",
+      "topicCode": "ALGORITHMS",
+      "topicTitle": "Algorithms and Computational Thinking"
     },
     {
       "specCode": "1CP2",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-programming.md",
       "path": "gcse/edexcel/computer-science/1CP2-programming.md",
       "tier": "GCSE",
-      "description": "Python 3 data types, selection, loops, lists, strings, files, validation, functions and testing for onscreen Paper 2."
+      "description": "Python 3 data types, selection, loops, lists, strings, files, validation, functions and testing for onscreen Paper 2.",
+      "chapterCode": "PROGRAMMING",
+      "chapterTitle": "Algorithms and programming",
+      "topicCode": "PROGRAMMING",
+      "topicTitle": "Programming Fundamentals in Python"
     },
     {
       "specCode": "1CP2",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-data-representation.md",
       "path": "gcse/edexcel/computer-science/1CP2-data-representation.md",
       "tier": "GCSE",
-      "description": "Worked binary and hex conversions, two's complement, shifts, ASCII, images, sound, storage units and compression."
+      "description": "Worked binary and hex conversions, two's complement, shifts, ASCII, images, sound, storage units and compression.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "DATA-REPRESENTATION",
+      "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
       "specCode": "1CP2",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-computer-systems.md",
       "path": "gcse/edexcel/computer-science/1CP2-computer-systems.md",
       "tier": "GCSE",
-      "description": "Von Neumann architecture, fetch-decode-execute, storage, operating systems, translators and Boolean logic for Paper 1 Topic 3."
+      "description": "Von Neumann architecture, fetch-decode-execute, storage, operating systems, translators and Boolean logic for Paper 1 Topic 3.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "SYSTEMS",
+      "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
       "specCode": "1CP2",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-networks.md",
       "path": "gcse/edexcel/computer-science/1CP2-networks.md",
       "tier": "GCSE",
-      "description": "LANs and WANs, internet structure, wired and wireless performance, TCP/IP layers, protocols, topologies and network security."
+      "description": "LANs and WANs, internet structure, wired and wireless performance, TCP/IP layers, protocols, topologies and network security.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "NETWORKS",
+      "topicTitle": "Computer Networks and Protocols"
     },
     {
       "specCode": "1CP2",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-cyber-security.md",
       "path": "gcse/edexcel/computer-science/1CP2-cyber-security.md",
       "tier": "GCSE",
-      "description": "Malware, hacking, social engineering, vulnerability testing and layered defences for Edexcel 1CP2 Topics 4 and 5."
+      "description": "Malware, hacking, social engineering, vulnerability testing and layered defences for Edexcel 1CP2 Topics 4 and 5.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "CYBER-SECURITY",
+      "topicTitle": "Cyber Security"
     },
     {
       "specCode": "1CP2",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-databases.md",
       "path": "gcse/edexcel/computer-science/1CP2-databases.md",
       "tier": "GCSE",
-      "description": "Tables, keys, relationships and worked SQL queries, clearly marked as enrichment because 1CP2 itself does not assess SQL."
+      "description": "Tables, keys, relationships and worked SQL queries, clearly marked as enrichment because 1CP2 itself does not assess SQL.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "DATABASES",
+      "topicTitle": "Relational Databases and SQL"
     },
     {
       "specCode": "1CP2",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-legal-ethical-and-environmental.md",
       "path": "gcse/edexcel/computer-science/1CP2-legal-ethical-and-environmental.md",
       "tier": "GCSE",
-      "description": "Environmental costs of devices, personal data, AI and robotics, intellectual property and the law for Paper 1 Topic 5."
+      "description": "Environmental costs of devices, personal data, AI and robotics, intellectual property and the law for Paper 1 Topic 5.",
+      "chapterCode": "SYSTEMS",
+      "chapterTitle": "Computer systems and data",
+      "topicCode": "LEGAL-ETHICAL",
+      "topicTitle": "Legal, Ethical and Environmental Impacts"
     },
     {
       "specCode": "1CP2",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-programming-project-skills.md",
       "path": "gcse/edexcel/computer-science/1CP2-programming-project-skills.md",
       "tier": "GCSE",
-      "description": "Project-style skills for Paper 2: decomposition, design, readable code, test plans, debugging and evaluation, with the true NEA status."
+      "description": "Project-style skills for Paper 2: decomposition, design, readable code, test plans, debugging and evaluation, with the true NEA status.",
+      "chapterCode": "PRACTICE",
+      "chapterTitle": "Project and exam practice",
+      "topicCode": "PROJECT",
+      "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
       "specCode": "1CP2",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/computer-science/1CP2-exam-planning-and-timing.md",
       "path": "gcse/edexcel/computer-science/1CP2-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Revision plan, timing per mark and per question, command words, answer structures and model answers for both 1CP2 papers."
+      "description": "Revision plan, timing per mark and per question, command words, answer structures and model answers for both 1CP2 papers.",
+      "chapterCode": "PRACTICE",
+      "chapterTitle": "Project and exam practice",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

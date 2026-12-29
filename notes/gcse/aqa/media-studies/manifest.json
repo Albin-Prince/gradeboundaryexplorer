@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Media Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/media-studies/8572-course-overview.md",
       "path": "gcse/aqa/media-studies/8572-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How Media One, Media Two and the NEA fit together, with marks, timings, assessment objectives, current CSPs and revision priorities."
+      "description": "Course Overview and Assessment: How Media One, Media Two and the NEA fit together, with marks, timings, assessment objectives, current CSPs and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "3.1",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/media-studies/8572-3.1-close-study-products.md",
       "path": "gcse/aqa/media-studies/8572-3.1-close-study-products.md",
       "tier": "GCSE",
-      "description": "Close Study Products and Exam Series Guide: What CSPs are, which products are set for 2027 and 2028, how they are examined and how to track annual changes."
+      "description": "Close Study Products and Exam Series Guide: What CSPs are, which products are set for 2027 and 2028, how they are examined and how to track annual changes.",
+      "chapterCode": "CSP",
+      "chapterTitle": "Close Study Products",
+      "topicCode": "CSP-EXAM-SERIES-GUIDE",
+      "topicTitle": "Close Study Products and Exam Series Guide"
     },
     {
       "specCode": "3.1",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/media-studies/8572-3.1-television-newspapers-online.md",
       "path": "gcse/aqa/media-studies/8572-3.1-television-newspapers-online.md",
       "tier": "GCSE",
-      "description": "Set Products: Television, Newspapers, Online Media and Video Games: Doctor Who, His Dark Materials, the Daily Mirror and The Times, Marcus Rashford, Kim Kardashian, Lara Croft Go and Blackpink The Game across the framework."
+      "description": "Set Products: Television, Newspapers, Online Media and Video Games: Doctor Who, His Dark Materials, the Daily Mirror and The Times, Marcus Rashford, Kim Kardashian, Lara Croft Go and Blackpink The Game across the framework.",
+      "chapterCode": "CSP",
+      "chapterTitle": "Close Study Products",
+      "topicCode": "CSP-TV-NEWS-ONLINE-GAMES",
+      "topicTitle": "Set Products: Television, Newspapers, Online Media and Video Games"
     },
     {
       "specCode": "3.1",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/media-studies/8572-3.1-magazines-advertising-film-radio.md",
       "path": "gcse/aqa/media-studies/8572-3.1-magazines-advertising-film-radio.md",
       "tier": "GCSE",
-      "description": "Set Products: Magazines, Advertising, Film, Radio and Music Video: Tatler and Heat, Galaxy, NHS Represent and OMO, Black Widow and I, Daniel Blake, Radio 1 and KISS, Arctic Monkeys and Blackpink."
+      "description": "Set Products: Magazines, Advertising, Film, Radio and Music Video: Tatler and Heat, Galaxy, NHS Represent and OMO, Black Widow and I, Daniel Blake, Radio 1 and KISS, Arctic Monkeys and Blackpink.",
+      "chapterCode": "CSP",
+      "chapterTitle": "Close Study Products",
+      "topicCode": "CSP-MAGAZINES-ADVERTISING-FILM-RADIO",
+      "topicTitle": "Set Products: Magazines, Advertising, Film, Radio and Music Video"
     },
     {
       "specCode": "3.2",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/media-studies/8572-3.2-contexts-of-the-media.md",
       "path": "gcse/aqa/media-studies/8572-3.2-contexts-of-the-media.md",
       "tier": "GCSE",
-      "description": "Contexts of the Media: Social, cultural, historical and political contexts, context of production and reception, and how to link context to CSP evidence."
+      "description": "Contexts of the Media: Social, cultural, historical and political contexts, context of production and reception, and how to link context to CSP evidence.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "CONTEXTS",
+      "topicTitle": "Contexts of the Media"
     },
     {
       "specCode": "3.3",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/media-studies/8572-3.3-extended-response-and-synopticity.md",
       "path": "gcse/aqa/media-studies/8572-3.3-extended-response-and-synopticity.md",
       "tier": "GCSE",
-      "description": "Extended Response and Synopticity: How to build sustained arguments, draw together the whole course, use CSP evidence and reach judgements in extended answers."
+      "description": "Extended Response and Synopticity: How to build sustained arguments, draw together the whole course, use CSP evidence and reach judgements in extended answers.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "EXTENDED-RESPONSE-SYNOPTICITY",
+      "topicTitle": "Extended Response and Synopticity"
     },
     {
       "specCode": "3.4",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/media-studies/8572-3.4-media-language.md",
       "path": "gcse/aqa/media-studies/8572-3.4-media-language.md",
       "tier": "GCSE",
-      "description": "Media Language: Semiotics, connotation and denotation, choice and mode of address, Propp and narrative, technology, codes, genre and intertextuality."
+      "description": "Media Language: Semiotics, connotation and denotation, choice and mode of address, Propp and narrative, technology, codes, genre and intertextuality.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "MEDIA-LANGUAGE",
+      "topicTitle": "Media Language"
     },
     {
       "specCode": "3.5",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/media-studies/8572-3.5-media-representations.md",
       "path": "gcse/aqa/media-studies/8572-3.5-media-representations.md",
       "tier": "GCSE",
-      "description": "Media Representations: Re-presentation, gender and feminist perspectives, stereotypes, misrepresentation, viewpoints, contexts and audience interpretation."
+      "description": "Media Representations: Re-presentation, gender and feminist perspectives, stereotypes, misrepresentation, viewpoints, contexts and audience interpretation.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "MEDIA-REPRESENTATIONS",
+      "topicTitle": "Media Representations"
     },
     {
       "specCode": "3.6",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/media-studies/8572-3.6-media-industries.md",
       "path": "gcse/aqa/media-studies/8572-3.6-media-industries.md",
       "tier": "GCSE",
-      "description": "Media Industries: Production, ownership, vertical and horizontal integration, convergence, funding, globalisation, UK regulators and digital challenges."
+      "description": "Media Industries: Production, ownership, vertical and horizontal integration, convergence, funding, globalisation, UK regulators and digital challenges.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "MEDIA-INDUSTRIES",
+      "topicTitle": "Media Industries"
     },
     {
       "specCode": "3.7",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/media-studies/8572-3.7-media-audiences.md",
       "path": "gcse/aqa/media-studies/8572-3.7-media-audiences.md",
       "tier": "GCSE",
-      "description": "Media Audiences: Uses and gratifications, targeting and categorisation, BARB, RAJAR, PAMCo and Nielsen, reception theories, fandom and changing responses."
+      "description": "Media Audiences: Uses and gratifications, targeting and categorisation, BARB, RAJAR, PAMCo and Nielsen, reception theories, fandom and changing responses.",
+      "chapterCode": "MEDIA-FRAMEWORKS",
+      "chapterTitle": "Media Frameworks and Contexts",
+      "topicCode": "MEDIA-AUDIENCES",
+      "topicTitle": "Media Audiences"
     },
     {
       "specCode": "3.8",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/media-studies/8572-3.8-non-exam-assessment.md",
       "path": "gcse/aqa/media-studies/8572-3.8-non-exam-assessment.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Creating a Media Product: Briefs, Statement of Intent, eight forms, original-material rules, marking criteria and planning."
+      "description": "Non-Exam Assessment: Creating a Media Product: Briefs, Statement of Intent, eight forms, original-material rules, marking criteria and planning.",
+      "chapterCode": "NEA",
+      "chapterTitle": "Non-Exam Assessment",
+      "topicCode": "NEA-MEDIA-PRODUCT",
+      "topicTitle": "Non-Exam Assessment: Creating a Media Product"
     },
     {
       "specCode": "8572/1 and 8572/2",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/media-studies/8572-exam-skills-and-command-words.md",
       "path": "gcse/aqa/media-studies/8572-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, question types, unseen source and extract analysis, CSP use, timing and worked answers."
+      "description": "Exam Skills and Command Words: Command words, question types, unseen source and extract analysis, CSP use, timing and worked answers.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "COMMAND-WORDS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "8572/1 and 8572/2",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/media-studies/8572-exam-planning-and-timing.md",
       "path": "gcse/aqa/media-studies/8572-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A nine-week revision plan, CSP grids, active revision, timing plans for both papers and balancing the NEA."
+      "description": "Exam Planning and Timing: A nine-week revision plan, CSP grids, active revision, timing plans for both papers and balancing the NEA.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "PLANNING-TIMING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Physics",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/physics/p1-matter.md",
       "path": "gcse/ocr/physics/p1-matter.md",
       "tier": "Combined and Separate",
-      "description": "Particle model, states of matter, changes of state, density and pressure."
+      "description": "Particle model, states of matter, changes of state, density and pressure.",
+      "chapterCode": "P1",
+      "chapterTitle": "P1 Matter",
+      "topicCode": "P1.1",
+      "topicTitle": "Matter"
     },
     {
       "specCode": "P2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/physics/p2-forces.md",
       "path": "gcse/ocr/physics/p2-forces.md",
       "tier": "Combined and Separate",
-      "description": "Motion, graphs, Newton's laws, forces in action, moments and pressure."
+      "description": "Motion, graphs, Newton's laws, forces in action, moments and pressure.",
+      "chapterCode": "P2",
+      "chapterTitle": "P2 Forces",
+      "topicCode": "P2.1",
+      "topicTitle": "Forces"
     },
     {
       "specCode": "P3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/physics/p3-electricity.md",
       "path": "gcse/ocr/physics/p3-electricity.md",
       "tier": "Combined and Separate",
-      "description": "Static charge, electric fields, charge, current, potential difference and circuits."
+      "description": "Static charge, electric fields, charge, current, potential difference and circuits.",
+      "chapterCode": "P3",
+      "chapterTitle": "P3 Electricity",
+      "topicCode": "P3.1",
+      "topicTitle": "Electricity"
     },
     {
       "specCode": "P4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/physics/p4-magnetism-and-magnetic-fields.md",
       "path": "gcse/ocr/physics/p4-magnetism-and-magnetic-fields.md",
       "tier": "Combined and Separate",
-      "description": "Magnets, magnetic fields, electromagnetism, motors, induction and transformers."
+      "description": "Magnets, magnetic fields, electromagnetism, motors, induction and transformers.",
+      "chapterCode": "P4",
+      "chapterTitle": "P4 Magnetism and magnetic fields",
+      "topicCode": "P4.1",
+      "topicTitle": "Magnetism and Magnetic Fields"
     },
     {
       "specCode": "P5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/physics/p5-waves-in-matter.md",
       "path": "gcse/ocr/physics/p5-waves-in-matter.md",
       "tier": "Combined and Separate",
-      "description": "Wave behaviour, the electromagnetic spectrum, refraction, lenses and colour."
+      "description": "Wave behaviour, the electromagnetic spectrum, refraction, lenses and colour.",
+      "chapterCode": "P5",
+      "chapterTitle": "P5 Waves in matter",
+      "topicCode": "P5.1",
+      "topicTitle": "Waves in Matter"
     },
     {
       "specCode": "P6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/physics/p6-radioactivity.md",
       "path": "gcse/ocr/physics/p6-radioactivity.md",
       "tier": "Combined and Separate",
-      "description": "Radioactive emissions, decay, half-life, uses, hazards, fission and fusion."
+      "description": "Radioactive emissions, decay, half-life, uses, hazards, fission and fusion.",
+      "chapterCode": "P6",
+      "chapterTitle": "P6 Radioactivity",
+      "topicCode": "P6.1",
+      "topicTitle": "Radioactivity"
     },
     {
       "specCode": "P7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/physics/p7-energy.md",
       "path": "gcse/ocr/physics/p7-energy.md",
       "tier": "Combined and Separate",
-      "description": "Work done, power, efficiency, energy resources and energy calculations."
+      "description": "Work done, power, efficiency, energy resources and energy calculations.",
+      "chapterCode": "P7",
+      "chapterTitle": "P7 Energy",
+      "topicCode": "P7.1",
+      "topicTitle": "Energy"
     },
     {
       "specCode": "P8",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/physics/p8-global-challenges.md",
       "path": "gcse/ocr/physics/p8-global-challenges.md",
       "tier": "Combined and Separate",
-      "description": "Forces on the move, powering Earth, energy resources, the solar system and red-shift."
+      "description": "Forces on the move, powering Earth, energy resources, the solar system and red-shift.",
+      "chapterCode": "P8",
+      "chapterTitle": "P8 Global challenges",
+      "topicCode": "P8.1",
+      "topicTitle": "Global Challenges"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Latin",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/latin/J282-course-overview.md",
       "path": "gcse/ocr/latin/J282-course-overview.md",
       "tier": "GCSE",
-      "description": "How OCR GCSE Latin J282 is assessed: Component 01 Language, the optional literature and culture components, entry options, the 2027–2028 set texts and prescription changes, and a revision plan."
+      "description": "How OCR GCSE Latin J282 is assessed: Component 01 Language, the optional literature and culture components, entry options, the 2027–2028 set texts and prescription changes, and a revision plan.",
+      "chapterCode": "J282-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J282-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Component 01",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/latin/J282-01-language-exam-skills.md",
       "path": "gcse/ocr/latin/J282-01-language-exam-skills.md",
       "tier": "GCSE",
-      "description": "Component 01 Language: comprehension, derivations, accidence and syntax questions, the Q10 or Q11 choice, the 90-word translation and chunked marking, with exam skills and worked answers."
+      "description": "Component 01 Language: comprehension, derivations, accidence and syntax questions, the Q10 or Q11 choice, the 90-word translation and chunked marking, with exam skills and worked answers.",
+      "chapterCode": "J282/01",
+      "chapterTitle": "Language: comprehension, translation and grammar/vocabulary",
+      "topicCode": "J282/01.1",
+      "topicTitle": "Language: Comprehension, Translation and Exam Skills"
     },
     {
       "specCode": "Grammar reference",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/latin/J282-grammar-reference.md",
       "path": "gcse/ocr/latin/J282-grammar-reference.md",
       "tier": "GCSE",
-      "description": "Full J282 grammar reference: noun declensions and cases, adjectives and adverbs, pronouns, all verb conjugations, deponents, subjunctive, infinitives, participles, irregular verbs, syntax and Q11 restrictions."
+      "description": "Full J282 grammar reference: noun declensions and cases, adjectives and adverbs, pronouns, all verb conjugations, deponents, subjunctive, infinitives, participles, irregular verbs, syntax and Q11 restrictions.",
+      "chapterCode": "J282/01",
+      "chapterTitle": "Language: comprehension, translation and grammar/vocabulary",
+      "topicCode": "J282/01.2",
+      "topicTitle": "Grammar Reference: Accidence and Syntax"
     },
     {
       "specCode": "Vocabulary guide",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/latin/J282-vocabulary-guide.md",
       "path": "gcse/ocr/latin/J282-vocabulary-guide.md",
       "tier": "GCSE",
-      "description": "How the DVL and RVL work, extra DVL forms, learning methods, high-yield word groups, word families and prefixes, and the complete 125-entry Restricted Vocabulary List."
+      "description": "How the DVL and RVL work, extra DVL forms, learning methods, high-yield word groups, word families and prefixes, and the complete 125-entry Restricted Vocabulary List.",
+      "chapterCode": "J282/01",
+      "chapterTitle": "Language: comprehension, translation and grammar/vocabulary",
+      "topicCode": "J282/01.3",
+      "topicTitle": "Vocabulary Guide: DVL and RVL"
     },
     {
       "specCode": "Component 02",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/latin/J282-02-prose-literature-a.md",
       "path": "gcse/ocr/latin/J282-02-prose-literature-a.md",
       "tier": "GCSE",
-      "description": "Prose Literature A set texts for 2027–2028: Gellius, Attic Nights 5.14 (Androclus and the lion) and Pliny, Letters 9.33 (the dolphin at Hippo), with analysis, style, themes and exam practice."
+      "description": "Prose Literature A set texts for 2027–2028: Gellius, Attic Nights 5.14 (Androclus and the lion) and Pliny, Letters 9.33 (the dolphin at Hippo), with analysis, style, themes and exam practice.",
+      "chapterCode": "J282/02-03",
+      "chapterTitle": "Prose literature (options A and B)",
+      "topicCode": "J282/02-03.1",
+      "topicTitle": "Prose Literature A: Gellius and Pliny"
     },
     {
       "specCode": "Component 03",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/latin/J282-03-prose-literature-b.md",
       "path": "gcse/ocr/latin/J282-03-prose-literature-b.md",
       "tier": "GCSE",
-      "description": "Prose Literature B set text for 2027–2028: Apuleius, Metamorphoses 5.21–25 (to herbis exposuit) and 26–27, covering Psyche's discovery of Cupid, his flight, the river rescue and the sisters' deaths."
+      "description": "Prose Literature B set text for 2027–2028: Apuleius, Metamorphoses 5.21–25 (to herbis exposuit) and 26–27, covering Psyche's discovery of Cupid, his flight, the river rescue and the sisters' deaths.",
+      "chapterCode": "J282/02-03",
+      "chapterTitle": "Prose literature (options A and B)",
+      "topicCode": "J282/02-03.2",
+      "topicTitle": "Prose Literature B: Apuleius"
     },
     {
       "specCode": "Component 04",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/latin/J282-04-verse-literature-a.md",
       "path": "gcse/ocr/latin/J282-04-verse-literature-a.md",
       "tier": "GCSE",
-      "description": "Verse Literature A set text for 2027–2028: Ovid, Metamorphoses 4.55–166 (Pyramus and Thisbe), with plot, characters, themes, poetic style, dactylic hexameter and exam practice."
+      "description": "Verse Literature A set text for 2027–2028: Ovid, Metamorphoses 4.55–166 (Pyramus and Thisbe), with plot, characters, themes, poetic style, dactylic hexameter and exam practice.",
+      "chapterCode": "J282/04-05",
+      "chapterTitle": "Verse literature (options A and B)",
+      "topicCode": "J282/04-05.1",
+      "topicTitle": "Verse Literature A: Ovid"
     },
     {
       "specCode": "Component 05",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/latin/J282-05-verse-literature-b.md",
       "path": "gcse/ocr/latin/J282-05-verse-literature-b.md",
       "tier": "GCSE",
-      "description": "Verse Literature B set text for 2027–2028: Virgil, Aeneid 2.1–56 and 2.195–253, covering the wooden horse, Laocoön's warning, his death, Cassandra and the entry of the horse into Troy."
+      "description": "Verse Literature B set text for 2027–2028: Virgil, Aeneid 2.1–56 and 2.195–253, covering the wooden horse, Laocoön's warning, his death, Cassandra and the entry of the horse into Troy.",
+      "chapterCode": "J282/04-05",
+      "chapterTitle": "Verse literature (options A and B)",
+      "topicCode": "J282/04-05.2",
+      "topicTitle": "Verse Literature B: Virgil"
     },
     {
       "specCode": "Component 06",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/latin/J282-06-myths-and-beliefs.md",
       "path": "gcse/ocr/latin/J282-06-myths-and-beliefs.md",
       "tier": "GCSE",
-      "description": "Literature and Culture topic for 2027–2028: Roman gods and worship, death and burial, Aeneas and Romulus myths, Baucis and Philemon, and source-analysis skills for the prescribed sources."
+      "description": "Literature and Culture topic for 2027–2028: Roman gods and worship, death and burial, Aeneas and Romulus myths, Baucis and Philemon, and source-analysis skills for the prescribed sources.",
+      "chapterCode": "J282/06",
+      "chapterTitle": "Literature and culture (options A and B)",
+      "topicCode": "J282/06.1",
+      "topicTitle": "Literature and Culture: Myths and Beliefs"
     },
     {
       "specCode": "Component 06",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/latin/J282-06-the-romans-in-britain.md",
       "path": "gcse/ocr/latin/J282-06-the-romans-in-britain.md",
       "tier": "GCSE",
-      "description": "Literature and Culture topic for 2027–2028: the Roman army in Britain, Aquae Sulis, villas, and Tacitus and Columella, with source-analysis, evaluation and extended-response skills."
+      "description": "Literature and Culture topic for 2027–2028: the Roman army in Britain, Aquae Sulis, villas, and Tacitus and Columella, with source-analysis, evaluation and extended-response skills.",
+      "chapterCode": "J282/06",
+      "chapterTitle": "Literature and culture (options A and B)",
+      "topicCode": "J282/06.2",
+      "topicTitle": "Literature and Culture: The Romans in Britain"
     }
   ]
 }

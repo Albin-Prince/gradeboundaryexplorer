@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Arabic",
@@ -15,7 +15,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-course-overview.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-course-overview.md",
       "tier": "Foundation",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "1AA0F",
@@ -25,7 +29,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-theme-1-identity-and-culture.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-theme-1-identity-and-culture.md",
       "tier": "Foundation",
-      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-1",
+      "topicTitle": "Theme 1: Identity and Culture"
     },
     {
       "specCode": "1AA0F",
@@ -35,7 +43,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-theme-2-local-area-holiday-and-travel.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-theme-2-local-area-holiday-and-travel.md",
       "tier": "Foundation",
-      "description": "Theme 2: Local Area, Holiday and Travel: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Theme 2: Local Area, Holiday and Travel: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-2",
+      "topicTitle": "Theme 2: Local Area, Holiday and Travel"
     },
     {
       "specCode": "1AA0F",
@@ -45,7 +57,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-theme-3-school.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-theme-3-school.md",
       "tier": "Foundation",
-      "description": "Theme 3: School: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Theme 3: School: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-3",
+      "topicTitle": "Theme 3: School"
     },
     {
       "specCode": "1AA0F",
@@ -55,7 +71,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-theme-4-future-aspirations-study-and-work.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-theme-4-future-aspirations-study-and-work.md",
       "tier": "Foundation",
-      "description": "Theme 4: Future Aspirations, Study and Work: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Theme 4: Future Aspirations, Study and Work: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-4",
+      "topicTitle": "Theme 4: Future Aspirations, Study and Work"
     },
     {
       "specCode": "1AA0F",
@@ -65,7 +85,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-theme-5-international-and-global-dimension.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-theme-5-international-and-global-dimension.md",
       "tier": "Foundation",
-      "description": "Theme 5: International and Global Dimension: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Theme 5: International and Global Dimension: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-5",
+      "topicTitle": "Theme 5: International and Global Dimension"
     },
     {
       "specCode": "1AA0F",
@@ -75,7 +99,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-paper-1-listening.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-paper-1-listening.md",
       "tier": "Foundation",
-      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
       "specCode": "1AA0F",
@@ -85,7 +113,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-paper-2-speaking.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-paper-2-speaking.md",
       "tier": "Foundation",
-      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
       "specCode": "1AA0F",
@@ -95,7 +127,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-paper-3-reading.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-paper-3-reading.md",
       "tier": "Foundation",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
       "specCode": "1AA0F",
@@ -105,7 +141,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-paper-4-writing.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-paper-4-writing.md",
       "tier": "Foundation",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-4",
+      "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
       "specCode": "1AA0F",
@@ -115,7 +155,11 @@
       "file": "gcse/edexcel/arabic-foundation/1AA0F-grammar-and-vocabulary-guide.md",
       "path": "gcse/edexcel/arabic-foundation/1AA0F-grammar-and-vocabulary-guide.md",
       "tier": "Foundation",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Arabic (Foundation).",
+      "chapterCode": "GRAMMAR",
+      "chapterTitle": "Grammar and vocabulary",
+      "topicCode": "GRAMMAR",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

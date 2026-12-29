@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Business",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/business/J204-paper-1-overview.md",
       "path": "gcse/ocr/business/J204-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Business Activity, Marketing and People: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Paper 1 Overview: Business Activity, Marketing and People: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J204-00.1",
+      "topicTitle": "Paper 1 Overview: Business Activity, Marketing and People"
     },
     {
       "specCode": "J204",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/business/J204-paper-2-overview.md",
       "path": "gcse/ocr/business/J204-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Operations, Finance and Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Paper 2 Overview: Operations, Finance and Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J204-00.2",
+      "topicTitle": "Paper 2 Overview: Operations, Finance and Influences on Business"
     },
     {
       "specCode": "J204",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/business/J204-business-activity.md",
       "path": "gcse/ocr/business/J204-business-activity.md",
       "tier": "GCSE",
-      "description": "Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Business Activity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/01",
+      "chapterTitle": "Paper 1: Business activity, marketing and people",
+      "topicCode": "J204/01.1",
+      "topicTitle": "Business Activity"
     },
     {
       "specCode": "J204",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/business/J204-marketing.md",
       "path": "gcse/ocr/business/J204-marketing.md",
       "tier": "GCSE",
-      "description": "Marketing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Marketing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/01",
+      "chapterTitle": "Paper 1: Business activity, marketing and people",
+      "topicCode": "J204/01.2",
+      "topicTitle": "Marketing"
     },
     {
       "specCode": "J204",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/business/J204-people.md",
       "path": "gcse/ocr/business/J204-people.md",
       "tier": "GCSE",
-      "description": "People: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "People: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/01",
+      "chapterTitle": "Paper 1: Business activity, marketing and people",
+      "topicCode": "J204/01.3",
+      "topicTitle": "People"
     },
     {
       "specCode": "J204",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/business/J204-operations.md",
       "path": "gcse/ocr/business/J204-operations.md",
       "tier": "GCSE",
-      "description": "Operations: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Operations: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/02",
+      "chapterTitle": "Paper 2: Operations, finance and influences on business",
+      "topicCode": "J204/02.1",
+      "topicTitle": "Operations"
     },
     {
       "specCode": "J204",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/business/J204-finance.md",
       "path": "gcse/ocr/business/J204-finance.md",
       "tier": "GCSE",
-      "description": "Finance: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Finance: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/02",
+      "chapterTitle": "Paper 2: Operations, finance and influences on business",
+      "topicCode": "J204/02.2",
+      "topicTitle": "Finance"
     },
     {
       "specCode": "J204",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/business/J204-influences-on-business.md",
       "path": "gcse/ocr/business/J204-influences-on-business.md",
       "tier": "GCSE",
-      "description": "Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Influences on Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204/02",
+      "chapterTitle": "Paper 2: Operations, finance and influences on business",
+      "topicCode": "J204/02.3",
+      "topicTitle": "Influences on Business"
     },
     {
       "specCode": "J204",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/business/J204-interdependence-and-quantitative-skills.md",
       "path": "gcse/ocr/business/J204-interdependence-and-quantitative-skills.md",
       "tier": "GCSE",
-      "description": "Interdependence of Business and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Interdependence of Business and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204-SK",
+      "chapterTitle": "Interdependence and exam skills",
+      "topicCode": "J204-SK.1",
+      "topicTitle": "Interdependence of Business and Quantitative Skills"
     },
     {
       "specCode": "J204",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/business/J204-exam-planning-and-timing.md",
       "path": "gcse/ocr/business/J204-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Business.",
+      "chapterCode": "J204-SK",
+      "chapterTitle": "Interdependence and exam skills",
+      "topicCode": "J204-SK.2",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

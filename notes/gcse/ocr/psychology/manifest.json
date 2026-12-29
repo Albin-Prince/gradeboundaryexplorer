@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Psychology",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/psychology/J203-course-overview.md",
       "path": "gcse/ocr/psychology/J203-course-overview.md",
       "tier": "GCSE",
-      "description": "How OCR GCSE Psychology J203 is assessed: both components, all seven compulsory topics, research methods, assessment objectives and revision priorities."
+      "description": "How OCR GCSE Psychology J203 is assessed: both components, all seven compulsory topics, research methods, assessment objectives and revision priorities.",
+      "chapterCode": "J203-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J203-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Criminal Psychology",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/psychology/J203-criminal-psychology.md",
       "path": "gcse/ocr/psychology/J203-criminal-psychology.md",
       "tier": "GCSE",
-      "description": "Types and measurement of crime, social learning theory, Eysenck’s criminal personality theory, punishment and rehabilitation, Cooper and Mackie and Heaven."
+      "description": "Types and measurement of crime, social learning theory, Eysenck’s criminal personality theory, punishment and rehabilitation, Cooper and Mackie and Heaven.",
+      "chapterCode": "J203/01",
+      "chapterTitle": "Paper 1: Studies and applications in psychology 1",
+      "topicCode": "J203/01.1",
+      "topicTitle": "Criminal Psychology"
     },
     {
       "specCode": "Development",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/psychology/J203-development.md",
       "path": "gcse/ocr/psychology/J203-development.md",
       "tier": "GCSE",
-      "description": "Stages of development, brain and nervous system development, IQ, Piaget’s theory and conservation, Dweck and Willingham, Piaget and Blackwell et al."
+      "description": "Stages of development, brain and nervous system development, IQ, Piaget’s theory and conservation, Dweck and Willingham, Piaget and Blackwell et al.",
+      "chapterCode": "J203/01",
+      "chapterTitle": "Paper 1: Studies and applications in psychology 1",
+      "topicCode": "J203/01.2",
+      "topicTitle": "Development"
     },
     {
       "specCode": "Psychological Problems",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/psychology/J203-psychological-problems.md",
       "path": "gcse/ocr/psychology/J203-psychological-problems.md",
       "tier": "GCSE",
-      "description": "Mental health, schizophrenia and clinical depression: ICD characteristics, biological and psychological explanations, treatments, Daniel et al. and Tandoc et al."
+      "description": "Mental health, schizophrenia and clinical depression: ICD characteristics, biological and psychological explanations, treatments, Daniel et al. and Tandoc et al.",
+      "chapterCode": "J203/01",
+      "chapterTitle": "Paper 1: Studies and applications in psychology 1",
+      "topicCode": "J203/01.3",
+      "topicTitle": "Psychological Problems"
     },
     {
       "specCode": "Social Influence",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/psychology/J203-social-influence.md",
       "path": "gcse/ocr/psychology/J203-social-influence.md",
       "tier": "GCSE",
-      "description": "Conformity, obedience, crowd behaviour, situational and dispositional factors, Bickman, NatCen and social change through minority and majority influence."
+      "description": "Conformity, obedience, crowd behaviour, situational and dispositional factors, Bickman, NatCen and social change through minority and majority influence.",
+      "chapterCode": "J203/01",
+      "chapterTitle": "Paper 1: Studies and applications in psychology 1",
+      "topicCode": "J203/01.4",
+      "topicTitle": "Social Influence"
     },
     {
       "specCode": "Memory",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/psychology/J203-memory.md",
       "path": "gcse/ocr/psychology/J203-memory.md",
       "tier": "GCSE",
-      "description": "Memory processes and forgetting, brain structures, the multi-store model, reconstructive memory, Wilson et al., Braun et al. and recall techniques."
+      "description": "Memory processes and forgetting, brain structures, the multi-store model, reconstructive memory, Wilson et al., Braun et al. and recall techniques.",
+      "chapterCode": "J203/02",
+      "chapterTitle": "Paper 2: Studies and applications in psychology 2",
+      "topicCode": "J203/02.1",
+      "topicTitle": "Memory"
     },
     {
       "specCode": "Sleep and Dreaming",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/psychology/J203-sleep-and-dreaming.md",
       "path": "gcse/ocr/psychology/J203-sleep-and-dreaming.md",
       "tier": "GCSE",
-      "description": "Sleep functions and disorders, biological rhythms, Freud’s dream theory, activation synthesis, Wolfman, Williams et al. and insomnia management."
+      "description": "Sleep functions and disorders, biological rhythms, Freud’s dream theory, activation synthesis, Wolfman, Williams et al. and insomnia management.",
+      "chapterCode": "J203/02",
+      "chapterTitle": "Paper 2: Studies and applications in psychology 2",
+      "topicCode": "J203/02.2",
+      "topicTitle": "Sleep and Dreaming"
     },
     {
       "specCode": "Research Methods",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/psychology/J203-research-methods.md",
       "path": "gcse/ocr/psychology/J203-research-methods.md",
       "tier": "GCSE",
-      "description": "Planning, doing and analysing research: hypotheses, variables, sampling, designs, ethics, methods, data, statistics, graphs, reliability, validity and bias."
+      "description": "Planning, doing and analysing research: hypotheses, variables, sampling, designs, ethics, methods, data, statistics, graphs, reliability, validity and bias.",
+      "chapterCode": "J203/02",
+      "chapterTitle": "Paper 2: Studies and applications in psychology 2",
+      "topicCode": "J203/02.3",
+      "topicTitle": "Research Methods"
     }
   ]
 }

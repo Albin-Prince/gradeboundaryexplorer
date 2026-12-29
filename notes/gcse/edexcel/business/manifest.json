@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Business",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/business/1BS0-paper-1-overview.md",
       "path": "gcse/edexcel/business/1BS0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Investigating Small Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Paper 1 Overview: Investigating Small Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1 Overview: Investigating Small Business"
     },
     {
       "specCode": "1BS0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/business/1BS0-paper-2-overview.md",
       "path": "gcse/edexcel/business/1BS0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Building a Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Paper 2 Overview: Building a Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2 Overview: Building a Business"
     },
     {
       "specCode": "1BS0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/business/1BS0-enterprise-and-entrepreneurship.md",
       "path": "gcse/edexcel/business/1BS0-enterprise-and-entrepreneurship.md",
       "tier": "GCSE",
-      "description": "Enterprise and Entrepreneurship: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Enterprise and Entrepreneurship: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-1",
+      "chapterTitle": "Theme 1: Investigating small business",
+      "topicCode": "1.1",
+      "topicTitle": "Enterprise and Entrepreneurship"
     },
     {
       "specCode": "1BS0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/business/1BS0-spotting-a-business-opportunity.md",
       "path": "gcse/edexcel/business/1BS0-spotting-a-business-opportunity.md",
       "tier": "GCSE",
-      "description": "Spotting a Business Opportunity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Spotting a Business Opportunity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-1",
+      "chapterTitle": "Theme 1: Investigating small business",
+      "topicCode": "1.2",
+      "topicTitle": "Spotting a Business Opportunity"
     },
     {
       "specCode": "1BS0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/business/1BS0-putting-a-business-idea-into-practice.md",
       "path": "gcse/edexcel/business/1BS0-putting-a-business-idea-into-practice.md",
       "tier": "GCSE",
-      "description": "Putting a Business Idea into Practice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Putting a Business Idea into Practice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-1",
+      "chapterTitle": "Theme 1: Investigating small business",
+      "topicCode": "1.3",
+      "topicTitle": "Putting a Business Idea into Practice"
     },
     {
       "specCode": "1BS0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/business/1BS0-making-the-business-effective.md",
       "path": "gcse/edexcel/business/1BS0-making-the-business-effective.md",
       "tier": "GCSE",
-      "description": "Making the Business Effective: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Making the Business Effective: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-1",
+      "chapterTitle": "Theme 1: Investigating small business",
+      "topicCode": "1.4",
+      "topicTitle": "Making the Business Effective"
     },
     {
       "specCode": "1BS0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/business/1BS0-understanding-external-influences.md",
       "path": "gcse/edexcel/business/1BS0-understanding-external-influences.md",
       "tier": "GCSE",
-      "description": "Understanding External Influences: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Understanding External Influences: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-1",
+      "chapterTitle": "Theme 1: Investigating small business",
+      "topicCode": "1.5",
+      "topicTitle": "Understanding External Influences"
     },
     {
       "specCode": "1BS0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/business/1BS0-growing-the-business.md",
       "path": "gcse/edexcel/business/1BS0-growing-the-business.md",
       "tier": "GCSE",
-      "description": "Growing the Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Growing the Business: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-2",
+      "chapterTitle": "Theme 2: Building a business",
+      "topicCode": "2.1",
+      "topicTitle": "Growing the Business"
     },
     {
       "specCode": "1BS0",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/business/1BS0-making-marketing-decisions.md",
       "path": "gcse/edexcel/business/1BS0-making-marketing-decisions.md",
       "tier": "GCSE",
-      "description": "Making Marketing Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Making Marketing Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-2",
+      "chapterTitle": "Theme 2: Building a business",
+      "topicCode": "2.2",
+      "topicTitle": "Making Marketing Decisions"
     },
     {
       "specCode": "1BS0",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/business/1BS0-making-operational-decisions.md",
       "path": "gcse/edexcel/business/1BS0-making-operational-decisions.md",
       "tier": "GCSE",
-      "description": "Making Operational Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Making Operational Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-2",
+      "chapterTitle": "Theme 2: Building a business",
+      "topicCode": "2.3",
+      "topicTitle": "Making Operational Decisions"
     },
     {
       "specCode": "1BS0",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/business/1BS0-making-financial-decisions.md",
       "path": "gcse/edexcel/business/1BS0-making-financial-decisions.md",
       "tier": "GCSE",
-      "description": "Making Financial Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Making Financial Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-2",
+      "chapterTitle": "Theme 2: Building a business",
+      "topicCode": "2.4",
+      "topicTitle": "Making Financial Decisions"
     },
     {
       "specCode": "1BS0",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/business/1BS0-making-human-resource-decisions.md",
       "path": "gcse/edexcel/business/1BS0-making-human-resource-decisions.md",
       "tier": "GCSE",
-      "description": "Making Human Resource Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Making Human Resource Decisions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "THEME-2",
+      "chapterTitle": "Theme 2: Building a business",
+      "topicCode": "2.5",
+      "topicTitle": "Making Human Resource Decisions"
     },
     {
       "specCode": "1BS0",
@@ -134,7 +182,11 @@
       "file": "gcse/edexcel/business/1BS0-business-calculations.md",
       "path": "gcse/edexcel/business/1BS0-business-calculations.md",
       "tier": "GCSE",
-      "description": "Business Calculations and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Business Calculations and Quantitative Skills: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Quantitative skills and exam practice",
+      "topicCode": "CALCULATIONS",
+      "topicTitle": "Business Calculations and Quantitative Skills"
     },
     {
       "specCode": "1BS0",
@@ -144,7 +196,11 @@
       "file": "gcse/edexcel/business/1BS0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/business/1BS0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Business.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Quantitative skills and exam practice",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

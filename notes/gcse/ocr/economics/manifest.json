@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Economics",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/economics/J205-1-introduction-to-economics.md",
       "path": "gcse/ocr/economics/J205-1-introduction-to-economics.md",
       "tier": "GCSE",
-      "description": "Main economic groups, factors of production, the basic economic problem, opportunity cost and economic choices."
+      "description": "Main economic groups, factors of production, the basic economic problem, opportunity cost and economic choices.",
+      "chapterCode": "J205-1",
+      "chapterTitle": "Introduction to economics",
+      "topicCode": "J205-1.1",
+      "topicTitle": "1. Introduction to Economics"
     },
     {
       "specCode": "J205",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/economics/J205-2-role-of-markets-and-money.md",
       "path": "gcse/ocr/economics/J205-2-role-of-markets-and-money.md",
       "tier": "GCSE",
-      "description": "Markets, demand, supply, equilibrium price, elasticity, competition, production costs, the labour market and money."
+      "description": "Markets, demand, supply, equilibrium price, elasticity, competition, production costs, the labour market and money.",
+      "chapterCode": "J205-2",
+      "chapterTitle": "The role of markets and money",
+      "topicCode": "J205-2.1",
+      "topicTitle": "2. The Role of Markets and Money"
     },
     {
       "specCode": "J205",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/economics/J205-3-economic-objectives-and-government.md",
       "path": "gcse/ocr/economics/J205-3-economic-objectives-and-government.md",
       "tier": "GCSE",
-      "description": "Growth, unemployment, income distribution, price stability, fiscal, monetary and supply-side policy and market failure."
+      "description": "Growth, unemployment, income distribution, price stability, fiscal, monetary and supply-side policy and market failure.",
+      "chapterCode": "J205-3",
+      "chapterTitle": "Economic objectives and the role of government",
+      "topicCode": "J205-3.1",
+      "topicTitle": "3. Economic Objectives and the Role of Government"
     },
     {
       "specCode": "J205",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/economics/J205-4-international-trade-and-global-economy.md",
       "path": "gcse/ocr/economics/J205-4-international-trade-and-global-economy.md",
       "tier": "GCSE",
-      "description": "Importance of trade, balance of payments, exchange rates, globalisation and economic development."
+      "description": "Importance of trade, balance of payments, exchange rates, globalisation and economic development.",
+      "chapterCode": "J205-4",
+      "chapterTitle": "International trade and the global economy",
+      "topicCode": "J205-4.1",
+      "topicTitle": "4. International Trade and the Global Economy"
     },
     {
       "specCode": "J205",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/economics/J205-exam-skills.md",
       "path": "gcse/ocr/economics/J205-exam-skills.md",
       "tier": "GCSE",
-      "description": "How J205/01 and J205/02 are structured, Section A multiple choice, the 20-mark case-study questions, 6-mark analyse and evaluate answers and grade boundaries."
+      "description": "How J205/01 and J205/02 are structured, Section A multiple choice, the 20-mark case-study questions, 6-mark analyse and evaluate answers and grade boundaries.",
+      "chapterCode": "J205-EX",
+      "chapterTitle": "Exam skills",
+      "topicCode": "J205-EX.1",
+      "topicTitle": "Exam Skills: Multiple Choice, Case Studies, Calculations and Evaluation"
     }
   ]
 }

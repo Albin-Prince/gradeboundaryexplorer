@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Urdu",
@@ -15,7 +15,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-course-overview.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-course-overview.md",
       "tier": "Foundation",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "1UR0F-OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "1UR0F",
@@ -25,7 +29,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-theme-1-identity-and-culture.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-theme-1-identity-and-culture.md",
       "tier": "Foundation",
-      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-THEMES",
+      "chapterTitle": "Themes 1–5",
+      "topicCode": "1UR0F-T1",
+      "topicTitle": "Identity and Culture"
     },
     {
       "specCode": "1UR0F",
@@ -35,7 +43,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-theme-2-local-area-holiday-and-travel.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-theme-2-local-area-holiday-and-travel.md",
       "tier": "Foundation",
-      "description": "Theme 2: Local Area, Holiday and Travel: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Theme 2: Local Area, Holiday and Travel: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-THEMES",
+      "chapterTitle": "Themes 1–5",
+      "topicCode": "1UR0F-T2",
+      "topicTitle": "Local Area, Holiday and Travel"
     },
     {
       "specCode": "1UR0F",
@@ -45,7 +57,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-theme-3-school.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-theme-3-school.md",
       "tier": "Foundation",
-      "description": "Theme 3: School: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Theme 3: School: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-THEMES",
+      "chapterTitle": "Themes 1–5",
+      "topicCode": "1UR0F-T3",
+      "topicTitle": "School"
     },
     {
       "specCode": "1UR0F",
@@ -55,7 +71,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-theme-4-future-aspirations-study-and-work.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-theme-4-future-aspirations-study-and-work.md",
       "tier": "Foundation",
-      "description": "Theme 4: Future Aspirations, Study and Work: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Theme 4: Future Aspirations, Study and Work: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-THEMES",
+      "chapterTitle": "Themes 1–5",
+      "topicCode": "1UR0F-T4",
+      "topicTitle": "Future Aspirations, Study and Work"
     },
     {
       "specCode": "1UR0F",
@@ -65,7 +85,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-theme-5-international-and-global-dimension.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-theme-5-international-and-global-dimension.md",
       "tier": "Foundation",
-      "description": "Theme 5: International and Global Dimension: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Theme 5: International and Global Dimension: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-THEMES",
+      "chapterTitle": "Themes 1–5",
+      "topicCode": "1UR0F-T5",
+      "topicTitle": "International and Global Dimension"
     },
     {
       "specCode": "1UR0F",
@@ -75,7 +99,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-paper-1-listening.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-paper-1-listening.md",
       "tier": "Foundation",
-      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-PAPERS",
+      "chapterTitle": "Assessment: Papers 1–4",
+      "topicCode": "1UR0F-P1",
+      "topicTitle": "Listening Exam Technique"
     },
     {
       "specCode": "1UR0F",
@@ -85,7 +113,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-paper-2-speaking.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-paper-2-speaking.md",
       "tier": "Foundation",
-      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-PAPERS",
+      "chapterTitle": "Assessment: Papers 1–4",
+      "topicCode": "1UR0F-P2",
+      "topicTitle": "Speaking Exam Technique"
     },
     {
       "specCode": "1UR0F",
@@ -95,7 +127,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-paper-3-reading.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-paper-3-reading.md",
       "tier": "Foundation",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-PAPERS",
+      "chapterTitle": "Assessment: Papers 1–4",
+      "topicCode": "1UR0F-P3",
+      "topicTitle": "Reading Exam Technique"
     },
     {
       "specCode": "1UR0F",
@@ -105,7 +141,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-paper-4-writing.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-paper-4-writing.md",
       "tier": "Foundation",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-PAPERS",
+      "chapterTitle": "Assessment: Papers 1–4",
+      "topicCode": "1UR0F-P4",
+      "topicTitle": "Writing Exam Technique"
     },
     {
       "specCode": "1UR0F",
@@ -115,7 +155,11 @@
       "file": "gcse/edexcel/urdu-foundation/1UR0F-grammar-and-vocabulary-guide.md",
       "path": "gcse/edexcel/urdu-foundation/1UR0F-grammar-and-vocabulary-guide.md",
       "tier": "Foundation",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE Urdu (Foundation).",
+      "chapterCode": "1UR0F-GRAMMAR",
+      "chapterTitle": "Grammar and Vocabulary",
+      "topicCode": "1UR0F-GRAMMAR",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Eduqas",
   "subject": "Media Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/eduqas/media-studies/C680-course-overview.md",
       "path": "gcse/eduqas/media-studies/C680-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the three components, set products, assessment objectives and annual changes fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the three components, set products, assessment objectives and annual changes fit together, with marks, timings and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "C680",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Set products",
@@ -24,7 +28,11 @@
       "file": "gcse/eduqas/media-studies/C680-set-products-and-changes.md",
       "path": "gcse/eduqas/media-studies/C680-set-products-and-changes.md",
       "tier": "GCSE",
-      "description": "Set Products and Annual Changes 2027–2028: Every current set product by component and form, the 2027 replacements and the 2028 newspaper changes."
+      "description": "Set Products and Annual Changes 2027–2028: Every current set product by component and form, the 2027 replacements and the 2028 newspaper changes.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "SET-PRODUCTS",
+      "topicTitle": "Set Products and Annual Changes 2027–2028"
     },
     {
       "specCode": "Component 1 and 2",
@@ -34,7 +42,11 @@
       "file": "gcse/eduqas/media-studies/C680-media-language.md",
       "path": "gcse/eduqas/media-studies/C680-media-language.md",
       "tier": "GCSE",
-      "description": "Media Language: Semiotics, selection and construction, narrative and Propp, genre, intertextuality, technology and the codes used across the set products."
+      "description": "Media Language: Semiotics, selection and construction, narrative and Propp, genre, intertextuality, technology and the codes used across the set products.",
+      "chapterCode": "FRAMEWORK",
+      "chapterTitle": "Theoretical framework for media studies",
+      "topicCode": "ML",
+      "topicTitle": "Media Language"
     },
     {
       "specCode": "Component 1 and 2",
@@ -44,7 +56,11 @@
       "file": "gcse/eduqas/media-studies/C680-media-representation.md",
       "path": "gcse/eduqas/media-studies/C680-media-representation.md",
       "tier": "GCSE",
-      "description": "Media Representation: Mediation, stereotypes, gender and feminist perspectives, under-representation, viewpoints, context and audience interpretations."
+      "description": "Media Representation: Mediation, stereotypes, gender and feminist perspectives, under-representation, viewpoints, context and audience interpretations.",
+      "chapterCode": "FRAMEWORK",
+      "chapterTitle": "Theoretical framework for media studies",
+      "topicCode": "REP",
+      "topicTitle": "Media Representation"
     },
     {
       "specCode": "Component 1 and 2",
@@ -54,7 +70,11 @@
       "file": "gcse/eduqas/media-studies/C680-media-industries.md",
       "path": "gcse/eduqas/media-studies/C680-media-industries.md",
       "tier": "GCSE",
-      "description": "Media Industries: Production, ownership, convergence, funding models, global reach, regulation and the industry issues behind the set products."
+      "description": "Media Industries: Production, ownership, convergence, funding models, global reach, regulation and the industry issues behind the set products.",
+      "chapterCode": "FRAMEWORK",
+      "chapterTitle": "Theoretical framework for media studies",
+      "topicCode": "IND",
+      "topicTitle": "Media Industries"
     },
     {
       "specCode": "Component 1 and 2",
@@ -64,7 +84,11 @@
       "file": "gcse/eduqas/media-studies/C680-media-audiences.md",
       "path": "gcse/eduqas/media-studies/C680-media-audiences.md",
       "tier": "GCSE",
-      "description": "Media Audiences: Targeting, categorisation, technologies, active and passive audiences, Uses and Gratifications, identity and changing responses."
+      "description": "Media Audiences: Targeting, categorisation, technologies, active and passive audiences, Uses and Gratifications, identity and changing responses.",
+      "chapterCode": "FRAMEWORK",
+      "chapterTitle": "Theoretical framework for media studies",
+      "topicCode": "AUD",
+      "topicTitle": "Media Audiences"
     },
     {
       "specCode": "Component 1 and 2",
@@ -74,7 +98,11 @@
       "file": "gcse/eduqas/media-studies/C680-media-contexts-and-synopticity.md",
       "path": "gcse/eduqas/media-studies/C680-media-contexts-and-synopticity.md",
       "tier": "GCSE",
-      "description": "Media Contexts and Synopticity: Historical, social, cultural and political context, synoptic links across products, and how to use context in exam answers."
+      "description": "Media Contexts and Synopticity: Historical, social, cultural and political context, synoptic links across products, and how to use context in exam answers.",
+      "chapterCode": "FRAMEWORK",
+      "chapterTitle": "Theoretical framework for media studies",
+      "topicCode": "CTX",
+      "topicTitle": "Media Contexts and Synopticity"
     },
     {
       "specCode": "2.1 Section A",
@@ -84,7 +112,11 @@
       "file": "gcse/eduqas/media-studies/C680-component-1-section-a-print-set-products.md",
       "path": "gcse/eduqas/media-studies/C680-component-1-section-a-print-set-products.md",
       "tier": "GCSE",
-      "description": "Component 1 Section A: Print Set Products: All eight magazine, film poster, newspaper and advertisement set products, the unseen comparison and the 2028 newspaper change."
+      "description": "Component 1 Section A: Print Set Products: All eight magazine, film poster, newspaper and advertisement set products, the unseen comparison and the 2028 newspaper change.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Exploring the Media",
+      "topicCode": "2.1A",
+      "topicTitle": "Component 1 Section A: Print Set Products"
     },
     {
       "specCode": "2.1 Section B",
@@ -94,7 +126,11 @@
       "file": "gcse/eduqas/media-studies/C680-component-1-section-b-industries-audiences.md",
       "path": "gcse/eduqas/media-studies/C680-component-1-section-b-industries-audiences.md",
       "tier": "GCSE",
-      "description": "Component 1 Section B: Industries and Audiences Set Products: The Sun, Desert Island Discs, No Time to Die and Fortnite, with stepped-question exam guidance."
+      "description": "Component 1 Section B: Industries and Audiences Set Products: The Sun, Desert Island Discs, No Time to Die and Fortnite, with stepped-question exam guidance.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Exploring the Media",
+      "topicCode": "2.1B",
+      "topicTitle": "Component 1 Section B: Industries and Audiences Set Products"
     },
     {
       "specCode": "2.2 Section A",
@@ -104,7 +140,11 @@
       "file": "gcse/eduqas/media-studies/C680-component-2-section-a-television.md",
       "path": "gcse/eduqas/media-studies/C680-component-2-section-a-television.md",
       "tier": "GCSE",
-      "description": "Component 2 Section A: Television — Crime Drama or Sitcom: Trigger Point and The Sweeney, Man Like Mobeen or Modern Family and Friends, screened extract skills and contexts."
+      "description": "Component 2 Section A: Television — Crime Drama or Sitcom: Trigger Point and The Sweeney, Man Like Mobeen or Modern Family and Friends, screened extract skills and contexts.",
+      "chapterCode": "C2",
+      "chapterTitle": "Component 2: Understanding Media Forms and Products",
+      "topicCode": "2.2A",
+      "topicTitle": "Component 2 Section A: Television — Crime Drama or Sitcom"
     },
     {
       "specCode": "2.2 Section B",
@@ -114,7 +154,11 @@
       "file": "gcse/eduqas/media-studies/C680-component-2-section-b-music.md",
       "path": "gcse/eduqas/media-studies/C680-component-2-section-b-music.md",
       "tier": "GCSE",
-      "description": "Component 2 Section B: Music — Music Videos and Online Media: The contemporary and historical video options, artist websites, social media, star image and industry contexts."
+      "description": "Component 2 Section B: Music — Music Videos and Online Media: The contemporary and historical video options, artist websites, social media, star image and industry contexts.",
+      "chapterCode": "C2",
+      "chapterTitle": "Component 2: Understanding Media Forms and Products",
+      "topicCode": "2.2B",
+      "topicTitle": "Component 2 Section B: Music — Music Videos and Online Media"
     },
     {
       "specCode": "2.3",
@@ -124,7 +168,11 @@
       "file": "gcse/eduqas/media-studies/C680-component-3-creating-media-products.md",
       "path": "gcse/eduqas/media-studies/C680-component-3-creating-media-products.md",
       "tier": "GCSE",
-      "description": "Component 3: Creating Media Products: The NEA briefs, statement of aims, marking criteria, originality rules, authentication and a model statement of aims."
+      "description": "Component 3: Creating Media Products: The NEA briefs, statement of aims, marking criteria, originality rules, authentication and a model statement of aims.",
+      "chapterCode": "C3",
+      "chapterTitle": "Component 3: Creating Media Products",
+      "topicCode": "2.3",
+      "topicTitle": "Component 3: Creating Media Products"
     },
     {
       "specCode": "C680/1 and C680/2",
@@ -134,7 +182,11 @@
       "file": "gcse/eduqas/media-studies/C680-exam-skills-and-command-words.md",
       "path": "gcse/eduqas/media-studies/C680-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Component 1 and 2 question types, command words, analytical paragraphs, unseen comparison, extract analysis and model answers."
+      "description": "Exam Skills and Command Words: Component 1 and 2 question types, command words, analytical paragraphs, unseen comparison, extract analysis and model answers.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam skills and revision",
+      "topicCode": "C680/1-2",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "C680/1 and C680/2",
@@ -144,7 +196,11 @@
       "file": "gcse/eduqas/media-studies/C680-exam-planning-and-timing.md",
       "path": "gcse/eduqas/media-studies/C680-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A weekly revision rhythm, knowledge organisers, timing plans for both papers, active revision techniques and final-week checklist."
+      "description": "Exam Planning and Timing: A weekly revision rhythm, knowledge organisers, timing plans for both papers, active revision techniques and final-week checklist.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam skills and revision",
+      "topicCode": "C680/1-2-PLAN",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

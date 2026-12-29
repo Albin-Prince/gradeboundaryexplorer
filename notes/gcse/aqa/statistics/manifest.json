@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Statistics",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-course-overview.md",
       "path": "gcse/aqa/statistics/aqa-statistics-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: Paper 1 and Paper 2 structure, tiers, grades, assessment objectives, subject content, formulae and data-set rules, and how to organise revision."
+      "description": "Course Overview and Assessment: Paper 1 and Paper 2 structure, tiers, grades, assessment objectives, subject content, formulae and data-set rules, and how to organise revision.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "AQA GCSE Statistics 8382: Course Overview and Assessment"
     },
     {
       "specCode": "3.1, 3.6",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-enquiry-cycle-planning.md",
       "path": "gcse/aqa/statistics/aqa-statistics-enquiry-cycle-planning.md",
       "tier": "GCSE",
-      "description": "Planning and the Statistical Enquiry Cycle: Hypotheses, constraints, proactive strategies, the five SEC stages and how to answer SEC questions in context."
+      "description": "Planning and the Statistical Enquiry Cycle: Hypotheses, constraints, proactive strategies, the five SEC stages and how to answer SEC questions in context.",
+      "chapterCode": "ENQUIRY",
+      "chapterTitle": "Statistical Enquiry and Data Collection",
+      "topicCode": "3.1-3.6",
+      "topicTitle": "Planning and the Statistical Enquiry Cycle"
     },
     {
       "specCode": "B1–B2",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-types-of-data-collection.md",
       "path": "gcse/aqa/statistics/aqa-statistics-types-of-data-collection.md",
       "tier": "GCSE",
-      "description": "Types of Data and Data Collection: Data classification, grouping, primary and secondary sources, experiments, simulations, reliability, validity, bias and control."
+      "description": "Types of Data and Data Collection: Data classification, grouping, primary and secondary sources, experiments, simulations, reliability, validity, bias and control.",
+      "chapterCode": "ENQUIRY",
+      "chapterTitle": "Statistical Enquiry and Data Collection",
+      "topicCode": "B1-B2",
+      "topicTitle": "Types of Data and Data Collection"
     },
     {
       "specCode": "B3",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-populations-sampling.md",
       "path": "gcse/aqa/statistics/aqa-statistics-populations-sampling.md",
       "tier": "GCSE",
-      "description": "Populations, Samples and Sampling: Population, sample frame and sample; random, systematic, stratified, quota, opportunity and judgement sampling; bias and proportional allocation."
+      "description": "Populations, Samples and Sampling: Population, sample frame and sample; random, systematic, stratified, quota, opportunity and judgement sampling; bias and proportional allocation.",
+      "chapterCode": "ENQUIRY",
+      "chapterTitle": "Statistical Enquiry and Data Collection",
+      "topicCode": "B3",
+      "topicTitle": "Populations, Samples and Sampling"
     },
     {
       "specCode": "B4–B5",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-questionnaires-experiments-cleaning.md",
       "path": "gcse/aqa/statistics/aqa-statistics-questionnaires-experiments-cleaning.md",
       "tier": "GCSE",
-      "description": "Questionnaires, Experiments and Data Cleaning: Question design, interviews, extraneous variables, control groups, missing data, spreadsheet cleaning and audit trails."
+      "description": "Questionnaires, Experiments and Data Cleaning: Question design, interviews, extraneous variables, control groups, missing data, spreadsheet cleaning and audit trails.",
+      "chapterCode": "ENQUIRY",
+      "chapterTitle": "Statistical Enquiry and Data Collection",
+      "topicCode": "B4-B5",
+      "topicTitle": "Questionnaires, Experiments and Data Cleaning"
     },
     {
       "specCode": "C1",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-tables-charts-representation.md",
       "path": "gcse/aqa/statistics/aqa-statistics-tables-charts-representation.md",
       "tier": "GCSE",
-      "description": "Tables, Charts and Pictorial Representation: Tables, tally charts, pictograms, pie and comparative pie charts, stem-and-leaf, Venn diagrams, population pyramids, choropleth maps and 2D/3D comparisons."
+      "description": "Tables, Charts and Pictorial Representation: Tables, tally charts, pictograms, pie and comparative pie charts, stem-and-leaf, Venn diagrams, population pyramids, choropleth maps and 2D/3D comparisons.",
+      "chapterCode": "REPRESENTATION",
+      "chapterTitle": "Representing Data",
+      "topicCode": "C1",
+      "topicTitle": "Tables, Charts and Pictorial Representation"
     },
     {
       "specCode": "C2",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-graphs-cf-histograms-box-plots.md",
       "path": "gcse/aqa/statistics/aqa-statistics-graphs-cf-histograms-box-plots.md",
       "tier": "GCSE",
-      "description": "Graphs, Cumulative Frequency, Histograms and Box Plots: Bar charts, line and time-series charts, scatter charts, frequency polygons, cumulative frequency, histograms, frequency density and box plots."
+      "description": "Graphs, Cumulative Frequency, Histograms and Box Plots: Bar charts, line and time-series charts, scatter charts, frequency polygons, cumulative frequency, histograms, frequency density and box plots.",
+      "chapterCode": "REPRESENTATION",
+      "chapterTitle": "Representing Data",
+      "topicCode": "C2",
+      "topicTitle": "Graphs, Cumulative Frequency, Histograms and Box Plots"
     },
     {
       "specCode": "C3–C4",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-choosing-comparing-representations.md",
       "path": "gcse/aqa/statistics/aqa-statistics-choosing-comparing-representations.md",
       "tier": "GCSE",
-      "description": "Choosing, Comparing and Critiquing Representations: Justifying chart choices, spotting misrepresentation and frequency-density errors, converting between formats and comparing data sets."
+      "description": "Choosing, Comparing and Critiquing Representations: Justifying chart choices, spotting misrepresentation and frequency-density errors, converting between formats and comparing data sets.",
+      "chapterCode": "REPRESENTATION",
+      "chapterTitle": "Representing Data",
+      "topicCode": "C3-C4",
+      "topicTitle": "Choosing, Comparing and Critiquing Representations"
     },
     {
       "specCode": "D1, D3",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-averages-spread-outliers.md",
       "path": "gcse/aqa/statistics/aqa-statistics-averages-spread-outliers.md",
       "tier": "GCSE",
-      "description": "Averages, Spread and Outliers: Mode, median, mean, weighted and geometric means, quartiles, IQR, percentiles, standard deviation and outlier rules."
+      "description": "Averages, Spread and Outliers: Mode, median, mean, weighted and geometric means, quartiles, IQR, percentiles, standard deviation and outlier rules.",
+      "chapterCode": "ANALYSIS",
+      "chapterTitle": "Summary Analysis and Relationships",
+      "topicCode": "D1-D3",
+      "topicTitle": "Averages, Spread and Outliers"
     },
     {
       "specCode": "D2, E3, E5",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-skewness-comparing-data-sets.md",
       "path": "gcse/aqa/statistics/aqa-statistics-skewness-comparing-data-sets.md",
       "tier": "GCSE",
-      "description": "Skewness and Comparing Data Sets: Identifying and calculating skewness, interpreting outliers, and comparing samples and populations in context using averages and spread."
+      "description": "Skewness and Comparing Data Sets: Identifying and calculating skewness, interpreting outliers, and comparing samples and populations in context using averages and spread.",
+      "chapterCode": "ANALYSIS",
+      "chapterTitle": "Summary Analysis and Relationships",
+      "topicCode": "D2-E3-E5",
+      "topicTitle": "Skewness and Comparing Data Sets"
     },
     {
       "specCode": "D5–D6, E8–E9",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-scatter-correlation-regression.md",
       "path": "gcse/aqa/statistics/aqa-statistics-scatter-correlation-regression.md",
       "tier": "GCSE",
-      "description": "Scatter Diagrams, Correlation and Regression: Lines of best fit, double mean point, regression equations, Spearman's rank, Pearson's coefficient, causation, interpolation and extrapolation."
+      "description": "Scatter Diagrams, Correlation and Regression: Lines of best fit, double mean point, regression equations, Spearman's rank, Pearson's coefficient, causation, interpolation and extrapolation.",
+      "chapterCode": "ANALYSIS",
+      "chapterTitle": "Summary Analysis and Relationships",
+      "topicCode": "D5-D6-E8-E9",
+      "topicTitle": "Scatter Diagrams, Correlation and Regression"
     },
     {
       "specCode": "D4, E6–E7",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-time-series-rates-index.md",
       "path": "gcse/aqa/statistics/aqa-statistics-time-series-rates-index.md",
       "tier": "GCSE",
-      "description": "Time Series, Rates of Change and Index Numbers: Moving averages, centring, seasonal variation, predictions, context-specific rates, RPI/CPI/GDP and weighted indices."
+      "description": "Time Series, Rates of Change and Index Numbers: Moving averages, centring, seasonal variation, predictions, context-specific rates, RPI/CPI/GDP and weighted indices.",
+      "chapterCode": "ANALYSIS",
+      "chapterTitle": "Summary Analysis and Relationships",
+      "topicCode": "D4-E6-E7",
+      "topicTitle": "Time Series, Rates of Change and Index Numbers"
     },
     {
       "specCode": "E1–E4",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-probability-diagrams.md",
       "path": "gcse/aqa/statistics/aqa-statistics-probability-diagrams.md",
       "tier": "GCSE",
-      "description": "Probability and Probability Diagrams: Probability scale, expected frequency, risk, experimental and theoretical probability, two-way tables, sample spaces, tree and Venn diagrams, independence and conditional probability."
+      "description": "Probability and Probability Diagrams: Probability scale, expected frequency, risk, experimental and theoretical probability, two-way tables, sample spaces, tree and Venn diagrams, independence and conditional probability.",
+      "chapterCode": "PROBABILITY",
+      "chapterTitle": "Probability and Distributions",
+      "topicCode": "E1-E4",
+      "topicTitle": "Probability and Probability Diagrams"
     },
     {
       "specCode": "E10–E11",
@@ -144,7 +196,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-binomial-normal-quality.md",
       "path": "gcse/aqa/statistics/aqa-statistics-binomial-normal-quality.md",
       "tier": "GCSE",
-      "description": "Binomial and Normal Distributions, Quality Assurance and Standardised Scores (Higher tier): Characteristics, symmetry, 68/95/99.7 guide, warning and action lines, and z-scores."
+      "description": "Binomial and Normal Distributions, Quality Assurance and Standardised Scores (Higher tier): Characteristics, symmetry, 68/95/99.7 guide, warning and action lines, and z-scores.",
+      "chapterCode": "PROBABILITY",
+      "chapterTitle": "Probability and Distributions",
+      "topicCode": "E10-E11",
+      "topicTitle": "Binomial and Normal Distributions, Quality Assurance and Standardised Scores"
     },
     {
       "specCode": "E12–E13",
@@ -154,7 +210,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-estimation-capture-recapture.md",
       "path": "gcse/aqa/statistics/aqa-statistics-estimation-capture-recapture.md",
       "tier": "GCSE",
-      "description": "Estimation, Sample Size and Capture–Recapture: Estimating population means, totals and proportions; Petersen capture–recapture; reliability, replication and sample means."
+      "description": "Estimation, Sample Size and Capture–Recapture: Estimating population means, totals and proportions; Petersen capture–recapture; reliability, replication and sample means.",
+      "chapterCode": "PROBABILITY",
+      "chapterTitle": "Probability and Distributions",
+      "topicCode": "E12-E13",
+      "topicTitle": "Estimation, Sample Size and Capture–Recapture"
     },
     {
       "specCode": "Appendix 1, 5.9",
@@ -164,7 +224,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-formulae-calculator-guide.md",
       "path": "gcse/aqa/statistics/aqa-statistics-formulae-calculator-guide.md",
       "tier": "GCSE",
-      "description": "Formulae and Calculator Guide: Must-know Foundation and Higher formulae, may-be-given formulae, symbols, rounding, units and permitted calculator use."
+      "description": "Formulae and Calculator Guide: Must-know Foundation and Higher formulae, may-be-given formulae, symbols, rounding, units and permitted calculator use.",
+      "chapterCode": "REFERENCE",
+      "chapterTitle": "Formulae and Calculator Guide",
+      "topicCode": "APPENDIX-1-5.9",
+      "topicTitle": "Formulae and Calculator Guide"
     },
     {
       "specCode": "8382/1, 8382/2",
@@ -174,7 +238,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-exam-skills-command-words.md",
       "path": "gcse/aqa/statistics/aqa-statistics-exam-skills-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, question types, mark-scheme language, SEC question strategy, rounding, units, worked answers and common traps."
+      "description": "Exam Skills and Command Words: Command words, question types, mark-scheme language, SEC question strategy, rounding, units, worked answers and common traps.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "COMMAND-WORDS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "8382/1, 8382/2",
@@ -184,7 +252,11 @@
       "file": "gcse/aqa/statistics/aqa-statistics-exam-planning-timing.md",
       "path": "gcse/aqa/statistics/aqa-statistics-exam-planning-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A ten-week revision plan, active revision techniques, timing plans for both papers, SEC timing, calculator preparation and exam-day strategy."
+      "description": "Exam Planning and Timing: A ten-week revision plan, active revision techniques, timing plans for both papers, SEC timing, calculator preparation and exam-day strategy.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "PLANNING-TIMING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

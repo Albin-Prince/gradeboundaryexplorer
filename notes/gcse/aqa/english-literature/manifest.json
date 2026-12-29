@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "English Literature",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/english-literature/8702-paper-1-overview.md",
       "path": "gcse/aqa/english-literature/8702-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "What Paper 1 tests, question order, marks, closed-book rules and exam timing."
+      "description": "What Paper 1 tests, question order, marks, closed-book rules and exam timing.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "P1",
+      "topicTitle": "Paper 1 overview: Shakespeare and the 19th-century novel"
     },
     {
       "specCode": "8702",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/english-literature/8702-paper-2-overview.md",
       "path": "gcse/aqa/english-literature/8702-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "What Paper 2 tests, the modern text, poetry anthology and unseen poetry sections, marks and exam timing."
+      "description": "What Paper 2 tests, the modern text, poetry anthology and unseen poetry sections, marks and exam timing.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "P2",
+      "topicTitle": "Paper 2 overview: modern texts and poetry"
     },
     {
       "specCode": "8702",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/english-literature/8702-shakespeare.md",
       "path": "gcse/aqa/english-literature/8702-shakespeare.md",
       "tier": "GCSE",
-      "description": "Text-agnostic guide to Paper 1 Section A with a Macbeth worked example and planning, quotation and mark scheme advice."
+      "description": "Text-agnostic guide to Paper 1 Section A with a Macbeth worked example and planning, quotation and mark scheme advice.",
+      "chapterCode": "P1",
+      "chapterTitle": "Paper 1: Shakespeare and the 19th-century novel",
+      "topicCode": "SHAK",
+      "topicTitle": "Shakespeare: how to write about your play"
     },
     {
       "specCode": "8702",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/english-literature/8702-19th-century-novel.md",
       "path": "gcse/aqa/english-literature/8702-19th-century-novel.md",
       "tier": "GCSE",
-      "description": "Text-agnostic guide to Paper 1 Section B with an A Christmas Carol worked example and advice on character, theme, context and structure."
+      "description": "Text-agnostic guide to Paper 1 Section B with an A Christmas Carol worked example and advice on character, theme, context and structure.",
+      "chapterCode": "P1",
+      "chapterTitle": "Paper 1: Shakespeare and the 19th-century novel",
+      "topicCode": "NOV",
+      "topicTitle": "The 19th-century novel: how to write about your novel"
     },
     {
       "specCode": "8702",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/english-literature/8702-modern-text.md",
       "path": "gcse/aqa/english-literature/8702-modern-text.md",
       "tier": "GCSE",
-      "description": "Text-agnostic guide to Paper 2 Section A with an An Inspector Calls worked example and advice on whole-text essays."
+      "description": "Text-agnostic guide to Paper 2 Section A with an An Inspector Calls worked example and advice on whole-text essays.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Modern texts and poetry",
+      "topicCode": "MOD",
+      "topicTitle": "Modern text: how to write about your text"
     },
     {
       "specCode": "8702",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/english-literature/8702-poetry-anthology.md",
       "path": "gcse/aqa/english-literature/8702-poetry-anthology.md",
       "tier": "GCSE",
-      "description": "How to write the Paper 2 poetry comparison for any cluster, with a Power and Conflict worked example and a comparison grid."
+      "description": "How to write the Paper 2 poetry comparison for any cluster, with a Power and Conflict worked example and a comparison grid.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Modern texts and poetry",
+      "topicCode": "ANTH",
+      "topicTitle": "Poetry anthology: how to write about your cluster"
     },
     {
       "specCode": "8702",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/english-literature/8702-unseen-poetry.md",
       "path": "gcse/aqa/english-literature/8702-unseen-poetry.md",
       "tier": "GCSE",
-      "description": "How to answer Paper 2 Section C on two unseen poems, including the 24-mark analysis and 8-mark comparison with original practice poems."
+      "description": "How to answer Paper 2 Section C on two unseen poems, including the 24-mark analysis and 8-mark comparison with original practice poems.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Modern texts and poetry",
+      "topicCode": "UNSEEN",
+      "topicTitle": "Unseen poetry: how to analyse and compare"
     },
     {
       "specCode": "8702",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/english-literature/8702-using-quotations.md",
       "path": "gcse/aqa/english-literature/8702-using-quotations.md",
       "tier": "GCSE",
-      "description": "How to choose, embed and analyse short quotations across Paper 1 and Paper 2, with quotation bank advice and model sentences."
+      "description": "How to choose, embed and analyse short quotations across Paper 1 and Paper 2, with quotation bank advice and model sentences.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Exam technique and planning",
+      "topicCode": "QUOT",
+      "topicTitle": "Using quotations"
     },
     {
       "specCode": "8702",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/english-literature/8702-planning-under-time.md",
       "path": "gcse/aqa/english-literature/8702-planning-under-time.md",
       "tier": "GCSE",
-      "description": "Timings for both papers, a five-minute essay plan method, section-specific planning tips and an essay planning grid."
+      "description": "Timings for both papers, a five-minute essay plan method, section-specific planning tips and an essay planning grid.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Exam technique and planning",
+      "topicCode": "PLAN",
+      "topicTitle": "Planning under time"
     }
   ]
 }

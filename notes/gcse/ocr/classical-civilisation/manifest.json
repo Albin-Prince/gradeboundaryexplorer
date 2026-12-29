@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Classical Civilisation",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-course-overview.md",
       "path": "gcse/ocr/classical-civilisation/J199-course-overview.md",
       "tier": "GCSE",
-      "description": "How OCR GCSE Classical Civilisation J199 is assessed: the five components, entry options A-F, paper structure, AO weightings, grade boundaries, the June 2027 timetable and essay instruction change, board offers and a revision plan."
+      "description": "How OCR GCSE Classical Civilisation J199 is assessed: the five components, entry options A-F, paper structure, AO weightings, grade boundaries, the June 2027 timetable and essay instruction change, board offers and a revision plan.",
+      "chapterCode": "J199-00",
+      "chapterTitle": "Course overview and source skills",
+      "topicCode": "J199-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Exam skills",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-exam-skills.md",
       "path": "gcse/ocr/classical-civilisation/J199-exam-skills.md",
       "tier": "GCSE",
-      "description": "How to read literary and visual/material sources, judge provenance and reliability, compare Greece and Rome, and answer short, 8-mark (AO1 4 + AO2 4) and 15-mark (AO1 5 + AO2 10) questions in OCR J199."
+      "description": "How to read literary and visual/material sources, judge provenance and reliability, compare Greece and Rome, and answer short, 8-mark (AO1 4 + AO2 4) and 15-mark (AO1 5 + AO2 10) questions in OCR J199.",
+      "chapterCode": "J199-00",
+      "chapterTitle": "Course overview and source skills",
+      "topicCode": "J199-00.2",
+      "topicTitle": "Source Skills and Exam Technique"
     },
     {
       "specCode": "J199/11",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-11-myth-and-religion.md",
       "path": "gcse/ocr/classical-civilisation/J199-11-myth-and-religion.md",
       "tier": "GCSE",
-      "description": "Thematic Study: Greek and Roman gods, Heracles/Hercules, temples and priests, foundation myths, festivals, myth and symbols of power, death and burial, and journeys to the underworld, with all prescribed sources."
+      "description": "Thematic Study: Greek and Roman gods, Heracles/Hercules, temples and priests, foundation myths, festivals, myth and symbols of power, death and burial, and journeys to the underworld, with all prescribed sources.",
+      "chapterCode": "J199/01",
+      "chapterTitle": "Paper 1: Thematic study",
+      "topicCode": "J199/01.1",
+      "topicTitle": "Myth and Religion"
     },
     {
       "specCode": "J199/12",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-12-women-in-the-ancient-world.md",
       "path": "gcse/ocr/classical-civilisation/J199-12-women-in-the-ancient-world.md",
       "tier": "GCSE",
-      "description": "Thematic Study: women of legend, young women, women in the home, 'improper' women, women and religion, women and power, warrior women and women to be feared in Greece and Rome, with all prescribed sources."
+      "description": "Thematic Study: women of legend, young women, women in the home, 'improper' women, women and religion, women and power, warrior women and women to be feared in Greece and Rome, with all prescribed sources.",
+      "chapterCode": "J199/01",
+      "chapterTitle": "Paper 1: Thematic study",
+      "topicCode": "J199/01.2",
+      "topicTitle": "Women in the Ancient World"
     },
     {
       "specCode": "J199/21",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-21-the-homeric-world.md",
       "path": "gcse/ocr/classical-civilisation/J199-21-the-homeric-world.md",
       "tier": "GCSE",
-      "description": "Literature and Culture: the Mycenaean world (sites, palaces, everyday life, art, Linear B, tombs) and Homer's Odyssey Books 9, 10, 19, 21 and 22, with all prescribed sources."
+      "description": "Literature and Culture: the Mycenaean world (sites, palaces, everyday life, art, Linear B, tombs) and Homer's Odyssey Books 9, 10, 19, 21 and 22, with all prescribed sources.",
+      "chapterCode": "J199/02",
+      "chapterTitle": "Paper 2: Literature and culture",
+      "topicCode": "J199/02.1",
+      "topicTitle": "The Homeric World"
     },
     {
       "specCode": "J199/22",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-22-roman-city-life.md",
       "path": "gcse/ocr/classical-civilisation/J199-22-roman-city-life.md",
       "tier": "GCSE",
-      "description": "Literature and Culture: Roman housing, home and family, society, and leisure and entertainment, with Horace, Juvenal, Petronius and Pliny, and all prescribed visual/material and literary sources."
+      "description": "Literature and Culture: Roman housing, home and family, society, and leisure and entertainment, with Horace, Juvenal, Petronius and Pliny, and all prescribed visual/material and literary sources.",
+      "chapterCode": "J199/02",
+      "chapterTitle": "Paper 2: Literature and culture",
+      "topicCode": "J199/02.2",
+      "topicTitle": "Roman City Life"
     },
     {
       "specCode": "J199/23",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/classical-civilisation/J199-23-war-and-warfare.md",
       "path": "gcse/ocr/classical-civilisation/J199-23-war-and-warfare.md",
       "tier": "GCSE",
-      "description": "Literature and Culture: Sparta and Athens at war, the Roman Imperial military, Thermopylae, Salamis, Actium and Trajan's Dacian campaigns, with Homer, Tyrtaeus, Virgil and Horace and all prescribed sources."
+      "description": "Literature and Culture: Sparta and Athens at war, the Roman Imperial military, Thermopylae, Salamis, Actium and Trajan's Dacian campaigns, with Homer, Tyrtaeus, Virgil and Horace and all prescribed sources.",
+      "chapterCode": "J199/02",
+      "chapterTitle": "Paper 2: Literature and culture",
+      "topicCode": "J199/02.3",
+      "topicTitle": "War and Warfare"
     }
   ]
 }

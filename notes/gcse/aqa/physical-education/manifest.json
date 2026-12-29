@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Physical Education",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/physical-education/8582-course-overview.md",
       "path": "gcse/aqa/physical-education/8582-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the theory papers and non-exam assessment fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the theory papers and non-exam assessment fit together, with marks, timings and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Paper 1",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/physical-education/8582-paper-1-overview.md",
       "path": "gcse/aqa/physical-education/8582-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: What Paper 1 assesses, how the questions are structured and how to earn marks in each section."
+      "description": "Paper 1 Overview: What Paper 1 assesses, how the questions are structured and how to earn marks in each section.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: The Human Body and Movement",
+      "topicCode": "PAPER-1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview"
     },
     {
       "specCode": "Anatomy and physiology",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/physical-education/8582-applied-anatomy-and-physiology.md",
       "path": "gcse/aqa/physical-education/8582-applied-anatomy-and-physiology.md",
       "tier": "GCSE",
-      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems, energy systems, aerobic and anaerobic exercise."
+      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems, energy systems, aerobic and anaerobic exercise.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: The Human Body and Movement",
+      "topicCode": "ANATOMY-PHYSIOLOGY",
+      "topicTitle": "Applied Anatomy and Physiology"
     },
     {
       "specCode": "Movement analysis",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/physical-education/8582-movement-analysis.md",
       "path": "gcse/aqa/physical-education/8582-movement-analysis.md",
       "tier": "GCSE",
-      "description": "Movement Analysis: Lever systems, planes and axes, and how to analyse sporting actions."
+      "description": "Movement Analysis: Lever systems, planes and axes, and how to analyse sporting actions.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: The Human Body and Movement",
+      "topicCode": "MOVEMENT-ANALYSIS",
+      "topicTitle": "Movement Analysis"
     },
     {
       "specCode": "Physical training",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/physical-education/8582-physical-training.md",
       "path": "gcse/aqa/physical-education/8582-physical-training.md",
       "tier": "GCSE",
-      "description": "Physical Training: Components of fitness, fitness testing, principles and types of training, warm-up, cool-down and injury prevention."
+      "description": "Physical Training: Components of fitness, fitness testing, principles and types of training, warm-up, cool-down and injury prevention.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: The Human Body and Movement",
+      "topicCode": "PHYSICAL-TRAINING",
+      "topicTitle": "Physical Training"
     },
     {
       "specCode": "Paper 2",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/physical-education/8582-paper-2-overview.md",
       "path": "gcse/aqa/physical-education/8582-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: What Paper 2 assesses, question styles, data questions and extended-answer expectations."
+      "description": "Paper 2 Overview: What Paper 2 assesses, question styles, data questions and extended-answer expectations.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Socio-cultural Influences and Well-being",
+      "topicCode": "PAPER-2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview"
     },
     {
       "specCode": "Sports psychology",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/physical-education/8582-sports-psychology.md",
       "path": "gcse/aqa/physical-education/8582-sports-psychology.md",
       "tier": "GCSE",
-      "description": "Sports Psychology: Skill classification, goal setting, guidance, feedback, arousal, motivation, aggression and personality."
+      "description": "Sports Psychology: Skill classification, goal setting, guidance, feedback, arousal, motivation, aggression and personality.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Socio-cultural Influences and Well-being",
+      "topicCode": "SPORTS-PSYCHOLOGY",
+      "topicTitle": "Sports Psychology"
     },
     {
       "specCode": "Socio-cultural influences",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/physical-education/8582-socio-cultural-influences.md",
       "path": "gcse/aqa/physical-education/8582-socio-cultural-influences.md",
       "tier": "GCSE",
-      "description": "Socio-cultural Influences: Engagement patterns, commercialisation, media, technology, ethics and deviance in sport."
+      "description": "Socio-cultural Influences: Engagement patterns, commercialisation, media, technology, ethics and deviance in sport.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Socio-cultural Influences and Well-being",
+      "topicCode": "SOCIO-CULTURAL-INFLUENCES",
+      "topicTitle": "Socio-cultural Influences"
     },
     {
       "specCode": "Health and well-being",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/physical-education/8582-health-fitness-and-wellbeing.md",
       "path": "gcse/aqa/physical-education/8582-health-fitness-and-wellbeing.md",
       "tier": "GCSE",
-      "description": "Health, Fitness and Well-being: Physical, emotional and social benefits, diet, somatotypes, energy use and sedentary lifestyles."
+      "description": "Health, Fitness and Well-being: Physical, emotional and social benefits, diet, somatotypes, energy use and sedentary lifestyles.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Socio-cultural Influences and Well-being",
+      "topicCode": "HEALTH-WELLBEING",
+      "topicTitle": "Health, Fitness and Well-being"
     },
     {
       "specCode": "Use of data",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/physical-education/8582-use-of-data-and-exam-skills.md",
       "path": "gcse/aqa/physical-education/8582-use-of-data-and-exam-skills.md",
       "tier": "GCSE",
-      "description": "Use of Data and Exam Skills: Reading tables and graphs, calculating means and percentages, and explaining what data shows."
+      "description": "Use of Data and Exam Skills: Reading tables and graphs, calculating means and percentages, and explaining what data shows.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Socio-cultural Influences and Well-being",
+      "topicCode": "USE-OF-DATA",
+      "topicTitle": "Use of Data and Exam Skills"
     },
     {
       "specCode": "Non-exam assessment",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/physical-education/8582-practical-performance-and-analysis.md",
       "path": "gcse/aqa/physical-education/8582-practical-performance-and-analysis.md",
       "tier": "GCSE",
-      "description": "Practical Performance and Analysis: Preparing for practical assessment in three activities and writing the analysis and evaluation task."
+      "description": "Practical Performance and Analysis: Preparing for practical assessment in three activities and writing the analysis and evaluation task.",
+      "chapterCode": "NEA",
+      "chapterTitle": "Non-Exam Assessment",
+      "topicCode": "PRACTICAL-PERFORMANCE",
+      "topicTitle": "Practical Performance and Analysis"
     },
     {
       "specCode": "All components",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/physical-education/8582-exam-planning-and-timing.md",
       "path": "gcse/aqa/physical-education/8582-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "PLANNING-TIMING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

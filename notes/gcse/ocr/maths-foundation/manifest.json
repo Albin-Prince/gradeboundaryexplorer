@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Mathematics",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/maths-foundation/J560-number.md",
       "path": "gcse/ocr/maths-foundation/J560-number.md",
       "tier": "Foundation",
-      "description": "Integers, place value, factors and multiples, fractions, decimals, powers, standard form, rounding, estimation and limits of accuracy."
+      "description": "Integers, place value, factors and multiples, fractions, decimals, powers, standard form, rounding, estimation and limits of accuracy.",
+      "chapterCode": "J560-1",
+      "chapterTitle": "Number",
+      "topicCode": "J560-1.1",
+      "topicTitle": "Number"
     },
     {
       "specCode": "J560",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/maths-foundation/J560-algebra-basics.md",
       "path": "gcse/ocr/maths-foundation/J560-algebra-basics.md",
       "tier": "Foundation",
-      "description": "Algebra vocabulary, collecting like terms, expanding and factorising, substitution, formulae, changing the subject and function machines."
+      "description": "Algebra vocabulary, collecting like terms, expanding and factorising, substitution, formulae, changing the subject and function machines.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.1",
+      "topicTitle": "Algebra Basics"
     },
     {
       "specCode": "J560",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/maths-foundation/J560-equations-and-inequalities.md",
       "path": "gcse/ocr/maths-foundation/J560-equations-and-inequalities.md",
       "tier": "Foundation",
-      "description": "Linear equations, quadratic equations by factorising, simultaneous linear equations, graphical solutions and linear inequalities on a number line."
+      "description": "Linear equations, quadratic equations by factorising, simultaneous linear equations, graphical solutions and linear inequalities on a number line.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.2",
+      "topicTitle": "Equations and Inequalities"
     },
     {
       "specCode": "J560",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/maths-foundation/J560-sequences.md",
       "path": "gcse/ocr/maths-foundation/J560-sequences.md",
       "tier": "Foundation",
-      "description": "Term-to-term rules, the nth term of arithmetic sequences, using nth-term formulae and triangular, square and cube numbers."
+      "description": "Term-to-term rules, the nth term of arithmetic sequences, using nth-term formulae and triangular, square and cube numbers.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.3",
+      "topicTitle": "Sequences"
     },
     {
       "specCode": "J560",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/maths-foundation/J560-graphs.md",
       "path": "gcse/ocr/maths-foundation/J560-graphs.md",
       "tier": "Foundation",
-      "description": "Coordinates, tables of values, straight-line graphs y = mx + c, parallel lines, quadratic graphs, graph transformations and real-life graphs."
+      "description": "Coordinates, tables of values, straight-line graphs y = mx + c, parallel lines, quadratic graphs, graph transformations and real-life graphs.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.4",
+      "topicTitle": "Graphs"
     },
     {
       "specCode": "J560",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/maths-foundation/J560-ratio-proportion-and-rates.md",
       "path": "gcse/ocr/maths-foundation/J560-ratio-proportion-and-rates.md",
       "tier": "Foundation",
-      "description": "Simplifying and sharing in ratios, direct and inverse proportion, and rates including speed, unit pricing and pay."
+      "description": "Simplifying and sharing in ratios, direct and inverse proportion, and rates including speed, unit pricing and pay.",
+      "chapterCode": "J560-3",
+      "chapterTitle": "Ratio, proportion and rates of change",
+      "topicCode": "J560-3.1",
+      "topicTitle": "Ratio, Proportion and Rates"
     },
     {
       "specCode": "J560",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/maths-foundation/J560-percentages-and-interest.md",
       "path": "gcse/ocr/maths-foundation/J560-percentages-and-interest.md",
       "tier": "Foundation",
-      "description": "Fraction, decimal and percentage conversions, percentage change with multipliers, reverse percentages, simple interest, compound interest and depreciation."
+      "description": "Fraction, decimal and percentage conversions, percentage change with multipliers, reverse percentages, simple interest, compound interest and depreciation.",
+      "chapterCode": "J560-3",
+      "chapterTitle": "Ratio, proportion and rates of change",
+      "topicCode": "J560-3.2",
+      "topicTitle": "Percentages and Interest"
     },
     {
       "specCode": "J560",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/maths-foundation/J560-geometry-basics-and-angles.md",
       "path": "gcse/ocr/maths-foundation/J560-geometry-basics-and-angles.md",
       "tier": "Foundation",
-      "description": "Angle facts, triangles, quadrilaterals, polygons, circle vocabulary, 3D solids, plans and elevations, scale drawings and bearings."
+      "description": "Angle facts, triangles, quadrilaterals, polygons, circle vocabulary, 3D solids, plans and elevations, scale drawings and bearings.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.1",
+      "topicTitle": "Geometry Basics and Angles"
     },
     {
       "specCode": "J560",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/maths-foundation/J560-perimeter-area-and-volume.md",
       "path": "gcse/ocr/maths-foundation/J560-perimeter-area-and-volume.md",
       "tier": "Foundation",
-      "description": "Units, perimeter, arcs, area of triangles and quadrilaterals, circles and sectors, surface area and volume of solids including cylinders, cones and spheres."
+      "description": "Units, perimeter, arcs, area of triangles and quadrilaterals, circles and sectors, surface area and volume of solids including cylinders, cones and spheres.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.2",
+      "topicTitle": "Perimeter, Area and Volume"
     },
     {
       "specCode": "J560",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/maths-foundation/J560-pythagoras-and-trigonometry.md",
       "path": "gcse/ocr/maths-foundation/J560-pythagoras-and-trigonometry.md",
       "tier": "Foundation",
-      "description": "Pythagoras' theorem in right-angled triangles, the trigonometric ratios sin, cos and tan, missing sides and angles, and exact values."
+      "description": "Pythagoras' theorem in right-angled triangles, the trigonometric ratios sin, cos and tan, missing sides and angles, and exact values.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.3",
+      "topicTitle": "Pythagoras and Trigonometry"
     },
     {
       "specCode": "J560",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/maths-foundation/J560-transformations-and-constructions.md",
       "path": "gcse/ocr/maths-foundation/J560-transformations-and-constructions.md",
       "tier": "Foundation",
-      "description": "Ruler and compass constructions, loci, reflections, rotations, translations, column vectors, congruence, similarity and enlargements."
+      "description": "Ruler and compass constructions, loci, reflections, rotations, translations, column vectors, congruence, similarity and enlargements.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.4",
+      "topicTitle": "Transformations and Constructions"
     },
     {
       "specCode": "J560",
@@ -124,7 +168,11 @@
       "file": "gcse/ocr/maths-foundation/J560-probability.md",
       "path": "gcse/ocr/maths-foundation/J560-probability.md",
       "tier": "Foundation",
-      "description": "The probability scale, equally likely outcomes, relative frequency, expected frequency, sample spaces, Venn diagrams, two-way tables and tree diagrams."
+      "description": "The probability scale, equally likely outcomes, relative frequency, expected frequency, sample spaces, Venn diagrams, two-way tables and tree diagrams.",
+      "chapterCode": "J560-5",
+      "chapterTitle": "Probability",
+      "topicCode": "J560-5.1",
+      "topicTitle": "Probability"
     },
     {
       "specCode": "J560",
@@ -134,7 +182,11 @@
       "file": "gcse/ocr/maths-foundation/J560-statistics.md",
       "path": "gcse/ocr/maths-foundation/J560-statistics.md",
       "tier": "Foundation",
-      "description": "Sampling and bias, charts and tables, averages and range, grouped frequency estimates, misleading graphs, scatter diagrams, correlation and outliers."
+      "description": "Sampling and bias, charts and tables, averages and range, grouped frequency estimates, misleading graphs, scatter diagrams, correlation and outliers.",
+      "chapterCode": "J560-6",
+      "chapterTitle": "Statistics",
+      "topicCode": "J560-6.1",
+      "topicTitle": "Statistics"
     }
   ]
 }

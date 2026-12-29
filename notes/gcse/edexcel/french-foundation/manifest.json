@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "French",
@@ -15,7 +15,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-course-overview.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-course-overview.md",
       "tier": "Foundation",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "1FR1F",
@@ -25,7 +29,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-my-personal-world.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-my-personal-world.md",
       "tier": "Foundation",
-      "description": "My Personal World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "My Personal World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-1",
+      "topicTitle": "My Personal World"
     },
     {
       "specCode": "1FR1F",
@@ -35,7 +43,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-lifestyle-and-wellbeing.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-lifestyle-and-wellbeing.md",
       "tier": "Foundation",
-      "description": "Lifestyle and Wellbeing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Lifestyle and Wellbeing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-2",
+      "topicTitle": "Lifestyle and Wellbeing"
     },
     {
       "specCode": "1FR1F",
@@ -45,7 +57,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-my-neighbourhood.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-my-neighbourhood.md",
       "tier": "Foundation",
-      "description": "My Neighbourhood: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "My Neighbourhood: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-3",
+      "topicTitle": "My Neighbourhood"
     },
     {
       "specCode": "1FR1F",
@@ -55,7 +71,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-media-and-technology.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-media-and-technology.md",
       "tier": "Foundation",
-      "description": "Media and Technology: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Media and Technology: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-4",
+      "topicTitle": "Media and Technology"
     },
     {
       "specCode": "1FR1F",
@@ -65,7 +85,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-studying-and-my-future.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-studying-and-my-future.md",
       "tier": "Foundation",
-      "description": "Studying and My Future: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Studying and My Future: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-5",
+      "topicTitle": "Studying and My Future"
     },
     {
       "specCode": "1FR1F",
@@ -75,7 +99,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-travel-and-tourism.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-travel-and-tourism.md",
       "tier": "Foundation",
-      "description": "Travel and Tourism: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Travel and Tourism: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-6",
+      "topicTitle": "Travel and Tourism"
     },
     {
       "specCode": "1FR1F",
@@ -85,7 +113,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-paper-1-speaking.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-paper-1-speaking.md",
       "tier": "Foundation",
-      "description": "Paper 1: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Paper 1: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
       "specCode": "1FR1F",
@@ -95,7 +127,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-paper-2-listening.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-paper-2-listening.md",
       "tier": "Foundation",
-      "description": "Paper 2: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Paper 2: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
       "specCode": "1FR1F",
@@ -105,7 +141,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-paper-3-reading.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-paper-3-reading.md",
       "tier": "Foundation",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
       "specCode": "1FR1F",
@@ -115,7 +155,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-paper-4-writing.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-paper-4-writing.md",
       "tier": "Foundation",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-4",
+      "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
       "specCode": "1FR1F",
@@ -125,7 +169,11 @@
       "file": "gcse/edexcel/french-foundation/1FR1F-grammar-and-vocabulary-guide.md",
       "path": "gcse/edexcel/french-foundation/1FR1F-grammar-and-vocabulary-guide.md",
       "tier": "Foundation",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE French (Foundation).",
+      "chapterCode": "GRAMMAR",
+      "chapterTitle": "Grammar and vocabulary",
+      "topicCode": "GRAMMAR",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

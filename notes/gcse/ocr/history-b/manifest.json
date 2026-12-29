@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR B",
   "subject": "History",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/history-b/J411-paper-1-overview.md",
       "path": "gcse/ocr/history-b/J411-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 timing, marks, question types and assessment objectives for the thematic study and British depth study."
+      "description": "Paper 1 timing, marks, question types and assessment objectives for the thematic study and British depth study.",
+      "chapterCode": "J411-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J411-00.1",
+      "topicTitle": "Paper 1 Overview: British History (Thematic and Depth Studies)"
     },
     {
       "specCode": "J411",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/history-b/J411-paper-2-overview.md",
       "path": "gcse/ocr/history-b/J411-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "How the History Around Us site study paper works: site choice, question types, marks, physical features and SPaG."
+      "description": "How the History Around Us site study paper works: site choice, question types, marks, physical features and SPaG.",
+      "chapterCode": "J411-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J411-00.2",
+      "topicTitle": "Paper 2 Overview: History Around Us"
     },
     {
       "specCode": "J411",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/history-b/J411-paper-3-overview.md",
       "path": "gcse/ocr/history-b/J411-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Paper 3 timing, marks, question types, current options and source-based skills for the period and world depth studies."
+      "description": "Paper 3 timing, marks, question types, current options and source-based skills for the period and world depth studies.",
+      "chapterCode": "J411-00",
+      "chapterTitle": "Course overview: Paper 1, Paper 2 and Paper 3",
+      "topicCode": "J411-00.3",
+      "topicTitle": "Paper 3 Overview: World History (Period and Depth Studies)"
     },
     {
       "specCode": "J411",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/history-b/J411-thematic-study.md",
       "path": "gcse/ocr/history-b/J411-thematic-study.md",
       "tier": "GCSE",
-      "description": "Current thematic options and question-by-question skills for change and continuity across c1250 to the present."
+      "description": "Current thematic options and question-by-question skills for change and continuity across c1250 to the present.",
+      "chapterCode": "J411/01",
+      "chapterTitle": "Paper 1: British History (Thematic and Depth Studies)",
+      "topicCode": "J411/01.1",
+      "topicTitle": "Thematic Study: Skills for Any Option"
     },
     {
       "specCode": "J411",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/history-b/J411-british-depth-study.md",
       "path": "gcse/ocr/history-b/J411-british-depth-study.md",
       "tier": "GCSE",
-      "description": "Current British depth options and methods for interpretation questions and interpretation-based essays."
+      "description": "Current British depth options and methods for interpretation questions and interpretation-based essays.",
+      "chapterCode": "J411/01",
+      "chapterTitle": "Paper 1: British History (Thematic and Depth Studies)",
+      "topicCode": "J411/01.2",
+      "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
       "specCode": "J411",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/history-b/J411-history-around-us.md",
       "path": "gcse/ocr/history-b/J411-history-around-us.md",
       "tier": "GCSE",
-      "description": "A site-study toolkit that works for any approved site: features, change, evidence, questions and model answers."
+      "description": "A site-study toolkit that works for any approved site: features, change, evidence, questions and model answers.",
+      "chapterCode": "J411/02",
+      "chapterTitle": "Paper 2: History Around Us",
+      "topicCode": "J411/02.1",
+      "topicTitle": "History Around Us: Site Study Skills for Any Site"
     },
     {
       "specCode": "J411",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/history-b/J411-world-period-study.md",
       "path": "gcse/ocr/history-b/J411-world-period-study.md",
       "tier": "GCSE",
-      "description": "Current world period options and skills for recall, summary, explanation and judgement essays."
+      "description": "Current world period options and skills for recall, summary, explanation and judgement essays.",
+      "chapterCode": "J411/03",
+      "chapterTitle": "Paper 3: World History (Period and Depth Studies)",
+      "topicCode": "J411/03.1",
+      "topicTitle": "World Period Study: Skills for Any Option"
     },
     {
       "specCode": "J411",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/history-b/J411-world-depth-study.md",
       "path": "gcse/ocr/history-b/J411-world-depth-study.md",
       "tier": "GCSE",
-      "description": "Current world depth options and methods for source inference, source usefulness and essay judgement questions."
+      "description": "Current world depth options and methods for source inference, source usefulness and essay judgement questions.",
+      "chapterCode": "J411/03",
+      "chapterTitle": "Paper 3: World History (Period and Depth Studies)",
+      "topicCode": "J411/03.2",
+      "topicTitle": "World Depth Study: Skills for Any Option"
     },
     {
       "specCode": "J411",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/history-b/J411-sources-and-interpretations.md",
       "path": "gcse/ocr/history-b/J411-sources-and-interpretations.md",
       "tier": "GCSE",
-      "description": "Step-by-step methods for source inference, usefulness, interpretations, provenance and further research across all papers."
+      "description": "Step-by-step methods for source inference, usefulness, interpretations, provenance and further research across all papers.",
+      "chapterCode": "J411-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J411-SK.1",
+      "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
       "specCode": "J411",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/history-b/J411-significance-change-and-continuity.md",
       "path": "gcse/ocr/history-b/J411-significance-change-and-continuity.md",
       "tier": "GCSE",
-      "description": "How to use significance, change and continuity, cause and consequence, and similarity and difference to earn AO2 marks."
+      "description": "How to use significance, change and continuity, cause and consequence, and similarity and difference to earn AO2 marks.",
+      "chapterCode": "J411-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J411-SK.2",
+      "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
       "specCode": "J411",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/history-b/J411-exam-planning-and-timing.md",
       "path": "gcse/ocr/history-b/J411-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Timing plans for all three papers, essay planning grids, command words and model paragraphs for top-band answers."
+      "description": "Timing plans for all three papers, essay planning grids, command words and model paragraphs for top-band answers.",
+      "chapterCode": "J411-SK",
+      "chapterTitle": "Exam skills: sources, interpretations, significance and change",
+      "topicCode": "J411-SK.3",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

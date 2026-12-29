@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Psychology",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/psychology/1PS0-course-overview.md",
       "path": "gcse/edexcel/psychology/1PS0-course-overview.md",
       "tier": "GCSE",
-      "description": "How Edexcel GCSE Psychology 1PS0 is assessed: both papers, compulsory and optional topics, research methods, assessment objectives and revision priorities."
+      "description": "How Edexcel GCSE Psychology 1PS0 is assessed: both papers, compulsory and optional topics, research methods, assessment objectives and revision priorities.",
+      "chapterCode": "1PS0-OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "1PS0-OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Topic 1",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-1-development.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-1-development.md",
       "tier": "GCSE",
-      "description": "Early brain development, Piaget’s stages, Dweck and Willingham, Piaget and Inhelder, Gunderson et al. and morality."
+      "description": "Early brain development, Piaget’s stages, Dweck and Willingham, Piaget and Inhelder, Gunderson et al. and morality.",
+      "chapterCode": "1PS0-P1",
+      "chapterTitle": "Paper 1: Compulsory Topics",
+      "topicCode": "1PS0-T1",
+      "topicTitle": "Development"
     },
     {
       "specCode": "Topic 2",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-2-memory.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-2-memory.md",
       "tier": "GCSE",
-      "description": "Memory processes, short-term and long-term memory, amnesia, reconstructive memory, the multi-store model, Bartlett, Peterson and Peterson and reductionism."
+      "description": "Memory processes, short-term and long-term memory, amnesia, reconstructive memory, the multi-store model, Bartlett, Peterson and Peterson and reductionism.",
+      "chapterCode": "1PS0-P1",
+      "chapterTitle": "Paper 1: Compulsory Topics",
+      "topicCode": "1PS0-T2",
+      "topicTitle": "Memory"
     },
     {
       "specCode": "Topic 3",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-3-psychological-problems.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-3-psychological-problems.md",
       "tier": "GCSE",
-      "description": "Unipolar depression and addiction: ICD symptoms, incidence, effects, genes, cognitive and learning explanations, CBT, drugs, Caspi and Young."
+      "description": "Unipolar depression and addiction: ICD symptoms, incidence, effects, genes, cognitive and learning explanations, CBT, drugs, Caspi and Young.",
+      "chapterCode": "1PS0-P1",
+      "chapterTitle": "Paper 1: Compulsory Topics",
+      "topicCode": "1PS0-T3",
+      "topicTitle": "Psychological Problems"
     },
     {
       "specCode": "Topic 4",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-4-brain-and-neuropsychology.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-4-brain-and-neuropsychology.md",
       "tier": "GCSE",
-      "description": "Brain lobes, lateralisation, neurons and synapses, neurological damage, visual agnosia and prosopagnosia, Damasio, Sperry and change over time."
+      "description": "Brain lobes, lateralisation, neurons and synapses, neurological damage, visual agnosia and prosopagnosia, Damasio, Sperry and change over time.",
+      "chapterCode": "1PS0-P1",
+      "chapterTitle": "Paper 1: Compulsory Topics",
+      "topicCode": "1PS0-T4",
+      "topicTitle": "Brain and Neuropsychology"
     },
     {
       "specCode": "Topic 5",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-5-social-influence.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-5-social-influence.md",
       "tier": "GCSE",
-      "description": "Obedience, conformity, deindividuation and bystander behaviour; personal and situational factors; Piliavin and Haney, Banks and Zimbardo."
+      "description": "Obedience, conformity, deindividuation and bystander behaviour; personal and situational factors; Piliavin and Haney, Banks and Zimbardo.",
+      "chapterCode": "1PS0-P1",
+      "chapterTitle": "Paper 1: Compulsory Topics",
+      "topicCode": "1PS0-T5",
+      "topicTitle": "Social Influence"
     },
     {
       "specCode": "Topic 6",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-6-criminal-psychology.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-6-criminal-psychology.md",
       "tier": "GCSE",
-      "description": "Operant conditioning, social learning theory and Eysenck’s personality theory; punishment and recidivism; token economy and anger management; Bandura and Charlton."
+      "description": "Operant conditioning, social learning theory and Eysenck’s personality theory; punishment and recidivism; token economy and anger management; Bandura and Charlton.",
+      "chapterCode": "1PS0-P2-OPT",
+      "chapterTitle": "Paper 2: Optional Topics",
+      "topicCode": "1PS0-T6",
+      "topicTitle": "Criminal Psychology"
     },
     {
       "specCode": "Topic 7",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-7-the-self.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-7-the-self.md",
       "tier": "GCSE",
-      "description": "Self-concept, Rogers, Erikson, free will, humanistic theory, Maslow, trait theory, Allport and Cattell, Vohs and Schooler and Van Houtte and Jarvis."
+      "description": "Self-concept, Rogers, Erikson, free will, humanistic theory, Maslow, trait theory, Allport and Cattell, Vohs and Schooler and Van Houtte and Jarvis.",
+      "chapterCode": "1PS0-P2-OPT",
+      "chapterTitle": "Paper 2: Optional Topics",
+      "topicCode": "1PS0-T7",
+      "topicTitle": "The Self"
     },
     {
       "specCode": "Topic 8",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-8-perception.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-8-perception.md",
       "tier": "GCSE",
-      "description": "Depth cues, illusions and constancies, Gibson’s direct theory, Gregory’s constructivist theory, perceptual set, Haber and Levin and Carmichael et al."
+      "description": "Depth cues, illusions and constancies, Gibson’s direct theory, Gregory’s constructivist theory, perceptual set, Haber and Levin and Carmichael et al.",
+      "chapterCode": "1PS0-P2-OPT",
+      "chapterTitle": "Paper 2: Optional Topics",
+      "topicCode": "1PS0-T8",
+      "topicTitle": "Perception"
     },
     {
       "specCode": "Topic 9",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-9-sleep-and-dreaming.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-9-sleep-and-dreaming.md",
       "tier": "GCSE",
-      "description": "Sleep stages and cycles, biological rhythms, hormones and zeitgebers, insomnia and narcolepsy, Freud and activation synthesis, Little Hans and Siffre."
+      "description": "Sleep stages and cycles, biological rhythms, hormones and zeitgebers, insomnia and narcolepsy, Freud and activation synthesis, Little Hans and Siffre.",
+      "chapterCode": "1PS0-P2-OPT",
+      "chapterTitle": "Paper 2: Optional Topics",
+      "topicCode": "1PS0-T9",
+      "topicTitle": "Sleep and Dreaming"
     },
     {
       "specCode": "Topic 10",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-10-language-thought-and-communication.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-10-language-thought-and-communication.md",
       "tier": "GCSE",
-      "description": "Piaget, Vygotsky, linguistic relativism and determinism, Aitchison, non-verbal communication, Darwin, Yuki et al. and Boroditsky."
+      "description": "Piaget, Vygotsky, linguistic relativism and determinism, Aitchison, non-verbal communication, Darwin, Yuki et al. and Boroditsky.",
+      "chapterCode": "1PS0-P2-OPT",
+      "chapterTitle": "Paper 2: Optional Topics",
+      "topicCode": "1PS0-T10",
+      "topicTitle": "Language, Thought and Communication"
     },
     {
       "specCode": "Topic 11",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/psychology/1PS0-topic-11-research-methods.md",
       "path": "gcse/edexcel/psychology/1PS0-topic-11-research-methods.md",
       "tier": "GCSE",
-      "description": "Hypotheses, variables, controls, sampling, designs, reliability, validity, ethics, research methods, data analysis, graphs, statistics and bias."
+      "description": "Hypotheses, variables, controls, sampling, designs, reliability, validity, ethics, research methods, data analysis, graphs, statistics and bias.",
+      "chapterCode": "1PS0-P2-RM",
+      "chapterTitle": "Paper 2: Research Methods",
+      "topicCode": "1PS0-T11",
+      "topicTitle": "Research Methods"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Design and Technology",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/design-and-technology/8552-course-overview.md",
       "path": "gcse/aqa/design-and-technology/8552-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "8552",
+      "topicTitle": "Course overview and assessment"
     },
     {
       "specCode": "3.1 Core technical principles",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/design-and-technology/8552-core-technical-principles.md",
       "path": "gcse/aqa/design-and-technology/8552-core-technical-principles.md",
       "tier": "GCSE",
-      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties."
+      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties.",
+      "chapterCode": "3.1",
+      "chapterTitle": "Core technical principles",
+      "topicCode": "3.1",
+      "topicTitle": "Core technical principles"
     },
     {
       "specCode": "3.2 Specialist technical principles",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/design-and-technology/8552-specialist-technical-principles.md",
       "path": "gcse/aqa/design-and-technology/8552-specialist-technical-principles.md",
       "tier": "GCSE",
-      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes."
+      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes.",
+      "chapterCode": "3.2–3.3",
+      "chapterTitle": "Specialist technical principles and designing & making principles",
+      "topicCode": "3.2",
+      "topicTitle": "Specialist technical principles and materials"
     },
     {
       "specCode": "3.3 Designing and making principles",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/design-and-technology/8552-designing-and-making-principles.md",
       "path": "gcse/aqa/design-and-technology/8552-designing-and-making-principles.md",
       "tier": "GCSE",
-      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes."
+      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes.",
+      "chapterCode": "3.2–3.3",
+      "chapterTitle": "Specialist technical principles and designing & making principles",
+      "topicCode": "3.3",
+      "topicTitle": "Designing and making principles"
     },
     {
       "specCode": "3.2 / 3.3 Wider issues",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/design-and-technology/8552-designers-and-wider-issues.md",
       "path": "gcse/aqa/design-and-technology/8552-designers-and-wider-issues.md",
       "tier": "GCSE",
-      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design."
+      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design.",
+      "chapterCode": "3.2–3.3",
+      "chapterTitle": "Specialist technical principles and designing & making principles",
+      "topicCode": "3.2–3.3",
+      "topicTitle": "Designers, design movements and wider issues"
     },
     {
       "specCode": "8552/C",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/design-and-technology/8552-nea-design-and-make.md",
       "path": "gcse/aqa/design-and-technology/8552-nea-design-and-make.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge."
+      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge.",
+      "chapterCode": "NEA",
+      "chapterTitle": "Non-exam assessment (8552/C)",
+      "topicCode": "8552/C",
+      "topicTitle": "Non-exam assessment: design and make project"
     },
     {
       "specCode": "Maths and science skills",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/design-and-technology/8552-maths-and-science-skills.md",
       "path": "gcse/aqa/design-and-technology/8552-maths-and-science-skills.md",
       "tier": "GCSE",
-      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions."
+      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions.",
+      "chapterCode": "3.2–3.3",
+      "chapterTitle": "Specialist technical principles and designing & making principles",
+      "topicCode": "MATHS",
+      "topicTitle": "Maths and science in Design and Technology"
     },
     {
       "specCode": "8552/W",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/design-and-technology/8552-exam-skills-and-command-words.md",
       "path": "gcse/aqa/design-and-technology/8552-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples."
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "8552/W",
+      "topicTitle": "Exam skills and command words"
     },
     {
       "specCode": "All components",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/design-and-technology/8552-exam-planning-and-timing.md",
       "path": "gcse/aqa/design-and-technology/8552-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam planning and timing"
     }
   ]
 }

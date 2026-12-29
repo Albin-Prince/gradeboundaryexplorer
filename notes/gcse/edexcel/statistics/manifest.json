@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Statistics",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-course-overview.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-course-overview.md",
       "tier": "GCSE",
-      "description": "Edexcel GCSE Statistics 1ST0: Course Overview and Assessment: The two papers, tiers, assessment objectives, formulae and data rules, grades and a topic-by-topic route through the course."
+      "description": "Edexcel GCSE Statistics 1ST0: Course Overview and Assessment: The two papers, tiers, assessment objectives, formulae and data rules, grades and a topic-by-topic route through the course.",
+      "chapterCode": "1ST0-ENQUIRY",
+      "chapterTitle": "The Statistical Enquiry Cycle",
+      "topicCode": "1ST0-OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "1a",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-enquiry-cycle-planning.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-enquiry-cycle-planning.md",
       "tier": "GCSE",
-      "description": "Statistical Enquiry Cycle and Planning: The five stages of the cycle, hypotheses, variables, constraints and proactive planning for a statistical investigation."
+      "description": "Statistical Enquiry Cycle and Planning: The five stages of the cycle, hypotheses, variables, constraints and proactive planning for a statistical investigation.",
+      "chapterCode": "1ST0-ENQUIRY",
+      "chapterTitle": "The Statistical Enquiry Cycle",
+      "topicCode": "1ST0-1a",
+      "topicTitle": "Statistical Enquiry Cycle and Planning"
     },
     {
       "specCode": "1b, 1d",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-types-data-collecting.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-types-data-collecting.md",
       "tier": "GCSE",
-      "description": "Types of Data and Collecting Data: Data classification, primary and secondary sources, reliability, validity, bias, data collection design, cleaning and controlling extraneous variables."
+      "description": "Types of Data and Collecting Data: Data classification, primary and secondary sources, reliability, validity, bias, data collection design, cleaning and controlling extraneous variables.",
+      "chapterCode": "1ST0-ENQUIRY",
+      "chapterTitle": "The Statistical Enquiry Cycle",
+      "topicCode": "1ST0-1b-1d",
+      "topicTitle": "Types of Data and Collecting Data"
     },
     {
       "specCode": "1c",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-populations-sampling.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-populations-sampling.md",
       "tier": "GCSE",
-      "description": "Populations, Samples and Sampling: Population, sample frame and sample; random, systematic, quota, cluster, opportunity, judgement and stratified sampling, with bias and calculations."
+      "description": "Populations, Samples and Sampling: Population, sample frame and sample; random, systematic, quota, cluster, opportunity, judgement and stratified sampling, with bias and calculations.",
+      "chapterCode": "1ST0-ENQUIRY",
+      "chapterTitle": "The Statistical Enquiry Cycle",
+      "topicCode": "1ST0-1c",
+      "topicTitle": "Populations, Samples and Sampling"
     },
     {
       "specCode": "2a",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-tabulation-diagrams.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-tabulation-diagrams.md",
       "tier": "GCSE",
-      "description": "Tabulation, Diagrams and Representation: Tables, tally, pictograms, pie charts, stem-and-leaf, Venn diagrams, bar charts, frequency polygons, cumulative frequency, histograms and box plots."
+      "description": "Tabulation, Diagrams and Representation: Tables, tally, pictograms, pie charts, stem-and-leaf, Venn diagrams, bar charts, frequency polygons, cumulative frequency, histograms and box plots.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2a",
+      "topicTitle": "Tabulation, Diagrams and Representation"
     },
     {
       "specCode": "2b–2c",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-central-tendency-dispersion.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-central-tendency-dispersion.md",
       "tier": "GCSE",
-      "description": "Measures of Central Tendency and Dispersion: Mode, median, mean, weighted and geometric mean, range, quartiles, percentiles, IQR, standard deviation, outliers, skewness and standardised scores."
+      "description": "Measures of Central Tendency and Dispersion: Mode, median, mean, weighted and geometric mean, range, quartiles, percentiles, IQR, standard deviation, outliers, skewness and standardised scores.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2b-2c",
+      "topicTitle": "Measures of Central Tendency and Dispersion"
     },
     {
       "specCode": "2d",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-index-numbers-rates-change.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-index-numbers-rates-change.md",
       "tier": "GCSE",
-      "description": "Further Summary Statistics: Index Numbers and Rates of Change: Simple, chain-based and weighted index numbers (RPI, CPI, GDP) and interpreting and calculating rates of change over time."
+      "description": "Further Summary Statistics: Index Numbers and Rates of Change: Simple, chain-based and weighted index numbers (RPI, CPI, GDP) and interpreting and calculating rates of change over time.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2d",
+      "topicTitle": "Further Summary Statistics: Index Numbers and Rates of Change"
     },
     {
       "specCode": "2e",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-scatter-correlation.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-scatter-correlation.md",
       "tier": "GCSE",
-      "description": "Scatter Diagrams and Correlation: Correlation vocabulary, causation, lines of best fit, double mean points, regression, interpolation, extrapolation, Spearman's rank and PMCC."
+      "description": "Scatter Diagrams and Correlation: Correlation vocabulary, causation, lines of best fit, double mean points, regression, interpolation, extrapolation, Spearman's rank and PMCC.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2e",
+      "topicTitle": "Scatter Diagrams and Correlation"
     },
     {
       "specCode": "2f",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-time-series.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-time-series.md",
       "tier": "GCSE",
-      "description": "Time Series: Trends, seasonal and cyclic variation, moving averages, trend lines, average seasonal effect and making and criticising predictions."
+      "description": "Time Series: Trends, seasonal and cyclic variation, moving averages, trend lines, average seasonal effect and making and criticising predictions.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2f",
+      "topicTitle": "Time Series"
     },
     {
       "specCode": "2g",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-quality-assurance-control-charts.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-quality-assurance-control-charts.md",
       "tier": "GCSE",
-      "description": "Quality Assurance and Control Charts: Sample means, warning and action lines, control charts for mean, median and range, and the actions to take when a process goes out of limits."
+      "description": "Quality Assurance and Control Charts: Sample means, warning and action lines, control charts for mean, median and range, and the actions to take when a process goes out of limits.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2g",
+      "topicTitle": "Quality Assurance and Control Charts"
     },
     {
       "specCode": "2h",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-estimation-capture-recapture.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-estimation-capture-recapture.md",
       "tier": "GCSE",
-      "description": "Estimation and Capture–Recapture: Estimating population means and proportions from samples, sample size, reliability and replication, and the Petersen capture–recapture formula."
+      "description": "Estimation and Capture–Recapture: Estimating population means and proportions from samples, sample size, reliability and replication, and the Petersen capture–recapture formula.",
+      "chapterCode": "1ST0-DATA",
+      "chapterTitle": "Representing and Summarising Data",
+      "topicCode": "1ST0-2h",
+      "topicTitle": "Estimation and Capture–Recapture"
     },
     {
       "specCode": "3p.01–3p.05",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-probability-risk.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-probability-risk.md",
       "tier": "GCSE",
-      "description": "Probability and Risk: Relative frequency, the probability scale, expected frequency, absolute and relative risk, and comparing experimental data with theoretical predictions."
+      "description": "Probability and Risk: Relative frequency, the probability scale, expected frequency, absolute and relative risk, and comparing experimental data with theoretical predictions.",
+      "chapterCode": "1ST0-PROB",
+      "chapterTitle": "Probability",
+      "topicCode": "1ST0-3p01-05",
+      "topicTitle": "Probability and Risk"
     },
     {
       "specCode": "3p.06–3p.10",
@@ -134,7 +182,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-probability-diagrams-conditional.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-probability-diagrams-conditional.md",
       "tier": "GCSE",
-      "description": "Probability Diagrams, Conditional Probability and Experimental Probability: Two-way tables, sample space diagrams, tree diagrams, Venn diagrams, addition and multiplication laws, and conditional probability."
+      "description": "Probability Diagrams, Conditional Probability and Experimental Probability: Two-way tables, sample space diagrams, tree diagrams, Venn diagrams, addition and multiplication laws, and conditional probability.",
+      "chapterCode": "1ST0-PROB",
+      "chapterTitle": "Probability",
+      "topicCode": "1ST0-3p06-10",
+      "topicTitle": "Probability Diagrams, Conditional Probability and Experimental Probability"
     },
     {
       "specCode": "3p.11–3p.13",
@@ -144,7 +196,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-normal-binomial-distributions.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-normal-binomial-distributions.md",
       "tier": "GCSE",
-      "description": "Normal and Binomial Distributions: Characteristics and conditions for binomial and normal models, binomial probabilities and mean, the 68–95–99.7 rule and interpreting normal distributions."
+      "description": "Normal and Binomial Distributions: Characteristics and conditions for binomial and normal models, binomial probabilities and mean, the 68–95–99.7 rule and interpreting normal distributions.",
+      "chapterCode": "1ST0-PROB",
+      "chapterTitle": "Probability",
+      "topicCode": "1ST0-3p11-13",
+      "topicTitle": "Normal and Binomial Distributions"
     },
     {
       "specCode": "Appendices 1–4",
@@ -154,7 +210,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-formulae-calculator-guide.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-formulae-calculator-guide.md",
       "tier": "GCSE",
-      "description": "Formulae and Calculator Guide: Every formula students must learn or that is given, Foundation and Higher rules, the Higher formula sheet, calculator regulations and efficient calculator use."
+      "description": "Formulae and Calculator Guide: Every formula students must learn or that is given, Foundation and Higher rules, the Higher formula sheet, calculator regulations and efficient calculator use.",
+      "chapterCode": "1ST0-FORM",
+      "chapterTitle": "Formulae, Calculator and Exam Skills",
+      "topicCode": "1ST0-APP1-4",
+      "topicTitle": "Formulae and Calculator Guide"
     },
     {
       "specCode": "1ST0/1, 1ST0/2",
@@ -164,7 +224,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-exam-skills-command-words.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-exam-skills-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, question types, assessment objectives, answer structure, interpreting in context and evaluating statistical work for full marks."
+      "description": "Exam Skills and Command Words: Command words, question types, assessment objectives, answer structure, interpreting in context and evaluating statistical work for full marks.",
+      "chapterCode": "1ST0-FORM",
+      "chapterTitle": "Formulae, Calculator and Exam Skills",
+      "topicCode": "1ST0-EXAM-SKILLS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "1ST0/1, 1ST0/2",
@@ -174,7 +238,11 @@
       "file": "gcse/edexcel/statistics/edexcel-statistics-exam-planning-timing.md",
       "path": "gcse/edexcel/statistics/edexcel-statistics-exam-planning-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A revision plan, formula and calculator preparation, and a minute-by-minute strategy for two 1 hour 30 minute papers worth 80 marks each."
+      "description": "Exam Planning and Timing: A revision plan, formula and calculator preparation, and a minute-by-minute strategy for two 1 hour 30 minute papers worth 80 marks each.",
+      "chapterCode": "1ST0-FORM",
+      "chapterTitle": "Formulae, Calculator and Exam Skills",
+      "topicCode": "1ST0-EXAM-PLANNING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

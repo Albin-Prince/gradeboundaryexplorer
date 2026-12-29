@@ -15,6 +15,48 @@
       "repoPath": "a-level/aqa/chemistry"
     },
     {
+      "courseSlug": "aqa-a-level-computer-science",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Computer Science",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/computer-science"
+    },
+    {
+      "courseSlug": "aqa-a-level-economics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Economics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/economics"
+    },
+    {
+      "courseSlug": "aqa-a-level-english-literature",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level English Literature",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/english-literature"
+    },
+    {
+      "courseSlug": "aqa-a-level-further-mathematics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Further Mathematics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/further-mathematics"
+    },
+    {
+      "courseSlug": "aqa-a-level-geography",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Geography",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/geography"
+    },
+    {
+      "courseSlug": "aqa-a-level-history",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level History",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/history"
+    },
+    {
       "courseSlug": "aqa-a-level-mathematics",
       "sectionSlug": "study-notes",
       "courseTitle": "AQA A-Level Mathematics",
@@ -27,6 +69,13 @@
       "courseTitle": "AQA A-Level Physics",
       "sectionTitle": "Study Notes",
       "repoPath": "a-level/aqa/physics"
+    },
+    {
+      "courseSlug": "aqa-a-level-psychology",
+      "sectionSlug": "study-notes",
+      "courseTitle": "AQA A-Level Psychology",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/aqa/psychology"
     },
     {
       "courseSlug": "aqa-art-and-design",
@@ -356,6 +405,20 @@
       "courseTitle": "AQA GCSE Chemistry",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/aqa/chemistry"
+    },
+    {
+      "courseSlug": "edexcel-a-level-economics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel A-Level Economics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/edexcel/economics"
+    },
+    {
+      "courseSlug": "edexcel-a-level-geography",
+      "sectionSlug": "study-notes",
+      "courseTitle": "Edexcel A-Level Geography",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/edexcel/geography"
     },
     {
       "courseSlug": "edexcel-a-level-mathematics",
@@ -748,6 +811,20 @@
       "courseTitle": "Eduqas GCSE Media Studies",
       "sectionTitle": "Study Notes",
       "repoPath": "gcse/eduqas/media-studies"
+    },
+    {
+      "courseSlug": "ocr-a-level-computer-science",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR A-Level Computer Science",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/ocr/computer-science"
+    },
+    {
+      "courseSlug": "ocr-a-level-mathematics",
+      "sectionSlug": "study-notes",
+      "courseTitle": "OCR A-Level Mathematics",
+      "sectionTitle": "Study Notes",
+      "repoPath": "a-level/ocr/mathematics"
     },
     {
       "courseSlug": "ocr-ancient-history",

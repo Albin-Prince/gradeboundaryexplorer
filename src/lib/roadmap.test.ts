@@ -123,8 +123,8 @@ describe("roadmap grouping", () => {
     expect(releases.map((release) => release.version)).toEqual(["0.1", "0.2", "0.10"]);
   });
 
-  it("keeps all 202 tracker entries exactly once with their original data", () => {
-    expect(rawEntries).toHaveLength(202);
+  it("keeps all 213 tracker entries exactly once with their original data", () => {
+    expect(rawEntries).toHaveLength(213);
     expect(ROADMAP_RELEASES).toHaveLength(15);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
       Array.from({ length: 15 }, (_, index) => `0.${index + 1}`),
@@ -136,8 +136,8 @@ describe("roadmap grouping", () => {
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
       release.parts.flatMap((part) => part.entries),
     );
-    expect(grouped).toHaveLength(202);
-    expect(ROADMAP_ENTRIES).toHaveLength(202);
+    expect(grouped).toHaveLength(213);
+    expect(ROADMAP_ENTRIES).toHaveLength(213);
 
     const before = rawEntries.map((entry) => signature(entry)).sort();
     const after = grouped.map((entry) => signature(entry)).sort();
@@ -185,8 +185,8 @@ describe("roadmap grouping", () => {
       }
     }
 
-    expect(totalParts).toBe(76);
-    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(76);
+    expect(totalParts).toBe(87);
+    expect(ROADMAP_RELEASES.reduce((total, release) => total + release.partCount, 0)).toBe(87);
 
     for (const entry of ROADMAP_ENTRIES) {
       const release = ROADMAP_RELEASES.find((item) => item.version === entry.version);
@@ -213,7 +213,7 @@ describe("roadmap grouping", () => {
 
   it("counts every tag from the tracker", () => {
     const counts = roadmapCounts();
-    expect(counts.all).toBe(202);
+    expect(counts.all).toBe(213);
     for (const tag of ROADMAP_TAGS) {
       expect(counts[tag]).toBe(rawEntries.filter((entry) => entry.tag === tag).length);
     }
@@ -293,7 +293,7 @@ describe("roadmap numbering helpers", () => {
     expect(nextSubNumber("0.12")).toBe(5);
     expect(nextSubNumber("0.13")).toBe(7);
     expect(nextSubNumber("0.14")).toBe(21);
-    expect(nextSubNumber("0.15")).toBe(6);
+    expect(nextSubNumber("0.15")).toBe(17);
     expect(nextSubNumber("0.1")).toBe(3);
     expect(nextSubNumber("0.99")).toBe(1);
     expect(nextSubNumber("0.2", fixtureEntries)).toBe(3);
@@ -370,7 +370,7 @@ describe("roadmap anchors", () => {
     expect(parseRoadmapHash("")).toBeNull();
     expect(parseRoadmapHash("#v0.99")).toBeNull();
     expect(parseRoadmapHash("#v0.7.99")).toBeNull();
-    expect(parseRoadmapHash("#v0.15.6")).toBeNull();
+    expect(parseRoadmapHash("#v0.15.17")).toBeNull();
     expect(parseRoadmapHash("#v0.28.1")).toBeNull();
     expect(parseRoadmapHash("#roadmap")).toBeNull();
   });
@@ -601,7 +601,7 @@ describe("GCSE notes grouping", () => {
     ]);
   });
 
-  it("groups A-level notes into AQA Mathematics, Biology, Chemistry, Physics and Edexcel Mathematics", () => {
+  it("groups all 16 A-level subjects under stop 0.15", () => {
     const alevel = stop("0.15");
     expect(alevel).toMatchObject({ title: "A-level notes", subjectGroups: true });
     expect(alevel?.status).toBeUndefined();
@@ -611,15 +611,37 @@ describe("GCSE notes grouping", () => {
       "AQA Chemistry",
       "AQA Physics",
       "Edexcel Mathematics",
+      "OCR Computer Science",
+      "AQA Computer Science",
+      "AQA Economics",
+      "Edexcel Economics",
+      "AQA Geography",
+      "Edexcel Geography",
+      "AQA History",
+      "AQA Psychology",
+      "AQA English Literature",
+      "AQA Further Mathematics",
+      "OCR Mathematics",
     ]);
-    expect(alevel?.partCount).toBe(5);
-    expect(alevel?.entryCount).toBe(5);
+    expect(alevel?.partCount).toBe(16);
+    expect(alevel?.entryCount).toBe(16);
     expect(alevel?.parts.map((part) => part.entries[0].title)).toEqual([
       "A-level Mathematics notes: AQA (7357)",
       "A-level Biology notes: AQA (7402)",
       "A-level Chemistry notes: AQA (7405)",
       "A-level Physics notes: AQA (7408)",
       "A-level Mathematics notes: Edexcel (9MA0)",
+      "A-level Computer Science notes: OCR (H446)",
+      "A-level Computer Science notes: AQA (7517)",
+      "A-level Economics notes: AQA (7136)",
+      "A-level Economics notes: Edexcel (9EC0)",
+      "A-level Geography notes: AQA (7037)",
+      "A-level Geography notes: Edexcel (9GE0)",
+      "A-level History notes: AQA (7042)",
+      "A-level Psychology notes: AQA (7182)",
+      "A-level English Literature notes: AQA (7712)",
+      "A-level Further Mathematics notes: AQA (7367)",
+      "A-level Mathematics notes: OCR (H240)",
     ]);
     expect(roadmapStopState("v0.15")).toBe("current");
     expect(currentRoadmapReleaseId()).toBe("v0.15");
@@ -655,6 +677,7 @@ describe("roadmap filtering and search inside sub-items", () => {
     expect(withTagAndQuery[0].parts.map((part) => part.title)).toEqual([
       "AQA Mathematics",
       "Edexcel Mathematics",
+      "OCR Mathematics",
     ]);
   });
 
@@ -733,12 +756,12 @@ describe("roadmap filtering and search inside sub-items", () => {
   it("finds the A-level notes stop by its title with and without a tag filter", () => {
     const matched = filterRoadmapReleases(ROADMAP_RELEASES, "all", "A-level notes");
     expect(matched.map((release) => release.id)).toEqual(["v0.15"]);
-    expect(matched[0].parts).toHaveLength(5);
-    expect(matched[0].entryCount).toBe(5);
+    expect(matched[0].parts).toHaveLength(16);
+    expect(matched[0].entryCount).toBe(16);
 
     const withNotesFilter = filterRoadmapReleases(ROADMAP_RELEASES, "notes", "A-level Mathematics");
     expect(withNotesFilter.map((release) => release.id)).toEqual(["v0.15"]);
-    expect(withNotesFilter[0].parts).toHaveLength(2);
+    expect(withNotesFilter[0].parts).toHaveLength(3);
     expect(filterRoadmapReleases(ROADMAP_RELEASES, "notes")).toContainEqual(
       expect.objectContaining({ id: "v0.15" }),
     );

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Sociology",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/sociology/8192-course-overview.md",
       "path": "gcse/aqa/sociology/8192-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How both written papers, the four topic sections, assessment objectives and research methods fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How both written papers, the four topic sections, assessment objectives and research methods fit together, with marks, timings and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview and Assessment",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "3.1",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/sociology/8192-3.1-the-sociological-approach.md",
       "path": "gcse/aqa/sociology/8192-3.1-the-sociological-approach.md",
       "tier": "GCSE",
-      "description": "The Sociological Approach: Conflict and consensus debates, Durkheim, Marx and Weber, the main sociological perspectives, core areas and key concepts."
+      "description": "The Sociological Approach: Conflict and consensus debates, Durkheim, Marx and Weber, the main sociological perspectives, core areas and key concepts.",
+      "chapterCode": "CORE-THEMES",
+      "chapterTitle": "Core Sociological Themes",
+      "topicCode": "3.1",
+      "topicTitle": "The Sociological Approach"
     },
     {
       "specCode": "3.2",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/sociology/8192-3.2-social-structures-processes-and-issues.md",
       "path": "gcse/aqa/sociology/8192-3.2-social-structures-processes-and-issues.md",
       "tier": "GCSE",
-      "description": "Social Structures, Social Processes and Social Issues: How structures, processes and issues shape society, how to compare perspectives and use extracts and research methods."
+      "description": "Social Structures, Social Processes and Social Issues: How structures, processes and issues shape society, how to compare perspectives and use extracts and research methods.",
+      "chapterCode": "CORE-THEMES",
+      "chapterTitle": "Core Sociological Themes",
+      "topicCode": "3.2",
+      "topicTitle": "Social Structures, Social Processes and Social Issues"
     },
     {
       "specCode": "3.3.1",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.1-functions-of-families.md",
       "path": "gcse/aqa/sociology/8192-3.3.1-functions-of-families.md",
       "tier": "GCSE",
-      "description": "Functions of Families: Sexual, reproductive, economic and educational functions, Parsons on primary socialisation and adult personality, and functionalist, feminist and Marxist views."
+      "description": "Functions of Families: Sexual, reproductive, economic and educational functions, Parsons on primary socialisation and adult personality, and functionalist, feminist and Marxist views.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.1",
+      "topicTitle": "Functions of Families"
     },
     {
       "specCode": "3.3.2",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.2-family-forms.md",
       "path": "gcse/aqa/sociology/8192-3.3.2-family-forms.md",
       "tier": "GCSE",
-      "description": "Family Forms: Nuclear, extended, reconstituted, lone-parent and single-sex families in the UK and globally, and the Rapoports on family diversity."
+      "description": "Family Forms: Nuclear, extended, reconstituted, lone-parent and single-sex families in the UK and globally, and the Rapoports on family diversity.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.2",
+      "topicTitle": "Family Forms"
     },
     {
       "specCode": "3.3.3",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.3-conjugal-role-relationships.md",
       "path": "gcse/aqa/sociology/8192-3.3.3-conjugal-role-relationships.md",
       "tier": "GCSE",
-      "description": "Conjugal Role Relationships: Joint and segregated roles, the domestic division of labour, decision making, money, dual-career families and Oakley's feminist critique."
+      "description": "Conjugal Role Relationships: Joint and segregated roles, the domestic division of labour, decision making, money, dual-career families and Oakley's feminist critique.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.3",
+      "topicTitle": "Conjugal Role Relationships"
     },
     {
       "specCode": "3.3.4",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.4-changing-relationships-within-families.md",
       "path": "gcse/aqa/sociology/8192-3.3.4-changing-relationships-within-families.md",
       "tier": "GCSE",
-      "description": "Changing Relationships within Families: Pre-industrial, industrial and contemporary family life, Willmott and Young's symmetrical family, parenting, teenagers, care and arranged marriage."
+      "description": "Changing Relationships within Families: Pre-industrial, industrial and contemporary family life, Willmott and Young's symmetrical family, parenting, teenagers, care and arranged marriage.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.4",
+      "topicTitle": "Changing Relationships within Families"
     },
     {
       "specCode": "3.3.5",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.5-criticisms-of-families.md",
       "path": "gcse/aqa/sociology/8192-3.3.5-criticisms-of-families.md",
       "tier": "GCSE",
-      "description": "Criticisms of Families: Isolation, idealisation, loss of functions, kinship, women's status, marital breakdown and dysfunctional families, with Zaretsky and Delphy and Leonard."
+      "description": "Criticisms of Families: Isolation, idealisation, loss of functions, kinship, women's status, marital breakdown and dysfunctional families, with Zaretsky and Delphy and Leonard.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.5",
+      "topicTitle": "Criticisms of Families"
     },
     {
       "specCode": "3.3.6",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/sociology/8192-3.3.6-divorce.md",
       "path": "gcse/aqa/sociology/8192-3.3.6-divorce.md",
       "tier": "GCSE",
-      "description": "Divorce: Divorce trends in Britain since 1945, legal and social causes, secularisation, women's status, consequences for family members and sociological perspectives."
+      "description": "Divorce: Divorce trends in Britain since 1945, legal and social causes, secularisation, women's status, consequences for family members and sociological perspectives.",
+      "chapterCode": "FAMILIES",
+      "chapterTitle": "Families",
+      "topicCode": "3.3.6",
+      "topicTitle": "Divorce"
     },
     {
       "specCode": "3.4.1",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/sociology/8192-3.4.1-roles-and-functions-of-education.md",
       "path": "gcse/aqa/sociology/8192-3.4.1-roles-and-functions-of-education.md",
       "tier": "GCSE",
-      "description": "Roles and Functions of Education: Economic needs, social mobility, social cohesion, Durkheim and Parsons, school types, home schooling and de-schooling, and perspectives."
+      "description": "Roles and Functions of Education: Economic needs, social mobility, social cohesion, Durkheim and Parsons, school types, home schooling and de-schooling, and perspectives.",
+      "chapterCode": "EDUCATION",
+      "chapterTitle": "Education",
+      "topicCode": "3.4.1",
+      "topicTitle": "Roles and Functions of Education"
     },
     {
       "specCode": "3.4.2",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/sociology/8192-3.4.2-education-and-capitalism.md",
       "path": "gcse/aqa/sociology/8192-3.4.2-education-and-capitalism.md",
       "tier": "GCSE",
-      "description": "The Relationship between Education and Capitalism: Bowles and Gintis on the correspondence principle and hidden curriculum, with alternative perspectives and critiques."
+      "description": "The Relationship between Education and Capitalism: Bowles and Gintis on the correspondence principle and hidden curriculum, with alternative perspectives and critiques.",
+      "chapterCode": "EDUCATION",
+      "chapterTitle": "Education",
+      "topicCode": "3.4.2",
+      "topicTitle": "The Relationship between Education and Capitalism"
     },
     {
       "specCode": "3.4.3",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/sociology/8192-3.4.3-educational-achievement.md",
       "path": "gcse/aqa/sociology/8192-3.4.3-educational-achievement.md",
       "tier": "GCSE",
-      "description": "Educational Achievement: Class, gender and ethnicity patterns, material and cultural factors, Halsey on class inequalities and Ball on parental choice and school competition."
+      "description": "Educational Achievement: Class, gender and ethnicity patterns, material and cultural factors, Halsey on class inequalities and Ball on parental choice and school competition.",
+      "chapterCode": "EDUCATION",
+      "chapterTitle": "Education",
+      "topicCode": "3.4.3",
+      "topicTitle": "Educational Achievement"
     },
     {
       "specCode": "3.4.4",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/sociology/8192-3.4.4-processes-within-schools.md",
       "path": "gcse/aqa/sociology/8192-3.4.4-processes-within-schools.md",
       "tier": "GCSE",
-      "description": "Processes within Schools: Streaming, setting, mixed ability teaching, labelling, self-fulfilling prophecy, Ball on teacher expectations and Willis on counter-school cultures."
+      "description": "Processes within Schools: Streaming, setting, mixed ability teaching, labelling, self-fulfilling prophecy, Ball on teacher expectations and Willis on counter-school cultures.",
+      "chapterCode": "EDUCATION",
+      "chapterTitle": "Education",
+      "topicCode": "3.4.4",
+      "topicTitle": "Processes within Schools"
     },
     {
       "specCode": "3.5.1",
@@ -144,7 +196,11 @@
       "file": "gcse/aqa/sociology/8192-3.5.1-social-construction-of-crime-and-deviance.md",
       "path": "gcse/aqa/sociology/8192-3.5.1-social-construction-of-crime-and-deviance.md",
       "tier": "GCSE",
-      "description": "The Social Construction of Crime and Deviance: How crime and deviance are socially constructed, and functionalist, interactionist, subcultural, feminist and Marxist explanations including Merton and Becker."
+      "description": "The Social Construction of Crime and Deviance: How crime and deviance are socially constructed, and functionalist, interactionist, subcultural, feminist and Marxist explanations including Merton and Becker.",
+      "chapterCode": "CRIME-DEVIANCE",
+      "chapterTitle": "Crime and Deviance",
+      "topicCode": "3.5.1",
+      "topicTitle": "The Social Construction of Crime and Deviance"
     },
     {
       "specCode": "3.5.2",
@@ -154,7 +210,11 @@
       "file": "gcse/aqa/sociology/8192-3.5.2-social-control.md",
       "path": "gcse/aqa/sociology/8192-3.5.2-social-control.md",
       "tier": "GCSE",
-      "description": "Social Control: Formal and informal social control, agencies and sanctions, Heidensohn on female conformity in patriarchal society, and sociological perspectives."
+      "description": "Social Control: Formal and informal social control, agencies and sanctions, Heidensohn on female conformity in patriarchal society, and sociological perspectives.",
+      "chapterCode": "CRIME-DEVIANCE",
+      "chapterTitle": "Crime and Deviance",
+      "topicCode": "3.5.2",
+      "topicTitle": "Social Control"
     },
     {
       "specCode": "3.5.3",
@@ -164,7 +224,11 @@
       "file": "gcse/aqa/sociology/8192-3.5.3-criminal-and-deviant-behaviour.md",
       "path": "gcse/aqa/sociology/8192-3.5.3-criminal-and-deviant-behaviour.md",
       "tier": "GCSE",
-      "description": "Criminal and Deviant Behaviour: Social class, gender, ethnicity and age patterns, public debates on crime and justice, Albert Cohen on delinquent subcultures and Carlen on women, crime and poverty."
+      "description": "Criminal and Deviant Behaviour: Social class, gender, ethnicity and age patterns, public debates on crime and justice, Albert Cohen on delinquent subcultures and Carlen on women, crime and poverty.",
+      "chapterCode": "CRIME-DEVIANCE",
+      "chapterTitle": "Crime and Deviance",
+      "topicCode": "3.5.3",
+      "topicTitle": "Criminal and Deviant Behaviour"
     },
     {
       "specCode": "3.5.4",
@@ -174,7 +238,11 @@
       "file": "gcse/aqa/sociology/8192-3.5.4-data-on-crime.md",
       "path": "gcse/aqa/sociology/8192-3.5.4-data-on-crime.md",
       "tier": "GCSE",
-      "description": "Data on Crime: Police recorded crime, the Crime Survey for England and Wales, self-report surveys, patterns and trends, the dark figure and sociological perspectives on crime data."
+      "description": "Data on Crime: Police recorded crime, the Crime Survey for England and Wales, self-report surveys, patterns and trends, the dark figure and sociological perspectives on crime data.",
+      "chapterCode": "CRIME-DEVIANCE",
+      "chapterTitle": "Crime and Deviance",
+      "topicCode": "3.5.4",
+      "topicTitle": "Data on Crime"
     },
     {
       "specCode": "3.6.1",
@@ -184,7 +252,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.1-functionalist-theory-of-stratification.md",
       "path": "gcse/aqa/sociology/8192-3.6.1-functionalist-theory-of-stratification.md",
       "tier": "GCSE",
-      "description": "Functionalist Theory of Stratification: Davis and Moore on role allocation and unequal rewards, meritocracy, and feminist and Marxist critiques."
+      "description": "Functionalist Theory of Stratification: Davis and Moore on role allocation and unequal rewards, meritocracy, and feminist and Marxist critiques.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.1",
+      "topicTitle": "Functionalist Theory of Stratification"
     },
     {
       "specCode": "3.6.2",
@@ -194,7 +266,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.2-socio-economic-class.md",
       "path": "gcse/aqa/sociology/8192-3.6.2-socio-economic-class.md",
       "tier": "GCSE",
-      "description": "Socio-economic Class: Class divisions, Marx on bourgeoisie and proletariat, Weber on class, status and party, measurement by occupation and sociological perspectives."
+      "description": "Socio-economic Class: Class divisions, Marx on bourgeoisie and proletariat, Weber on class, status and party, measurement by occupation and sociological perspectives.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.2",
+      "topicTitle": "Socio-economic Class"
     },
     {
       "specCode": "3.6.3",
@@ -204,7 +280,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.3-life-chances.md",
       "path": "gcse/aqa/sociology/8192-3.6.3-life-chances.md",
       "tier": "GCSE",
-      "description": "Life Chances: Social class, gender, race and ethnicity, sexuality, age, disability, religion and belief, and Devine revisiting the affluent worker."
+      "description": "Life Chances: Social class, gender, race and ethnicity, sexuality, age, disability, religion and belief, and Devine revisiting the affluent worker.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.3",
+      "topicTitle": "Life Chances"
     },
     {
       "specCode": "3.6.4",
@@ -214,7 +294,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.4-poverty-as-a-social-issue.md",
       "path": "gcse/aqa/sociology/8192-3.6.4-poverty-as-a-social-issue.md",
       "tier": "GCSE",
-      "description": "Poverty as a Social Issue: Absolute and relative poverty, material deprivation, Townsend on relative deprivation, Murray on the underclass, government policy, unemployment and globalisation."
+      "description": "Poverty as a Social Issue: Absolute and relative poverty, material deprivation, Townsend on relative deprivation, Murray on the underclass, government policy, unemployment and globalisation.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.4",
+      "topicTitle": "Poverty as a Social Issue"
     },
     {
       "specCode": "3.6.5",
@@ -224,7 +308,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.5-power-and-authority.md",
       "path": "gcse/aqa/sociology/8192-3.6.5-power-and-authority.md",
       "tier": "GCSE",
-      "description": "Power and Authority: Weber's traditional, charismatic and rational-legal authority, formal and informal power, and functionalist, feminist and Marxist views."
+      "description": "Power and Authority: Weber's traditional, charismatic and rational-legal authority, formal and informal power, and functionalist, feminist and Marxist views.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.5",
+      "topicTitle": "Power and Authority"
     },
     {
       "specCode": "3.6.6",
@@ -234,7 +322,11 @@
       "file": "gcse/aqa/sociology/8192-3.6.6-power-relationships.md",
       "path": "gcse/aqa/sociology/8192-3.6.6-power-relationships.md",
       "tier": "GCSE",
-      "description": "Power Relationships: Social class, gender, sexuality, race, age, disability, religion and belief, and Walby on patriarchy and its structures."
+      "description": "Power Relationships: Social class, gender, sexuality, race, age, disability, religion and belief, and Walby on patriarchy and its structures.",
+      "chapterCode": "STRATIFICATION",
+      "chapterTitle": "Social Stratification",
+      "topicCode": "3.6.6",
+      "topicTitle": "Power Relationships"
     },
     {
       "specCode": "3.7 Research design",
@@ -244,7 +336,11 @@
       "file": "gcse/aqa/sociology/8192-3.7-research-design-and-sampling.md",
       "path": "gcse/aqa/sociology/8192-3.7-research-design-and-sampling.md",
       "tier": "GCSE",
-      "description": "Research Design and Sampling: Aims, hypotheses, operationalisation, pilot studies, sampling methods, reliability, validity, bias and data analysis."
+      "description": "Research Design and Sampling: Aims, hypotheses, operationalisation, pilot studies, sampling methods, reliability, validity, bias and data analysis.",
+      "chapterCode": "RESEARCH-METHODS",
+      "chapterTitle": "Research Methods",
+      "topicCode": "3.7-RESEARCH-DESIGN",
+      "topicTitle": "Research Design and Sampling"
     },
     {
       "specCode": "3.7 Qualitative and quantitative methods",
@@ -254,7 +350,11 @@
       "file": "gcse/aqa/sociology/8192-3.7-research-methods.md",
       "path": "gcse/aqa/sociology/8192-3.7-research-methods.md",
       "tier": "GCSE",
-      "description": "Research Methods: Questionnaires, Interviews and Observations: Qualitative and quantitative methods, questionnaires, interviews, observation, case studies, mixed methods and methods in context."
+      "description": "Research Methods: Questionnaires, Interviews and Observations: Qualitative and quantitative methods, questionnaires, interviews, observation, case studies, mixed methods and methods in context.",
+      "chapterCode": "RESEARCH-METHODS",
+      "chapterTitle": "Research Methods",
+      "topicCode": "3.7-METHODS",
+      "topicTitle": "Research Methods: Questionnaires, Interviews and Observations"
     },
     {
       "specCode": "3.7 Different types of data",
@@ -264,7 +364,11 @@
       "file": "gcse/aqa/sociology/8192-3.7-data-sources-and-interpretation.md",
       "path": "gcse/aqa/sociology/8192-3.7-data-sources-and-interpretation.md",
       "tier": "GCSE",
-      "description": "Data, Sources and Interpreting Statistics: Qualitative and quantitative data, primary and secondary sources, official and non-official statistics, longitudinal data, graphs, tables, averages and correlation."
+      "description": "Data, Sources and Interpreting Statistics: Qualitative and quantitative data, primary and secondary sources, official and non-official statistics, longitudinal data, graphs, tables, averages and correlation.",
+      "chapterCode": "RESEARCH-METHODS",
+      "chapterTitle": "Research Methods",
+      "topicCode": "3.7-DATA",
+      "topicTitle": "Data, Sources and Interpreting Statistics"
     },
     {
       "specCode": "3.7 Practical and ethical issues",
@@ -274,7 +378,11 @@
       "file": "gcse/aqa/sociology/8192-3.7-practical-and-ethical-issues.md",
       "path": "gcse/aqa/sociology/8192-3.7-practical-and-ethical-issues.md",
       "tier": "GCSE",
-      "description": "Practical and Ethical Issues in Research: Time, cost, access, gatekeepers, researcher safety, informed consent, confidentiality, harm, deception and right to withdraw."
+      "description": "Practical and Ethical Issues in Research: Time, cost, access, gatekeepers, researcher safety, informed consent, confidentiality, harm, deception and right to withdraw.",
+      "chapterCode": "RESEARCH-METHODS",
+      "chapterTitle": "Research Methods",
+      "topicCode": "3.7-ETHICS",
+      "topicTitle": "Practical and Ethical Issues in Research"
     },
     {
       "specCode": "8192/1 and 8192/2",
@@ -284,7 +392,11 @@
       "file": "gcse/aqa/sociology/8192-exam-skills-and-command-words.md",
       "path": "gcse/aqa/sociology/8192-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, question types, Item A data questions, methods in context, and how to structure 1, 2, 3, 4 and 12-mark answers."
+      "description": "Exam Skills and Command Words: Command words, question types, Item A data questions, methods in context, and how to structure 1, 2, 3, 4 and 12-mark answers.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "EXAM-COMMAND-WORDS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "8192/1 and 8192/2",
@@ -294,7 +406,11 @@
       "file": "gcse/aqa/sociology/8192-exam-planning-and-timing.md",
       "path": "gcse/aqa/sociology/8192-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A weekly revision plan, perspective grids, active recall, methods practice, timed papers and the 1 hour 45 minute exam timing plan."
+      "description": "Exam Planning and Timing: A weekly revision plan, perspective grids, active recall, methods practice, timed papers and the 1 hour 45 minute exam timing plan.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "EXAM-TIMING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

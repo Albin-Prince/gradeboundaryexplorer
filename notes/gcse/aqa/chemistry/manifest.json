@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Chemistry",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/chemistry/4.1-atomic-structure-and-the-periodic-table.md",
       "path": "gcse/aqa/chemistry/4.1-atomic-structure-and-the-periodic-table.md",
       "tier": "Combined and Separate",
-      "description": "Atoms, elements, compounds and mixtures, atomic model, electron structure, isotopes, the periodic table, Groups 0, 1 and 7, and transition metals."
+      "description": "Atoms, elements, compounds and mixtures, atomic model, electron structure, isotopes, the periodic table, Groups 0, 1 and 7, and transition metals.",
+      "chapterCode": "4.1",
+      "chapterTitle": "Atomic structure and the periodic table",
+      "topicCode": "4.1",
+      "topicTitle": "Atomic structure and the periodic table"
     },
     {
       "specCode": "4.2",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/chemistry/4.2-bonding-structure-and-the-properties-of-matter.md",
       "path": "gcse/aqa/chemistry/4.2-bonding-structure-and-the-properties-of-matter.md",
       "tier": "Combined and Separate",
-      "description": "Ionic, covalent and metallic bonding, states of matter, giant covalent structures, polymers, alloys and nanoparticles."
+      "description": "Ionic, covalent and metallic bonding, states of matter, giant covalent structures, polymers, alloys and nanoparticles.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Bonding, structure and the properties of matter",
+      "topicCode": "4.2",
+      "topicTitle": "Bonding, structure and the properties of matter"
     },
     {
       "specCode": "4.3",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/chemistry/4.3-quantitative-chemistry.md",
       "path": "gcse/aqa/chemistry/4.3-quantitative-chemistry.md",
       "tier": "Combined and Separate",
-      "description": "Conservation of mass, relative formula mass, moles, equations, limiting reactants, concentration, yield, atom economy and gas volumes."
+      "description": "Conservation of mass, relative formula mass, moles, equations, limiting reactants, concentration, yield, atom economy and gas volumes.",
+      "chapterCode": "4.3",
+      "chapterTitle": "Quantitative chemistry",
+      "topicCode": "4.3",
+      "topicTitle": "Quantitative chemistry"
     },
     {
       "specCode": "4.4",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/chemistry/4.4-chemical-changes.md",
       "path": "gcse/aqa/chemistry/4.4-chemical-changes.md",
       "tier": "Combined and Separate",
-      "description": "Reactivity series, redox, acids and salts, pH, titrations, electrolysis, and required practicals for salts, electrolysis and ion tests."
+      "description": "Reactivity series, redox, acids and salts, pH, titrations, electrolysis, and required practicals for salts, electrolysis and ion tests.",
+      "chapterCode": "4.4",
+      "chapterTitle": "Chemical changes",
+      "topicCode": "4.4",
+      "topicTitle": "Chemical changes"
     },
     {
       "specCode": "4.5",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/chemistry/4.5-energy-changes.md",
       "path": "gcse/aqa/chemistry/4.5-energy-changes.md",
       "tier": "Combined and Separate",
-      "description": "Exothermic and endothermic reactions, reaction profiles, bond energies, temperature-change practical, chemical cells and fuel cells."
+      "description": "Exothermic and endothermic reactions, reaction profiles, bond energies, temperature-change practical, chemical cells and fuel cells.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Energy changes",
+      "topicCode": "4.5",
+      "topicTitle": "Energy changes"
     },
     {
       "specCode": "4.6",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/chemistry/4.6-the-rate-and-extent-of-chemical-change.md",
       "path": "gcse/aqa/chemistry/4.6-the-rate-and-extent-of-chemical-change.md",
       "tier": "Combined and Separate",
-      "description": "Rates of reaction, collision theory, catalysts, the rates required practical, reversible reactions and dynamic equilibrium."
+      "description": "Rates of reaction, collision theory, catalysts, the rates required practical, reversible reactions and dynamic equilibrium.",
+      "chapterCode": "4.6",
+      "chapterTitle": "The rate and extent of chemical change",
+      "topicCode": "4.6",
+      "topicTitle": "The rate and extent of chemical change"
     },
     {
       "specCode": "4.7",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/chemistry/4.7-organic-chemistry.md",
       "path": "gcse/aqa/chemistry/4.7-organic-chemistry.md",
       "tier": "Combined and Separate",
-      "description": "Crude oil, alkanes, fractional distillation, cracking, alkenes, alcohols, carboxylic acids, addition and condensation polymers, amino acids and DNA."
+      "description": "Crude oil, alkanes, fractional distillation, cracking, alkenes, alcohols, carboxylic acids, addition and condensation polymers, amino acids and DNA.",
+      "chapterCode": "4.7",
+      "chapterTitle": "Organic chemistry",
+      "topicCode": "4.7",
+      "topicTitle": "Organic chemistry"
     },
     {
       "specCode": "4.8",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/chemistry/4.8-chemical-analysis.md",
       "path": "gcse/aqa/chemistry/4.8-chemical-analysis.md",
       "tier": "Combined and Separate",
-      "description": "Pure substances, formulations, paper chromatography, gas tests, flame tests, ion tests and instrumental analysis."
+      "description": "Pure substances, formulations, paper chromatography, gas tests, flame tests, ion tests and instrumental analysis.",
+      "chapterCode": "4.8",
+      "chapterTitle": "Chemical analysis",
+      "topicCode": "4.8",
+      "topicTitle": "Chemical analysis"
     },
     {
       "specCode": "4.9",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/chemistry/4.9-chemistry-of-the-atmosphere.md",
       "path": "gcse/aqa/chemistry/4.9-chemistry-of-the-atmosphere.md",
       "tier": "Combined and Separate",
-      "description": "Composition and evolution of the atmosphere, greenhouse gases and climate change, combustion and atmospheric pollutants."
+      "description": "Composition and evolution of the atmosphere, greenhouse gases and climate change, combustion and atmospheric pollutants.",
+      "chapterCode": "4.9",
+      "chapterTitle": "Chemistry of the atmosphere",
+      "topicCode": "4.9",
+      "topicTitle": "Chemistry of the atmosphere"
     },
     {
       "specCode": "4.10",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/chemistry/4.10-using-resources.md",
       "path": "gcse/aqa/chemistry/4.10-using-resources.md",
       "tier": "Combined and Separate",
-      "description": "Sustainable development, potable and waste water, life cycle assessment, corrosion, alloys, ceramics, composites, the Haber process and NPK fertilisers."
+      "description": "Sustainable development, potable and waste water, life cycle assessment, corrosion, alloys, ceramics, composites, the Haber process and NPK fertilisers.",
+      "chapterCode": "4.10",
+      "chapterTitle": "Using resources",
+      "topicCode": "4.10",
+      "topicTitle": "Using resources"
     }
   ]
 }

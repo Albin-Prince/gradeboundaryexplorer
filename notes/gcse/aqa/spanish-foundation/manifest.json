@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Spanish",
@@ -15,7 +15,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-course-overview.md",
       "path": "gcse/aqa/spanish-foundation/8692F-course-overview.md",
       "tier": "Foundation",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "8692F",
@@ -25,7 +29,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-theme-1-people-and-lifestyle.md",
       "path": "gcse/aqa/spanish-foundation/8692F-theme-1-people-and-lifestyle.md",
       "tier": "Foundation",
-      "description": "Theme 1: People and Lifestyle: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Theme 1: People and Lifestyle: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-1",
+      "topicTitle": "Theme 1: People and Lifestyle"
     },
     {
       "specCode": "8692F",
@@ -35,7 +43,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-theme-2-popular-culture.md",
       "path": "gcse/aqa/spanish-foundation/8692F-theme-2-popular-culture.md",
       "tier": "Foundation",
-      "description": "Theme 2: Popular Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Theme 2: Popular Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-2",
+      "topicTitle": "Theme 2: Popular Culture"
     },
     {
       "specCode": "8692F",
@@ -45,7 +57,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-theme-3-communication-and-the-world-around-us.md",
       "path": "gcse/aqa/spanish-foundation/8692F-theme-3-communication-and-the-world-around-us.md",
       "tier": "Foundation",
-      "description": "Theme 3: Communication and the World Around Us: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Theme 3: Communication and the World Around Us: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-3",
+      "topicTitle": "Theme 3: Communication and the World Around Us"
     },
     {
       "specCode": "8692F",
@@ -55,7 +71,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-paper-1-listening.md",
       "path": "gcse/aqa/spanish-foundation/8692F-paper-1-listening.md",
       "tier": "Foundation",
-      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
       "specCode": "8692F",
@@ -65,7 +85,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-paper-2-speaking.md",
       "path": "gcse/aqa/spanish-foundation/8692F-paper-2-speaking.md",
       "tier": "Foundation",
-      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
       "specCode": "8692F",
@@ -75,7 +99,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-paper-3-reading.md",
       "path": "gcse/aqa/spanish-foundation/8692F-paper-3-reading.md",
       "tier": "Foundation",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
       "specCode": "8692F",
@@ -85,7 +113,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-paper-4-writing.md",
       "path": "gcse/aqa/spanish-foundation/8692F-paper-4-writing.md",
       "tier": "Foundation",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-4",
+      "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
       "specCode": "8692F",
@@ -95,7 +127,11 @@
       "file": "gcse/aqa/spanish-foundation/8692F-grammar-and-vocabulary-guide.md",
       "path": "gcse/aqa/spanish-foundation/8692F-grammar-and-vocabulary-guide.md",
       "tier": "Foundation",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Spanish (Foundation).",
+      "chapterCode": "GRAMMAR",
+      "chapterTitle": "Grammar and Vocabulary",
+      "topicCode": "GRAMMAR-VOCAB",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

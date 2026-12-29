@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Physics",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/physics/1-key-concepts-of-physics.md",
       "path": "gcse/edexcel/physics/1-key-concepts-of-physics.md",
       "tier": "Combined and Separate",
-      "description": "Units, SI prefixes, scalars and vectors, significant figures and practical skills."
+      "description": "Units, SI prefixes, scalars and vectors, significant figures and practical skills.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T1",
+      "topicTitle": "Key Concepts of Physics"
     },
     {
       "specCode": "Topic 2",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/physics/2-motion-and-forces.md",
       "path": "gcse/edexcel/physics/2-motion-and-forces.md",
       "tier": "Combined and Separate",
-      "description": "Motion, graphs, acceleration, Newton's laws, momentum and stopping distances."
+      "description": "Motion, graphs, acceleration, Newton's laws, momentum and stopping distances.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T2",
+      "topicTitle": "Motion and Forces"
     },
     {
       "specCode": "Topic 3",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/physics/3-conservation-of-energy.md",
       "path": "gcse/edexcel/physics/3-conservation-of-energy.md",
       "tier": "Combined and Separate",
-      "description": "Energy stores and transfers, efficiency, power and energy resources."
+      "description": "Energy stores and transfers, efficiency, power and energy resources.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T3",
+      "topicTitle": "Conservation of Energy"
     },
     {
       "specCode": "Topic 4",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/physics/4-waves.md",
       "path": "gcse/edexcel/physics/4-waves.md",
       "tier": "Combined and Separate",
-      "description": "Transverse and longitudinal waves, the wave equation, reflection and refraction."
+      "description": "Transverse and longitudinal waves, the wave equation, reflection and refraction.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T4",
+      "topicTitle": "Waves"
     },
     {
       "specCode": "Topic 5",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/physics/5-light-and-the-electromagnetic-spectrum.md",
       "path": "gcse/edexcel/physics/5-light-and-the-electromagnetic-spectrum.md",
       "tier": "Combined and Separate",
-      "description": "Reflection, refraction, lenses, colour, the electromagnetic spectrum and black body radiation."
+      "description": "Reflection, refraction, lenses, colour, the electromagnetic spectrum and black body radiation.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T5",
+      "topicTitle": "Light and the Electromagnetic Spectrum"
     },
     {
       "specCode": "Topic 6",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/physics/6-radioactivity.md",
       "path": "gcse/edexcel/physics/6-radioactivity.md",
       "tier": "Combined and Separate",
-      "description": "Atoms, radioactive decay, nuclear equations, half-life, hazards, uses, fission and fusion."
+      "description": "Atoms, radioactive decay, nuclear equations, half-life, hazards, uses, fission and fusion.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T6",
+      "topicTitle": "Radioactivity"
     },
     {
       "specCode": "Topic 7",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/physics/7-astronomy.md",
       "path": "gcse/edexcel/physics/7-astronomy.md",
       "tier": "Separate only",
-      "description": "The solar system, gravity and orbits, the life cycle of stars, red-shift and the Big Bang."
+      "description": "The solar system, gravity and orbits, the life cycle of stars, red-shift and the Big Bang.",
+      "chapterCode": "1PH0-P1",
+      "chapterTitle": "Paper 1: Motion, Energy and Waves",
+      "topicCode": "1PH0-T7",
+      "topicTitle": "Astronomy"
     },
     {
       "specCode": "Topic 8",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/physics/8-energy-forces-doing-work.md",
       "path": "gcse/edexcel/physics/8-energy-forces-doing-work.md",
       "tier": "Combined and Separate",
-      "description": "Work done, power, gravitational potential energy, kinetic energy and efficiency."
+      "description": "Work done, power, gravitational potential energy, kinetic energy and efficiency.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T8",
+      "topicTitle": "Energy – Forces Doing Work"
     },
     {
       "specCode": "Topic 9",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/physics/9-forces-and-their-effects.md",
       "path": "gcse/edexcel/physics/9-forces-and-their-effects.md",
       "tier": "Combined and Separate",
-      "description": "Vectors, moments, levers and gears, centre of gravity and pressure in fluids."
+      "description": "Vectors, moments, levers and gears, centre of gravity and pressure in fluids.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T9",
+      "topicTitle": "Forces and Their Effects"
     },
     {
       "specCode": "Topic 10",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/physics/10-electricity-and-circuits.md",
       "path": "gcse/edexcel/physics/10-electricity-and-circuits.md",
       "tier": "Combined and Separate",
-      "description": "Charge, current, potential difference, resistance, circuits, mains electricity and safety."
+      "description": "Charge, current, potential difference, resistance, circuits, mains electricity and safety.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T10",
+      "topicTitle": "Electricity and Circuits"
     },
     {
       "specCode": "Topic 11",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/physics/11-static-electricity.md",
       "path": "gcse/edexcel/physics/11-static-electricity.md",
       "tier": "Separate only",
-      "description": "Static charge, electric fields, sparking, uses and hazards."
+      "description": "Static charge, electric fields, sparking, uses and hazards.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T11",
+      "topicTitle": "Static Electricity"
     },
     {
       "specCode": "Topic 12",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/physics/12-magnetism-and-the-motor-effect.md",
       "path": "gcse/edexcel/physics/12-magnetism-and-the-motor-effect.md",
       "tier": "Combined and Separate",
-      "description": "Magnetic fields, electromagnetism, the motor effect and electric motors."
+      "description": "Magnetic fields, electromagnetism, the motor effect and electric motors.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T12",
+      "topicTitle": "Magnetism and the Motor Effect"
     },
     {
       "specCode": "Topic 13",
@@ -134,7 +182,11 @@
       "file": "gcse/edexcel/physics/13-electromagnetic-induction.md",
       "path": "gcse/edexcel/physics/13-electromagnetic-induction.md",
       "tier": "Combined and Separate",
-      "description": "The generator effect, transformers, microphones, loudspeakers and the National Grid."
+      "description": "The generator effect, transformers, microphones, loudspeakers and the National Grid.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T13",
+      "topicTitle": "Electromagnetic Induction"
     },
     {
       "specCode": "Topic 14",
@@ -144,7 +196,11 @@
       "file": "gcse/edexcel/physics/14-particle-model.md",
       "path": "gcse/edexcel/physics/14-particle-model.md",
       "tier": "Combined and Separate",
-      "description": "Particle model, density, states of matter, internal energy, specific heat and latent heat."
+      "description": "Particle model, density, states of matter, internal energy, specific heat and latent heat.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T14",
+      "topicTitle": "Particle Model"
     },
     {
       "specCode": "Topic 15",
@@ -154,7 +210,11 @@
       "file": "gcse/edexcel/physics/15-forces-and-matter.md",
       "path": "gcse/edexcel/physics/15-forces-and-matter.md",
       "tier": "Combined and Separate",
-      "description": "Hooke's law, elastic deformation, elastic potential energy, pressure and upthrust."
+      "description": "Hooke's law, elastic deformation, elastic potential energy, pressure and upthrust.",
+      "chapterCode": "1PH0-P2",
+      "chapterTitle": "Paper 2: Forces, Electricity and Matter",
+      "topicCode": "1PH0-T15",
+      "topicTitle": "Forces and Matter"
     }
   ]
 }

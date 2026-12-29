@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Computer Science",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/computer-science/J277-paper-1-overview.md",
       "path": "gcse/ocr/computer-science/J277-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "J277/01 structure, timings, marks, question styles, the 8-mark extended response and how to answer Computer Systems questions."
+      "description": "J277/01 structure, timings, marks, question styles, the 8-mark extended response and how to answer Computer Systems questions.",
+      "chapterCode": "J277-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J277-00.1",
+      "topicTitle": "Paper 1 Overview: Computer Systems"
     },
     {
       "specCode": "J277",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/computer-science/J277-paper-2-overview.md",
       "path": "gcse/ocr/computer-science/J277-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "J277/02 structure, Section A and B timings, response rules, OCR Exam Reference Language and how to answer programming questions."
+      "description": "J277/02 structure, Section A and B timings, response rules, OCR Exam Reference Language and how to answer programming questions.",
+      "chapterCode": "J277-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J277-00.2",
+      "topicTitle": "Paper 2 Overview: Computational Thinking, Algorithms and Programming"
     },
     {
       "specCode": "J277",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/computer-science/J277-algorithms.md",
       "path": "gcse/ocr/computer-science/J277-algorithms.md",
       "tier": "GCSE",
-      "description": "Computational thinking, structure diagrams, pseudocode, flowcharts, trace tables, search algorithms and sort algorithms."
+      "description": "Computational thinking, structure diagrams, pseudocode, flowcharts, trace tables, search algorithms and sort algorithms.",
+      "chapterCode": "J277/02A",
+      "chapterTitle": "Algorithms and programming fundamentals",
+      "topicCode": "J277/02A.1",
+      "topicTitle": "Algorithms and Computational Thinking"
     },
     {
       "specCode": "J277",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/computer-science/J277-programming.md",
       "path": "gcse/ocr/computer-science/J277-programming.md",
       "tier": "GCSE",
-      "description": "Variables, constants, data types, control flow, strings, arrays, files, subprograms, defensive design, validation and testing."
+      "description": "Variables, constants, data types, control flow, strings, arrays, files, subprograms, defensive design, validation and testing.",
+      "chapterCode": "J277/02A",
+      "chapterTitle": "Algorithms and programming fundamentals",
+      "topicCode": "J277/02A.2",
+      "topicTitle": "Programming Fundamentals and Robust Programs"
     },
     {
       "specCode": "J277",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/computer-science/J277-data-representation.md",
       "path": "gcse/ocr/computer-science/J277-data-representation.md",
       "tier": "GCSE",
-      "description": "Data units, binary/denary/hex conversions, binary addition, shifts, characters, images, sound and compression with worked examples."
+      "description": "Data units, binary/denary/hex conversions, binary addition, shifts, characters, images, sound and compression with worked examples.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.1",
+      "topicTitle": "Data Representation: Binary, Hex and Data Units"
     },
     {
       "specCode": "J277",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/computer-science/J277-computer-systems.md",
       "path": "gcse/ocr/computer-science/J277-computer-systems.md",
       "tier": "GCSE",
-      "description": "CPU architecture, fetch-execute cycle, registers, memory and storage, systems software, utility software and Boolean logic."
+      "description": "CPU architecture, fetch-execute cycle, registers, memory and storage, systems software, utility software and Boolean logic.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.2",
+      "topicTitle": "Computer Systems, Architecture and Boolean Logic"
     },
     {
       "specCode": "J277",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/computer-science/J277-networks.md",
       "path": "gcse/ocr/computer-science/J277-networks.md",
       "tier": "GCSE",
-      "description": "LANs and WANs, topologies, network hardware, wired and wireless connections, protocols, addresses, layers and encryption."
+      "description": "LANs and WANs, topologies, network hardware, wired and wireless connections, protocols, addresses, layers and encryption.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.3",
+      "topicTitle": "Computer Networks and Protocols"
     },
     {
       "specCode": "J277",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/computer-science/J277-cyber-security.md",
       "path": "gcse/ocr/computer-science/J277-cyber-security.md",
       "tier": "GCSE",
-      "description": "Malware, social engineering, brute-force attacks, denial of service, data interception, SQL injection and prevention methods."
+      "description": "Malware, social engineering, brute-force attacks, denial of service, data interception, SQL injection and prevention methods.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.4",
+      "topicTitle": "Cyber Security"
     },
     {
       "specCode": "J277",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/computer-science/J277-databases.md",
       "path": "gcse/ocr/computer-science/J277-databases.md",
       "tier": "GCSE",
-      "description": "Tables, records, fields, keys, 2D arrays and SQL SELECT, FROM and WHERE queries with worked examples."
+      "description": "Tables, records, fields, keys, 2D arrays and SQL SELECT, FROM and WHERE queries with worked examples.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.5",
+      "topicTitle": "Relational Databases and SQL"
     },
     {
       "specCode": "J277",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/computer-science/J277-legal-ethical-and-cultural.md",
       "path": "gcse/ocr/computer-science/J277-legal-ethical-and-cultural.md",
       "tier": "GCSE",
-      "description": "Ethical, legal, cultural, environmental and privacy impacts, three key Acts and open-source and proprietary licences."
+      "description": "Ethical, legal, cultural, environmental and privacy impacts, three key Acts and open-source and proprietary licences.",
+      "chapterCode": "J277/01",
+      "chapterTitle": "Computer systems, data and networks",
+      "topicCode": "J277/01.6",
+      "topicTitle": "Legal, Ethical, Cultural and Environmental Impacts"
     },
     {
       "specCode": "J277",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/computer-science/J277-programming-project-skills.md",
       "path": "gcse/ocr/computer-science/J277-programming-project-skills.md",
       "tier": "GCSE",
-      "description": "OCR has no assessed NEA: practical programming skills, project design, testing, debugging and evaluation assessed in J277/02 Section B."
+      "description": "OCR has no assessed NEA: practical programming skills, project design, testing, debugging and evaluation assessed in J277/02 Section B.",
+      "chapterCode": "J277/02B",
+      "chapterTitle": "Programming project skills",
+      "topicCode": "J277/02B.1",
+      "topicTitle": "Programming Project Skills: Design, Test and Refine"
     },
     {
       "specCode": "J277",
@@ -124,7 +168,11 @@
       "file": "gcse/ocr/computer-science/J277-exam-planning-and-timing.md",
       "path": "gcse/ocr/computer-science/J277-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Planning, timing and revision across both J277 papers, with worked model answers, command words and an exam checklist."
+      "description": "Planning, timing and revision across both J277 papers, with worked model answers, command words and an exam checklist.",
+      "chapterCode": "J277-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J277-EX.1",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

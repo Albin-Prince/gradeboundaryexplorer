@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Economics",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/economics/8136-1.1-economic-foundations-and-choice.md",
       "path": "gcse/aqa/economics/8136-1.1-economic-foundations-and-choice.md",
       "tier": "GCSE",
-      "description": "Economic activity, needs and wants, scarcity, opportunity cost, factors of production (land, labour, capital, enterprise) and the basic economic problem."
+      "description": "Economic activity, needs and wants, scarcity, opportunity cost, factors of production (land, labour, capital, enterprise) and the basic economic problem.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.1",
+      "topicTitle": "Economic foundations and economic choices"
     },
     {
       "specCode": "8136",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/economics/8136-1.2-resource-allocation-and-sectors.md",
       "path": "gcse/aqa/economics/8136-1.2-resource-allocation-and-sectors.md",
       "tier": "GCSE",
-      "description": "How markets allocate resources, primary, secondary and tertiary sectors, specialisation, division of labour and exchange."
+      "description": "How markets allocate resources, primary, secondary and tertiary sectors, specialisation, division of labour and exchange.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.2",
+      "topicTitle": "Resource allocation, sectors and specialisation"
     },
     {
       "specCode": "8136",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/economics/8136-1.3-prices-demand-supply-equilibrium.md",
       "path": "gcse/aqa/economics/8136-1.3-prices-demand-supply-equilibrium.md",
       "tier": "GCSE",
-      "description": "Demand and supply curves, shifts and movements, equilibrium price, intermarket relationships and elasticity of demand and supply."
+      "description": "Demand and supply curves, shifts and movements, equilibrium price, intermarket relationships and elasticity of demand and supply.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.3",
+      "topicTitle": "How prices are determined: demand, supply and equilibrium"
     },
     {
       "specCode": "8136",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/economics/8136-1.4-production-costs-revenue-profit.md",
       "path": "gcse/aqa/economics/8136-1.4-production-costs-revenue-profit.md",
       "tier": "GCSE",
-      "description": "Fixed and variable costs, total and average cost, revenue, profit, productivity and economies of scale."
+      "description": "Fixed and variable costs, total and average cost, revenue, profit, productivity and economies of scale.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.4",
+      "topicTitle": "Production, costs, revenue and profit"
     },
     {
       "specCode": "8136",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/economics/8136-1.5-competitive-and-concentrated-markets.md",
       "path": "gcse/aqa/economics/8136-1.5-competitive-and-concentrated-markets.md",
       "tier": "GCSE",
-      "description": "Market structures, competition and monopoly power, the labour market and how competition affects producers and consumers."
+      "description": "Market structures, competition and monopoly power, the labour market and how competition affects producers and consumers.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.5",
+      "topicTitle": "Competitive and concentrated markets"
     },
     {
       "specCode": "8136",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/economics/8136-1.6-market-failure-and-externalities.md",
       "path": "gcse/aqa/economics/8136-1.6-market-failure-and-externalities.md",
       "tier": "GCSE",
-      "description": "Misallocation of resources, positive and negative externalities, merit and demerit goods and government responses."
+      "description": "Misallocation of resources, positive and negative externalities, merit and demerit goods and government responses.",
+      "chapterCode": "3.1",
+      "chapterTitle": "How markets work",
+      "topicCode": "3.1.6",
+      "topicTitle": "Market failure and externalities"
     },
     {
       "specCode": "8136",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/economics/8136-2.1-national-economy-interest-rates-and-government-finances.md",
       "path": "gcse/aqa/economics/8136-2.1-national-economy-interest-rates-and-government-finances.md",
       "tier": "GCSE",
-      "description": "Circular flow, interest rates and saving, borrowing, spending and investment, government income and expenditure."
+      "description": "Circular flow, interest rates and saving, borrowing, spending and investment, government income and expenditure.",
+      "chapterCode": "3.2",
+      "chapterTitle": "How the economy works",
+      "topicCode": "3.2.1",
+      "topicTitle": "Introduction to the national economy"
     },
     {
       "specCode": "8136",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/economics/8136-2.2-government-objectives.md",
       "path": "gcse/aqa/economics/8136-2.2-government-objectives.md",
       "tier": "GCSE",
-      "description": "Economic growth, employment and unemployment, inflation, balance of payments and distribution of income, with trade-offs."
+      "description": "Economic growth, employment and unemployment, inflation, balance of payments and distribution of income, with trade-offs.",
+      "chapterCode": "3.2",
+      "chapterTitle": "How the economy works",
+      "topicCode": "3.2.2",
+      "topicTitle": "Government economic objectives"
     },
     {
       "specCode": "8136",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/economics/8136-2.3-managing-the-economy-policy.md",
       "path": "gcse/aqa/economics/8136-2.3-managing-the-economy-policy.md",
       "tier": "GCSE",
-      "description": "Fiscal, monetary and supply-side policy, and policies to correct externalities, with strengths, weaknesses and exam evaluation."
+      "description": "Fiscal, monetary and supply-side policy, and policies to correct externalities, with strengths, weaknesses and exam evaluation.",
+      "chapterCode": "3.2",
+      "chapterTitle": "How the economy works",
+      "topicCode": "3.2.3",
+      "topicTitle": "How the government manages the economy"
     },
     {
       "specCode": "8136",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/economics/8136-2.4-international-trade-globalisation-and-exchange-rates.md",
       "path": "gcse/aqa/economics/8136-2.4-international-trade-globalisation-and-exchange-rates.md",
       "tier": "GCSE",
-      "description": "Why countries trade, exchange rates, free-trade agreements and the European Union, globalisation benefits and drawbacks."
+      "description": "Why countries trade, exchange rates, free-trade agreements and the European Union, globalisation benefits and drawbacks.",
+      "chapterCode": "3.2",
+      "chapterTitle": "How the economy works",
+      "topicCode": "3.2.4",
+      "topicTitle": "International trade and the global economy"
     },
     {
       "specCode": "8136",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/economics/8136-2.5-money-and-financial-markets.md",
       "path": "gcse/aqa/economics/8136-2.5-money-and-financial-markets.md",
       "tier": "GCSE",
-      "description": "Functions of money, banks, building societies and insurance, the financial sector's importance and regulation."
+      "description": "Functions of money, banks, building societies and insurance, the financial sector's importance and regulation.",
+      "chapterCode": "3.2",
+      "chapterTitle": "How the economy works",
+      "topicCode": "3.2.5",
+      "topicTitle": "The role of money and financial markets"
     },
     {
       "specCode": "8136",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/economics/8136-exam-skills.md",
       "path": "gcse/aqa/economics/8136-exam-skills.md",
       "tier": "GCSE",
-      "description": "How 8136/1 and 8136/2 are structured, command words, calculations, drawing diagrams, the 6-, 9- and 15-mark answers and grade boundaries."
+      "description": "How 8136/1 and 8136/2 are structured, command words, calculations, drawing diagrams, the 6-, 9- and 15-mark answers and grade boundaries.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam skills",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam skills: MCQs, calculations, data response and extended answers"
     }
   ]
 }

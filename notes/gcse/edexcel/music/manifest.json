@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Music",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/music/1MU0-course-overview.md",
       "path": "gcse/edexcel/music/1MU0-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How performing, composing and appraising fit together, with marks, timings, set works and revision priorities."
+      "description": "Course Overview and Assessment: How performing, composing and appraising fit together, with marks, timings, set works and revision priorities.",
+      "chapterCode": "1MU0-OVERVIEW",
+      "chapterTitle": "Course Overview, Assessment and Exam Planning",
+      "topicCode": "1MU0-OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Area of Study 1",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/music/1MU0-instrumental-music-1700-1820.md",
       "path": "gcse/edexcel/music/1MU0-instrumental-music-1700-1820.md",
       "tier": "GCSE",
-      "description": "Instrumental Music 1700–1820: Bach's Brandenburg Concerto No. 5, movement 3 and Beethoven's 'Pathétique' Sonata, movement 1, with context, musical elements and comparison."
+      "description": "Instrumental Music 1700–1820: Bach's Brandenburg Concerto No. 5, movement 3 and Beethoven's 'Pathétique' Sonata, movement 1, with context, musical elements and comparison.",
+      "chapterCode": "1MU0-AOS",
+      "chapterTitle": "Areas of Study",
+      "topicCode": "1MU0-AOS1",
+      "topicTitle": "Instrumental Music 1700–1820"
     },
     {
       "specCode": "Area of Study 2",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/music/1MU0-vocal-music.md",
       "path": "gcse/edexcel/music/1MU0-vocal-music.md",
       "tier": "GCSE",
-      "description": "Vocal Music: Purcell's 'Music for a While' and Queen's 'Killer Queen', covering ground bass, word painting, layered vocals, 12/8 groove and harmony."
+      "description": "Vocal Music: Purcell's 'Music for a While' and Queen's 'Killer Queen', covering ground bass, word painting, layered vocals, 12/8 groove and harmony.",
+      "chapterCode": "1MU0-AOS",
+      "chapterTitle": "Areas of Study",
+      "topicCode": "1MU0-AOS2",
+      "topicTitle": "Vocal Music"
     },
     {
       "specCode": "Area of Study 3",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/music/1MU0-music-for-stage-and-screen.md",
       "path": "gcse/edexcel/music/1MU0-music-for-stage-and-screen.md",
       "tier": "GCSE",
-      "description": "Music for Stage and Screen: Schwartz's 'Defying Gravity' from Wicked and John Williams's Star Wars Main Title/Rebel Blockade Runner, with leitmotifs, structure and orchestration."
+      "description": "Music for Stage and Screen: Schwartz's 'Defying Gravity' from Wicked and John Williams's Star Wars Main Title/Rebel Blockade Runner, with leitmotifs, structure and orchestration.",
+      "chapterCode": "1MU0-AOS",
+      "chapterTitle": "Areas of Study",
+      "topicCode": "1MU0-AOS3",
+      "topicTitle": "Music for Stage and Screen"
     },
     {
       "specCode": "Area of Study 4",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/music/1MU0-fusions.md",
       "path": "gcse/edexcel/music/1MU0-fusions.md",
       "tier": "GCSE",
-      "description": "Fusions: Afro Celt Sound System's 'Release' and Esperanza Spalding's 'Samba Em Prelúdio', covering loops, cross-rhythms, bossa nova, jazz harmony and improvisation."
+      "description": "Fusions: Afro Celt Sound System's 'Release' and Esperanza Spalding's 'Samba Em Prelúdio', covering loops, cross-rhythms, bossa nova, jazz harmony and improvisation.",
+      "chapterCode": "1MU0-AOS",
+      "chapterTitle": "Areas of Study",
+      "topicCode": "1MU0-AOS4",
+      "topicTitle": "Fusions"
     },
     {
       "specCode": "Appraising vocabulary",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/music/1MU0-musical-elements-and-vocabulary.md",
       "path": "gcse/edexcel/music/1MU0-musical-elements-and-vocabulary.md",
       "tier": "GCSE",
-      "description": "Musical Elements and Vocabulary: Melody, rhythm, metre, harmony, tonality, texture, structure, dynamics, tempo, timbre and how to write about music."
+      "description": "Musical Elements and Vocabulary: Melody, rhythm, metre, harmony, tonality, texture, structure, dynamics, tempo, timbre and how to write about music.",
+      "chapterCode": "1MU0-AOS",
+      "chapterTitle": "Areas of Study",
+      "topicCode": "1MU0-VOCAB",
+      "topicTitle": "Musical Elements and Vocabulary"
     },
     {
       "specCode": "1MU0/01",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/music/1MU0-performing-music.md",
       "path": "gcse/edexcel/music/1MU0-performing-music.md",
       "tier": "GCSE",
-      "description": "Performing Music (Component 1): Solo and ensemble requirements, marks, difficulty marks, time limits, repertoire choices and recording advice."
+      "description": "Performing Music (Component 1): Solo and ensemble requirements, marks, difficulty marks, time limits, repertoire choices and recording advice.",
+      "chapterCode": "1MU0-PERF",
+      "chapterTitle": "Performing Music (Component 1)",
+      "topicCode": "1MU0-PERF",
+      "topicTitle": "Performing Music"
     },
     {
       "specCode": "1MU0/02",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/music/1MU0-composing-music.md",
       "path": "gcse/edexcel/music/1MU0-composing-music.md",
       "tier": "GCSE",
-      "description": "Composing Music (Component 2): The brief and free compositions, developing motifs, structure, technical control, recording and evaluation."
+      "description": "Composing Music (Component 2): The brief and free compositions, developing motifs, structure, technical control, recording and evaluation.",
+      "chapterCode": "1MU0-COMP",
+      "chapterTitle": "Composing Music (Component 2)",
+      "topicCode": "1MU0-COMP",
+      "topicTitle": "Composing Music"
     },
     {
       "specCode": "1MU0/03",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/music/1MU0-exam-skills-and-command-words.md",
       "path": "gcse/edexcel/music/1MU0-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Section A listening, dictation, melody completion, unfamiliar music and the Section B extended comparison."
+      "description": "Exam Skills and Command Words: Section A listening, dictation, melody completion, unfamiliar music and the Section B extended comparison.",
+      "chapterCode": "1MU0-APP",
+      "chapterTitle": "Appraising Music and Exam Skills",
+      "topicCode": "1MU0-EXAM",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/music/1MU0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/music/1MU0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Timing for Component 3, a weekly revision routine and milestone plans for performing and composing."
+      "description": "Exam Planning and Timing: Timing for Component 3, a weekly revision routine and milestone plans for performing and composing.",
+      "chapterCode": "1MU0-OVERVIEW",
+      "chapterTitle": "Course Overview, Assessment and Exam Planning",
+      "topicCode": "1MU0-PLAN",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

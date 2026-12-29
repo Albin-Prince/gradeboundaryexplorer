@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Religious Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-paper-overview.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-paper-overview.md",
       "tier": "GCSE",
-      "description": "Paper Overview: Religion, Philosophy and Ethics in the Modern World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Paper Overview: Religion, Philosophy and Ethics in the Modern World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J125-00.1",
+      "topicTitle": "Paper Overview: Religion, Philosophy and Ethics in the Modern World"
     },
     {
       "specCode": "J125",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-christianity.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-christianity.md",
       "tier": "GCSE",
-      "description": "Christianity: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Christianity: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125/01",
+      "chapterTitle": "Beliefs and teachings: Christianity, Islam and Judaism",
+      "topicCode": "J125/01.1",
+      "topicTitle": "Christianity: Beliefs and Teachings"
     },
     {
       "specCode": "J125",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-islam.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-islam.md",
       "tier": "GCSE",
-      "description": "Islam: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Islam: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125/01",
+      "chapterTitle": "Beliefs and teachings: Christianity, Islam and Judaism",
+      "topicCode": "J125/01.2",
+      "topicTitle": "Islam: Beliefs and Teachings"
     },
     {
       "specCode": "J125",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-judaism.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-judaism.md",
       "tier": "GCSE",
-      "description": "Judaism: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Judaism: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125/01",
+      "chapterTitle": "Beliefs and teachings: Christianity, Islam and Judaism",
+      "topicCode": "J125/01.3",
+      "topicTitle": "Judaism: Beliefs and Teachings"
     },
     {
       "specCode": "J125",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-relationships-and-dialogue.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-relationships-and-dialogue.md",
       "tier": "GCSE",
-      "description": "Relationships and Dialogue: Sections B and C: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Relationships and Dialogue: Sections B and C: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125/02",
+      "chapterTitle": "Relationships and dialogue: Sections B and C",
+      "topicCode": "J125/02.1",
+      "topicTitle": "Relationships and Dialogue: Sections B and C"
     },
     {
       "specCode": "J125",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/religious-studies-short-course/J125-exam-planning-and-timing.md",
       "path": "gcse/ocr/religious-studies-short-course/J125-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course)."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for OCR GCSE Religious Studies (Short Course).",
+      "chapterCode": "J125-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J125-EX.1",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "English Language",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/english-language/1EN0-paper-1-overview.md",
       "path": "gcse/edexcel/english-language/1EN0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "What Paper 1 tests, question order, marks, timings, what the examiner wants and how to prepare for the reading and imaginative writing sections."
+      "description": "What Paper 1 tests, question order, marks, timings, what the examiner wants and how to prepare for the reading and imaginative writing sections.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1 Overview: Fiction and Imaginative Writing"
     },
     {
       "specCode": "1EN0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/english-language/1EN0-paper-2-overview.md",
       "path": "gcse/edexcel/english-language/1EN0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "What Paper 2 tests, question order, marks, timings, how synthesis differs from comparison and how to approach transactional writing."
+      "description": "What Paper 2 tests, question order, marks, timings, how synthesis differs from comparison and how to approach transactional writing.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2 Overview: Non-fiction and Transactional Writing"
     },
     {
       "specCode": "1EN0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/english-language/1EN0-reading-retrieval.md",
       "path": "gcse/edexcel/english-language/1EN0-reading-retrieval.md",
       "tier": "GCSE",
-      "description": "How to answer the 1-mark and 2-mark retrieval questions on both papers and the 6-mark synthesis question on Paper 2."
+      "description": "How to answer the 1-mark and 2-mark retrieval questions on both papers and the 6-mark synthesis question on Paper 2.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "RETRIEVAL",
+      "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
       "specCode": "1EN0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/english-language/1EN0-reading-language-and-structure.md",
       "path": "gcse/edexcel/english-language/1EN0-reading-language-and-structure.md",
       "tier": "GCSE",
-      "description": "How to analyse language and structure for Paper 1 Q3 and Paper 2 Q3, with methods, examples and mark scheme guidance."
+      "description": "How to analyse language and structure for Paper 1 Q3 and Paper 2 Q3, with methods, examples and mark scheme guidance.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "LANGUAGE-STRUCTURE",
+      "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
       "specCode": "1EN0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/english-language/1EN0-reading-evaluation.md",
       "path": "gcse/edexcel/english-language/1EN0-reading-evaluation.md",
       "tier": "GCSE",
-      "description": "How to make a critical judgement and support it with references for the 15-mark evaluation questions on Paper 1 and Paper 2."
+      "description": "How to make a critical judgement and support it with references for the 15-mark evaluation questions on Paper 1 and Paper 2.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "EVALUATION",
+      "topicTitle": "Reading: Evaluation"
     },
     {
       "specCode": "1EN0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/english-language/1EN0-reading-comparison.md",
       "path": "gcse/edexcel/english-language/1EN0-reading-comparison.md",
       "tier": "GCSE",
-      "description": "How to answer Paper 2 Q7(a) synthesis and Q7(b) comparison of writers' ideas, perspectives and methods."
+      "description": "How to answer Paper 2 Q7(a) synthesis and Q7(b) comparison of writers' ideas, perspectives and methods.",
+      "chapterCode": "READING",
+      "chapterTitle": "Reading skills",
+      "topicCode": "COMPARISON",
+      "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
       "specCode": "1EN0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/english-language/1EN0-creative-writing.md",
       "path": "gcse/edexcel/english-language/1EN0-creative-writing.md",
       "tier": "GCSE",
-      "description": "Planning, structure, imagery, openings and accurate writing for the Paper 1 Section B imaginative writing task."
+      "description": "Planning, structure, imagery, openings and accurate writing for the Paper 1 Section B imaginative writing task.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "CREATIVE-WRITING",
+      "topicTitle": "Creative Writing"
     },
     {
       "specCode": "1EN0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/english-language/1EN0-transactional-writing.md",
       "path": "gcse/edexcel/english-language/1EN0-transactional-writing.md",
       "tier": "GCSE",
-      "description": "Purpose, audience and form, structure, rhetoric and form conventions for Paper 2 Section B transactional writing."
+      "description": "Purpose, audience and form, structure, rhetoric and form conventions for Paper 2 Section B transactional writing.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "TRANSACTIONAL-WRITING",
+      "topicTitle": "Transactional Writing"
     },
     {
       "specCode": "1EN0",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/english-language/1EN0-writing-accuracy.md",
       "path": "gcse/edexcel/english-language/1EN0-writing-accuracy.md",
       "tier": "GCSE",
-      "description": "Sentence variety, punctuation, grammar, spelling strategies and proofreading for the AO6 marks on both writing tasks."
+      "description": "Sentence variety, punctuation, grammar, spelling strategies and proofreading for the AO6 marks on both writing tasks.",
+      "chapterCode": "WRITING",
+      "chapterTitle": "Writing skills",
+      "topicCode": "ACCURACY",
+      "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
       "specCode": "1EN0",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/english-language/1EN0-spoken-language.md",
       "path": "gcse/edexcel/english-language/1EN0-spoken-language.md",
       "tier": "GCSE",
-      "description": "How the separate Spoken Language endorsement works, planning a presentation, handling questions and the Pass, Merit and Distinction criteria."
+      "description": "How the separate Spoken Language endorsement works, planning a presentation, handling questions and the Pass, Merit and Distinction criteria.",
+      "chapterCode": "SPOKEN",
+      "chapterTitle": "Spoken language",
+      "topicCode": "SPOKEN-LANGUAGE",
+      "topicTitle": "Spoken Language Endorsement"
     },
     {
       "specCode": "1EN0",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/english-language/1EN0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/english-language/1EN0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Timing plans for Paper 1 and Paper 2, planning methods, checkpoints and how good timing protects every assessment objective."
+      "description": "Timing plans for Paper 1 and Paper 2, planning methods, checkpoints and how good timing protects every assessment objective.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam practice",
+      "topicCode": "EXAM-PLANNING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Food Preparation and Nutrition",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-course-overview.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper and the two non-exam assessment tasks fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper and the two non-exam assessment tasks fit together, with marks, timings and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "8585",
+      "topicTitle": "Course overview and assessment"
     },
     {
       "specCode": "Section 1",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-nutrition-and-health.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-nutrition-and-health.md",
       "tier": "GCSE",
-      "description": "Food, Nutrition and Health: Macronutrients, micronutrients, energy and nutritional needs across life stages, diet-related health and balanced diets."
+      "description": "Food, Nutrition and Health: Macronutrients, micronutrients, energy and nutritional needs across life stages, diet-related health and balanced diets.",
+      "chapterCode": "SEC1",
+      "chapterTitle": "Section 1: Food, nutrition and health",
+      "topicCode": "SEC1",
+      "topicTitle": "Food, nutrition and health"
     },
     {
       "specCode": "Section 2",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-science.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-science.md",
       "tier": "GCSE",
-      "description": "Food Science: Cooking methods, heat transfer, and the functional and chemical properties of ingredients such as proteins, carbohydrates and fats."
+      "description": "Food Science: Cooking methods, heat transfer, and the functional and chemical properties of ingredients such as proteins, carbohydrates and fats.",
+      "chapterCode": "SEC2",
+      "chapterTitle": "Section 2: Food science",
+      "topicCode": "SEC2",
+      "topicTitle": "Food science"
     },
     {
       "specCode": "Section 3",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-safety.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-safety.md",
       "tier": "GCSE",
-      "description": "Food Safety: Microorganisms, food poisoning, food storage, temperatures, cross-contamination, personal hygiene and kitchen safety."
+      "description": "Food Safety: Microorganisms, food poisoning, food storage, temperatures, cross-contamination, personal hygiene and kitchen safety.",
+      "chapterCode": "SEC3",
+      "chapterTitle": "Section 3: Food safety",
+      "topicCode": "SEC3",
+      "topicTitle": "Food safety"
     },
     {
       "specCode": "Section 4",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-choice.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-choice.md",
       "tier": "GCSE",
-      "description": "Food Choice: Factors that affect food choice, including culture, religion, cost, availability, health, ethics, advertising and food labelling."
+      "description": "Food Choice: Factors that affect food choice, including culture, religion, cost, availability, health, ethics, advertising and food labelling.",
+      "chapterCode": "SEC4",
+      "chapterTitle": "Section 4: Food choice",
+      "topicCode": "SEC4",
+      "topicTitle": "Food choice"
     },
     {
       "specCode": "Section 5",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-provenance.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-provenance.md",
       "tier": "GCSE",
-      "description": "Food Provenance and Sustainability: Where food comes from, food miles, seasonality, farming, processing, food waste, fair trade and environmental impact."
+      "description": "Food Provenance and Sustainability: Where food comes from, food miles, seasonality, farming, processing, food waste, fair trade and environmental impact.",
+      "chapterCode": "SEC5",
+      "chapterTitle": "Section 5: Food provenance and sustainability",
+      "topicCode": "SEC5",
+      "topicTitle": "Food provenance and sustainability"
     },
     {
       "specCode": "Food preparation skills",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-food-preparation-skills.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-food-preparation-skills.md",
       "tier": "GCSE",
-      "description": "Food Preparation Skills and Cooking Methods: Knife skills, weighing and measuring, equipment, cooking methods, sauce making, dough, raising agents, setting mixtures and presentation."
+      "description": "Food Preparation Skills and Cooking Methods: Knife skills, weighing and measuring, equipment, cooking methods, sauce making, dough, raising agents, setting mixtures and presentation.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Food preparation skills",
+      "topicCode": "PREP",
+      "topicTitle": "Food preparation skills and cooking methods"
     },
     {
       "specCode": "NEA Tasks 1 and 2",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-nea-food-investigation-and-preparation.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-nea-food-investigation-and-preparation.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Food Investigation and Food Preparation: How to plan, carry out, record and evaluate the food investigation and food preparation assessment tasks."
+      "description": "Non-Exam Assessment: Food Investigation and Food Preparation: How to plan, carry out, record and evaluate the food investigation and food preparation assessment tasks.",
+      "chapterCode": "NEA",
+      "chapterTitle": "Non-exam assessment",
+      "topicCode": "NEA",
+      "topicTitle": "Food investigation and food preparation"
     },
     {
       "specCode": "8585/W",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-exam-skills-and-command-words.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, data questions and applied food examples."
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, data questions and applied food examples.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "8585/W",
+      "topicTitle": "Exam skills and command words"
     },
     {
       "specCode": "All components",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/food-preparation-and-nutrition/8585-exam-planning-and-timing.md",
       "path": "gcse/aqa/food-preparation-and-nutrition/8585-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, NEA milestones and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, NEA milestones and final checks.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and exam preparation",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam planning and timing"
     }
   ]
 }

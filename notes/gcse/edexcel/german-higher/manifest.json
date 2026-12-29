@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "German",
@@ -15,7 +15,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-course-overview.md",
       "path": "gcse/edexcel/german-higher/1GN1H-course-overview.md",
       "tier": "Higher",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "1GN1H",
@@ -25,7 +29,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-my-personal-world.md",
       "path": "gcse/edexcel/german-higher/1GN1H-my-personal-world.md",
       "tier": "Higher",
-      "description": "My Personal World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "My Personal World: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-1",
+      "topicTitle": "My Personal World"
     },
     {
       "specCode": "1GN1H",
@@ -35,7 +43,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-lifestyle-and-wellbeing.md",
       "path": "gcse/edexcel/german-higher/1GN1H-lifestyle-and-wellbeing.md",
       "tier": "Higher",
-      "description": "Lifestyle and Wellbeing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Lifestyle and Wellbeing: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-2",
+      "topicTitle": "Lifestyle and Wellbeing"
     },
     {
       "specCode": "1GN1H",
@@ -45,7 +57,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-my-neighbourhood.md",
       "path": "gcse/edexcel/german-higher/1GN1H-my-neighbourhood.md",
       "tier": "Higher",
-      "description": "My Neighbourhood: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "My Neighbourhood: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-3",
+      "topicTitle": "My Neighbourhood"
     },
     {
       "specCode": "1GN1H",
@@ -55,7 +71,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-media-and-technology.md",
       "path": "gcse/edexcel/german-higher/1GN1H-media-and-technology.md",
       "tier": "Higher",
-      "description": "Media and Technology: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Media and Technology: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-4",
+      "topicTitle": "Media and Technology"
     },
     {
       "specCode": "1GN1H",
@@ -65,7 +85,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-studying-and-my-future.md",
       "path": "gcse/edexcel/german-higher/1GN1H-studying-and-my-future.md",
       "tier": "Higher",
-      "description": "Studying and My Future: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Studying and My Future: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-5",
+      "topicTitle": "Studying and My Future"
     },
     {
       "specCode": "1GN1H",
@@ -75,7 +99,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-travel-and-tourism.md",
       "path": "gcse/edexcel/german-higher/1GN1H-travel-and-tourism.md",
       "tier": "Higher",
-      "description": "Travel and Tourism: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Travel and Tourism: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes and topics",
+      "topicCode": "THEME-6",
+      "topicTitle": "Travel and Tourism"
     },
     {
       "specCode": "1GN1H",
@@ -85,7 +113,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-paper-1-speaking.md",
       "path": "gcse/edexcel/german-higher/1GN1H-paper-1-speaking.md",
       "tier": "Higher",
-      "description": "Paper 1: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Paper 1: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1: Speaking Exam Technique"
     },
     {
       "specCode": "1GN1H",
@@ -95,7 +127,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-paper-2-listening.md",
       "path": "gcse/edexcel/german-higher/1GN1H-paper-2-listening.md",
       "tier": "Higher",
-      "description": "Paper 2: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Paper 2: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2: Listening Exam Technique"
     },
     {
       "specCode": "1GN1H",
@@ -105,7 +141,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-paper-3-reading.md",
       "path": "gcse/edexcel/german-higher/1GN1H-paper-3-reading.md",
       "tier": "Higher",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
       "specCode": "1GN1H",
@@ -115,7 +155,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-paper-4-writing.md",
       "path": "gcse/edexcel/german-higher/1GN1H-paper-4-writing.md",
       "tier": "Higher",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "EXAMS",
+      "chapterTitle": "Exam technique",
+      "topicCode": "PAPER-4",
+      "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
       "specCode": "1GN1H",
@@ -125,7 +169,11 @@
       "file": "gcse/edexcel/german-higher/1GN1H-grammar-and-vocabulary-guide.md",
       "path": "gcse/edexcel/german-higher/1GN1H-grammar-and-vocabulary-guide.md",
       "tier": "Higher",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for Edexcel GCSE German (Higher).",
+      "chapterCode": "GRAMMAR",
+      "chapterTitle": "Grammar and vocabulary",
+      "topicCode": "GRAMMAR",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

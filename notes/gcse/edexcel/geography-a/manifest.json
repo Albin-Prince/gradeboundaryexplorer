@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Geography",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-paper-1-overview.md",
       "path": "gcse/edexcel/geography-a/1GA0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 structure, 2026 timing, sections, question tariffs, optional landscapes, assessment objectives and model answer for Edexcel Geography A."
+      "description": "Paper 1 structure, 2026 timing, sections, question tariffs, optional landscapes, assessment objectives and model answer for Edexcel Geography A.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1 Overview: The Physical Environment"
     },
     {
       "specCode": "1GA0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-paper-2-overview.md",
       "path": "gcse/edexcel/geography-a/1GA0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 structure, section marks, case studies, energy and water options, SPaG location and exam-style model answer."
+      "description": "Paper 2 structure, section marks, case studies, energy and water options, SPaG location and exam-style model answer.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2 Overview: The Human Environment"
     },
     {
       "specCode": "1GA0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-paper-3-overview.md",
       "path": "gcse/edexcel/geography-a/1GA0-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Paper 3 fieldwork and UK Challenges structure, section marks, enquiry process and how to answer the 12-mark discussion question."
+      "description": "Paper 3 fieldwork and UK Challenges structure, section marks, enquiry process and how to answer the 12-mark discussion question.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3 Overview: Geographical Investigations and UK Challenges"
     },
     {
       "specCode": "1GA0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-changing-landscapes-uk.md",
       "path": "gcse/edexcel/geography-a/1GA0-changing-landscapes-uk.md",
       "tier": "GCSE",
-      "description": "UK geology, coastal, river and glaciated upland processes, landforms, named landscapes, management and 8-mark exam guidance."
+      "description": "UK geology, coastal, river and glaciated upland processes, landforms, named landscapes, management and 8-mark exam guidance.",
+      "chapterCode": "PHYSICAL",
+      "chapterTitle": "Paper 1: The physical environment",
+      "topicCode": "CHANGING-LANDSCAPES",
+      "topicTitle": "Changing Landscapes of the UK"
     },
     {
       "specCode": "1GA0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-weather-hazards-and-climate-change.md",
       "path": "gcse/edexcel/geography-a/1GA0-weather-hazards-and-climate-change.md",
       "tier": "GCSE",
-      "description": "Atmospheric circulation, past and human-caused climate change, tropical cyclones, drought and named developed and developing country case studies."
+      "description": "Atmospheric circulation, past and human-caused climate change, tropical cyclones, drought and named developed and developing country case studies.",
+      "chapterCode": "PHYSICAL",
+      "chapterTitle": "Paper 1: The physical environment",
+      "topicCode": "WEATHER-HAZARDS",
+      "topicTitle": "Weather Hazards and Climate Change"
     },
     {
       "specCode": "1GA0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-ecosystems-biodiversity-and-management.md",
       "path": "gcse/edexcel/geography-a/1GA0-ecosystems-biodiversity-and-management.md",
       "tier": "GCSE",
-      "description": "Global biomes, UK and marine ecosystems, tropical rainforest and deciduous woodland case studies, nutrient cycles and sustainable management."
+      "description": "Global biomes, UK and marine ecosystems, tropical rainforest and deciduous woodland case studies, nutrient cycles and sustainable management.",
+      "chapterCode": "PHYSICAL",
+      "chapterTitle": "Paper 1: The physical environment",
+      "topicCode": "ECOSYSTEMS",
+      "topicTitle": "Ecosystems, Biodiversity and Management"
     },
     {
       "specCode": "1GA0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-changing-cities.md",
       "path": "gcse/edexcel/geography-a/1GA0-changing-cities.md",
       "tier": "GCSE",
-      "description": "Global and UK urbanisation, London and Lagos case studies, urban structure, migration, inequality, sustainability and 8-mark evaluation guidance."
+      "description": "Global and UK urbanisation, London and Lagos case studies, urban structure, migration, inequality, sustainability and 8-mark evaluation guidance.",
+      "chapterCode": "HUMAN",
+      "chapterTitle": "Paper 2: The human environment",
+      "topicCode": "CHANGING-CITIES",
+      "topicTitle": "Changing Cities"
     },
     {
       "specCode": "1GA0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-global-development.md",
       "path": "gcse/edexcel/geography-a/1GA0-global-development.md",
       "tier": "GCSE",
-      "description": "Development measures, uneven development, aid and trade, top-down and bottom-up strategies, and India as a named emerging country case study."
+      "description": "Development measures, uneven development, aid and trade, top-down and bottom-up strategies, and India as a named emerging country case study.",
+      "chapterCode": "HUMAN",
+      "chapterTitle": "Paper 2: The human environment",
+      "topicCode": "GLOBAL-DEVELOPMENT",
+      "topicTitle": "Global Development"
     },
     {
       "specCode": "1GA0",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-resource-management.md",
       "path": "gcse/edexcel/geography-a/1GA0-resource-management.md",
       "tier": "GCSE",
-      "description": "Global food, energy and water distribution plus both Paper 2 options: energy resource management and water resource management with UK and Kenya examples."
+      "description": "Global food, energy and water distribution plus both Paper 2 options: energy resource management and water resource management with UK and Kenya examples.",
+      "chapterCode": "HUMAN",
+      "chapterTitle": "Paper 2: The human environment",
+      "topicCode": "RESOURCE-MANAGEMENT",
+      "topicTitle": "Resource Management"
     },
     {
       "specCode": "1GA0",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-fieldwork-and-uk-challenges.md",
       "path": "gcse/edexcel/geography-a/1GA0-fieldwork-and-uk-challenges.md",
       "tier": "GCSE",
-      "description": "Physical and human fieldwork methods, enquiry stages, data analysis and evaluation, plus the four UK Challenges themes on Paper 3."
+      "description": "Physical and human fieldwork methods, enquiry stages, data analysis and evaluation, plus the four UK Challenges themes on Paper 3.",
+      "chapterCode": "INVESTIGATIONS",
+      "chapterTitle": "Paper 3: Geographical investigations and UK challenges",
+      "topicCode": "FIELDWORK",
+      "topicTitle": "Fieldwork and UK Challenges"
     },
     {
       "specCode": "1GA0",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-case-studies.md",
       "path": "gcse/edexcel/geography-a/1GA0-case-studies.md",
       "tier": "GCSE",
-      "description": "Learnable named examples for every unit: Holderness, River Tees, Lake District, Katrina, Haiyan, California, Ethiopia, Amazon, Epping Forest, London, Lagos, India, UK and Kenya."
+      "description": "Learnable named examples for every unit: Holderness, River Tees, Lake District, Katrina, Haiyan, California, Ethiopia, Amazon, Epping Forest, London, Lagos, India, UK and Kenya.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Case studies and exam practice",
+      "topicCode": "CASE-STUDIES",
+      "topicTitle": "Case Studies: Named Examples to Learn"
     },
     {
       "specCode": "1GA0",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/geography-a/1GA0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/geography-a/1GA0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Three-paper timing plans, command words, calculation and map skills, extended-answer structures and a model 8-mark answer for Edexcel Geography A."
+      "description": "Three-paper timing plans, command words, calculation and map skills, extended-answer structures and a model 8-mark answer for Edexcel Geography A.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Case studies and exam practice",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

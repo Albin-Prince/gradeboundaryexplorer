@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR B",
   "subject": "Biology",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr-b/biology/b1-you-and-your-genes.md",
       "path": "gcse/ocr-b/biology/b1-you-and-your-genes.md",
       "tier": "Combined and Separate",
-      "description": "DNA, genes and the genome, protein synthesis, genetic inheritance and crosses, sex determination, gene technology and genetic testing."
+      "description": "DNA, genes and the genome, protein synthesis, genetic inheritance and crosses, sex determination, gene technology and genetic testing.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B1",
+      "topicTitle": "You and Your Genes"
     },
     {
       "specCode": "B2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr-b/biology/b2-keeping-healthy.md",
       "path": "gcse/ocr-b/biology/b2-keeping-healthy.md",
       "tier": "Combined and Separate",
-      "description": "Communicable diseases, body defences, vaccination, lifestyle and health, treating disease, drug trials and PAG 6 and PAG 7."
+      "description": "Communicable diseases, body defences, vaccination, lifestyle and health, treating disease, drug trials and PAG 6 and PAG 7.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B2",
+      "topicTitle": "Keeping Healthy"
     },
     {
       "specCode": "B3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr-b/biology/b3-living-together-food-and-ecosystems.md",
       "path": "gcse/ocr-b/biology/b3-living-together-food-and-ecosystems.md",
       "tier": "Combined and Separate",
-      "description": "Photosynthesis, limiting factors, transport in plants, transport across membranes, ecosystems, biomass, decomposition and field sampling."
+      "description": "Photosynthesis, limiting factors, transport in plants, transport across membranes, ecosystems, biomass, decomposition and field sampling.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B3",
+      "topicTitle": "Living Together – Food and Ecosystems"
     },
     {
       "specCode": "B4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr-b/biology/b4-using-food-and-controlling-growth.md",
       "path": "gcse/ocr-b/biology/b4-using-food-and-controlling-growth.md",
       "tier": "Combined and Separate",
-      "description": "Aerobic and anaerobic respiration, electron microscopy, cell cycle, mitosis, meiosis, stem cells and plant growth hormones."
+      "description": "Aerobic and anaerobic respiration, electron microscopy, cell cycle, mitosis, meiosis, stem cells and plant growth hormones.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B4",
+      "topicTitle": "Using Food and Controlling Growth"
     },
     {
       "specCode": "B5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr-b/biology/b5-the-human-body-staying-alive.md",
       "path": "gcse/ocr-b/biology/b5-the-human-body-staying-alive.md",
       "tier": "Combined and Separate",
-      "description": "Exchange surfaces, heart and blood vessels, nervous system, reflexes, hormones, homeostasis, reproduction hormones, diabetes and the eye."
+      "description": "Exchange surfaces, heart and blood vessels, nervous system, reflexes, hormones, homeostasis, reproduction hormones, diabetes and the eye.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B5",
+      "topicTitle": "The Human Body – Staying Alive"
     },
     {
       "specCode": "B6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr-b/biology/b6-life-on-earth-past-present-and-future.md",
       "path": "gcse/ocr-b/biology/b6-life-on-earth-past-present-and-future.md",
       "tier": "Combined and Separate",
-      "description": "Natural selection, evidence for evolution, sexual and asexual reproduction, classification and biodiversity conservation."
+      "description": "Natural selection, evidence for evolution, sexual and asexual reproduction, classification and biodiversity conservation.",
+      "chapterCode": "B1-B6",
+      "chapterTitle": "Biology content (B1–B6)",
+      "topicCode": "B6",
+      "topicTitle": "Life on Earth – Past, Present and Future"
     },
     {
       "specCode": "B7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr-b/biology/b7-ideas-about-science.md",
       "path": "gcse/ocr-b/biology/b7-ideas-about-science.md",
       "tier": "Combined and Separate",
-      "description": "Scientific investigations, variables, data analysis, uncertainty, correlation, peer review and how science and technology affect society."
+      "description": "Scientific investigations, variables, data analysis, uncertainty, correlation, peer review and how science and technology affect society.",
+      "chapterCode": "B7-B8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "B7",
+      "topicTitle": "Ideas about Science"
     },
     {
       "specCode": "B8",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr-b/biology/b8-practical-skills.md",
       "path": "gcse/ocr-b/biology/b8-practical-skills.md",
       "tier": "Combined and Separate",
-      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, safety, and summaries of Biology PAGs 1–8 and J260 PAGs B1–B5."
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, safety, and summaries of Biology PAGs 1–8 and J260 PAGs B1–B5.",
+      "chapterCode": "B7-B8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "B8",
+      "topicTitle": "Practical Skills"
     }
   ]
 }

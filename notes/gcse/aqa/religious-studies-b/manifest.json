@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Religious Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-paper-1-overview.md",
       "path": "gcse/aqa/religious-studies-b/8063-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Catholic Christianity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Paper 1 Overview: Catholic Christianity: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "OVERVIEWS",
+      "chapterTitle": "Course and Paper Overviews",
+      "topicCode": "PAPER-1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview: Catholic Christianity"
     },
     {
       "specCode": "8063",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-paper-2-overview.md",
       "path": "gcse/aqa/religious-studies-b/8063-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Perspectives on Faith: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Paper 2 Overview: Perspectives on Faith: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "OVERVIEWS",
+      "chapterTitle": "Course and Paper Overviews",
+      "topicCode": "PAPER-2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview: Perspectives on Faith"
     },
     {
       "specCode": "8063",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-catholic-christianity-beliefs.md",
       "path": "gcse/aqa/religious-studies-b/8063-catholic-christianity-beliefs.md",
       "tier": "GCSE",
-      "description": "Catholic Christianity: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Catholic Christianity: Beliefs and Teachings: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Catholic Christianity",
+      "topicCode": "CATHOLIC-BELIEFS-TEACHINGS",
+      "topicTitle": "Catholic Christianity: Beliefs and Teachings"
     },
     {
       "specCode": "8063",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-catholic-christianity-practices.md",
       "path": "gcse/aqa/religious-studies-b/8063-catholic-christianity-practices.md",
       "tier": "GCSE",
-      "description": "Catholic Christianity: Practices and Ways of Life: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Catholic Christianity: Practices and Ways of Life: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Catholic Christianity",
+      "topicCode": "CATHOLIC-PRACTICES",
+      "topicTitle": "Catholic Christianity: Practices and Ways of Life"
     },
     {
       "specCode": "8063",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-islam.md",
       "path": "gcse/aqa/religious-studies-b/8063-islam.md",
       "tier": "GCSE",
-      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "ISLAM",
+      "topicTitle": "Islam: Beliefs, Teachings and Practices"
     },
     {
       "specCode": "8063",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-judaism.md",
       "path": "gcse/aqa/religious-studies-b/8063-judaism.md",
       "tier": "GCSE",
-      "description": "Judaism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Judaism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "JUDAISM",
+      "topicTitle": "Judaism: Beliefs, Teachings and Practices"
     },
     {
       "specCode": "8063",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-theme-a-religion-relationships-and-families.md",
       "path": "gcse/aqa/religious-studies-b/8063-theme-a-religion-relationships-and-families.md",
       "tier": "GCSE",
-      "description": "Theme A: Religion, Relationships and Families: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Theme A: Religion, Relationships and Families: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "THEME-A",
+      "topicTitle": "Theme A: Religion, Relationships and Families"
     },
     {
       "specCode": "8063",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-theme-b-religion-peace-and-conflict.md",
       "path": "gcse/aqa/religious-studies-b/8063-theme-b-religion-peace-and-conflict.md",
       "tier": "GCSE",
-      "description": "Theme B: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Theme B: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "THEME-B",
+      "topicTitle": "Theme B: Religion, Peace and Conflict"
     },
     {
       "specCode": "8063",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-theme-c-religion-human-rights-and-social-justice.md",
       "path": "gcse/aqa/religious-studies-b/8063-theme-c-religion-human-rights-and-social-justice.md",
       "tier": "GCSE",
-      "description": "Theme C: Religion, Human Rights and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Theme C: Religion, Human Rights and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "THEME-C",
+      "topicTitle": "Theme C: Religion, Human Rights and Social Justice"
     },
     {
       "specCode": "8063",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-st-marks-gospel.md",
       "path": "gcse/aqa/religious-studies-b/8063-st-marks-gospel.md",
       "tier": "GCSE",
-      "description": "St Mark's Gospel: Textual Themes D and E: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "St Mark's Gospel: Textual Themes D and E: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Perspectives on Faith",
+      "topicCode": "THEME-D-E",
+      "topicTitle": "St Mark's Gospel: Textual Themes D and E"
     },
     {
       "specCode": "8063",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/religious-studies-b/8063-exam-planning-and-timing.md",
       "path": "gcse/aqa/religious-studies-b/8063-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies B.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "PLANNING-TIMING",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

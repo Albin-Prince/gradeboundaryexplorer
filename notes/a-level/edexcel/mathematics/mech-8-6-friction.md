@@ -1,34 +1,23 @@
-**Specification:** Pearson Edexcel A-Level Mathematics (9MA0), Issue 4 — Paper 3, Mechanics Topic 8 Forces and Newton's laws (8.6)
+**Specification:** Pearson Edexcel A-Level Mathematics (9MA0), Issue 4 — Paper 3, Section B Mechanics, Topic 8 Forces and Newton's laws (8.6)
 
-## 1. The friction model
+## 1. Key facts
 
-Friction acts along a rough surface, opposing relative motion or the tendency to move. The normal reaction $R$ acts perpendicular to the surface. The simple friction model uses a **coefficient of friction** $\mu$:
+- Friction acts parallel to a surface and opposes relative motion or tendency to move. The limiting friction model is $F_f\le\mu R$; when the body is on the point of moving, $F_f=\mu R$.
+- The coefficient of friction $\mu$ is dimensionless. Friction is not always equal to $\mu R$; that is the maximum possible value.
+- On a rough inclined plane at the point of sliding, $\mu=\tan\theta$ where $\theta$ is the angle of the slope.
 
-- If the particle is **moving**, kinetic friction takes its maximum (limiting) value: $F=\mu R$ and acts opposite to the direction of motion.
-- If the particle is in **equilibrium** (static), friction can take any value up to the limiting value: $F\le\mu R$, adjusted to balance the other forces.
-- **Limiting friction** occurs when the particle is on the point of moving: $F=\mu R$.
-- A **smooth** surface has $\mu=0$, so there is no friction.
+## 2. Worked example
 
-Friction is independent of contact area and (in this model) of speed.
+A 10 kg box rests on a rough horizontal floor with $\mu=0.4$. The normal reaction is $R=10g=98$ N, so limiting friction is $0.4(98)=39.2$ N. A horizontal push of 25 N is less than 39.2 N, so the box stays at rest and friction is 25 N (not 39.2 N).
 
-## 2. Motion on a rough horizontal surface
+## 3. Exam tip
 
-For a block pulled horizontally by force $P$ on a rough horizontal plane: vertically, $R=mg$ (when there is no vertical component of $P$); horizontally, $P-F=ma$ with $F=\mu R$ while moving. If $P$ is at angle $\theta$ above horizontal, resolve vertically and include any vertical component in both $R$ and friction: $R+P\sin\theta=mg$ (if the force tends to lift the block), so $R=mg-P\sin\theta$, and the horizontal equation is $P\cos\theta-F=ma$.
+First determine whether the body is moving, on the point of moving, or stationary with friction below the limiting value.
 
-On a rough inclined plane at angle $\theta$: perpendicular to the plane, $R=mg\cos\theta$; parallel to the plane, gravity contributes $mg\sin\theta$ down the slope and friction opposes motion or tendency of motion. When moving down the slope, $mg\sin\theta-F=ma$ with $F=\mu mg\cos\theta$; when moving up the slope, friction acts down the slope along with gravity.
+## 4. Common mistake
 
-## 3. Worked example
+Do not always set $F_f=\mu R$ for a stationary object; friction only takes the value needed for equilibrium up to the limit.
 
-A 5 kg box is pulled across a rough horizontal floor with $\mu=0.25$ by a horizontal force of 20 N. Then $R=5\times9.8=49$ N and limiting friction is $F=\mu R=0.25\times49=12.25$ N. Since the applied force exceeds limiting friction, the box moves, and
+## 5. Specification link
 
-$$a=\frac{20-12.25}{5}=1.55\text{ m s}^{-2}.$$
-
-If instead the applied force were 10 N, it would not exceed 12.25 N, so the box would remain at rest with friction 10 N balancing the applied force.
-
-## 4. Exam tips and common mistakes
-
-- Decide whether the particle is moving, on the point of moving, or stationary; this determines whether $F=\mu R$ or $F\le\mu R$.
-- Friction opposes motion or the tendency to move, not necessarily the applied force.
-- On an incline, calculate $R$ perpendicular to the slope; $R$ is not $mg$ unless the surface is horizontal.
-- A vertical component of an applied force changes $R$.
-- Include friction on each connected particle where the surface is rough.
+[Pearson Edexcel 9MA0 specification, Issue 4](https://qualifications.pearson.com/content/dam/pdf/A%20Level/Mathematics/2017/specification-and-sample-assesment/a-level-l3-mathematics-specification-issue4.pdf) — read the official content statement and guidance for this sub-point.

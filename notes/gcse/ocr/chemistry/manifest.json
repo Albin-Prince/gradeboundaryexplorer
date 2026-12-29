@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Chemistry",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/chemistry/c1-particles.md",
       "path": "gcse/ocr/chemistry/c1-particles.md",
       "tier": "Combined and Separate",
-      "description": "Particle model, states of matter, density, gas pressure, atomic structure, isotopes and electron arrangement."
+      "description": "Particle model, states of matter, density, gas pressure, atomic structure, isotopes and electron arrangement.",
+      "chapterCode": "C1",
+      "chapterTitle": "C1 Particles",
+      "topicCode": "C1.1",
+      "topicTitle": "Particles"
     },
     {
       "specCode": "C2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/chemistry/c2-elements-compounds-and-mixtures.md",
       "path": "gcse/ocr/chemistry/c2-elements-compounds-and-mixtures.md",
       "tier": "Combined and Separate",
-      "description": "Purity, separating mixtures, ionic, covalent and metallic bonding, properties of materials and nanoparticles."
+      "description": "Purity, separating mixtures, ionic, covalent and metallic bonding, properties of materials and nanoparticles.",
+      "chapterCode": "C2",
+      "chapterTitle": "C2 Elements, compounds and mixtures",
+      "topicCode": "C2.1",
+      "topicTitle": "Elements, Compounds and Mixtures"
     },
     {
       "specCode": "C3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/chemistry/c3-chemical-reactions.md",
       "path": "gcse/ocr/chemistry/c3-chemical-reactions.md",
       "tier": "Combined and Separate",
-      "description": "Equations, moles, energetics, reaction types, gas tests, making salts and electrolysis."
+      "description": "Equations, moles, energetics, reaction types, gas tests, making salts and electrolysis.",
+      "chapterCode": "C3",
+      "chapterTitle": "C3 Chemical reactions",
+      "topicCode": "C3.1",
+      "topicTitle": "Chemical Reactions"
     },
     {
       "specCode": "C4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/chemistry/c4-predicting-and-identifying-reactions-and-products.md",
       "path": "gcse/ocr/chemistry/c4-predicting-and-identifying-reactions-and-products.md",
       "tier": "Combined and Separate",
-      "description": "Periodic trends, Groups 1, 7 and 0, transition metals, reactivity series, displacement reactions and ion tests."
+      "description": "Periodic trends, Groups 1, 7 and 0, transition metals, reactivity series, displacement reactions and ion tests.",
+      "chapterCode": "C4",
+      "chapterTitle": "C4 Predicting and identifying reactions and products",
+      "topicCode": "C4.1",
+      "topicTitle": "Predicting and Identifying Reactions and Products"
     },
     {
       "specCode": "C5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/chemistry/c5-monitoring-and-controlling-chemical-reactions.md",
       "path": "gcse/ocr/chemistry/c5-monitoring-and-controlling-chemical-reactions.md",
       "tier": "Combined and Separate",
-      "description": "Titration, concentration, yield and atom economy, rates of reaction, collision theory and equilibria."
+      "description": "Titration, concentration, yield and atom economy, rates of reaction, collision theory and equilibria.",
+      "chapterCode": "C5",
+      "chapterTitle": "C5 Monitoring and controlling chemical reactions",
+      "topicCode": "C5.1",
+      "topicTitle": "Monitoring and Controlling Chemical Reactions"
     },
     {
       "specCode": "C6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/chemistry/c6-global-challenges.md",
       "path": "gcse/ocr/chemistry/c6-global-challenges.md",
       "tier": "Combined and Separate",
-      "description": "Water, life cycle assessment, Haber and Contact processes, materials, crude oil, organic chemistry and Earth systems."
+      "description": "Water, life cycle assessment, Haber and Contact processes, materials, crude oil, organic chemistry and Earth systems.",
+      "chapterCode": "C6",
+      "chapterTitle": "C6 Global challenges",
+      "topicCode": "C6.1",
+      "topicTitle": "Global Challenges"
     },
     {
       "specCode": "C7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/chemistry/c7-practical-skills.md",
       "path": "gcse/ocr/chemistry/c7-practical-skills.md",
       "tier": "Combined and Separate",
-      "description": "Working scientifically, data and uncertainty, safety and summaries of the eight J248 PAGs and five J250 chemistry PAGs."
+      "description": "Working scientifically, data and uncertainty, safety and summaries of the eight J248 PAGs and five J250 chemistry PAGs.",
+      "chapterCode": "C7",
+      "chapterTitle": "C7 Practical skills",
+      "topicCode": "C7.1",
+      "topicTitle": "Practical Skills"
     }
   ]
 }

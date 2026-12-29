@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Design and Technology",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/design-and-technology/J310-course-overview.md",
       "path": "gcse/ocr/design-and-technology/J310-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper and non-exam assessment fit together, with marks, timings, assessment objectives and revision priorities.",
+      "chapterCode": "J310-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J310-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Component 01: Core principles",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/design-and-technology/J310-core-technical-principles.md",
       "path": "gcse/ocr/design-and-technology/J310-core-technical-principles.md",
       "tier": "GCSE",
-      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties."
+      "description": "Core Technical Principles: New and emerging technologies, energy generation and storage, modern materials, systems, mechanical devices and material properties.",
+      "chapterCode": "J310/01",
+      "chapterTitle": "Component 01: Core technical principles and wider issues",
+      "topicCode": "J310/01.1",
+      "topicTitle": "Core Technical Principles"
     },
     {
       "specCode": "Material considerations and technical understanding",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/design-and-technology/J310-specialist-technical-principles.md",
       "path": "gcse/ocr/design-and-technology/J310-specialist-technical-principles.md",
       "tier": "GCSE",
-      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes."
+      "description": "Specialist Technical Principles and Materials: Material categories, selection, forces and stresses, sources, stock forms, scales of production, specialist processes and finishes.",
+      "chapterCode": "J310/01",
+      "chapterTitle": "Component 01: Core technical principles and wider issues",
+      "topicCode": "J310/01.2",
+      "topicTitle": "Specialist Technical Principles and Materials"
     },
     {
       "specCode": "Design thinking and communication",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/design-and-technology/J310-designing-and-making-principles.md",
       "path": "gcse/ocr/design-and-technology/J310-designing-and-making-principles.md",
       "tier": "GCSE",
-      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes."
+      "description": "Designing and Making Principles: Investigation, design strategies, communication of ideas, prototype development, material management, tools, equipment and commercial processes.",
+      "chapterCode": "J310/01",
+      "chapterTitle": "Component 01: Core technical principles and wider issues",
+      "topicCode": "J310/01.3",
+      "topicTitle": "Designing and Making Principles"
     },
     {
       "specCode": "Wider issues and viability",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/design-and-technology/J310-designers-and-wider-issues.md",
       "path": "gcse/ocr/design-and-technology/J310-designers-and-wider-issues.md",
       "tier": "GCSE",
-      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design."
+      "description": "Designers, Design Movements and Wider Issues: Learning from past and present designers, design movements, sustainability, ethics, social, cultural and economic issues in design.",
+      "chapterCode": "J310/01",
+      "chapterTitle": "Component 01: Core technical principles and wider issues",
+      "topicCode": "J310/01.4",
+      "topicTitle": "Designers, Design Movements and Wider Issues"
     },
     {
       "specCode": "J310/02, J310/03",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/design-and-technology/J310-nea-design-and-make.md",
       "path": "gcse/ocr/design-and-technology/J310-nea-design-and-make.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge."
+      "description": "Non-Exam Assessment: Design and Make Project: How to plan, evidence and evaluate the design and make project against the board's assessment criteria and contextual challenge.",
+      "chapterCode": "J310/02-03",
+      "chapterTitle": "Non-exam assessment: Design and Make Project",
+      "topicCode": "J310/02-03.1",
+      "topicTitle": "Non-Exam Assessment: Design and Make Project"
     },
     {
       "specCode": "Component 01: Maths and science",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/design-and-technology/J310-maths-and-science-skills.md",
       "path": "gcse/ocr/design-and-technology/J310-maths-and-science-skills.md",
       "tier": "GCSE",
-      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions."
+      "description": "Maths and Science in Design and Technology: Applied calculations, units, ratios, percentages, areas, volumes, data, forces, energy, electricity and material science in design questions.",
+      "chapterCode": "J310/01-M",
+      "chapterTitle": "Component 01: Maths, science and exam skills",
+      "topicCode": "J310/01-M.1",
+      "topicTitle": "Maths and Science in Design and Technology"
     },
     {
       "specCode": "J310/01",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/design-and-technology/J310-exam-skills-and-command-words.md",
       "path": "gcse/ocr/design-and-technology/J310-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples."
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, calculations and how to use design examples.",
+      "chapterCode": "J310/01-M",
+      "chapterTitle": "Component 01: Maths, science and exam skills",
+      "topicCode": "J310/01-M.2",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/design-and-technology/J310-exam-planning-and-timing.md",
       "path": "gcse/ocr/design-and-technology/J310-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, practical project milestones and final checks.",
+      "chapterCode": "J310-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J310-EX.1",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

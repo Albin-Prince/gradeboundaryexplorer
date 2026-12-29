@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "History",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/history/1HI0-paper-1-overview.md",
       "path": "gcse/edexcel/history/1HI0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 structure, timing, marks, question types and assessment objectives for the thematic study and historic environment."
+      "description": "Paper 1 structure, timing, marks, question types and assessment objectives for the thematic study and historic environment.",
+      "chapterCode": "1HI0-P1",
+      "chapterTitle": "Paper 1: Thematic Study and Historic Environment",
+      "topicCode": "1HI0-P1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview: Thematic Study and Historic Environment"
     },
     {
       "specCode": "1HI0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/history/1HI0-paper-2-overview.md",
       "path": "gcse/edexcel/history/1HI0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 structure, Booklets P and B, current option lists, question types, timing and examiner expectations."
+      "description": "Paper 2 structure, Booklets P and B, current option lists, question types, timing and examiner expectations.",
+      "chapterCode": "1HI0-P2",
+      "chapterTitle": "Paper 2: Period Study and British Depth Study",
+      "topicCode": "1HI0-P2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview: Period Study and British Depth Study"
     },
     {
       "specCode": "1HI0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/history/1HI0-paper-3-overview.md",
       "path": "gcse/edexcel/history/1HI0-paper-3-overview.md",
       "tier": "GCSE",
-      "description": "Paper 3 structure, timing, marks, current modern depth options and source and interpretation questions."
+      "description": "Paper 3 structure, timing, marks, current modern depth options and source and interpretation questions.",
+      "chapterCode": "1HI0-P3",
+      "chapterTitle": "Paper 3: Modern Depth Study",
+      "topicCode": "1HI0-P3-OVERVIEW",
+      "topicTitle": "Paper 3 Overview: Modern Depth Study"
     },
     {
       "specCode": "1HI0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/history/1HI0-thematic-study-and-historic-environment.md",
       "path": "gcse/edexcel/history/1HI0-thematic-study-and-historic-environment.md",
       "tier": "GCSE",
-      "description": "Section A and B methods for Paper 1, current options 10 to 13 and a worked example that works for any option."
+      "description": "Section A and B methods for Paper 1, current options 10 to 13 and a worked example that works for any option.",
+      "chapterCode": "1HI0-P1",
+      "chapterTitle": "Paper 1: Thematic Study and Historic Environment",
+      "topicCode": "1HI0-P1-SKILLS",
+      "topicTitle": "Thematic Study and Historic Environment: Skills for Any Option"
     },
     {
       "specCode": "1HI0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/history/1HI0-period-study.md",
       "path": "gcse/edexcel/history/1HI0-period-study.md",
       "tier": "GCSE",
-      "description": "How to answer Paper 2 Booklet P consequence, narrative account and importance questions for any period study option."
+      "description": "How to answer Paper 2 Booklet P consequence, narrative account and importance questions for any period study option.",
+      "chapterCode": "1HI0-P2",
+      "chapterTitle": "Paper 2: Period Study and British Depth Study",
+      "topicCode": "1HI0-P2-SKILLS-PERIOD",
+      "topicTitle": "Period Study: Skills for Any Option"
     },
     {
       "specCode": "1HI0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/history/1HI0-british-depth-study.md",
       "path": "gcse/edexcel/history/1HI0-british-depth-study.md",
       "tier": "GCSE",
-      "description": "How to answer Paper 2 Booklet B describe, explain why and judgement questions for any British depth study option."
+      "description": "How to answer Paper 2 Booklet B describe, explain why and judgement questions for any British depth study option.",
+      "chapterCode": "1HI0-P2",
+      "chapterTitle": "Paper 2: Period Study and British Depth Study",
+      "topicCode": "1HI0-P2-SKILLS-BRITISH",
+      "topicTitle": "British Depth Study: Skills for Any Option"
     },
     {
       "specCode": "1HI0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/history/1HI0-modern-depth-study.md",
       "path": "gcse/edexcel/history/1HI0-modern-depth-study.md",
       "tier": "GCSE",
-      "description": "How to answer Paper 3 inference, explain why, source utility and interpretation questions for any modern depth study."
+      "description": "How to answer Paper 3 inference, explain why, source utility and interpretation questions for any modern depth study.",
+      "chapterCode": "1HI0-P3",
+      "chapterTitle": "Paper 3: Modern Depth Study",
+      "topicCode": "1HI0-P3-SKILLS",
+      "topicTitle": "Modern Depth Study: Skills for Any Option"
     },
     {
       "specCode": "1HI0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/history/1HI0-sources-and-interpretations.md",
       "path": "gcse/edexcel/history/1HI0-sources-and-interpretations.md",
       "tier": "GCSE",
-      "description": "Step-by-step methods for source utility, follow-up enquiries, inference and interpretations on Papers 1 and 3."
+      "description": "Step-by-step methods for source utility, follow-up enquiries, inference and interpretations on Papers 1 and 3.",
+      "chapterCode": "1HI0-EXAM",
+      "chapterTitle": "Exam Skills and Method",
+      "topicCode": "1HI0-EXAM-SOURCES",
+      "topicTitle": "Sources and Interpretations: Exam Method"
     },
     {
       "specCode": "1HI0",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/history/1HI0-significance-change-and-continuity.md",
       "path": "gcse/edexcel/history/1HI0-significance-change-and-continuity.md",
       "tier": "GCSE",
-      "description": "How to use change, continuity, causation, consequence, significance, similarity and difference to reach top-band answers."
+      "description": "How to use change, continuity, causation, consequence, significance, similarity and difference to reach top-band answers.",
+      "chapterCode": "1HI0-EXAM",
+      "chapterTitle": "Exam Skills and Method",
+      "topicCode": "1HI0-EXAM-SIGNIFICANCE",
+      "topicTitle": "Significance, Change and Continuity: Exam Method"
     },
     {
       "specCode": "1HI0",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/history/1HI0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/history/1HI0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Timing plans for all three papers, command words, essay planning, SPaG advice and model answers."
+      "description": "Timing plans for all three papers, command words, essay planning, SPaG advice and model answers.",
+      "chapterCode": "1HI0-EXAM",
+      "chapterTitle": "Exam Skills and Method",
+      "topicCode": "1HI0-EXAM-PLANNING",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

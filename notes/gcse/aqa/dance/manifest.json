@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Dance",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/dance/8236-course-overview.md",
       "path": "gcse/aqa/dance/8236-course-overview.md",
       "tier": "GCSE",
-      "description": "How AQA GCSE Dance 8236 is assessed: both components, the performance and choreography tasks, the three sections of the written paper, the six current professional works, assessment objectives and a revision plan."
+      "description": "How AQA GCSE Dance 8236 is assessed: both components, the performance and choreography tasks, the three sections of the written paper, the six current professional works, assessment objectives and a revision plan.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "8236",
+      "topicTitle": "Course overview and assessment"
     },
     {
       "specCode": "3.1",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/dance/8236-component-1-performance.md",
       "path": "gcse/aqa/dance/8236-component-1-performance.md",
       "tier": "GCSE",
-      "description": "Component 1 Performance: the four set phrases (breathe, flux, shift, scoop) at 105 BPM, how the two remaining phrases create the duet/trio, the four mental-skills marks, programme notes and NEA evidence rules."
+      "description": "Component 1 Performance: the four set phrases (breathe, flux, shift, scoop) at 105 BPM, how the two remaining phrases create the duet/trio, the four mental-skills marks, programme notes and NEA evidence rules.",
+      "chapterCode": "3.1",
+      "chapterTitle": "Component 1: Performance",
+      "topicCode": "3.1-P",
+      "topicTitle": "Performance: solo, set phrases and duet/trio"
     },
     {
       "specCode": "3.1",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/dance/8236-performance-skills.md",
       "path": "gcse/aqa/dance/8236-performance-skills.md",
       "tier": "GCSE",
-      "description": "Physical, technical, expressive and mental performance skills as listed in the AQA specification, how each is shown, how the grids reward them and how Section A tests them."
+      "description": "Physical, technical, expressive and mental performance skills as listed in the AQA specification, how each is shown, how the grids reward them and how Section A tests them.",
+      "chapterCode": "3.1",
+      "chapterTitle": "Component 1: Performance",
+      "topicCode": "3.1-S",
+      "topicTitle": "Performance skills: physical, technical, expressive and mental"
     },
     {
       "specCode": "3.1",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/dance/8236-safe-practice.md",
       "path": "gcse/aqa/dance/8236-safe-practice.md",
       "tier": "GCSE",
-      "description": "Safe working practices for AQA GCSE Dance: warming up, cooling down, nutrition, hydration, safe execution, dancewear and footwear, jewellery and hair, and Section A safe-practice questions."
+      "description": "Safe working practices for AQA GCSE Dance: warming up, cooling down, nutrition, hydration, safe execution, dancewear and footwear, jewellery and hair, and Section A safe-practice questions.",
+      "chapterCode": "3.1",
+      "chapterTitle": "Component 1: Performance",
+      "topicCode": "3.1-SP",
+      "topicTitle": "Safe practice: warming up, cooling down and safe dancewear"
     },
     {
       "specCode": "3.2",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/dance/8236-component-1-choreography.md",
       "path": "gcse/aqa/dance/8236-component-1-choreography.md",
       "tier": "GCSE",
-      "description": "Component 1 Choreography: the AQA stimulus task, solo and group options, choreographic processes, action, dynamic, spatial and relationship content, devices, structure, aural setting and performance environments."
+      "description": "Component 1 Choreography: the AQA stimulus task, solo and group options, choreographic processes, action, dynamic, spatial and relationship content, devices, structure, aural setting and performance environments.",
+      "chapterCode": "3.2",
+      "chapterTitle": "Component 1: Choreography",
+      "topicCode": "3.2",
+      "topicTitle": "Choreography: processes, devices and structure"
     },
     {
       "specCode": "3.3",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/dance/8236-component-2-dance-appreciation.md",
       "path": "gcse/aqa/dance/8236-component-2-dance-appreciation.md",
       "tier": "GCSE",
-      "description": "Component 2 Dance Appreciation (8236/W): the three sections, marks and timings, mark scheme in plain words, how Section C tests four of the six works, and how to answer 6-mark and 12-mark questions."
+      "description": "Component 2 Dance Appreciation (8236/W): the three sections, marks and timings, mark scheme in plain words, how Section C tests four of the six works, and how to answer 6-mark and 12-mark questions.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3",
+      "topicTitle": "Dance appreciation: exam skills and structure"
     },
     {
       "specCode": "3.3.2",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/dance/8236-professional-works-overview.md",
       "path": "gcse/aqa/dance/8236-professional-works-overview.md",
       "tier": "GCSE",
-      "description": "The six current AQA professional works compared: choreographer, company, style, dancers, staging, aural setting and themes, with the features-of-production framework and comparative vocabulary for Section C."
+      "description": "The six current AQA professional works compared: choreographer, company, style, dancers, staging, aural setting and themes, with the features-of-production framework and comparative vocabulary for Section C.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-OV",
+      "topicTitle": "The six professional works: anthology overview"
     },
     {
       "specCode": "3.3.2",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/dance/8236-artificial-things.md",
       "path": "gcse/aqa/dance/8236-artificial-things.md",
       "tier": "GCSE",
-      "description": "Artificial Things by Stopgap Dance Company and Lucy Bennett: context, intent, choreographic content, aural setting, set, lighting, costume and key moments for Section C questions."
+      "description": "Artificial Things by Stopgap Dance Company and Lucy Bennett: context, intent, choreographic content, aural setting, set, lighting, costume and key moments for Section C questions.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-AT",
+      "topicTitle": "Artificial Things (Stopgap Dance Company, Lucy Bennett)"
     },
     {
       "specCode": "3.3.2",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/dance/8236-a-linha-curva.md",
       "path": "gcse/aqa/dance/8236-a-linha-curva.md",
       "tier": "GCSE",
-      "description": "A Linha Curva by Rambert Dance Company and Itzik Galili: Brazilian stimulus, samba and capoeira fusion, ensemble formations, lighting grid, costumes, aural setting and key moments."
+      "description": "A Linha Curva by Rambert Dance Company and Itzik Galili: Brazilian stimulus, samba and capoeira fusion, ensemble formations, lighting grid, costumes, aural setting and key moments.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-LC",
+      "topicTitle": "A Linha Curva (Rambert Dance Company, Itzik Galili)"
     },
     {
       "specCode": "3.3.2",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/dance/8236-infra.md",
       "path": "gcse/aqa/dance/8236-infra.md",
       "tier": "GCSE",
-      "description": "Infra by The Royal Ballet and Wayne McGregor: urban life beneath the surface, Julian Opie set, Lucy Carter lighting, Max Richter score, duets, movement style and key moments."
+      "description": "Infra by The Royal Ballet and Wayne McGregor: urban life beneath the surface, Julian Opie set, Lucy Carter lighting, Max Richter score, duets, movement style and key moments.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-IN",
+      "topicTitle": "Infra (The Royal Ballet, Wayne McGregor)"
     },
     {
       "specCode": "3.3.2",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/dance/8236-shadows.md",
       "path": "gcse/aqa/dance/8236-shadows.md",
       "tier": "GCSE",
-      "description": "Shadows by Phoenix Dance Theatre and Christopher Bruce: the family dynamic, Arvo Part stimulus, end-stage staging, lighting states, costume, choreographic content and key moments."
+      "description": "Shadows by Phoenix Dance Theatre and Christopher Bruce: the family dynamic, Arvo Part stimulus, end-stage staging, lighting states, costume, choreographic content and key moments.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-SH",
+      "topicTitle": "Shadows (Phoenix Dance Theatre, Christopher Bruce)"
     },
     {
       "specCode": "3.3.2",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/dance/8236-within-her-eyes.md",
       "path": "gcse/aqa/dance/8236-within-her-eyes.md",
       "tier": "GCSE",
-      "description": "Within Her Eyes by James Cousins Company and James Cousins: the dance-for-camera reworking of There We Have Been, site-sensitive locations, contact work, camera, natural light and key moments."
+      "description": "Within Her Eyes by James Cousins Company and James Cousins: the dance-for-camera reworking of There We Have Been, site-sensitive locations, contact work, camera, natural light and key moments.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-WE",
+      "topicTitle": "Within Her Eyes (James Cousins Company, James Cousins)"
     },
     {
       "specCode": "3.3.2",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/dance/8236-emancipation-of-expressionism.md",
       "path": "gcse/aqa/dance/8236-emancipation-of-expressionism.md",
       "tier": "GCSE",
-      "description": "Emancipation of Expressionism by Boy Blue Entertainment and Kenrick H2O Sandy: hip hop styles, four-part structure, signature motifs, aural setting, lighting, costume and Section C comparisons."
+      "description": "Emancipation of Expressionism by Boy Blue Entertainment and Kenrick H2O Sandy: hip hop styles, four-part structure, signature motifs, aural setting, lighting, costume and Section C comparisons.",
+      "chapterCode": "3.3",
+      "chapterTitle": "Component 2: Dance appreciation",
+      "topicCode": "3.3.2-EE",
+      "topicTitle": "Emancipation of Expressionism (Boy Blue Entertainment, Kenrick H2O Sandy)"
     }
   ]
 }

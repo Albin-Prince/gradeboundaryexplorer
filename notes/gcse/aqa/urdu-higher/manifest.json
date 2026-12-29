@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Urdu",
@@ -15,7 +15,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-course-overview.md",
       "path": "gcse/aqa/urdu-higher/8648H-course-overview.md",
       "tier": "Higher",
-      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Course and Exam Overview: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course Overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course and Exam Overview"
     },
     {
       "specCode": "8648H",
@@ -25,7 +29,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-theme-1-identity-and-culture.md",
       "path": "gcse/aqa/urdu-higher/8648H-theme-1-identity-and-culture.md",
       "tier": "Higher",
-      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Theme 1: Identity and Culture: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-1",
+      "topicTitle": "Theme 1: Identity and Culture"
     },
     {
       "specCode": "8648H",
@@ -35,7 +43,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-theme-2-local-national-international-and-global-areas-of-interest.md",
       "path": "gcse/aqa/urdu-higher/8648H-theme-2-local-national-international-and-global-areas-of-interest.md",
       "tier": "Higher",
-      "description": "Theme 2: Local, National, International and Global Areas of Interest: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Theme 2: Local, National, International and Global Areas of Interest: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-2",
+      "topicTitle": "Theme 2: Local, National, International and Global Areas of Interest"
     },
     {
       "specCode": "8648H",
@@ -45,7 +57,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-theme-3-current-and-future-study-and-employment.md",
       "path": "gcse/aqa/urdu-higher/8648H-theme-3-current-and-future-study-and-employment.md",
       "tier": "Higher",
-      "description": "Theme 3: Current and Future Study and Employment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Theme 3: Current and Future Study and Employment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "THEMES",
+      "chapterTitle": "Themes",
+      "topicCode": "THEME-3",
+      "topicTitle": "Theme 3: Current and Future Study and Employment"
     },
     {
       "specCode": "8648H",
@@ -55,7 +71,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-paper-1-listening.md",
       "path": "gcse/aqa/urdu-higher/8648H-paper-1-listening.md",
       "tier": "Higher",
-      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Paper 1: Listening Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1: Listening Exam Technique"
     },
     {
       "specCode": "8648H",
@@ -65,7 +85,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-paper-2-speaking.md",
       "path": "gcse/aqa/urdu-higher/8648H-paper-2-speaking.md",
       "tier": "Higher",
-      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Paper 2: Speaking Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2: Speaking Exam Technique"
     },
     {
       "specCode": "8648H",
@@ -75,7 +99,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-paper-3-reading.md",
       "path": "gcse/aqa/urdu-higher/8648H-paper-3-reading.md",
       "tier": "Higher",
-      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Paper 3: Reading Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-3",
+      "topicTitle": "Paper 3: Reading Exam Technique"
     },
     {
       "specCode": "8648H",
@@ -85,7 +113,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-paper-4-writing.md",
       "path": "gcse/aqa/urdu-higher/8648H-paper-4-writing.md",
       "tier": "Higher",
-      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Paper 4: Writing Exam Technique: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "EXAM-TECHNIQUE",
+      "chapterTitle": "Exam Technique",
+      "topicCode": "PAPER-4",
+      "topicTitle": "Paper 4: Writing Exam Technique"
     },
     {
       "specCode": "8648H",
@@ -95,7 +127,11 @@
       "file": "gcse/aqa/urdu-higher/8648H-grammar-and-vocabulary-guide.md",
       "path": "gcse/aqa/urdu-higher/8648H-grammar-and-vocabulary-guide.md",
       "tier": "Higher",
-      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher)."
+      "description": "Grammar and Vocabulary Guide: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Urdu (Higher).",
+      "chapterCode": "GRAMMAR",
+      "chapterTitle": "Grammar and Vocabulary",
+      "topicCode": "GRAMMAR-VOCAB",
+      "topicTitle": "Grammar and Vocabulary Guide"
     }
   ]
 }

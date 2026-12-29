@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR B",
   "subject": "Physics",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr-b/physics/p1-radiation-and-waves.md",
       "path": "gcse/ocr-b/physics/p1-radiation-and-waves.md",
       "tier": "Combined and Separate",
-      "description": "The electromagnetic spectrum, ionising radiation and risk, climate change, wave properties and behaviour, and refraction and sound in materials."
+      "description": "The electromagnetic spectrum, ionising radiation and risk, climate change, wave properties and behaviour, and refraction and sound in materials.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P1",
+      "topicTitle": "Radiation and Waves"
     },
     {
       "specCode": "P2",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr-b/physics/p2-sustainable-energy.md",
       "path": "gcse/ocr-b/physics/p2-sustainable-energy.md",
       "tier": "Combined and Separate",
-      "description": "Energy stores and transfers, electrical energy and efficiency, Sankey diagrams, electricity generation, fossil fuels, nuclear power, renewables and electrical safety."
+      "description": "Energy stores and transfers, electrical energy and efficiency, Sankey diagrams, electricity generation, fossil fuels, nuclear power, renewables and electrical safety.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P2",
+      "topicTitle": "Sustainable Energy"
     },
     {
       "specCode": "P3",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr-b/physics/p3-electric-circuits.md",
       "path": "gcse/ocr-b/physics/p3-electric-circuits.md",
       "tier": "Combined and Separate",
-      "description": "Charge, current, potential difference and resistance, I-V characteristics, series and parallel circuits, power, magnetic fields, motors, electromagnetic induction and transformers."
+      "description": "Charge, current, potential difference and resistance, I-V characteristics, series and parallel circuits, power, magnetic fields, motors, electromagnetic induction and transformers.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P3",
+      "topicTitle": "Electric Circuits"
     },
     {
       "specCode": "P4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr-b/physics/p4-explaining-motion.md",
       "path": "gcse/ocr-b/physics/p4-explaining-motion.md",
       "tier": "Combined and Separate",
-      "description": "Forces and Newton's third law, speed, acceleration and motion graphs, resultant forces, Newton's laws, momentum, moments, work, kinetic and potential energy and power."
+      "description": "Forces and Newton's third law, speed, acceleration and motion graphs, resultant forces, Newton's laws, momentum, moments, work, kinetic and potential energy and power.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P4",
+      "topicTitle": "Explaining Motion"
     },
     {
       "specCode": "P5",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr-b/physics/p5-radioactive-materials.md",
       "path": "gcse/ocr-b/physics/p5-radioactive-materials.md",
       "tier": "Combined and Separate",
-      "description": "Atomic structure, alpha, beta, gamma and neutron radiation, decay equations, half-life, background radiation, contamination and irradiation, medical uses, nuclear fission and fusion."
+      "description": "Atomic structure, alpha, beta, gamma and neutron radiation, decay equations, half-life, background radiation, contamination and irradiation, medical uses, nuclear fission and fusion.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P5",
+      "topicTitle": "Radioactive Materials"
     },
     {
       "specCode": "P6",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr-b/physics/p6-matter-models-and-explanations.md",
       "path": "gcse/ocr-b/physics/p6-matter-models-and-explanations.md",
       "tier": "Combined and Separate",
-      "description": "Density, specific heat capacity, specific latent heat, particle model and changes of state, gas pressure, Hooke's law and elastic energy, fluid pressure and the Big Bang model."
+      "description": "Density, specific heat capacity, specific latent heat, particle model and changes of state, gas pressure, Hooke's law and elastic energy, fluid pressure and the Big Bang model.",
+      "chapterCode": "P1-P6",
+      "chapterTitle": "Physics content (P1–P6)",
+      "topicCode": "P6",
+      "topicTitle": "Matter – Models and Explanations"
     },
     {
       "specCode": "P7",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr-b/physics/p7-ideas-about-science.md",
       "path": "gcse/ocr-b/physics/p7-ideas-about-science.md",
       "tier": "Combined and Separate",
-      "description": "Scientific investigations, variables, accuracy, precision and validity, data analysis, uncertainty, models, peer review, risk and benefits, ethics and scientific communication."
+      "description": "Scientific investigations, variables, accuracy, precision and validity, data analysis, uncertainty, models, peer review, risk and benefits, ethics and scientific communication.",
+      "chapterCode": "P7-P8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "P7",
+      "topicTitle": "Ideas about Science"
     },
     {
       "specCode": "P8",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr-b/physics/p8-practical-skills.md",
       "path": "gcse/ocr-b/physics/p8-practical-skills.md",
       "tier": "Combined and Separate",
-      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, graph drawing, and the physics PAGs 1-8 with example practicals and exam technique."
+      "description": "Working scientifically, apparatus and measurements, errors and uncertainty, graph drawing, and the physics PAGs 1-8 with example practicals and exam technique.",
+      "chapterCode": "P7-P8",
+      "chapterTitle": "Ideas about science and practical skills",
+      "topicCode": "P8",
+      "topicTitle": "Practical Skills"
     }
   ]
 }

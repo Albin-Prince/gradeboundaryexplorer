@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Religious Studies",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-paper-1-overview.md",
       "path": "gcse/aqa/religious-studies-a/8062-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: Study of Religions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Paper 1 Overview: Study of Religions: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "OVERVIEWS",
+      "chapterTitle": "Course and Paper Overviews",
+      "topicCode": "PAPER-1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview: Study of Religions"
     },
     {
       "specCode": "8062",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-paper-2-overview.md",
       "path": "gcse/aqa/religious-studies-a/8062-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: Thematic Studies: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Paper 2 Overview: Thematic Studies: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "OVERVIEWS",
+      "chapterTitle": "Course and Paper Overviews",
+      "topicCode": "PAPER-2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview: Thematic Studies"
     },
     {
       "specCode": "8062",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-study-of-religions-skills.md",
       "path": "gcse/aqa/religious-studies-a/8062-study-of-religions-skills.md",
       "tier": "GCSE",
-      "description": "Study of Religions: Skills for Any Religion: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Study of Religions: Skills for Any Religion: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Study of Religions",
+      "topicCode": "STUDY-OF-RELIGIONS-SKILLS",
+      "topicTitle": "Study of Religions: Skills for Any Religion"
     },
     {
       "specCode": "8062",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-christianity.md",
       "path": "gcse/aqa/religious-studies-a/8062-christianity.md",
       "tier": "GCSE",
-      "description": "Christianity: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Christianity: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Study of Religions",
+      "topicCode": "CHRISTIANITY",
+      "topicTitle": "Christianity: Beliefs, Teachings and Practices"
     },
     {
       "specCode": "8062",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-islam.md",
       "path": "gcse/aqa/religious-studies-a/8062-islam.md",
       "tier": "GCSE",
-      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Islam: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Study of Religions",
+      "topicCode": "ISLAM",
+      "topicTitle": "Islam: Beliefs, Teachings and Practices"
     },
     {
       "specCode": "8062",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-judaism.md",
       "path": "gcse/aqa/religious-studies-a/8062-judaism.md",
       "tier": "GCSE",
-      "description": "Judaism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Judaism: Beliefs, Teachings and Practices: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: Study of Religions",
+      "topicCode": "JUDAISM",
+      "topicTitle": "Judaism: Beliefs, Teachings and Practices"
     },
     {
       "specCode": "8062",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-a-relationships-and-families.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-a-relationships-and-families.md",
       "tier": "GCSE",
-      "description": "Theme A: Relationships and Families: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme A: Relationships and Families: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-A",
+      "topicTitle": "Theme A: Relationships and Families"
     },
     {
       "specCode": "8062",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-b-religion-and-life.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-b-religion-and-life.md",
       "tier": "GCSE",
-      "description": "Theme B: Religion and Life: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme B: Religion and Life: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-B",
+      "topicTitle": "Theme B: Religion and Life"
     },
     {
       "specCode": "8062",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-c-existence-of-god-and-revelation.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-c-existence-of-god-and-revelation.md",
       "tier": "GCSE",
-      "description": "Theme C: The Existence of God and Revelation: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme C: The Existence of God and Revelation: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-C",
+      "topicTitle": "Theme C: The Existence of God and Revelation"
     },
     {
       "specCode": "8062",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-d-religion-peace-and-conflict.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-d-religion-peace-and-conflict.md",
       "tier": "GCSE",
-      "description": "Theme D: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme D: Religion, Peace and Conflict: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-D",
+      "topicTitle": "Theme D: Religion, Peace and Conflict"
     },
     {
       "specCode": "8062",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-e-religion-crime-and-punishment.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-e-religion-crime-and-punishment.md",
       "tier": "GCSE",
-      "description": "Theme E: Religion, Crime and Punishment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme E: Religion, Crime and Punishment: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-E",
+      "topicTitle": "Theme E: Religion, Crime and Punishment"
     },
     {
       "specCode": "8062",
@@ -124,7 +168,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-theme-f-religion-human-rights-and-social-justice.md",
       "path": "gcse/aqa/religious-studies-a/8062-theme-f-religion-human-rights-and-social-justice.md",
       "tier": "GCSE",
-      "description": "Theme F: Religion, Human Rights and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Theme F: Religion, Human Rights and Social Justice: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-F",
+      "topicTitle": "Theme F: Religion, Human Rights and Social Justice"
     },
     {
       "specCode": "8062",
@@ -134,7 +182,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-st-marks-gospel.md",
       "path": "gcse/aqa/religious-studies-a/8062-st-marks-gospel.md",
       "tier": "GCSE",
-      "description": "St Mark's Gospel: Textual Studies (Themes G and H): clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "St Mark's Gospel: Textual Studies (Themes G and H): clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Thematic Studies",
+      "topicCode": "THEME-G-H",
+      "topicTitle": "St Mark's Gospel: Textual Studies (Themes G and H)"
     },
     {
       "specCode": "8062",
@@ -144,7 +196,11 @@
       "file": "gcse/aqa/religious-studies-a/8062-exam-planning-and-timing.md",
       "path": "gcse/aqa/religious-studies-a/8062-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A."
+      "description": "Exam Planning, Timing and Model Answers: clear revision notes with key terms, exam guidance, worked examples and common mistakes for AQA GCSE Religious Studies A.",
+      "chapterCode": "EXAM-SKILLS",
+      "chapterTitle": "Exam Skills",
+      "topicCode": "PLANNING-TIMING",
+      "topicTitle": "Exam Planning, Timing and Model Answers"
     }
   ]
 }

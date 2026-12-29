@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Food Preparation and Nutrition",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-course-overview.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper and the two non-exam assessment tasks fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper and the two non-exam assessment tasks fit together, with marks, timings and revision priorities.",
+      "chapterCode": "J309-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J309-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Content area A",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-nutrition-and-health.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-nutrition-and-health.md",
       "tier": "GCSE",
-      "description": "Food, Nutrition and Health: Macronutrients, micronutrients, energy and nutritional needs across life stages, diet-related health and balanced diets."
+      "description": "Food, Nutrition and Health: Macronutrients, micronutrients, energy and nutritional needs across life stages, diet-related health and balanced diets.",
+      "chapterCode": "J309-A",
+      "chapterTitle": "Content area A: Food, nutrition and health",
+      "topicCode": "J309-A.1",
+      "topicTitle": "Food, Nutrition and Health"
     },
     {
       "specCode": "Content area C",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-science.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-science.md",
       "tier": "GCSE",
-      "description": "Food Science: Cooking methods, heat transfer, and the functional and chemical properties of ingredients such as proteins, carbohydrates and fats."
+      "description": "Food Science: Cooking methods, heat transfer, and the functional and chemical properties of ingredients such as proteins, carbohydrates and fats.",
+      "chapterCode": "J309-C",
+      "chapterTitle": "Content area C: Food science",
+      "topicCode": "J309-C.1",
+      "topicTitle": "Food Science"
     },
     {
       "specCode": "Content area C and D",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-safety.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-safety.md",
       "tier": "GCSE",
-      "description": "Food Safety: Microorganisms, food poisoning, food storage, temperatures, cross-contamination, personal hygiene and kitchen safety."
+      "description": "Food Safety: Microorganisms, food poisoning, food storage, temperatures, cross-contamination, personal hygiene and kitchen safety.",
+      "chapterCode": "J309-CD",
+      "chapterTitle": "Content areas C and D: Food safety",
+      "topicCode": "J309-CD.1",
+      "topicTitle": "Food Safety"
     },
     {
       "specCode": "Content area B",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-choice.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-choice.md",
       "tier": "GCSE",
-      "description": "Food Choice: Factors that affect food choice, including culture, religion, cost, availability, health, ethics, advertising and food labelling."
+      "description": "Food Choice: Factors that affect food choice, including culture, religion, cost, availability, health, ethics, advertising and food labelling.",
+      "chapterCode": "J309-B",
+      "chapterTitle": "Content area B: Food choice and provenance",
+      "topicCode": "J309-B.1",
+      "topicTitle": "Food Choice"
     },
     {
       "specCode": "Content area B",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-provenance.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-provenance.md",
       "tier": "GCSE",
-      "description": "Food Provenance and Sustainability: Where food comes from, food miles, seasonality, farming, processing, food waste, fair trade and environmental impact."
+      "description": "Food Provenance and Sustainability: Where food comes from, food miles, seasonality, farming, processing, food waste, fair trade and environmental impact.",
+      "chapterCode": "J309-B",
+      "chapterTitle": "Content area B: Food choice and provenance",
+      "topicCode": "J309-B.2",
+      "topicTitle": "Food Provenance and Sustainability"
     },
     {
       "specCode": "Content area D",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-food-preparation-skills.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-food-preparation-skills.md",
       "tier": "GCSE",
-      "description": "Food Preparation Skills and Cooking Methods: Knife skills, weighing and measuring, equipment, cooking methods, sauce making, dough, raising agents, setting mixtures and presentation."
+      "description": "Food Preparation Skills and Cooking Methods: Knife skills, weighing and measuring, equipment, cooking methods, sauce making, dough, raising agents, setting mixtures and presentation.",
+      "chapterCode": "J309-D",
+      "chapterTitle": "Content area D: Food preparation skills and cooking methods",
+      "topicCode": "J309-D.1",
+      "topicTitle": "Food Preparation Skills and Cooking Methods"
     },
     {
       "specCode": "J309/02–05",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-nea-food-investigation-and-preparation.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-nea-food-investigation-and-preparation.md",
       "tier": "GCSE",
-      "description": "Non-Exam Assessment: Food Investigation and Food Preparation: How to plan, carry out, record and evaluate the food investigation and food preparation assessment tasks."
+      "description": "Non-Exam Assessment: Food Investigation and Food Preparation: How to plan, carry out, record and evaluate the food investigation and food preparation assessment tasks.",
+      "chapterCode": "J309/02-05",
+      "chapterTitle": "Non-exam assessment: Food investigation and food preparation",
+      "topicCode": "J309/02-05.1",
+      "topicTitle": "Non-Exam Assessment: Food Investigation and Food Preparation"
     },
     {
       "specCode": "J309/01",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-exam-skills-and-command-words.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, data questions and applied food examples."
+      "description": "Exam Skills and Command Words: Question types, command words, structured answers, extended responses, data questions and applied food examples.",
+      "chapterCode": "J309-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J309-EX.1",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/food-preparation-and-nutrition/J309-exam-planning-and-timing.md",
       "path": "gcse/ocr/food-preparation-and-nutrition/J309-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, NEA milestones and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure, NEA milestones and final checks.",
+      "chapterCode": "J309-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J309-EX.2",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Drama",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/drama/1DR0-course-overview.md",
       "path": "gcse/edexcel/drama/1DR0-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the devising, performance from text and written exam components fit together, with marks, timings, assessment objectives and set texts."
+      "description": "Course Overview and Assessment: How the devising, performance from text and written exam components fit together, with marks, timings, assessment objectives and set texts.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "All components",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/drama/1DR0-theatre-roles-staging-and-skills.md",
       "path": "gcse/edexcel/drama/1DR0-theatre-roles-staging-and-skills.md",
       "tier": "GCSE",
-      "description": "Theatre Roles, Staging and Performance Skills: Theatre roles, staging types, stage positions, vocal and physical skills, design roles and rehearsal techniques."
+      "description": "Theatre Roles, Staging and Performance Skills: Theatre roles, staging types, stage positions, vocal and physical skills, design roles and rehearsal techniques.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Theatre skills",
+      "topicCode": "THEATRE-SKILLS",
+      "topicTitle": "Theatre Roles, Staging and Performance Skills"
     },
     {
       "specCode": "1DR0/01",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/drama/1DR0-devising-portfolio.md",
       "path": "gcse/edexcel/drama/1DR0-devising-portfolio.md",
       "tier": "GCSE",
-      "description": "Component 1 Devising: Portfolio: How to respond to a stimulus, develop ideas, use rehearsal techniques and evaluate your devised work for AO1 and AO4."
+      "description": "Component 1 Devising: Portfolio: How to respond to a stimulus, develop ideas, use rehearsal techniques and evaluate your devised work for AO1 and AO4.",
+      "chapterCode": "COMPONENT-1",
+      "chapterTitle": "Component 1: Devising",
+      "topicCode": "PORTFOLIO",
+      "topicTitle": "Component 1 Devising: Portfolio"
     },
     {
       "specCode": "1DR0/01",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/drama/1DR0-devising-performance.md",
       "path": "gcse/edexcel/drama/1DR0-devising-performance.md",
       "tier": "GCSE",
-      "description": "Component 1 Devising: Performance or Design: Performing skills, design realisation, ensemble work, rehearsal and timing for the 15-mark AO2 practical assessment."
+      "description": "Component 1 Devising: Performance or Design: Performing skills, design realisation, ensemble work, rehearsal and timing for the 15-mark AO2 practical assessment.",
+      "chapterCode": "COMPONENT-1",
+      "chapterTitle": "Component 1: Devising",
+      "topicCode": "PERFORMANCE",
+      "topicTitle": "Component 1 Devising: Performance or Design"
     },
     {
       "specCode": "1DR0/02",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/drama/1DR0-performance-from-text.md",
       "path": "gcse/edexcel/drama/1DR0-performance-from-text.md",
       "tier": "GCSE",
-      "description": "Component 2 Performance from Text: Choosing a contrasting text, preparing two key extracts, writing intentions, meeting timing rules and performing for the visiting examiner."
+      "description": "Component 2 Performance from Text: Choosing a contrasting text, preparing two key extracts, writing intentions, meeting timing rules and performing for the visiting examiner.",
+      "chapterCode": "COMPONENT-2",
+      "chapterTitle": "Component 2: Performance from text",
+      "topicCode": "PERFORMANCE-TEXT",
+      "topicTitle": "Component 2 Performance from Text"
     },
     {
       "specCode": "1DR0/3A or 1DR0/3B, Section A",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/drama/1DR0-bringing-texts-to-life.md",
       "path": "gcse/edexcel/drama/1DR0-bringing-texts-to-life.md",
       "tier": "GCSE",
-      "description": "Component 3 Section A: Bringing Texts to Life: How to read an unseen extract and answer the five-part question on context, character, staging, performance and design."
+      "description": "Component 3 Section A: Bringing Texts to Life: How to read an unseen extract and answer the five-part question on context, character, staging, performance and design.",
+      "chapterCode": "COMPONENT-3",
+      "chapterTitle": "Component 3: Theatre makers in practice",
+      "topicCode": "SECTION-A",
+      "topicTitle": "Component 3 Section A: Bringing Texts to Life"
     },
     {
       "specCode": "1DR0/3A or 1DR0/3B",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/drama/1DR0-set-texts.md",
       "path": "gcse/edexcel/drama/1DR0-set-texts.md",
       "tier": "GCSE",
-      "description": "Component 3 Set Texts: List A and List B: The pre-1954 and post-2000 set texts, their contexts and themes, and how to revise the whole play for an unseen extract."
+      "description": "Component 3 Set Texts: List A and List B: The pre-1954 and post-2000 set texts, their contexts and themes, and how to revise the whole play for an unseen extract.",
+      "chapterCode": "COMPONENT-3",
+      "chapterTitle": "Component 3: Theatre makers in practice",
+      "topicCode": "SET-TEXTS",
+      "topicTitle": "Component 3 Set Texts: List A and List B"
     },
     {
       "specCode": "1DR0/3A or 1DR0/3B, Section B",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/drama/1DR0-live-theatre-evaluation.md",
       "path": "gcse/edexcel/drama/1DR0-live-theatre-evaluation.md",
       "tier": "GCSE",
-      "description": "Component 3 Section B: Live Theatre Evaluation: How to take notes on a production, describe specific moments and evaluate acting, direction and design for AO4."
+      "description": "Component 3 Section B: Live Theatre Evaluation: How to take notes on a production, describe specific moments and evaluate acting, direction and design for AO4.",
+      "chapterCode": "COMPONENT-3",
+      "chapterTitle": "Component 3: Theatre makers in practice",
+      "topicCode": "SECTION-B",
+      "topicTitle": "Component 3 Section B: Live Theatre Evaluation"
     },
     {
       "specCode": "Component 3",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/drama/1DR0-exam-skills-and-command-words.md",
       "path": "gcse/edexcel/drama/1DR0-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, how to answer Section A and Section B, using theatre vocabulary and evidence, and timing the 1 hour 45 minute paper."
+      "description": "Exam Skills and Command Words: Command words, how to answer Section A and Section B, using theatre vocabulary and evidence, and timing the 1 hour 45 minute paper.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam practice",
+      "topicCode": "EXAM-SKILLS",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/drama/1DR0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/drama/1DR0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision cycles, non-exam assessment milestones, live theatre notes and a timing plan for the written paper."
+      "description": "Exam Planning and Timing: Revision cycles, non-exam assessment milestones, live theatre notes and a timing plan for the written paper.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam practice",
+      "topicCode": "EXAM-PLANNING",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

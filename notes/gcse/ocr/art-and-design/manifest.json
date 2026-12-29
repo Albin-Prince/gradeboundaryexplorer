@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Art and Design",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/art-and-design/J170-course-overview.md",
       "path": "gcse/ocr/art-and-design/J170-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Endorsement Choices: How the two components, four assessment objectives, endorsement titles and official codes fit together."
+      "description": "Course Overview and Endorsement Choices: How the two components, four assessment objectives, endorsement titles and official codes fit together.",
+      "chapterCode": "J170-00",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "J170-00.1",
+      "topicTitle": "Course Overview and Endorsement Choices"
     },
     {
       "specCode": "Component 1",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/art-and-design/J170-component-1-portfolio.md",
       "path": "gcse/ocr/art-and-design/J170-component-1-portfolio.md",
       "tier": "GCSE",
-      "description": "Component 1: Portfolio: Planning, building, selecting and presenting the sustained portfolio project for Component 1."
+      "description": "Component 1: Portfolio: Planning, building, selecting and presenting the sustained portfolio project for Component 1.",
+      "chapterCode": "J170/01",
+      "chapterTitle": "Component 1: Portfolio",
+      "topicCode": "J170/01.1",
+      "topicTitle": "Component 1: Portfolio"
     },
     {
       "specCode": "Component 2",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/art-and-design/J170-component-2-externally-set-assignment.md",
       "path": "gcse/ocr/art-and-design/J170-component-2-externally-set-assignment.md",
       "tier": "GCSE",
-      "description": "Component 2: Externally Set Assignment: Choosing a starting point, preparing ideas and using the supervised ten hours well in Component 2."
+      "description": "Component 2: Externally Set Assignment: Choosing a starting point, preparing ideas and using the supervised ten hours well in Component 2.",
+      "chapterCode": "J170/02",
+      "chapterTitle": "Component 2: Externally Set Assignment",
+      "topicCode": "J170/02.1",
+      "topicTitle": "Component 2: Externally Set Assignment"
     },
     {
       "specCode": "AO1–AO4",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/art-and-design/J170-assessment-objectives-and-mark-scheme.md",
       "path": "gcse/ocr/art-and-design/J170-assessment-objectives-and-mark-scheme.md",
       "tier": "GCSE",
-      "description": "Assessment Objectives and Mark Scheme: AO1 to AO4 in plain words, how marks are allocated and what separates a middle answer from a top portfolio."
+      "description": "Assessment Objectives and Mark Scheme: AO1 to AO4 in plain words, how marks are allocated and what separates a middle answer from a top portfolio.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.1",
+      "topicTitle": "Assessment Objectives and Mark Scheme"
     },
     {
       "specCode": "AO3",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/art-and-design/J170-recording-observations-and-drawing.md",
       "path": "gcse/ocr/art-and-design/J170-recording-observations-and-drawing.md",
       "tier": "GCSE",
-      "description": "Recording Observations and Drawing: Drawing for different purposes, recording from observation and annotating ideas as work develops."
+      "description": "Recording Observations and Drawing: Drawing for different purposes, recording from observation and annotating ideas as work develops.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.2",
+      "topicTitle": "Recording Observations and Drawing"
     },
     {
       "specCode": "AO1",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/art-and-design/J170-artist-and-designer-research.md",
       "path": "gcse/ocr/art-and-design/J170-artist-and-designer-research.md",
       "tier": "GCSE",
-      "description": "Artist and Designer Research: Selecting, analysing and connecting artists, designers, craftspeople and cultural sources to personal intentions."
+      "description": "Artist and Designer Research: Selecting, analysing and connecting artists, designers, craftspeople and cultural sources to personal intentions.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.3",
+      "topicTitle": "Artist and Designer Research"
     },
     {
       "specCode": "AO2",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/art-and-design/J170-experimenting-and-refining.md",
       "path": "gcse/ocr/art-and-design/J170-experimenting-and-refining.md",
       "tier": "GCSE",
-      "description": "Experimenting and Refining: Testing media, materials, techniques and processes, reviewing results and refining work with purpose."
+      "description": "Experimenting and Refining: Testing media, materials, techniques and processes, reviewing results and refining work with purpose.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.4",
+      "topicTitle": "Experimenting and Refining"
     },
     {
       "specCode": "AO1, AO2 and AO3",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/art-and-design/J170-developing-personal-ideas.md",
       "path": "gcse/ocr/art-and-design/J170-developing-personal-ideas.md",
       "tier": "GCSE",
-      "description": "Developing Personal Ideas: Moving from a starting point to a personal line of enquiry through plans, trials and meaningful decisions."
+      "description": "Developing Personal Ideas: Moving from a starting point to a personal line of enquiry through plans, trials and meaningful decisions.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.5",
+      "topicTitle": "Developing Personal Ideas"
     },
     {
       "specCode": "AO4",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/art-and-design/J170-presenting-personal-response.md",
       "path": "gcse/ocr/art-and-design/J170-presenting-personal-response.md",
       "tier": "GCSE",
-      "description": "Presenting a Personal Response: Realising intentions in a resolved outcome, using visual language and presenting work for assessment."
+      "description": "Presenting a Personal Response: Realising intentions in a resolved outcome, using visual language and presenting work for assessment.",
+      "chapterCode": "J170-AO",
+      "chapterTitle": "Assessment objectives and creative skills",
+      "topicCode": "J170-AO.6",
+      "topicTitle": "Presenting a Personal Response"
     },
     {
       "specCode": "All titles",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/art-and-design/J170-endorsement-focus.md",
       "path": "gcse/ocr/art-and-design/J170-endorsement-focus.md",
       "tier": "GCSE",
-      "description": "Endorsement Focus: Media, Materials and Processes: Quick-reference guide to every endorsement title, its areas of study, typical materials and evidence."
+      "description": "Endorsement Focus: Media, Materials and Processes: Quick-reference guide to every endorsement title, its areas of study, typical materials and evidence.",
+      "chapterCode": "J170-EN",
+      "chapterTitle": "Endorsement focus",
+      "topicCode": "J170-EN.1",
+      "topicTitle": "Endorsement Focus: Media, Materials and Processes"
     },
     {
       "specCode": "Components 1 and 2",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/art-and-design/J170-exam-planning-and-timing.md",
       "path": "gcse/ocr/art-and-design/J170-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Planning, Annotation and Timing: A practical timetable for the portfolio and the ten supervised hours, plus annotation frames and checklists."
+      "description": "Planning, Annotation and Timing: A practical timetable for the portfolio and the ten supervised hours, plus annotation frames and checklists.",
+      "chapterCode": "J170-PL",
+      "chapterTitle": "Planning and exam preparation",
+      "topicCode": "J170-PL.1",
+      "topicTitle": "Planning, Annotation and Timing"
     }
   ]
 }

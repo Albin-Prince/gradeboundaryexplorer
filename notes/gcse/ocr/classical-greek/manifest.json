@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Classical Greek",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/classical-greek/J292-course-overview.md",
       "path": "gcse/ocr/classical-greek/J292-course-overview.md",
       "tier": "GCSE",
-      "description": "OCR GCSE Classical Greek J292 for the final June 2027 exams: components, entry options, assessment objectives, 2027 set texts and topics, exam dates and grade boundaries."
+      "description": "OCR GCSE Classical Greek J292 for the final June 2027 exams: components, entry options, assessment objectives, 2027 set texts and topics, exam dates and grade boundaries.",
+      "chapterCode": "J292-00",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "J292-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "J292",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/classical-greek/J292-exam-skills.md",
       "path": "gcse/ocr/classical-greek/J292-exam-skills.md",
       "tier": "GCSE",
-      "description": "Methods for the Language paper, set-text translation, comprehension, style analysis, 8-mark and 10-mark literature answers, and Literature and Culture source questions."
+      "description": "Methods for the Language paper, set-text translation, comprehension, style analysis, 8-mark and 10-mark literature answers, and Literature and Culture source questions.",
+      "chapterCode": "J292-00",
+      "chapterTitle": "Course overview and exam skills",
+      "topicCode": "J292-00.2",
+      "topicTitle": "Exam Skills and Technique"
     },
     {
       "specCode": "J292/01",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/classical-greek/J292-01-language.md",
       "path": "gcse/ocr/classical-greek/J292-01-language.md",
       "tier": "GCSE",
-      "description": "J292/01 Language: paper structure, accidence and syntax, vocabulary, derivations, Q10 or Q11, unseen translation method, worked examples and exam tips."
+      "description": "J292/01 Language: paper structure, accidence and syntax, vocabulary, derivations, Q10 or Q11, unseen translation method, worked examples and exam tips.",
+      "chapterCode": "J292/01",
+      "chapterTitle": "Language: vocabulary, grammar and translation",
+      "topicCode": "J292/01.1",
+      "topicTitle": "Language: Vocabulary, Grammar and Translation"
     },
     {
       "specCode": "J292/02",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/classical-greek/J292-02-prose-literature-a.md",
       "path": "gcse/ocr/classical-greek/J292-02-prose-literature-a.md",
       "tier": "GCSE",
-      "description": "2027 set text: Herodotus, Tales from Herodotus, Sections VI (Arion), VII (Euenius) and X (Respect for Suppliants), with themes, style, worked answers and exam guidance."
+      "description": "2027 set text: Herodotus, Tales from Herodotus, Sections VI (Arion), VII (Euenius) and X (Respect for Suppliants), with themes, style, worked answers and exam guidance.",
+      "chapterCode": "J292/02-03",
+      "chapterTitle": "Prose literature (options A and B)",
+      "topicCode": "J292/02-03.1",
+      "topicTitle": "Prose Literature A: Tales from Herodotus"
     },
     {
       "specCode": "J292/03",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/classical-greek/J292-03-prose-literature-b.md",
       "path": "gcse/ocr/classical-greek/J292-03-prose-literature-b.md",
       "tier": "GCSE",
-      "description": "2027 set text: Lysias 1, On the Murder of Eratosthenes, sections 6–14 and 15–27, covering the marriage, seduction, discovery and killing, themes, style and worked answers."
+      "description": "2027 set text: Lysias 1, On the Murder of Eratosthenes, sections 6–14 and 15–27, covering the marriage, seduction, discovery and killing, themes, style and worked answers.",
+      "chapterCode": "J292/02-03",
+      "chapterTitle": "Prose literature (options A and B)",
+      "topicCode": "J292/02-03.2",
+      "topicTitle": "Prose Literature B: Lysias, On the Murder of Eratosthenes"
     },
     {
       "specCode": "J292/04",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/classical-greek/J292-04-verse-literature-a.md",
       "path": "gcse/ocr/classical-greek/J292-04-verse-literature-a.md",
       "tier": "GCSE",
-      "description": "2027 set text: Odyssey Book 10, lines 203–245, 302–347 and 371–399 (Circe, moly and the transformation of the crew), with themes, Homeric style and worked answers."
+      "description": "2027 set text: Odyssey Book 10, lines 203–245, 302–347 and 371–399 (Circe, moly and the transformation of the crew), with themes, Homeric style and worked answers.",
+      "chapterCode": "J292/04-05",
+      "chapterTitle": "Verse literature (options A and B)",
+      "topicCode": "J292/04-05.1",
+      "topicTitle": "Verse Literature A: Homer, Odyssey Book 10"
     },
     {
       "specCode": "J292/05",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/classical-greek/J292-05-verse-literature-b.md",
       "path": "gcse/ocr/classical-greek/J292-05-verse-literature-b.md",
       "tier": "GCSE",
-      "description": "2027 set text: Trojan Women, lines 654–678 and 686–779, covering Andromache's speech, Hecuba's reply, Talthybius and Astyanax, with themes, style and worked answers."
+      "description": "2027 set text: Trojan Women, lines 654–678 and 686–779, covering Andromache's speech, Hecuba's reply, Talthybius and Astyanax, with themes, style and worked answers.",
+      "chapterCode": "J292/04-05",
+      "chapterTitle": "Verse literature (options A and B)",
+      "topicCode": "J292/04-05.2",
+      "topicTitle": "Verse Literature B: Euripides, Trojan Women"
     },
     {
       "specCode": "J292/06",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/classical-greek/J292-06-athenian-society.md",
       "path": "gcse/ocr/classical-greek/J292-06-athenian-society.md",
       "tier": "GCSE",
-      "description": "2027 topic: the Acropolis, Athenian population (citizens, metics and slaves) and Athenian democracy, using the OCR J292/06 prescribed sources and unseen sources."
+      "description": "2027 topic: the Acropolis, Athenian population (citizens, metics and slaves) and Athenian democracy, using the OCR J292/06 prescribed sources and unseen sources.",
+      "chapterCode": "J292/06",
+      "chapterTitle": "Literature and culture (options A and B)",
+      "topicCode": "J292/06.1",
+      "topicTitle": "Literature and Culture: Athenian Society"
     },
     {
       "specCode": "J292/06",
@@ -94,8 +126,11 @@
       "order": 9,
       "file": "gcse/ocr/classical-greek/J292-06-olympic-games.md",
       "path": "gcse/ocr/classical-greek/J292-06-olympic-games.md",
-      "tier": "GCSE",
-      "description": "2027 topic: the Olympic Games at Olympia, covering preparation and organisation, competing, events and religious aspects, using the OCR J292/06 prescribed sources and unseen sources."
+      "description": "2027 topic: the Olympic Games at Olympia, covering preparation and organisation, competing, events and religious aspects, using the OCR J292/06 prescribed sources and unseen sources.",
+      "chapterCode": "J292/06",
+      "chapterTitle": "Literature and culture (options A and B)",
+      "topicCode": "J292/06.2",
+      "topicTitle": "Literature and Culture: The Olympic Games"
     }
   ]
 }

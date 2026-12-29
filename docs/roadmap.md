@@ -34,7 +34,7 @@ The notes work is regrouped into five stops (`0.11`–`0.15`):
 | `0.12` | GCSE Languages notes  | `0.12.1` French, `0.12.2` Spanish, `0.12.3` German, `0.12.4` Other modern and community languages                                                                                          |
 | `0.13` | GCSE Humanities notes | `0.13.1` History, `0.13.2` Geography, `0.13.3` Religious Studies, `0.13.4` Sociology, `0.13.5` Business, `0.13.6` Media Studies                                            |
 | `0.14` | GCSE Extras notes     | `0.14.1` Art and Design, `0.14.2` Design and Technology, `0.14.3` Food Preparation and Nutrition, `0.14.4` Drama, `0.14.5` Music, `0.14.6` Physical Education, `0.14.7` Computer Science, `0.14.8` Psychology, `0.14.9` Citizenship Studies, `0.14.10` Latin, `0.14.11` Economics, `0.14.12` Dance, `0.14.13` Engineering, `0.14.14` Ancient History, `0.14.15` Classical Civilisation, `0.14.16` Classical Greek, `0.14.17` Astronomy, `0.14.18` Biblical Hebrew, `0.14.19` English Language 2.0, `0.14.20` Physics B (Twenty First Century Science) |
-| `0.15` | A-level notes         | `0.15.1` AQA Mathematics, `0.15.2` AQA Biology, `0.15.3` AQA Chemistry, `0.15.4` AQA Physics, `0.15.5` Edexcel Mathematics |
+| `0.15` | A-level notes         | 16 parts (`0.15.1`–`0.15.16`): AQA Mathematics, Biology, Chemistry, Physics, Computer Science, Economics, Geography, History, Psychology, English Literature, Further Mathematics; Edexcel Mathematics, Economics, Geography; OCR Computer Science, Mathematics |
 
 `0.15` is the current point of the road and the stop that starts open. There is no planned
 stop at present; `nextTopLevelVersion()` returns `0.16` for the next new stop.
@@ -56,13 +56,13 @@ per subject covering all boards; the board names stay in the entry title and des
    the group's `version` and give the new subject the next `subNumber` in that stop
    (`nextSubNumber("0.11")` gives `8` after Maths, Biology, Chemistry, Physics, English,
    Notes platform and Statistics; `nextSubNumber("0.14")` gives `11` after the ten Extras subjects, Art and Design through Latin, `12` after Economics, `13` after Dance, `14` after Engineering, `15` after Ancient History, `16` after Classical Civilisation, `17` after Classical Greek, `18` after Astronomy, `19` after Biblical Hebrew,    `20` after English Language 2.0 and `21` after Physics B (Twenty First Century Science);
-   `nextSubNumber("0.15")` gives `6` after the five A-level subjects). Give every entry for
+   `nextSubNumber("0.15")` gives `17` after the sixteen A-level subjects). Give every entry for
    that subject the same `version`, `subNumber` and `partTitle`.
 3. **New board or note set for an existing subject → a new entry in that subject's existing
    sub-item.** Do not create a new sub-number and do not open a new stop. Add the entry with
    the subject's current `version`, `subNumber` and `partTitle`.
 4. **Adding to the live A-level stop.** Stop `0.15` is shipped. Add another A-level subject as
-   the next sub-number in `0.15` (`nextSubNumber("0.15")` gives `6`). A new group stop after
+   the next sub-number in `0.15` (`nextSubNumber("0.15")` gives `17`). A new group stop after
    A-level notes uses `0.16`. A `status: "planned"` stop must stay empty (no parts and no
    entries) until it ships; then remove the status and add its subject sets and entries.
 5. **Fold small changes.** Fixes, refactors and deploy steps belong in the matching subject

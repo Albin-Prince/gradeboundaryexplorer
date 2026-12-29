@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Biology",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/biology/4.1-cell-biology.md",
       "path": "gcse/aqa/biology/4.1-cell-biology.md",
       "tier": "Combined and Separate",
-      "description": "Eukaryotic and prokaryotic cells, specialised cells, microscopy, culturing microorganisms, mitosis, stem cells, diffusion, osmosis and active transport."
+      "description": "Eukaryotic and prokaryotic cells, specialised cells, microscopy, culturing microorganisms, mitosis, stem cells, diffusion, osmosis and active transport.",
+      "chapterCode": "4.1",
+      "chapterTitle": "Cell biology",
+      "topicCode": "4.1",
+      "topicTitle": "Cell biology"
     },
     {
       "specCode": "4.2",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/biology/4.2-organisation.md",
       "path": "gcse/aqa/biology/4.2-organisation.md",
       "tier": "Combined and Separate",
-      "description": "Cells, tissues and organs, enzymes and digestion, food tests, the heart and blood vessels, blood, health and cancer, and plant transport."
+      "description": "Cells, tissues and organs, enzymes and digestion, food tests, the heart and blood vessels, blood, health and cancer, and plant transport.",
+      "chapterCode": "4.2",
+      "chapterTitle": "Organisation",
+      "topicCode": "4.2",
+      "topicTitle": "Organisation"
     },
     {
       "specCode": "4.3",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/biology/4.3-infection-and-response.md",
       "path": "gcse/aqa/biology/4.3-infection-and-response.md",
       "tier": "Combined and Separate",
-      "description": "Pathogens and communicable diseases, human defences, vaccination, antibiotics, drug development, monoclonal antibodies and plant disease."
+      "description": "Pathogens and communicable diseases, human defences, vaccination, antibiotics, drug development, monoclonal antibodies and plant disease.",
+      "chapterCode": "4.3",
+      "chapterTitle": "Infection and response",
+      "topicCode": "4.3",
+      "topicTitle": "Infection and response"
     },
     {
       "specCode": "4.4",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/biology/4.4-bioenergetics.md",
       "path": "gcse/aqa/biology/4.4-bioenergetics.md",
       "tier": "Combined and Separate",
-      "description": "Photosynthesis, limiting factors, uses of glucose, aerobic and anaerobic respiration, response to exercise, oxygen debt and metabolism."
+      "description": "Photosynthesis, limiting factors, uses of glucose, aerobic and anaerobic respiration, response to exercise, oxygen debt and metabolism.",
+      "chapterCode": "4.4",
+      "chapterTitle": "Bioenergetics",
+      "topicCode": "4.4",
+      "topicTitle": "Bioenergetics"
     },
     {
       "specCode": "4.5",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/biology/4.5-homeostasis-and-response.md",
       "path": "gcse/aqa/biology/4.5-homeostasis-and-response.md",
       "tier": "Combined and Separate",
-      "description": "Homeostasis, the nervous system and reflex arc, reaction time, the brain and eye, body temperature, hormones, blood glucose, water balance, contraception, IVF and plant hormones."
+      "description": "Homeostasis, the nervous system and reflex arc, reaction time, the brain and eye, body temperature, hormones, blood glucose, water balance, contraception, IVF and plant hormones.",
+      "chapterCode": "4.5",
+      "chapterTitle": "Homeostasis and response",
+      "topicCode": "4.5",
+      "topicTitle": "Homeostasis and response"
     },
     {
       "specCode": "4.6",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/biology/4.6-inheritance-variation-and-evolution.md",
       "path": "gcse/aqa/biology/4.6-inheritance-variation-and-evolution.md",
       "tier": "Combined and Separate",
-      "description": "Sexual and asexual reproduction, meiosis, DNA, genetic inheritance, inherited disorders, variation, natural selection, selective breeding, genetic engineering, cloning, evidence for evolution and classification."
+      "description": "Sexual and asexual reproduction, meiosis, DNA, genetic inheritance, inherited disorders, variation, natural selection, selective breeding, genetic engineering, cloning, evidence for evolution and classification.",
+      "chapterCode": "4.6",
+      "chapterTitle": "Inheritance, variation and evolution",
+      "topicCode": "4.6",
+      "topicTitle": "Inheritance, variation and evolution"
     },
     {
       "specCode": "4.7",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/biology/4.7-ecology.md",
       "path": "gcse/aqa/biology/4.7-ecology.md",
       "tier": "Combined and Separate",
-      "description": "Communities, abiotic and biotic factors, adaptations, food chains, field investigations, carbon and water cycles, decay, biodiversity, human impacts, trophic levels and food production."
+      "description": "Communities, abiotic and biotic factors, adaptations, food chains, field investigations, carbon and water cycles, decay, biodiversity, human impacts, trophic levels and food production.",
+      "chapterCode": "4.7",
+      "chapterTitle": "Ecology",
+      "topicCode": "4.7",
+      "topicTitle": "Ecology"
     }
   ]
 }

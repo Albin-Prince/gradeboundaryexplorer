@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "English Literature",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-paper-1-overview.md",
       "path": "gcse/edexcel/english-literature/1ET0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 timing, question order and marks: the two-part Shakespeare question plus the Post-1914 essay with SPaG, and what the examiner wants."
+      "description": "Paper 1 timing, question order and marks: the two-part Shakespeare question plus the Post-1914 essay with SPaG, and what the examiner wants.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-1",
+      "topicTitle": "Paper 1 Overview: Shakespeare and Post-1914 Literature"
     },
     {
       "specCode": "1ET0",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-paper-2-overview.md",
       "path": "gcse/edexcel/english-literature/1ET0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 timing, marks and question order: the two-part 19th-century novel question, the anthology comparison and the unseen poetry comparison."
+      "description": "Paper 2 timing, marks and question order: the two-part 19th-century novel question, the anthology comparison and the unseen poetry comparison.",
+      "chapterCode": "PAPERS",
+      "chapterTitle": "Paper overviews",
+      "topicCode": "PAPER-2",
+      "topicTitle": "Paper 2 Overview: 19th-Century Novel and Poetry since 1789"
     },
     {
       "specCode": "1ET0",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-shakespeare.md",
       "path": "gcse/edexcel/english-literature/1ET0-shakespeare.md",
       "tier": "GCSE",
-      "description": "How to write about your Shakespeare play in the Paper 1 extract and whole-play question: character, theme, context, structure, short quotations and a Macbeth worked example."
+      "description": "How to write about your Shakespeare play in the Paper 1 extract and whole-play question: character, theme, context, structure, short quotations and a Macbeth worked example.",
+      "chapterCode": "TEXTS",
+      "chapterTitle": "Writing about set texts",
+      "topicCode": "SHAKESPEARE",
+      "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
       "specCode": "1ET0",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-19th-century-novel.md",
       "path": "gcse/edexcel/english-literature/1ET0-19th-century-novel.md",
       "tier": "GCSE",
-      "description": "How to write about your 19th-century novel in the Paper 2 extract and whole-novel question, with an A Christmas Carol worked example and all Edexcel set-text choices."
+      "description": "How to write about your 19th-century novel in the Paper 2 extract and whole-novel question, with an A Christmas Carol worked example and all Edexcel set-text choices.",
+      "chapterCode": "TEXTS",
+      "chapterTitle": "Writing about set texts",
+      "topicCode": "NOVEL-19C",
+      "topicTitle": "The 19th-Century Novel: How to Write About Your Novel"
     },
     {
       "specCode": "1ET0",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-modern-text.md",
       "path": "gcse/edexcel/english-literature/1ET0-modern-text.md",
       "tier": "GCSE",
-      "description": "How to write the Paper 1 Post-1914 essay: character, theme, context, structure, short quotations, SPaG and an An Inspector Calls worked example."
+      "description": "How to write the Paper 1 Post-1914 essay: character, theme, context, structure, short quotations, SPaG and an An Inspector Calls worked example.",
+      "chapterCode": "TEXTS",
+      "chapterTitle": "Writing about set texts",
+      "topicCode": "POST-1914",
+      "topicTitle": "Post-1914 Literature: How to Write About Your Text"
     },
     {
       "specCode": "1ET0",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-poetry-anthology.md",
       "path": "gcse/edexcel/english-literature/1ET0-poetry-anthology.md",
       "tier": "GCSE",
-      "description": "How to compare the named anthology poem with a second poem from your Edexcel collection, covering all four collections and a Relationships worked example."
+      "description": "How to compare the named anthology poem with a second poem from your Edexcel collection, covering all four collections and a Relationships worked example.",
+      "chapterCode": "TEXTS",
+      "chapterTitle": "Writing about set texts",
+      "topicCode": "POETRY",
+      "topicTitle": "Poetry Anthology: How to Write About Your Collection"
     },
     {
       "specCode": "1ET0",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-unseen-poetry.md",
       "path": "gcse/edexcel/english-literature/1ET0-unseen-poetry.md",
       "tier": "GCSE",
-      "description": "How to plan and write the Paper 2 unseen poetry comparison of two contemporary poems, with a comparison grid, original practice poems and a model paragraph."
+      "description": "How to plan and write the Paper 2 unseen poetry comparison of two contemporary poems, with a comparison grid, original practice poems and a model paragraph.",
+      "chapterCode": "UNSEEN",
+      "chapterTitle": "Unseen poetry",
+      "topicCode": "UNSEEN-POETRY",
+      "topicTitle": "Unseen Poetry: How to Compare Two Poems"
     },
     {
       "specCode": "1ET0",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-using-quotations.md",
       "path": "gcse/edexcel/english-literature/1ET0-using-quotations.md",
       "tier": "GCSE",
-      "description": "How to choose, learn, embed and analyse short quotations in closed-book Edexcel English Literature essays, with examples and revision methods."
+      "description": "How to choose, learn, embed and analyse short quotations in closed-book Edexcel English Literature essays, with examples and revision methods.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Quotations and exam planning",
+      "topicCode": "QUOTATIONS",
+      "topicTitle": "Using Quotations"
     },
     {
       "specCode": "1ET0",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/english-literature/1ET0-planning-under-time.md",
       "path": "gcse/edexcel/english-literature/1ET0-planning-under-time.md",
       "tier": "GCSE",
-      "description": "How to plan answers and manage time across both Edexcel English Literature papers, with timing tables, essay plan grids and a checking routine."
+      "description": "How to plan answers and manage time across both Edexcel English Literature papers, with timing tables, essay plan grids and a checking routine.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Quotations and exam planning",
+      "topicCode": "PLANNING",
+      "topicTitle": "Planning Under Time"
     }
   ]
 }

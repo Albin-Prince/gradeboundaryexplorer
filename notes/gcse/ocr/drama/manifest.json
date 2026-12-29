@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Drama",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/drama/J316-course-overview.md",
       "path": "gcse/ocr/drama/J316-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the devising, presenting and written components fit together, with marks, timings, set texts and revision priorities."
+      "description": "Course Overview and Assessment: How the devising, presenting and written components fit together, with marks, timings, set texts and revision priorities.",
+      "chapterCode": "J316-00",
+      "chapterTitle": "Course overview and performance skills",
+      "topicCode": "J316-00.1",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "All components",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/drama/J316-theatre-roles-staging-and-skills.md",
       "path": "gcse/ocr/drama/J316-theatre-roles-staging-and-skills.md",
       "tier": "GCSE",
-      "description": "Theatre Roles, Staging and Performance Skills: Theatre roles, staging types, stage positions, vocal and physical skills, rehearsal techniques and design roles."
+      "description": "Theatre Roles, Staging and Performance Skills: Theatre roles, staging types, stage positions, vocal and physical skills, rehearsal techniques and design roles.",
+      "chapterCode": "J316-00",
+      "chapterTitle": "Course overview and performance skills",
+      "topicCode": "J316-00.2",
+      "topicTitle": "Theatre Roles, Staging and Performance Skills"
     },
     {
       "specCode": "Component 01/02",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/drama/J316-devising-drama.md",
       "path": "gcse/ocr/drama/J316-devising-drama.md",
       "tier": "GCSE",
-      "description": "Devising Drama: Stimulus, Portfolio and Evaluation: How to explore the stimulus, build the portfolio and write analysis and evaluation that earns marks."
+      "description": "Devising Drama: Stimulus, Portfolio and Evaluation: How to explore the stimulus, build the portfolio and write analysis and evaluation that earns marks.",
+      "chapterCode": "J316/01-02",
+      "chapterTitle": "Devising Drama",
+      "topicCode": "J316/01-02.1",
+      "topicTitle": "Devising Drama: Stimulus, Portfolio and Evaluation"
     },
     {
       "specCode": "Component 01/02",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/drama/J316-devising-performance.md",
       "path": "gcse/ocr/drama/J316-devising-performance.md",
       "tier": "GCSE",
-      "description": "Devising Drama: Performance or Design: Performing or designing a devised piece, meeting the 4-minute minimum and realising the group's artistic intentions."
+      "description": "Devising Drama: Performance or Design: Performing or designing a devised piece, meeting the 4-minute minimum and realising the group's artistic intentions.",
+      "chapterCode": "J316/01-02",
+      "chapterTitle": "Devising Drama",
+      "topicCode": "J316/01-02.2",
+      "topicTitle": "Devising Drama: Performance or Design"
     },
     {
       "specCode": "Component 03",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/drama/J316-presenting-and-performing-texts.md",
       "path": "gcse/ocr/drama/J316-presenting-and-performing-texts.md",
       "tier": "GCSE",
-      "description": "Presenting and Performing Texts: Choosing two extracts, writing the concept pro forma and performing or designing for the visiting examiner."
+      "description": "Presenting and Performing Texts: Choosing two extracts, writing the concept pro forma and performing or designing for the visiting examiner.",
+      "chapterCode": "J316/03",
+      "chapterTitle": "Presenting and Performing Texts",
+      "topicCode": "J316/03.1",
+      "topicTitle": "Presenting and Performing Texts"
     },
     {
       "specCode": "Component 04 Section A",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/drama/J316-set-text-study.md",
       "path": "gcse/ocr/drama/J316-set-text-study.md",
       "tier": "GCSE",
-      "description": "Set Text Study (Written Exam Section A): Revising the whole set text, the seven OCR texts, plot, characters, themes, context and dramatic techniques."
+      "description": "Set Text Study (Written Exam Section A): Revising the whole set text, the seven OCR texts, plot, characters, themes, context and dramatic techniques.",
+      "chapterCode": "J316/04",
+      "chapterTitle": "Drama: Performance and Response (written exam)",
+      "topicCode": "J316/04.1",
+      "topicTitle": "Set Text Study (Written Exam Section A)"
     },
     {
       "specCode": "Component 04 Section B",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/drama/J316-live-theatre-evaluation.md",
       "path": "gcse/ocr/drama/J316-live-theatre-evaluation.md",
       "tier": "GCSE",
-      "description": "Live Theatre Evaluation (Written Exam Section B): Analysing and evaluating a live performance of a different text, with evidence, audience effect and judgement."
+      "description": "Live Theatre Evaluation (Written Exam Section B): Analysing and evaluating a live performance of a different text, with evidence, audience effect and judgement.",
+      "chapterCode": "J316/04",
+      "chapterTitle": "Drama: Performance and Response (written exam)",
+      "topicCode": "J316/04.2",
+      "topicTitle": "Live Theatre Evaluation (Written Exam Section B)"
     },
     {
       "specCode": "Component 04",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/drama/J316-exam-skills-and-command-words.md",
       "path": "gcse/ocr/drama/J316-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: Command words, short-answer structure, extended-response planning and drama vocabulary for the written paper."
+      "description": "Exam Skills and Command Words: Command words, short-answer structure, extended-response planning and drama vocabulary for the written paper.",
+      "chapterCode": "J316/04",
+      "chapterTitle": "Drama: Performance and Response (written exam)",
+      "topicCode": "J316/04.3",
+      "topicTitle": "Exam Skills and Command Words"
     },
     {
       "specCode": "All components",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/drama/J316-exam-planning-and-timing.md",
       "path": "gcse/ocr/drama/J316-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, written-paper timing, NEA milestones, component checks and final preparation."
+      "description": "Exam Planning and Timing: Revision timetable, written-paper timing, NEA milestones, component checks and final preparation.",
+      "chapterCode": "J316-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J316-EX.1",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

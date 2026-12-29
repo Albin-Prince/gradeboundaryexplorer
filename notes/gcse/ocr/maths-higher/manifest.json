@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "Mathematics",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/maths-higher/J560-number.md",
       "path": "gcse/ocr/maths-higher/J560-number.md",
       "tier": "Higher",
-      "description": "Integers, factors and multiples, fractions, decimals and percentages, indices, standard form, surds, bounds and error intervals."
+      "description": "Integers, factors and multiples, fractions, decimals and percentages, indices, standard form, surds, bounds and error intervals.",
+      "chapterCode": "J560-1",
+      "chapterTitle": "Number",
+      "topicCode": "J560-1.1",
+      "topicTitle": "Number"
     },
     {
       "specCode": "J560",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/maths-higher/J560-algebra-basics.md",
       "path": "gcse/ocr/maths-higher/J560-algebra-basics.md",
       "tier": "Higher",
-      "description": "Algebraic notation, simplifying, expanding and factorising, substitution, rearranging formulae and identities."
+      "description": "Algebraic notation, simplifying, expanding and factorising, substitution, rearranging formulae and identities.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.1",
+      "topicTitle": "Algebra Basics"
     },
     {
       "specCode": "J560",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/maths-higher/J560-further-algebra-and-proof.md",
       "path": "gcse/ocr/maths-higher/J560-further-algebra-and-proof.md",
       "tier": "Higher",
-      "description": "Algebraic fractions, completing the square, the quadratic formula, functions, composite and inverse functions, and algebraic proof."
+      "description": "Algebraic fractions, completing the square, the quadratic formula, functions, composite and inverse functions, and algebraic proof.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.2",
+      "topicTitle": "Further Algebra and Proof"
     },
     {
       "specCode": "J560",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/maths-higher/J560-equations-and-inequalities.md",
       "path": "gcse/ocr/maths-higher/J560-equations-and-inequalities.md",
       "tier": "Higher",
-      "description": "Linear and quadratic equations, simultaneous equations including one quadratic, inequalities on number lines and graphs, and iteration."
+      "description": "Linear and quadratic equations, simultaneous equations including one quadratic, inequalities on number lines and graphs, and iteration.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.3",
+      "topicTitle": "Equations and Inequalities"
     },
     {
       "specCode": "J560",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/maths-higher/J560-sequences.md",
       "path": "gcse/ocr/maths-higher/J560-sequences.md",
       "tier": "Higher",
-      "description": "Linear sequences, quadratic sequences, geometric sequences, Fibonacci sequences and special number patterns."
+      "description": "Linear sequences, quadratic sequences, geometric sequences, Fibonacci sequences and special number patterns.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.4",
+      "topicTitle": "Sequences"
     },
     {
       "specCode": "J560",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/maths-higher/J560-graphs.md",
       "path": "gcse/ocr/maths-higher/J560-graphs.md",
       "tier": "Higher",
-      "description": "Coordinates, straight-line graphs, gradients, equations of lines, quadratic curves, real-world graphs, tangents and areas under graphs."
+      "description": "Coordinates, straight-line graphs, gradients, equations of lines, quadratic curves, real-world graphs, tangents and areas under graphs.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.5",
+      "topicTitle": "Graphs"
     },
     {
       "specCode": "J560",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/maths-higher/J560-further-graphs-and-functions.md",
       "path": "gcse/ocr/maths-higher/J560-further-graphs-and-functions.md",
       "tier": "Higher",
-      "description": "Cubic, reciprocal, exponential and trigonometric graphs, the equation of a circle, functions, graph transformations, iteration and rates of change."
+      "description": "Cubic, reciprocal, exponential and trigonometric graphs, the equation of a circle, functions, graph transformations, iteration and rates of change.",
+      "chapterCode": "J560-2",
+      "chapterTitle": "Algebra",
+      "topicCode": "J560-2.6",
+      "topicTitle": "Further Graphs and Functions"
     },
     {
       "specCode": "J560",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/maths-higher/J560-ratio-proportion-and-rates.md",
       "path": "gcse/ocr/maths-higher/J560-ratio-proportion-and-rates.md",
       "tier": "Higher",
-      "description": "Ratios, direct and inverse proportion including powers and roots, compound units such as speed, density and pressure, scale drawings and growth and decay."
+      "description": "Ratios, direct and inverse proportion including powers and roots, compound units such as speed, density and pressure, scale drawings and growth and decay.",
+      "chapterCode": "J560-3",
+      "chapterTitle": "Ratio, proportion and rates of change",
+      "topicCode": "J560-3.1",
+      "topicTitle": "Ratio, Proportion and Rates"
     },
     {
       "specCode": "J560",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/maths-higher/J560-percentages-interest-and-growth.md",
       "path": "gcse/ocr/maths-higher/J560-percentages-interest-and-growth.md",
       "tier": "Higher",
-      "description": "Percentage multipliers, percentage change, reverse percentages, simple and compound interest, depreciation and exponential growth and decay."
+      "description": "Percentage multipliers, percentage change, reverse percentages, simple and compound interest, depreciation and exponential growth and decay.",
+      "chapterCode": "J560-3",
+      "chapterTitle": "Ratio, proportion and rates of change",
+      "topicCode": "J560-3.2",
+      "topicTitle": "Percentages, Interest and Growth"
     },
     {
       "specCode": "J560",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/maths-higher/J560-geometry-basics-and-angles.md",
       "path": "gcse/ocr/maths-higher/J560-geometry-basics-and-angles.md",
       "tier": "Higher",
-      "description": "Angle facts, parallel lines, polygons, bearings, constructions, loci and 3D shapes."
+      "description": "Angle facts, parallel lines, polygons, bearings, constructions, loci and 3D shapes.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.1",
+      "topicTitle": "Geometry Basics and Angles"
     },
     {
       "specCode": "J560",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/maths-higher/J560-perimeter-area-and-volume.md",
       "path": "gcse/ocr/maths-higher/J560-perimeter-area-and-volume.md",
       "tier": "Higher",
-      "description": "Perimeter and area of 2D shapes, circles, arcs and sectors, units and compound measures, cylinders, cones, spheres and similar shapes."
+      "description": "Perimeter and area of 2D shapes, circles, arcs and sectors, units and compound measures, cylinders, cones, spheres and similar shapes.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.2",
+      "topicTitle": "Perimeter, Area and Volume"
     },
     {
       "specCode": "J560",
@@ -124,7 +168,11 @@
       "file": "gcse/ocr/maths-higher/J560-pythagoras-and-trigonometry.md",
       "path": "gcse/ocr/maths-higher/J560-pythagoras-and-trigonometry.md",
       "tier": "Higher",
-      "description": "Pythagoras in 2D and 3D, right-angled trigonometry, exact trigonometric values, and the sine rule, cosine rule and triangle area formula."
+      "description": "Pythagoras in 2D and 3D, right-angled trigonometry, exact trigonometric values, and the sine rule, cosine rule and triangle area formula.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.3",
+      "topicTitle": "Pythagoras and Trigonometry"
     },
     {
       "specCode": "J560",
@@ -134,7 +182,11 @@
       "file": "gcse/ocr/maths-higher/J560-circle-theorems.md",
       "path": "gcse/ocr/maths-higher/J560-circle-theorems.md",
       "tier": "Higher",
-      "description": "Angles at the centre and circumference, angles in a semicircle and same segment, cyclic quadrilaterals, alternate segment theorem, chords and tangents."
+      "description": "Angles at the centre and circumference, angles in a semicircle and same segment, cyclic quadrilaterals, alternate segment theorem, chords and tangents.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.4",
+      "topicTitle": "Circle Theorems"
     },
     {
       "specCode": "J560",
@@ -144,7 +196,11 @@
       "file": "gcse/ocr/maths-higher/J560-transformations-similarity-and-constructions.md",
       "path": "gcse/ocr/maths-higher/J560-transformations-similarity-and-constructions.md",
       "tier": "Higher",
-      "description": "Translations, reflections, rotations and enlargements, congruence and similarity, length/area/volume scale factors, constructions and loci."
+      "description": "Translations, reflections, rotations and enlargements, congruence and similarity, length/area/volume scale factors, constructions and loci.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.5",
+      "topicTitle": "Transformations, Similarity and Constructions"
     },
     {
       "specCode": "J560",
@@ -154,7 +210,11 @@
       "file": "gcse/ocr/maths-higher/J560-vectors.md",
       "path": "gcse/ocr/maths-higher/J560-vectors.md",
       "tier": "Higher",
-      "description": "Column vectors, vector addition, subtraction and scalar multiplication, magnitude, and vectors in geometric arguments and proofs."
+      "description": "Column vectors, vector addition, subtraction and scalar multiplication, magnitude, and vectors in geometric arguments and proofs.",
+      "chapterCode": "J560-4",
+      "chapterTitle": "Geometry and measures",
+      "topicCode": "J560-4.6",
+      "topicTitle": "Vectors"
     },
     {
       "specCode": "J560",
@@ -164,7 +224,11 @@
       "file": "gcse/ocr/maths-higher/J560-probability.md",
       "path": "gcse/ocr/maths-higher/J560-probability.md",
       "tier": "Higher",
-      "description": "Basic probability, relative frequency, sample spaces, tree diagrams, Venn diagrams, conditional probability, the addition and multiplication laws and independence."
+      "description": "Basic probability, relative frequency, sample spaces, tree diagrams, Venn diagrams, conditional probability, the addition and multiplication laws and independence.",
+      "chapterCode": "J560-5",
+      "chapterTitle": "Probability",
+      "topicCode": "J560-5.1",
+      "topicTitle": "Probability"
     },
     {
       "specCode": "J560",
@@ -174,7 +238,11 @@
       "file": "gcse/ocr/maths-higher/J560-statistics.md",
       "path": "gcse/ocr/maths-higher/J560-statistics.md",
       "tier": "Higher",
-      "description": "Sampling, averages and spread, cumulative frequency graphs, box plots, histograms with unequal class widths, scatter diagrams and correlation."
+      "description": "Sampling, averages and spread, cumulative frequency graphs, box plots, histograms with unequal class widths, scatter diagrams and correlation.",
+      "chapterCode": "J560-6",
+      "chapterTitle": "Statistics",
+      "topicCode": "J560-6.1",
+      "topicTitle": "Statistics"
     }
   ]
 }

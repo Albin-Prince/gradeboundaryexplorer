@@ -146,8 +146,23 @@ const ALEVEL_STUDY_NOTES = {
     biology: "aqa-a-level-biology",
     chemistry: "aqa-a-level-chemistry",
     physics: "aqa-a-level-physics",
+    "computer-science": "aqa-a-level-computer-science",
+    economics: "aqa-a-level-economics",
+    geography: "aqa-a-level-geography",
+    history: "aqa-a-level-history",
+    psychology: "aqa-a-level-psychology",
+    "english-literature-a": "aqa-a-level-english-literature",
+    "further-mathematics": "aqa-a-level-further-mathematics",
   },
-  Edexcel: { mathematics: "edexcel-a-level-mathematics" },
+  Edexcel: {
+    mathematics: "edexcel-a-level-mathematics",
+    economics: "edexcel-a-level-economics",
+    geography: "edexcel-a-level-geography",
+  },
+  OCR: {
+    "computer-science": "ocr-a-level-computer-science",
+    "mathematics-a": "ocr-a-level-mathematics",
+  },
 };
 const GRADES = ["9", "8", "7", "6", "5", "4", "3", "2", "1"];
 

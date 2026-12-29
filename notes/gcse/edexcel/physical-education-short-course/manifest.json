@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Physical Education (Short Course)",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-course-overview.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the theory paper and practical performance fit together for the Short Course."
+      "description": "Course Overview and Assessment: How the theory paper and practical performance fit together for the Short Course.",
+      "chapterCode": "3PE0-OVERVIEW",
+      "chapterTitle": "Course Overview and Exam Planning",
+      "topicCode": "3PE0-OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "3PE0/01",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-component-1-theory.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-component-1-theory.md",
       "tier": "GCSE",
-      "description": "Component 1: Theory: Content map for anatomy and physiology, movement analysis, health and well-being, and use of data."
+      "description": "Component 1: Theory: Content map for anatomy and physiology, movement analysis, health and well-being, and use of data.",
+      "chapterCode": "3PE0-C1",
+      "chapterTitle": "Component 1: Theory",
+      "topicCode": "3PE0-C1-OVERVIEW",
+      "topicTitle": "Component 1: Theory"
     },
     {
       "specCode": "Topic 1",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-applied-anatomy-and-physiology.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-applied-anatomy-and-physiology.md",
       "tier": "GCSE",
-      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems and energy use in sport."
+      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems and energy use in sport.",
+      "chapterCode": "3PE0-C1",
+      "chapterTitle": "Component 1: Theory",
+      "topicCode": "3PE0-C1-TOPIC1",
+      "topicTitle": "Applied Anatomy and Physiology"
     },
     {
       "specCode": "Topics 2 and 3",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-movement-analysis-and-health.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-movement-analysis-and-health.md",
       "tier": "GCSE",
-      "description": "Movement Analysis and Health: Lever systems, planes and axes, health, fitness and well-being for performance."
+      "description": "Movement Analysis and Health: Lever systems, planes and axes, health, fitness and well-being for performance.",
+      "chapterCode": "3PE0-C1",
+      "chapterTitle": "Component 1: Theory",
+      "topicCode": "3PE0-C1-TOPIC23",
+      "topicTitle": "Movement Analysis and Health"
     },
     {
       "specCode": "3PE0/02",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-practical-performance.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-practical-performance.md",
       "tier": "GCSE",
-      "description": "Component 2: Practical Performance: Two activities, one team and one individual, each worth 35 marks."
+      "description": "Component 2: Practical Performance: Two activities, one team and one individual, each worth 35 marks.",
+      "chapterCode": "3PE0-C2",
+      "chapterTitle": "Component 2: Practical Performance",
+      "topicCode": "3PE0-C2",
+      "topicTitle": "Practical Performance"
     },
     {
       "specCode": "All components",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/physical-education-short-course/3PE0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/physical-education-short-course/3PE0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks.",
+      "chapterCode": "3PE0-OVERVIEW",
+      "chapterTitle": "Course Overview and Exam Planning",
+      "topicCode": "3PE0-PLAN",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

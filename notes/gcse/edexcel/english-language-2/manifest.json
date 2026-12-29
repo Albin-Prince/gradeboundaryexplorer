@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "English Language 2.0",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-course-overview.md",
       "path": "gcse/edexcel/english-language-2/1EN2-course-overview.md",
       "tier": "GCSE",
-      "description": "Course structure, both papers, question breakdown, assessment objectives and weightings, the Spoken Language Endorsement, June 2027 exam dates and a revision plan."
+      "description": "Course structure, both papers, question breakdown, assessment objectives and weightings, the Spoken Language Endorsement, June 2027 exam dates and a revision plan.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview",
+      "topicCode": "OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "1EN2/01",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-paper-1-reading-19th-century-non-fiction.md",
       "path": "gcse/edexcel/english-language-2/1EN2-paper-1-reading-19th-century-non-fiction.md",
       "tier": "GCSE",
-      "description": "Reading two unseen 19th-century non-fiction texts: retrieval, inference, evaluation and language analysis for Questions 1 to 6, with Victorian context and worked answers."
+      "description": "Reading two unseen 19th-century non-fiction texts: retrieval, inference, evaluation and language analysis for Questions 1 to 6, with Victorian context and worked answers.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: 19th-century non-fiction and transactional writing",
+      "topicCode": "PAPER-1-READING",
+      "topicTitle": "Paper 1 Reading: 19th-Century Non-Fiction"
     },
     {
       "specCode": "1EN2/01",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-paper-1-writing-transactional.md",
       "path": "gcse/edexcel/english-language-2/1EN2-paper-1-writing-transactional.md",
       "tier": "GCSE",
-      "description": "Transactional writing for letters, articles, speeches, reports, reviews, formal emails and blogs: planning, tone, structure, rhetorical devices, model answer and AO5/AO6 mark scheme."
+      "description": "Transactional writing for letters, articles, speeches, reports, reviews, formal emails and blogs: planning, tone, structure, rhetorical devices, model answer and AO5/AO6 mark scheme.",
+      "chapterCode": "PAPER-1",
+      "chapterTitle": "Paper 1: 19th-century non-fiction and transactional writing",
+      "topicCode": "PAPER-1-WRITING",
+      "topicTitle": "Paper 1 Writing: Transactional Writing"
     },
     {
       "specCode": "1EN2/02",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-paper-2-reading-contemporary-texts.md",
       "path": "gcse/edexcel/english-language-2/1EN2-paper-2-reading-contemporary-texts.md",
       "tier": "GCSE",
-      "description": "Reading unseen 20th- and 21st-century fiction and literary non-fiction: Questions 1 to 6, language and structure analysis, synthesis, comparison of ideas and perspectives, and worked answers."
+      "description": "Reading unseen 20th- and 21st-century fiction and literary non-fiction: Questions 1 to 6, language and structure analysis, synthesis, comparison of ideas and perspectives, and worked answers.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Contemporary texts and imaginative writing",
+      "topicCode": "PAPER-2-READING",
+      "topicTitle": "Paper 2 Reading: Contemporary Texts"
     },
     {
       "specCode": "1EN2/02",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-paper-2-writing-imaginative.md",
       "path": "gcse/edexcel/english-language-2/1EN2-paper-2-writing-imaginative.md",
       "tier": "GCSE",
-      "description": "Imaginative and narrative writing for Questions 7 and 8: planning, narrative voice, structure, descriptive craft, openings and endings, model response and AO5/AO6 mark scheme."
+      "description": "Imaginative and narrative writing for Questions 7 and 8: planning, narrative voice, structure, descriptive craft, openings and endings, model response and AO5/AO6 mark scheme.",
+      "chapterCode": "PAPER-2",
+      "chapterTitle": "Paper 2: Contemporary texts and imaginative writing",
+      "topicCode": "PAPER-2-WRITING",
+      "topicTitle": "Paper 2 Writing: Imaginative Writing"
     },
     {
       "specCode": "1EN2",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-language-and-structure-analysis.md",
       "path": "gcse/edexcel/english-language-2/1EN2-language-and-structure-analysis.md",
       "tier": "GCSE",
-      "description": "Subject terminology, writing about words, phrases, language and structure, explaining effects, and avoiding feature spotting, with model analytical paragraphs for both papers."
+      "description": "Subject terminology, writing about words, phrases, language and structure, explaining effects, and avoiding feature spotting, with model analytical paragraphs for both papers.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Language, comparison and accuracy skills",
+      "topicCode": "LANGUAGE-STRUCTURE",
+      "topicTitle": "Language and Structure Analysis"
     },
     {
       "specCode": "1EN2/02",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-comparing-texts-and-synthesis.md",
       "path": "gcse/edexcel/english-language-2/1EN2-comparing-texts-and-synthesis.md",
       "tier": "GCSE",
-      "description": "Paper 2 Question 5 synthesis of three similarities with evidence from both texts and Question 6 comparison of writers' ideas and perspectives, with comparison vocabulary and model answers."
+      "description": "Paper 2 Question 5 synthesis of three similarities with evidence from both texts and Question 6 comparison of writers' ideas and perspectives, with comparison vocabulary and model answers.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Language, comparison and accuracy skills",
+      "topicCode": "COMPARISON",
+      "topicTitle": "Comparing Texts and Synthesis"
     },
     {
       "specCode": "1EN2",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-spag-and-writing-accuracy.md",
       "path": "gcse/edexcel/english-language-2/1EN2-spag-and-writing-accuracy.md",
       "tier": "GCSE",
-      "description": "AO6 writing accuracy: sentence structures, punctuation, paragraphing, cohesion, vocabulary choice, spelling rules, common errors and proofreading for both writing sections."
+      "description": "AO6 writing accuracy: sentence structures, punctuation, paragraphing, cohesion, vocabulary choice, spelling rules, common errors and proofreading for both writing sections.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Language, comparison and accuracy skills",
+      "topicCode": "SPA-G",
+      "topicTitle": "Spelling, Punctuation, Grammar and Vocabulary"
     },
     {
       "specCode": "1EN2/03",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-spoken-language-endorsement.md",
       "path": "gcse/edexcel/english-language-2/1EN2-spoken-language-endorsement.md",
       "tier": "GCSE",
-      "description": "The separately reported Spoken Language Endorsement: presentation formats, audience, timing, Pass, Merit and Distinction criteria, planning, delivery and responding to questions."
+      "description": "The separately reported Spoken Language Endorsement: presentation formats, audience, timing, Pass, Merit and Distinction criteria, planning, delivery and responding to questions.",
+      "chapterCode": "SPOKEN",
+      "chapterTitle": "Spoken language",
+      "topicCode": "SPOKEN-LANGUAGE",
+      "topicTitle": "Spoken Language Endorsement"
     },
     {
       "specCode": "1EN2",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/english-language-2/1EN2-exam-skills-and-model-answers.md",
       "path": "gcse/edexcel/english-language-2/1EN2-exam-skills-and-model-answers.md",
       "tier": "GCSE",
-      "description": "Timing plans for both 1 hour 55 minute papers, command words, planning and proofreading routines, model answers and examiner-report lessons for June 2027."
+      "description": "Timing plans for both 1 hour 55 minute papers, command words, planning and proofreading routines, model answers and examiner-report lessons for June 2027.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam skills and model answers",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam Skills and Model Answers"
     }
   ]
 }

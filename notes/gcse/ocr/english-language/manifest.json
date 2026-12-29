@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "English Language",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/english-language/J351-paper-1-overview.md",
       "path": "gcse/ocr/english-language/J351-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "What the 2-hour Component 01 paper tests: two unseen non-fiction texts, questions 1 to 4, marks, transactional writing and what the examiner wants."
+      "description": "What the 2-hour Component 01 paper tests: two unseen non-fiction texts, questions 1 to 4, marks, transactional writing and what the examiner wants.",
+      "chapterCode": "J351-00",
+      "chapterTitle": "Course overview: Components 01 and 02",
+      "topicCode": "J351-00.1",
+      "topicTitle": "Paper 1 (Component 01) Overview: Communicating Information and Ideas"
     },
     {
       "specCode": "J351",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/english-language/J351-paper-2-overview.md",
       "path": "gcse/ocr/english-language/J351-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "What the 2-hour Component 02 paper tests: two unseen prose-fiction texts, questions 1 to 4, marks, creative writing and what the examiner wants."
+      "description": "What the 2-hour Component 02 paper tests: two unseen prose-fiction texts, questions 1 to 4, marks, creative writing and what the examiner wants.",
+      "chapterCode": "J351-00",
+      "chapterTitle": "Course overview: Components 01 and 02",
+      "topicCode": "J351-00.2",
+      "topicTitle": "Paper 2 (Component 02) Overview: Exploring Effects and Impact"
     },
     {
       "specCode": "J351",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/english-language/J351-reading-retrieval.md",
       "path": "gcse/ocr/english-language/J351-reading-retrieval.md",
       "tier": "GCSE",
-      "description": "How to answer the 4-mark Q1 retrieval question on both components, with examples, mark scheme in plain words and exam tips."
+      "description": "How to answer the 4-mark Q1 retrieval question on both components, with examples, mark scheme in plain words and exam tips.",
+      "chapterCode": "J351-READ",
+      "chapterTitle": "Reading skills across Components 01 and 02",
+      "topicCode": "J351-READ.1",
+      "topicTitle": "Reading: Retrieval and Short Answers"
     },
     {
       "specCode": "J351",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/english-language/J351-reading-language-and-structure.md",
       "path": "gcse/ocr/english-language/J351-reading-language-and-structure.md",
       "tier": "GCSE",
-      "description": "How to analyse language and structure for the 6-mark and 12-mark AO2 questions on both papers, with models and common mistakes."
+      "description": "How to analyse language and structure for the 6-mark and 12-mark AO2 questions on both papers, with models and common mistakes.",
+      "chapterCode": "J351-READ",
+      "chapterTitle": "Reading skills across Components 01 and 02",
+      "topicCode": "J351-READ.2",
+      "topicTitle": "Reading: Language and Structure Analysis"
     },
     {
       "specCode": "J351",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/english-language/J351-reading-evaluation.md",
       "path": "gcse/ocr/english-language/J351-reading-evaluation.md",
       "tier": "GCSE",
-      "description": "How to answer the 18-mark Q4 how-far-do-you-agree question on both components, covering evaluation, comparison, planning and model sentences."
+      "description": "How to answer the 18-mark Q4 how-far-do-you-agree question on both components, covering evaluation, comparison, planning and model sentences.",
+      "chapterCode": "J351-READ",
+      "chapterTitle": "Reading skills across Components 01 and 02",
+      "topicCode": "J351-READ.3",
+      "topicTitle": "Reading: Evaluation"
     },
     {
       "specCode": "J351",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/english-language/J351-reading-comparison.md",
       "path": "gcse/ocr/english-language/J351-reading-comparison.md",
       "tier": "GCSE",
-      "description": "How to synthesise similarities across both texts and compare writers' ideas and perspectives, with comparison connectives and worked examples."
+      "description": "How to synthesise similarities across both texts and compare writers' ideas and perspectives, with comparison connectives and worked examples.",
+      "chapterCode": "J351-READ",
+      "chapterTitle": "Reading skills across Components 01 and 02",
+      "topicCode": "J351-READ.4",
+      "topicTitle": "Reading: Comparison and Synthesis"
     },
     {
       "specCode": "J351",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/english-language/J351-creative-writing.md",
       "path": "gcse/ocr/english-language/J351-creative-writing.md",
       "tier": "GCSE",
-      "description": "How to plan, structure and write the 40-mark creative writing task on Component 02, with techniques, a model paragraph and mark scheme advice."
+      "description": "How to plan, structure and write the 40-mark creative writing task on Component 02, with techniques, a model paragraph and mark scheme advice.",
+      "chapterCode": "J351-WRITE",
+      "chapterTitle": "Writing skills across Components 01 and 02",
+      "topicCode": "J351-WRITE.1",
+      "topicTitle": "Creative Writing"
     },
     {
       "specCode": "J351",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/english-language/J351-transactional-writing.md",
       "path": "gcse/ocr/english-language/J351-transactional-writing.md",
       "tier": "GCSE",
-      "description": "How to plan and write the 40-mark transactional writing task on Component 01, covering form, audience, purpose, rhetoric and a model paragraph."
+      "description": "How to plan and write the 40-mark transactional writing task on Component 01, covering form, audience, purpose, rhetoric and a model paragraph.",
+      "chapterCode": "J351-WRITE",
+      "chapterTitle": "Writing skills across Components 01 and 02",
+      "topicCode": "J351-WRITE.2",
+      "topicTitle": "Transactional Writing"
     },
     {
       "specCode": "J351",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/english-language/J351-writing-accuracy.md",
       "path": "gcse/ocr/english-language/J351-writing-accuracy.md",
       "tier": "GCSE",
-      "description": "How to earn the 16 AO6 marks on each paper with varied sentences, secure punctuation, accurate spelling, precise vocabulary and proofreading."
+      "description": "How to earn the 16 AO6 marks on each paper with varied sentences, secure punctuation, accurate spelling, precise vocabulary and proofreading.",
+      "chapterCode": "J351-WRITE",
+      "chapterTitle": "Writing skills across Components 01 and 02",
+      "topicCode": "J351-WRITE.3",
+      "topicTitle": "Writing Accuracy: Spelling, Punctuation and Grammar"
     },
     {
       "specCode": "J351",
@@ -104,7 +140,11 @@
       "file": "gcse/ocr/english-language/J351-spoken-language.md",
       "path": "gcse/ocr/english-language/J351-spoken-language.md",
       "tier": "GCSE",
-      "description": "How the OCR J351 Spoken Language endorsement works, covering AO7 to AO9, presentation planning, answering questions and Pass, Merit and Distinction criteria."
+      "description": "How the OCR J351 Spoken Language endorsement works, covering AO7 to AO9, presentation planning, answering questions and Pass, Merit and Distinction criteria.",
+      "chapterCode": "J351/03",
+      "chapterTitle": "Spoken Language Endorsement",
+      "topicCode": "J351/03.1",
+      "topicTitle": "Spoken Language Endorsement"
     },
     {
       "specCode": "J351",
@@ -114,7 +154,11 @@
       "file": "gcse/ocr/english-language/J351-exam-planning-and-timing.md",
       "path": "gcse/ocr/english-language/J351-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "A question-by-question timing plan for both 2-hour OCR J351 papers, with planning routines for Q4 and Section B and what to do if time runs short."
+      "description": "A question-by-question timing plan for both 2-hour OCR J351 papers, with planning routines for Q4 and Section B and what to do if time runs short.",
+      "chapterCode": "J351-EX",
+      "chapterTitle": "Exam preparation",
+      "topicCode": "J351-EX.1",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "Drama",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/drama/8261-course-overview.md",
       "path": "gcse/aqa/drama/8261-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the written paper, devising drama and texts in practice fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the written paper, devising drama and texts in practice fit together, with marks, timings and revision priorities.",
+      "chapterCode": "OVERVIEW",
+      "chapterTitle": "Course overview and assessment",
+      "topicCode": "8261",
+      "topicTitle": "Course overview and assessment"
     },
     {
       "specCode": "Section A",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/drama/8261-theatre-roles-and-terminology.md",
       "path": "gcse/aqa/drama/8261-theatre-roles-and-terminology.md",
       "tier": "GCSE",
-      "description": "Theatre Roles and Terminology: Theatre roles, staging types, stage positions, performance skills and design vocabulary for Section A and practical work."
+      "description": "Theatre Roles and Terminology: Theatre roles, staging types, stage positions, performance skills and design vocabulary for Section A and practical work.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Understanding drama (written paper)",
+      "topicCode": "SEC-A",
+      "topicTitle": "Section A: Theatre roles and terminology"
     },
     {
       "specCode": "Section B",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/drama/8261-set-play-study.md",
       "path": "gcse/aqa/drama/8261-set-play-study.md",
       "tier": "GCSE",
-      "description": "Set Play Study: Context, Plot and Characters: How to revise the whole set play, its context, structure, characters and themes for Section B extract questions."
+      "description": "Set Play Study: Context, Plot and Characters: How to revise the whole set play, its context, structure, characters and themes for Section B extract questions.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Understanding drama (written paper)",
+      "topicCode": "SEC-B1",
+      "topicTitle": "Section B: Set play context, plot and characters"
     },
     {
       "specCode": "Section B",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/drama/8261-set-play-directing-acting-design.md",
       "path": "gcse/aqa/drama/8261-set-play-directing-acting-design.md",
       "tier": "GCSE",
-      "description": "Set Play: Directing, Acting and Design Questions: How to answer Section B questions as a performer, director or designer using the extract and the whole play."
+      "description": "Set Play: Directing, Acting and Design Questions: How to answer Section B questions as a performer, director or designer using the extract and the whole play.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Understanding drama (written paper)",
+      "topicCode": "SEC-B2",
+      "topicTitle": "Section B: Directing, acting and design questions"
     },
     {
       "specCode": "Section C",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/drama/8261-live-theatre-evaluation.md",
       "path": "gcse/aqa/drama/8261-live-theatre-evaluation.md",
       "tier": "GCSE",
-      "description": "Live Theatre Evaluation: How to take notes during a production and write a 32-mark evaluation of acting, directing and design for Section C."
+      "description": "Live Theatre Evaluation: How to take notes during a production and write a 32-mark evaluation of acting, directing and design for Section C.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Understanding drama (written paper)",
+      "topicCode": "SEC-C",
+      "topicTitle": "Section C: Live theatre evaluation"
     },
     {
       "specCode": "Component 2",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/drama/8261-devising-from-a-stimulus.md",
       "path": "gcse/aqa/drama/8261-devising-from-a-stimulus.md",
       "tier": "GCSE",
-      "description": "Devising Drama: Stimulus, Research and Log: How to explore a stimulus, develop ideas collaboratively and write Section 1 of the devising log for AO1."
+      "description": "Devising Drama: Stimulus, Research and Log: How to explore a stimulus, develop ideas collaboratively and write Section 1 of the devising log for AO1.",
+      "chapterCode": "C2",
+      "chapterTitle": "Component 2: Devising drama",
+      "topicCode": "C2-D",
+      "topicTitle": "Devising drama: stimulus, research and log"
     },
     {
       "specCode": "Component 2",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/drama/8261-devising-log-and-evaluation.md",
       "path": "gcse/aqa/drama/8261-devising-log-and-evaluation.md",
       "tier": "GCSE",
-      "description": "Devising Drama: Log Analysis, Evaluation and Performance: How to write log Sections 2 and 3 and rehearse a devised performance or design that meets the 20-mark criteria."
+      "description": "Devising Drama: Log Analysis, Evaluation and Performance: How to write log Sections 2 and 3 and rehearse a devised performance or design that meets the 20-mark criteria.",
+      "chapterCode": "C2",
+      "chapterTitle": "Component 2: Devising drama",
+      "topicCode": "C2-L",
+      "topicTitle": "Devising drama: log analysis, evaluation and performance"
     },
     {
       "specCode": "Component 3",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/drama/8261-texts-in-practice.md",
       "path": "gcse/aqa/drama/8261-texts-in-practice.md",
       "tier": "GCSE",
-      "description": "Texts in Practice: Two Extracts: How to choose, rehearse and perform or design two extracts from one play for the 40-mark Component 3 assessment."
+      "description": "Texts in Practice: Two Extracts: How to choose, rehearse and perform or design two extracts from one play for the 40-mark Component 3 assessment.",
+      "chapterCode": "C3",
+      "chapterTitle": "Component 3: Texts in practice",
+      "topicCode": "C3",
+      "topicTitle": "Texts in practice: two extracts"
     },
     {
       "specCode": "All components",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/drama/8261-performance-skills-and-design.md",
       "path": "gcse/aqa/drama/8261-performance-skills-and-design.md",
       "tier": "GCSE",
-      "description": "Performance Skills and Design Choices: How to use voice, movement and design to create character, meaning and audience effect across the practical components."
+      "description": "Performance Skills and Design Choices: How to use voice, movement and design to create character, meaning and audience effect across the practical components.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Performance skills and exam preparation",
+      "topicCode": "PERF",
+      "topicTitle": "Performance skills and design choices"
     },
     {
       "specCode": "Component 1 written",
@@ -104,7 +140,11 @@
       "file": "gcse/aqa/drama/8261-exam-skills-and-command-words.md",
       "path": "gcse/aqa/drama/8261-exam-skills-and-command-words.md",
       "tier": "GCSE",
-      "description": "Exam Skills and Command Words: How to read drama questions, use command words, select evidence and structure answers for the 1 hour 45 minute written paper."
+      "description": "Exam Skills and Command Words: How to read drama questions, use command words, select evidence and structure answers for the 1 hour 45 minute written paper.",
+      "chapterCode": "C1",
+      "chapterTitle": "Component 1: Understanding drama (written paper)",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam skills and command words"
     },
     {
       "specCode": "All components",
@@ -114,7 +154,11 @@
       "file": "gcse/aqa/drama/8261-exam-planning-and-timing.md",
       "path": "gcse/aqa/drama/8261-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: A revision timetable, written-paper timing plan, live theatre notes deadline and non-exam assessment milestones for AQA GCSE Drama."
+      "description": "Exam Planning and Timing: A revision timetable, written-paper timing plan, live theatre notes deadline and non-exam assessment milestones for AQA GCSE Drama.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Performance skills and exam preparation",
+      "topicCode": "PLAN",
+      "topicTitle": "Exam planning and timing"
     }
   ]
 }

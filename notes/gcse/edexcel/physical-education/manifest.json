@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "Edexcel",
   "subject": "Physical Education",
@@ -14,7 +14,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-course-overview.md",
       "path": "gcse/edexcel/physical-education/1PE0-course-overview.md",
       "tier": "GCSE",
-      "description": "Course Overview and Assessment: How the theory papers and non-exam assessment fit together, with marks, timings and revision priorities."
+      "description": "Course Overview and Assessment: How the theory papers and non-exam assessment fit together, with marks, timings and revision priorities.",
+      "chapterCode": "1PE0-OVERVIEW",
+      "chapterTitle": "Course Overview and Exam Planning",
+      "topicCode": "1PE0-OVERVIEW",
+      "topicTitle": "Course Overview and Assessment"
     },
     {
       "specCode": "Paper 1",
@@ -24,7 +28,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-paper-1-overview.md",
       "path": "gcse/edexcel/physical-education/1PE0-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 Overview: What Paper 1 assesses, how the questions are structured and how to earn marks in each section."
+      "description": "Paper 1 Overview: What Paper 1 assesses, how the questions are structured and how to earn marks in each section.",
+      "chapterCode": "1PE0-P1",
+      "chapterTitle": "Paper 1: Physical Factors Affecting Performance",
+      "topicCode": "1PE0-P1-OVERVIEW",
+      "topicTitle": "Paper 1 Overview"
     },
     {
       "specCode": "Anatomy and physiology",
@@ -34,7 +42,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-applied-anatomy-and-physiology.md",
       "path": "gcse/edexcel/physical-education/1PE0-applied-anatomy-and-physiology.md",
       "tier": "GCSE",
-      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems, energy systems, aerobic and anaerobic exercise."
+      "description": "Applied Anatomy and Physiology: Skeletal, muscular, cardiovascular and respiratory systems, energy systems, aerobic and anaerobic exercise.",
+      "chapterCode": "1PE0-P1",
+      "chapterTitle": "Paper 1: Physical Factors Affecting Performance",
+      "topicCode": "1PE0-P1-ANATOMY",
+      "topicTitle": "Applied Anatomy and Physiology"
     },
     {
       "specCode": "Movement analysis",
@@ -44,7 +56,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-movement-analysis.md",
       "path": "gcse/edexcel/physical-education/1PE0-movement-analysis.md",
       "tier": "GCSE",
-      "description": "Movement Analysis: Lever systems, planes and axes, and how to analyse sporting actions."
+      "description": "Movement Analysis: Lever systems, planes and axes, and how to analyse sporting actions.",
+      "chapterCode": "1PE0-P1",
+      "chapterTitle": "Paper 1: Physical Factors Affecting Performance",
+      "topicCode": "1PE0-P1-MOVEMENT",
+      "topicTitle": "Movement Analysis"
     },
     {
       "specCode": "Physical training",
@@ -54,7 +70,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-physical-training.md",
       "path": "gcse/edexcel/physical-education/1PE0-physical-training.md",
       "tier": "GCSE",
-      "description": "Physical Training: Components of fitness, fitness testing, principles and types of training, warm-up, cool-down and injury prevention."
+      "description": "Physical Training: Components of fitness, fitness testing, principles and types of training, warm-up, cool-down and injury prevention.",
+      "chapterCode": "1PE0-P1",
+      "chapterTitle": "Paper 1: Physical Factors Affecting Performance",
+      "topicCode": "1PE0-P1-TRAINING",
+      "topicTitle": "Physical Training"
     },
     {
       "specCode": "Paper 2",
@@ -64,7 +84,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-paper-2-overview.md",
       "path": "gcse/edexcel/physical-education/1PE0-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 Overview: What Paper 2 assesses, question styles, data questions and extended-answer expectations."
+      "description": "Paper 2 Overview: What Paper 2 assesses, question styles, data questions and extended-answer expectations.",
+      "chapterCode": "1PE0-P2",
+      "chapterTitle": "Paper 2: Socio-cultural and Psychological Factors",
+      "topicCode": "1PE0-P2-OVERVIEW",
+      "topicTitle": "Paper 2 Overview"
     },
     {
       "specCode": "Sports psychology",
@@ -74,7 +98,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-sports-psychology.md",
       "path": "gcse/edexcel/physical-education/1PE0-sports-psychology.md",
       "tier": "GCSE",
-      "description": "Sports Psychology: Skill classification, goal setting, guidance, feedback, arousal, motivation, aggression and personality."
+      "description": "Sports Psychology: Skill classification, goal setting, guidance, feedback, arousal, motivation, aggression and personality.",
+      "chapterCode": "1PE0-P2",
+      "chapterTitle": "Paper 2: Socio-cultural and Psychological Factors",
+      "topicCode": "1PE0-P2-PSYCHOLOGY",
+      "topicTitle": "Sports Psychology"
     },
     {
       "specCode": "Socio-cultural influences",
@@ -84,7 +112,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-socio-cultural-influences.md",
       "path": "gcse/edexcel/physical-education/1PE0-socio-cultural-influences.md",
       "tier": "GCSE",
-      "description": "Socio-cultural Influences: Engagement patterns, commercialisation, media, technology, ethics and deviance in sport."
+      "description": "Socio-cultural Influences: Engagement patterns, commercialisation, media, technology, ethics and deviance in sport.",
+      "chapterCode": "1PE0-P2",
+      "chapterTitle": "Paper 2: Socio-cultural and Psychological Factors",
+      "topicCode": "1PE0-P2-SOCIOCULTURAL",
+      "topicTitle": "Socio-cultural Influences"
     },
     {
       "specCode": "Health and well-being",
@@ -94,7 +126,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-health-fitness-and-wellbeing.md",
       "path": "gcse/edexcel/physical-education/1PE0-health-fitness-and-wellbeing.md",
       "tier": "GCSE",
-      "description": "Health, Fitness and Well-being: Physical, emotional and social benefits, diet, somatotypes, energy use and sedentary lifestyles."
+      "description": "Health, Fitness and Well-being: Physical, emotional and social benefits, diet, somatotypes, energy use and sedentary lifestyles.",
+      "chapterCode": "1PE0-P2",
+      "chapterTitle": "Paper 2: Socio-cultural and Psychological Factors",
+      "topicCode": "1PE0-P2-HEALTH",
+      "topicTitle": "Health, Fitness and Well-being"
     },
     {
       "specCode": "Use of data",
@@ -104,7 +140,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-use-of-data-and-exam-skills.md",
       "path": "gcse/edexcel/physical-education/1PE0-use-of-data-and-exam-skills.md",
       "tier": "GCSE",
-      "description": "Use of Data and Exam Skills: Reading tables and graphs, calculating means and percentages, and explaining what data shows."
+      "description": "Use of Data and Exam Skills: Reading tables and graphs, calculating means and percentages, and explaining what data shows.",
+      "chapterCode": "1PE0-P2",
+      "chapterTitle": "Paper 2: Socio-cultural and Psychological Factors",
+      "topicCode": "1PE0-P2-DATA",
+      "topicTitle": "Use of Data and Exam Skills"
     },
     {
       "specCode": "Non-exam assessment",
@@ -114,7 +154,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-practical-performance-and-analysis.md",
       "path": "gcse/edexcel/physical-education/1PE0-practical-performance-and-analysis.md",
       "tier": "GCSE",
-      "description": "Practical Performance and Analysis: Preparing for practical assessment in three activities and writing the analysis and evaluation task."
+      "description": "Practical Performance and Analysis: Preparing for practical assessment in three activities and writing the analysis and evaluation task.",
+      "chapterCode": "1PE0-NEA",
+      "chapterTitle": "Non-exam Assessment",
+      "topicCode": "1PE0-NEA",
+      "topicTitle": "Practical Performance and Analysis"
     },
     {
       "specCode": "All components",
@@ -124,7 +168,11 @@
       "file": "gcse/edexcel/physical-education/1PE0-exam-planning-and-timing.md",
       "path": "gcse/edexcel/physical-education/1PE0-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks."
+      "description": "Exam Planning and Timing: Revision timetable, exam timing, extended-answer structure and final checks.",
+      "chapterCode": "1PE0-OVERVIEW",
+      "chapterTitle": "Course Overview and Exam Planning",
+      "topicCode": "1PE0-PLAN",
+      "topicTitle": "Exam Planning and Timing"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "OCR",
   "subject": "English Literature",
@@ -14,7 +14,11 @@
       "file": "gcse/ocr/english-literature/J352-paper-1-overview.md",
       "path": "gcse/ocr/english-literature/J352-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper map, timings, marks, question order and assessment objectives for Component 01: modern prose or drama and 19th-century prose."
+      "description": "Paper map, timings, marks, question order and assessment objectives for Component 01: modern prose or drama and 19th-century prose.",
+      "chapterCode": "J352-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J352-00.1",
+      "topicTitle": "Paper 1 (Component 01) Overview: Exploring Modern and Literary Heritage Texts"
     },
     {
       "specCode": "J352",
@@ -24,7 +28,11 @@
       "file": "gcse/ocr/english-literature/J352-paper-2-overview.md",
       "path": "gcse/ocr/english-literature/J352-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper map, timings, marks, question order and assessment objectives for Component 02: poetry across time and Shakespeare."
+      "description": "Paper map, timings, marks, question order and assessment objectives for Component 02: poetry across time and Shakespeare.",
+      "chapterCode": "J352-00",
+      "chapterTitle": "Course overview",
+      "topicCode": "J352-00.2",
+      "topicTitle": "Paper 2 (Component 02) Overview: Exploring Poetry and Shakespeare"
     },
     {
       "specCode": "J352",
@@ -34,7 +42,11 @@
       "file": "gcse/ocr/english-literature/J352-shakespeare.md",
       "path": "gcse/ocr/english-literature/J352-shakespeare.md",
       "tier": "GCSE",
-      "description": "Text-agnostic guide to Section B Shakespeare with an extract-based or discursive question, a Macbeth worked example, character, theme, context, structure and planning."
+      "description": "Text-agnostic guide to Section B Shakespeare with an extract-based or discursive question, a Macbeth worked example, character, theme, context, structure and planning.",
+      "chapterCode": "J352-PROSE",
+      "chapterTitle": "Prose and drama set texts",
+      "topicCode": "J352-PROSE.1",
+      "topicTitle": "Shakespeare: How to Write About Your Play"
     },
     {
       "specCode": "J352",
@@ -44,7 +56,11 @@
       "file": "gcse/ocr/english-literature/J352-19th-century-novel.md",
       "path": "gcse/ocr/english-literature/J352-19th-century-novel.md",
       "tier": "GCSE",
-      "description": "Guide to Section B 19th-century prose with an extract-based or discursive question, an A Christmas Carol worked example, and all six OCR set text choices."
+      "description": "Guide to Section B 19th-century prose with an extract-based or discursive question, an A Christmas Carol worked example, and all six OCR set text choices.",
+      "chapterCode": "J352-PROSE",
+      "chapterTitle": "Prose and drama set texts",
+      "topicCode": "J352-PROSE.2",
+      "topicTitle": "19th-Century Prose: How to Write About Your Text"
     },
     {
       "specCode": "J352",
@@ -54,7 +70,11 @@
       "file": "gcse/ocr/english-literature/J352-modern-text.md",
       "path": "gcse/ocr/english-literature/J352-modern-text.md",
       "tier": "GCSE",
-      "description": "Guide to Section A modern prose or drama: comparing an extract with an unseen modern extract and writing about the rest of your text, with an An Inspector Calls worked example."
+      "description": "Guide to Section A modern prose or drama: comparing an extract with an unseen modern extract and writing about the rest of your text, with an An Inspector Calls worked example.",
+      "chapterCode": "J352-PROSE",
+      "chapterTitle": "Prose and drama set texts",
+      "topicCode": "J352-PROSE.3",
+      "topicTitle": "Modern Prose or Drama: How to Write About Your Text"
     },
     {
       "specCode": "J352",
@@ -64,7 +84,11 @@
       "file": "gcse/ocr/english-literature/J352-poetry-anthology.md",
       "path": "gcse/ocr/english-literature/J352-poetry-anthology.md",
       "tier": "GCSE",
-      "description": "Guide to Section A poetry: comparing a named cluster poem with an unseen poem and writing about one other poem, using the Conflict cluster as a worked example."
+      "description": "Guide to Section A poetry: comparing a named cluster poem with an unseen poem and writing about one other poem, using the Conflict cluster as a worked example.",
+      "chapterCode": "J352-POETRY",
+      "chapterTitle": "Poetry: anthology and unseen",
+      "topicCode": "J352-POETRY.1",
+      "topicTitle": "Poetry Anthology: How to Write About Your Cluster"
     },
     {
       "specCode": "J352",
@@ -74,7 +98,11 @@
       "file": "gcse/ocr/english-literature/J352-unseen-poetry.md",
       "path": "gcse/ocr/english-literature/J352-unseen-poetry.md",
       "tier": "GCSE",
-      "description": "How OCR embeds unseen poetry and unseen extracts, how to read and annotate an unseen text, and how to compare it with a named poem or studied extract."
+      "description": "How OCR embeds unseen poetry and unseen extracts, how to read and annotate an unseen text, and how to compare it with a named poem or studied extract.",
+      "chapterCode": "J352-POETRY",
+      "chapterTitle": "Poetry: anthology and unseen",
+      "topicCode": "J352-POETRY.2",
+      "topicTitle": "Unseen Poetry: How to Compare and Analyse"
     },
     {
       "specCode": "J352",
@@ -84,7 +112,11 @@
       "file": "gcse/ocr/english-literature/J352-using-quotations.md",
       "path": "gcse/ocr/english-literature/J352-using-quotations.md",
       "tier": "GCSE",
-      "description": "How to choose, remember, embed and analyse short quotations for closed-book OCR English Literature answers across both components."
+      "description": "How to choose, remember, embed and analyse short quotations for closed-book OCR English Literature answers across both components.",
+      "chapterCode": "J352-SK",
+      "chapterTitle": "Writing and exam skills",
+      "topicCode": "J352-SK.1",
+      "topicTitle": "Using Quotations"
     },
     {
       "specCode": "J352",
@@ -94,7 +126,11 @@
       "file": "gcse/ocr/english-literature/J352-planning-under-time.md",
       "path": "gcse/ocr/english-literature/J352-planning-under-time.md",
       "tier": "GCSE",
-      "description": "Overall timings, checkpoints, planning grids and paragraph patterns for every OCR J352 question, including worked essay plans."
+      "description": "Overall timings, checkpoints, planning grids and paragraph patterns for every OCR J352 question, including worked essay plans.",
+      "chapterCode": "J352-SK",
+      "chapterTitle": "Writing and exam skills",
+      "topicCode": "J352-SK.2",
+      "topicTitle": "Planning Under Time"
     }
   ]
 }

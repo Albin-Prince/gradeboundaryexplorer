@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "qualification": "GCSE",
   "board": "AQA",
   "subject": "History",
@@ -14,7 +14,11 @@
       "file": "gcse/aqa/history/8145-paper-1-overview.md",
       "path": "gcse/aqa/history/8145-paper-1-overview.md",
       "tier": "GCSE",
-      "description": "Paper 1 structure, question types, marks, timing, current period and wider world options and examiner expectations for AQA History 8145."
+      "description": "Paper 1 structure, question types, marks, timing, current period and wider world options and examiner expectations for AQA History 8145.",
+      "chapterCode": "P1",
+      "chapterTitle": "Paper 1: Understanding the modern world",
+      "topicCode": "P1",
+      "topicTitle": "Paper 1 overview: Understanding the modern world"
     },
     {
       "specCode": "8145",
@@ -24,7 +28,11 @@
       "file": "gcse/aqa/history/8145-paper-2-overview.md",
       "path": "gcse/aqa/history/8145-paper-2-overview.md",
       "tier": "GCSE",
-      "description": "Paper 2 structure, question types, marks, SPaG, current thematic and British depth options, historic environment sites and timing."
+      "description": "Paper 2 structure, question types, marks, SPaG, current thematic and British depth options, historic environment sites and timing.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Shaping the nation",
+      "topicCode": "P2",
+      "topicTitle": "Paper 2 overview: Shaping the nation"
     },
     {
       "specCode": "8145",
@@ -34,7 +42,11 @@
       "file": "gcse/aqa/history/8145-period-study.md",
       "path": "gcse/aqa/history/8145-period-study.md",
       "tier": "GCSE",
-      "description": "How to answer the six Paper 1 Section A questions on interpretations, describe, change and essay judgement for any AQA period study option."
+      "description": "How to answer the six Paper 1 Section A questions on interpretations, describe, change and essay judgement for any AQA period study option.",
+      "chapterCode": "P1",
+      "chapterTitle": "Paper 1: Understanding the modern world",
+      "topicCode": "PERIOD",
+      "topicTitle": "Period study: skills for any option"
     },
     {
       "specCode": "8145",
@@ -44,7 +56,11 @@
       "file": "gcse/aqa/history/8145-wider-world-depth-study.md",
       "path": "gcse/aqa/history/8145-wider-world-depth-study.md",
       "tier": "GCSE",
-      "description": "Source analysis, two-source utility, narrative account and essay method for any AQA wider world depth study option."
+      "description": "Source analysis, two-source utility, narrative account and essay method for any AQA wider world depth study option.",
+      "chapterCode": "P1",
+      "chapterTitle": "Paper 1: Understanding the modern world",
+      "topicCode": "DEPTH-W",
+      "topicTitle": "Wider world depth study: skills for any option"
     },
     {
       "specCode": "8145",
@@ -54,7 +70,11 @@
       "file": "gcse/aqa/history/8145-thematic-study.md",
       "path": "gcse/aqa/history/8145-thematic-study.md",
       "tier": "GCSE",
-      "description": "Source utility, significance, similarity and difference, and factor essay method for any AQA thematic study option."
+      "description": "Source utility, significance, similarity and difference, and factor essay method for any AQA thematic study option.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Shaping the nation",
+      "topicCode": "THEMATIC",
+      "topicTitle": "Thematic study: skills for any option"
     },
     {
       "specCode": "8145",
@@ -64,7 +84,11 @@
       "file": "gcse/aqa/history/8145-british-depth-study-and-historic-environment.md",
       "path": "gcse/aqa/history/8145-british-depth-study-and-historic-environment.md",
       "tier": "GCSE",
-      "description": "Interpretation evaluation, explanation, narrative account and historic environment essay method for any British depth study and exam-year site."
+      "description": "Interpretation evaluation, explanation, narrative account and historic environment essay method for any British depth study and exam-year site.",
+      "chapterCode": "P2",
+      "chapterTitle": "Paper 2: Shaping the nation",
+      "topicCode": "DEPTH-B",
+      "topicTitle": "British depth study and historic environment: skills for any option"
     },
     {
       "specCode": "8145",
@@ -74,7 +98,11 @@
       "file": "gcse/aqa/history/8145-sources-and-interpretations.md",
       "path": "gcse/aqa/history/8145-sources-and-interpretations.md",
       "tier": "GCSE",
-      "description": "Full method for source utility and interpretation questions, with provenance, context, usefulness, sample extracts and model answer."
+      "description": "Full method for source utility and interpretation questions, with provenance, context, usefulness, sample extracts and model answer.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Source and essay skills",
+      "topicCode": "SOURCES",
+      "topicTitle": "Sources and interpretations: exam method"
     },
     {
       "specCode": "8145",
@@ -84,7 +112,11 @@
       "file": "gcse/aqa/history/8145-significance-change-and-continuity.md",
       "path": "gcse/aqa/history/8145-significance-change-and-continuity.md",
       "tier": "GCSE",
-      "description": "How to explain significance, change and continuity, cause and consequence, and similarity and difference with exam-style guidance."
+      "description": "How to explain significance, change and continuity, cause and consequence, and similarity and difference with exam-style guidance.",
+      "chapterCode": "SKILLS",
+      "chapterTitle": "Source and essay skills",
+      "topicCode": "SIGNIFICANCE",
+      "topicTitle": "Significance, change and continuity: exam method"
     },
     {
       "specCode": "8145",
@@ -94,7 +126,11 @@
       "file": "gcse/aqa/history/8145-exam-planning-and-timing.md",
       "path": "gcse/aqa/history/8145-exam-planning-and-timing.md",
       "tier": "GCSE",
-      "description": "Paper 1 and Paper 2 timing plans, command words, essay planning, paragraph structure, SPaG checklist and model answer."
+      "description": "Paper 1 and Paper 2 timing plans, command words, essay planning, paragraph structure, SPaG checklist and model answer.",
+      "chapterCode": "EXAM",
+      "chapterTitle": "Exam planning, timing and model answers",
+      "topicCode": "EXAM",
+      "topicTitle": "Exam planning, timing and model answers"
     }
   ]
 }
