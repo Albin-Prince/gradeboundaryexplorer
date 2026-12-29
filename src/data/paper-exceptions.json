@@ -1428,6 +1428,21 @@
       ],
       "reason": "not published by the board",
       "note": "AQA publishes sample question papers and mark schemes for Paper 1 Listening, but no examiner report is published for sample assessment materials."
+    },
+    {
+      "id": "aqa-gcse-sample-2024-mfl-reading-writing-speaking",
+      "level": "GCSE",
+      "board": "AQA",
+      "subject": "^(French \\(8652\\)|German \\(8662\\)|Spanish \\(8692\\))$",
+      "series": "^Sample set 1$",
+      "code": "^(RF|WF|SFH|RH|WH)$",
+      "docs": [
+        "qp",
+        "ms",
+        "er"
+      ],
+      "reason": "not published by the board",
+      "note": "AQA publishes sample question papers and mark schemes for the Reading and Writing sample papers, but no examiner reports. The sample Speaking paper has teacher notes only, with no question paper, mark scheme or examiner report."
     }
   ],
   "coverageRules": [
