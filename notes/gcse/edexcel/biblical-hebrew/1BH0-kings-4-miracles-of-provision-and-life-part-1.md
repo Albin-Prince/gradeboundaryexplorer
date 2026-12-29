@@ -1,0 +1,72 @@
+**Specification:** Pearson Edexcel GCSE (9–1) Biblical Hebrew 1BH0 · **Topic:** Set Text 2 — II Kings 4: Miracles of Provision and Life **Focus:** 1. At a glance.
+
+> Part 1 of 4: Set Text 2: II Kings 4 — Miracles of Provision and Life. This leaf covers 1. At a glance.
+
+## 1. At a glance
+
+| Item | Detail |
+| --- | --- |
+| Book and chapter | II Kings (2 Kings) 4 — in the specification titled "Kings — The miracles of Elisha" |
+| Set for exams | 2026, 2027 and 2028 (chapters 4, 5, 6 and 7) |
+| Key characters | Elisha, the widow of a prophet, her sons, the Shunammite woman, her husband, their son, Gehazi, the servant, the man from Baal-shalishah |
+| Key places | The sons of the prophets' settlements, Shunem, Mount Carmel, Gilgal |
+| Key events | The widow's oil; the Shunammite's son born and raised; the deadly pottage healed; a hundred men fed with twenty loaves |
+| Main themes | God's care for the poor, hospitality, resurrection and life, prophetic authority, provision in famine, faith |
+| Component 2 assessment | Section B: content/AO2 and AO3 questions, a 5-mark translation and a 9-mark passage question; Section C comparison possible |
+
+## 2. What you need to know
+
+### A widow's oil (4:1–7)
+
+A woman, the widow of one of the **sons of the prophets**, cries out to Elisha. Her husband, who feared the Lord, has died, and a creditor is coming to take her two sons as slaves to pay the debt. Elisha asks what he can do for her and what she has in the house. She has nothing except one small jar of oil. Elisha tells her to ask all her neighbours for empty vessels, and not to ask for only a few. She is to go inside with her sons, shut the door, and pour oil into all the vessels. She does so, and the oil continues to flow until every vessel is full. Elisha tells her to sell the oil, pay her debt, and live on what remains with her sons.
+
+**What it shows:** God cares for the widow and the poor. The miracle rewards the woman's faith and obedience, and her neighbours' willingness to lend vessels. The prophet's word provides not only survival but enough to clear the debt. The story echoes the miracle of Elijah and the widow of Zarephath (I Kings 17).
+
+### The Shunammite woman and her son (4:8–37)
+
+**Hospitality (4:8–17).** One day Elisha passes through **Shunem**, where a wealthy woman urges him to eat with her. From then on, whenever he passes, he stops there for a meal. She suggests to her husband that they make a small upper room for the holy man of God, with a bed, a table, a chair and a lamp. Elisha wants to repay her. Gehazi says she has no son and her husband is old. Elisha calls her and says, "At this season next year you will embrace a son." She protests, "No, my lord, man of God, do not lie to your servant." The woman conceives and bears a son, as Elisha promised.
+
+**The child's death (4:18–31).** The child grows. One day he goes out to his father among the reapers and cries, "My head, my head!" His father tells a servant to carry him to his mother. He sits on her knees until noon and dies. She lays him on the bed in the upper room, shuts the door and goes out. She asks her husband to send her with a servant to the man of God at **Mount Carmel**. He asks why; she answers simply, "It is well." She rides there and catches Elisha's feet. Gehazi tries to push her away, but Elisha says, "Let her alone, for her soul is bitter within her, and the Lord has hidden it from me and not told me." She asks, "Did I ask for a son from my lord? Did I not say, 'Do not deceive me'?" Elisha sends Gehazi ahead with his staff to lay it on the boy's face. The woman refuses to leave without Elisha, so he rises and follows. Gehazi returns and reports that the child has not awakened.
+
+**The raising (4:32–37).** Elisha enters the upper room, sees the child lying dead on his bed, and shuts the door. He prays to the Lord. He lies on the child, mouth to mouth, eyes to eyes, hands to hands; the child's flesh grows warm. Elisha gets up, walks across the room, returns and lies on him again. The child sneezes seven times and opens his eyes. Elisha calls Gehazi and says, "Call this Shunammite." She comes and he says, "Take up your son." She falls at his feet and bows to the ground, then takes her son and goes out.
+
+**What it shows:** Elisha is a prophet of life. The child's birth is a gift, and his raising is a sign that God's power over death works through the prophet. The woman's persistence and refusal to leave without Elisha show her faith. The scene closely parallels Elijah raising the widow's son (I Kings 17:17–24), showing that Elijah's successor has a double portion of the spirit.
+
+### The deadly pot (4:38–41)
+
+Elisha returns to **Gilgal**, where there is a famine. The sons of the prophets are sitting before him. He tells his servant to set a large pot on the fire and cook stew for the sons of the prophets. One of them goes out into the field to gather herbs and finds a wild vine. He gathers gourds from it, fills his garment with them, and slices them into the pot without knowing what they are. When the men pour it out to eat, they cry out, "Death in the pot, man of God!" Elisha says, "Bring flour." He throws it into the pot and says, "Pour out for the people, that they may eat." There is nothing harmful in the pot.
+
+**What it shows:** God protects his people even from accidental danger. Elisha's word turns poison into food in a time of famine. The story reminds the reader that the sons of the prophets depend on God's provision and on the prophet's leadership.
+
+### Twenty loaves for a hundred (4:42–44)
+
+A man from **Baal-shalishah** brings Elisha bread made from the firstfruits: twenty barley loaves and fresh grain in his sack. Elisha says, "Give it to the people, that they may eat." His servant objects, "How can I set this before a hundred men?" Elisha repeats, "Give it to the people, that they may eat, for thus says the Lord: They shall eat and have some left." The man sets it before them, and they eat and leave some, according to the word of the Lord.
+
+**What it shows:** The miracle anticipates the feeding miracles of Jesus (fish and loaves). A small gift placed in God's hands is enough for many. The formula "according to the word of the Lord" stresses that the miracle confirms the prophet's word.
+
+### Context and literary features
+
+- **Sons of the prophets** were groups of prophets or students of the prophets. They lived in communities and looked to Elisha as their leader.
+- **Shunem** lies in the Jezreel Valley. **Mount Carmel** is where Elijah defeated the prophets of Baal. **Gilgal** is near Jericho and a centre of prophetic activity.
+- **Elisha's double portion.** Elisha asked Elijah for a double portion of his spirit (II Kings 2:9). These miracles echo Elijah's deeds, showing that the request was granted.
+- **Structure of four scenes.** The chapter contains four miracle stories: an act of provision for a widow, a birth and resurrection, a healing of food, and a feeding of a hundred. Each shows God's care for ordinary people in need.
+- **Dialogue and human feeling.** The stories include emotional speech: the widow's cry, the Shunammite's protest, the father's "My head, my head!", the mother's "It is well", and the servant's objection. These details make the miracles personal.
+- **Numbers and gestures.** Seven sneezes, twenty loaves, a hundred men, the shut door, mouth to mouth, eyes to eyes, hands to hands: concrete details make the raising vivid and show the prophet's physical involvement.
+- **Recognition formula.** "As the Lord lives" and "according to the word of the Lord" underline that Elisha speaks and acts for God.
+
+### Themes
+
+- **God's care for the vulnerable:** widows, the poor, a childless woman, hungry prophets.
+- **Hospitality:** the Shunammite woman makes a room for the prophet and is rewarded with a son.
+- **Life and resurrection:** the raising of the Shunammite's son is a sign of God's power over death.
+- **Faith and persistence:** the widow obeys, the Shunammite refuses to leave without Elisha.
+- **Provision in famine:** the pot of food and the loaves foreshadow God's abundance.
+- **Prophetic authority:** Elisha's word brings birth, life, safety and plenty.
+
+## 3. What the examiner wants
+
+- **Detailed recall of the four episodes**, including who is involved, what problem occurs and how it is resolved.
+- **Understanding of Elisha as prophet**, especially his dependence on God and his authority.
+- **Analysis of literary features**, such as dialogue, repetition, contrast and symbolic numbers.
+- **Evaluation of themes**, especially God's care, hospitality, faith and life.
+- **Translation of set passages**, with attention to narrative verbs, direct speech and command forms.

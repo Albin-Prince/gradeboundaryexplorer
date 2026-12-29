@@ -12,9 +12,7 @@ This note covers **Theme 1: Identity and culture** at **Foundation tier**, inclu
 | Key vocabulary | Family, friends, personality, daily routine, hobbies, technology, food, festivals |
 | Key grammar | Present habitual tense, forms of ہونا, possessives, postpositions, opinion phrases, simple past and future |
 
-## 2. What you need to know
-
-### Listening
+## Listening
 
 Listen for **names, ages, numbers, opinions and time phrases**. In short conversations, a speaker often gives one detail and then changes it. Listen for words such as *لیکن* (lekin — but) and *کیونکہ* (kyūnke — because).
 
@@ -28,7 +26,7 @@ Listen for **names, ages, numbers, opinions and time phrases**. In short convers
 
 **Tip:** Read the question first and underline the question word. Do not write extra words that do not answer the question.
 
-### Speaking
+## Speaking
 
 Give short answers and add a reason whenever you can. For the picture-based task, describe what you see first, then give opinions and ideas.
 
@@ -36,7 +34,7 @@ Give short answers and add a reason whenever you can. For the picture-based task
 
 **Tip:** Learn phrases for relationships: *میں ... سے پیار کرتا ہوں* (main ... se pyār kartā hūn — I love ...), *میں ... کے ساتھ اچھی طرح رہتا ہوں* (main ... ke sāth achchhī tarah rahtā hūn — I get on well with ...) and *... مجھ سے چھوٹا/چھوٹی ہے* (... mujh se chhotā/chhotī hai — ... is younger than me).
 
-### Reading
+## Reading
 
 Read the whole short text first for the main idea, then scan for the detail in each question.
 
@@ -47,114 +45,3 @@ Read the whole short text first for the main idea, then scan for the detail in e
 **Answers:** (1) In Karachi. (2) He works in a bank. (3) Eighth class. (4) Twice a year. (5) They wear new clothes and eat sweets together.
 
 **Tip:** Learn time phrases such as *روزانہ* (rozāna — every day), *ہر جمعہ کو* (har Jumma ko — every Friday) and *سال میں دو بار* (sāl men do bār — twice a year).
-
-### Writing
-
-For Foundation writing, answer every bullet point in full sentences. Add opinions and reasons, and try to include a present, past or future detail where the task asks for it.
-
-**Exam-style task:** Write about your family and your daily routine. Mention two family members, what you do every day and one festival you celebrate. Write about 50 words.
-
-**Model answer:** میرے خاندان میں پانچ افراد ہیں: میرے والد، والدہ، بھائی، بہن اور میں۔ میں روزانہ صبح سات بجے اٹھتا ہوں، ناشتہ کرتا ہوں اور اسکول جاتا ہوں۔ شام کو میں اپنے بھائی کے ساتھ کرکٹ کھیلتا ہوں۔ عید پر ہم نئے کپڑے پہنتے ہیں اور گھر میں مٹھائی کھاتے ہیں۔ (50 words)
-
-**English:** There are five people in my family: my father, mother, brother, sister and me. Every day I get up at seven in the morning, eat breakfast and go to school. In the evening I play cricket with my brother. On Eid we wear new clothes and eat sweets at home.
-
-**Tip:** Check gender agreement: *میرا بھائی* (my brother — masculine), *میری بہن* (my sister — feminine), *میرے والدین* (my parents — plural).
-
-### Vocabulary for this theme
-
-| Urdu | Transliteration | English |
-| --- | --- | --- |
-| خاندان | khāndān | family |
-| والدین | wālidain | parents |
-| والد / والدہ | wālid / wālida | father / mother |
-| بھائی / بہن | bhāī / bahan | brother / sister |
-| دوست | dost | friend |
-| رشتہ | rishta | relationship |
-| اٹھنا | uthnā | to get up |
-| ناشتہ کرنا | nāshta karnā | to have breakfast |
-| اسکول جانا | school jānā | to go to school |
-| ہوم ورک کرنا | homework karnā | to do homework |
-| خالی وقت | khālī waqt | free time |
-| کتاب پڑھنا | kitāb parhnā | to read a book |
-| موسیقی سننا | mausīqī sunnā | to listen to music |
-| کھانا کھانا | khānā khānā | to eat a meal |
-| عید | Eid | Eid festival |
-| مٹھائی | mithāī | sweets |
-
-### Grammar for this theme
-
-1. **Present habitual tense.** Add *تا / تی / تے* to the verb stem, then the correct form of ہونا: میں پڑھتا ہوں (I study, male), وہ پڑھتی ہے (she studies), ہم کھیلتے ہیں (we play). The ending agrees with the doer of the action.
-2. **Forms of ہونا (to be).** میں ہوں (I am), تم ہو (you are, informal), آپ ہیں (you are, polite), وہ ہے (he/she/it is), ہم ہیں (we are), وہ ہیں (they are). Make the negative with نہیں: میں طالب علم نہیں ہوں (I am not a student).
-3. **Possessive words.** Use میرا with masculine singular nouns, میری with feminine nouns and میرے with plural or polite nouns: میرا بھائی (my brother), میری کتاب (my book), میرے والدین (my parents). The possessive agrees with the thing possessed, not the owner.
-4. **Postpositions.** Words such as میں (in), پر (on), سے (from/with) and کے ساتھ (with) come after the noun or pronoun: گھر میں (at home), اسکول میں (at school), اپنے دوست کے ساتھ (with my friend).
-5. **Opinions with مجھے ... پسند ہے.** Use *مجھے* + noun or infinitive + *پسند ہے*: مجھے چائے پسند ہے (I like tea); مجھے پڑھنا پسند ہے (I like reading). For “I do not like”, add نہیں before ہے: مجھے کرکٹ پسند نہیں ہے.
-6. **Simple past and future.** In the perfective past, transitive verbs take نے: میں نے کتاب پڑھی (I read a book). For a future plan, use the future ending: میں کل اسکول جاؤں گا (I will go to school tomorrow, male) or جاؤں گی (female). You can also say میں جانے والا ہوں (I am going to go, male).
-
-## 3. What the examiner wants
-
-- **Relevant details.** Answer each bullet with information about this theme, not memorised sentences that do not fit.
-- **Opinions with reasons.** Use *مجھے ... پسند ہے کیونکہ ...*, *مجھے ... زیادہ پسند ہے* and *میرے خیال میں ...*.
-- **More than one time frame.** Include present information and, where natural, one past or future detail.
-- **Clear pronunciation and spelling.** Pronounce Urdu sounds carefully and check the dots on letters, especially ٹ, ڈ, ڑ, ں and ے.
-- **Connected ideas.** Use *اور* (aur — and), *لیکن* (lekin — but), *کیونکہ* (kyūnke — because), *پھر* (phir — then) and *اس لیے* (is liye — therefore).
-
-## 4. Mark scheme in plain words
-
-In **listening and reading**, each correct answer earns one mark. Extra words do not earn marks and can make an answer wrong if they contradict the correct meaning.
-
-In **speaking and writing**, bands reward communication and content, range of language and accuracy. A middle Foundation answer gives simple facts in short sentences, mostly in the present tense. A strong Foundation answer answers every part, adds opinions and reasons, includes a past or future sentence and makes only minor errors.
-
-In **translation**, marks are given for key messages and correct grammar. Do not miss small words such as *نہیں* (not), *بہت* (very) or *ہمیشہ* (always).
-
-## 5. Worked example
-
-**Exam-style question (Foundation writing style):** Write about your best friend. Say who they are, what they are like and what you like doing together. Write about 25 words.
-
-**Model answer:** میرا بہترین دوست علی ہے۔ وہ بہت مہربان اور خوش مزاج ہے۔ ہم ہر ہفتے کے آخر میں مل کر کرکٹ کھیلتے ہیں کیونکہ یہ ہمیں بہت پسند ہے۔ (29 words)
-
-**Transliteration:** Merā behtarīn dost Alī hai. Woh bahut mehrbān aur khush-mizāj hai. Hum har hafte ke ākhir men mil kar cricket khelte hain kyūnke yeh hamein bahut pasand hai.
-
-**English:** My best friend is Ali. He is very kind and cheerful. Every weekend we play cricket together because we like it very much.
-
-**Why it earns marks:** It answers all three parts, gives an opinion with a reason, describes personality accurately and uses present-tense verbs correctly. Check the agreement: *علی ... مہربان ہے* (Ali is kind) and *ہمیں ... پسند ہے* (we like it). To reach the top of the Foundation band, add a past detail, for example *گزشتہ ہفتے ہم نے ایک میچ جیتا* (guzishta hafte hum ne ek match jītā — last week we won a match).
-
-## 6. Exam tips
-
-- Learn vocabulary in phrases: *ناشتہ کرنا*, *اسکول جانا*, *خالی وقت میں*.
-- In speaking, give one opinion and one reason in every answer.
-- In listening, listen for the detail after *لیکن*; the first detail may be a trap.
-- In reading, find the exact words that answer the question before translating everything.
-- In writing, check every verb ending and every gender agreement.
-- Learn the forms of five high-frequency verbs by heart: ہونا، کرنا، جانا، کھانا اور پڑھنا.
-- Count your words in Paper 4 open-response answers so you stay close to the guide.
-
-## 7. Common mistakes
-
-- **Wrong gender ending.** Say وہ لڑکی اچھی ہے (that girl is good), not وہ لڑکی اچھا ہے.
-- **Forgetting نے in the perfective past.** Say میں نے کتاب پڑھی (I read the book), not میں کتاب پڑھی.
-- **Using the wrong possessive form.** Say میری کتاب (my book) and میرا بھائی (my brother). The possessive agrees with the thing owned.
-- **Missing a postposition.** Say میں اسکول جاتا ہوں (I go to school) and میرے گھر میں (in my house); Urdu uses postpositions after the noun.
-- **Using a masculine verb for a female subject.** Say وہ پڑھتی ہے (she studies), not وہ پڑھتا ہے.
-- **Forgetting to add a reason.** *مجھے کرکٹ پسند ہے* is a plain opinion; add *کیونکہ یہ مزے دار ہے* to develop it.
-- **Mixing up کل.** The word کل can mean yesterday or tomorrow. Add a clear time phrase such as *گزشتہ ہفتے* (last week) or *اگلے ہفتے* (next week).
-
-## 8. Key terms
-
-| Urdu term | Transliteration | English meaning |
-| --- | --- | --- |
-| خاندان | khāndān | family |
-| رشتہ دار | rishta-dār | relative |
-| دوست | dost | friend |
-| پسند | pasand | liking or choice |
-| خیال | khayāl | opinion or thought |
-| خوش مزاج | khush-mizāj | cheerful |
-| مہربان | mehrbān | kind |
-| روزانہ | rozāna | every day |
-| ہفتے کے آخر میں | hafte ke ākhir men | at the weekend |
-| تیاری کرنا | tayyārī karnā | to prepare |
-| صفائی کرنا | safāī karnā | to clean |
-| مل کر | mil kar | together |
-
-## 9. Specification links
-
-This note covers **Edexcel GCSE Urdu (1UR0), Foundation tier (1UR0F), Theme 1: Identity and culture** — Who am I? (family, friends, relationships, daily life, cultural life). It covers the Foundation grammar points listed above (present habitual tense, forms of ہونا, possessives, postpositions, *مجھے ... پسند ہے*, perfective past and future) and a representative sample of the Edexcel 1UR0 Foundation vocabulary for this theme. Always confirm the current specification and vocabulary list with your teacher.
