@@ -225,20 +225,27 @@ function buildTopicPage(course, topic, index, manifest) {
 }
 
 const pages = {};
+const manifests = {};
 const courseReport = [];
 for (const course of loadNoteCourses()) {
   const base = topicBase(course);
   const manifest = parseNotesManifest(course.manifest);
+  manifests[course.repoPath] = manifest;
   pages[base] = buildListPage(course, manifest);
   course.topics.forEach((topic, index) => {
     pages[`${base}/${topic.slug}`] = buildTopicPage(course, topic, index, manifest);
   });
   courseReport.push({ base, topics: course.topics.length });
 }
+// Store each manifest once in the cache; static-content.mjs reattaches it when
+// it emits each page so the cache stays under Node's string size limit.
+for (const page of Object.values(pages)) {
+  if (page.hydration) delete page.hydration.manifest;
+}
 
 fs.writeFileSync(
   OUT_FILE,
-  JSON.stringify({ generatedAt: new Date().toISOString(), pages }, null, 2),
+  JSON.stringify({ generatedAt: new Date().toISOString(), manifests, pages }),
 );
 console.log(
   `[notes-static] rendered ${Object.keys(pages).length} pages (${courseReport

@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C2: Elements, compounds and mixtures (C2.1 Purity and separating mixtures, C2.2 Bonding, C2.3 Properties of materials) · OCR GCSE Combined Science A (Gateway) J250 Topic C2: Elements, compounds and mixtures · **Tier:** Combined and Separate. Purity, separating mixtures, bonding and the properties of ionic, covalent and metallic materials are shared. Nanoparticles, surface area to volume and their risks (C2.3g–j) are **Separate Chemistry only** and are not in J250.
+
+## Key facts
+
+In chemistry, a **pure substance** contains only one element or one compound. It is not the same as an everyday product labelled "pure". A pure substance has a sharp melting point and boiling point. A **mixture** contains two or more substances that are not chemically combined, so it melts and boils over a range of temperatures. **Key terms** - **Pure substance:** a single element or compound, not mixed with anything else. - **Mixture:** two or more substances mixed but not chemically joined. - **Formulation:** a useful mixture made in a fixed recipe, such as paint, medicine, ink or a cleaning product. - **Solute:** the substance that dissolves in a solvent. - **Solvent:** the liquid that dissolves the solute. - **Solution:** the mixture formed when a solute dissolves in a solvent. - **Filtration:** separates an insoluble solid from a liquid using filter paper and a funnel. - **Crystallisation:** separates a dissolved solid from its solution by evaporating the solvent slowly. - **Chromatography:** separates dissolved substances by how far they move with a solvent. - **Rf value:** the ratio of the distance moved by a substance to the distance moved by the solvent front in chromatography. | …
+
+## Specification link
+
+This leaf covers **C2 Elements, Compounds and Mixtures** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

@@ -17,6 +17,13 @@ try {
   if (fs.existsSync(notesStaticFile)) {
     const parsed = JSON.parse(fs.readFileSync(notesStaticFile, "utf8"));
     NOTES_STATIC_PAGES = parsed?.pages ?? {};
+    const sharedManifests = parsed?.manifests ?? {};
+    for (const page of Object.values(NOTES_STATIC_PAGES)) {
+      const hydration = page?.hydration;
+      if (hydration && !hydration.manifest && sharedManifests[hydration.repoPath]) {
+        hydration.manifest = sharedManifests[hydration.repoPath];
+      }
+    }
   }
 } catch {
   NOTES_STATIC_PAGES = {};

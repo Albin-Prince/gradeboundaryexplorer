@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B7: Practical skills (PAG 1–PAG 8) · OCR GCSE Combined Science A (Gateway Science) J250 Topic CS7: Practical skills (biology PAGs B1–B5) · **Tier:** Combined and Separate. Working scientifically and practical skills are assessed in both qualifications through the written papers. J247 requires eight biology PAGs; J250 requires five biology PAGs (B1–B5) plus chemistry and physics PAGs.
+
+## Key facts
+
+**Safety:** wear goggles; wash hands before and after; disinfect the bench; work near a Bunsen burner; flame loops and let them cool; do not open plates after incubation; autoclave or dispose of plates as instructed; incubate at 25 °C, not 37 °C, to avoid growing human pathogens. **Expected result:** effective antimicrobials produce a clear zone of inhibition around the disc where bacteria are killed or stop growing. A larger clear zone means greater effectiveness (or a higher concentration). The water control should show little or no clear zone; resistant bacteria grow up to the disc. **Method:** Cut equal-sized potato chips, blot them and measure initial mass and length. Place one chip in each of several sugar solutions of different concentrations (for example 0.0–0.8 mol/dm³) for a fixed time. Remove, blot and reweigh and measure. Calculate percentage change in mass: $(\text{final} - \text{initial}) \div \text{initial} \times 100\%$. Plot percentage change against concentration; the point where the line crosses zero is the isotonic concentration. **Variables:** - Independent variable: concentration of sugar solution. - Dependent variable: percentage change in mass (and length) of the potato chip. - Control variables: initial mass and size of chip, volume of solution, …
+
+## Specification link
+
+This leaf covers **B7 Practical skills** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

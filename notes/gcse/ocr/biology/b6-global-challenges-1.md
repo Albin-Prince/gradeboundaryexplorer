@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B6: Global challenges (B6.1–B6.3) · OCR GCSE Combined Science A (Gateway Science) J250 Topic B6: Global challenges · **Tier:** Combined and Separate. Separate Biology only content (J247) and Higher-tier-only statements are labelled.
+
+## Key facts
+
+This topic brings biology together to tackle real-world problems: monitoring and protecting ecosystems, feeding a growing human population, and preventing and treating disease. It links back to cells, enzymes, ecosystems, genetics and homeostasis. - **Biodiversity:** the variety of different species, genes and ecosystems in an area. - **Conservation:** protecting habitats and species to maintain biodiversity. - **Ecotourism:** responsible travel to natural areas that helps conserve the environment and benefits local people. - **Sampling:** taking measurements from a small part of a habitat to estimate the whole population. - **Quadrat:** a square frame of known area used to sample organisms in a habitat. - **Transect:** a line across a habitat along which quadrats are placed at regular intervals to study distribution along a gradient. - **Capture–recapture:** a method of estimating animal population size by catching, marking and releasing animals, then catching a second sample. - **Food security:** having enough safe, nutritious food for everyone, reliably. - **Selective breeding:** choosing parents with desirable characteristics to breed together over many generations. - **Genetic engineering:** modifying the genome of an organism to introduce desirable characteristics. - **Restriction enzyme:** an enzyme that cuts DNA at a specific sequence, leaving sticky …
+
+## Specification link
+
+This leaf covers **B6 Global challenges** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B7: Practical skills (PAG 1–PAG 8) · OCR GCSE Combined Science A (Gateway Science) J250 Topic CS7: Practical skills (biology PAGs B1–B5) · **Tier:** Combined and Separate. Working scientifically and practical skills are assessed in both qualifications through the written papers. J247 requires eight biology PAGs; J250 requires five biology PAGs (B1–B5) plus chemistry and physics PAGs.
+
+## Key facts
+
+**Expected result:** starch gives a blue-black colour with iodine; reducing sugars give a green/yellow/orange/brick-red colour with Benedict's after heating; proteins give a purple colour with Biuret; lipids give a cloudy white emulsion with ethanol and water. **Method:** Use random sampling with quadrats or a transect to investigate the distribution and abundance of organisms in two habitats or along a gradient. For random sampling, choose positions using random numbers on a tape-measure grid and count the chosen species in each quadrat. For a transect, place quadrats at regular intervals along a tape. Repeat enough times (for example 10 quadrats) and calculate the mean number per quadrat and, if the area is known, estimate the total population: estimated population = mean per quadrat × total area ÷ area of one quadrat. For moving animals, use capture–recapture: $N = (M \times C) \div R$. **Variables:** - Independent variable: habitat type or position along the transect. - Dependent variable: number of organisms per quadrat (abundance) or distribution pattern. - Control variables: quadrat size, time of day and season, method of identification and counting, same observer, sampling technique. **Safety:** carry out a risk assessment for the field site (water, traffic, …
+
+## Specification link
+
+This leaf covers **B7 Practical skills** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B6: Global challenges (B6.1–B6.3) · OCR GCSE Combined Science A (Gateway Science) J250 Topic B6: Global challenges · **Tier:** Combined and Separate. Separate Biology only content (J247) and Higher-tier-only statements are labelled.
+
+## Key facts
+
+**Selective breeding** is used for food plants and domesticated animals. Humans choose parents that show desirable characteristics, for example high yield, good flavour, fast growth, disease resistance or docility. The selected parents are bred together, and the best offspring are chosen to breed in the next generation. This is repeated over many generations. **Advantages:** desirable characteristics become more common; yields and quality improve. **Disadvantages:** selective breeding reduces genetic variation. This can lead to inbreeding, making animals more prone to genetic defects, health problems and reduced fertility. Populations with little variation may be less able to adapt to new diseases or environmental changes. **Genetic engineering** modifies the genome of an organism by inserting a gene from another organism to give it a desirable characteristic. **Higher tier: main steps of genetic engineering** (J247 B6.2e; J250 B6.2c): 1. A desired gene is cut out of the donor DNA using a **restriction enzyme**, leaving **sticky ends**. 2. A **vector** such as a **plasmid** is cut open with the same restriction enzyme, leaving complementary sticky ends. 3. The gene is joined into the vector using the enzyme **ligase**. 4. The vector is inserted into **host bacteria** (or plant cells). 5. …
+
+## Specification link
+
+This leaf covers **B6 Global challenges** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

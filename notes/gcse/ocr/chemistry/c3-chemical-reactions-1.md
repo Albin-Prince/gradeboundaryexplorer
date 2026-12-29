@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C3: Chemical reactions (C3.1 Introducing chemical reactions, C3.2 Energetics, C3.3 Types of chemical reactions, C3.4 Electrolysis) · OCR GCSE Combined Science A (Gateway) J250 Topic C3: Chemical reactions · **Tier:** Combined and Separate. Formulae, balanced equations, reaction types, energetics and electrolysis are shared. Mole calculations, reacting masses, bond-energy calculations and half equations are **Higher tier**. In J250, gas tests sit in C3.1; in J248 they sit in C4.2.
+
+## Key facts
+
+A **chemical equation** shows the reactants and products of a reaction. The law of **conservation of mass** says that the total mass of reactants equals the total mass of products, because atoms are neither created nor destroyed. **Key terms** - **Reactant:** a substance that is used up in a reaction. - **Product:** a substance that is made in a reaction. - **Word equation:** names of reactants and products, for example sodium + chlorine → sodium chloride. - **Balanced symbol equation:** a chemical equation with the same number of each type of atom on both sides. - **State symbol:** $(s)$ solid, $(l)$ liquid, $(g)$ gas or $(aq)$ aqueous solution. - **Aqueous:** dissolved in water. 1. Write the correct formulae for all reactants and products. 2. Count the atoms of each element on both sides. 3. Add large numbers in front of formulae until the atom counts are equal. Never change a formula to balance an equation. 4. Add state symbols if they are needed. Iron reacts with oxygen to form iron(III) oxide, $\text{Fe}_2\text{O}_3$. Balance the equation. Unbalanced: $\text{Fe} + \text{O}_2 \rightarrow \text{Fe}_2\text{O}_3$. Put 2 in front of $\text{Fe}_2\text{O}_3$ to balance oxygen? That gives 2 Fe on …
+
+## Specification link
+
+This leaf covers **C3 Chemical Reactions** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

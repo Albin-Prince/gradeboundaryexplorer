@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B3: Organism level systems (B3.1–B3.3) · OCR GCSE Combined Science A (Gateway Science) J250 Topic B3: Organism level systems · **Tier:** Combined and Separate. Separate Biology only content (J247) and Higher-tier-only statements are labelled.
+
+## Key facts
+
+**Thyroxine** is released by the thyroid gland. It increases the rate of metabolism and is controlled by a **negative feedback loop**: $$\text{low thyroxine} \rightarrow \text{pituitary releases TSH} \rightarrow \text{thyroid releases more thyroxine} \rightarrow \text{metabolic rate rises} \rightarrow \text{normal level restored}$$ When thyroxine is high, the pituitary releases less TSH, so the thyroid releases less thyroxine. **Adrenaline** is released by the adrenal glands in the "fight or flight" response to fear, excitement or stress. It increases heart rate, breathing rate and blood pressure, releases glucose from the liver, and diverts blood flow from the digestive system to muscles. The menstrual cycle has four phases: menstruation (lining of uterus breaks down), building up of the uterus lining, ovulation (egg released from an ovary), and maintenance of the lining before it breaks down again. Hormones involved: - **FSH** (follicle-stimulating hormone), made by the pituitary, stimulates an egg follicle to mature in the ovary and causes the ovary to make oestrogen. - **Oestrogen**, made by the ovaries, thickens the uterus lining and causes an **LH surge**. - **LH** (luteinising hormone), made by the pituitary, triggers **ovulation**. - **Progesterone**, made by the corpus luteum in the ovary, maintains the uterus …
+
+## Specification link
+
+This leaf covers **B3 Organism level systems** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

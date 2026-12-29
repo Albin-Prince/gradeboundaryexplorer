@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B7: Practical skills (PAG 1–PAG 8) · OCR GCSE Combined Science A (Gateway Science) J250 Topic CS7: Practical skills (biology PAGs B1–B5) · **Tier:** Combined and Separate. Working scientifically and practical skills are assessed in both qualifications through the written papers. J247 requires eight biology PAGs; J250 requires five biology PAGs (B1–B5) plus chemistry and physics PAGs.
+
+## Key facts
+
+Practical work is not a separate exam. About 15% of the questions in the written papers assess practical skills. You need to know methods, variables, safety, calculations and how to evaluate evidence for practical activities. - **Independent variable:** the variable you change on purpose. - **Dependent variable:** the variable you measure. - **Control variable:** a variable kept the same to make the test fair. - **Accurate:** close to the true value. - **Precise:** repeated measurements are close to each other. - **Resolution:** the smallest change an instrument can measure. - **Repeatable:** the same person using the same method gets similar results. - **Reproducible:** a different person or different equipment gets similar results. - **Uncertainty:** the range in which the true value is likely to lie. - **Systematic error:** an error that shifts all readings in the same direction, such as a zero error or a miscalibrated balance. - **Random error:** an unpredictable error that varies between readings, such as small differences in reading a thermometer. - **Anomaly:** a result that does not fit the pattern; it is left out of the mean. - **Risk assessment:** identifying hazards and explaining how to reduce the risk. - …
+
+## Specification link
+
+This leaf covers **B7 Practical skills** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

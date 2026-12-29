@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C1: Particles (C1.1 The particle model, C1.2 Atomic structure) · OCR GCSE Combined Science A (Gateway) J250 Topic C1: Particles · **Tier:** Combined and Separate. The particle model, changes of state, density, gas pressure, atomic structure, isotopes and electronic structure are shared. Estimating the size and scale of atoms and nanoparticles is a **Separate Chemistry only** maths skill.
+
+## Key facts
+
+- Heating a gas makes the particles move faster. They collide with the walls more often and harder, so pressure increases. - Squashing a gas into a smaller volume makes particles hit the walls more often, so pressure increases. - Adding more gas particles increases the number of collisions, so pressure increases. **Density** is the mass per unit volume. It is measured in kilograms per cubic metre ($\text{kg/m}^3$) or grams per cubic centimetre ($\text{g/cm}^3$). $$\rho = \frac{m}{V}$$ where $\rho$ is density, $m$ is mass and $V$ is volume. Remember that $1\ \text{g/cm}^3 = 1000\ \text{kg/m}^3$. A metal block has a mass of $54\ \text{g}$ and a volume of $20\ \text{cm}^3$. Find its density. $$\rho = \frac{m}{V} = \frac{54\ \text{g}}{20\ \text{cm}^3} = 2.7\ \text{g/cm}^3$$ The block is aluminium. In SI units this is $2.7 \times 1000 = 2700\ \text{kg/m}^3$. - **Method:** Measure the length, width and height of the block with a ruler and calculate $V = l \times w \times h$. Measure the mass with a balance. Divide mass by volume. For an irregular solid, use the displacement of water in a measuring cylinder or a displacement can. - **Safety:** Carry glassware carefully. Wipe up …
+
+## Specification link
+
+This leaf covers **C1 Particles** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

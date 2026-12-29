@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C7: Practical skills (PAG 1–PAG 8) · OCR GCSE Combined Science A (Gateway) J250 Topic CS7: Practical skills (chemistry PAGs C1–C5) · **Tier:** Combined and Separate. Working scientifically and practical skills are assessed in both qualifications through the written papers and the required practical activities. J248 requires eight chemistry PAGs; J250 requires five chemistry PAGs (C1–C5) plus biology and physics PAGs.
+
+## Key facts
+
+- **Corrosive:** acids and alkalis that burn skin and eyes. Wear eye protection and gloves; add acid to water, never water to acid. - **Flammable:** alcohols and some solvents. Keep away from flames and use a water bath for heating. - **Toxic or harmful:** bromine water, chlorine, silver nitrate and many metal compounds. Use small amounts, avoid skin contact and work in a ventilated room or fume cupboard. - **Oxidising:** substances that help fires burn, such as hydrogen peroxide. Keep away from flammable materials. - **Environmental hazard:** substances harmful to aquatic life. Do not pour them down the sink; use the waste container. Other risks: - Glassware can break and cut. Check glassware for cracks before use and handle it carefully. - Hot apparatus can burn. Use tongs, let apparatus cool and point open ends away from people. - Heating a closed system can cause an explosion. Never heat a sealed flask or test tube. - Electrical equipment in electrolysis must be low voltage; never use mains electricity. - Gases such as hydrogen are flammable and chlorine is toxic. Keep flames away from hydrogen and ventilate chlorine experiments. A risk assessment states the hazard, who …
+
+## Specification link
+
+This leaf covers **C7 Practical Skills** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

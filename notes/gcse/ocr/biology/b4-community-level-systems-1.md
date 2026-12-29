@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B4: Community level systems (B4.1 Ecosystems) · OCR GCSE Combined Science A (Gateway Science) J250 Topic B4: Community level systems · **Tier:** Combined and Separate. Topic B4 has no Higher-tier-only statements. Separate Biology only content (J247) is labelled.
+
+## Key facts
+
+Ecology looks at how living organisms interact with each other and with their non-living surroundings. This topic covers ecosystems, cycles of materials, decomposition, factors that affect communities, feeding relationships and the transfer of biomass. - **Ecosystem:** all the living organisms and non-living parts of an environment and the interactions between them. - **Habitat:** the place where an organism lives. - **Population:** all the organisms of one species living in a habitat. - **Community:** all the populations of different species living in a habitat. - **Abiotic factor:** a non-living factor, such as temperature, light intensity, moisture, soil pH or wind. - **Biotic factor:** a living factor, such as predators, competition, food, disease or mutualistic organisms. - **Producer:** an organism that makes its own food by photosynthesis (usually a green plant or alga). - **Consumer:** an organism that eats other organisms. - **Food chain:** a diagram showing the flow of energy and biomass from one organism to the next, starting with a producer. - **Food web:** many food chains linked together in a community. - **Trophic level:** a feeding level in a food chain, such as producer, primary consumer or secondary consumer. *(J247)* - **Biomass:** the total …
+
+## Specification link
+
+This leaf covers **B4 Community level systems** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.

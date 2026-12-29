@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C7: Practical skills (PAG 1–PAG 8) · OCR GCSE Combined Science A (Gateway) J250 Topic CS7: Practical skills (chemistry PAGs C1–C5) · **Tier:** Combined and Separate. Working scientifically and practical skills are assessed in both qualifications through the written papers and the required practical activities. J248 requires eight chemistry PAGs; J250 requires five chemistry PAGs (C1–C5) plus biology and physics PAGs.
+
+## Key facts
+
+Practical chemistry is more than following a method. You need to plan a fair test, measure accurately, record data clearly, process results and evaluate how reliable the evidence is. **Key terms** - **Independent variable:** the variable you change on purpose. - **Dependent variable:** the variable you measure. - **Control variable:** a variable you keep the same to make the test fair. - **Accurate:** close to the true value. - **Precise:** measurements are close to each other when repeated. - **Resolution:** the smallest change in a quantity that an instrument can measure. - **Repeatable:** the same person using the same method gets similar results. - **Reproducible:** a different person or different equipment gets similar results. - **Uncertainty:** the range of values within which the true value is likely to lie. - **Systematic error:** an error that affects all readings in the same direction, such as a zero error or a badly calibrated balance. - **Random error:** an unpredictable error that varies between readings, such as small differences in reading a meniscus. - **Anomaly:** a result that does not fit the pattern and is left out of the mean. - **Risk assessment:** a plan that identifies hazards …
+
+## Specification link
+
+This leaf covers **C7 Practical Skills** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

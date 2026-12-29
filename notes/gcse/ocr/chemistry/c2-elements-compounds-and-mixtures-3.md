@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Chemistry A (Gateway) J248 Topic C2: Elements, compounds and mixtures (C2.1 Purity and separating mixtures, C2.2 Bonding, C2.3 Properties of materials) · OCR GCSE Combined Science A (Gateway) J250 Topic C2: Elements, compounds and mixtures · **Tier:** Combined and Separate. Purity, separating mixtures, bonding and the properties of ionic, covalent and metallic materials are shared. Nanoparticles, surface area to volume and their risks (C2.3g–j) are **Separate Chemistry only** and are not in J250.
+
+## Key facts
+
+Gases or liquids at room temperature; weak forces between molecules | | Giant covalent | Diamond, graphite, silicon dioxide | Very high | Diamond does not conduct; graphite conducts | Very hard (except graphite layers slide) | | Metallic | Copper, iron, aluminium | High | Conducts as a solid and as a liquid | Malleable and ductile; layers slide | | Polymer | Poly(ethene), proteins | Low to medium | Usually does not conduct | Long covalent chains; solid at room temperature | **Why ionic compounds conduct when molten or dissolved:** the ions are free to move and carry charge. In a solid ionic lattice, the ions are fixed in place. **Why metals conduct:** delocalised electrons move through the metal and carry charge and energy. Pure metals are malleable because layers of ions slide over each other. Alloys are harder because atoms of different sizes disrupt the layers. **Why simple molecular substances have low melting points:** little energy is needed to overcome the weak intermolecular forces between molecules. The strong covalent bonds inside the molecules are not broken when the substance melts or boils. **Polymers:** a polymer is a long-chain molecule made from many …
+
+## Specification link
+
+This leaf covers **C2 Elements, Compounds and Mixtures** for OCR GCSE chemistry. Confirm the full wording and assessment arrangements in the current OCR specification.

@@ -1,0 +1,9 @@
+**Specification:** OCR GCSE Biology A (Gateway Science) J247 Topic B4: Community level systems (B4.1 Ecosystems) · OCR GCSE Combined Science A (Gateway Science) J250 Topic B4: Community level systems · **Tier:** Combined and Separate. Topic B4 has no Higher-tier-only statements. Separate Biology only content (J247) is labelled.
+
+## Key facts
+
+1. **Photosynthesis:** plants and algae take in carbon dioxide from the atmosphere and use it to make glucose and other organic compounds. 2. **Feeding:** animals eat plants or other animals, so carbon passes through the food chain. 3. **Respiration:** plants, animals and decomposers respire and release carbon dioxide back to the atmosphere. 4. **Death and waste:** dead organisms, waste and faeces are broken down by decomposers. 5. **Decomposition:** decomposers respire and release carbon dioxide; carbon in their bodies returns to the soil. 6. **Fossilisation and combustion:** some dead organisms are buried and form fossil fuels over millions of years. Burning fossil fuels releases carbon dioxide back into the atmosphere. The carbon cycle is important because it maintains the supply of carbon dioxide for photosynthesis, moves carbon through living organisms and returns carbon to the atmosphere. **The water cycle (B4.1c):** 1. **Evaporation:** heat from the Sun evaporates water from seas, rivers, lakes and soil. 2. **Condensation:** water vapour cools and condenses to form clouds. 3. **Precipitation:** water falls as rain, snow or hail. 4. **Collection and runoff:** water flows over the land back to rivers, lakes and seas, or soaks into the ground. Plants take up …
+
+## Specification link
+
+This leaf covers **B4 Community level systems** for OCR GCSE biology. Confirm the full wording and assessment arrangements in the current OCR specification.
