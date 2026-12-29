@@ -33,10 +33,36 @@ const pagesFile = path.join(dist, "pages.json");
 let routes = [];
 try {
   const pages = JSON.parse(fs.readFileSync(pagesFile, "utf8"));
-  const urls = pages?.urls ?? pages?.pages ?? [];
-  routes = urls
+  const raw = fs.readFileSync(pagesFile, "utf8");
+  const parsed = JSON.parse(raw);
+  // Build emits pages as an array of { path, sitemap } objects. Older
+  // builds may emit { urls: string[] } or { pages: { path, sitemap }[] };
+  // handle every shape so the static shell keeps up with the route tree.
+  let pagesArray = [];
+  if (Array.isArray(parsed)) {
+    pagesArray = parsed;
+  } else if (Array.isArray(parsed?.urls)) {
+    pagesArray = parsed.urls;
+  } else if (Array.isArray(parsed?.pages)) {
+    pagesArray = parsed.pages;
+  }
+  routes = pagesArray
     .map((entry) => (typeof entry === "string" ? entry : (entry?.path ?? entry?.loc ?? "")))
     .filter((value) => typeof value === "string" && value.startsWith("/"));
+  // Add child routes that Nitro's pages emitter does not list because they
+  // are nested under a parent route (getParentRoute set in the route tree).
+  // Keep this list tied to the current route tree; it is small and explicit.
+  const knownChildRoutes = [
+    "/study-tools/exam-timetable/calendar",
+    "/study-tools/exam-timetable/list",
+  ];
+  for (const child of knownChildRoutes) {
+    if (!routes.includes(child)) routes.push(child);
+  }
+  if (routes.length === 0) {
+    console.warn("[static] no routes to emit");
+    process.exit(0);
+  }
 } catch (error) {
   console.warn("[static] could not read " + pagesFile + ": " + error.message);
 }

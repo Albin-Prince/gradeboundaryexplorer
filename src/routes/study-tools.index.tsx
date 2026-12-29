@@ -66,6 +66,22 @@ function StudyToolsPage() {
                   aria-hidden="true"
                 />
               </span>
+              {tool.id === "exam-timetable" ? (
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  <a
+                    href="/study-tools/exam-timetable/calendar/"
+                    className="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-violet-800 transition-colors hover:bg-violet-50"
+                  >
+                    Month grid calendar
+                  </a>
+                  <a
+                    href="/study-tools/exam-timetable/list/"
+                    className="inline-flex items-center gap-1 rounded-md border border-violet-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-violet-800 transition-colors hover:bg-violet-50"
+                  >
+                    Plain text list
+                  </a>
+                </div>
+              ) : null}
             </a>
           ))}
         </div>
@@ -73,7 +89,7 @@ function StudyToolsPage() {
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           <div className="card-panel border-violet-100 p-5">
             <h2 className="font-serif-display text-xl font-semibold text-violet-950">
-              Courses and past papers
+              Revision notes and past papers
             </h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
               Every helper works alongside the revision library: topic notes for GCSE subjects and
@@ -81,7 +97,7 @@ function StudyToolsPage() {
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href="/study-notes/" className="btn btn-primary btn-sm">
-                Browse courses
+                Browse study notes
               </a>
               <a href="/courses/" className="btn btn-outline btn-sm">
                 Past papers
@@ -89,6 +105,7 @@ function StudyToolsPage() {
             </div>
           </div>
           <div className="card-panel border-violet-100 bg-violet-50/40 p-5">
+
             <div className="mt-4">
               <a href="/study-tools/revision-planner/" className="btn btn-outline btn-sm">
                 Open revision planner

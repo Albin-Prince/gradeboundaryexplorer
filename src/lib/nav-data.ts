@@ -432,7 +432,7 @@ export const STUDY_TOOLS: StudyTool[] = [
   },
   {
     id: "exam-timetable",
-    title: "Summer 2026 exam timetable",
+    title: "Summer 2027 exam timetable",
     to: "/study-tools/exam-timetable/",
     blurb: "Filter official GCSE and A-Level exam dates by board, subject, tier and date.",
     badge: "New",

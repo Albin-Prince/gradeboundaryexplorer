@@ -48,6 +48,8 @@ import { Route as CoursesGcseIndexRouteImport } from './routes/courses.gcse.inde
 import { Route as CoursesGcseBoardRouteImport } from './routes/courses.gcse.$board'
 import { Route as GcseBoardIndexRouteImport } from './routes/gcse.$board.index'
 import { Route as GcseBoardSubjectRouteImport } from './routes/gcse.$board.$subject'
+import { Route as StudyToolsExamTimetableCalendarRouteImport } from './routes/study-tools.exam-timetable.calendar'
+import { Route as StudyToolsExamTimetableListRouteImport } from './routes/study-tools.exam-timetable.list'
 import { Route as CoursesSlugSectionIndexRouteImport } from './routes/courses.$slug.$section.index'
 import { Route as CoursesSlugSectionTopicRouteImport } from './routes/courses.$slug.$section.$topic'
 import { Route as CoursesALevelBoardIndexRouteImport } from './routes/courses.a-level.$board.index'
@@ -252,6 +254,18 @@ const GcseBoardSubjectRoute = GcseBoardSubjectRouteImport.update({
   path: '/gcse/$board/$subject',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudyToolsExamTimetableCalendarRoute =
+  StudyToolsExamTimetableCalendarRouteImport.update({
+    id: '/calendar',
+    path: '/calendar',
+    getParentRoute: () => StudyToolsExamTimetableRoute,
+  } as any)
+const StudyToolsExamTimetableListRoute =
+  StudyToolsExamTimetableListRouteImport.update({
+    id: '/list',
+    path: '/list',
+    getParentRoute: () => StudyToolsExamTimetableRoute,
+  } as any)
 const CoursesSlugSectionIndexRoute = CoursesSlugSectionIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -300,7 +314,7 @@ export interface FileRoutesByFullPath {
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
-  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRouteWithChildren
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
   '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
@@ -315,6 +329,8 @@ export interface FileRoutesByFullPath {
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
+  '/study-tools/exam-timetable/calendar': typeof StudyToolsExamTimetableCalendarRoute
+  '/study-tools/exam-timetable/list': typeof StudyToolsExamTimetableListRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
   '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
@@ -341,7 +357,7 @@ export interface FileRoutesByTo {
   '/admin/topics': typeof AdminTopicsRoute
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
-  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRouteWithChildren
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
   '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
@@ -354,6 +370,8 @@ export interface FileRoutesByTo {
   '/study-tools': typeof StudyToolsIndexRoute
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
+  '/study-tools/exam-timetable/calendar': typeof StudyToolsExamTimetableCalendarRoute
+  '/study-tools/exam-timetable/list': typeof StudyToolsExamTimetableListRoute
   '/courses/$slug': typeof CoursesSlugIndexRoute
   '/courses/a-level': typeof CoursesALevelIndexRoute
   '/courses/gcse': typeof CoursesGcseIndexRoute
@@ -386,7 +404,7 @@ export interface FileRoutesById {
   '/courses/gcse': typeof CoursesGcseRouteWithChildren
   '/p/$slug': typeof PSlugRoute
   '/study-tools/boundary-lookup': typeof StudyToolsBoundaryLookupRoute
-  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRoute
+  '/study-tools/exam-timetable': typeof StudyToolsExamTimetableRouteWithChildren
   '/study-tools/grade-converter': typeof StudyToolsGradeConverterRoute
   '/study-tools/grade-converter-old-new': typeof StudyToolsGradeConverterOldNewRoute
   '/study-tools/mark-needed': typeof StudyToolsMarkNeededRoute
@@ -401,6 +419,8 @@ export interface FileRoutesById {
   '/courses/a-level/$board': typeof CoursesALevelBoardRouteWithChildren
   '/courses/gcse/$board': typeof CoursesGcseBoardRoute
   '/gcse/$board/$subject': typeof GcseBoardSubjectRoute
+  '/study-tools/exam-timetable/calendar': typeof StudyToolsExamTimetableCalendarRoute
+  '/study-tools/exam-timetable/list': typeof StudyToolsExamTimetableListRoute
   '/courses/$slug/': typeof CoursesSlugIndexRoute
   '/courses/a-level/': typeof CoursesALevelIndexRoute
   '/courses/gcse/': typeof CoursesGcseIndexRoute
@@ -448,6 +468,8 @@ export interface FileRouteTypes {
     | '/courses/a-level/$board'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
+    | '/study-tools/exam-timetable/calendar'
+    | '/study-tools/exam-timetable/list'
     | '/courses/$slug/'
     | '/courses/a-level/'
     | '/courses/gcse/'
@@ -487,6 +509,8 @@ export interface FileRouteTypes {
     | '/study-tools'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
+    | '/study-tools/exam-timetable/calendar'
+    | '/study-tools/exam-timetable/list'
     | '/courses/$slug'
     | '/courses/a-level'
     | '/courses/gcse'
@@ -533,6 +557,8 @@ export interface FileRouteTypes {
     | '/courses/a-level/$board'
     | '/courses/gcse/$board'
     | '/gcse/$board/$subject'
+    | '/study-tools/exam-timetable/calendar'
+    | '/study-tools/exam-timetable/list'
     | '/courses/$slug/'
     | '/courses/a-level/'
     | '/courses/gcse/'
@@ -561,7 +587,7 @@ export interface RootRouteChildren {
   AdminTopicsRoute: typeof AdminTopicsRoute
   PSlugRoute: typeof PSlugRoute
   StudyToolsBoundaryLookupRoute: typeof StudyToolsBoundaryLookupRoute
-  StudyToolsExamTimetableRoute: typeof StudyToolsExamTimetableRoute
+  StudyToolsExamTimetableRoute: typeof StudyToolsExamTimetableRouteWithChildren
   StudyToolsGradeConverterRoute: typeof StudyToolsGradeConverterRoute
   StudyToolsGradeConverterOldNewRoute: typeof StudyToolsGradeConverterOldNewRoute
   StudyToolsMarkNeededRoute: typeof StudyToolsMarkNeededRoute
@@ -851,6 +877,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GcseBoardSubjectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/study-tools/exam-timetable/calendar': {
+      id: '/study-tools/exam-timetable/calendar'
+      path: '/calendar'
+      fullPath: '/study-tools/exam-timetable/calendar'
+      preLoaderRoute: typeof StudyToolsExamTimetableCalendarRouteImport
+      parentRoute: typeof StudyToolsExamTimetableRoute
+    }
+    '/study-tools/exam-timetable/list': {
+      id: '/study-tools/exam-timetable/list'
+      path: '/list'
+      fullPath: '/study-tools/exam-timetable/list'
+      preLoaderRoute: typeof StudyToolsExamTimetableListRouteImport
+      parentRoute: typeof StudyToolsExamTimetableRoute
+    }
     '/courses/$slug/$section/': {
       id: '/courses/$slug/$section/'
       path: '/'
@@ -985,6 +1025,22 @@ const CoursesRouteChildren: CoursesRouteChildren = {
 const CoursesRouteWithChildren =
   CoursesRoute._addFileChildren(CoursesRouteChildren)
 
+interface StudyToolsExamTimetableRouteChildren {
+  StudyToolsExamTimetableCalendarRoute: typeof StudyToolsExamTimetableCalendarRoute
+  StudyToolsExamTimetableListRoute: typeof StudyToolsExamTimetableListRoute
+}
+
+const StudyToolsExamTimetableRouteChildren: StudyToolsExamTimetableRouteChildren =
+  {
+    StudyToolsExamTimetableCalendarRoute: StudyToolsExamTimetableCalendarRoute,
+    StudyToolsExamTimetableListRoute: StudyToolsExamTimetableListRoute,
+  }
+
+const StudyToolsExamTimetableRouteWithChildren =
+  StudyToolsExamTimetableRoute._addFileChildren(
+    StudyToolsExamTimetableRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -1002,7 +1058,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminTopicsRoute: AdminTopicsRoute,
   PSlugRoute: PSlugRoute,
   StudyToolsBoundaryLookupRoute: StudyToolsBoundaryLookupRoute,
-  StudyToolsExamTimetableRoute: StudyToolsExamTimetableRoute,
+  StudyToolsExamTimetableRoute: StudyToolsExamTimetableRouteWithChildren,
   StudyToolsGradeConverterRoute: StudyToolsGradeConverterRoute,
   StudyToolsGradeConverterOldNewRoute: StudyToolsGradeConverterOldNewRoute,
   StudyToolsMarkNeededRoute: StudyToolsMarkNeededRoute,

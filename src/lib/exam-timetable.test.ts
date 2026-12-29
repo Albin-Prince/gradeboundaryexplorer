@@ -24,7 +24,7 @@ import {
 
 const fixtureRaw: RawBoardTimetable = {
   board: "Testboard",
-  series: "Summer 2026",
+  series: "Summer 2027",
   status: "published",
   sourcePage: "https://example.org/timetables",
   sourcePdf: "https://example.org/timetable.pdf",
@@ -112,7 +112,7 @@ describe("exam timetable data", () => {
     expect(summary.publishedBoards).toBe(5);
     expect(summary.unpublishedBoards).toBe(1);
     expect(summary.exams).toBe(1220);
-    expect(summary.series).toBe("Summer 2026");
+    expect(summary.series).toBe("Summer 2027");
     expect(summary.checkedAt).toBe("2026-12-29");
   });
 

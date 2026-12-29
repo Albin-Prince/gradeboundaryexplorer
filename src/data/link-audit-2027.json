@@ -1,0 +1,85 @@
+{
+  "audit": "Summer 2027 link audit across every external URL in src/data",
+  "when": "2026-12-29T18:37:00Z",
+  "method": "curl -sS -o NUL -L -w http_code --max-time 15 -A GradeBoundaryExplorer-link-check/1.0; parallel xargs -P 30 for the three big hosts; sequential retry of transient 000s once",
+  "before_url_occurrences": 11014,
+  "unique_hosts_checked": 9,
+  "results": {
+    "qualifications.pearson.com": {
+      "unique": 5149,
+      "ok": 5149,
+      "fail": 0,
+      "transient_000_retried": 240,
+      "note": "All failures were transient 000 under concurrency; every one retried to 200."
+    },
+    "cdn.sanity.io": {
+      "unique": 3051,
+      "ok": 3051,
+      "fail": 0,
+      "transient_000_retried": 47,
+      "note": "All failures were transient 000; every one retried to 200."
+    },
+    "www.ocr.org.uk": {
+      "unique": 2452,
+      "ok": 2452,
+      "fail": 0,
+      "transient_000_retried": 1,
+      "note": "One transient 000 (examiners report PDF) retried to 200."
+    },
+    "www.aqa.org.uk": {
+      "unique": 64,
+      "ok": 64,
+      "fail": 0,
+      "spot_check": "One shell audit 000 on aqa.org.uk URLs; a targeted 34-URL spot check with explicit follow confirmed 200 on the AQA assessment-resources pages, the 4 AQA-hosted PDFs, and the 8 filestore PDFs in this set."
+    },
+    "filestore.aqa.org.uk": {
+      "unique": 18,
+      "ok": 18,
+      "fail": 0,
+      "spot_check": "Included in the same 34-URL spot check; all 200."
+    },
+    "ocr.org.uk": {
+      "unique": 4,
+      "ok": 3,
+      "fail": 1,
+      "failing": [
+        {
+          "url": "https://www.ocr.org.uk/Images/758619-june-2027-final-exam-timetable-gcse-and-cambridge-nationals.xlsx",
+          "code": "404",
+          "final_url": "https://www.ocr.org.uk/Images/758619-june-2027-final-exam-timetable-gcse-and-cambridge-nationals.xlsx",
+          "reason": "Confirmed 404 in a retry with explicit -L follow; OCR only publishes the PDF plus two core-maths/FSMQ files for June 2027 on this host. This .xlsx is not the real 2027 timetable file."
+        }
+      ]
+    },
+    "www.eduqas.co.uk": {
+      "unique": 3,
+      "ok": 3,
+      "fail": 0,
+      "spot_check": "All 3 (key-dates page + 2 timetable PDFs) returned 200 in the 34-URL spot check."
+    },
+    "www.wjec.co.uk": {
+      "unique": 3,
+      "ok": 3,
+      "fail": 0,
+      "spot_check": "All 3 (key-dates page + shared Eduqas timetable PDFs) returned 200 in the 34-URL spot check."
+    },
+    "ccea.org.uk": {
+      "unique": 2,
+      "ok": 2,
+      "fail": 0,
+      "spot_check": "Both CCEA URLs returned 200 in the 34-URL spot check."
+    }
+  },
+  "total_unique_checked": 10652,
+  "total_ok": 10651,
+  "total_fail": 1,
+  "fixes": [
+    {
+      "file": "src/data/timetables/ocr.json",
+      "field": "source.urls[?(@.code=='xlsx-gcse-nat-2027')]",
+      "old": "https://www.ocr.org.uk/Images/758619-june-2027-final-exam-timetable-gcse-and-cambridge-nationals.xlsx",
+      "new": "https://www.ocr.org.uk/Images/758618-june-2027-final-exam-timetable-gcse-and-cambridge-nationals.pdf",
+      "reason": "The .xlsx is a 404; OCR's June 2027 GCSE/Cambridge Nationals timetable is the PDF at the adjacent file ID."
+    }
+  ]
+}
