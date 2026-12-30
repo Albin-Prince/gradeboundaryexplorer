@@ -154,7 +154,7 @@ export function normaliseBoard(raw: RawBoardTimetable): TimetableBoard {
   const sourceLinks = sourceLinksFor(raw);
   return {
     board,
-    series: String(raw.series ?? "Summer 2026"),
+    series: String(raw.series ?? "Summer 2027"),
     status: normalizeStatus(String(raw.status ?? "")),
     sourcePage: officialHttpUrl(raw.sourcePage) ?? "",
     sourcePdf: officialHttpUrl(raw.sourcePdf) ?? "",
@@ -199,7 +199,7 @@ export function summariseTimetables(boards: TimetableBoard[] = TIMETABLES): Time
     publishedBoards,
     unpublishedBoards: boards.length - publishedBoards,
     exams: boards.reduce((total, board) => total + board.exams.length, 0),
-    series: boards[0]?.series ?? "Summer 2026",
+    series: boards[0]?.series ?? "Summer 2027",
     checkedAt: boards.map((board) => board.checkedAt).filter(Boolean).sort().slice(-1)[0] ?? "",
   };
 }

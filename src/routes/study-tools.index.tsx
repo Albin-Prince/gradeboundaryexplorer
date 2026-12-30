@@ -105,6 +105,7 @@ function StudyToolsPage() {
             </div>
           </div>
           <div className="card-panel border-violet-100 bg-violet-50/40 p-5">
+
             <div className="mt-4">
               <a href="/study-tools/revision-planner/" className="btn btn-outline btn-sm">
                 Open revision planner
