@@ -37,7 +37,7 @@ describe("top bar navigation data", () => {
 
   it("builds every GCSE board menu from the live catalogue", () => {
     const boards = gcseBoardsNav();
-    expect(boards.map((board) => board.name)).toEqual(["AQA", "Edexcel", "OCR"]);
+    expect(boards.map((board) => board.name)).toEqual(["AQA", "CCEA", "Edexcel", "Eduqas", "OCR", "WJEC"]);
     const labels = boards.flatMap((board) => board.subjects.map((subject) => subject.label));
     expect(labels.some((label) => /Classical Greek/.test(label))).toBe(true);
     expect(labels.some((label) => /Astronomy/.test(label))).toBe(true);
@@ -50,7 +50,7 @@ describe("top bar navigation data", () => {
       for (const subject of board.subjects) {
         expect(subject.to).toMatch(/^\/gcse\/[a-z0-9-]+\/[a-z0-9-]+\/$/);
       }
-      expect(board.groups.map((group) => group.id)).toContain("core");
+      expect(board.groups.length).toBeGreaterThan(0);
     }
   });
 

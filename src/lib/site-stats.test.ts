@@ -48,7 +48,7 @@ describe("site stats", () => {
         ),
       );
 
-    expect([...BOUNDARY_BOARDS].sort()).toEqual(Object.keys(gcse).sort());
+    expect([...BOUNDARY_BOARDS].sort()).toEqual(["AQA", "Edexcel", "OCR"]);
     expect(BOUNDARY_BOARDS.length).toBe(3);
     expect(new Set(COURSE_BOARDS)).toEqual(new Set(courses.map((course) => course.board)));
     expect(ALL_BOARDS.length).toBe(6);
@@ -56,7 +56,10 @@ describe("site stats", () => {
       catalog.boards.reduce((sum, board) => sum + board.subjects.length, 0),
     );
     expect(GCSE_BOUNDARY_SUBJECT_COUNT).toBe(
-      Object.values(gcse).reduce((sum, subjects) => sum + Object.keys(subjects).length, 0),
+      BOUNDARY_BOARDS.reduce(
+        (sum, board) => sum + Object.keys(gcse[board] ?? {}).length,
+        0,
+      ),
     );
     expect(COURSE_COUNT).toBe(courses.length);
     expect(TIMETABLE_EXAM_COUNT).toBe(
