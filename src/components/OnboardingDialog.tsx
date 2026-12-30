@@ -293,7 +293,7 @@ export function OnboardingDialog({
         aria-modal="true"
         aria-labelledby="onboarding-title"
         aria-describedby="onboarding-description"
-        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-left shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl"
+        className="relative z-10 flex max-h-[94dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] text-left shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl"
       >
         <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-6">
           <div className="flex min-w-0 items-start gap-2.5">

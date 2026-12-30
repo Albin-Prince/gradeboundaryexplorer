@@ -57,7 +57,7 @@ export function SiteFooter() {
   );
 
   return (
-    <footer className="mt-16 border-t border-[#e2e8f0] bg-white">
+    <footer className="site-footer mt-16 border-t border-[#e2e8f0] bg-white">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 py-12 sm:px-6 md:flex-row md:gap-14">
         <div className="shrink-0 md:w-[32%]">
           <Link to="/" className="flex items-center gap-2.5">

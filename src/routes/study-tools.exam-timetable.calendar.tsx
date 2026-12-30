@@ -36,8 +36,17 @@ import {
 import { InfoNote, ToolCard, ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 
 export const Route = createFileRoute("/study-tools/exam-timetable/calendar")({
-  head: () =>
-    pageHead({
+  head: ({ matches }) => {
+    // This route is nested under the exam timetable route, whose head also
+    // emits a canonical link. TanStack Router concatenates parent and child
+    // links without deduplicating rel="canonical", so drop the parent's
+    // canonical here and let this page's own canonical link be the only one.
+    for (const match of matches) {
+      if (String(match.routeId) === "/study-tools/exam-timetable" && match.links) {
+        match.links = match.links.filter((link) => link && link.rel !== "canonical");
+      }
+    }
+    return pageHead({
       title: "Summer 2027 exam timetable — calendar view",
       description:
         "See the official Summer 2027 GCSE and A-Level exam dates as a month grid. Filter by board and move month to month. Dates come only from each board's own timetable PDF.",
@@ -48,7 +57,8 @@ export const Route = createFileRoute("/study-tools/exam-timetable/calendar")({
         { name: "Exam timetable", path: "/study-tools/exam-timetable" },
         { name: "Calendar view", path: "/study-tools/exam-timetable/calendar" },
       ]),
-    }),
+    });
+  },
   component: CalendarViewPage,
 });
 

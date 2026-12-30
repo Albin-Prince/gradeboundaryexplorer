@@ -438,7 +438,7 @@ export function SubjectSearchPanel({
       />
       <div
         role="document"
-        className="relative mx-auto mt-16 w-[min(94vw,560px)] rounded-lg border border-[#e2e8f0] bg-white p-4 shadow-xl sm:mt-20"
+        className="relative mx-auto mt-16 max-h-[calc(100dvh-5.5rem)] w-[min(94vw,560px)] overflow-y-auto overscroll-contain rounded-lg border border-[#e2e8f0] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl sm:mt-20 sm:max-h-[calc(100dvh-7rem)]"
       >
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 id="subject-search-title" className="text-sm font-semibold text-[#0f172a]">

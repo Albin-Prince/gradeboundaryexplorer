@@ -2,11 +2,24 @@ import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
 /**
- * Tells the service worker which page the visitor is on and which assets that
- * page loaded. The worker stores the last 20 note pages plus their JS/CSS/font
- * assets so they can be reopened without a connection. Runs after load, never
- * blocking first paint.
+ * Tells the service worker which page the visitor is on and which assets and
+ * note images that page loaded. The worker stores the last 20 note pages, their
+ * JS/CSS/font assets and up to 40 note images so notes can be reopened without
+ * a connection. Runs after load, never blocking first paint.
  */
+
+const NOTE_IMAGE_PATH =
+  /^\/gh\/Albin-Prince\/gbe-notes@[^/]+\/images\/[^?#]+\.(?:png|jpe?g|gif|webp|avif)$/i;
+
+function isNoteImageUrl(name: string): boolean {
+  try {
+    const url = new URL(name);
+    return url.hostname === "cdn.jsdelivr.net" && NOTE_IMAGE_PATH.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 export function PwaCacheReporter() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
@@ -21,16 +34,20 @@ export function PwaCacheReporter() {
       const worker = container.controller;
       if (!worker) return;
       const origin = window.location.origin;
-      const resources = performance
-        .getEntriesByType("resource")
-        .map((entry) => entry.name)
-        .filter(
-          (name) => name.startsWith(`${origin}/assets/`) || name.startsWith(`${origin}/fonts/`),
-        );
+      const resourceNames = performance.getEntriesByType("resource").map((entry) => entry.name);
+      const domImages = [...document.querySelectorAll<HTMLImageElement>("article img, main img")]
+        .map((img) => img.currentSrc || img.src || img.getAttribute("src") || "")
+        .filter(Boolean);
+      const allNames = [...new Set([...resourceNames, ...domImages])];
+      const resources = allNames.filter(
+        (name) => name.startsWith(`${origin}/assets/`) || name.startsWith(`${origin}/fonts/`),
+      );
+      const images = allNames.filter(isNoteImageUrl).slice(0, 80);
       worker.postMessage({
         type: "CACHE_PAGE",
         url: window.location.href,
-        resources: [...new Set(resources)],
+        resources,
+        images,
       });
     };
 

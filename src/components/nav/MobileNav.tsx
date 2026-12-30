@@ -440,7 +440,7 @@ export function MobileNav({
             event.preventDefault();
             returnFocusRef?.current?.focus();
           }}
-          className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden bg-white shadow-2xl outline-none"
+          className="fixed inset-y-0 right-0 z-[90] flex h-[100dvh] w-full max-w-[440px] flex-col overflow-hidden bg-white pb-[env(safe-area-inset-bottom)] shadow-2xl outline-none"
         >
           <DialogPrimitive.Title className="sr-only">Grade Explorer menu</DialogPrimitive.Title>
           <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-violet-100 bg-white px-4">

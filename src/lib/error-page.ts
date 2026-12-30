@@ -4,11 +4,11 @@ export function renderErrorPage(): string {
   <head>
     <meta charset="utf-8" />
     <title>Something broke — Grade Explorer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
     <style>
       html { scrollbar-gutter: stable; }
-      body { font: 15px/1.6 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f8fafc; color: #0f172a; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; -webkit-font-smoothing: antialiased; }
+      body { font: 15px/1.6 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: #f8fafc; color: #0f172a; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; margin: 0; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) calc(1.5rem + env(safe-area-inset-right, 0px)) calc(1.5rem + env(safe-area-inset-bottom, 0px)) calc(1.5rem + env(safe-area-inset-left, 0px)); -webkit-font-smoothing: antialiased; }
       .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; }
       .eyebrow { margin: 0; color: #b91c1c; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
       h1 { font-family: 'Newsreader', Georgia, serif; font-size: 1.75rem; line-height: 1.15; margin: .5rem 0 .5rem; letter-spacing: -.02em; }

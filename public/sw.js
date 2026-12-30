@@ -4,6 +4,8 @@
  * - Precaches the app shell (home, offline page, manifest, icons) on install.
  * - Caches hashed JS/CSS/font assets cache-first as the visitor browses.
  * - Keeps the last 20 visited revision note pages (network-first, then cache).
+ * - Keeps up to 40 revision note images (max 1.5 MB each, 20 MB total) so
+ *   diagrams in cached notes still show offline.
  * - Never caches past-paper PDFs (/api/paper, *.pdf), viewer pages or auth/admin
  *   responses. Unseen pages opened offline get the clear /offline/ page.
  */
@@ -12,12 +14,20 @@ const SHELL_CACHE = `gbe-shell-${VERSION}`;
 const ASSET_CACHE = `gbe-assets-${VERSION}`;
 const PAGE_CACHE = `gbe-pages-${VERSION}`;
 const NOTE_CACHE = `gbe-notes-${VERSION}`;
+const NOTE_IMAGE_CACHE = `gbe-note-images-${VERSION}`;
 const META_CACHE = `gbe-meta-${VERSION}`;
 
 const NOTE_INDEX_PATH = "/__gbe/note-index";
+const NOTE_IMAGE_META_PATH = "/__gbe/note-image-meta";
 const MAX_NOTE_PAGES = 20;
+const MAX_NOTE_IMAGES = 40;
+const MAX_NOTE_IMAGE_BYTES = 1.5 * 1024 * 1024;
+const MAX_NOTE_IMAGE_TOTAL_BYTES = 20 * 1024 * 1024;
 const MAX_PAGES = 30;
 const MAX_ASSETS = 250;
+const NOTE_IMAGE_HOST = "cdn.jsdelivr.net";
+const NOTE_IMAGE_PATH =
+  /^\/gh\/Albin-Prince\/gbe-notes@[^/]+\/images\/[^?#]+\.(?:png|jpe?g|gif|webp|avif)$/i;
 
 const SHELL_PATHS = [
   "/",
@@ -119,6 +129,122 @@ function storeNotePage(path, response) {
   });
   noteCacheChain = run.catch(() => undefined);
   return noteCacheChain;
+}
+
+/* ------------------------------------------------------------------ */
+/* Revision note images (capped count, per-file and total bytes)       */
+/* ------------------------------------------------------------------ */
+
+function isNoteImageUrl(url) {
+  return (
+    url.origin === `https://${NOTE_IMAGE_HOST}` &&
+    NOTE_IMAGE_PATH.test(url.pathname) &&
+    !neverCache(url.pathname)
+  );
+}
+
+let noteImageChain = Promise.resolve();
+
+/**
+ * Store one note image and enforce the image cache limits in one serialized
+ * step. The metadata index is newest-first, so eviction removes the oldest
+ * entry first and keeps both cache keys and metadata in sync.
+ */
+function storeNoteImage(url, response, bytes) {
+  const run = noteImageChain.then(async () => {
+    const cache = await caches.open(NOTE_IMAGE_CACHE);
+    await cache.put(url, response);
+
+    const meta = await caches.open(META_CACHE);
+    let entries = [];
+    try {
+      const metaResponse = await meta.match(urlFor(NOTE_IMAGE_META_PATH));
+      if (metaResponse) {
+        const parsed = await metaResponse.json();
+        if (Array.isArray(parsed)) {
+          entries = parsed.filter(
+            (item) =>
+              item &&
+              typeof item.url === "string" &&
+              typeof item.bytes === "number" &&
+              Number.isFinite(item.bytes),
+          );
+        }
+      }
+    } catch {
+      entries = [];
+    }
+    entries = [{ url, bytes }, ...entries.filter((item) => item.url !== url)];
+    let total = entries.reduce((sum, item) => sum + item.bytes, 0);
+    while (entries.length > MAX_NOTE_IMAGES || total > MAX_NOTE_IMAGE_TOTAL_BYTES) {
+      const removed = entries.pop();
+      if (!removed) break;
+      total -= removed.bytes;
+      await cache.delete(removed.url);
+    }
+    const keep = new Set(entries.map((item) => item.url));
+    for (const key of await cache.keys()) {
+      if (!keep.has(key.url)) await cache.delete(key);
+    }
+    await meta.put(
+      urlFor(NOTE_IMAGE_META_PATH),
+      new Response(JSON.stringify(entries), {
+        headers: { "content-type": "application/json; charset=utf-8" },
+      }),
+    );
+  });
+  noteImageChain = run.catch(() => undefined);
+  return noteImageChain;
+}
+
+/** Fetch a note image with CORS so its size can be checked before caching. */
+async function fetchNoteImageForCache(url) {
+  const response = await fetch(
+    new Request(url.href, { mode: "cors", credentials: "omit", cache: "force-cache" }),
+  );
+  if (!response || !response.ok || response.status !== 200) return response;
+  if (response.type !== "cors" && response.type !== "basic") return response;
+  const lengthHeader = Number(response.headers.get("content-length") || 0);
+  if (lengthHeader > MAX_NOTE_IMAGE_BYTES) return response;
+  const copy = response.clone();
+  let bytes = lengthHeader;
+  if (!bytes) {
+    try {
+      bytes = (await copy.blob()).size;
+    } catch {
+      return response;
+    }
+  }
+  if (bytes > 0 && bytes <= MAX_NOTE_IMAGE_BYTES) {
+    await storeNoteImage(url.href, response.clone(), bytes);
+  }
+  return response;
+}
+
+async function cacheNoteImageIfNeeded(url) {
+  const cache = await caches.open(NOTE_IMAGE_CACHE);
+  if (await cache.match(url.href)) return;
+  try {
+    const response = await fetchNoteImageForCache(url);
+    if (response && !response.ok) {
+      // Network errors are retried on the next visit; nothing is stored for them.
+    }
+  } catch {
+    // Best effort: an image that fails to fetch is left for the page fallback.
+  }
+}
+
+async function cacheFirstNoteImage(request, url) {
+  const cache = await caches.open(NOTE_IMAGE_CACHE);
+  const cached = await cache.match(url.href);
+  if (cached) return cached;
+  try {
+    return await fetchNoteImageForCache(url);
+  } catch {
+    const fallback = await cache.match(url.href);
+    if (fallback) return fallback;
+    throw new Error("Note image not available offline");
+  }
 }
 
 async function storeShellPage(key, response) {
@@ -249,7 +375,14 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  const keep = new Set([SHELL_CACHE, ASSET_CACHE, PAGE_CACHE, NOTE_CACHE, META_CACHE]);
+  const keep = new Set([
+    SHELL_CACHE,
+    ASSET_CACHE,
+    PAGE_CACHE,
+    NOTE_CACHE,
+    NOTE_IMAGE_CACHE,
+    META_CACHE,
+  ]);
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
@@ -333,6 +466,19 @@ async function cacheVisitedPage(data) {
       }
     }
     await trimCache(ASSET_CACHE, MAX_ASSETS);
+
+    // Cache this note's images (including lazy ones from the DOM), capped by
+    // count, per-file size and total bytes in storeNoteImage.
+    const images = Array.isArray(data.images) ? data.images.slice(0, 80) : [];
+    for (const raw of images) {
+      try {
+        const imageUrl = new URL(String(raw), self.location.origin);
+        if (!isNoteImageUrl(imageUrl)) continue;
+        await cacheNoteImageIfNeeded(imageUrl);
+      } catch {
+        // Skip individual images that fail to fetch.
+      }
+    }
   } catch {
     // Caching is best-effort; never surface errors to the page.
   }
@@ -358,6 +504,10 @@ self.addEventListener("fetch", (event) => {
   try {
     url = new URL(request.url);
   } catch {
+    return;
+  }
+  if (isNoteImageUrl(url)) {
+    event.respondWith(cacheFirstNoteImage(request, url));
     return;
   }
   if (url.origin !== self.location.origin) return;

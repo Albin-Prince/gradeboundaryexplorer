@@ -58,7 +58,7 @@ function Predictor() {
           </div>
         }
       >
-        <PredictorTool />
+        <PredictorTool embedded />
       </Suspense>
     </div>
   );

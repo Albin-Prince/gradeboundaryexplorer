@@ -111,8 +111,8 @@
     },
     {
       "version": "0.18",
-      "title": "Missing-material coverage and honest gaps doc",
-      "summary": "Bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere; docs/phase-14.md and roadmap entries.",
+      "title": "Missing-material coverage, cross-browser and real-device quality",
+      "summary": "Bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere. Cross-browser pass on 11 key pages in Chromium, Firefox and WebKit at 360, 390, 768, 1280 and 1920 px, with fixes for the 360 px header overflow, duplicate predictor hero, mega-menu hover/click race, timetable calendar/list canonical route head, iOS input zoom, mobile safe-area and dvh overlays, note-clip focus ring and tracker dialog focus trap. Capped offline note-image caching (40 images, 1.5 MB each, 20 MB total) beside the 20-note text cache. docs/phase-14.md, docs/quality.md known limits and roadmap entries.",
       "date": "2026-12-30",
       "subjectGroups": false
     }
@@ -126,6 +126,15 @@
       "date": "2026-12-30",
       "subNumber": 1,
       "partTitle": "Missing-material coverage and honest gaps doc"
+    },
+    {
+      "version": "0.18",
+      "tag": "fix",
+      "title": "Phase 14: cross-browser and real-device quality, offline note images and canonical fix",
+      "description": "Checked 11 key pages (home, explorer, courses, predictor, note reader, notes hub, timetable calendar, timetable list, planner, mock tracker, roadmap) in Chromium, Firefox and WebKit at 360, 390, 768, 1280 and 1920 px, plus note clips, note images and the PDF download. Fixed the 360 px header overflow by moving Register into the mobile menu below 400 px, removed the duplicate predictor hero and h1, and stopped the desktop mega-menu hover timer from closing the panel on the next click. Fixed the timetable calendar and list canonical by filtering the parent exam-timetable canonical out of the child route head only. Added capped offline note-image caching in a separate gbe-note-images-v1 cache (max 40 images, 1.5 MB each, 20 MB total, jsDelivr note images only) while keeping the 20-note text cache. Real-device fixes: viewport-fit=cover with safe-area padding, 100dvh offline and error pages and bottom sheets, 16 px mobile inputs to stop iOS focus zoom, note-clip focus ring inset, tracker dialog focus trap and restore, and 44 px tracker row buttons. Added docs/phase-14.md and docs/quality.md known limits.",
+      "date": "2026-12-30",
+      "subNumber": 2,
+      "partTitle": "Cross-browser and real-device quality, offline note images and canonical fix"
     },
     {
       "date": "2026-12-29",

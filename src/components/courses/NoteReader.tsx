@@ -561,6 +561,7 @@ export function NoteReader({
             )}
             {markdown && html && (
               <>
+                <h1 className="note-print-heading">{topic.title}</h1>
                 <div
                   ref={articleRef}
                   className="notes-markdown rich-text-content max-w-none text-[var(--text-main)]"

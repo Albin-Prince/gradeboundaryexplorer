@@ -96,6 +96,12 @@ I inspected the final live screenshots (captured on the final deployment `f6d3a1
 - Lighthouse was run for the accessibility category only, not SEO or performance. No performance score was collected in this pass, and performance was not chased.
 - The check scripts are committed in `scripts/`: `a11y-audit.mjs`, `check-live.mjs` (browser and Tab checks), `check-lighthouse.mjs`, `check-sitemap-live.mjs`, `capture-screenshots.mjs` and `audit-metadata.mjs`. Their reports and screenshots still go to gitignored `.cache/` output folders.
 
+## Known limits (Phase 14)
+
+- **jsDelivr note images offline**: offline note images only work for up to 40 images that were already viewed and fitted the cache caps (1.5 MB per file, 20 MB total). Unvisited or over-cap images do not load offline; the `/api/note-image` fallback also needs a connection. Past-paper PDFs, viewer pages, auth and API responses are never cached by the service worker.
+- **Terms gate**: accepting the terms and signing in go through Supabase over the network, so those steps do not work offline. Offline visitors can still reopen cached notes and the offline page.
+- **Supabase admin key**: admin endpoints need `SUPABASE_SERVICE_ROLE_KEY` set as a server-side secret in Cloudflare Pages. Without it, admin API routes are disabled; the key must never be exposed in client code or commits.
+
 ## Checks run
 
 - `npm run notes:sync` and `npm run notes:check` were run earlier; no notes changed in the Phase 11 commits, so no notes CDN purge was needed.

@@ -79,6 +79,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuValueRef = useRef(menuValue);
+  const openedByHoverRef = useRef(false);
   const openTimerRef = useRef<number | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const pendingFocusRef = useRef<"first" | "last" | null>(null);
@@ -113,6 +114,7 @@ export function SiteHeader() {
   const closeMenu = useCallback(() => {
     cancelTimers();
     pendingFocusRef.current = null;
+    openedByHoverRef.current = false;
     setMenuValue("");
   }, [cancelTimers]);
 
@@ -120,6 +122,7 @@ export function SiteHeader() {
     (value: string, focus: "first" | "last" | null = null) => {
       cancelTimers();
       pendingFocusRef.current = focus;
+      openedByHoverRef.current = false;
       setMenuValue(value);
     },
     [cancelTimers],
@@ -136,6 +139,7 @@ export function SiteHeader() {
         // A panel is already open: switch straight away, like a mega menu.
         clearOpenTimer();
         pendingFocusRef.current = null;
+        openedByHoverRef.current = true;
         setMenuValue(value);
         return;
       }
@@ -143,6 +147,7 @@ export function SiteHeader() {
       openTimerRef.current = window.setTimeout(() => {
         openTimerRef.current = null;
         pendingFocusRef.current = null;
+        openedByHoverRef.current = true;
         setMenuValue(value);
       }, 110);
     },
@@ -181,6 +186,7 @@ export function SiteHeader() {
   useEffect(() => {
     cancelTimers();
     pendingFocusRef.current = null;
+    openedByHoverRef.current = false;
     setMenuValue("");
     setSearchOpen(false);
     setMobileOpen(false);
@@ -226,8 +232,8 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="border-b border-violet-950 bg-[#2e1065] text-violet-200">
-        <div className="mx-auto flex min-h-8 w-full max-w-7xl items-center justify-between gap-3 px-4 py-1 text-[12px] sm:px-6">
+      <div className="site-top-strip border-b border-violet-950 bg-[#2e1065] text-violet-200">
+        <div className="mx-auto flex min-h-11 w-full max-w-7xl items-center justify-between gap-3 px-4 py-1 text-[12px] sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <BookOpenCheck className="h-3.5 w-3.5 shrink-0 text-violet-300" aria-hidden="true" />
             <p className="truncate">
@@ -242,7 +248,7 @@ export function SiteHeader() {
           </div>
           <Link
             to="/gcse/"
-            className="inline-flex min-h-8 shrink-0 items-center rounded px-1 font-medium text-violet-200 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 [--focus-ring:#bfdbfe]"
+            className="inline-flex min-h-11 shrink-0 items-center rounded px-1 font-medium text-violet-200 transition-colors hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 [--focus-ring:#bfdbfe]"
           >
             Browse GCSE →
           </Link>
@@ -250,12 +256,11 @@ export function SiteHeader() {
       </div>
 
       <header
-        className={`sticky top-0 z-40 border-b border-violet-100 bg-white transition-shadow duration-200 ${
+        className={`site-header sticky top-0 z-40 border-b border-violet-100 bg-white transition-shadow duration-200 ${
           compact ? "shadow-[0_8px_22px_-14px_rgba(76,29,149,0.45)]" : ""
         }`}
       >
-        <div
-          className={`mx-auto flex w-full max-w-7xl items-center gap-2 px-4 transition-[height] duration-200 sm:px-6 xl:gap-3 ${
+        <div className={`mx-auto flex w-full max-w-7xl items-center gap-1 px-3 transition-[height] duration-200 sm:gap-2 sm:px-6 xl:gap-3 ${
             compact ? "h-14" : "h-16"
           }`}
         >
@@ -274,7 +279,7 @@ export function SiteHeader() {
                 aria-hidden="true"
               />
             </span>
-            <span className="font-serif-display whitespace-nowrap text-[18px] font-semibold tracking-tight text-violet-950 xl:text-[19px]">
+            <span className="font-serif-display whitespace-nowrap text-[17px] font-semibold tracking-tight text-violet-950 sm:text-[18px] xl:text-[19px]">
               Grade Explorer
             </span>
           </Link>
@@ -367,9 +372,16 @@ export function SiteHeader() {
                             cancelTimers();
                             void loadMenuPanels();
                             if (menuValueRef.current === item.id) {
-                              closeMenu();
+                              if (openedByHoverRef.current) {
+                                // The hover timer opened the panel just before this
+                                // click; keep it open instead of toggling it shut.
+                                openedByHoverRef.current = false;
+                              } else {
+                                closeMenu();
+                              }
                             } else {
                               pendingFocusRef.current = null;
+                              openedByHoverRef.current = false;
                               setMenuValue(item.id);
                             }
                           }}
@@ -467,7 +479,7 @@ export function SiteHeader() {
             </nav>
           </div>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 xl:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5 xl:gap-2">
             <button
               ref={searchButtonRef}
               type="button"
@@ -484,7 +496,9 @@ export function SiteHeader() {
             >
               <Search className="h-[17px] w-[17px]" aria-hidden="true" />
             </button>
-            <UserMenu />
+            <div className="hidden shrink-0 min-[400px]:block">
+              <UserMenu />
+            </div>
             <button
               ref={menuButtonRef}
               type="button"

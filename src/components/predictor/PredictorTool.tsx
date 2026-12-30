@@ -36,7 +36,7 @@ type Row = {
   converted: number | null;
 };
 
-export function PredictorTool() {
+export function PredictorTool({ embedded = false }: { embedded?: boolean } = {}) {
   const [qual, setQual] = useState("GCSE");
   const [board, setBoard] = useState("AQA");
   const [subject, setSubject] = useState("Mathematics");
@@ -187,24 +187,26 @@ export function PredictorTool() {
 
   return (
     <div>
-      <section className="hero-surface">
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-          <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-primary">
-              Home
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span className="font-medium text-foreground">Grade calculator</span>
-          </nav>
+      {embedded ? null : (
+        <section className="hero-surface">
+          <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+            <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground">
+              <Link to="/" className="hover:text-primary">
+                Home
+              </Link>
+              <span aria-hidden="true"> / </span>
+              <span className="font-medium text-foreground">Grade calculator</span>
+            </nav>
 
-          <p className="eyebrow mt-4">Mark-to-Grade Analysis</p>
-          <h1 className="mt-3">Grade calculator</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Enter a raw mock mark to see the grade it would have achieved in each published
-            examination series, alongside the projected threshold for {PREDICTION_YEAR}.
-          </p>
-        </div>
-      </section>
+            <p className="eyebrow mt-4">Mark-to-Grade Analysis</p>
+            <h1 className="mt-3">Grade calculator</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Enter a raw mock mark to see the grade it would have achieved in each published
+              examination series, alongside the projected threshold for {PREDICTION_YEAR}.
+            </p>
+          </div>
+        </section>
+      )}
 
       <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
         {isExample ? (

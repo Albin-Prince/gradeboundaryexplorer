@@ -76,6 +76,9 @@ per subject covering all boards; the board names stay in the entry title and des
 7. **Check the numbering.** Run `npm test`, `npm run build` and `npm run check:build` after
    changing the tracker. `src/lib/roadmap.test.ts` checks contiguous numbering, the group
    membership, shipped and planned stops, and that every entry appears exactly once.
-## `0.18` — Missing-material coverage and honest gaps doc
+## `0.18` — Missing-material coverage, cross-browser and real-device quality
 
-One part (`0.18.1`): missing-material coverage sweep, bounded dead-link check and honest gaps doc — bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere; docs/phase-14.md and roadmap entries.
+Two parts (`0.18.1` and `0.18.2`):
+
+1. **`0.18.1` — Missing-material coverage and honest gaps doc.** Bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere.
+2. **`0.18.2` — Cross-browser and real-device quality, offline note images and canonical fix.** Chromium, Firefox and WebKit pass over 11 key pages at 360, 390, 768, 1280 and 1920 px plus note clips, note images and PDF download; fixes for the 360 px header overflow, duplicate predictor hero, mega-menu hover/click race, timetable calendar/list canonical route head, iOS input zoom, mobile safe-area and dvh overlays, note-clip focus ring and tracker dialog focus trap; capped offline note-image cache (40 images, 1.5 MB each, 20 MB total) beside the 20-note text cache; docs/phase-14.md, docs/quality.md known limits and roadmap entries.

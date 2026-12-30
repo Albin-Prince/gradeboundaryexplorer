@@ -1126,15 +1126,54 @@ function paperDraft(entry: MockEntry, key: string): DraftPaper {
 }
 
 function useDialogFrame(onClose: () => void, busy: boolean) {
+  // Capture the opener during render, before the dialog's autoFocus moves
+  // focus to its first field (an effect would already see the dialog input).
+  const [previousFocus] = useState<HTMLElement | null>(() => {
+    if (typeof document === "undefined") return null;
+    const active = document.activeElement;
+    return active instanceof HTMLElement && active !== document.body ? active : null;
+  });
   useEffect(() => {
-    const previous = document.body.style.overflow;
+    return () => {
+      previousFocus?.focus?.();
+    };
+  }, [previousFocus]);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !busy) onClose();
+      if (event.key === "Escape" && !busy) {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const dialog = document.querySelector<HTMLElement>(
+        '[role="dialog"], [role="alertdialog"]',
+      );
+      if (!dialog) return;
+      const focusables = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previous;
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
     };
   }, [busy, onClose]);
@@ -1259,7 +1298,7 @@ export function EditResultDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-result-title"
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow-2xl sm:rounded-2xl sm:p-6"
+        className="max-h-[92dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:max-h-[90dvh] sm:rounded-2xl sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -1275,7 +1314,7 @@ export function EditResultDialog({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+            className="-m-2 grid h-11 w-11 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1495,7 +1534,7 @@ export function ConfirmDeleteDialog({
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="delete-result-title"
-        className="w-full max-w-sm rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 shadow-2xl sm:rounded-2xl"
+        className="max-h-[90dvh] w-full max-w-sm overflow-y-auto overscroll-contain rounded-t-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl"
       >
         <h2 id="delete-result-title" className="text-base font-semibold tracking-tight">
           Delete this {test ? "test" : "result"}?
@@ -1753,7 +1792,10 @@ function MockSubjectSection({
             </h3>
             <button
               type="button"
-              onClick={() => onLogResult(latest)}
+              onClick={(event) => {
+                event.currentTarget.focus();
+                onLogResult(latest);
+              }}
               className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
             >
               <Plus className="h-3 w-3" /> Log result
@@ -2233,19 +2275,25 @@ function MockSubjectSection({
                   </p>
                   <button
                     type="button"
-                    onClick={() => onEdit(m)}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      onEdit(m);
+                    }}
                     aria-label={"Edit " + m.mock_label}
                     title="Edit result"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => onDelete(m)}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      onDelete(m);
+                    }}
                     aria-label={"Delete " + m.mock_label}
                     title="Delete result"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -2952,7 +3000,10 @@ function TestSubjectSection({
             </h3>
             <button
               type="button"
-              onClick={() => onLogResult(first)}
+              onClick={(event) => {
+                event.currentTarget.focus();
+                onLogResult(first);
+              }}
               className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-muted)] transition hover:border-[var(--primary)] hover:text-[var(--primary)]"
             >
               <Plus className="h-3 w-3" /> Log test
@@ -3103,19 +3154,25 @@ function TestSubjectSection({
                   </p>
                   <button
                     type="button"
-                    onClick={() => onEdit(test)}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      onEdit(test);
+                    }}
                     aria-label={"Edit " + test.mock_label}
                     title="Edit test"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-[var(--table-head-bg)] hover:text-[var(--text-main)]"
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </button>
                   <button
                     type="button"
-                    onClick={() => onDelete(test)}
+                    onClick={(event) => {
+                      event.currentTarget.focus();
+                      onDelete(test);
+                    }}
                     aria-label={"Delete " + test.mock_label}
                     title="Delete test"
-                    className="shrink-0 rounded-md p-1.5 text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-md text-[var(--text-muted)] transition hover:bg-red-500/10 hover:text-red-700"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
