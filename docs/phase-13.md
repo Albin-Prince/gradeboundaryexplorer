@@ -51,7 +51,7 @@ Run in the Phase 13 worktree on the final build:
 - Prettier check on all changed/added code files: passed. ESLint on those files: 0 errors (3 warnings only for non-JS files ignored by config).
 - `npm test`: 30 files, 356 tests passed.
 - `npm run data:verify`: all boundary datasets valid.
-- `npm run build`: 8,572 static pages written (8,568 with per-page content and metadata); `npm run check:build`: passed (worker, client bundle, 404 page, robots, 9,101 files against the 20,000 limit, 8,570 sitemap URLs, 21 `_routes.json` rules).
+- `npm run build`: 8,572 static pages written (8,572 with per-page content and metadata); `npm run check:build`: passed (worker, client bundle, 404 page, robots, 9,101 files against the 20,000 limit, 8,570 sitemap URLs, 21 `_routes.json` rules).
 - Browser harnesses against `wrangler pages dev dist`:
   - `qa-interactions.cjs`: 18/18 passed — mega menu hover/keyboard/Escape, home deferred chunks before interaction/timer, heavy chunk isolation on home/explorer/planner/mock tracker/GCSE subject.
   - `qa-pwa.cjs`: 13/13 passed — note cached and indexed, offline reload keeps content and styling, banner, offline page for unseen route, no API/PDF/viewer/auth cached, 21 visits keep the latest 20 and evict the oldest.

@@ -30,6 +30,7 @@ import {
   sanitizeNoteHtml,
 } from "@/lib/notes-client";
 import { readStaticNoteHydration } from "@/lib/static-page";
+import { DESCRIPTION_MAX, TITLE_MAX, clipText } from "@/lib/seo";
 
 type NoteReaderProps = {
   courseSlug: string;
@@ -308,18 +309,26 @@ export function NoteReader({
   }, [topicSlug]);
 
   useEffect(() => {
-    if (!topic) return;
+    // Static note pages already carry the short title, description and social
+    // tags from the route head and the emitted HTML; only client-side visits
+    // need this effect, and its values must respect the same length limits.
+    if (!topic || embedded) return;
     const previousTitle = document.title;
     const specPrefix = topic.specCode ? `${topic.specCode} ` : "";
     const manifest = manifestQuery.data;
     const label =
       [manifest?.board, manifest?.qualification, manifest?.subject].filter(Boolean).join(" ") ||
       courseTitle;
-    const title = `${specPrefix}${topic.title} — ${label} revision notes | Grade Explorer`;
-    const description =
+    const title = clipText(
+      `${specPrefix}${topic.title} — ${label} revision notes | Grade Explorer`,
+      TITLE_MAX,
+    );
+    const description = clipText(
       topic.description ||
-      (markdown ? extractNoteDescription(markdown, 155) : "") ||
-      `Revision notes for ${topic.title} (${courseTitle}) on Grade Explorer.`;
+        (markdown ? extractNoteDescription(markdown, DESCRIPTION_MAX) : "") ||
+        `Revision notes for ${topic.title} (${courseTitle}) on Grade Explorer.`,
+      DESCRIPTION_MAX,
+    );
     document.title = title;
     const restoreDescription = setMetaContent('meta[name="description"]', description);
     const restoreOgTitle = setMetaContent('meta[property="og:title"]', title);
@@ -330,7 +339,7 @@ export function NoteReader({
       restoreOgTitle();
       restoreOgDescription();
     };
-  }, [topic, markdown, courseTitle, manifestQuery.data]);
+  }, [topic, markdown, courseTitle, manifestQuery.data, embedded]);
 
   if (!hasRepo) {
     return (

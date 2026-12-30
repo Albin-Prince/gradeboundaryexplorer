@@ -2346,6 +2346,50 @@ function examTimetablePage() {
   };
 }
 
+function examTimetableChildPage(pathname) {
+  const isCalendar = pathname.endsWith("/calendar");
+  const view = isCalendar ? "calendar" : "list";
+  const label = isCalendar ? "Calendar view" : "List view";
+  const path = `/study-tools/exam-timetable/${view}`;
+  return {
+    title: `${TIMETABLE_SERIES} exam timetable — ${view} view`,
+    description: clipDescription(
+      `See the official ${TIMETABLE_SERIES} GCSE and A-Level exam dates as a ${isCalendar ? "month grid" : "plain text list"}. Filter by board${isCalendar ? " and move month to month" : " and month"}. Dates come only from each board's own timetable PDF.`,
+      DESCRIPTION_MAX,
+    ),
+    canonical: pageUrl(path),
+    jsonLd: breadcrumbJson([
+      { name: "Home", path: "/" },
+      { name: "Study tools", path: "/study-tools" },
+      { name: "Exam timetable", path: "/study-tools/exam-timetable" },
+      { name: label, path },
+    ]),
+    body: pageHtml({
+      breadcrumbs: [
+        { label: "Home", href: "/" },
+        { label: "Study tools", href: "/study-tools/" },
+        { label: "Exam timetable", href: "/study-tools/exam-timetable/" },
+        { label },
+      ],
+      eyebrow: "Exam timetable",
+      h1: `${TIMETABLE_SERIES} exam timetable — ${view}`,
+      lede: `Official GCSE and A-Level exam dates for ${TIMETABLE_BOARDS_TEXT} as a ${isCalendar ? "month grid" : "plain text list"}. Filter by board${isCalendar ? " and move month to month" : " and month"}.`,
+      main:
+        '<div class="static-card"><h2>Official dates only</h2><p class="static-muted">' +
+        formatCount(TIMETABLE_EXAM_COUNT) +
+        " exam rows from the official " +
+        esc(TIMETABLE_SERIES) +
+        " timetables of " +
+        esc(TIMETABLE_BOARDS_TEXT) +
+        '. Dates come only from the board timetables and are not invented.</p><div class="static-actions"><a class="static-btn static-primary" href="' +
+        path +
+        '/">Open the ' +
+        view +
+        ' view</a><a class="static-btn" href="/study-tools/exam-timetable/">Full exam timetable</a><a class="static-btn" href="/study-tools/">All study tools</a></div></div>',
+    }),
+  };
+}
+
 function oldNewGradeConverterPage() {
   return {
     title: "Old to new GCSE grade converter: A*–G to 9–1",
@@ -2437,6 +2481,12 @@ function pageFor(pathname) {
   if (path === "/study-tools/grade-converter") return gradeConverterPage();
   if (path === "/study-tools/grade-converter-old-new") return oldNewGradeConverterPage();
   if (path === "/study-tools/exam-timetable") return examTimetablePage();
+  if (
+    path === "/study-tools/exam-timetable/calendar" ||
+    path === "/study-tools/exam-timetable/list"
+  ) {
+    return examTimetableChildPage(path);
+  }
   if (path === "/study-tools/mock-tracker") return mockTrackerPage();
   if (path === "/study-tools/revision-planner") return revisionPlannerPage();
   if (path === "/roadmap") return roadmapPage();

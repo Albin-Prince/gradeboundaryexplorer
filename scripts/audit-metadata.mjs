@@ -37,6 +37,7 @@ for (const file of files) {
   const html = fs.readFileSync(file, "utf8");
   const relRaw = "/" + path.relative(dist, path.dirname(file)).replace(/\\/g, "/");
   const rel = relRaw === "/." ? "/" : relRaw;
+  if (/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html)) continue;
   const title = decode((html.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || "");
   const description = decode(
     (html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/) || [])[1] || "",
