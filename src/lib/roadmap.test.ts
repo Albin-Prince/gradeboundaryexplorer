@@ -128,12 +128,12 @@ describe("roadmap grouping", () => {
 
   it("keeps every tracker entry exactly once with its original data", () => {
     expect(rawEntries.length).toBeGreaterThan(0);
-    expect(ROADMAP_RELEASES).toHaveLength(17);
+    expect(ROADMAP_RELEASES).toHaveLength(18);
     expect(ROADMAP_RELEASES.map((release) => release.version)).toEqual(
-      Array.from({ length: 17 }, (_, index) => `0.${index + 1}`),
+      Array.from({ length: 18 }, (_, index) => `0.${index + 1}`),
     );
     expect(ROADMAP_RELEASES.map((release) => release.id)).toEqual(
-      Array.from({ length: 17 }, (_, index) => `v0.${index + 1}`),
+      Array.from({ length: 18 }, (_, index) => `v0.${index + 1}`),
     );
 
     const grouped = ROADMAP_RELEASES.flatMap((release) =>
@@ -206,8 +206,8 @@ describe("roadmap grouping", () => {
   });
 
   it("starts with only the current shipped stop eligible to be open", () => {
-    expect(currentRoadmapReleaseId()).toBe("v0.17");
-    expect(defaultOpenReleaseId()).toBe("v0.17");
+    expect(currentRoadmapReleaseId()).toBe("v0.18");
+    expect(defaultOpenReleaseId()).toBe("v0.18");
     expect(defaultOpenReleaseId(ROADMAP_RELEASES.slice(0, 1))).toBe("v0.1");
     expect(defaultOpenReleaseId([])).toBeNull();
     const withPlanned = [
@@ -231,7 +231,7 @@ describe("roadmap grouping", () => {
 
 describe("roadmap road helpers", () => {
   it("marks the current shipped stop, done stops and planned fixture stops", () => {
-    expect(roadmapStopState("v0.17")).toBe("current");
+    expect(roadmapStopState("v0.18")).toBe("current");
     expect(roadmapStopState("v0.16")).toBe("done");
     expect(roadmapStopState("v0.15")).toBe("done");
     expect(roadmapStopState("v0.14")).toBe("done");
@@ -293,7 +293,7 @@ describe("roadmap road helpers", () => {
 
 describe("roadmap numbering helpers", () => {
   it("gives a new milestone the next top-level number", () => {
-    expect(nextTopLevelVersion()).toBe("0.18");
+    expect(nextTopLevelVersion()).toBe("0.19");
     expect(nextTopLevelVersion([])).toBe("0.1");
     expect(nextTopLevelVersion([{ version: "0.9" }, { version: "0.10" }])).toBe("0.11");
   });
@@ -625,8 +625,8 @@ describe("GCSE notes grouping", () => {
     expect(alevel?.parts.map((part) => part.entries[0].title)).toEqual(
       aLevelEntries.map((entry) => entry.title),
     );
-    expect(roadmapStopState("v0.17")).toBe("current");
-    expect(currentRoadmapReleaseId()).toBe("v0.17");
+    expect(roadmapStopState("v0.18")).toBe("current");
+    expect(currentRoadmapReleaseId()).toBe("v0.18");
   });
 });
 

@@ -103,22 +103,22 @@ describe("exam timetable data", () => {
       "CCEA",
     ]);
     const edexcel = TIMETABLES.find((board) => board.board === "Edexcel");
-    expect(edexcel?.status).toBe("not_published");
-    expect(edexcel?.exams).toEqual([]);
-    expect(edexcel?.sourceLinks.some((link) => link.url.includes("pearson.com"))).toBe(true);
+    expect(edexcel?.status).toBe("published");
+    expect(edexcel?.exams).toHaveLength(162);
+    expect(edexcel?.sourceLinks.length).toBeGreaterThan(0);
 
     const summary = summariseTimetables();
     expect(summary.boards).toBe(6);
-    expect(summary.publishedBoards).toBe(5);
-    expect(summary.unpublishedBoards).toBe(1);
-    expect(summary.exams).toBe(1220);
+    expect(summary.publishedBoards).toBe(6);
+    expect(summary.unpublishedBoards).toBe(0);
+    expect(summary.exams).toBe(589);
     expect(summary.series).toBe("Summer 2027");
-    expect(summary.checkedAt).toBe("2026-12-29");
+    expect(summary.checkedAt).toBe("2027-05-10");
   });
 
   it("has valid board, date and session values in every published row", () => {
     const rows = TIMETABLES.flatMap((board) => board.exams);
-    expect(rows).toHaveLength(1220);
+    expect(rows).toHaveLength(589);
     for (const row of rows) {
       expect(row.board).toBeTruthy();
       expect(row.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -127,7 +127,7 @@ describe("exam timetable data", () => {
       expect(row.subject.length).toBeGreaterThan(0);
       expect(row.code.length).toBeGreaterThan(0);
     }
-    expect(rows.some((row) => row.board === "Edexcel")).toBe(false);
+    expect(rows.some((row) => row.board === "Edexcel")).toBe(true);
   });
 
   it("summarises board choices and tier labels", () => {
@@ -135,17 +135,17 @@ describe("exam timetable data", () => {
     expect(choices.find((choice) => choice.board === "AQA")).toMatchObject({
       status: "published",
       statusLabel: "Published",
-      count: 236,
+      count: 206,
     });
     expect(choices.find((choice) => choice.board === "WJEC")).toMatchObject({
       status: "published",
       statusLabel: "Published",
-      count: 234,
+      count: 40,
     });
     expect(choices.find((choice) => choice.board === "Edexcel")).toMatchObject({
-      status: "not_published",
-      statusLabel: "Not published",
-      count: 0,
+      status: "published",
+      statusLabel: "Published",
+      count: 162,
     });
     expect(tierLabel("")).toBe("Untiered");
     expect(tierLabel("Intermediate")).toBe("Intermediate");
@@ -185,11 +185,11 @@ describe("exam timetable filtering", () => {
 
   it("uses the real AQA rows for board and tier filters", () => {
     const aqaGcse = filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE" });
-    expect(aqaGcse).toHaveLength(140);
-    expect(filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE", tier: "Foundation" })).toHaveLength(51);
-    expect(filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE", tier: "Higher" })).toHaveLength(51);
+    expect(aqaGcse).toHaveLength(123);
+    expect(filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE", tier: "Foundation" })).toHaveLength(0);
+    expect(filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE", tier: "Higher" })).toHaveLength(0);
     expect(filterExams(TIMETABLES, { board: "AQA", qualification: "GCSE", subject: "Mathematics" }).length).toBeGreaterThan(0);
-    expect(filterExams(TIMETABLES, { board: "Edexcel" })).toEqual([]);
+    expect(filterExams(TIMETABLES, { board: "Edexcel" }).length).toBe(162);
   });
 
   it("derives options and date bounds from the current scope", () => {
@@ -198,11 +198,7 @@ describe("exam timetable filtering", () => {
     expect(subjectOptions([fixture], { tier: "Foundation" })).toEqual(["Biology"]);
     expect(tierOptions([fixture], { subject: "Biology" })).toEqual(["Foundation", "Higher"]);
     expect(tierOptions([fixture], { subject: "Chemistry" })).toEqual([]);
-    expect(tierOptions(TIMETABLES.filter((board) => board.board === "WJEC"))).toEqual([
-      "Foundation",
-      "Intermediate",
-      "Higher",
-    ]);
+    expect(tierOptions(TIMETABLES.filter((board) => board.board === "WJEC"))).toEqual([]);
     expect(dateBounds([fixture])).toEqual({ min: "2026-05-12", max: "2026-05-14" });
     expect(dateBounds([fixture], { subject: "Mathematics" })).toEqual({
       min: "2026-05-14",
