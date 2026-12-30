@@ -108,9 +108,25 @@
       "title": "Exam-season speed, offline notes and clear error screens",
       "summary": "Faster first loads with split scripts and inlined CSS, a PWA that keeps the last 20 revision notes offline, clear 404/error/offline screens and data-derived site counts.",
       "date": "2026-12-29"
+    },
+    {
+      "version": "0.18",
+      "title": "Missing-material coverage and honest gaps doc",
+      "summary": "Bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere; docs/phase-14.md and roadmap entries.",
+      "date": "2026-12-30",
+      "subjectGroups": false
     }
   ],
   "entries": [
+    {
+      "version": "0.18",
+      "tag": "coverage",
+      "title": "Missing-material coverage sweep, bounded dead-link check and honest gaps doc",
+      "description": "Swept src/data/papers.json and src/data/missing-paper-resources.json for the worst-covered AQA, Edexcel and OCR GCSE and A-level courses. Confirmed WJEC, Eduqas, CCEA and OCR B have no machine-readable paper list. Ran a bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); full site crawl (11,014 URLs) not run. Rewrote docs/material-gaps.md and docs/material-gaps-raw.md from the real data files — every gap now has a reason, no vague \"not built yet\". Confirmed every exam-timetable page says Summer 2027 and none says Summer 2026. Added docs/phase-14.md and roadmap entries.",
+      "date": "2026-12-30",
+      "subNumber": 1,
+      "partTitle": "Missing-material coverage and honest gaps doc"
+    },
     {
       "date": "2026-12-29",
       "tag": "feature",

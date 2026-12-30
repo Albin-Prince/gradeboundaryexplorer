@@ -1,81 +1,118 @@
-# Material gaps — raw
+# Material gaps — raw data
 
-This is the raw companion to docs/material-gaps.md. It lists the same courses, but with the verbatim note from the source data file where useful, so a reader can drill into the exact reason.
+Machine-readable summary of what is present and what is missing, per board and per subject. Source of truth for the human-readable `docs/material-gaps.md`.
 
-Coverage: a 153-URL sample link check ran for this release (3 hosts, 0 failures). See the Coverage section in docs/material-gaps.md.
+## File inventory
 
-## GCSE (materials-exceptions-gcse.json)
+- `src/data/papers.json` — official past-paper, mark-scheme and examiner-report links for AQA, Edexcel and OCR (GCSE and A-level). Shape: `{ board: { subject: { page: string, papers: PaperSeries[] } } }`.
+- `src/data/missing-paper-resources.json` — courses with no public paper list or no applicable papers, with `official` and `assessment` URLs and a `note`. Shape: `{ board: { subject: { official, assessment, note } } }`.
+- `src/data/timetables/*.json` — Summer 2027 timetable data (exam dates) for AQA, Edexcel, OCR, WJEC, Eduqas, CCEA. Not paper links.
+- `src/data/gcse-catalog.json` — GCSE subject list (AQA, Edexcel, OCR).
+- `src/data/a-level.json` — A-level subject list (AQA, Edexcel, OCR).
 
-### Edexcel GCSE audio/transcript/script — not published by the board
+## Boards with no machine-readable paper list
 
-- French (1FR0) — audio, transcript, script — Pearson publishes listening recordings (ZIP of MP3) for Jun 2022/2023/2024/2025 only; no recording listed for Jun 2018/2019/Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- German (1GN0) — audio, transcript, script — same pattern as French.
-- Spanish (1SP0) — audio, transcript, script — same pattern as French.
-- Arabic (Foundation) — audio, transcript, script — recordings published Jun 2019/2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Chinese (Foundation) — audio, transcript, script — recordings published Jun 2019/2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Greek (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Jun 2019/Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Italian (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Jun 2019/Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Japanese (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Jun 2019/Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Russian (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Jun 2019/Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Urdu (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; transcript published Jun 2019 only; no public transcript for other series; no public teacher script.
-- Gujarati (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Persian (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Portuguese (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Turkish (Foundation) — audio, transcript, script — recordings published Jun 2022/2023/2024/2025; none for Nov 2020/Nov 2021; no public transcript; no public teacher script.
-- Biblical Hebrew (01 02) — speaking, audio, transcript, script — classical language with no listening/speaking assessment; no public audio/transcript/script.
+These boards are absent from `papers.json` and `gcse-catalog.json`/`a-level.json`. No links can be added without manual collection.
 
-### Edexcel GCSE first-examined June 2026
+| Board | Present in papers.json | Present in gcse-catalog.json | Present in a-level.json | Why no links |
+|---|---|---|---|---|
+| AQA | yes | yes | yes | — |
+| Edexcel | yes | yes | yes | — |
+| OCR | yes | yes | yes | — |
+| WJEC | no | no | no | No public machine-readable paper list. |
+| Eduqas | no | no | no | No public machine-readable paper list. |
+| CCEA | no | no | no | No public machine-readable paper list. |
+| OCR B (Cambridge Nationals) | no | no | no | No public machine-readable paper list analogous to the GCSE/A-level finder. |
 
-- French (1FR1), German (1GN1), Spanish (1SP1) — speaking, audio, transcript, script — first examined June 2026; 2026 files behind secure Edexcel Online; no public series attached yet.
+## Coverage counts (from papers.json, HEAD be6e59f9)
 
-### AQA GCSE transcript/speaking/script — not published by the board
+| Board | Subjects | Total paper rows | Missing documents | Worst gaps |
+|---|---|---|---|---|
+| AQA | 44 | 1,152 | 399 | Art & Design (6 GCSE titles, 100% missing), AQA languages (French/German/Spanish 8652/8662/8692, 100% missing on speaking/script), French/German/Spanish 8658/8668/8698 legacy specs (removed 1 Dec 2026). |
+| Edexcel | 51 | 1,817 | 343 | Edexcel language listening audio/transcript/script (not published publicly), first-examined-2026 language specs (1FR1/1GN1/1SP1, 100% missing), Computer Science (01 & 02) with 1 missing doc. |
+| OCR | 40 | 882 | 214 | Art & Design (7 GCSE titles, no written exam papers), Classical Civilisation/Classical Greek/Latin (no listening/speaking component), Design & Technology/Food Preparation & Nutrition/Music (1 missing doc each). |
 
-- Italian — transcript (2 rows, LF Jun 2025 & Nov 2021 missing), speaking (8 rows), script (20 rows).
-- Bengali — transcript (1 row, LF Nov 2020 missing), speaking (8 rows), script (20 rows).
-- Urdu — transcript (1 row, LF Jun 2025 missing), speaking (8 rows), script (19 rows).
-- Chinese (Spoken Mandarin) — speaking (8 rows), script (20 rows).
-- Modern Hebrew — transcript (1 row, LF Jun 2025 missing), speaking (8 rows), script (20 rows).
-- Panjabi — transcript (3 rows, LF/LH Jun 2025 + LF Nov 2020 missing), speaking (8 rows), script (20 rows).
-- Polish — transcript (2 rows, LF/LH Jun 2025 missing), speaking (8 rows), script (20 rows).
-- French (8652) — speaking, script — listening sample audio + transcripts linked; speaking sample PDFs only; no public speaking ZIP or teacher script.
-- German (8662) — speaking, script — same pattern as French.
-- Spanish (8692) — speaking, script — same pattern as French.
-- French (8658), German (8668), Spanish (8698) — speaking, audio, transcript, script — legacy specs removed from public site 1 December 2026; remain on secure Centre Services.
+## Courses with no public past papers (from missing-paper-resources.json)
 
-### OCR GCSE classical languages — not applicable
+### AQA (4 subjects)
 
-- Classical Greek — speaking, audio, transcript, script — no listening/speaking component.
-- Latin — speaking, audio, transcript, script — no listening/speaking component.
+| Subject | Official URL | Assessment URL | Note |
+|---|---|---|---|
+| Computer Science (8520) | https://www.aqa.org.uk/subjects/computer-science | https://www.aqa.org.uk/past-papers-and-mark-schemes-finder | Legacy 8520 pages retired; current spec is 8525. |
+| French (8658) | https://www.aqa.org.uk/find-past-papers-and-mark-schemes | https://www.aqa.org.uk/past-papers-and-mark-schemes-finder | Legacy spec removed from public site 1 Dec 2026; remains on secure Centre Services. |
+| German (8668) | https://www.aqa.org.uk/find-past-papers-and-mark-schemes | https://www.aqa.org.uk/past-papers-and-mark-schemes-finder | Same as above. |
+| Spanish (8698) | https://www.aqa.org.uk/find-past-papers-and-mark-schemes | https://www.aqa.org.uk/past-papers-and-mark-schemes-finder | Same as above. |
 
-## A-Level (materials-exceptions-alevel.json)
+### OCR (7 subjects — all GCSE Art & Design titles)
+
+| Subject | Official URL | Assessment URL | Note |
+|---|---|---|---|
+| Art & Design: 3D Design | https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/ | https://www.ocr.org.uk/qualifications/gcse/art-and-design-j170-j176-from-2016/assessment/ | Assessed by portfolio + externally set task, not written exam papers. |
+| Art & Design: Art, Craft & Design | (same) | (same) | Same. |
+| Art & Design: Critical & Contextual Studies | (same) | (same) | Same. |
+| Art & Design: Fine Art | (same) | (same) | Same. |
+| Art & Design: Graphic Communication | (same) | (same) | Same. |
+| Art & Design: Photography | (same) | (same) | Same. |
+| Art & Design: Textile Design | (same) | (same) | Same. |
+
+### Edexcel (0 subjects)
+
+Edexcel has no entries in `missing-paper-resources.json`. Its gaps are covered by the listening-materials sections in `docs/material-gaps.md` (audio/transcript/script not published publicly for language subjects) and the first-examined-2026 language specs.
+
+## Listening materials not published publicly (GCSE languages)
+
+### Edexcel GCSE — audio / transcript / script not published publicly
+
+| Subject | Missing items | Status |
+|---|---|---|
+| French (1FR0) | audio, transcript, script | Not published by the board on the public site. |
+| German (1GN0) | audio, transcript, script | Not published by the board on the public site. |
+| Spanish (1SP0) | audio, transcript, script | Not published by the board on the public site. |
+| Arabic (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Chinese (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Greek (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Italian (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Japanese (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Russian (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Urdu (Foundation) | audio, transcript, script | Not published by the board (transcript published for June 2019 only). |
+| Gujarati (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Persian (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Portuguese (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Turkish (Foundation) | audio, transcript, script | Not published by the board on the public site. |
+| Biblical Hebrew (01 02) | speaking, audio, transcript, script | Not applicable — no listening/speaking assessment. |
+
+### Edexcel GCSE — first examined June 2026
+
+| Subject | Missing items | Status |
+|---|---|---|
+| French (1FR1) | speaking, audio, transcript, script | First examined June 2026; 2026 files behind secure Edexcel Online; no public series attached yet. |
+| German (1GN1) | speaking, audio, transcript, script | Same. |
+| Spanish (1SP1) | speaking, audio, transcript, script | Same. |
+
+### AQA GCSE — speaking / script not published publicly
+
+| Subject | Missing items | Status |
+|---|---|---|
+| French (8652) | speaking, script | Listening sample audio MP3 + transcripts linked; speaking sample materials as PDFs; no public speaking ZIP or teacher script. |
+| German (8662) | speaking, script | Same. |
+| Spanish (8692) | speaking, script | Same. |
+| Italian | transcript (some series), speaking, script | Transcripts for most listening rows; speaking and script not published publicly. |
+| Bengali | transcript (some series), speaking, script | Same. |
+| Urdu | transcript (some series), speaking, script | Same. |
+| Chinese (Spoken Mandarin) | speaking, script | Transcripts published; speaking and script not published publicly. |
+| Modern Hebrew | transcript (some series), speaking, script | Same. |
+| Panjabi | transcript (some series), speaking, script | Same. |
+| Polish | transcript (some series), speaking, script | Same. |
+
+## A-Level listening materials not published publicly
 
 ### AQA A-Level
 
-- Bengali — audio (1 row, Nov 2020 P3), script (15 rows), speaking (none).
-- Biblical Hebrew — audio (none), script (12 rows), speaking (none), transcript (none).
-- French — script (16 rows).
-- German — script (16 rows), speaking (1 row, Jun 2025 P3).
-- Modern Hebrew — script (15 rows), speaking (none).
-- Panjabi — audio (1 row, Nov 2020 P3), script (18 rows), speaking (none), transcript (1 row, Jun 2023 P3).
-- Polish — script (18 rows), speaking (none).
-- Spanish — script (16 rows), speaking (1 row, Jun 2025 P3).
-
-### Edexcel A-Level
-
-- Arabic — script (18 rows), speaking (none), transcript (6 rows: Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P3).
-- Chinese — script (19 rows), speaking (2 rows: Jun 2022 P3, Jun 2019 P3), transcript (6 rows: Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P1).
-- French — audio (1 row: Jun 2019 P1, WAV exemplar only), script (22 rows), speaking (3 rows: Jun 2022/2019/2018 P3), transcript (6 rows: Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P1).
-- German — audio (1 row: Jun 2019 P1, WAV exemplar only), script (22 rows), speaking (3 rows: Jun 2022/2019/2018 P3), transcript (7 rows: Jun 2025/2024/2023/2022/Nov 2021/Oct 2020/Jun 2018 P1).
-
-## Courses with no public past papers on the board site (missing-paper-resources.json)
-
-- AQA Computer Science (8520) — legacy pages retired; current spec is 8525.
-- AQA French (8658), German (8668), Spanish (8698) — legacy specs removed from public site 1 December 2026; remain on secure Centre Services.
-- OCR Art & Design (all GCSE titles) — assessed by portfolio + externally set task, not written exam papers; OCR publishes set tasks and moderation guidance.
-
-## Source data files used
-
-- src/data/materials-exceptions-gcse.json
-- src/data/materials-exceptions-alevel.json
-- src/data/missing-paper-resources.json
-- tmp/link-audit-sample.json — sample link check (153 URLs, 3 hosts, 0 failures)
+| Subject | Missing items | Status |
+|---|---|---|
+| French | script | Script rows not published publicly. |
+| German | script, speaking (some series) | Same. |
+| Spanish | script, speaking (some series) | Same. |
+| Bengali | audio (some series), script, speaking | Audio for some series; script and speaking not published publicly. |
+| Biblical Hebrew | script | Script rows not published publicly; no listening/speaking component. |
+| Modern Hebrew | script, spe

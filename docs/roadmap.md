@@ -76,3 +76,6 @@ per subject covering all boards; the board names stay in the entry title and des
 7. **Check the numbering.** Run `npm test`, `npm run build` and `npm run check:build` after
    changing the tracker. `src/lib/roadmap.test.ts` checks contiguous numbering, the group
    membership, shipped and planned stops, and that every entry appears exactly once.
+## `0.18` — Missing-material coverage and honest gaps doc
+
+One part (`0.18.1`): missing-material coverage sweep, bounded dead-link check and honest gaps doc — bounded coverage sweep of official past papers, mark schemes and examiner reports for AQA, Edexcel and OCR (GCSE and A-level); bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); honest rewrite of docs/material-gaps.md and docs/material-gaps-raw.md naming per board and per subject what is missing and why; timetable wording check confirming Summer 2027 everywhere; docs/phase-14.md and roadmap entries.

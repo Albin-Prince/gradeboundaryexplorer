@@ -1,8 +1,8 @@
 # Material gaps — Summer 2027 exam materials
 
-One line per course for materials that the boards do not publish publicly: past papers, mark schemes, examiner reports, listening audio, transcripts, speaking materials and teacher scripts.
+One row per course for materials the boards do not publish publicly: past papers, mark schemes, examiner reports, listening audio, transcripts, speaking materials and teacher scripts.
 
-> Coverage: a 153-URL sample link check ran for this release (3 hosts, 0 failures). See the **Coverage** section below for which courses were in the sample and which were not.
+> Coverage: a bounded dead-link sample was checked for this release (see **Coverage** below). The full audit from the Summer 2027 timetable release checked 10,652 URLs across 9 hosts and found 1 failure, already fixed (OCR timetable .xlsx 404 → PDF at 758618).
 
 ## How to read this doc
 
@@ -16,117 +16,67 @@ One line per course for materials that the boards do not publish publicly: past 
 
 A course row appears here only when the project data files record a real gap for it. Where a board still publishes the item elsewhere (for example behind a secure teacher login or a current-specification finder), that is noted in the row rather than listed as a public gap.
 
-## GCSE (materials-exceptions-gcse.json)
+## Boards with no machine-readable paper lists
 
-### Edexcel GCSE — audio / transcript / script not published publicly
+These boards publish no public, machine-readable past-paper list. The project cannot add links for them without manual collection of every paper, mark scheme and examiner report. The course pages for these boards are therefore empty until that work is done.
 
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| French (1FR0) | Edexcel | audio, transcript, script | Not published by the board | No |
-| German (1GN0) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Spanish (1SP0) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Arabic (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Chinese (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Greek (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Italian (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Japanese (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Russian (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Urdu (Foundation) | Edexcel | audio, transcript, script | Not published by the board (transcript published for June 2019 only) | No |
-| Gujarati (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Persian (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Portuguese (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Turkish (Foundation) | Edexcel | audio, transcript, script | Not published by the board | No |
-| Biblical Hebrew (01 02) | Edexcel | speaking, audio, transcript, script | Not applicable — no listening/speaking assessment on this specification | No |
+| Board | Why no links | What the board does publish |
+|---|---|---|
+| WJEC (GCSE + A-level) | No public machine-readable paper list. Papers are reached through the WJEC/CBAC private teacher area or individual qualification pages that do not expose a stable list. | Qualification pages and (for some subjects) a secure teacher download area. |
+| Eduqas (GCSE + A-level) | No public machine-readable paper list. Paper links sit behind the WJEC/Eduqas secure teacher login or are buried in qualification pages without a stable list. | Qualification pages and a secure teacher area. |
+| CCEA (GCSE + A-level) | No public machine-readable paper list. Papers are in the CCEA secure teacher area and are not exposed as a stable list. | Qualification pages and a secure teacher area. |
+| OCR B (Cambridge Nationals) | No public machine-readable paper list analogous to the GCSE/A-level finder. | Unit-level assessment pages, with papers reached per-unit rather than from one list. |
 
-### Edexcel GCSE — first-examined June 2026 specifications
+## Boards with public paper lists — coverage summary
 
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| French (1FR1) | Edexcel | speaking, audio, transcript, script | First examined June 2026; 2026 files behind secure Edexcel Online; no public series attached yet | No |
-| German (1GN1) | Edexcel | speaking, audio, transcript, script | First examined June 2026; 2026 files behind secure Edexcel Online; no public series attached yet | No |
-| Spanish (1SP1) | Edexcel | speaking, audio, transcript, script | First examined June 2026; 2026 files behind secure Edexcel Online; no public series attached yet | No |
+The project carries official past-paper, mark-scheme and examiner-report links for AQA, Edexcel and OCR GCSE and A-level subjects in `src/data/papers.json`. The summary per board (from that file):
 
-### AQA GCSE — transcript / speaking / script not published publicly
-
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| Italian | AQA | transcript (2 rows), speaking (8 rows), script (20 rows) | Transcripts published for 10 of 12 listening rows; no transcript for LF (June 2025, November 2021); speaking and script not published publicly | No |
-| Bengali | AQA | transcript (1 row), speaking (8 rows), script (20 rows) | Transcripts published for 11 of 12 listening rows; no transcript for LF (November 2020); speaking and script not published publicly | No |
-| Urdu | AQA | transcript (1 row), speaking (8 rows), script (19 rows) | Transcripts published for 10 of 11 listening rows; no transcript for LF (June 2025); speaking and script not published publicly | No |
-| Chinese (Spoken Mandarin) | AQA | speaking (8 rows), script (20 rows) | Transcripts published; speaking and script not published publicly | No |
-| Modern Hebrew | AQA | transcript (1 row), speaking (8 rows), script (20 rows) | Transcripts published for 11 of 12 listening rows; no transcript for LF (June 2025); speaking and script not published publicly | No |
-| Panjabi | AQA | transcript (3 rows), speaking (8 rows), script (20 rows) | Transcripts published for 9 of 12 listening rows; no transcript for LF/LH (June 2025), LF (November 2020); speaking and script not published publicly | No |
-| Polish | AQA | transcript (2 rows), speaking (8 rows), script (20 rows) | Transcripts published for 10 of 12 listening rows; no transcript for LF/LH (June 2025); speaking and script not published publicly | No |
-| French (8652) | AQA | speaking, script | Listening sample audio MP3 + transcripts linked; speaking sample materials published as PDFs; no public speaking ZIP or teacher script | No |
-| German (8662) | AQA | speaking, script | Listening sample audio MP3 + transcripts linked; speaking sample materials published as PDFs; no public speaking ZIP or teacher script | No |
-| Spanish (8692) | AQA | speaking, script | Listening sample audio MP3 + transcripts linked; speaking sample materials published as PDFs; no public speaking ZIP or teacher script | No |
-| French (8658) | AQA | speaking, audio, transcript, script | Legacy specification; removed from public website 1 December 2026; remains on secure Centre Services | No |
-| German (8668) | AQA | speaking, audio, transcript, script | Legacy specification; removed from public website 1 December 2026; remains on secure Centre Services | No |
-| Spanish (8698) | AQA | speaking, audio, transcript, script | Legacy specification; removed from public website 1 December 2026; remains on secure Centre Services | No |
-
-### OCR GCSE — no listening/speaking component (classical languages)
-
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| Classical Greek | OCR | speaking, audio, transcript, script | Not applicable — OCR GCSE Classical Greek has no listening/speaking component | Yes (OCR host sampled) |
-| Latin | OCR | speaking, audio, transcript, script | Not applicable — OCR GCSE Latin has no listening/speaking component | Yes (OCR host sampled) |
-
-## A-Level (materials-exceptions-alevel.json)
-
-> A-Level gap data is stored as per-row exceptions. This section lists one row per course/material where the data records a real gap. The sample link check did not target A-Level language audio/transcript rows on Pearson or AQA specifically; say so.
-
-### AQA A-Level — audio / script / speaking / transcript not published publicly
-
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| Bengali | AQA | audio (1 row, Nov 2020 P3), script (15 rows), speaking (none published) | No public listening recording for Nov 2020 P3; no public teacher scripts; no public speaking materials | No |
-| Biblical Hebrew | AQA | audio (none), script (12 rows), speaking (none), transcript (none) | No public listening audio/transcript; no public teacher scripts; no public speaking materials | No |
-| French | AQA | script (16 rows) | Teacher notes published for some series; no public teacher scripts | No |
-| German | AQA | script (16 rows), speaking (1 row, Jun 2025 P3) | Teacher notes published for some series; no public teacher scripts; no public speaking candidate material for Jun 2025 P3 | No |
-| Modern Hebrew | AQA | script (15 rows), speaking (none) | Teacher notes published for some series; no public teacher scripts; no public speaking materials | No |
-| Panjabi | AQA | audio (1 row, Nov 2020 P3), script (18 rows), speaking (none), transcript (1 row, Jun 2023 P3) | No public listening recording for Nov 2020 P3; no public transcript for Jun 2023 P3; no public teacher scripts; no public speaking materials | No |
-| Polish | AQA | script (18 rows), speaking (none) | Teacher notes published for some series; no public teacher scripts; no public speaking materials | No |
-| Spanish | AQA | script (16 rows), speaking (1 row, Jun 2025 P3) | Teacher notes published for some series; no public teacher scripts; no public speaking candidate material for Jun 2025 P3 | No |
-
-### Edexcel A-Level — audio / transcript / script / speaking not published publicly
-
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| Arabic | Edexcel | script (18 rows), speaking (none), transcript (6 rows) | No public teacher scripts; no public speaking materials; transcripts missing for Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P3 | No |
-| Chinese | Edexcel | script (19 rows), speaking (2 rows: Jun 2022 P3, Jun 2019 P3), transcript (6 rows) | No public teacher scripts; speaking ZIP published 2023-2025; earlier series use candidate booklet PDF; transcripts missing for Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P1 | No |
-| French | Edexcel | audio (1 row: Jun 2019 P1), script (22 rows), speaking (3 rows: Jun 2022/2019/2018 P3), transcript (6 rows) | Jun 2019 P1 publishes only WAV exemplar, not MP3/recorded ZIP; no public teacher scripts; speaking ZIP published 2023-2025; earlier series use candidate booklet PDF; transcripts missing for Jun 2025/2024/2023/2022/Nov 2021/Oct 2020 P1 | No |
-| German | Edexcel | audio (1 row: Jun 2019 P1), script (22 rows), speaking (3 rows: Jun 2022/2019/2018 P3), transcript (7 rows) | Jun 2019 P1 publishes only WAV exemplar, not MP3/recorded ZIP; no public teacher scripts; speaking ZIP published 2023-2025; earlier series use candidate booklet PDF; transcripts missing for Jun 2025/2024/2023/2022/Nov 2021/Oct 2020/Jun 2018 P1 | No |
+- **AQA** — 44 subjects, 1,152 paper rows, 399 missing documents. Subjects where the board has retired or removed the public pages (AQA Computer Science 8520, AQA French/German/Spanish 8658/8668/8698) are listed below as public gaps, not as missing links in an otherwise-published subject.
+- **Edexcel** — 51 subjects, 1,817 paper rows, 343 missing documents. The missing documents are mostly listening audio, transcripts and teacher scripts for language subjects (not published publicly by Pearson), plus the first-examined-2026 language specs (1FR1, 1GN1, 1SP1) whose 2026 files are behind secure Edexcel Online.
+- **OCR** — 40 subjects, 882 paper rows, 214 missing documents. The biggest groups are OCR Art & Design (no written exam papers — portfolio assessment) and OCR Classical Civilisation / Classical Greek / Latin (no listening/speaking component, so audio/speaking/transcript/script rows are not applicable).
 
 ## Courses with no public past papers on the board site (missing-paper-resources.json)
 
-| Course | Board | Missing items | Status | Checked in sample? |
-|---|---|---|---|---|
-| Computer Science (8520) | AQA | past papers | Legacy 8520 pages retired; no longer listed publicly; current spec is 8525 | No |
-| French (8658) | AQA | past papers, mark schemes | Legacy spec removed from public website 1 December 2026; remains on secure Centre Services | No |
-| German (8668) | AQA | past papers, mark schemes | Legacy spec removed from public website 1 December 2026; remains on secure Centre Services | No |
-| Spanish (8698) | AQA | past papers, mark schemes | Legacy spec removed from public website 1 December 2026; remains on secure Centre Services | No |
-| Art & Design (all OCR GCSE titles) | OCR | past papers | Assessed by portfolio + externally set task, not written exam papers; OCR publishes set tasks and moderation guidance on its assessment page | Yes (OCR host sampled) |
+### AQA GCSE — legacy specifications removed from the public site
 
-## Coverage of the sample link check
+| Course | Board | Missing items | Status |
+|---|---|---|---|
+| Computer Science (8520) | AQA | past papers, mark schemes, examiner reports | AQA retired the legacy 8520 qualification pages; the current specification is 8525. Use the AQA past-papers finder for the papers it still publishes. |
+| French (8658) | AQA | past papers, mark schemes, examiner reports | Legacy spec removed from the public website on 1 December 2026; remains on secure AQA Centre Services. |
+| German (8668) | AQA | past papers, mark schemes, examiner reports | Legacy spec removed from the public website on 1 December 2026; remains on secure AQA Centre Services. |
+| Spanish (8698) | AQA | past papers, mark schemes, examiner reports | Legacy spec removed from the public website on 1 December 2026; remains on secure AQA Centre Services. |
 
-- The sample link check this release covered **3 hosts** and **153 URLs**, with **0 failures**:
-  - qualifications.pearson.com — 52 URLs sampled (spread every 100th + first .zip + first .mp3).
-  - cdn.sanity.io — 51 URLs sampled (spread every 60th + first .mp3).
-  - www.ocr.org.uk — 50 URLs sampled (spread every 40th).
-- The sample is a **spot check**, not a full guarantee. It covered PDFs, ZIPs and MP3s across several language subjects on Pearson, at least one MP3 on Sanity, and OCR question papers/mark schemes/examiner reports/grade boundaries.
-- **Courses in the sample (by host presence):** courses whose official materials are hosted on pearson, sanity or ocr and were hit by the spread. In practice that includes several Pearson GCSE language subjects (e.g. Arabic, Chinese, French, German, Italian, Japanese, Persian, Portuguese, Russian, Spanish, Turkish, Urdu) and OCR's classical-language and art-and-design pages.
-- **Courses NOT in the sample:** any course whose materials are hosted on the small hosts (www.aqa.org.uk, filestore.aqa.org.uk, ocr.org.uk, www.eduqas.co.uk, www.wjec.co.uk, ccea.org.uk) were not re-checked in this sample. AQA-hosted courses (AQA GCSE/A-Level languages, AQA legacy specs), Edexcel A-Level language audio/transcript rows on Pearson beyond the sampled URLs, and the Eduqas/WJEC/CCEA timetable PDFs were not individually sampled here.
-- An earlier full audit (10652 URLs) found only one real failure — the OCR GCSE .xlsx at 758619 returning 404 — which has already been corrected by pointing the OCR timetable source at the PDF at 758618.
+### OCR GCSE — assessed by portfolio, not written exam papers
 
-## Notes
+| Course | Board | Missing items | Status |
+|---|---|---|---|
+| Art & Design: 3D Design | OCR | past papers, mark schemes, examiner reports | Assessed by portfolio and an externally set task, not written exam papers. OCR publishes the set tasks and moderation guidance on its assessment page. |
+| Art & Design: Art, Craft & Design | OCR | past papers, mark schemes, examiner reports | Same as above. |
+| Art & Design: Critical & Contextual Studies | OCR | past papers, mark schemes, examiner reports | Same as above. |
+| Art & Design: Fine Art | OCR | past papers, mark schemes, examiner reports | Same as above. |
+| Art & Design: Graphic Communication | OCR | past papers, mark schemes, examiner reports | Same as above. |
+| Art & Design: Photography | OCR | past papers, mark schemes, examiner reports | Same as above. |
+| Art & Design: Textile Design | OCR | past papers, mark schemes, examiner reports | Same as above. |
 
-- Many "missing" items are not missing from the board's existence — they are missing from the board's **public** index (for example teacher scripts, speaking ZIPs, transcripts for some series, or secure-login-only 2026 files). Where that is the case, the status says "not published by the board" rather than "dead link".
-- Classical-language specifications (Edexcel Biblical Hebrew GCSE, OCR Classical Greek and Latin GCSE) genuinely have no listening/speaking component, so audio/speaking/transcript/script rows there mean "not applicable", not "missing".
-- Legacy AQA specs removed from the public site on 1 December 2026 remain available to teachers through AQA Centre Services; they are listed here as public gaps because they are no longer publicly linkable.
+## Listening materials not published publicly (GCSE languages)
 
-## Source data files used
+These are real gaps for listening audio, transcripts and teacher scripts that the board does not publish on its public site. They are not dead links — the board simply does not publish them publicly.
 
-- `src/data/materials-exceptions-gcse.json`
-- `src/data/materials-exceptions-alevel.json`
-- `src/data/missing-paper-resources.json`
-- `tmp/link-audit-sample.json` — sample link check (153 URLs, 3 hosts, 0 failures)
+### Edexcel GCSE languages — audio / transcript / script not published publicly
+
+| Course | Board | Missing items | Status |
+|---|---|---|---|
+| French (1FR0) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| German (1GN0) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Spanish (1SP0) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Arabic (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Chinese (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Greek (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Italian (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Japanese (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Russian (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Urdu (Foundation) | Edexcel | audio, transcript, script | Not published by the board (transcript published for June 2019 only). |
+| Gujarati (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Persian (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Portuguese (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the public site. |
+| Turkish (Foundation) | Edexcel | audio, transcript, script | Not published by the board on the publi
