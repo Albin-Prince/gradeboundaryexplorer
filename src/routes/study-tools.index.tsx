@@ -3,6 +3,7 @@ import { ArrowRight, Info } from "lucide-react";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { STUDY_TOOLS } from "@/lib/nav-data";
+import { TIMETABLE_SERIES } from "@/lib/site-stats";
 import { StudyToolIcon } from "@/components/study-tools/StudyToolIcon";
 import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 
@@ -10,8 +11,7 @@ export const Route = createFileRoute("/study-tools/")({
   head: () =>
     pageHead({
       title: "Free GCSE & A-Level study tools",
-      description:
-        "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2027 exam timetable, revision planner and private mock tracker.",
+      description: `Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, ${TIMETABLE_SERIES} exam timetable, revision planner and private mock tracker.`,
       path: "/study-tools",
       jsonLd: breadcrumbJsonLd([
         { name: "Home", path: "/" },
@@ -105,7 +105,6 @@ function StudyToolsPage() {
             </div>
           </div>
           <div className="card-panel border-violet-100 bg-violet-50/40 p-5">
-
             <div className="mt-4">
               <a href="/study-tools/revision-planner/" className="btn btn-outline btn-sm">
                 Open revision planner
