@@ -120,7 +120,7 @@
   "entries": [
     {
       "version": "0.18",
-      "tag": "coverage",
+      "tag": "data",
       "title": "Missing-material coverage sweep, bounded dead-link check and honest gaps doc",
       "description": "Swept src/data/papers.json and src/data/missing-paper-resources.json for the worst-covered AQA, Edexcel and OCR GCSE and A-level courses. Confirmed WJEC, Eduqas, CCEA and OCR B have no machine-readable paper list. Ran a bounded dead-link sample (≤150 URLs, ≤3 hosts, 90s per host); full site crawl (11,014 URLs) not run. Rewrote docs/material-gaps.md and docs/material-gaps-raw.md from the real data files — every gap now has a reason, no vague \"not built yet\". Confirmed every exam-timetable page says Summer 2027 and none says Summer 2026. Added docs/phase-14.md and roadmap entries.",
       "date": "2026-12-30",

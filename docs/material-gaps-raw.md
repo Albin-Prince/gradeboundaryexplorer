@@ -104,6 +104,91 @@ Edexcel has no entries in `missing-paper-resources.json`. Its gaps are covered b
 | Panjabi | transcript (some series), speaking, script | Same. |
 | Polish | transcript (some series), speaking, script | Same. |
 
+
+## Examiner report and mark scheme gaps (from papers.json)
+
+### Examiner report gaps
+
+Papers with a question paper and mark scheme but no examiner report. The board did not publish an examiner report for that series/paper, or the report was not captured by the project's scrape. They are not dead links — the document type simply has no public URL.
+
+**Total: 530 papers across 94 subjects** (from papers.json).
+
+Top subjects by count:
+- AQA History: 28
+- AQA Modern Hebrew: 28
+- OCR History B: 28
+- OCR History A: 21
+- OCR Combined Science A (Gateway Science) (J250): 19
+- AQA Combined Science: Synergy: 16
+- OCR Combined Science B (Twenty First Century Science) (J260): 16
+- AQA Combined Science: Trilogy: 14
+- AQA Bengali: 12
+- AQA Chinese (Spoken Mandarin): 12
+- AQA Panjabi: 12
+- AQA Religious Studies A: 11
+- OCR Religious Studies: 11
+- Edexcel Design & Technology: 10
+- AQA Statistics: 9
+- AQA Italian: 9
+- AQA Urdu: 9
+- Edexcel Religious Studies B: 9
+- AQA Religious Studies B: 8
+- Edexcel French (1FR1): 8
+- Edexcel German (1GN1): 8
+- Edexcel Spanish (1SP1): 8
+- Edexcel Music (01 02 03): 7
+- AQA Music: 6
+- AQA Art & Design (all 6 GCSE titles): 6 each
+- Edexcel Art & Design (all 7 GCSE titles): 6-7 each
+- Remaining 37 subjects: 1-2 each
+
+See  for the full per-subject table.
+
+### Mark scheme gaps
+
+Papers with a question paper but no mark scheme. In most cases the board does not publish a separate mark scheme for that paper (for example Art & Design where the assessment is portfolio-based, or older series where the scheme was not released publicly).
+
+**Total: 89 papers across 23 subjects** (from papers.json).
+
+Top subjects by count:
+- Edexcel French (1FR1): 8 — first-examined-2026 spec; 2026 files behind secure Edexcel Online.
+- Edexcel German (1GN1): 8 — same.
+- Edexcel Spanish (1SP1): 8 — same.
+- Edexcel Art & Design: 3D Design (01 02): 7 — portfolio assessment, no written exam mark scheme.
+- Edexcel Art & Design: Fine Art (01 02): 7 — same.
+- Edexcel Art & Design: Graphic Communication (01 02): 7 — same.
+- Edexcel Art & Design: Photography (01 02): 7 — same.
+- Edexcel Art & Design: Textile Design (01 02): 7 — same.
+- Edexcel Art, Craft & Design (01 02): 7 — same.
+- AQA Art & Design (all 6 GCSE titles): 2 each — missing mark schemes for the non-exam assessment component.
+- AQA Statistics: 2
+- AQA Combined Science: Trilogy: 2
+- Edexcel Spanish (1SP0): 2
+- Remaining 11 subjects: 1 each
+
+See  for the full per-subject table.
+
+## Bounded dead-link sample (this release)
+
+A bounded sample of **150 URLs across 5 hosts** was checked for this release. The sample covers the three hosts with the most URLs in the project's data files, plus AQA's own site.
+
+| Host | URLs checked | OK | Fail |
+|---|---|---|---|
+| cdn.sanity.io | 150 | 150 | 0 |
+| qualifications.pearson.com | 50 | 50 | 0 |
+| www.ocr.org.uk | 50 | 50 | 0 |
+| www.aqa.org.uk | 43 | 43 | 0 |
+| filestore.aqa.org.uk | 7 | 7 | 0 |
+| **Total** | **150** | **150** | **0** |
+
+The full site (11,014 URLs) has not been crawled for this release. Doing so would require a much longer run and is out of scope for a point release.
+
+## Coverage
+
+- **This release (bounded sample):** 150 URLs across 5 hosts — 0 failures.
+- **Full audit (Summer 2027 timetable release):** 10,652 URLs across 9 hosts, 1 failure found and fixed (OCR timetable .xlsx 404 → PDF at 758618).
+
+
 ## A-Level listening materials not published publicly
 
 ### AQA A-Level
