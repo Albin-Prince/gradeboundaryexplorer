@@ -3,7 +3,6 @@ import { ArrowRight, Info } from "lucide-react";
 
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { STUDY_TOOLS } from "@/lib/nav-data";
-import { TIMETABLE_SERIES } from "@/lib/site-stats";
 import { StudyToolIcon } from "@/components/study-tools/StudyToolIcon";
 import { ToolHero, ToolSubnav } from "@/components/study-tools/ToolShell";
 
@@ -11,7 +10,8 @@ export const Route = createFileRoute("/study-tools/")({
   head: () =>
     pageHead({
       title: "Free GCSE & A-Level study tools",
-      description: `Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, ${TIMETABLE_SERIES} exam timetable, revision planner and private mock tracker.`,
+      description:
+        "Free study tools: grade boundary lookup, what-mark-do-I-need reverse calculator, grade converters, Summer 2027 exam timetable, revision planner and private mock tracker.",
       path: "/study-tools",
       jsonLd: breadcrumbJsonLd([
         { name: "Home", path: "/" },
