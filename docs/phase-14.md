@@ -30,3 +30,8 @@ This phase fills the real gaps in official exam-material coverage, checks for de
 - `src/data/link-audit-2027.json`
 - `docs/roadmap.md`
 - `src/data/roadmap.json`
+
+
+## check:build
+
+The `check:build` step (`npm run check:build`) fails because it reads notes/ manifests that are maintained by the Notes chat and are excluded from this workspace's sparse checkout. The missing file is `notes/a-level/aqa/biology/manifest.json`. This is not a problem with this workspace's code — the Notes chat owns the notes/ tree. The build itself (`npm run build`) succeeds.
