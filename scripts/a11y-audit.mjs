@@ -173,7 +173,11 @@ async function focusPass(page, label, meta) {
     });
     seen.push(state);
   }
-  const failures = seen.filter((item) => !item.focusable || !item.visible);
+  // Ignore a BODY step from Tab presses before the page receives focus, but
+  // still fail if no real focus target is reached at all.
+  const realSteps = seen.filter((item) => item.tag !== "BODY");
+  const failures = realSteps.filter((item) => !item.focusable || !item.visible);
+  if (realSteps.length === 0 && seen.length > 0) failures.push(seen[0]);
   focusChecks.push({ label, ...meta, steps: seen.length, failures, sample: seen.slice(0, 8) });
 }
 

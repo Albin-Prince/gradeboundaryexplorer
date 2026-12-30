@@ -163,6 +163,20 @@ export function SiteHeader() {
     menuValueRef.current = menuValue;
   }, [menuValue]);
 
+  // Escape closes a hover-opened panel even when focus is outside the nav.
+  useEffect(() => {
+    if (!menuValue) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      const trigger = triggerRefs.current[menuValue];
+      closeMenu();
+      trigger?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuValue, closeMenu]);
+
   // Close every overlay when the route changes.
   useEffect(() => {
     cancelTimers();

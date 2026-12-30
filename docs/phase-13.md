@@ -8,12 +8,12 @@ Final mobile Lighthouse budget (Lighthouse 12.8.2, simulated throttling, 390×84
 
 | Page                         | Performance | LCP (ms) | FCP (ms) | CLS | TBT (ms) | Accessibility | Transfer |
 | ---------------------------- | ----------: | -------: | -------: | --: | -------: | ------------: | -------: |
-| Home `/`                     |          98 |     2372 |      830 |   0 |       61 |           100 |   214 kB |
-| Explorer `/explorer/`        |          97 |     2137 |      835 |   0 |      153 |           100 |   283 kB |
-| Courses `/courses/`          |          96 |     2694 |      814 |   0 |       46 |           100 |   219 kB |
-| Predictor `/predictor/`      |          98 |     2409 |      829 |   0 |       33 |           100 |   279 kB |
-| Note page (AQA Maths Higher) |          98 |     2493 |      812 |   0 |       44 |           100 |   351 kB |
-| Notes hub `/study-notes/`    |          98 |     2230 |      812 |   0 |      108 |           100 |   220 kB |
+| Home `/`                     |          97 |     2363 |     1685 |   0 |       57 |           100 |   214 kB |
+| Explorer `/explorer/`        |          99 |     2239 |      930 |   0 |       12 |           100 |   283 kB |
+| Courses `/courses/`          |          97 |     2591 |      982 |   0 |       29 |           100 |   219 kB |
+| Predictor `/predictor/`      |          98 |     2408 |      803 |   0 |       50 |           100 |   279 kB |
+| Note page (AQA Maths Higher) |          97 |     2542 |      798 |   0 |       22 |           100 |   360 kB |
+| Notes hub `/study-notes/`    |          98 |     2369 |      808 |   0 |       88 |           100 |   220 kB |
 
 Budget held: all five budget pages have LCP under 2.8 s, CLS 0, performance 96+ and accessibility 100. Best-practices and SEO are 100 on every page.
 
@@ -24,7 +24,7 @@ The boot splash still covers the real hero during startup. This is an accepted l
 - **Route and tool splits.** The exam timetable calendar and list child routes are also listed in the sitemap and lastmod map. Home, explorer, GCSE hub, GCSE subject, predictor, courses index, mock tracker, revision planner and note reader are split into lazy chunks. The heavy PDF viewer (`pdf-*`), Recharts (`LineChart`), planner, mock tracker and notes client are no longer in the initial home or explorer payload.
 - **Hero first, tools after paint.** Home deferred highlight and below-fold content use skeletons and load on interaction or after the 3.5 s timer, as before. Explorer mounts `ExplorerTool` after the first effect. Note topics render a static hero and mount `NoteReader` after first paint; GCSE subject charts load only when the trend section is reached.
 - **CSS and fonts.** App CSS is inlined on non-note static pages. Revision note topic pages keep the external app CSS so the 8,146 generated pages stay small; `emit-static-html.mjs` emits a preload, a `<noscript>` stylesheet fallback and `/css-async.js`, which activates the stylesheet without blocking first paint. Web fonts were removed in favour of the system font stack, and manifest modulepreload hints were trimmed.
-- **No duplicate CSS on lazy chunks.** `scripts/fix-css-preload.mjs` rewrites Vite's `__vite__mapDeps` CSS entries so lazy chunks do not re-inject already loaded styles.
+- **No duplicate CSS on lazy chunks.** `scripts/fix-css-preload.mjs` rewrites only the inlined app stylesheet entries in Vite's `__vite__mapDeps` so lazy chunks do not re-inject already loaded styles. Lazy-only CSS stays in the list, so the KaTeX stylesheet imported by `NoteReader` still loads with the note reader and maths notes render with the correct KaTeX fonts and display layout.
 - **Desktop mega menu.** The header panels use plain anchors with custom ArrowUp/ArrowDown/Home/End focus movement and Escape close, linked to their trigger buttons. This fixed the Radix `FocusGroupItem must be used within NavigationMenu` crash that sent the header to the error boundary. Mobile navigation, menu panels, subject search and the toaster are lazy.
 
 ## PWA and offline
@@ -34,7 +34,7 @@ The boot splash still covers the real hero during startup. This is an accepted l
 - The last 20 visited revision note pages (`/courses/<course>/study-notes/<topic>/`) are kept in `gbe-notes-v1`, newest first, in a serialized write/index step so concurrent visits cannot evict a just-indexed note. `CACHE_PAGE` messages are also serialized in arrival order.
 - The service worker never caches past-paper PDFs (`/api/paper`, `*.pdf`), viewer pages, auth/profile/admin responses or server functions. Unseen pages opened offline get the static `/offline/` page with Home, Courses and Study tools links.
 - A dismissible offline banner appears on cached note pages when the connection drops. Asset requests fall back to all caches, so the async stylesheet and precached icons still resolve offline.
-- `public/_headers` keeps `/sw.js` uncached by the browser so updates arrive, and the PWA cache reporter surfaces storage state.
+- `public/_headers` keeps `/sw.js` uncached by the browser so updates arrive. A small cache reporter posts cached-note page messages to the service worker after note visits.
 
 ## Reliability and accessibility
 
@@ -61,4 +61,4 @@ Known gaps / limits:
 
 - `npx eslint .` still reports errors only in untouched exam-timetable files (`src/lib/exam-timetable*.ts`, `src/lib/ics-timetable*.ts`, `src/routes/study-tools.exam-timetable*.tsx`) that belong to another change; running `npm run lint` across the whole repo fails until those are formatted and committed. All other files have warnings only.
 - The owner must apply `supabase/migrations/20261127000000_harden_accounts.sql` (`profiles.terms_accepted_at`, `terms_version`) to the linked Supabase project and set `SUPABASE_SERVICE_ROLE_KEY` in the deploy environment; the terms gate remains fail-open until then.
-- Notes content did not change in this phase, so no notes-repo CDN content was modified. The service worker is versioned `v1`; bump `VERSION` in `public/sw.js` when its caching rules change again.
+- Notes content did not change in this phase, so no notes-repo CDN content was modified. Note images served from jsDelivr are not cached for offline use; cached note text, app styles and local assets survive offline, while external diagrams need a connection. The service worker is versioned `v1`; bump `VERSION` in `public/sw.js` when its caching rules change again.
