@@ -8,12 +8,12 @@ Final mobile Lighthouse budget (Lighthouse 12.8.2, simulated throttling, 390×84
 
 | Page                         | Performance | LCP (ms) | FCP (ms) | CLS | TBT (ms) | Accessibility | Transfer |
 | ---------------------------- | ----------: | -------: | -------: | --: | -------: | ------------: | -------: |
-| Home `/`                     |          97 |     2363 |     1685 |   0 |       57 |           100 |   214 kB |
-| Explorer `/explorer/`        |          99 |     2239 |      930 |   0 |       12 |           100 |   283 kB |
-| Courses `/courses/`          |          97 |     2591 |      982 |   0 |       29 |           100 |   219 kB |
-| Predictor `/predictor/`      |          98 |     2408 |      803 |   0 |       50 |           100 |   279 kB |
-| Note page (AQA Maths Higher) |          97 |     2542 |      798 |   0 |       22 |           100 |   360 kB |
-| Notes hub `/study-notes/`    |          98 |     2369 |      808 |   0 |       88 |           100 |   220 kB |
+| Home `/`                     |          99 |     2257 |      837 |   0 |       51 |           100 |   214 kB |
+| Explorer `/explorer/`        |          99 |     2254 |      817 |   0 |       58 |           100 |   283 kB |
+| Courses `/courses/`          |          96 |     2711 |      824 |   0 |       30 |           100 |   219 kB |
+| Predictor `/predictor/`      |          98 |     2442 |      817 |   0 |       39 |           100 |   279 kB |
+| Note page (AQA Maths Higher) |          98 |     2485 |      808 |   0 |       39 |           100 |   360 kB |
+| Notes hub `/study-notes/`    |          98 |     2226 |      826 |   0 |      100 |           100 |   220 kB |
 
 Budget held: all five budget pages have LCP under 2.8 s, CLS 0, performance 96+ and accessibility 100. Best-practices and SEO are 100 on every page.
 
