@@ -174,6 +174,18 @@ The bounded sample above covers the three hosts with the most URLs in the projec
 | Spanish (8698) | AQA | past papers, mark schemes | Legacy spec removed from public website 1 December 2026; remains on secure Centre Services | No |
 | Art & Design (all OCR GCSE titles) | OCR | past papers | Assessed by portfolio + externally set task, not written exam papers; OCR publishes set tasks and moderation guidance on its assessment page | Yes (OCR host sampled) |
 
+## WJEC, Eduqas, CCEA GCSE — now have course pages
+
+These boards previously had no course pages because they had no machine-readable paper list in the project's data files. The gbe-notes repo now has subject manifests for them, and course pages have been added. Paper links are included where the board publishes them publicly (only URLs that returned HTTP 200). Notes links point to the matching gbe-notes subject page.
+
+| Board | Subjects | Spec codes | Notes |
+|---|---|---|---|
+| WJEC | Dance, Media Studies | 3910QS, 3680QS | Course pages added; paper links from WJEC board site (verified 200); notes from gbe-notes repo. |
+| Eduqas | Media Studies | C680 | Course page added; paper links from Eduqas board site (verified 200); notes from gbe-notes repo. |
+| CCEA | Statistics | 2260 | Course page added; paper links from CCEA board site (verified 200); notes from gbe-notes repo. |
+
+These course pages source their subject content from the gbe-notes repo manifests. The notes link on each page points to the matching gbe-notes subject page. Paper links are added where the board publishes them publicly. Grade boundary data for these boards is not yet imported — the boards do not publish grade boundaries in the same machine-readable form as AQA/Edexcel/OCR.
+
 ## Coverage of the sample link check
 
 - The sample link check this release covered **3 hosts** and **153 URLs**, with **0 failures**:

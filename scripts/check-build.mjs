@@ -311,7 +311,17 @@ const sourceTimetableExams = sourceTimetables.reduce(
   (total, board) => total + (Array.isArray(board.exams) ? board.exams.length : 0),
   0,
 );
-const sourceBoundaryBoards = Object.keys(sourceGcse).sort();
+// Match scripts/build-catalog.mjs: a board is a boundary board only when it has
+// at least one subject with published boundary years (WJEC, Eduqas and CCEA
+// currently have course pages and paper links but no boundary data yet).
+const sourceBoundaryBoards = Object.keys(sourceGcse)
+  .filter((board) =>
+    Object.values(sourceGcse[board] ?? {}).some(
+      (subject) =>
+        subject && typeof subject === "object" && Object.keys(subject.years ?? {}).length > 0,
+    ),
+  )
+  .sort();
 const sourceCourseBoards = [...new Set(sourceCourses.map((course) => course.board))].sort();
 const sourceTimetableSeries = [...new Set(sourceTimetables.map((board) => board.series))];
 if (JSON.stringify([...BOUNDARY_BOARDS].sort()) !== JSON.stringify(sourceBoundaryBoards)) {

@@ -229,13 +229,17 @@ export function NotesTopics({
     hydration.repoPath === repoPath
       ? hydration.manifest
       : undefined;
+  // The static list page embeds a snapshot of the manifest at build time. Show
+  // it at once as the fallback, then refetch the live manifest through
+  // /api/notes so a new gbe-notes commit appears without a rebuild. The runtime
+  // copy wins when it arrives.
   const queryResult = useQuery({
     ...options,
-    ...(initialManifest ? { initialData: initialManifest, initialDataUpdatedAt: Date.now() } : {}),
-    enabled: Boolean(repoPath) && typeof window !== "undefined" && !initialManifest,
+    ...(initialManifest ? { initialData: initialManifest, initialDataUpdatedAt: 0 } : {}),
+    enabled: Boolean(repoPath) && typeof window !== "undefined",
   });
 
-  const manifest = queryResult.data;
+  const manifest = queryResult.data ?? initialManifest;
   const topics = useMemo(() => manifest?.topics ?? [], [manifest]);
   const allChapters = useMemo(() => groupNoteTopics(topics), [topics]);
   const trimmedQuery = query.trim();
@@ -287,7 +291,7 @@ export function NotesTopics({
     );
   }
 
-  if (queryResult.isError) {
+  if (queryResult.isError && !manifest) {
     return (
       <ErrorPanel
         message={notesErrorMessage(queryResult.error)}

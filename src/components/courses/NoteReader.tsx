@@ -230,10 +230,14 @@ export function NoteReader({
     hydration.topicSlug === topicSlug
       ? hydration
       : null;
+  // The static page embeds a snapshot of the notes repo at build time. It is
+  // shown at once as the fallback, then treated as stale straight away so the
+  // live notes repo (through /api/notes) refreshes it as soon as it answers,
+  // with no rebuild or deploy needed. The runtime copy wins when it arrives.
   const manifestQuery = useQuery({
     ...notesManifestQueryOptions(repoPath),
-    ...(staticNote ? { initialData: staticNote.manifest, initialDataUpdatedAt: Date.now() } : {}),
-    enabled: hasRepo && typeof window !== "undefined" && !staticNote,
+    ...(staticNote ? { initialData: staticNote.manifest, initialDataUpdatedAt: 0 } : {}),
+    enabled: hasRepo && typeof window !== "undefined",
   });
 
   const found = manifestQuery.data ? findTopicBySlug(manifestQuery.data, topicSlug) : null;
@@ -247,8 +251,8 @@ export function NoteReader({
 
   const noteQuery = useQuery({
     ...noteQueryOptions(topicFile),
-    ...(staticMarkdown ? { initialData: staticMarkdown, initialDataUpdatedAt: Date.now() } : {}),
-    enabled: Boolean(found) && typeof window !== "undefined" && !staticMarkdown,
+    ...(staticMarkdown ? { initialData: staticMarkdown, initialDataUpdatedAt: 0 } : {}),
+    enabled: Boolean(topicFile) && typeof window !== "undefined",
   });
   const markdown = noteQuery.data;
   const articleRef = useRef<HTMLDivElement>(null);
@@ -380,7 +384,7 @@ export function NoteReader({
     );
   }
 
-  if (manifestQuery.isError) {
+  if (manifestQuery.isError && !manifestQuery.data) {
     return (
       <NoteReadingFrame
         embedded={embedded}

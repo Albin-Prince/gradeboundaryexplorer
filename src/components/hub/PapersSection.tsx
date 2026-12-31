@@ -51,6 +51,19 @@ const BOARD_PAPER_PAGES: Record<string, { official: string; assessment: string }
     official: "https://www.ocr.org.uk/qualifications/past-paper-finder/",
     assessment: "https://www.ocr.org.uk/qualifications/past-paper-finder/",
   },
+
+  WJEC: {
+    official: "https://resources.wjec.co.uk/gcses/dance/past-papers/",
+    assessment: "https://resources.wjec.co.uk/gcses/dance/past-papers/",
+  },
+  Eduqas: {
+    official: "https://www.eduqas.co.uk/home/past-papers-and-mark-schemes/",
+    assessment: "https://www.eduqas.co.uk/home/past-papers-and-mark-schemes/",
+  },
+  CCEA: {
+    official: "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017",
+    assessment: "https://ccea.org.uk/key-stage-4/gcse/subjects/gcse-statistics-2017",
+  },
 };
 
 /** Documents shown as a pill on each row that has them. */

@@ -110,6 +110,18 @@
       "last": 2026
     },
     {
+      "name": "CCEA",
+      "subjects": [
+        "Statistics"
+      ],
+      "papersOnly": [],
+      "labels": {
+        "Statistics": "Statistics"
+      },
+      "first": null,
+      "last": null
+    },
+    {
       "name": "Edexcel",
       "subjects": [
         "Arabic (Foundation) (1F 2F 3F 4F)",
@@ -224,6 +236,18 @@
       "last": 2026
     },
     {
+      "name": "Eduqas",
+      "subjects": [
+        "Media Studies"
+      ],
+      "papersOnly": [],
+      "labels": {
+        "Media Studies": "Media Studies"
+      },
+      "first": null,
+      "last": null
+    },
+    {
       "name": "OCR",
       "subjects": [
         "Ancient History",
@@ -329,6 +353,20 @@
       },
       "first": 2017,
       "last": 2026
+    },
+    {
+      "name": "WJEC",
+      "subjects": [
+        "Dance",
+        "Media Studies"
+      ],
+      "papersOnly": [],
+      "labels": {
+        "Dance": "Dance",
+        "Media Studies": "Media Studies"
+      },
+      "first": null,
+      "last": null
     }
   ]
 }

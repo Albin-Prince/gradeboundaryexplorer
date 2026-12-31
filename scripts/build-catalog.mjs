@@ -194,7 +194,7 @@ const gcseYears = [...(GCSE_META.years ?? [])]
   .filter(Number.isFinite)
   .sort((a, b) => a - b);
 const aLevelYearList = [...aLevelYears].filter(Number.isFinite).sort((a, b) => a - b);
-const boundaryBoards = orderBoards(Object.keys(GCSE));
+const boundaryBoards = orderBoards(Object.keys(GCSE).filter(b => Object.values(GCSE[b]).some(s => Object.keys(s.years).length > 0)));
 const courseBoards = orderBoards(COURSE_CARDS.map((course) => course.board).filter(Boolean));
 const allBoards = orderBoards([...boundaryBoards, ...courseBoards]);
 const aLevelPaperSubjects = Object.values(A_LEVEL_INDEX.boards ?? {}).reduce(
