@@ -402,6 +402,16 @@ export function notesCourseLabel(
   return label;
 }
 
+/**
+ * Old note manifests carry this filler line instead of a real summary. Treat it
+ * as "no summary" so the description falls back to the note text or title
+ * rather than showing "Key facts and exam tips." on every page.
+ */
+export function isBoilerplateNoteSummary(value: unknown): boolean {
+  const text = cleanText(value);
+  return !text || /specification requirement, key content and exam tips?/i.test(text);
+}
+
 export function noteDescription(
   manifest: { board?: string; qualification?: string; subject?: string; spec?: string },
   courseTitle: string,
@@ -419,17 +429,13 @@ export function noteDescription(
       .trim();
     if (stripped) title = stripped;
   }
-  let text = cleanText(summary);
-  if (/specification requirement, key content and exam tip/i.test(text)) {
-    text = "Key facts and exam tips.";
-  } else {
-    for (const prefix of [rawTitle, title]) {
-      if (prefix && text.toLowerCase().startsWith(prefix.toLowerCase())) {
-        text = text
-          .slice(prefix.length)
-          .replace(/^[\s:–—-]+/, "")
-          .trim();
-      }
+  let text = isBoilerplateNoteSummary(summary) ? "" : cleanText(summary);
+  for (const prefix of [rawTitle, title]) {
+    if (prefix && text.toLowerCase().startsWith(prefix.toLowerCase())) {
+      text = text
+        .slice(prefix.length)
+        .replace(/^[\s:–—-]+/, "")
+        .trim();
     }
   }
   const lead = `Free ${context} revision notes${code ? ` (${code})` : ""}`;

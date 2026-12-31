@@ -11,6 +11,7 @@ import {
   articleJsonLd,
   breadcrumbJsonLd,
   clipText,
+  isBoilerplateNoteSummary,
   noteDescription,
   pageHead,
 } from "@/lib/seo";
@@ -62,10 +63,10 @@ export const Route = createFileRoute("/courses/$slug/$section/$topic")({
       if (found) {
         const manifest = hydration.manifest;
         const path = `/courses/${slug}/${section}/${topic}`;
-        const summary =
-          found.topic.description ||
-          (hydration.markdown ? extractNoteDescription(hydration.markdown, 150) : "") ||
-          found.topic.title;
+        const noteText = hydration.markdown ? extractNoteDescription(hydration.markdown, 150) : "";
+        const summary = isBoilerplateNoteSummary(found.topic.description)
+          ? noteText || found.topic.title
+          : found.topic.description || noteText || found.topic.title;
         const title =
           hydration.seo?.title ||
           clipText(

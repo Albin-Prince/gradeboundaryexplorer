@@ -30,7 +30,7 @@ import {
   sanitizeNoteHtml,
 } from "@/lib/notes-client";
 import { readStaticNoteHydration } from "@/lib/static-page";
-import { DESCRIPTION_MAX, TITLE_MAX, clipText } from "@/lib/seo";
+import { DESCRIPTION_MAX, TITLE_MAX, clipText, isBoilerplateNoteSummary } from "@/lib/seo";
 
 type NoteReaderProps = {
   courseSlug: string;
@@ -327,8 +327,9 @@ export function NoteReader({
       `${specPrefix}${topic.title} — ${label} revision notes | Grade Explorer`,
       TITLE_MAX,
     );
+    const ownDescription = isBoilerplateNoteSummary(topic.description) ? "" : topic.description;
     const description = clipText(
-      topic.description ||
+      ownDescription ||
         (markdown ? extractNoteDescription(markdown, DESCRIPTION_MAX) : "") ||
         `Revision notes for ${topic.title} (${courseTitle}) on Grade Explorer.`,
       DESCRIPTION_MAX,

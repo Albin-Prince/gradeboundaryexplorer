@@ -13,6 +13,7 @@ import {
   DESCRIPTION_MAX,
   TITLE_MAX,
   clip as clipMeta,
+  isBoilerplateNoteSummary,
   noteDescription,
   noteDescriptionVariant,
   noteTitleCandidates,
@@ -186,7 +187,13 @@ function buildTopicPage(course, topic, index, manifest) {
   const rendered = renderNoteMarkdown(raw, topic.file, {
     mathOutput: "mathml",
   });
-  const summary = topic.description || extractNoteDescription(raw, 150);
+  // Manifest descriptions win when they say something real. Old filler lines
+  // ("... specification requirement, key content and exam tip") fall back to
+  // the note's own opening paragraph so the meta description matches the note.
+  const rawSummary = topic.description || "";
+  const summary = isBoilerplateNoteSummary(rawSummary)
+    ? extractNoteDescription(raw, 150) || rawSummary
+    : rawSummary;
   const title = pickUnique(
     noteTitleCandidates(manifest, course.courseTitle, topic),
     usedTitles,

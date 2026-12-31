@@ -158,14 +158,22 @@ export function extractNoteDescription(markdown: string, maxLength = 160): strin
     current.push(trimmed);
   }
   flush();
-  const first = paragraphs.find((p) => p.replace(/[*_`#>-]/g, "").trim().length > 0) ?? "";
-  const plain = first
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/\$\$?([^$]+)\$\$?/g, "$1")
-    .replace(/[`*_~]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const toPlain = (paragraph: string) =>
+    paragraph
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .replace(/\$\$?([^$]+)\$\$?/g, "$1")
+      .replace(/[`*_~]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  // Skip the label line at the top of a note ("Specification: ...", "Focus: ..."):
+  // it says what the note is, not what it teaches.
+  const isLabel = (text: string) =>
+    /^(Specification|Focus|Sub-point|Tier|Paper|Course overview)\s*:/i.test(text);
+  const plain =
+    paragraphs
+      .map(toPlain)
+      .find((text) => text.replace(/[#>-]/g, "").trim().length > 0 && !isLabel(text)) ?? "";
   if (plain.length <= maxLength) return plain;
   const cut = plain.slice(0, maxLength - 1);
   const space = cut.lastIndexOf(" ");
